@@ -128,3 +128,17 @@ td.n,th.n{text-align:right}
   .week{grid-template-columns:1fr}.day{min-height:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.day .dh{margin:0;min-width:70px}.day .sess{margin:0}
   .cd{min-height:54px}.cd .dot{font-size:0;width:7px;height:7px;padding:0;border-radius:50%}.cd .sess{font-size:.6rem}
 }
+
+/* V.0.3.0 — allenatore */
+.lic-on{background:#238636}.lic-off{background:#2a2f3c;color:var(--mute)}
+.course{padding:10px 0;border-bottom:1px solid var(--line)}
+.reqs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem}
+.day select{font-size:.78rem;padding:.25em .3em;margin-bottom:4px}
+@media (max-width:600px){
+  table.stack tr:first-child{display:none}
+  table.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}
+  table.stack td{display:flow-root;border:0;padding:2px 0 2px 7.5em;text-align:left;background:none !important}
+  table.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--mute);font-size:.78rem}
+  table.stack td:empty{display:none}
+}
+.warn{color:var(--warn);font-size:.85rem;margin-top:6px}

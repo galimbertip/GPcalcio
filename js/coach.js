@@ -1,0 +1,552 @@
+/* GPverse — GP Calcio — carriera da allenatore (V.0.3.0)
+   Patentini e abilitazioni secondo i comunicati FIGC 2025/26 e 2026/27. */
+'use strict';
+
+const LIC = { C: 'UEFA C', D: 'Licenza D', B: 'UEFA B', A: 'UEFA A', PRO: 'UEFA PRO' };
+const LIC_ORDER = ['C', 'D', 'B', 'A', 'PRO'];
+const CATS = [
+  { key: 'pa', name: 'Piccoli Amici', u: 'U6/U7', base: true, d: 6 },
+  { key: 'pc', name: 'Primi Calci', u: 'U8/U9', base: true, d: 8 },
+  { key: 'pu', name: 'Pulcini', u: 'U10/U11', base: true, d: 10 },
+  { key: 'es', name: 'Esordienti', u: 'U12/U13', base: true, d: 12 },
+  { key: 'gi', name: 'Giovanissimi', u: 'U14/U15', base: false, d: 14 },
+  { key: 'al', name: 'Allievi', u: 'U16/U17', base: false, d: 16 },
+  { key: 'ju', name: 'Juniores', u: 'U19', base: false, d: 18 },
+];
+const RUOLI_T = { capo: 'Allenatore', vice: 'Allenatore in seconda', collab: 'Collaboratore tecnico' };
+const CATTR = [['tat', 'Conoscenza tattica'], ['tec', 'Insegnamento tecnico'], ['fis', 'Preparazione fisica'], ['gio', 'Lavoro con i giovani'], ['mot', 'Motivazione'], ['let', 'Lettura della partita']];
+const STUDIO = { media: { n: 'Licenza media', pt: 0 }, diploma: { n: 'Diploma', pt: 3 }, laurea: { n: 'Laurea triennale', pt: 5 }, magistrale: { n: 'Laurea magistrale / Scienze motorie', pt: 7 } };
+const PASSATO = {
+  nessuno: { n: 'Mai giocato seriamente', pt: 0, rep: 0, a: 6 },
+  dilettante: { n: 'Ex calciatore dilettante', pt: 6, rep: 4, a: 7.5 },
+  semipro: { n: 'Ex calciatore di Serie D / C', pt: 16, rep: 10, a: 8.5 },
+  pro: { n: 'Ex calciatore di Serie B', pt: 26, rep: 18, a: 9.5 },
+  campione: { n: 'Ex campione di Serie A', pt: 35, rep: 30, a: 10.5 },
+};
+// corsi: finestre di iscrizione (settimane della stagione), inizio, durata in settimane
+const COURSES = {
+  T: { n: 'Corso propedeutico online + test di idoneità', short: 'Test di idoneità', win: [[1, 52]], dur: 5 },
+  C: { n: 'Corso UEFA C', short: 'UEFA C', win: [[10, 15]], start: 19, dur: 12 },
+  D: { n: 'Corso Licenza D', short: 'Licenza D', win: [[2, 7], [24, 29]], startAfter: 3, dur: 10 },
+  B: { n: 'Corso UEFA B', short: 'UEFA B', win: [[15, 20]], start: 27, dur: 12 },
+  A: { n: 'Corso UEFA A — Coverciano', short: 'UEFA A', win: [[36, 44]], start: 54, dur: 15 },
+  PRO: { n: 'Corso UEFA PRO — Coverciano', short: 'UEFA PRO', win: [[36, 44]], start: 54, dur: 38 },
+};
+
+const C_ = () => S.coach;
+const absW = (s, w) => (s - 2026) * 52 + w;
+const nowAbs = () => absW(S.season, S.week);
+function catByKey(k) { return CATS.find(c => c.key === k); }
+function hasLic(l) {
+  const L = C_().lic;
+  if (l === 'C') return !!(L.C || L.B || L.A || L.PRO);
+  if (l === 'D') return !!(L.D || L.B || L.A || L.PRO);
+  if (l === 'B') return !!(L.B || L.A || L.PRO);
+  if (l === 'A') return !!(L.A || L.PRO);
+  return !!L.PRO;
+}
+function bestLic() { for (const l of ['PRO', 'A', 'B', 'D', 'C']) if (C_().lic[l]) return LIC[l]; return 'Nessuna'; }
+function teamLabel(cid, team) {
+  const c = club(cid);
+  if (team === 'S') return 'Prima squadra';
+  const ct = catByKey(team);
+  return team === 'ju' ? (TIERS[c.tier].pro ? 'Primavera' : 'Juniores') : ct.name;
+}
+// tabella FIGC dell'obbligatorietà dei tecnici
+function reqFor(cid, team, role) {
+  const t = club(cid).tier, pro = TIERS[t].pro;
+  if (team === 'S') {
+    if (t <= 1) return role === 'capo' ? ['PRO'] : role === 'vice' ? ['A'] : ['B'];
+    if (t === 2) return role === 'capo' ? ['A'] : ['B'];
+    if (t === 3) return ['B'];
+    if (t <= 7) return ['D'];
+    return [];                                   // Terza Categoria: nessun obbligo
+  }
+  if (team === 'ju') return pro ? (role === 'capo' ? ['A'] : ['B']) : (role === 'collab' ? [] : ['C', 'D']);
+  if (team === 'gi' || team === 'al') return role === 'collab' ? [] : ['C'];
+  return role === 'capo' ? ['C'] : [];          // attività di base: un tecnico UEFA C per categoria
+}
+function qualified(cid, team, role) { const r = reqFor(cid, team, role); return !r.length || r.some(hasLic); }
+function reqLabel(r) { return r.length ? r.map(x => LIC[x]).join(' o ') : 'Nessuna'; }
+function prestige(cid, team, role) {
+  const c = club(cid);
+  let v = [82, 66, 50, 38, 28, 20, 13, 8, 4][c.tier];
+  if (team !== 'S') v = v * { pa: 0.08, pc: 0.1, pu: 0.13, es: 0.18, gi: 0.28, al: 0.36, ju: 0.48 }[team] + (TIERS[c.tier].pro ? 5 : 0);
+  return v * (role === 'capo' ? 1 : role === 'vice' ? 0.72 : 0.45);
+}
+function levelOf(cid, team) {
+  const c = club(cid);
+  if (team === 'S') return c.tier <= 2 ? 'pro' : c.tier === 3 ? 'semi' : c.tier === 4 ? 'ama3' : 'ama2';
+  if (team === 'pa' || team === 'pc') return 'baby';
+  if (catByKey(team).base) return 'base';
+  return TIERS[c.tier].pro ? 'youthPro' : 'youthAma';
+}
+function idolBonus(cid) { const cs = S.clubStats[cid]; return cs ? clamp(cs.pres / 60, 0, 3) : 0; }
+function coachSalary(cid, team, role) {
+  const c = club(cid);
+  let s = [900000, 250000, 70000, 30000, 14000, 7000, 3500, 1800, 600][c.tier];
+  if (team !== 'S') s *= TIERS[c.tier].pro ? 0.12 : 0.15;
+  s *= role === 'capo' ? 1 : role === 'vice' ? 0.45 : 0.25;
+  return Math.max(0, Math.round(s * (1 + C_().rep / 120) / 100) * 100);
+}
+
+/* ---------- avvio della carriera ---------- */
+function exPlayerPoints() {
+  const w = [3.5, 2.6, 1.8, 1.1, 0.7, 0.5, 0.35, 0.25, 0.15];
+  let pt = 0;
+  S.hist.forEach(h => { if (h.squadra && h.squadra.startsWith('Prima') && h.clubId != null) pt += w[S.clubs[h.clubId].tier] * Math.min(1, h.pres / 15); });
+  return Math.round(clamp(pt, 0, 35));
+}
+function initCoach(bg) {
+  const p = S.player, a = p.attrs;
+  let attrs, rep, pts;
+  if (bg) {
+    const P = PASSATO[bg], b = P.a;
+    attrs = { tat: b + gauss(), tec: b + gauss(), fis: b - 0.5 + gauss(), gio: 7 + gauss() * 1.5, mot: b + gauss(), let: b - 0.5 + gauss() };
+    rep = P.rep; pts = P.pt;
+  } else {
+    const lvl = clamp(ovr() / 10, 2, 9.5);
+    attrs = { tat: 3 + (a.dec + a.pos) * 0.22 + lvl * 0.3, tec: 3 + a.tec * 0.3 + lvl * 0.2, fis: 3 + a.res * 0.2 + rnd(0, 2),
+      gio: 5 + gauss() * 1.5, mot: 4 + a.det * 0.25 + p.rep / 15, let: 3 + a.dec * 0.3 + lvl * 0.25 };
+    rep = clamp(p.rep * 0.6 + idolBest() * 2, 0, 40); pts = exPlayerPoints();
+  }
+  for (const k in attrs) attrs[k] = clamp(attrs[k] + rnd(-0.5, 0.5), 1, 20);
+  S.mode = 'coach';
+  S.coach = { attrs, lic: {}, test: null, wAfter: { C: 0, B: 0, A: 0 }, job: null, course: null, apps: [], vac: [], vacId: 0,
+    rep, pts, hist: [], team: null, board: null, ss: null, from: bg || 'ex', started: seasonLabel(S.season) };
+  S.youth = null; S.myRes = []; S.lastLineup = null; S.rosters = {};
+  coachResetSS();
+  refreshVacancies(14);
+  const idol = idolClub();
+  if (idol != null) {
+    const team = pick(['es', 'gi', 'al']);
+    jobOffer(idol, team, 'collab', `Per noi sei stato un idolo: ti vogliamo nello staff del settore giovanile, come collaboratore tecnico degli ${teamLabel(idol, team)}.`);
+  }
+  addMsg('GPverse', 'Inizia la carriera da allenatore',
+    'Per allenare servono i patentini. Senza licenza puoi fare il collaboratore tecnico nelle giovanili oppure allenare in Terza Categoria. ' +
+    'Il primo passo è il corso propedeutico online con il test di idoneità, poi la UEFA C. Trovi tutto in "Patentini"; le panchine libere sono in "Lavoro".');
+}
+function idolBest() { let b = 0; for (const id in S.clubStats) b = Math.max(b, idolBonus(+id)); return b; }
+function idolClub() { let best = null, v = 0.8; for (const id in S.clubStats) { const x = idolBonus(+id); if (x > v) { v = x; best = +id; } } return best; }
+function coachResetSS() { S.coach.ss = { g: 0, v: 0, n: 0, p: 0, gf: 0, gs: 0 }; }
+
+/* ---------- mercato degli allenatori ---------- */
+function vacKey(v) { return v.clubId + '|' + v.team + '|' + v.role; }
+function refreshVacancies(n) {
+  const co = C_(), now = nowAbs(), p = S.player;
+  co.vac = co.vac.filter(v => v.exp >= now);
+  const have = new Set(co.vac.map(vacKey));
+  if (co.job) have.add(vacKey(co.job));
+  const teams = ['S', 'S', 'S', 'pa', 'pc', 'pu', 'es', 'gi', 'al', 'ju'];
+  let tries = 0;
+  while (n > 0 && tries++ < 400) {
+    const near = R() < 0.55;
+    let c = pick(S.clubs);
+    if (near) { const l = S.clubs.filter(x => cityDist(x, p) < 14); if (l.length) c = pick(l); }
+    const team = pick(teams), role = pick(['capo', 'capo', 'vice', 'collab']);
+    const pr = prestige(c.id, team, role);
+    if (pr > co.rep + 14 + (near ? 0 : -6)) continue;            // fuori portata
+    if (pr < co.rep - 30 && R() < 0.8) continue;                    // troppo poco per te
+    const v = { id: ++co.vacId, clubId: c.id, team, role, exp: now + rint(3, 8) };
+    if (have.has(vacKey(v))) continue;
+    have.add(vacKey(v)); co.vac.push(v); n--;
+  }
+}
+function applyJob(vid) {
+  const co = C_(), v = co.vac.find(x => x.id === vid); if (!v) return 'Posto non più disponibile';
+  if (co.apps.length >= 3) return 'Hai già tre candidature in corso';
+  if (co.apps.some(a => a.vid === vid)) return 'Ti sei già candidato';
+  co.apps.push({ vid, v: Object.assign({}, v), at: nowAbs(), ans: nowAbs() + rint(1, 3) });
+  return '';
+}
+function decideApps() {
+  const co = C_(), now = nowAbs(), p = S.player;
+  co.apps = co.apps.filter(a => {
+    if (a.ans > now) return true;
+    const v = a.v, c = club(v.clubId), nm = `${teamLabel(v.clubId, v.team)} di ${c.name}`;
+    if (!qualified(v.clubId, v.team, v.role)) {
+      addMsg('Segreteria — ' + c.name, 'Candidatura respinta', `Per il ruolo di ${RUOLI_T[v.role].toLowerCase()} della ${nm} serve: ${reqLabel(reqFor(v.clubId, v.team, v.role))}. Senza il patentino non possiamo tesserarti.`);
+      return false;
+    }
+    const pr = prestige(v.clubId, v.team, v.role);
+    const ch = sig((co.rep + idolBonus(v.clubId) * 6 - pr + 4) / 5) * (cityDist(c, p) < 15 ? 1 : 0.75);
+    if (R() < ch) jobOffer(v.clubId, v.team, v.role, `Abbiamo valutato la tua candidatura: il posto di ${RUOLI_T[v.role].toLowerCase()} della ${nm} è tuo, se lo vuoi.`);
+    else addMsg('Segreteria — ' + c.name, 'Candidatura non accolta', `Per la ${nm} abbiamo scelto un altro profilo. Grazie comunque.`);
+    co.vac = co.vac.filter(x => x.id !== v.id);
+    return false;
+  });
+}
+function jobOffer(cid, team, role, body) {
+  const c = club(cid), years = role === 'capo' && team === 'S' ? rint(1, 2) : 1, salary = coachSalary(cid, team, role);
+  addMsg('Società — ' + c.name, `Offerta: ${RUOLI_T[role].toLowerCase()} · ${teamLabel(cid, team)} · ${c.name}`,
+    body + `\n\nContratto: ${years} ${years > 1 ? 'stagioni' : 'stagione'}, ${salary ? eur(salary) + ' a stagione' : 'rimborso spese'}.`,
+    { type: 'joboffer', state: 'open', offer: { clubId: cid, team, role, years, salary }, exp: S.week + 3 > 52 ? 52 : S.week + 3 });
+}
+function coachAcceptOffer(m) {
+  const o = m.offer, co = C_();
+  if (!qualified(o.clubId, o.team, o.role)) { addMsg('Settore Tecnico FIGC', 'Tesseramento impossibile', 'Non hai la licenza richiesta per questo incarico.'); m.state = 'declined'; return; }
+  m.state = 'accepted';
+  const j = co.job;
+  if (j && j.clubId === o.clubId && j.team === o.team && j.role === o.role) {   // rinnovo
+    j.years += o.years; j.salary = o.salary;
+    addMsg('Società — ' + club(o.clubId).name, 'Rinnovo firmato', 'Resti al tuo posto anche nella prossima stagione.');
+    return;
+  }
+  S.msgs.forEach(z => { if (z !== m && z.type === 'joboffer' && z.state === 'open') z.state = 'expired'; });
+  if (co.job) closeJobSeason('Lasciato per un nuovo incarico');
+  startJob(o.clubId, o.team, o.role, o.years, o.salary);
+}
+function startJob(cid, team, role, years, salary) {
+  const co = C_(), c = club(cid);
+  co.job = { clubId: cid, team, role, years, salary, since: seasonLabel(S.season), npc: role === 'capo' ? null : pick(NOMI) + ' ' + pick(COGNOMI) };
+  co.vac = co.vac.filter(v => vacKey(v) !== vacKey(co.job));
+  coachResetSS(); S.myRes = [];
+  setupTeam();
+  addMsg('Segreteria — ' + c.name, 'Benvenuto, mister', `Da oggi sei ${RUOLI_T[role].toLowerCase()} della ${teamLabel(cid, team)} di ${c.name} (${TIERS[c.tier].name}).` +
+    (role !== 'capo' ? ` Lavorerai con il mister ${co.job.npc}.` : ` Obiettivo della società: ${co.board.label}.`));
+}
+function resignJob() {
+  const co = C_(); if (!co.job) return;
+  const c = club(co.job.clubId);
+  closeJobSeason('Dimissioni');
+  addMsg('GPverse', 'Dimissioni', `Hai lasciato ${c.name}.`);
+  co.job = null; co.team = null; co.board = null; S.youth = null;
+  co.rep = clamp(co.rep - 1, 0, 100);
+}
+function closeJobSeason(note) {
+  const co = C_(), j = co.job, ss = co.ss; if (!j) return;
+  if (ss.g + ss.v + ss.n + ss.p === 0 && !note) return;
+  co.hist.push({ stagione: seasonLabel(S.season), club: club(j.clubId).name, clubId: j.clubId, squadra: teamLabel(j.clubId, j.team), ruolo: RUOLI_T[j.role],
+    v: ss.v, n: ss.n, p: ss.p, pos: teamPosition(), note: note || '' });
+  coachResetSS();
+}
+
+/* ---------- squadra allenata ---------- */
+function jobComp() { const j = C_().job; if (!j) return null; return j.team === 'S' ? compOfClub(j.clubId) : S.youth; }
+function jobFormat() {
+  const j = C_().job, c = club(j.clubId);
+  if (j.team !== 'S' && FORMATI[j.team]) return FORMATI[j.team];
+  return { n: 11, mod: (C_().team && C_().team.mod) || c.mod, gk: true, min: 90 };
+}
+function setupTeam() {
+  const co = C_(), j = co.job, c = club(j.clubId);
+  S.youth = j.team === 'S' ? null : youthCompFor(c, catByKey(j.team));
+  const comp = jobComp(), lvl = levelOf(j.clubId, j.team);
+  const days = {}; Object.entries(PLANS[lvl].d).forEach(([k, v]) => days[k] = v.slice());
+  co.team = { season: S.season, mod: c.mod, plan: { md: PLANS[lvl].md, d: days }, forma: 70, intesa: 45, morale: 60, xi: null, roster: [] };
+  co.team.roster = genTeamRoster();
+  co.board = boardObjective();
+}
+function genTeamRoster() {
+  const co = C_(), j = co.job, f = jobFormat(), sl = slotsOf(f), comp = jobComp();
+  const str = teamStr(comp, j.clubId), cat = j.team === 'S' ? null : catByKey(j.team);
+  const cnt = { P: f.gk ? 2 : 0, D: Math.max(2, sl.D * 2), C: Math.max(2, sl.C * 2), A: Math.max(2, sl.A * 2) };
+  if (f.n === 11) { cnt.P = 3; cnt.D = sl.D + 4; cnt.C = sl.C + 4; cnt.A = sl.A + 3; }
+  const list = [];
+  for (const r of ['P', 'D', 'C', 'A']) for (let i = 0; i < cnt[r]; i++) {
+    const tit = i < (sl[r] || 1);
+    const eta = cat ? cat.d - rint(0, 1) - 1 : rint(18, 34);
+    const o = Math.max(2, str + (tit ? 1 : -3) + gauss() * 2.5);
+    list.push({ id: 'n' + (++S.npcId), nome: pick(NOMI), cognome: pick(COGNOMI), ruolo: r, eta, ovr: o,
+      pot: cat ? o / interp(AGE_CURVE, eta + 0.5) * rnd(0.85, 1.25) : o, inj: 0, pres: 0, gol: 0 });
+  }
+  return list;
+}
+function availableXI(auto) {
+  const t = C_().team, f = jobFormat(), sl = slotsOf(f);
+  const fit = t.roster.filter(x => x.inj === 0);
+  if (!auto && t.xi && t.xi.length === f.n && t.xi.every(id => fit.some(x => x.id === id))) return t.xi.map(id => fit.find(x => x.id === id));
+  const xi = [], used = new Set();
+  for (const r of ['P', 'D', 'C', 'A']) fit.filter(x => x.ruolo === r).sort((a, b) => b.ovr - a.ovr).slice(0, sl[r]).forEach(x => { xi.push(x); used.add(x); });
+  fit.filter(x => !used.has(x)).sort((a, b) => b.ovr - a.ovr).slice(0, f.n - xi.length).forEach(x => xi.push(x));
+  return xi;
+}
+function xiStrength(xi) {
+  const f = jobFormat(), sl = slotsOf(f), cnt = { P: 0, D: 0, C: 0, A: 0 };
+  let s = 0;
+  xi.forEach(x => {
+    cnt[x.ruolo]++;
+    s += x.ovr * (cnt[x.ruolo] > (sl[x.ruolo] || 0) ? 0.85 : 1);   // fuori ruolo rende meno
+  });
+  if (f.gk && cnt.P === 0) s *= 0.8;                                 // senza portiere!
+  return xi.length ? s / f.n : 0;
+}
+function coachTeamStr() {
+  const co = C_(), t = co.team, a = co.attrs, comp = jobComp(), base = comp.kind === 'youth' && comp.base;
+  const xi = base ? t.roster.filter(x => x.inj === 0) : availableXI(false);
+  const avg = base ? xi.reduce((s, x) => s + x.ovr, 0) / Math.max(1, xi.length) : xiStrength(xi);
+  return avg + (t.forma - 70) / 12 + (t.intesa - 50) / 14 + (t.morale - 50) / 25 + (a.let - 10) / 6 + (a.mot - 10) / 10;
+}
+function teamPosition() {
+  const comp = jobComp(); if (!comp || (comp.kind === 'youth' && comp.base)) return null;
+  return sortedTable(comp).findIndex(r => r.id === C_().job.clubId) + 1;
+}
+function boardObjective() {
+  const co = C_(), j = co.job, comp = jobComp();
+  if (comp.kind === 'youth' && comp.base) return { label: 'Far divertire e crescere i bambini', exp: null, conf: 60 };
+  const list = comp.teams.slice().sort((a, b) => teamStr(comp, b) - teamStr(comp, a)), n = list.length;
+  const r = list.indexOf(j.clubId) + 1, tier = club(j.clubId).tier;
+  let label;
+  if (j.team !== 'S') label = r <= 2 ? 'Vincere il campionato' : r <= n / 2 ? 'Parte alta della classifica' : 'Far crescere i ragazzi';
+  else if (tier === 0) label = r <= 2 ? 'Vincere lo scudetto' : r <= 6 ? 'Qualificarsi per l\'Europa' : r <= 14 ? 'Centro classifica' : 'Salvezza';
+  else label = r <= 2 ? 'Vincere il campionato' : r <= Math.ceil(n * 0.3) ? 'Lottare per la promozione' : r <= Math.ceil(n * 0.65) ? 'Centro classifica' : 'Salvezza';
+  return { label, exp: r, conf: 60 };
+}
+function teamWeek() {
+  const co = C_(), t = co.team, a = co.attrs, plan = coachWeekPlan(S.week);
+  let load = 0, tat = 0, fis = 0, tec = 0, rec = 0;
+  plan.days.forEach(d => d.s.forEach(k => {
+    load += SESS[k].f == null ? 1 : SESS[k].f;
+    if (['tat', 'pos', 'par', 'dif', 'rif'].includes(k)) tat++;
+    if (k === 'fis') fis++;
+    if (['tec', 'gio', 'tir', 'pos'].includes(k)) tec++;
+    if (k === 'rec') rec++;
+  }));
+  const off = plan.phase === 'vacanze' || plan.phase === 'sosta';
+  t.forma = clamp(t.forma + fis * 2.4 * (0.6 + a.fis / 25) + rec * 1.2 - (off ? 2 : 4.5) - Math.max(0, load - 9) * 1.5, 30, 100);
+  t.intesa = clamp(t.intesa + tat * 1.4 * (0.6 + a.tat / 25) - (off ? 1 : 2.2), 10, 100);
+  t.morale = clamp(t.morale + (60 - t.morale) * 0.05, 10, 100);
+  const youth = co.job.team !== 'S';
+  t.roster.forEach(x => {
+    if (x.inj > 0) { x.inj--; return; }
+    if (youth) {
+      const target = x.pot * interp(AGE_CURVE, x.eta + S.week / 52);
+      if (target > x.ovr) x.ovr += (target - x.ovr) * 0.02 * (0.6 + tec * 0.08) * (0.7 + a.gio / 30);
+    }
+    if (!off && R() < 0.0035 * (0.5 + load / 7) * (t.forma < 50 ? 1.6 : 1)) x.inj = rint(1, 6);
+  });
+}
+function coachWeekPlan(week) {
+  const co = C_(), j = co.job;
+  if (!j) return weekPlan(week, null);
+  const lvl = levelOf(j.clubId, j.team), c = club(j.clubId), comp = jobComp();
+  if (j.role !== 'capo') return weekPlan(week, lvl, c, comp);
+  const phase = weekPhase(week, lvl), days = GIORNI.map(() => ({ s: [], m: [] }));
+  if (phase === 'vacanze') return { phase, label: 'Vacanze estive', days };
+  if (phase === 'sosta') return { phase, label: 'Sosta natalizia', days };
+  Object.entries(co.team.plan.d).forEach(([k, v]) => days[k].s = v.filter(Boolean));
+  const m = matchOfWeek(comp, j.clubId, week);
+  if (m) days[co.team.plan.md].m.push(m);
+  return { phase, label: phase === 'precampionato' ? 'Precampionato · programma tuo' : 'Il tuo programma', days };
+}
+
+/* ---------- corsi e patentini ---------- */
+function courseWindowOpen(k) { return COURSES[k].win.some(([a, b]) => S.week >= a && S.week <= b); }
+function courseReqs(k) {
+  const co = C_(), age = ageNow(), L = co.lic, out = [];
+  const add = (ok, t) => out.push({ ok, t });
+  if (k === 'T') { add(age >= 18, 'Età minima 18 anni'); add(!co.test || co.test.exp < nowAbs(), 'Nessuna idoneità ancora valida'); }
+  if (k === 'C') { add(age >= 18, 'Età minima 18 anni'); add(!!co.test && co.test.exp >= nowAbs(), 'Test di idoneità superato (valido 24 mesi)'); add(!hasLic('C'), 'Non già in possesso'); }
+  if (k === 'D') { add(age >= 23, 'Età minima 23 anni'); add(!!L.C, 'UEFA C conseguita in Italia'); add(!!L.C && (S.season - L.C.season >= 2 || co.pts >= 10), 'Due stagioni dopo la UEFA C (o carriera da calciatore)'); add(!hasLic('D'), 'Non già in possesso'); }
+  if (k === 'B') { add(age >= 23, 'Età minima 23 anni'); add(hasLic('C'), 'UEFA C'); add(co.wAfter.C >= 26, `6 mesi da allenatore o vice dopo la UEFA C (${Math.floor(co.wAfter.C / 4.3)}/6)`); add(!hasLic('B'), 'Non già in possesso'); }
+  if (k === 'A') { add(hasLic('B'), 'UEFA B'); add(co.wAfter.B >= 35, `8 mesi da allenatore dopo la UEFA B (${Math.floor(co.wAfter.B / 4.3)}/8)`); add(!hasLic('A'), 'Non già in possesso'); }
+  if (k === 'PRO') { add(age >= 30, 'Età minima 30 anni'); add(hasLic('A'), 'UEFA A'); add(co.wAfter.A >= 35, `8 mesi da allenatore dopo la UEFA A (${Math.floor(co.wAfter.A / 4.3)}/8)`); add(!hasLic('PRO'), 'Non già in possesso'); }
+  return out;
+}
+function rankingPoints() {   // graduatoria Coverciano: calciatore 35, allenatore 40, studio 7, qualifiche 10, esame 10
+  const co = C_(), w = [6, 4.5, 3.2, 2.2, 1.5, 1.1, 0.8, 0.6, 0.4];
+  let coachPt = 0;
+  co.hist.forEach(h => { if (h.ruolo !== RUOLI_T.collab) coachPt += (h.squadra === 'Prima squadra' ? w[S.clubs[h.clubId].tier] : 1) * (h.ruolo === RUOLI_T.capo ? 1 : 0.6); });
+  const qual = LIC_ORDER.filter(l => co.lic[l]).length * 2;
+  const exam = co.lic.B ? (co.lic.B.voto - 60) / 4 : 0;
+  return { calc: Math.min(35, co.pts), all: Math.round(Math.min(40, coachPt)), studio: STUDIO[S.player.studio].pt, qual: Math.min(10, qual), esame: Math.round(clamp(exam, 0, 10)) };
+}
+function enrollCourse(k) {
+  const co = C_();
+  if (co.course) return 'Sei già iscritto a un corso';
+  if (!courseWindowOpen(k)) return 'Iscrizioni chiuse in questo periodo';
+  if (courseReqs(k).some(r => !r.ok)) return 'Non hai tutti i requisiti';
+  const K = COURSES[k], now = nowAbs();
+  let start;
+  if (k === 'T') start = now;
+  else if (K.startAfter) start = absW(S.season, COURSES[k].win.find(([a, b]) => S.week >= a && S.week <= b)[1]) + K.startAfter;
+  else start = absW(S.season, K.start);
+  co.course = { k, state: k === 'T' ? 'corso' : 'domanda', start, end: start + K.dur, decide: k === 'T' ? null : start - 1 };
+  addMsg('Settore Tecnico FIGC', 'Iscrizione: ' + K.n, k === 'T' ? 'Hai iniziato il corso propedeutico online (38 ore di lezioni video in 10 moduli). Alla fine ti aspetta il test: 60 domande in 60 minuti.'
+    : 'Domanda inviata. La graduatoria degli ammessi esce poco prima dell\'inizio del corso.');
+  return '';
+}
+function courseTick() {
+  const co = C_(), cr = co.course; if (!cr) return;
+  const now = nowAbs(), K = COURSES[cr.k], avg = CATTR.reduce((s, [k]) => s + co.attrs[k], 0) / CATTR.length;
+  if (cr.state === 'domanda' && now >= cr.decide) {
+    let ch;
+    if (cr.k === 'C') ch = clamp(0.5 + (co.test.score - 36) / 40, 0.5, 0.97);
+    else if (cr.k === 'D') ch = clamp(0.55 + co.pts / 60 + co.wAfter.C / 300, 0.4, 0.95);
+    else if (cr.k === 'B') ch = clamp(0.45 + ((co.lic.C ? co.lic.C.voto : 70) - 65) / 60 + co.wAfter.C / 400, 0.3, 0.95);
+    else { const r = rankingPoints(), tot = r.calc + r.all + r.studio + r.qual + r.esame; ch = sig((tot - (cr.k === 'A' ? 32 : 42)) / 6); }
+    if (R() < ch) { cr.state = 'corso'; addMsg('Settore Tecnico FIGC', 'Ammesso: ' + K.n, `Sei nella graduatoria degli ammessi. Il corso dura ${K.dur} settimane${cr.k === 'A' || cr.k === 'PRO' ? ', al Centro Tecnico Federale di Coverciano' : ''}.`); }
+    else { co.course = null; addMsg('Settore Tecnico FIGC', 'Non ammesso: ' + K.n, 'Questa volta non sei rientrato nella graduatoria. Potrai riprovare al prossimo bando.'); }
+    return;
+  }
+  if (cr.state === 'corso' && now >= cr.end) {
+    co.course = null;
+    if (cr.k === 'T') {
+      let score = 0, ok = true;
+      for (let b = 0; b < 4; b++) { let c = 0; for (let q = 0; q < 15; q++) if (R() < 0.5 + avg / 55) c++; if (c < 9) ok = false; score += c; }
+      if (ok) { co.test = { score, exp: now + 104 }; addMsg('Settore Tecnico FIGC', 'Test di idoneità superato', `Punteggio ${score}/60. L'idoneità vale 24 mesi: puoi iscriverti al corso UEFA C (bandi a novembre-dicembre).`); co.attrs.tat += 0.3; }
+      else addMsg('Settore Tecnico FIGC', 'Test di idoneità non superato', `Totale ${score}/60, ma serve almeno 9 su 15 in ogni blocco. Puoi ripeterlo nella prossima sessione.`);
+      return;
+    }
+    const pass = { C: 0.88, D: 0.85, B: 0.8, A: 0.75, PRO: 0.75 }[cr.k] + (avg - 8) * 0.03;
+    if (R() < pass) {
+      const voto = Math.round(clamp(62 + avg * 1.8 + gauss() * 7, 60, 100));
+      co.lic[cr.k] = { season: S.season, voto };
+      const boost = { C: { tec: 1, gio: 1 }, D: { tat: 0.7, mot: 0.5 }, B: { tat: 1, let: 0.5, fis: 0.5 }, A: { tat: 1, let: 1 }, PRO: { tat: 0.7, tec: 0.7, fis: 0.7, gio: 0.7, mot: 0.7, let: 0.7 } }[cr.k];
+      for (const a in boost) co.attrs[a] = clamp(co.attrs[a] + boost[a], 1, 20);
+      co.rep = clamp(co.rep + { C: 1, D: 2, B: 3, A: 5, PRO: 8 }[cr.k], 0, 100);
+      addMsg('Settore Tecnico FIGC', 'Abilitato: ' + LIC[cr.k], `Hai superato l'esame finale con ${voto}/100. ` + licenceText(cr.k));
+    } else addMsg('Settore Tecnico FIGC', 'Esame non superato: ' + LIC[cr.k], 'Insufficiente in più materie: dovrai ripetere il corso a un prossimo bando.');
+  }
+}
+function licenceText(k) {
+  return {
+    C: 'Ora puoi allenare Giovanissimi e Allievi, essere il tecnico di una categoria dell\'attività di base e guidare le Juniores dilettanti.',
+    D: 'Ora puoi allenare le prime squadre dilettanti: Eccellenza, Promozione, Prima e Seconda Categoria.',
+    B: 'Ora puoi allenare in Serie D e fare il vice o il collaboratore in Serie C, B e A.',
+    A: 'Ora puoi allenare in Serie C e la Primavera, e fare il vice in Serie A e B.',
+    PRO: 'Hai il patentino più alto: puoi allenare in Serie A e Serie B.',
+  }[k];
+}
+
+/* ---------- settimana dell'allenatore ---------- */
+function advanceCoachWeek() {
+  S.week++;
+  if (S.week > SEASON_WEEKS) coachNewSeason();
+  const co = C_(), j = co.job;
+  let pm = null;
+  if (j) {
+    const comp = jobComp();
+    if (comp && comp.weeks.includes(S.week)) pm = { compId: comp.id, clubId: j.clubId, boost: j.role === 'capo' ? coachTeamStr() - teamStr(comp, j.clubId) : 0 };
+  }
+  for (const c of S.comps) simRound(c, S.week, pm);
+  if (S.youth) simRound(S.youth, S.week, pm);
+  let rec = null;
+  if (pm && pm.result) rec = coachMatch(pm);
+  coachWeekly();
+  coachEvents();
+  return rec;
+}
+function coachMatch(pm) {
+  const co = C_(), r = pm.result, ss = co.ss, t = co.team, j = co.job;
+  const rec = { season: S.season, week: S.week, comp: r.comp, opp: S.clubs[r.opp].name, home: r.home, gf: r.gf, ga: r.ga, played: true, senior: false, coach: true, why: '' };
+  if (r.gf > r.ga) ss.v++; else if (r.gf < r.ga) ss.p++; else ss.n++;
+  ss.g++; ss.gf += r.gf; ss.gs += r.ga;
+  S.myRes.push(rec); if (S.myRes.length > 60) S.myRes.shift();
+  const comp = jobComp(), base = comp.kind === 'youth' && comp.base;
+  const xi = j.role === 'capo' && !base ? availableXI(false) : t.roster.filter(x => x.inj === 0).sort((a, b) => b.ovr - a.ovr).slice(0, base ? 99 : jobFormat().n);
+  xi.forEach(x => x.pres++);
+  for (let g = 0; g < r.gf; g++) {
+    const w = xi.map(x => ({ A: 5, C: 2, D: 0.7, P: 0.02 }[x.ruolo] * x.ovr)), tot = w.reduce((a, b) => a + b, 0);
+    let q = R() * tot; for (let i = 0; i < xi.length; i++) { q -= w[i]; if (q <= 0) { xi[i].gol++; break; } }
+  }
+  t.morale = clamp(t.morale + (r.gf > r.ga ? 6 : r.gf < r.ga ? -6 : 0), 10, 100);
+  t.forma = clamp(t.forma - 2, 30, 100);
+  if (j.role === 'capo' && co.board && co.board.exp) {
+    const pos = teamPosition(), b = co.board;
+    b.conf = clamp(b.conf + (r.gf > r.ga ? 2.5 : r.gf < r.ga ? -2.8 : 0) + (b.exp - pos) * 0.35 + (55 - b.conf) * 0.03, 0, 100);
+    if (b.conf < 12 && S.week > 8 && j.team === 'S') sacked();
+  }
+  co.rep = clamp(co.rep + (r.gf > r.ga ? 0.06 : r.gf < r.ga ? -0.04 : 0) * (j.role === 'capo' ? 1 : 0.3), 0, 100);
+  return rec;
+}
+function sacked() {
+  const co = C_(), c = club(co.job.clubId);
+  closeJobSeason('Esonerato');
+  addMsg('Presidente — ' + c.name, 'Esonerato', 'I risultati non arrivano: la società ha deciso di sollevarti dall\'incarico. Il contratto verrà rispettato fino alla scadenza.');
+  co.rep = clamp(co.rep - 4, 0, 100);
+  co.job = null; co.team = null; co.board = null; S.youth = null;
+  refreshVacancies(6);
+}
+function coachWeekly() {
+  const co = C_(), j = co.job;
+  if (j) {
+    S.player.money += j.salary / 52;
+    if (j.role !== 'collab') ['C', 'B', 'A'].forEach(l => { if (hasLic(l)) co.wAfter[l]++; });
+    const g = j.role === 'capo' ? 0.02 : j.role === 'vice' ? 0.014 : 0.01;
+    const keys = j.team === 'S' ? ['tat', 'let', 'mot', 'fis', 'tec'] : ['gio', 'tec', 'mot', 'tat'];
+    const k = pick(keys); co.attrs[k] = clamp(co.attrs[k] + g * 3, 1, 20);
+    co.rep = clamp(co.rep + 0.01 + prestige(j.clubId, j.team, j.role) / 4000, 0, 100);
+    if (j.role === 'capo') teamWeek();
+    else if (co.team) co.team.roster.forEach(x => { if (x.inj > 0) x.inj--; });
+    // esonero del mister: il vice può diventare il traghettatore
+    if (j.role !== 'capo' && j.team === 'S' && S.week > 8 && S.week < 36) {
+      const comp = jobComp(), pos = teamPosition(), n = comp.teams.length;
+      if (pos > n * 0.75 && R() < 0.03) {
+        const c = club(j.clubId), old = j.npc;
+        j.npc = pick(NOMI) + ' ' + pick(COGNOMI);
+        if (j.role === 'vice' && qualified(j.clubId, 'S', 'capo') && R() < 0.6)
+          jobOffer(j.clubId, 'S', 'capo', `Il mister ${old} è stato esonerato. La società vuole affidare a te la prima squadra fino a fine stagione.`);
+        else addMsg('Società — ' + c.name, 'Cambio in panchina', `Il mister ${old} è stato esonerato: arriva ${j.npc}. Tu resti nello staff.`);
+      }
+    }
+  }
+  const age = ageNow();
+  if (age > 62 && R() < 0.003) CATTR.forEach(([k]) => co.attrs[k] = clamp(co.attrs[k] - 0.1, 1, 20));
+  courseTick();
+}
+function coachEvents() {
+  const co = C_(), w = S.week;
+  S.msgs.forEach(m => { if (m.state === 'open' && m.exp && (m.exp < w || (w === 1 && m.exp > 40))) m.state = 'expired'; });
+  decideApps();
+  co.vac = co.vac.filter(v => v.exp >= nowAbs());
+  const target = w >= 36 || w <= 4 ? 16 : 8;
+  if (co.vac.length < target) refreshVacancies(Math.min(3, target - co.vac.length));
+  // offerte spontanee se hai buona reputazione
+  if (R() < 0.02 + co.rep / 2500 && (w >= 36 || w <= 4 || !co.job)) {
+    const l = co.vac.filter(v => qualified(v.clubId, v.team, v.role) && (!co.job || prestige(v.clubId, v.team, v.role) > prestige(co.job.clubId, co.job.team, co.job.role) + 2));
+    if (l.length) { const v = pick(l); jobOffer(v.clubId, v.team, v.role, `Ti seguiamo da tempo: vorremmo te come ${RUOLI_T[v.role].toLowerCase()} della ${teamLabel(v.clubId, v.team)}.`); co.vac = co.vac.filter(x => x !== v); }
+  }
+  if (w === END_WEEK) coachSeasonEnd();
+  if (w === 36 && co.job && co.job.years === 1) renewalCoach();
+}
+function renewalCoach() {
+  const co = C_(), j = co.job, c = club(j.clubId);
+  const ok = j.role !== 'capo' || !co.board || co.board.conf >= 40;
+  if (ok && R() < 0.85) jobOffer(j.clubId, j.team, j.role, `${c.name} vuole confermarti anche per la prossima stagione.`);
+  else addMsg('Società — ' + c.name, 'Non confermato', 'A fine stagione la società cambierà guida tecnica: il tuo contratto non verrà rinnovato.');
+}
+function coachSeasonEnd() {
+  const co = C_(), j = co.job;
+  let note = '';
+  if (j) {
+    const pos = teamPosition(), c = club(j.clubId);
+    if (j.team === 'S' && pos === 1) note = c.tier === 0 ? 'Campione d\'Italia' : 'Promozione in ' + TIERS[c.tier - 1].name;
+    else if (pos) note = pos + '° posto';
+    if (j.role === 'capo' && co.board && co.board.exp && pos) {
+      const d = co.board.exp - pos;
+      co.rep = clamp(co.rep + d * 0.5 + (pos === 1 ? 5 : 0) * (j.team === 'S' ? 1 : 0.4), 0, 100);
+      addMsg('Presidente — ' + c.name, 'Bilancio della stagione', `Obiettivo: ${co.board.label}. Arrivati ${pos}°` + (d >= 0 ? ': stagione positiva.' : ': ci aspettavamo di più.'));
+    }
+    if (j.team !== 'S' && j.role === 'capo' && co.team) {
+      const grown = co.team.roster.filter(x => x.ovr > x.pot * interp(AGE_CURVE, x.eta + 0.7) * 0.97).length;
+      co.rep = clamp(co.rep + grown * 0.15, 0, 100);
+    }
+    closeJobSeason(note);
+  }
+  promoteRelegate();
+}
+function coachNewSeason() {
+  S.season++; S.week = 1;
+  const co = C_();
+  buildSeniorComps();
+  if (co.job) {
+    co.job.years--;
+    if (co.job.years <= 0) {
+      const c = club(co.job.clubId);
+      addMsg('GPverse', 'Contratto scaduto', `Il tuo contratto con ${c.name} è terminato. Cerca una nuova panchina in "Lavoro".`);
+      co.job = null; co.team = null; co.board = null; S.youth = null;
+    } else setupTeam();
+  }
+  S.myRes = []; coachResetSS();
+  refreshVacancies(10);
+}
+
+/* ---------- avvio da nuova partita ---------- */
+function newCoachGame(cfg) {
+  newGame(Object.assign({}, cfg, { destino: 'casuale' }));
+  S.player.status = 'retired';
+  S.player.retired = { age: ageNow(), season: seasonLabel(S.season), reason: 'allenatore' };
+  S.player.studio = cfg.studio;
+  initCoach(cfg.passato);
+}

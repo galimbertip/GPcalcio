@@ -26,12 +26,30 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
 - Rosa della squadra generata, formazione titolare e panchina scelte partita per partita. Formati FIGC: 3c3 Piccoli Amici, 5c5 Primi Calci, 7c7 Pulcini, 9c9 Esordienti, poi 11c11 con il modulo del mister. Si vedono la probabile formazione e quella dell'ultima partita.
 - Calendario a lungo termine stile FM: vista mensile con sedute, partite, risultati, sosta e precampionato.
 
+## V.0.3.0 — carriera da allenatore (fatto)
+- Si inizia dal ritiro (dalla Panoramica) oppure con una nuova partita "Allenatore": età da 18 a 65 anni, passato da calciatore (da "mai giocato" a "ex campione di Serie A") e titolo di studio.
+- **Patentini secondo i comunicati FIGC 2026/27:**
+  - Corso propedeutico online (38 ore) con test di idoneità: 60 domande, almeno 9 su 15 in ogni blocco, idoneità valida 24 mesi.
+  - UEFA C: dai 18 anni; bandi a novembre-dicembre, corso da gennaio.
+  - Licenza D: dai 23 anni, serve la UEFA C.
+  - UEFA B: dai 23 anni; servono la UEFA C e 6 mesi da allenatore o vice dopo la C. Bando a dicembre-gennaio, corso da marzo. Comprende la Licenza D.
+  - UEFA A: servono la UEFA B e 8 mesi da allenatore dopo la B; graduatoria di Coverciano (calciatore 35, allenatore 40, studio 7, qualifiche 10, esame 10).
+  - UEFA PRO: dai 30 anni; servono la UEFA A e 8 mesi da allenatore dopo la A.
+- **Chi può allenare dove (obbligatorietà dei tecnici FIGC):**
+  - Serie A e B: UEFA PRO (vice UEFA A, collaboratori UEFA B).
+  - Serie C: UEFA A. Serie D: UEFA B.
+  - Dall'Eccellenza alla Seconda Categoria: Licenza D. Terza Categoria: nessun obbligo.
+  - Primavera: UEFA A. Allievi e Giovanissimi: UEFA C.
+  - Attività di base: un tecnico UEFA C per categoria; i collaboratori non hanno bisogno di licenza.
+- **Mercato degli allenatori:** panchine libere con licenza richiesta, prestigio e distanza. Ci si candida fino a tre posti, arrivano offerte spontanee, rinnovi, esoneri e dimissioni. Chi è stato un idolo da calciatore ha la strada più facile. Se il mister viene esonerato, il vice può diventare il traghettatore.
+- **Da primo allenatore:** scegli modulo e titolari (con avviso per il fuori ruolo e se manca il portiere) e il programma settimanale di allenamento. Il programma muove forma, intesa e infortuni e fa crescere i giovani. La società fissa un obiettivo e la sua fiducia decide l'esonero.
+- Qualità dell'allenatore (tattica, tecnica, fisico, giovani, motivazione, lettura della partita): crescono lavorando e con i corsi.
+
 ## Roadmap
-- **V.0.3.0 — Allenatore, la gavetta.** Licenza D (prerequisito della UEFA C). UEFA C: 18 anni e Licenza D. UEFA B: UEFA C, 23 anni, 6 mesi da allenatore o vice dopo la C. UEFA A: graduatoria a Coverciano con punteggi per carriera da calciatore (35) e da allenatore (40), titoli e qualifiche. UEFA PRO: 30 anni, UEFA A e 8 mesi da allenatore dopo la A. Il percorso: collaboratore nelle giovanili, vice, primo allenatore. Ogni categoria richiede la licenza giusta.
 - **V.0.4.0 — Dirigente.** Corso da Direttore Sportivo, DS e DT: mercato, osservatori, budget.
 - **V.0.5.0 — Presidente.** Bilancio, stadio, tifosi, nomine. Offerte più probabili dove eri un idolo.
 - **V.0.6.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.
-- Più avanti: rose complete con giocatori generati, partita in 2D, vita privata (scuola, lavoro, famiglia), media, gironi dilettanti regionali reali.
+- Più avanti: partita da allenatore più profonda (tattiche, cambi, partita in 2D), rose persistenti con giocatori che crescono negli anni, vita privata, media, gironi dilettanti regionali reali.
 
 ## Note tecniche
 - JavaScript puro, nessuna libreria. PWA installabile con icona. GitHub Pages.

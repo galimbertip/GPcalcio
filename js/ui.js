@@ -46,9 +46,9 @@ function showTitle() {
 /* ================= creazione personaggio ================= */
 function showCreate() {
   CREATE = CREATE || { modo: 'calciatore', nome: pick(NOMI), cognome: pick(COGNOMI), sopr: '', citta: 'Milano', luogo: '', naz: 'Italiana',
-    giorno: rint(1, 28), mese: rint(1, 12), eta: 5, piede: 'destro', altezza: 180, ruolo: 'C', numero: 10, destino: 'casuale' };
+    giorno: rint(1, 28), mese: rint(1, 12), eta: 5, etaAll: 35, piede: 'destro', altezza: 180, ruolo: 'C', numero: 10, destino: 'casuale', studio: 'diploma', passato: 'dilettante' };
   const c = CREATE;
-  const modes = [['calciatore', 'Calciatore', 'Dai Piccoli Amici al ritiro', true], ['allenatore', 'Allenatore', 'Dalla gavetta alla panchina', false],
+  const modes = [['calciatore', 'Calciatore', 'Dai Piccoli Amici al ritiro', true], ['allenatore', 'Allenatore', 'Dalla gavetta alla panchina', true],
     ['dirigente', 'Dirigente', 'DS o direttore tecnico', false], ['presidente', 'Presidente', 'Alla guida di un club', false]];
   const cityOpts = CITIES.slice().sort((a, b) => a[0].localeCompare(b[0])).map(x => `<option ${x[0] === c.citta ? 'selected' : ''}>${esc(x[0])}</option>`).join('');
   const mesi = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
@@ -79,7 +79,14 @@ function showCreate() {
        <div><label>Altezza da adulto (cm)</label><input id="altezza" type="number" min="150" max="210" value="${c.altezza}"></div>
      </div>
    </div>
-   <div class="card" style="margin-top:14px"><h3>3 · Da dove parti</h3>
+   ${c.modo === 'allenatore' ? `<div class="card" style="margin-top:14px"><h3>3 · Il tuo passato</h3>
+     <div class="f3">
+       <div><label>Età: <b id="etaL">${c.etaAll}</b> anni</label><input id="eta" type="range" min="18" max="65" value="${c.etaAll}"></div>
+       <div><label>Da calciatore</label><select id="passato">${Object.entries(PASSATO).map(([k, v]) => `<option value="${k}" ${c.passato === k ? 'selected' : ''}>${v.n}</option>`).join('')}</select></div>
+       <div><label>Titolo di studio</label><select id="studio">${Object.entries(STUDIO).map(([k, v]) => `<option value="${k}" ${c.studio === k ? 'selected' : ''}>${v.n}</option>`).join('')}</select></div>
+     </div>
+     <div class="mute" style="font-size:.82rem;margin-top:8px">Parti senza patentini: dovrai fare il corso propedeutico, il test e poi la UEFA C. Il passato da calciatore e gli studi contano nelle graduatorie dei corsi di Coverciano.</div>
+   </div>` : `<div class="card" style="margin-top:14px"><h3>3 · Da dove parti</h3>
      <div class="f2">
        <div><label>Età di partenza: <b id="etaL">${c.eta}</b> anni</label><input id="eta" type="range" min="5" max="30" value="${c.eta}">
          <div class="mute" id="etaHint" style="font-size:.82rem;margin-top:6px"></div></div>
@@ -89,11 +96,13 @@ function showCreate() {
          <option value="fenomeno" ${c.destino === 'fenomeno' ? 'selected' : ''}>Fenomeno</option></select>
          <div class="mute" style="font-size:.82rem;margin-top:6px">Il tuo potenziale resta nascosto: lo staff può solo stimarlo. Ambiente, minuti giocati e infortuni possono alzarlo o abbassarlo.</div></div>
      </div>
-   </div>
-   <div class="row" style="justify-content:flex-end;margin:16px 0 40px"><button class="pri" id="bGo">Avanti: scegli la squadra →</button></div>
+     <label>Titolo di studio (servirà se un giorno farai l'allenatore)</label><select id="studio" style="max-width:320px">${Object.entries(STUDIO).map(([k, v]) => `<option value="${k}" ${c.studio === k ? 'selected' : ''}>${v.n}</option>`).join('')}</select>
+   </div>`}
+   <div class="row" style="justify-content:flex-end;margin:16px 0 40px"><button class="pri" id="bGo">${c.modo === 'allenatore' ? 'Inizia da allenatore →' : 'Avanti: scegli la squadra →'}</button></div>
   </div>${verTag()}`;
   const hint = () => {
     const e = +$('#eta').value; $('#etaL').textContent = e;
+    if (!$('#etaHint')) return;
     $('#etaHint').textContent = e <= 6 ? 'Partirai dai Piccoli Amici, alla scuola calcio sotto casa.'
       : e <= 9 ? 'Inizi un po\' più tardi degli altri: niente di grave.'
         : e <= 19 ? 'Inizi a giocare da ragazzo: parti indietro tecnicamente, ma i progressi potrebbero sorprenderti… oppure no.'
@@ -103,14 +112,17 @@ function showCreate() {
   document.querySelectorAll('.mode').forEach(b => b.onclick = () => { if (!b.disabled) { c.modo = b.dataset.m; showCreate(); } });
   $('#bBack').onclick = () => { CREATE = null; showTitle(); };
   $('#bGo').onclick = () => {
-    for (const k of ['nome', 'cognome', 'sopr', 'citta', 'luogo', 'naz', 'piede', 'ruolo', 'destino']) c[k] = $('#' + k).value.trim();
-    for (const k of ['giorno', 'mese', 'eta', 'numero', 'altezza']) c[k] = +$('#' + k).value;
+    for (const k of ['nome', 'cognome', 'sopr', 'citta', 'luogo', 'naz', 'piede', 'ruolo', 'destino', 'studio', 'passato']) if ($('#' + k)) c[k] = $('#' + k).value.trim();
+    for (const k of ['giorno', 'mese', 'numero', 'altezza']) c[k] = +$('#' + k).value;
+    if (c.modo === 'allenatore') c.etaAll = +$('#eta').value; else c.eta = +$('#eta').value;
     if (!c.nome || !c.cognome) { toast('Inserisci nome e cognome'); return; }
     c.giorno = clamp(c.giorno || 1, 1, 28);
     // anno di nascita: età compiuta al 1° settembre 2026
     const after = c.mese > 9 || (c.mese === 9 && c.giorno > 1);
-    const y = 2026 - c.eta - (after ? 1 : 0);
+    const eta = c.modo === 'allenatore' ? c.etaAll : c.eta;
+    const y = 2026 - eta - (after ? 1 : 0);
     const nascita = `${y}-${String(c.mese).padStart(2, '0')}-${String(c.giorno).padStart(2, '0')}`;
+    if (c.modo === 'allenatore') { newCoachGame(Object.assign({}, c, { nascita, eta })); saveLocal(); bootGame(); return; }
     newGame(Object.assign({}, c, { nascita }));
     showClubChoice();
   };
@@ -136,9 +148,10 @@ const MENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['gioc', 'Giocatore'],
 
 function bootGame() {
   document.body.innerHTML = `<div id="app"><header id="top"></header><nav id="side"></nav><main id="view"></main></div>${verTag()}`;
-  VIEW = 'home'; render();
+  VIEW = S.mode === 'coach' && !S.coach.job ? 'lavoro' : 'home'; render();
 }
 function render() {
+  if (S.mode === 'coach') return renderCoach();
   const p = S.player, c = myClub(), unread = S.msgs.filter(m => !m.read).length;
   const d = curDate();
   $('#top').innerHTML = `${logoHTML()}
@@ -164,7 +177,8 @@ function cont() {
   const rec = advanceWeek();
   saveLocal();
   render();
-  if (rec) {
+  if (rec && rec.coach) toast(`${rec.home ? 'vs' : '@'} ${rec.opp}: ${rec.gf}-${rec.ga}`);
+  else if (rec) {
     if (rec.played) toast(`${rec.home ? 'vs' : '@'} ${rec.opp}: ${rec.gf}-${rec.ga} · voto ${rec.voto}${rec.g ? ' · ⚽×' + rec.g : ''}${rec.a ? ' · assist ' + rec.a : ''}`);
     else toast(`${rec.home ? 'vs' : '@'} ${rec.opp}: ${rec.gf}-${rec.ga} · ${rec.why}`);
   }
@@ -199,7 +213,8 @@ VIEWS.home = () => {
    <div class="card"><h3>Posta recente</h3>${msgs.map(m => `<div class="msg ${m.read ? '' : 'unread'}" data-m="${m.id}"><div><div class="t">${esc(m.title)}${m.state === 'open' ? ' <span class="pill gold">da decidere</span>' : ''}</div><div class="f">${esc(m.from)}</div></div></div>`).join('') || '<p class="mute">Nessun messaggio</p>'}</div>
   </div>`;
 };
-BIND.home = () => document.querySelectorAll('.msg').forEach(x => x.onclick = () => { VIEW = 'posta'; SEL.msg = +x.dataset.m; render(); });
+BIND.home = () => { if ($('#bCoach')) $('#bCoach').onclick = () => { initCoach(); saveLocal(); VIEW = 'lavoro'; render(); }; bindMsgs(); };
+const bindMsgs = () => document.querySelectorAll('.msg').forEach(x => x.onclick = () => { VIEW = 'posta'; SEL.msg = +x.dataset.m; render(); });
 
 function peerLabel(o) {
   const r = o / (38 * interp(AGE_CURVE, ageFloat()));
@@ -222,7 +237,7 @@ VIEWS.posta = () => {
    <div class="card" style="padding:0;max-height:75vh;overflow:auto">${S.msgs.map(m => `<div class="msg ${m.read ? '' : 'unread'}" data-m="${m.id}" ${sel && m.id === sel.id ? 'style="background:#2c2550"' : ''}>
      <div><div class="t">${esc(m.title)}</div><div class="f">${esc(m.from)} · ${seasonLabel(m.season)} sett. ${m.week}${m.state === 'open' ? ' · <span class="gold">da decidere</span>' : ''}</div></div></div>`).join('')}</div>
    <div class="card">${sel ? `<h2>${esc(sel.title)}</h2><div class="mute" style="margin-bottom:12px">${esc(sel.from)}</div><div class="msgbody">${esc(sel.body)}</div>
-     ${sel.type === 'offer' && sel.offer ? offerBox(sel) : ''}
+     ${sel.type === 'offer' && sel.offer ? offerBox(sel) : ''}${sel.type === 'joboffer' ? jobOfferBox(sel) : ''}
      ${sel.type === 'career' && sel.state === 'open' ? `<div class="row" style="margin-top:16px"><button class="no" data-acc="${sel.id}">Mi ritiro</button><button class="ok" data-dec="${sel.id}">Ci provo comunque</button></div>` : ''}
      ${sel.state && sel.state !== 'open' ? `<p class="mute" style="margin-top:14px">${{ accepted: '✔ Accettata', declined: '✖ Rifiutata', expired: '⌛ Scaduta' }[sel.state]}</p>` : ''}`
     : '<p class="mute">Nessun messaggio</p>'}</div></div>`;
@@ -301,7 +316,8 @@ VIEWS.allen = () => {
    <div class="card">${calendarHTML()}</div></div>`;
 };
 function fidTxt(f) { return f > 80 ? '<span class="ok-t">Punto fermo</span>' : f > 60 ? '<span class="ok-t">Ti apprezza</span>' : f > 40 ? 'Ti valuta' : f > 25 ? '<span class="bad-t">Poco convinto</span>' : '<span class="bad-t">Ai margini</span>'; }
-function calendarHTML() {
+function calendarHTML(planFn) {
+  planFn = planFn || myWeekPlan;
   const today = curDate(), s0 = seasonStart(S.season);
   if (!SEL.cm) SEL.cm = [today.getFullYear(), today.getMonth()];
   const [y, m] = SEL.cm, first = new Date(y, m, 1), lead = (first.getDay() + 6) % 7, nd = new Date(y, m + 1, 0).getDate();
@@ -314,7 +330,7 @@ function calendarHTML() {
     const dt = new Date(y, m, d), w = Math.floor((dt - s0) / 864e5 / 7 + 1e-6) + 1, di = (dt.getDay() + 6) % 7;
     let inner = '', cls = '';
     if (w >= 1 && w <= 52) {
-      const pl = plans[w] || (plans[w] = myWeekPlan(w)), day = pl.days[di];
+      const pl = plans[w] || (plans[w] = planFn(w)), day = pl.days[di];
       if (w === S.week) cls = ' now';
       if (pl.phase === 'vacanze' || pl.phase === 'sosta') { cls += ' off'; if (di === 0 || d === 1) inner = `<div class="tag">${pl.phase === 'vacanze' ? 'Vacanze' : 'Sosta'}</div>`; }
       else {
@@ -466,7 +482,8 @@ function retiredView() {
    <div class="kv"><span>Stagioni giocate</span><span>${h.length}</span><span>Presenze totali</span><span>${tot.pres}</span><span>Gol</span><span>${tot.gol}</span>
    <span>Trofei</span><span>${p.trofei.length}</span><span>Ultima squadra</span><span>${h.length ? esc(h[h.length - 1].club) : '—'}</span></div>
    <div class="card" style="margin-top:16px;background:var(--panel2)"><h3>Il prossimo capitolo</h3>
-   <p class="mute">Dalla V.0.3.0: corso Licenza D, poi collaboratore tecnico, vice, primo allenatore… e i patentini UEFA C, B, A e PRO con i requisiti veri. Più avanti le carriere da dirigente e da presidente.</p></div></div>`;
+   <p class="mute">Puoi ripartire dalla gavetta: collaboratore tecnico, vice, primo allenatore, con i patentini FIGC veri (test di idoneità, UEFA C, Licenza D, UEFA B, A e PRO). Dove sei stato un idolo ti apriranno le porte più facilmente.</p>
+   <button class="pri" id="bCoach">Inizia la carriera da allenatore</button></div></div>`;
 }
 
 /* ================= salvataggi su file ================= */
@@ -499,6 +516,14 @@ async function importSave() {
   };
   i.click();
 }
+
+/* tabelle impilate su telefono: etichetta ogni cella con l'intestazione della colonna */
+new MutationObserver(() => {
+  for (const c of document.querySelectorAll('table.stack td:not([data-l])')) {
+    let i = 0, q = c; while ((q = q.previousElementSibling)) i += q.colSpan;
+    const h = c.closest('table').rows[0].cells[i]; c.dataset.l = h ? h.textContent : '';
+  }
+}).observe(document.documentElement, { childList: true, subtree: true });
 
 /* ================= avvio ================= */
 window.addEventListener('load', () => {

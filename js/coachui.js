@@ -1,0 +1,223 @@
+/* GPverse — GP Calcio — interfaccia della carriera da allenatore (V.0.3.0) */
+'use strict';
+
+const CMENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['lavoro', 'Lavoro'], ['patentini', 'Patentini'], ['squadra', 'Squadra'],
+  ['allen', 'Allenamento'], ['comp', 'Competizione'], ['mondo', 'Campionati'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']];
+const CVIEWS = {}, CBIND = {};
+
+function renderCoach() {
+  const p = S.player, co = S.coach, j = co.job, c = j ? club(j.clubId) : null, unread = S.msgs.filter(m => !m.read).length;
+  $('#top').innerHTML = `${logoHTML()}
+    <div class="club">${crest(c)}<div><b>Mister ${esc(p.cognome)}</b><br><span class="mute" style="font-size:.8rem">${j ? esc(RUOLI_T[j.role]) + ' · ' + esc(teamLabel(j.clubId, j.team)) + ' · ' + esc(c.name) : 'Senza squadra'}</span></div></div>
+    <div class="date">${fmtDate(curDate())}<br><small>Stagione ${seasonLabel(S.season)} · settimana ${S.week}</small></div>
+    <button id="cont">Continua ▶<span class="k">${nextLabel()}</span></button>`;
+  $('#side').innerHTML = CMENU.map(([k, n]) => `<button data-v="${k}" class="${VIEW === k ? 'on' : ''}">${n}${k === 'posta' && unread ? `<span class="badge">${unread}</span>` : ''}</button>`).join('');
+  document.querySelectorAll('#side button').forEach(b => b.onclick = () => { VIEW = b.dataset.v; SEL = {}; render(); });
+  $('#cont').onclick = cont;
+  const v = CVIEWS[VIEW] || VIEWS[VIEW] || CVIEWS.home;
+  $('#view').innerHTML = v();
+  const b = CBIND[VIEW] || (CVIEWS[VIEW] ? null : BIND[VIEW]);
+  if (b) b();
+  $('#view').scrollTop = 0;
+}
+function licBadges() {
+  const co = S.coach;
+  return LIC_ORDER.map(l => `<span class="pill ${co.lic[l] ? 'lic-on' : 'lic-off'}">${LIC[l]}</span>`).join(' ');
+}
+function confBar(v) { return `<div class="bar"><i style="width:${v}%;background:${v < 25 ? 'var(--bad)' : v < 50 ? 'var(--warn)' : 'var(--ok)'}"></i></div>`; }
+
+CVIEWS.home = () => {
+  const p = S.player, co = S.coach, j = co.job, c = j ? club(j.clubId) : null;
+  const comp = j ? jobComp() : null, ss = co.ss;
+  let next = '';
+  if (j) for (let w = S.week + 1; w <= Math.min(52, S.week + 12); w++) { const m = matchOfWeek(comp, j.clubId, w); if (m) { next = `${m.home ? 'vs' : '@'} ${esc(S.clubs[m.opp].name)} · settimana ${w}`; break; } }
+  const cr = co.course;
+  return `<div class="grid">
+   <div class="card hl"><div class="row">${crest(c, true)}<div><h2 style="margin:0">Mister ${esc(p.nome)} ${esc(p.cognome)}</h2>
+     <span class="mute">${ageNow()} anni · ${j ? esc(RUOLI_T[j.role]) + ' · ' + esc(teamLabel(j.clubId, j.team)) + ', ' + esc(c.name) : 'Senza squadra'}</span></div></div>
+     <div style="margin:12px 0">${licBadges()}</div>
+     <div class="kv"><span>Reputazione</span><span>${starStr(clamp(co.rep / 18, 0.5, 5))}</span>
+     <span>Corso in corso</span><span>${cr ? esc(COURSES[cr.k].n) + (cr.state === 'domanda' ? ' (domanda inviata)' : ' · fine settimana ' + ((cr.end - 1) % 52 + 1)) : '—'}</span>
+     ${co.test && !hasLic('C') ? `<span>Test di idoneità</span><span>superato (${co.test.score}/60)</span>` : ''}
+     ${j ? `<span>Contratto</span><span>${j.years} ${j.years > 1 ? 'stagioni' : 'stagione'} · ${j.salary ? eur(j.salary) + '/anno' : 'rimborso spese'}</span>` : ''}
+     ${j && j.role !== 'capo' ? `<span>Primo allenatore</span><span>${esc(j.npc)}</span>` : ''}</div>
+     ${!j ? '<p class="mute">Sei senza panchina: guarda le offerte in <b>Lavoro</b> e i corsi in <b>Patentini</b>.</p>' : ''}</div>
+   ${j ? `<div class="card"><h3>Stagione ${seasonLabel(S.season)}</h3><div class="kv">
+     <span>Campionato</span><span>${esc(comp.name)}</span>
+     <span>Posizione</span><span>${teamPosition() ? teamPosition() + '°' : 'senza classifica'}</span>
+     <span>Bilancio</span><span>${ss.v}V ${ss.n}N ${ss.p}P · gol ${ss.gf}-${ss.gs}</span>
+     <span>Prossima partita</span><span>${next || '—'}</span>
+     ${j.role === 'capo' && co.board ? `<span>Obiettivo</span><span>${esc(co.board.label)}</span><span>Fiducia società</span><span>${confBar(co.board.conf)}</span>` : ''}
+     ${j.role === 'capo' ? `<span>Forma fisica</span><span>${confBar(co.team.forma)}</span><span>Intesa tattica</span><span>${confBar(co.team.intesa)}</span><span>Morale</span><span>${confBar(co.team.morale)}</span>` : ''}
+     </div><h3 style="margin-top:12px">Ultimi risultati</h3>${resTable(S.myRes.slice(-5).reverse())}</div>` : ''}
+   <div class="card"><h3>Posta recente</h3>${S.msgs.slice(0, 5).map(m => `<div class="msg ${m.read ? '' : 'unread'}" data-m="${m.id}"><div><div class="t">${esc(m.title)}${m.state === 'open' ? ' <span class="pill gold">da decidere</span>' : ''}</div><div class="f">${esc(m.from)}</div></div></div>`).join('')}</div>
+  </div>`;
+};
+CBIND.home = () => bindMsgs();
+
+function jobOfferBox(m) {
+  const o = m.offer, c = club(o.clubId), q = S.mode === 'coach' && qualified(o.clubId, o.team, o.role);
+  return `<div class="card" style="margin-top:14px;background:var(--panel2)"><div class="row">${crest(c, true)}<div><b>${esc(c.name)}</b><br>
+    <span class="mute">${esc(teamLabel(o.clubId, o.team))} · ${TIERS[c.tier].name} · ${esc(c.city)}</span></div></div>
+    <div class="kv" style="margin-top:10px"><span>Ruolo</span><span>${RUOLI_T[o.role]}</span><span>Licenza richiesta</span><span>${reqLabel(reqFor(o.clubId, o.team, o.role))} ${q ? '<span class="ok-t">✔</span>' : '<span class="bad-t">✖</span>'}</span>
+    <span>Durata</span><span>${o.years} ${o.years > 1 ? 'stagioni' : 'stagione'}</span><span>Compenso</span><span>${o.salary ? eur(o.salary) + ' / stagione' : 'rimborso spese'}</span></div>
+    ${m.state === 'open' ? `<div class="row" style="margin-top:14px"><button class="ok" data-acc="${m.id}" ${q ? '' : 'disabled'}>Accetta</button><button class="no" data-dec="${m.id}">Rifiuta</button></div>` : ''}</div>`;
+}
+
+CVIEWS.lavoro = () => {
+  const co = S.coach, j = co.job, p = S.player;
+  const list = co.vac.slice().sort((a, b) => prestige(b.clubId, b.team, b.role) - prestige(a.clubId, a.team, a.role));
+  const pend = new Set(co.apps.map(a => a.vid));
+  return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">
+   ${j ? `<div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Incarico attuale</h3>
+     ${esc(RUOLI_T[j.role])} · ${esc(teamLabel(j.clubId, j.team))} · <b>${esc(club(j.clubId).name)}</b> (${TIERS[club(j.clubId).tier].name})</div>
+     <button class="no" id="bRes">Dimettiti…</button></div></div>` : ''}
+   <div class="card"><h3>Panchine libere</h3>
+    <p class="mute" style="font-size:.85rem;margin-top:0">Ci si candida fino a tre posti alla volta; la risposta arriva in una o due settimane. Senza la licenza richiesta dalla FIGC la società non può tesserarti.</p>
+    ${list.length ? `<table class="stack"><tr><th></th><th>Società</th><th>Squadra</th><th>Ruolo</th><th>Licenza richiesta</th><th>Prestigio</th><th class="n">Distanza</th><th></th></tr>
+    ${list.map(v => {
+      const c = club(v.clubId), r = reqFor(v.clubId, v.team, v.role), q = qualified(v.clubId, v.team, v.role);
+      return `<tr><td>${crest(c)}</td><td><b>${esc(c.name)}</b><br><span class="mute" style="font-size:.78rem">${TIERS[c.tier].name}</span></td><td>${esc(teamLabel(v.clubId, v.team))}</td><td>${RUOLI_T[v.role]}</td>
+       <td>${reqLabel(r)} ${q ? '<span class="ok-t">✔</span>' : '<span class="bad-t">✖</span>'}</td><td>${starStr(clamp(prestige(v.clubId, v.team, v.role) / 16, 0.5, 5))}</td>
+       <td class="n">${Math.round(cityDist(c, p) * 11)} km</td>
+       <td class="n">${pend.has(v.id) ? '<span class="pill">candidato</span>' : `<button class="pri" data-ap="${v.id}" ${q ? '' : 'disabled'}>Candidati</button>`}</td></tr>`;
+    }).join('')}</table>` : '<p class="mute">Nessun posto libero al momento: riprova tra qualche settimana (il mercato si muove soprattutto d\'estate).</p>'}
+   </div></div>`;
+};
+CBIND.lavoro = () => {
+  document.querySelectorAll('[data-ap]').forEach(b => b.onclick = () => { const e = applyJob(+b.dataset.ap); toast(e || 'Candidatura inviata'); saveLocal(); render(); });
+  if ($('#bRes')) $('#bRes').onclick = async () => {
+    const r = await modal('Dimettersi?', 'Lasci subito la squadra e rinunci al contratto.', [['Annulla'], ['Mi dimetto', 'no']]);
+    if (r.i === 1) { resignJob(); saveLocal(); render(); }
+  };
+};
+
+CVIEWS.patentini = () => {
+  const co = S.coach, rp = rankingPoints(), cr = co.course;
+  const row = k => {
+    const K = COURSES[k], reqs = courseReqs(k), ok = reqs.every(r => r.ok), open = courseWindowOpen(k);
+    const got = k === 'T' ? (co.test && co.test.exp >= nowAbs()) : !!co.lic[k];
+    const win = K.win.map(([a, b]) => k === 'T' ? 'sempre aperte' : `${shortDate(a)} – ${shortDate(b)}`).join(' e ');
+    let st;
+    if (got) st = `<span class="ok-t">✔ ${k === 'T' ? 'Idoneo (' + co.test.score + '/60)' : 'Conseguita ' + seasonLabel(co.lic[k].season) + ' · ' + co.lic[k].voto + '/100'}</span>`;
+    else if (cr && cr.k === k) st = `<span class="gold">${cr.state === 'domanda' ? 'Domanda inviata' : 'In corso'}</span>`;
+    else st = `<button class="pri" data-en="${k}" ${ok && open && !cr ? '' : 'disabled'}>Iscriviti</button>`;
+    return `<div class="course"><div class="row" style="justify-content:space-between"><b>${esc(K.n)}</b>${st}</div>
+      <div class="mute" style="font-size:.8rem;margin:4px 0">Iscrizioni: ${win} · durata ${K.dur} settimane</div>
+      <div class="reqs">${reqs.map(r => `<span class="${r.ok ? 'ok-t' : 'bad-t'}">${r.ok ? '✔' : '✖'} ${esc(r.t)}</span>`).join('')}</div>
+      ${!got && k !== 'T' ? `<div class="mute" style="font-size:.8rem;margin-top:4px">${esc(licenceText(k))}</div>` : ''}</div>`;
+  };
+  return `<div class="grid">
+   <div class="card"><h3>Percorso FIGC</h3>${['T', 'C', 'D', 'B', 'A', 'PRO'].map(row).join('')}
+    <p class="mute" style="font-size:.78rem">La UEFA B comprende la Licenza D. Requisiti e abilitazioni seguono i comunicati del Settore Tecnico FIGC.</p></div>
+   <div class="card"><h3>Chi può allenare dove</h3><table>
+    <tr><th>Campionato</th><th>Allenatore</th><th>Vice / collaboratori</th></tr>
+    <tr><td>Serie A e B</td><td>UEFA PRO</td><td>UEFA A / UEFA B</td></tr>
+    <tr><td>Serie C</td><td>UEFA A</td><td>UEFA B</td></tr><tr><td>Serie D</td><td>UEFA B</td><td>UEFA B</td></tr>
+    <tr><td>Eccellenza → Seconda Cat.</td><td>Licenza D</td><td>Licenza D</td></tr><tr><td>Terza Categoria</td><td>nessun obbligo</td><td>nessun obbligo</td></tr>
+    <tr><td>Primavera</td><td>UEFA A</td><td>UEFA B</td></tr><tr><td>Juniores dilettanti</td><td>UEFA C o Licenza D</td><td>—</td></tr>
+    <tr><td>Allievi, Giovanissimi</td><td>UEFA C</td><td>UEFA C</td></tr><tr><td>Attività di base</td><td>UEFA C</td><td>collaboratori senza licenza</td></tr></table>
+    <h3 style="margin-top:14px">Punteggio per le graduatorie di Coverciano</h3>
+    <div class="kv"><span>Carriera da calciatore</span><span>${rp.calc} / 35</span><span>Carriera da allenatore</span><span>${rp.all} / 40</span>
+    <span>Titolo di studio</span><span>${rp.studio} / 7</span><span>Qualifiche FIGC</span><span>${rp.qual} / 10</span><span>Esame UEFA B</span><span>${rp.esame} / 10</span></div></div>
+   <div class="card"><h3>Le tue qualità da allenatore</h3>${CATTR.map(([k, n]) => { const v = co.attrs[k]; return `<div class="attr"><span>${n}</span><b class="${aCls(v)}">${v < 9.95 ? v.toFixed(1) : Math.round(v)}</b></div>`; }).join('')}
+    <p class="mute" style="font-size:.8rem">Crescono lavorando sul campo e con i corsi.</p></div></div>`;
+};
+function shortDate(w) { const d = weekDate(S.season, w); return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }); }
+CBIND.patentini = () => document.querySelectorAll('[data-en]').forEach(b => b.onclick = () => { const e = enrollCourse(b.dataset.en); toast(e || 'Iscrizione fatta'); saveLocal(); render(); });
+
+CVIEWS.squadra = () => {
+  const co = S.coach, j = co.job;
+  if (!j) return `<div class="card"><h2>Nessuna squadra</h2><p class="mute">Trova una panchina in <b>Lavoro</b>.</p></div>`;
+  const t = co.team, f = jobFormat(), comp = jobComp(), base = comp.kind === 'youth' && comp.base, capo = j.role === 'capo';
+  const xi = base ? [] : availableXI(false), inXI = new Set(xi.map(x => x.id));
+  const str = teamStr(comp, j.clubId), order = { P: 0, D: 1, C: 2, A: 3 };
+  const ros = t.roster.slice().sort((a, b) => order[a.ruolo] - order[b.ruolo] || b.ovr - a.ovr);
+  const lu = { fmt: Object.assign({}, f, { mod: f.n === 11 ? t.mod : f.mod }), starters: (base ? ros.filter(x => !x.inj).slice(0, f.n) : xi).map(x => ({ n: x.cognome, r: x.ruolo })), bench: [] };
+  const sel = t.xi ? t.xi.length : 0;
+  return `<div class="grid">
+   <div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">${esc(teamLabel(j.clubId, j.team))} · ${f.n} contro ${f.n}</h3>
+     <span class="mute">${capo ? 'Decidi tu modulo e titolari' : 'Formazione del mister ' + esc(j.npc)}</span></div>
+     ${capo && f.n === 11 ? `<select id="mod" style="width:auto">${MODULI.map(m => `<option ${t.mod === m ? 'selected' : ''}>${m}</option>`).join('')}</select>` : ''}</div>
+     ${pitchHTML(lu)}
+     ${capo && !base ? xiWarning(xi, f, t) : ''}
+     ${capo && !base ? `<div class="row" style="margin-top:10px"><button id="bAuto">Scelta automatica</button><span class="mute" style="font-size:.82rem">${t.xi ? 'Formazione tua: ' + sel + '/' + f.n + ' titolari' : 'Ora sceglie lo staff in automatico'}</span></div>` : ''}
+     ${base ? '<p class="mute" style="font-size:.82rem">Nell\'attività di base giocano tutti, a rotazione.</p>' : ''}</div>
+   <div class="card"><h3>Rosa</h3><table class="stack"><tr><th>Ruolo</th><th>Giocatore</th><th class="n">Età</th><th>Valore</th><th class="n">Pres</th><th class="n">Gol</th><th>${capo && !base ? 'Titolare' : ''}</th></tr>
+    ${ros.map(x => `<tr><td>${ROLES[x.ruolo].name}</td><td>${esc(x.nome)} ${esc(x.cognome)}${x.inj ? ` <span class="bad-t">✚ ${x.inj} sett.</span>` : ''}</td><td class="n">${x.eta}</td>
+      <td>${starStr(clamp(2.5 + (x.ovr - str) / 2, 0.5, 5))}</td><td class="n">${x.pres}</td><td class="n">${x.gol}</td>
+      <td>${capo && !base ? `<input type="checkbox" data-xi="${x.id}" ${inXI.has(x.id) ? 'checked' : ''} ${x.inj ? 'disabled' : ''} style="width:auto">` : ''}</td></tr>`).join('')}</table>
+    ${capo && !base ? '<p class="mute" style="font-size:.8rem">Spunta gli 11 titolari (con un portiere). Chi gioca fuori ruolo rende meno; un infortunato viene sostituito in automatico.</p>' : ''}</div></div>`;
+};
+function xiWarning(xi, f, t) {
+  const sl = slotsOf(Object.assign({}, f, { mod: f.n === 11 ? t.mod : f.mod })), cnt = { P: 0, D: 0, C: 0, A: 0 };
+  xi.forEach(x => cnt[x.ruolo]++);
+  const w = [];
+  if (f.gk && !cnt.P) w.push('Nessun portiere in campo!');
+  ['D', 'C', 'A'].forEach(r => { if (cnt[r] > sl[r]) w.push(`${cnt[r] - sl[r]} ${ROLES[r].name.toLowerCase()} fuori ruolo`); });
+  return w.length ? `<div class="warn">⚠ ${w.join(' · ')}</div>` : '';
+}
+CBIND.squadra = () => {
+  const t = S.coach.team; if (!t) return;
+  if ($('#mod')) $('#mod').onchange = e => { t.mod = e.target.value; t.xi = null; saveLocal(); render(); };
+  if ($('#bAuto')) $('#bAuto').onclick = () => { t.xi = null; saveLocal(); render(); toast('Formazione automatica'); };
+  document.querySelectorAll('[data-xi]').forEach(b => b.onchange = () => {
+    const cur = t.xi ? t.xi.slice() : availableXI(true).map(x => x.id), id = b.dataset.xi;
+    const n = jobFormat().n;
+    if (b.checked) { if (cur.length >= n) { toast('Hai già ' + n + ' titolari: togline uno prima'); render(); return; } cur.push(id); }
+    else cur.splice(cur.indexOf(id), 1);
+    t.xi = cur; saveLocal(); render();
+  });
+};
+
+CVIEWS.allen = () => {
+  const co = S.coach, j = co.job;
+  if (!j) return `<div class="card"><p class="mute">Senza squadra non c'è un programma di allenamento.</p></div>`;
+  const capo = j.role === 'capo', plan = coachWeekPlan(S.week), t = co.team, opts = Object.keys(SESS);
+  const md = capo ? t.plan.md : PLANS[levelOf(j.clubId, j.team)].md;
+  const cells = GIORNI.map((g, i) => {
+    if (capo) {
+      const cur = t.plan.d[i] || [];
+      const sel = n => `<select data-day="${i}" data-n="${n}" ${i === md ? 'disabled' : ''}><option value="">—</option>${opts.map(k => `<option value="${k}" ${cur[n] === k ? 'selected' : ''}>${SESS[k].s}</option>`).join('')}</select>`;
+      return `<div class="day"><div class="dh">${g}</div>${i === md ? '<div class="sess s-match">Giorno partita</div>' : sel(0) + sel(1)}</div>`;
+    }
+    const d = plan.days[i];
+    return `<div class="day"><div class="dh">${g}</div>${d.s.map(k => `<div class="sess s-${k}">${SESS[k].s}</div>`).join('') + d.m.map(m => `<div class="sess s-match">${m.home ? 'vs' : '@'} ${esc(S.clubs[m.opp].name)}</div>`).join('') || '<div class="mute rest">Riposo</div>'}</div>`;
+  }).join('');
+  return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">
+   <div class="card"><h3 style="margin:0">${capo ? 'Il tuo programma settimanale' : 'Programma del mister ' + esc(j.npc)}</h3>
+    <div class="mute" style="margin-top:4px">${capo ? 'Lo usi per tutta la stagione, precampionato compreso. Fisico alza la forma, tattica e partitelle l\'intesa, la tecnica fa crescere i giovani. Troppo carico porta infortuni.' : esc(plan.label)}</div>
+    <div class="week">${cells}</div>
+    ${capo ? `<div class="kv" style="margin-top:12px"><span>Forma fisica</span><span>${confBar(t.forma)}</span><span>Intesa tattica</span><span>${confBar(t.intesa)}</span><span>Morale</span><span>${confBar(t.morale)}</span></div>` : ''}</div>
+   <div class="card">${calendarHTML(coachWeekPlan)}</div></div>`;
+};
+CBIND.allen = () => {
+  const t = S.coach.team;
+  document.querySelectorAll('[data-day]').forEach(s => s.onchange = () => {
+    const d = +s.dataset.day, n = +s.dataset.n, cur = (t.plan.d[d] || []).slice();
+    cur[n] = s.value || null; t.plan.d[d] = cur.filter(Boolean); if (!t.plan.d[d].length) delete t.plan.d[d];
+    saveLocal(); toast('Programma aggiornato');
+  });
+  const mv = d => { const [y, m] = SEL.cm; const n = new Date(y, m + d, 1); SEL.cm = [n.getFullYear(), n.getMonth()]; render(); };
+  $('#cPrev').onclick = () => mv(-1); $('#cNext').onclick = () => mv(1); $('#cToday').onclick = () => { SEL.cm = null; render(); };
+};
+
+CVIEWS.comp = () => {
+  const j = S.coach.job; if (!j) return `<div class="card"><p class="mute">Senza squadra. Puoi consultare tutti i campionati in "Campionati".</p></div>`;
+  const comp = jobComp();
+  if (comp.kind === 'youth' && comp.base) return `<div class="card"><h2>${esc(comp.name)}</h2><p class="mute">Attività di base: niente classifiche.</p>${resTable(S.myRes.slice().reverse())}</div>`;
+  return `<div class="grid">${tableCard(comp, j.clubId)}<div class="card"><h3>Risultati</h3>${resTable(S.myRes.slice().reverse())}</div></div>`;
+};
+CVIEWS.mondo = () => VIEWS.mondo();
+CBIND.mondo = () => BIND.mondo();
+
+CVIEWS.carriera = () => {
+  const co = S.coach, h = co.hist, ph = S.hist;
+  const tot = ph.reduce((a, x) => ({ pres: a.pres + x.pres, gol: a.gol + x.gol }), { pres: 0, gol: 0 });
+  return `<div class="grid"><div class="card" style="grid-column:1/-1"><h3>Carriera da allenatore</h3>
+    ${h.length ? `<table class="stack"><tr><th>Stagione</th><th>Società</th><th>Squadra</th><th>Ruolo</th><th class="n">V</th><th class="n">N</th><th class="n">P</th><th class="n">Pos</th><th>Note</th></tr>
+    ${h.map(x => `<tr><td>${x.stagione}</td><td>${esc(x.club)}</td><td>${esc(x.squadra)}</td><td>${esc(x.ruolo)}</td><td class="n">${x.v}</td><td class="n">${x.n}</td><td class="n">${x.p}</td><td class="n">${x.pos || '—'}</td><td class="mute">${esc(x.note)}</td></tr>`).join('')}</table>`
+      : '<p class="mute">La prima stagione si chiude a giugno.</p>'}</div>
+   <div class="card"><h3>Patentini</h3>${LIC_ORDER.map(l => `<div class="attr"><span>${LIC[l]}</span><b>${co.lic[l] ? seasonLabel(co.lic[l].season) : '—'}</b></div>`).join('')}</div>
+   <div class="card"><h3>Da calciatore</h3>${ph.length ? `<div class="kv"><span>Stagioni</span><span>${ph.length}</span><span>Presenze</span><span>${tot.pres}</span><span>Gol</span><span>${tot.gol}</span><span>Trofei</span><span>${S.player.trofei.length}</span></div>` : `<p class="mute">${esc(PASSATO[co.from] ? PASSATO[co.from].n : '—')}</p>`}</div></div>`;
+};

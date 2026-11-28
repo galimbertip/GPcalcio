@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.2.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.3.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -173,8 +173,11 @@ function buildYouthComp() {
   S.youth = null;
   const p = S.player; if (p.status !== 'youth') return;
   const c = myClub(), cat = youthCat(c); if (!cat) return;
+  S.youth = youthCompFor(c, cat);
+}
+// campionato giovanile di una società per una categoria (usato dal calciatore e dall'allenatore)
+function youthCompFor(c, cat) {
   const pro = TIERS[c.tier].pro;
-  // avversari: club vicini di livello simile
   let pool = S.clubs.filter(x => x.id !== c.id && (pro ? TIERS[x.tier].pro : (!TIERS[x.tier].pro && Math.abs(x.tier - c.tier) <= 2)));
   if (!(pro && cat.d >= 15)) pool.sort((a, b) => cityDist(a, c) - cityDist(b, c));
   else pool.sort((a, b) => cityDist(a, c) - cityDist(b, c) + (R() - 0.5) * 20);
@@ -187,7 +190,7 @@ function buildYouthComp() {
   else if (pro && cat.d >= 15) level = 'Campionato Nazionale ' + cat.name;
   else if (pro) level = 'Campionato Nazionale ' + cat.u;
   else level = (c.tier <= 4 ? 'Regionale ' : 'Provinciale ') + cat.name;
-  S.youth = makeComp('Y', cat.name + ' ' + cat.u + ' · ' + level, teams, cat.base ? 5 : 4, cat.base ? 36 : 34, 'youth', { str, base: cat.base, cat: cat.name });
+  return makeComp('Y', cat.name + ' ' + cat.u + ' · ' + level, teams, cat.base ? 5 : 4, cat.base ? 36 : 34, 'youth', { str, base: cat.base, cat: cat.name });
 }
 
 function simMatch(sh, sa) {
@@ -550,6 +553,7 @@ function acceptOffer(msgId) {
   const m = S.msgs.find(x => x.id === msgId); if (!m || m.state !== 'open') return;
   const p = S.player;
   if (m.type === 'career') { m.state = 'accepted'; retire('infortunio'); return; }
+  if (m.type === 'joboffer') { coachAcceptOffer(m); return; }
   const o = m.offer, x = club(o.clubId);
   m.state = 'accepted';
   // le altre offerte decadono
@@ -723,7 +727,7 @@ function retire(reason) {
   }
   p.status = 'retired'; p.retired = { age: ageNow(), season: seasonLabel(S.season), reason };
   S.msgs.forEach(m => { if (m.state === 'open') m.state = 'expired'; });
-  addMsg('GPverse', 'Fine della carriera da calciatore', `Ti sei ritirato a ${ageNow()} anni. La tua storia nel calcio però non è finita: dalla V.0.3.0 potrai continuare come allenatore, partendo dalla gavetta.`);
+  addMsg('GPverse', 'Fine della carriera da calciatore', `Ti sei ritirato a ${ageNow()} anni. La tua storia nel calcio però non è finita: dalla Panoramica puoi iniziare la carriera da allenatore, partendo dalla gavetta.`);
 }
 
 /* ---------- partita: creazione e avanzamento ---------- */
@@ -777,6 +781,7 @@ function joinStartingClub(cid, kind) {
 }
 
 function advanceWeek() {
+  if (S && S.mode === 'coach') return advanceCoachWeek();
   if (!S || S.player.status === 'retired') return null;
   S.week++;
   if (S.week > SEASON_WEEKS) newSeason();
@@ -811,6 +816,8 @@ function migrate() {
   if (p.fid == null) p.fid = 50;
   if (!S.rosters) S.rosters = {};
   if (!S.npcId) S.npcId = 0;
+  if (!p.studio) p.studio = 'diploma';
+  if (!S.mode) S.mode = 'player';
   S.clubs.forEach(c => {
     if (!c.style) c.style = ['tec', 'fis', 'tat'][c.id % 3];
     if (!c.coach) c.coach = pick(NOMI) + ' ' + pick(COGNOMI);
