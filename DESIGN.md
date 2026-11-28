@@ -19,11 +19,18 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
 - Storico stagioni, trofei, presenze per maglia (servirà per "l'idolo" che diventa presidente).
 - Salvataggio automatico ed esportazione/importazione tra dispositivi.
 
+## V.0.2.0 — allenamento del mister, formazione, calendario (fatto)
+- Il programma settimanale lo decide il mister, in base al livello della squadra (scuola calcio, attività di base, giovanili dilettanti o professionistiche, dilettanti a due o tre sere, semiprofessionisti, professionisti) e al suo stile (tecnico, atletico, tattico). Le fasi sono stagione, sosta natalizia, vacanze e precampionato.
+- Il giocatore sceglie solo la presenza (sempre, ogni tanto salto, ci vado poco), l'impegno (minimo, normale, massimo) e un allenamento extra per conto suo, due volte a settimana (parchetto, tiri contro il muro, palestra, video, lavoro da portiere).
+- Fiducia del mister: sale con presenza, impegno e buoni voti e influisce sulle scelte di formazione. Arrivano messaggi quando la fiducia crolla o diventa alta.
+- Rosa della squadra generata, formazione titolare e panchina scelte partita per partita. Formati FIGC: 3c3 Piccoli Amici, 5c5 Primi Calci, 7c7 Pulcini, 9c9 Esordienti, poi 11c11 con il modulo del mister. Si vedono la probabile formazione e quella dell'ultima partita.
+- Calendario a lungo termine stile FM: vista mensile con sedute, partite, risultati, sosta e precampionato.
+
 ## Roadmap
-- **V.0.2.0 — Allenatore, la gavetta.** Licenza D (prerequisito della UEFA C). UEFA C: 18 anni e Licenza D. UEFA B: UEFA C, 23 anni, 6 mesi da allenatore o vice dopo la C. UEFA A: graduatoria a Coverciano con punteggi per carriera da calciatore (35) e da allenatore (40), titoli e qualifiche. UEFA PRO: 30 anni, UEFA A e 8 mesi da allenatore dopo la A. Il percorso: collaboratore nelle giovanili, vice, primo allenatore. Ogni categoria richiede la licenza giusta.
-- **V.0.3.0 — Dirigente.** Corso da Direttore Sportivo, DS e DT: mercato, osservatori, budget.
-- **V.0.4.0 — Presidente.** Bilancio, stadio, tifosi, nomine. Offerte più probabili dove eri un idolo.
-- **V.0.5.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.
+- **V.0.3.0 — Allenatore, la gavetta.** Licenza D (prerequisito della UEFA C). UEFA C: 18 anni e Licenza D. UEFA B: UEFA C, 23 anni, 6 mesi da allenatore o vice dopo la C. UEFA A: graduatoria a Coverciano con punteggi per carriera da calciatore (35) e da allenatore (40), titoli e qualifiche. UEFA PRO: 30 anni, UEFA A e 8 mesi da allenatore dopo la A. Il percorso: collaboratore nelle giovanili, vice, primo allenatore. Ogni categoria richiede la licenza giusta.
+- **V.0.4.0 — Dirigente.** Corso da Direttore Sportivo, DS e DT: mercato, osservatori, budget.
+- **V.0.5.0 — Presidente.** Bilancio, stadio, tifosi, nomine. Offerte più probabili dove eri un idolo.
+- **V.0.6.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.
 - Più avanti: rose complete con giocatori generati, partita in 2D, vita privata (scuola, lavoro, famiglia), media, gironi dilettanti regionali reali.
 
 ## Note tecniche

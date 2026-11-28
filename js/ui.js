@@ -131,7 +131,7 @@ function showClubChoice() {
 }
 
 /* ================= gioco ================= */
-const MENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['gioc', 'Giocatore'], ['allen', 'Allenamento'], ['squadra', 'Squadra'],
+const MENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['gioc', 'Giocatore'], ['allen', 'Allenamento'], ['form', 'Formazione'], ['squadra', 'Squadra'],
   ['comp', 'Competizione'], ['mondo', 'Campionati'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']];
 
 function bootGame() {
@@ -271,20 +271,125 @@ BIND.gioc = () => {
 };
 
 VIEWS.allen = () => {
-  const p = S.player, c = myClub();
-  return `<div class="grid"><div class="card"><h3>Programma di allenamento</h3>
-    <label>Intensità</label><select id="tInt">${Object.entries(INTENSITA).map(([k, v]) => `<option value="${k}" ${p.train.int === k ? 'selected' : ''}>${v.name}</option>`).join('')}</select>
-    <label>Focus individuale</label><select id="tFoc">${Object.entries(FOCUS).map(([k, v]) => `<option value="${k}" ${p.train.focus === k ? 'selected' : ''}>${v.name}</option>`).join('')}</select>
-    <p class="mute" style="font-size:.85rem;margin-top:12px">Allenarsi forte fa crescere di più ma aumenta il rischio di infortuni e stanca. Il focus decide quali attributi migliorano per primi.</p></div>
-   <div class="card"><h3>Dove ti alleni</h3><div class="kv">
-    <span>Società</span><span>${c ? esc(c.name) : 'Da solo (svincolato)'}</span>
-    <span>Strutture</span><span>${starStr(c ? TIERS[c.tier].fac * 5 : 0.5)}</span>
-    <span>Condizione</span><span>${p.cond.toFixed(0)}%</span></div>
-    <p class="mute" style="font-size:.85rem">Da svincolato ti alleni da solo: cresci poco e il morale cala. Giocare con continuità è la cosa che aiuta di più.</p></div></div>`;
+  const p = S.player, c = myClub(), tw = trainingWeek(), plan = tw.plan;
+  const ws = curDate();
+  const dayCells = plan.days.map((d, i) => {
+    const dt = new Date(ws); dt.setDate(dt.getDate() + i);
+    const items = d.s.map(k => `<div class="sess s-${k}">${SESS[k].s}</div>`).join('') +
+      d.m.map(m => `<div class="sess s-match">${m.home ? 'vs' : '@'} ${esc(S.clubs[m.opp].name)}${m.senior && p.status === 'youth' ? '<br><small>prima squadra</small>' : ''}</div>`).join('');
+    return `<div class="day"><div class="dh">${GIORNI[i]} <span>${dt.getDate()}/${dt.getMonth() + 1}</span></div>${items || '<div class="mute rest">Riposo</div>'}</div>`;
+  }).join('');
+  const fid = p.fid;
+  return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">
+   <div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Programma della settimana</h3>
+     <div style="margin-top:4px">${c ? `Mister <b>${esc(c.coach)}</b> · stile ${STILI[c.style]} · ${esc(plan.label)}` : esc(plan.label)}</div></div>
+     <span class="pill">${tw.n ? Math.round(tw.n / tw.pr.a) + ' sedute in programma' : 'nessuna seduta di squadra'}</span></div>
+     <div class="week">${dayCells}</div>
+     <p class="mute" style="font-size:.82rem;margin:10px 0 0">Il programma lo decide il mister. Tu decidi quanto esserci, quanto impegnarti e se allenarti anche per conto tuo.</p></div>
+   <div class="grid">
+    <div class="card"><h3>Le tue scelte</h3>
+     <label>Presenza agli allenamenti</label><select id="tPres" ${c ? '' : 'disabled'}>${Object.entries(PRESENZA).map(([k, v]) => `<option value="${k}" ${p.train.pres === k ? 'selected' : ''}>${v.n}</option>`).join('')}</select>
+     <label>Impegno</label><select id="tImp">${Object.entries(IMPEGNO).map(([k, v]) => `<option value="${k}" ${p.train.imp === k ? 'selected' : ''}>${v.n}</option>`).join('')}</select>
+     <label>Allenamento extra per conto tuo (due volte a settimana)</label><select id="tExt">${Object.entries(EXTRA).map(([k, v]) => `<option value="${k}" ${p.train.extra === k ? 'selected' : ''}>${v.n}</option>`).join('')}</select>
+     <p class="mute" style="font-size:.82rem;margin-top:10px">Impegnarsi al massimo e allenarsi in più fa crescere, ma stanca e aumenta il rischio di infortuni. Saltare gli allenamenti fa perdere la fiducia del mister.</p></div>
+    <div class="card"><h3>Il mister e tu</h3><div class="kv">
+     <span>Fiducia del mister</span><span>${c ? `<div class="bar"><i style="width:${fid}%;background:${fid < 30 ? 'var(--bad)' : fid < 60 ? 'var(--warn)' : 'var(--ok)'}"></i></div>` : '—'}</span>
+     <span>Giudizio</span><span>${c ? fidTxt(fid) : 'Nessun allenatore'}</span>
+     <span>Condizione</span><span>${Math.round(p.cond)}%</span>
+     <span>Strutture</span><span>${starStr(c ? TIERS[c.tier].fac * 5 : 0.5)}</span></div></div>
+   </div>
+   <div class="card">${calendarHTML()}</div></div>`;
 };
+function fidTxt(f) { return f > 80 ? '<span class="ok-t">Punto fermo</span>' : f > 60 ? '<span class="ok-t">Ti apprezza</span>' : f > 40 ? 'Ti valuta' : f > 25 ? '<span class="bad-t">Poco convinto</span>' : '<span class="bad-t">Ai margini</span>'; }
+function calendarHTML() {
+  const today = curDate(), s0 = seasonStart(S.season);
+  if (!SEL.cm) SEL.cm = [today.getFullYear(), today.getMonth()];
+  const [y, m] = SEL.cm, first = new Date(y, m, 1), lead = (first.getDay() + 6) % 7, nd = new Date(y, m + 1, 0).getDate();
+  const mesi = ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'];
+  const plans = {}, res = {};
+  S.myRes.filter(r => r.season === S.season).forEach(r => res[r.week + (r.senior && S.player.status === 'youth' ? 's' : '')] = r);
+  let cells = '';
+  for (let i = 0; i < lead; i++) cells += '<div class="cd empty"></div>';
+  for (let d = 1; d <= nd; d++) {
+    const dt = new Date(y, m, d), w = Math.floor((dt - s0) / 864e5 / 7 + 1e-6) + 1, di = (dt.getDay() + 6) % 7;
+    let inner = '', cls = '';
+    if (w >= 1 && w <= 52) {
+      const pl = plans[w] || (plans[w] = myWeekPlan(w)), day = pl.days[di];
+      if (w === S.week) cls = ' now';
+      if (pl.phase === 'vacanze' || pl.phase === 'sosta') { cls += ' off'; if (di === 0 || d === 1) inner = `<div class="tag">${pl.phase === 'vacanze' ? 'Vacanze' : 'Sosta'}</div>`; }
+      else {
+        if (pl.phase === 'precampionato' && (di === 0 || d === 1)) inner += '<div class="tag">Precampionato</div>';
+        inner += day.m.map(mm => {
+          const r = res[w + (mm.senior && S.player.status === 'youth' ? 's' : '')];
+          const sc = r ? `<b class="${r.gf > r.ga ? 'ok-t' : r.gf < r.ga ? 'bad-t' : ''}">${r.gf}-${r.ga}</b>` : '';
+          return `<div class="sess s-match">${mm.home ? 'vs' : '@'} ${esc(initials(S.clubs[mm.opp].name))} ${sc}</div>`;
+        }).join('');
+        inner += day.s.map(k => `<div class="dot s-${k}" title="${SESS[k].n}">${SESS[k].s}</div>`).join('');
+      }
+    }
+    cells += `<div class="cd${cls}"><div class="dn">${d}</div>${inner}</div>`;
+  }
+  return `<div class="row" style="justify-content:space-between"><h3 style="margin:0">Calendario</h3>
+    <div class="row"><button id="cPrev">◀</button><b style="min-width:9em;text-align:center">${mesi[m]} ${y}</b><button id="cNext">▶</button><button id="cToday">Oggi</button></div></div>
+    <div class="cal">${GIORNI.map(g => `<div class="ch">${g}</div>`).join('')}${cells}</div>
+    <div class="legend">${['tec', 'fis', 'tat', 'tir', 'par', 'rec'].map(k => `<span class="dot s-${k}">${SESS[k].s}</span>`).join('')}<span class="sess s-match">Partita</span></div>`;
+}
 BIND.allen = () => {
-  $('#tInt').onchange = e => { S.player.train.int = e.target.value; saveLocal(); toast('Intensità aggiornata'); };
-  $('#tFoc').onchange = e => { S.player.train.focus = e.target.value; saveLocal(); toast('Focus aggiornato'); };
+  const set = (id, k) => { const el = $(id); if (el) el.onchange = e => { S.player.train[k] = e.target.value; saveLocal(); render(); toast('Scelta aggiornata'); }; };
+  set('#tPres', 'pres'); set('#tImp', 'imp'); set('#tExt', 'extra');
+  const mv = d => { const [y, m] = SEL.cm; const n = new Date(y, m + d, 1); SEL.cm = [n.getFullYear(), n.getMonth()]; render(); };
+  $('#cPrev').onclick = () => mv(-1); $('#cNext').onclick = () => mv(1);
+  $('#cToday').onclick = () => { SEL.cm = null; render(); };
+};
+
+VIEWS.form = () => {
+  const p = S.player, c = myClub();
+  if (!c) return `<div class="card"><h2>Nessuna squadra</h2><p class="mute">Sei svincolato: niente formazione finché non trovi una squadra.</p></div>`;
+  ensureRosters();
+  const kinds = [];
+  if (p.status === 'youth' && S.youth) kinds.push('Y');
+  if (p.status === 'senior' || p.callUp) kinds.push('S');
+  const k = SEL.fk && kinds.includes(SEL.fk) ? SEL.fk : kinds[0];
+  if (!k) return `<div class="card"><p class="mute">Nessuna formazione disponibile.</p></div>`;
+  const f = formatOfTeam(k), comp = k === 'Y' ? S.youth : compOfClub(c.id), base = comp.kind === 'youth' && comp.base;
+  const last = S.lastLineup && S.lastLineup.kind === k && S.lastLineup.season === S.season ? S.lastLineup : null;
+  const prob = pickLineup(S.rosters[k], f, false, 0);
+  const lu = SEL.fv === 'last' && last ? last : prob;
+  const ros = S.rosters[k].list.concat([{ id: 'me', nome: p.nome, cognome: p.cognome, ruolo: effRole(f), eta: ageNow(), ovr: ovr(), me: true }]);
+  const str = teamStr(comp, c.id), order = { P: 0, D: 1, C: 2, A: 3 };
+  ros.sort((a, b) => order[a.ruolo] - order[b.ruolo] || b.ovr - a.ovr);
+  const inXI = id => prob.starters.some(x => x.id === id);
+  return `<div class="grid">
+   <div class="card"><div class="row" style="justify-content:space-between">
+     <div><h3 style="margin:0">${k === 'Y' ? esc(youthCat(c).name) : 'Prima squadra'} · ${f.n} contro ${f.n}</h3><span class="mute">${f.n === 11 ? 'Modulo ' + f.mod : 'Disposizione ' + (f.gk ? '1-' : '') + f.mod} · Mister ${esc(c.coach)}</span></div>
+     <div class="row">${kinds.length > 1 ? `<select id="fK" style="width:auto">${kinds.map(x => `<option value="${x}" ${x === k ? 'selected' : ''}>${x === 'Y' ? 'Giovanili' : 'Prima squadra'}</option>`).join('')}</select>` : ''}
+     <select id="fV" style="width:auto"><option value="prob">Probabile formazione</option>${last ? `<option value="last" ${SEL.fv === 'last' ? 'selected' : ''}>Ultima partita</option>` : ''}</select></div></div>
+     ${lu === last && last.res ? `<div style="margin-top:6px">${last.res.home ? 'vs' : '@'} ${esc(last.res.opp)} <b>${last.res.gf}-${last.res.ga}</b> · ${last.played ? (last.starter ? 'titolare' : 'entrato dalla panchina') : esc(last.why)}</div>` : ''}
+     ${pitchHTML(lu)}
+     ${base ? '<p class="mute" style="font-size:.82rem">Nell\'attività di base il mister fa ruotare tutti: chi parte in panchina entra comunque.</p>' : ''}
+     <h3 style="margin-top:12px">${base ? 'Cambi' : 'Panchina'}</h3><div class="benchl">${lu.bench.map(x => `<span class="pill ${x.me ? 'meb' : ''}">${x.r} · ${esc(x.n)}</span>`).join('') || '<span class="mute">—</span>'}</div></div>
+   <div class="card"><h3>Rosa</h3><table class="stack"><tr><th>Ruolo</th><th>Giocatore</th><th class="n">Età</th><th>Nella squadra</th><th></th></tr>
+    ${ros.map(x => `<tr class="${x.me ? 'me' : ''}"><td>${ROLES[x.ruolo].name}</td><td>${esc(x.nome)} ${esc(x.cognome)}</td><td class="n">${x.eta}</td>
+      <td>${starStr(clamp(2.5 + (x.ovr - str) / 2, 0.5, 5))}</td><td class="mute">${inXI(x.id) ? 'titolare' : 'riserva'}</td></tr>`).join('')}</table>
+    <p class="mute" style="font-size:.8rem">Le stelle dicono quanto vale ogni giocatore rispetto al livello della squadra. Il mister sceglie anche in base a fiducia e condizione.</p></div></div>`;
+};
+function pitchHTML(lu) {
+  const f = lu.fmt, lines = f.mod.split('-').map(Number), rows = (f.gk ? [1] : []).concat(lines);
+  const order = { P: 0, D: 1, C: 2, A: 3 };
+  const pl = lu.starters.slice().sort((a, b) => order[a.r] - order[b.r]);
+  let html = '', idx = 0;
+  rows.forEach((n, ri) => {
+    const y = rows.length === 1 ? 50 : 90 - ri * (78 / (rows.length - 1));
+    for (let i = 0; i < n && idx < pl.length; i++, idx++) {
+      const x = (i + 1) / (n + 1) * 100, q = pl[idx];
+      html += `<div class="pp ${q.me ? 'me' : ''}" style="left:${x}%;top:${y}%"><i>${q.r}</i><span>${esc(q.n)}</span></div>`;
+    }
+  });
+  return `<div class="pitch"><div class="pl half"></div><div class="pl circle"></div><div class="pl box b1"></div><div class="pl box b2"></div>${html}</div>`;
+}
+BIND.form = () => {
+  if ($('#fK')) $('#fK').onchange = e => { SEL.fk = e.target.value; SEL.fv = 'prob'; render(); };
+  $('#fV').onchange = e => { SEL.fv = e.target.value; render(); };
 };
 
 VIEWS.squadra = () => {
@@ -361,7 +466,7 @@ function retiredView() {
    <div class="kv"><span>Stagioni giocate</span><span>${h.length}</span><span>Presenze totali</span><span>${tot.pres}</span><span>Gol</span><span>${tot.gol}</span>
    <span>Trofei</span><span>${p.trofei.length}</span><span>Ultima squadra</span><span>${h.length ? esc(h[h.length - 1].club) : '—'}</span></div>
    <div class="card" style="margin-top:16px;background:var(--panel2)"><h3>Il prossimo capitolo</h3>
-   <p class="mute">Dalla V.0.2.0: corso Licenza D, poi collaboratore tecnico, vice, primo allenatore… e i patentini UEFA C, B, A e PRO con i requisiti veri. Più avanti le carriere da dirigente e da presidente.</p></div></div>`;
+   <p class="mute">Dalla V.0.3.0: corso Licenza D, poi collaboratore tecnico, vice, primo allenatore… e i patentini UEFA C, B, A e PRO con i requisiti veri. Più avanti le carriere da dirigente e da presidente.</p></div></div>`;
 }
 
 /* ================= salvataggi su file ================= */
@@ -378,7 +483,7 @@ function exportSave() {
     [['Copia codice', 'pri'], ['Chiudi']]).then(r => { if (r.i === 0) { try { navigator.clipboard.writeText(txt).then(() => toast('Copiato'), () => toast('Copia non riuscita: seleziona il testo a mano')); } catch (e) { } } });
 }
 function loadData(t) {
-  try { const d = JSON.parse(t); if (!d.player || !d.clubs) throw 0; S = d; saveLocal(); bootGame(); toast('Salvataggio caricato'); }
+  try { const d = JSON.parse(t); if (!d.player || !d.clubs) throw 0; S = d; migrate(); saveLocal(); bootGame(); toast('Salvataggio caricato'); }
   catch (e) { toast('Salvataggio non valido'); }
 }
 async function importSave() {

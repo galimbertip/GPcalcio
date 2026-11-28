@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.1.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.2.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -25,7 +25,8 @@ function spread(a, b, n) { if (n <= 1) return [a]; const o = []; for (let i = 0;
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
 /* ---------- date ed età ---------- */
-function weekDate(season, week) { const d = new Date(season, 8, 1); d.setDate(d.getDate() + (week - 1) * 7); return d; }
+function seasonStart(season) { const d = new Date(season, 8, 1); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d; } // lunedì della settimana del 1° settembre
+function weekDate(season, week) { const d = seasonStart(season); d.setDate(d.getDate() + (week - 1) * 7); return d; }
 function curDate() { return weekDate(S.season, S.week); }
 function fmtDate(d) { return d.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }); }
 function ageAt(birth, date) {
@@ -73,7 +74,7 @@ function makeAttrs(targetOvr, role) {
 }
 
 function applyGrowth(d) {
-  const p = S.player, w = ROLES[p.ruolo].w, f = FOCUS[p.train.focus].w;
+  const p = S.player, w = ROLES[p.ruolo].w, f = S.wfocus || {};
   const fw = k => {
     let x = f[k] || 1;
     if (d < 0) x = FISICI.includes(k) ? 3 : (k === 'dec' || k === 'pos' ? 0.2 : 0.7); // col declino calano prima i fisici
@@ -211,39 +212,165 @@ function simRound(comp, wk, pm) {
   }
 }
 
+/* ---------- allenamento: lo decide il mister ---------- */
+function trainLevel() {
+  const p = S.player, c = myClub();
+  if (!c || p.status === 'free' || p.status === 'retired') return null;
+  if (p.status === 'youth') {
+    const y = youthCat(c); if (!y) return 'youthAma';
+    if (y.key === 'pa' || y.key === 'pc') return 'baby';
+    if (y.base) return 'base';
+    return TIERS[c.tier].pro ? 'youthPro' : 'youthAma';
+  }
+  if (c.tier <= 2) return 'pro';
+  if (c.tier === 3) return 'semi';
+  return c.tier === 4 ? 'ama3' : 'ama2';
+}
+function weekPhase(week, level) {
+  if (week > END_WEEK && week <= 48) return 'vacanze';
+  if (week >= 49) return (level === 'baby' || level === 'base') ? 'vacanze' : 'precampionato';
+  if (week === 17 || week === 18) return 'sosta';
+  return 'stagione';
+}
+function matchOfWeek(comp, cid, week) {
+  if (!comp) return null;
+  const r = comp.weeks.indexOf(week); if (r < 0) return null;
+  const pair = comp.rounds[r].find(([h, a]) => h === cid || a === cid); if (!pair) return null;
+  const home = pair[0] === cid;
+  return { opp: home ? pair[1] : pair[0], home, comp: comp.name, senior: comp.kind === 'senior' };
+}
+// programma della settimana (deterministico: si può mostrare anche per le settimane future)
+function weekPlan(week, level, c, comp, seniorComp) {
+  const days = GIORNI.map(() => ({ s: [], m: [] }));
+  if (!level) return { phase: 'solo', label: 'Nessuna squadra: ti alleni da solo', days };
+  const phase = weekPhase(week, level), P = PLANS[level];
+  if (phase === 'vacanze') return { phase, label: 'Vacanze estive', days };
+  if (phase === 'sosta') return { phase, label: 'Sosta natalizia', days };
+  if (phase === 'precampionato') {
+    Object.keys(P.d).forEach((k, i) => days[k].s = ['fis', ['tec', 'tat', 'pos', 'par', 'tir', 'tec'][i % 6]]);
+    if (level === 'pro' || level === 'semi') days[5].s = ['par'];
+    return { phase, label: 'Preparazione precampionato', days };
+  }
+  const st = c.style;
+  Object.entries(P.d).forEach(([k, v]) => {
+    days[k].s = v.map(x => {
+      if (x === 'tir' && week % 2) return 'pos';
+      if (x === 'par' && st === 'fis') return 'fis';
+      if (x === 'par' && st === 'tat') return 'tat';
+      if (x === 'pos' && st === 'tec') return 'tec';
+      return x;
+    });
+  });
+  const m = matchOfWeek(comp, c.id, week);
+  if (m) days[P.md].m.push(m);
+  else if (P.d[P.md - 1]) days[P.md - 1].s = ['par'];          // niente partita: partitella
+  if (seniorComp) { const ms = matchOfWeek(seniorComp, c.id, week); if (ms) days[6].m.push(ms); }
+  return { phase, label: P.name, days };
+}
+function myWeekPlan(week) {
+  const p = S.player, c = myClub(), lvl = trainLevel();
+  if (!lvl) return weekPlan(week, null);
+  const comp = p.status === 'youth' ? S.youth : compOfClub(c.id);
+  const sc = p.status === 'youth' && p.callUp ? compOfClub(c.id) : null;
+  return weekPlan(week, lvl, c, comp, sc);
+}
+function trainingWeek() {
+  const p = S.player, lvl = trainLevel(), plan = myWeekPlan(S.week);
+  const pr = PRESENZA[p.train.pres], im = IMPEGNO[p.train.imp], ex = EXTRA[p.train.extra];
+  const w = {}; let n = 0, load = 0;
+  plan.days.forEach(d => d.s.forEach(k => {
+    const s = SESS[k]; n += pr.a; load += (s.f == null ? 1 : s.f) * pr.a;
+    for (const a in s.w) w[a] = (w[a] || 0) + s.w[a] * pr.a;
+  }));
+  if (p.ruolo === 'P' && lvl && lvl !== 'baby' && lvl !== 'base' && n > 0) { w.rif = (w.rif || 0) + 2 * n; w.pre = (w.pre || 0) + 2 * n; } // preparatore dei portieri
+  const extraN = p.train.extra !== 'none' ? 2 : 0;
+  for (const a in ex.w) w[a] = (w[a] || 0) + ex.w[a] * extraN;
+  const tot = n + extraN, f = {};
+  for (const a in w) f[a] = 1 + w[a] / Math.max(1, tot) * 1.2;
+  return { plan, n, extraN, load: load + extraN, f, pr, im };
+}
+
+/* ---------- rosa e formazione ---------- */
+function effRole(f) { return !f.gk && S.player.ruolo === 'P' ? 'D' : S.player.ruolo; }
+function formatOfTeam(kind) {
+  const c = myClub();
+  if (kind === 'Y') { const y = youthCat(c); if (y && FORMATI[y.key]) return FORMATI[y.key]; }
+  return { n: 11, mod: c.mod, gk: true, min: 90 };
+}
+function slotsOf(f) { const L = f.mod.split('-').map(Number); return { P: f.gk ? 1 : 0, D: L[0], C: L.slice(1, -1).reduce((a, b) => a + b, 0), A: L[L.length - 1] }; }
+function genRoster(kind) {
+  const c = myClub(), f = formatOfTeam(kind), sl = slotsOf(f), age = ageNow();
+  const str = kind === 'Y' ? S.youth.str[c.id] : c.str;
+  const cnt = { P: f.gk ? 2 : 0, D: Math.max(2, sl.D * 2), C: Math.max(2, sl.C * 2), A: Math.max(2, sl.A * 2) };
+  if (f.n === 11) { cnt.P = 3; cnt.D = sl.D + 4; cnt.C = sl.C + 4; cnt.A = sl.A + 3; }
+  cnt[effRole(f)]--;
+  const list = [];
+  for (const r of ['P', 'D', 'C', 'A']) for (let i = 0; i < cnt[r]; i++) {
+    const tit = i < (sl[r] || 1);
+    list.push({ id: 'n' + (++S.npcId), nome: pick(NOMI), cognome: pick(COGNOMI), ruolo: r,
+      eta: kind === 'Y' ? Math.max(5, age + pick([-1, 0, 0, 0, 1])) : rint(18, 34),
+      ovr: Math.round(Math.max(2, str + (tit ? 1 : -3) + gauss() * 2.5) * 10) / 10 });
+  }
+  return { clubId: c.id, kind, season: S.season, list };
+}
+function ensureRosters() {
+  const p = S.player, c = myClub(); if (!c) return;
+  S.rosters = S.rosters || {};
+  const ok = r => r && r.clubId === c.id && r.season === S.season;
+  if (p.status === 'youth' && S.youth && !ok(S.rosters.Y)) S.rosters.Y = genRoster('Y');
+  if ((p.status === 'senior' || p.callUp) && !ok(S.rosters.S)) S.rosters.S = genRoster('S');
+}
+function pickLineup(ros, f, base, noise) {
+  const p = S.player, sl = slotsOf(f);
+  const me = { id: 'me', nome: p.nome, cognome: p.cognome, ruolo: effRole(f), ovr: ovr(), eta: ageNow(), me: true };
+  const all = ros.list.map(x => Object.assign({}, x)).concat(p.injury > 0 ? [] : [me]);
+  const nz = noise == null ? 1.5 : noise;
+  all.forEach(x => x._s = base ? R() : x.ovr + (x.me ? (p.fid - 50) / 7 + Math.min(0, (p.cond - 85) / 10) : 0) + gauss() * nz);
+  const starters = [], used = new Set();
+  for (const r of ['P', 'D', 'C', 'A']) all.filter(x => x.ruolo === r).sort((a, b) => b._s - a._s).slice(0, sl[r]).forEach(x => { starters.push(x); used.add(x); });
+  all.filter(x => !used.has(x)).sort((a, b) => b._s - a._s).slice(0, f.n - starters.length).forEach(x => { starters.push(x); used.add(x); });
+  const bench = all.filter(x => !used.has(x)).sort((a, b) => b._s - a._s).slice(0, base ? 99 : (f.n >= 11 ? 9 : f.n));
+  const slim = x => ({ id: x.id, n: x.cognome, r: x.ruolo, me: !!x.me });
+  return { starters: starters.map(slim), bench: bench.map(slim), fmt: f };
+}
+
 /* ---------- partita del giocatore ---------- */
 function planPlayerMatch() {
   const p = S.player, c = myClub(); if (!c || p.status === 'retired' || p.status === 'free') return null;
+  ensureRosters();
   const o = ovr(), wk = S.week;
   const sc = compOfClub(c.id), seniorToday = sc && sc.weeks.includes(wk);
   const youthToday = S.youth && S.youth.weeks.includes(wk);
-  let comp = null, senior = false;
+  let comp = null, senior = false, lu = null;
   if (p.status === 'senior' && seniorToday) { comp = sc; senior = true; }
   else if (p.status === 'youth') {
-    if (p.callUp && seniorToday && R() < sig((o - c.str + 1) / 3) * 0.8) { comp = sc; senior = true; }
-    else if (youthToday) comp = S.youth;
+    if (p.callUp && seniorToday && p.injury === 0) {
+      const t = pickLineup(S.rosters.S, formatOfTeam('S'), false);
+      if ((t.starters.some(x => x.me) || t.bench.some(x => x.me)) && R() < 0.75) { comp = sc; senior = true; lu = t; }
+    }
+    if (!comp && youthToday) comp = S.youth;
   }
   if (!comp) return null;
-  const ts = teamStr(comp, c.id);
+  const kind = senior ? 'S' : 'Y', f = formatOfTeam(kind), base = comp.kind === 'youth' && comp.base;
+  lu = lu || pickLineup(S.rosters[kind], f, base);
+  const isStart = lu.starters.some(x => x.me), isBench = lu.bench.some(x => x.me);
   let played = false, starter = false, mins = 0, why = '';
   if (p.injury > 0) why = 'infortunato';
-  else if (comp.kind === 'youth' && comp.base) { played = true; starter = R() < 0.6; mins = starter ? rint(35, 60) : rint(15, 30); }
-  else {
-    const pr = sig((o - ts + 2) / 3) * (0.75 + p.cond / 400);
-    if (senior && p.status === 'youth') { played = true; starter = R() < 0.4; mins = starter ? 90 : rint(10, 30); }
-    else if (R() < pr) { played = true; starter = true; mins = R() < 0.8 ? 90 : rint(60, 85); }
-    else if (R() < pr * 0.9) { played = true; mins = rint(10, 35); }
-    else why = R() < 0.5 ? 'in panchina' : 'non convocato';
-  }
-  const boost = played ? (o - ts) * (mins / 90) * 0.12 : 0;
-  return { compId: comp.id, clubId: c.id, senior, played, starter, mins, boost, why, ts };
+  else if (isStart) { played = true; starter = true; mins = base || R() < 0.8 ? f.min : Math.round(f.min * rnd(0.6, 0.95)); }
+  else if (isBench && (base || R() < 0.55)) { played = true; mins = Math.max(5, Math.round(f.min * rnd(0.15, 0.45))); }
+  else why = isBench ? 'in panchina' : 'non convocato';
+  const ts = teamStr(comp, c.id), frac = mins / f.min;
+  const boost = played ? (o - ts) * frac * 0.12 : 0;
+  S.lastLineup = { kind, fmt: f, comp: comp.name, season: S.season, week: wk, starters: lu.starters, bench: lu.bench, played, starter, why };
+  return { compId: comp.id, clubId: c.id, senior, played, starter, mins, frac, boost, why, ts };
 }
 function processPlayerMatch(pm) {
   const p = S.player, r = pm.result, comp = compById(pm.compId);
   const rec = { season: S.season, week: S.week, comp: r.comp, opp: S.clubs[r.opp].name, home: r.home, gf: r.gf, ga: r.ga,
     played: pm.played, mins: pm.mins, senior: pm.senior, g: 0, a: 0, voto: null, why: pm.why };
+  if (S.lastLineup) S.lastLineup.res = { opp: rec.opp, home: r.home, gf: r.gf, ga: r.ga };
   if (pm.played) {
-    const role = ROLES[p.ruolo], o = ovr(), share = pm.mins / 90;
+    const role = ROLES[p.ruolo], o = ovr(), share = pm.frac;
     const gq = (0.6 + p.attrs.tir / 25) * clamp(o / Math.max(pm.ts, 1), 0.6, 1.25) * (comp.kind === 'youth' ? 0.8 : 1);
     for (let i = 0; i < r.gf; i++) {
       const x = R();
@@ -259,6 +386,7 @@ function processPlayerMatch(pm) {
     const cs = S.clubStats[pm.clubId] || (S.clubStats[pm.clubId] = { pres: 0, gol: 0, stagioni: [] });
     cs.pres++; cs.gol += rec.g;
     p.rep = clamp(p.rep + (rec.voto - 6.3) * 0.02 * (pm.senior ? (10 - S.clubs[pm.clubId].tier) / 3 : 0.3), 0, 100);
+    p.fid = clamp(p.fid + (rec.voto - 6.2) * 1.5, 0, 100);
   }
   if (!pm.senior || p.status === 'senior') S.ss.team++;
   S.myRes.push(rec);
@@ -271,24 +399,25 @@ function inSeason() { return S.week >= 2 && S.week <= 39; }
 
 function weekly(pm) {
   const p = S.player, age = ageFloat(), c = myClub();
+  const tw = trainingWeek(); S.wfocus = tw.f;
   const fac = c ? TIERS[c.tier].fac : 0.08;
-  const trainQ = 0.55 + fac * 0.75;
-  const it = INTENSITA[p.train.int];
+  const volF = clamp(0.72 + 0.06 * tw.n * tw.im.g + 0.05 * tw.extraN, 0.6, 1.3);
+  const trainQ = (0.55 + fac * 0.75) * volF * Math.sqrt(tw.im.g);
   const playQ = !inSeason() ? 0.95 : (pm && pm.played ? 1.15 : (p.status === 'free' ? 0.75 : 0.85));
   const mor = 0.8 + p.morale / 250;
   const target = p.pa * interp(AGE_CURVE, age);
   const cur = ovr();
   let d;
-  if (target > cur) d = (target - cur) * 0.021 * trainQ * it.g * playQ * mor;
-  else d = (target - cur) * 0.028;
+  if (target > cur) d = (target - cur) * 0.019 * trainQ * playQ * mor;
+  else d = (target - cur) * 0.028 / Math.sqrt(tw.im.g);
   d += gauss() * 0.035;
   if (p.injury > 0) d = Math.min(d, 0) - 0.015;
   applyGrowth(d);
-  if (age >= 10 && age <= 22) { S.env.sum += trainQ * playQ * it.g * mor; S.env.n++; }
+  if (age >= 10 && age <= 22) { S.env.sum += trainQ * playQ * mor; S.env.n++; }
 
   // condizione e morale
   if (pm && pm.played) p.cond = clamp(p.cond - pm.mins / 9, 40, 100);
-  p.cond = clamp(p.cond + (p.train.int === 'leg' ? 14 : p.train.int === 'int' ? 7 : 10), 30, 100);
+  p.cond = clamp(p.cond + 16 + tw.im.c - tw.load * 1.1 * tw.im.g, 30, 100);
   if (pm) {
     if (pm.played) p.morale += pm.starter ? 2.5 : 1;
     else if (age >= 13 && pm.why !== 'infortunato') p.morale -= 2.5;
@@ -297,12 +426,20 @@ function weekly(pm) {
   if (p.status === 'free' && inSeason()) { p.morale -= 1.5; S.freeWeeks++; }
   p.morale = clamp(p.morale + (65 - p.morale) * 0.03, 5, 100);
 
+  // fiducia del mister
+  if (c && tw.n > 0) {
+    const old = p.fid;
+    p.fid = clamp(p.fid + tw.pr.fid + tw.im.fid + (50 - p.fid) * 0.015, 0, 100);
+    if (old >= 25 && p.fid < 25) addMsg('Mister ' + c.coach, 'Così non va', 'Il mister ti ha preso da parte: "Agli allenamenti ti vedo poco e senza voglia. Se continui così, in campo non ci vai."');
+    if (old < 80 && p.fid >= 80) addMsg('Mister ' + c.coach, 'Il mister crede in te', '"Ti stai impegnando come pochi. Continua così e lo spazio te lo guadagni."');
+  }
+
   // infortuni
   if (p.injury > 0) {
     p.injury--;
     if (p.injury === 0) addMsg('Staff medico', 'Recupero completato', 'Sei di nuovo a disposizione dopo: ' + p.injuryName + '.');
   } else {
-    const risk = (0.0035 * it.inj + (pm && pm.played ? 0.011 * pm.mins / 90 : 0)) * (age > 31 ? 1.5 : age < 12 ? 0.4 : 1) * (1.3 - p.cond / 330);
+    const risk = (0.0025 * tw.im.inj * (0.5 + tw.load * 0.08) + (pm && pm.played ? 0.011 * pm.frac : 0)) * (age > 31 ? 1.5 : age < 12 ? 0.4 : 1) * (1.3 - p.cond / 330);
     if (R() < risk) injure();
   }
   // stipendio
@@ -428,7 +565,7 @@ function declineOffer(msgId) {
 function moveTo(cid, status, contract) {
   const p = S.player, old = myClub(), x = club(cid);
   closeClubSpell();
-  p.clubId = cid; p.status = status; p.callUp = false;
+  p.clubId = cid; p.status = status; p.callUp = false; p.fid = clamp(50 + p.rep / 5, 0, 80); S.rosters = {};
   p.contract = contract ? { years: contract.years, salary: contract.salary } : null;
   S.freeWeeks = 0;
   S.spell = { clubId: cid, from: seasonLabel(S.season) };
@@ -565,7 +702,7 @@ function newSeason() {
   buildSeniorComps();
   buildYouthComp();
   S.ss = { pres: 0, presPS: 0, min: 0, gol: 0, ass: 0, voti: [], team: 0 };
-  S.myRes = [];
+  S.myRes = []; S.rosters = {}; S.lastLineup = null;
   if (p.status === 'youth') {
     p.callUp = false; checkCallUp();
     const yc = youthCat(myClub());
@@ -586,7 +723,7 @@ function retire(reason) {
   }
   p.status = 'retired'; p.retired = { age: ageNow(), season: seasonLabel(S.season), reason };
   S.msgs.forEach(m => { if (m.state === 'open') m.state = 'expired'; });
-  addMsg('GPverse', 'Fine della carriera da calciatore', `Ti sei ritirato a ${ageNow()} anni. La tua storia nel calcio però non è finita: dalla V.0.2.0 potrai continuare come allenatore, partendo dalla gavetta.`);
+  addMsg('GPverse', 'Fine della carriera da calciatore', `Ti sei ritirato a ${ageNow()} anni. La tua storia nel calcio però non è finita: dalla V.0.3.0 potrai continuare come allenatore, partendo dalla gavetta.`);
 }
 
 /* ---------- partita: creazione e avanzamento ---------- */
@@ -609,8 +746,9 @@ function newGame(cfg) {
     citta: city[0], geo: city[1], lon: LON[city[0]] || 12, piede: cfg.piede, altezza: cfg.altezza, ruolo: cfg.ruolo, numero: cfg.numero, modo: 'calciatore',
     attrs: makeAttrs(clamp(start, 4, 95), cfg.ruolo), pa, pa0: pa, startAge: A, destino: cfg.destino,
     morale: 70, cond: 100, injury: 0, injuryName: '', rep: 0, money: 0, trofei: [],
-    clubId: null, status: 'free', contract: null, callUp: false, train: { int: 'norm', focus: 'gen' },
+    clubId: null, status: 'free', contract: null, callUp: false, train: { pres: 'sempre', imp: 'norm', extra: 'none' }, fid: 50,
   };
+  migrate();
   buildSeniorComps();
   return S;
 }
@@ -667,8 +805,21 @@ function scoutPotential() {
 }
 
 /* ---------- salvataggi ---------- */
+function migrate() {
+  const p = S.player;
+  if (!p.train || !p.train.pres) p.train = { pres: 'sempre', imp: 'norm', extra: 'none' };
+  if (p.fid == null) p.fid = 50;
+  if (!S.rosters) S.rosters = {};
+  if (!S.npcId) S.npcId = 0;
+  S.clubs.forEach(c => {
+    if (!c.style) c.style = ['tec', 'fis', 'tat'][c.id % 3];
+    if (!c.coach) c.coach = pick(NOMI) + ' ' + pick(COGNOMI);
+    if (!c.mod) c.mod = MODULI[(c.id * 7) % MODULI.length];
+  });
+  S.v = GAME.version;
+}
 function saveLocal() { try { localStorage.setItem(GAME.saveKey, JSON.stringify(S)); } catch (e) { } }
-function loadLocal() { try { const t = localStorage.getItem(GAME.saveKey); if (t) { S = JSON.parse(t); return true; } } catch (e) { } return false; }
+function loadLocal() { try { const t = localStorage.getItem(GAME.saveKey); if (t) { S = JSON.parse(t); migrate(); return true; } } catch (e) { } return false; }
 function hasLocal() { try { return !!localStorage.getItem(GAME.saveKey); } catch (e) { return false; } }
 
 if (typeof module !== 'undefined') module.exports = { get S() { return S; }, newGame, advanceWeek, startingClubs, joinStartingClub, ovr, ageNow, acceptOffer, declineOffer, retire, openOffers, sortedTable };

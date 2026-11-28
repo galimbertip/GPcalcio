@@ -136,3 +136,46 @@ const LON = {'Roma':12.5,'Milano':9.2,'Napoli':14.3,'Torino':7.7,'Palermo':13.4,
 function cityDist(a, b) { // a,b: {geo, lon}
   return Math.hypot(a.geo - b.geo, (a.lon - b.lon) * 7.5);
 }
+
+/* ---------- V.0.2.0: allenamento deciso dal mister ---------- */
+// tipi di seduta: peso sugli attributi
+const SESS = {
+  gio: { n: 'Giochi di abilità', s: 'Giochi', w: { tec: 2, dri: 2, vel: 1 } },
+  tec: { n: 'Tecnica', s: 'Tecnica', w: { tec: 2, pas: 2, dri: 1.5 } },
+  tir: { n: 'Tiro in porta', s: 'Tiro', w: { tir: 3, tec: 1 } },
+  fis: { n: 'Preparazione atletica', s: 'Atletica', w: { vel: 2, res: 2.5, for: 2 }, f: 1.4 },
+  tat: { n: 'Tattica', s: 'Tattica', w: { pos: 2.5, dec: 2, mar: 1 } },
+  dif: { n: 'Fase difensiva', s: 'Difesa', w: { mar: 2.5, con: 2.5, pos: 1 } },
+  pos: { n: 'Possesso palla', s: 'Possesso', w: { pas: 2.5, dec: 1.5, tec: 1 } },
+  par: { n: 'Partitella', s: 'Partitella', w: { dec: 1, tec: 1, pas: 1, res: 1 } },
+  rif: { n: 'Rifinitura e palle inattive', s: 'Rifinitura', w: { pos: 1, dec: 1 }, f: 0.5 },
+  rec: { n: 'Defaticante', s: 'Recupero', w: {}, f: 0.2 },
+};
+const GIORNI = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
+// settimana tipo per livello (indice giorno 0 = lunedì); md = giorno partita
+const PLANS = {
+  baby:     { name: 'Scuola calcio',                 md: 5, d: { 1: ['gio'], 3: ['gio', 'par'] } },
+  base:     { name: 'Attività di base',              md: 5, d: { 0: ['tec'], 2: ['gio', 'tir'], 4: ['tec', 'par'] } },
+  youthAma: { name: 'Settore giovanile dilettanti',  md: 5, d: { 0: ['fis', 'tec'], 2: ['tat', 'tir'], 4: ['pos', 'par'] } },
+  youthPro: { name: 'Settore giovanile professionistico', md: 5, d: { 0: ['rec'], 1: ['tec', 'fis'], 2: ['tat'], 3: ['tir', 'dif'], 4: ['rif'] } },
+  ama2:     { name: 'Dilettanti (due sere)',         md: 6, d: { 1: ['fis', 'par'], 3: ['tat', 'tir'] } },
+  ama3:     { name: 'Dilettanti (tre sere)',         md: 6, d: { 0: ['fis'], 2: ['tat', 'tec'], 4: ['tir', 'par'] } },
+  semi:     { name: 'Semiprofessionisti',            md: 6, d: { 0: ['rec'], 1: ['fis', 'tec'], 2: ['tat'], 3: ['tir', 'dif'], 4: ['rif'] } },
+  pro:      { name: 'Professionisti',                md: 6, d: { 0: ['rec'], 1: ['fis', 'tec'], 2: ['tat', 'dif'], 3: ['pos', 'tir'], 4: ['tat'], 5: ['rif'] } },
+};
+const STILI = { tec: 'Tecnico', fis: 'Atletico', tat: 'Tattico' };
+// scelte del giocatore
+const PRESENZA = { sempre: { n: 'A tutti gli allenamenti', a: 1, fid: 0.6 }, spesso: { n: 'Ogni tanto salto', a: 0.7, fid: -1.2 }, raro: { n: 'Ci vado poco', a: 0.35, fid: -3 } };
+const IMPEGNO = { min: { n: 'Il minimo', g: 0.8, inj: 0.7, fid: -0.8, c: 3 }, norm: { n: 'Normale', g: 1, inj: 1, fid: 0.1, c: 0 }, max: { n: 'Al massimo', g: 1.2, inj: 1.35, fid: 0.6, c: -3 } };
+const EXTRA = {
+  none: { n: 'Nessuno', w: {} },
+  tec:  { n: 'Palleggio e tecnica al parchetto', w: { tec: 2.5, dri: 2, pas: 1 } },
+  tir:  { n: 'Tiri contro il muro', w: { tir: 3, tec: 1 } },
+  fis:  { n: 'Corsa e palestra', w: { vel: 2, res: 2.5, for: 2 } },
+  men:  { n: 'Video e studio tattico', w: { pos: 2, dec: 2.5 } },
+  gk:   { n: 'Lavoro da portiere con un amico', w: { rif: 3, pre: 3 } },
+};
+// formato di gioco per categoria (FIGC: Piccoli Amici 3c3, Primi Calci 5c5, Pulcini 7c7, Esordienti 9c9)
+const FORMATI = { pa: { n: 3, mod: '1-1-1', gk: false, min: 45 }, pc: { n: 5, mod: '2-1-1', gk: true, min: 50 },
+  pu: { n: 7, mod: '2-3-1', gk: true, min: 60 }, es: { n: 9, mod: '3-3-2', gk: true, min: 70 } };
+const MODULI = ['4-4-2', '4-3-3', '3-5-2', '4-2-3-1', '4-3-1-2'];
