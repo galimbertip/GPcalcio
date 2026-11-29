@@ -504,6 +504,7 @@ VIEWS.squadra = () => {
     ${S.youth ? `<span>La tua squadra</span><span>${esc(S.youth.name)}</span>` : ''}
     ${cs ? `<span>Con questa maglia</span><span>${cs.pres} presenze, ${cs.gol} gol</span>` : ''}</div></div>
     ${rosaCards()}
+    ${S.friendAt && S.friendAt.clubId !== c.id && club(S.friendAt.clubId) ? `<div class="card"><h3>Amici in altre squadre</h3><p style="margin:0">🤝 <b>${esc(S.friendAt.name)}</b> gioca nel ${esc(club(S.friendAt.clubId).name)} (${esc(club(S.friendAt.clubId).city)}) · ${(youthCat(club(S.friendAt.clubId)) || { name: 'prima squadra' }).name}, società di ${TIERS[club(S.friendAt.clubId).tier].name}.</p></div>` : ''}
     <div class="card"><h3>Calendario e risultati</h3>${resTable(S.myRes.slice().reverse())}</div></div>`;
 };
 function rosaCards() {

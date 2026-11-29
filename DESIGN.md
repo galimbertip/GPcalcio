@@ -152,6 +152,11 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
 - Se accetti: un mese nella nuova posizione, poi il mister confronta i voti (nuova posizione e partite precedenti), dice dove secondo lui rendi di più e scegli tu dove restare. Andare contro il suo parere costa un po' di fiducia.
 - La prova si interrompe se cambi squadra o se cambi a mano la posizione preferita. Al massimo due proposte in carriera.
 
+## V.0.5.7 — imprevisti con nomi e luoghi veri (fatto)
+- L'amico che cambia squadra: si sa dove va (club e città), in che categoria giocherà la prossima stagione, in che serie è la prima squadra e se è un settore giovanile più forte, simile o più debole del tuo. In Squadra compare "Amici in altre squadre".
+- Camp estivo: organizzato dal settore giovanile di un club professionistico vicino (nome, serie, città). Se vai forte, a volte quel club ti offre un posto.
+- Allo stadio: la partita vera di Serie A (squadra di casa più vicina a te).
+
 ## Roadmap
 - **V.0.6.0 — Presidente.** Bilancio, stadio, tifosi, nomine di DS e allenatore. Offerte più probabili dove eri un idolo.
 - **V.0.7.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.

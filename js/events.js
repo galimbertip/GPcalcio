@@ -39,6 +39,10 @@ function evAddMate(o) {
   r.list.push(x); return x;
 }
 const RUOLO = r => ROLES[r].name.toLowerCase();
+function nearPro(maxTier) { const p = S.player; return S.clubs.filter(x => x.tier <= (maxTier == null ? 2 : maxTier)).sort((a, b) => cityDist(a, p) - cityDist(b, p)); }
+function catNextSeason(x) { const s = S.season; if (S.week > END_WEEK) S.season = s + 1; const y = youthCat(x); S.season = s; return y; }
+function aCity(c) { return (/^[AEIOUÈ]/i.test(c) ? 'ad ' : 'a ') + c; }
+function clubTxt(x) { return `${x.name} (${TIERS[x.tier].name}, ${x.city})`; }
 const OUTW = { inj: 'sei infortunato', squal: 'sei squalificato', bench: 'il mister ti ha lasciato fuori' };
 
 /* Elenco delle situazioni.
@@ -101,9 +105,13 @@ const EVENTS = [
     b: 'Durante la partita tuo padre ha urlato contro l\'arbitro e il mister. Ti sei vergognato.', def: 1,
     o: [['Ne parlo con lui a casa', { morale: 4, flag: 'papaOk' }, 'Ha capito: d\'ora in poi starà più tranquillo.'],
         ['Lascio perdere', { morale: -3, fid: -2, sp: -1 }, 'Il mister ha chiesto alla società di parlare con i genitori.']] },
-  { k: 'camp', fit: 1, from: 'Scuola calcio estiva', when: c => c.age >= 7 && c.age <= 17 && c.summer, t: 'Camp estivo',
-    b: 'Un camp di una settimana con tecnici di un club professionistico. Costa 250 €.', def: 1,
-    o: [['Mi iscrivo', { money: -250, attr: { tec: 0.3, pas: 0.2 }, rep: 1 }, 'Una settimana intensa: hai imparato parecchio.'],
+  { k: 'camp', fit: 1, from: (c, d) => 'Settore giovanile — ' + d.name, when: c => c.age >= 7 && c.age <= 17 && c.summer,
+    prep: () => { const l = nearPro(1).slice(0, 4); const x = l.length ? pick(l) : null; return x ? { id: x.id, name: x.name } : null; },
+    t: (c, d) => 'Camp estivo ' + d.name,
+    b: (c, d) => { const x = club(d.id); return `Il settore giovanile del ${clubTxt(x)} organizza un camp di una settimana ${aCity(x.city)}, con i suoi allenatori. Costa 250 €. Gli osservatori del club passano spesso a vedere.`; }, def: 1,
+    o: [['Mi iscrivo', (c, m) => { const x = club(m.data.id), af = ageFloat();
+          if (S.player.status === 'youth' && ovr() > youthStrAt(x, af) - 2 && R() < 0.3) evLater(1, 'campOfferta', { id: x.id });
+          return { money: -250, attr: { tec: 0.3, pas: 0.2 }, rep: 1, _r: 'Una settimana intensa con i tecnici del ' + x.name + ': hai imparato parecchio.' }; }, ''],
         ['Resto in vacanza', { morale: 3, cond: 6 }, 'Riposo e mare.']] },
   { k: 'finestra', once: 1, from: 'Il vicino di casa', when: c => c.age >= 6 && c.age <= 12, t: 'Pallonata nella finestra',
     b: 'Giocando in cortile hai preso in pieno la finestra del vicino. Vetro rotto.', def: 1,
@@ -125,8 +133,10 @@ const EVENTS = [
     b: 'Piove a dirotto, ma il mister conferma l\'allenamento. Metà squadra ha già detto che non viene.', def: 0,
     o: [['Ci vado', { fid: 4, sp: 1, cond: -4, attr: { det: 0.2 } }, 'Eravate in sei, fango ovunque. Il mister non lo dimentica.'],
         ['Resto a casa', { fid: -2 }, 'Come metà squadra.']] },
-  { k: 'stadio', once: 2, from: 'Papà', when: c => c.age >= 6 && c.age <= 16 && c.inSeason, t: 'Allo stadio',
-    b: 'Papà ha preso i biglietti per una partita di Serie A. Si parte domenica presto.', def: 0,
+  { k: 'stadio', once: 2, from: 'Papà', when: c => c.age >= 6 && c.age <= 16 && c.inSeason,
+    prep: () => { const h = nearPro(0)[0]; if (!h) return null; const a = pick(S.clubs.filter(x => x.tier === 0 && x.id !== h.id)); return { h: h.name, a: a.name, city: h.city }; },
+    t: (c, d) => 'Allo stadio: ' + d.h + ' – ' + d.a,
+    b: (c, d) => `Papà ha preso i biglietti per ${d.h} – ${d.a}, Serie A, ${aCity(d.city)}. Si parte domenica presto.`, def: 0,
     o: [['Che bello, andiamo!', { morale: 7, attr: { dec: 0.1 } }, 'Hai guardato come si muovono i campioni senza palla.'],
         ['Preferisco giocare al parchetto', { morale: 2, attr: { tec: 0.1 } }, 'Tutto il pomeriggio a palleggiare.']] },
   { k: 'porta', once: 2, fit: 2, from: c => 'Mister ' + c.coach, when: c => c.age >= 6 && c.age <= 12 && c.hasClub && c.inSeason && c.matchSoon && c.role !== 'P',
@@ -146,7 +156,11 @@ const EVENTS = [
       const x = shuffle(S.clubs.filter(z => z.id !== me.id && cityDist(z, p) < (c.age >= 14 ? 20 : 9) && youthStrAt(z, af) > cur - 2 && youthStrAt(z, af) < cur + 8))[0];
       return x ? { id: a.id, name: mateName(a), club: x.id, cname: x.name } : null; },
     t: (c, d) => d.name + ' cambia squadra',
-    b: (c, d) => `${d.name}, il tuo compagno con cui vai più d'accordo, il prossimo anno giocherà nel ${d.cname} (${TIERS[club(d.club).tier].name}). Ti chiede di andare con lui.`, def: 1,
+    b: (c, d) => { const x = club(d.club), y = catNextSeason(x), me = myClub(), cmp = youthStrAt(x, ageFloat()) - youthStrAt(me, ageFloat());
+      return `${d.name}, il tuo compagno con cui vai più d'accordo, il prossimo anno giocherà nel ${x.name}, ${aCity(x.city)}: ` +
+        `${y ? y.name + ' (' + y.u + ')' : 'settore giovanile'}, società con la prima squadra in ${TIERS[x.tier].name}. ` +
+        (cmp > 3 ? 'È un settore giovanile più forte del vostro. ' : cmp < -3 ? 'È un settore giovanile meno forte del vostro, ma lì giocherebbe sempre. ' : 'Più o meno del vostro livello. ') +
+        'Ti chiede di andare con lui.'; }, def: 1,
     o: [['Chiedo se c\'è posto anche per me', (c, m) => { amicoLeaves(m.data); evLater(rint(1, 2), 'amicoEsito', m.data); if (R() < 0.6) evLater(1, 'societa', m.data); return { morale: 1 }; }, 'Il tuo amico parlerà con i suoi nuovi dirigenti.'],
         ['Resto nella mia squadra', (c, m) => { amicoLeaves(m.data); return { morale: -3, fid: 2, sp: 1 }; }, 'Vi vedrete da avversari.'],
         ['Provo a convincerlo a restare', (c, m) => R() < 0.35 ? { sp: 4, morale: 4, _r: m.data.name + ' ci ha ripensato: resta con voi!' } : (amicoLeaves(m.data), { morale: -3, _r: m.data.name + ' ha deciso: va al ' + m.data.cname + '.' }), '']] },
@@ -274,6 +288,7 @@ function evLaterRun() {
   S.later = (S.later || []).filter(x => x.at > now);
   for (const x of due) {
     if (x.k === 'amicoEsito') amicoEsito(x.d);
+    else if (x.k === 'campOfferta') { const z = club(x.d.id); if (z && S.player.status === 'youth' && S.player.clubId !== z.id) addMsg('Settore giovanile — ' + z.name, 'Ti abbiamo notato al camp', `I tecnici del ${clubTxt(z)} ti hanno visto al camp estivo e ti offrono un posto nel loro settore giovanile.`, { type: 'offer', state: 'open', offer: { clubId: z.id, kind: 'youth' }, exp: Math.min(52, S.week + 3) }); }
     else if (x.k === 'latoEsito') { if (S.player.latoTrial && S.player.latoTrial.lato === x.d.lato) spawnEvent(EVENTS.find(e => e.k === 'latoEsito'), x.d); }
     else if (x.k === 'ruoloEsito') { if (S.player.trial && S.player.trial.role === x.d.role) spawnEvent(EVENTS.find(e => e.k === 'ruoloEsito'), x.d); }
     else if (x.k === 'societa') { if (myClub() && S.player.status === 'youth') spawnEvent(EVENTS.find(e => e.k === 'societa'), x.d); }
@@ -285,7 +300,7 @@ function amicoEsito(d) {
   if (R() < clamp(0.4 + gap * 0.07 + (perf() - 6.3) * 0.3, 0.05, 0.9))
     addMsg('Settore giovanile — ' + x.name, 'C\'è posto anche per te', `${d.name} ci ha parlato di te e i nostri tecnici ti hanno visto giocare: se vuoi, nella prossima stagione c'è un posto per te nel ${x.name}.`,
       { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'youth' }, exp: Math.min(52, S.week + 4) });
-  else addMsg(d.name, 'Niente da fare', `Ho chiesto ai dirigenti del ${x.name}, ma per la nostra annata la rosa è già al completo. Mi dispiace! Ci vediamo da avversari.`);
+  else addMsg(d.name, 'Niente da fare', `Ho chiesto ai dirigenti del ${x.name}, ma per la nostra annata la rosa è già al completo. Mi dispiace! Ci vediamo da avversari${catNextSeason(x) && catNextSeason(x).key === (youthCat(me) || {}).key ? ' in campionato' : ''}.`);
 }
 
 function evCtx() {
