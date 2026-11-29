@@ -114,6 +114,13 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
 - **Tornei di fine stagione (fino ai Giovanissimi):** a fine campionato la squadra gioca un torneo a 4 squadre, con 3 partite nelle settimane 37–39, spesso contro società più forti. Ci sono la classifica in Competizione e il resoconto finale. Chi gioca bene può ricevere un'offerta dagli osservatori presenti.
 - **Provini (6–15 anni):** tra fine stagione e agosto le società più forti invitano ai provini (massimo due a stagione, più probabili se giochi bene). Se vai, l'esito dipende dal tuo livello rispetto ai loro ragazzi e dalla condizione; se lo superi arriva l'offerta.
 
+## V.0.5.2 — coerenza con gli infortuni (fatto)
+- Da infortunato il programma mostra "Infortunato · fisioterapia" al posto delle sedute e le partite come "non disponibile". Restano possibili solo le attività leggere (piscina, video, fisio, yoga, compiti). L'indice di lavoro non viene penalizzato.
+- Le settimane di infortunio non cambiano il programma abituale.
+- Da infortunato o squalificato non arrivano più gli imprevisti che presuppongono di allenarsi o giocare (rappresentativa, camp, provini, serata prima della partita, lite in allenamento, provocazioni pre-partita…).
+- Nuovo imprevisto "Recupero: che tempi ti dai?": forzare i tempi (rientri prima, ma con il rischio di una ricaduta), rispettare i medici, pagare un fisioterapista privato.
+- Gli inviti ai provini non arrivano a chi è infortunato. Chi è fermo da molte settimane riceve meno offerte. La serie "troppa panchina" non conta le partite saltate per infortunio o squalifica.
+
 ## Roadmap
 - **V.0.6.0 — Presidente.** Bilancio, stadio, tifosi, nomine di DS e allenatore. Offerte più probabili dove eri un idolo.
 - **V.0.7.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.

@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.5.1', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.5.2', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -327,21 +327,26 @@ function persList() { return Object.keys(PERS).filter(persAvailable); }
 function dayChoices(week) {
   const p = S.player, plan = myWeekPlan(week), ov = (p.cal && p.cal[calKey(S.season, week)]) || {};
   const off = plan.phase === 'vacanze' || plan.phase === 'sosta', tm = (off ? p.tmplOff : p.tmpl) || {};
+  // da infortunato niente squadra né partite: solo recupero e attività leggere
+  const inj = injuredIn(week), lite = v => !inj || LIGHT_PERS.includes(v) ? v : 'riposo';
   const days = plan.days.map((d, i) => {
     const o = ov[i] || {}, t = tm[i] || {};
     const slots = [0, 1].map(k => {
       const key = 's' + k;
-      if (d.m[k]) return { kind: 'match', m: d.m[k], v: o[key] || 'match' };
-      if (d.m.length && k === 1 && !d.s.length) return { kind: 'free', v: o[key] || 'riposo', post: true };
+      if (d.m[k]) return { kind: 'match', m: d.m[k], v: inj ? 'inj' : o[key] || 'match' };
+      if (d.m.length && k === 1 && !d.s.length) return { kind: 'free', v: lite(o[key] || 'riposo'), post: true };
       const sess = d.s[k];
-      if (sess) return { kind: 'team', sess, v: o[key] || 'team' };
-      return { kind: 'free', v: o[key] || t[key] || 'riposo' };
+      if (sess) return inj ? { kind: 'inj', sess, v: 'inj' } : { kind: 'team', sess, v: o[key] || 'team' };
+      return { kind: 'free', v: lite(o[key] || t[key] || 'riposo') };
     });
-    const x = o.x || (d.m.length ? 'riposo' : t.x) || 'riposo';
-    return { slots, x, sched: d.s, match: d.m, edited: !!ov[i] };
+    const x = lite(o.x || (d.m.length ? 'riposo' : t.x) || 'riposo');
+    return { slots, x, sched: d.s, match: d.m, edited: !!ov[i], inj };
   });
-  return { plan, days, off };
+  return { plan, days, off, inj };
 }
+const LIGHT_PERS = ['riposo', 'video', 'piscina', 'yoga', 'fisio', 'analisi', 'compiti'];
+// la settimana "week" cade durante l'infortunio? (p.injury = settimane che restano, scala a fine settimana)
+function injuredIn(week) { const p = S.player, k = week - S.week; return p.injury > 0 && k >= 0 && p.injury >= Math.max(k, 1); }
 function setDayChoice(week, day, field, val) {
   const p = S.player; p.cal = p.cal || {};
   const k = calKey(S.season, week), o = p.cal[k] || (p.cal[k] = {});
@@ -355,6 +360,7 @@ function setDayChoice(week, day, field, val) {
    C'è un programma per la stagione e uno per vacanze e sosta. */
 function carryTemplate(week) {
   const p = S.player, dc = dayChoices(week), key = dc.off ? 'tmplOff' : 'tmpl';
+  if (dc.inj) return;                                           // settimana da infortunato: non cambia le tue abitudini
   const t = Object.assign({}, p[key] || {});
   dc.days.forEach((d, i) => {
     const o = Object.assign({}, t[i] || {});
@@ -397,6 +403,7 @@ function trainingWeek(week) {
   dc.days.forEach(d => {
     let dl = 0;
     d.slots.forEach(s => {
+      if (s.kind === 'inj' || (s.kind === 'match' && s.v === 'inj')) { rec += 0.5; return; }   // fisioterapia con lo staff
       if (s.kind === 'match') { if (s.v === 'nomatch') skipMatch = true; else dl += 1.6; return; }
       if (s.kind === 'team') { sched++; if (s.v === 'team') dl += addSess(s.sess); else { skipped++; if (PERS[s.v]) dl += addPers(s.v); } return; }
       dl += addPers(s.v);
@@ -407,8 +414,8 @@ function trainingWeek(week) {
   if (p.ruolo === 'P' && lvl && lvl !== 'baby' && lvl !== 'base' && n > 0) { w.rif = (w.rif || 0) + 2 * n; w.pre = (w.pre || 0) + 2 * n; } // preparatore dei portieri
   const tot = n + extraN, f = {};
   for (const a in w) f[a] = 1 + w[a] / Math.max(1, tot) * 1.2;
-  const work = dc.off && !extraN ? null : (n + extraN) * im.g / Math.max(sched, 2);
-  return { plan: dc.plan, days: dc.days, n, extraN, load, f, w, im, skipped, sched, skipMatch, work, off: dc.off, rec, cost, inj, dayLoad };
+  const work = dc.inj || (dc.off && !extraN) ? null : (n + extraN) * im.g / Math.max(sched, 2);
+  return { plan: dc.plan, days: dc.days, n, extraN, load, f, w, im, skipped, sched, skipMatch, work, off: dc.off, rec, cost, inj, injured: !!dc.inj, dayLoad };
 }
 
 /* ---------- rosa e formazione ---------- */
@@ -618,6 +625,7 @@ function youthStrAt(c, age) { return c.youth * interp(AGE_CURVE, age); }
 
 function genOffers(intensity) {
   const p = S.player; if (p.status === 'retired') return;
+  if (p.injury >= 8) intensity *= 0.3;                          // chi è fermo a lungo interessa poco
   if (openOffers().filter(m => m.type === 'offer').length >= 3) return;
   const o = ovr(), age = ageFloat(), c = myClub();
   const pf = perf(), pfac = clamp(1 + (pf - 6.4) * 1.2, 0.3, 2.5);
@@ -781,7 +789,7 @@ function torneoEnd() {
 }
 // a fine stagione le società più importanti invitano i ragazzi ai provini
 function provinoInvite() {
-  const p = S.player, c = myClub(); if (p.status !== 'youth' || !c) return;
+  const p = S.player, c = myClub(); if (p.status !== 'youth' || !c || p.injury > 0) return;
   const age = ageNow(); if (age < 6 || age > 15) return;
   if ((S.provinoS || 0) >= S.season * 10 + 2) return;              // massimo due inviti a stagione
   if (S.msgs.some(m => m.ev === 'provino' && m.state === 'open')) return;
@@ -799,6 +807,7 @@ function provinoInvite() {
 // esito del provino: dipende da quanto sei forte rispetto ai ragazzi di quella società, più un po' di fortuna
 function provinoResult(m) {
   if (!m || m.club == null) return { offers: 1 };
+  if (S.player.injury > 0) return { morale: -2, _r: 'Sei infortunato: non puoi fare il provino. La società ti richiamerà più avanti.' };
   const x = S.clubs[m.club], af = ageFloat(), gap = ovr() - youthStrAt(x, af);
   const cond = (S.player.cond - 80) / 40, ch = clamp(0.45 + gap * 0.06 + cond * 0.15 + gauss() * 0.12, 0.05, 0.92);
   if (R() < ch) {
@@ -1038,7 +1047,7 @@ function migrate() {
   if (!S.npcId) S.npcId = 0;
   if (!p.studio) p.studio = 'diploma';
   if (!p.cal) p.cal = {};
-  if (!p.tmpl) {                                   // dalla V.0.5.1 l'extra abituale diventa un programma settimanale
+  if (!p.tmpl) {                                   // dalla V.0.5.2 l'extra abituale diventa un programma settimanale
     p.tmpl = {}; const k = EXTRA_TO_PERS[(p.train && p.train.extra) || 'none'];
     if (k) { p.tmpl[1] = { x: k }; p.tmpl[3] = { x: k }; }
   }

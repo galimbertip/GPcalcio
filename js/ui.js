@@ -315,9 +315,11 @@ VIEWS.allen = () => {
   const cellCls = (s) => s.kind === 'match' ? (s.v === 'nomatch' ? 's-skip' : 's-match') : s.kind === 'team' ? (s.v === 'team' ? 's-' + s.sess : s.v === 'skip' ? 's-skip' : 's-solo') : (s.v === 'riposo' || s.v === 'compiti' ? 'p-rest' : 's-solo');
   const slotSel = (s, i, k) => {
     let o;
+    if (s.kind === 'inj') return `<select class="fsel s-skip" disabled><option>🩹 Infortunato · fisioterapia</option></select>`;
+    if (s.kind === 'match' && s.v === 'inj') return `<select class="fsel s-skip" disabled><option>🩹 ${s.m.home ? 'vs' : '@'} ${esc(S.clubs[s.m.opp].name)} · non disponibile</option></select>`;
     if (s.kind === 'match') o = `<option value="match" ${s.v === 'match' ? 'selected' : ''}>⚽ ${s.m.home ? 'vs' : '@'} ${esc(S.clubs[s.m.opp].name)}${s.m.senior && p.status === 'youth' ? ' (1ª squadra)' : ''}</option><option value="nomatch" ${s.v === 'nomatch' ? 'selected' : ''}>✖ Non vado alla partita</option>`;
     else if (s.kind === 'team') o = `<option value="team" ${s.v === 'team' ? 'selected' : ''}>${SESS[s.sess].n}</option><option value="skip" ${s.v === 'skip' ? 'selected' : ''}>✖ Salto (riposo)</option>` + persOpts(s.v, '✖ Salto e faccio: ');
-    else o = persOpts(s.v, '', s.post);
+    else o = persOpts(s.v, '', s.post || tw.injured);
     return `<select class="fsel ${cellCls(s)}" data-d="${i}" data-f="s${k}" ${past ? 'disabled' : ''}>${o}</select>`;
   };
   const dates = tw.days.map((d, i) => { const dt = new Date(ws); dt.setDate(dt.getDate() + i); return dt; });
@@ -327,6 +329,7 @@ VIEWS.allen = () => {
   const fmax = Math.max(1, ...focus.map(x => x[1]));
   const warn = [];
   if (tw.skipped) warn.push(`Salti ${tw.skipped} ${tw.skipped > 1 ? 'sedute' : 'seduta'} di squadra: il mister se ne accorge.`);
+  if (tw.injured) warn.push(`Sei infortunato (${p.injuryName}, ancora ${p.injury} ${p.injury > 1 ? 'settimane' : 'settimana'}): niente allenamenti di squadra né partite. Puoi fare solo recupero e attività leggere.`);
   if (tw.skipMatch) warn.push('Non vai alla partita: la fiducia del mister crolla.');
   if (tw.load * tw.im.g > 11) warn.push('Settimana molto pesante: stanchezza e rischio infortuni salgono.');
   if (tw.cost) warn.push(`Spese per gli extra a pagamento: ${eur(tw.cost)} (hai ${eur(Math.round(p.money))}).`);
@@ -337,7 +340,7 @@ VIEWS.allen = () => {
      <div class="fmwrap"><table class="fm">
        <tr><th></th>${tw.days.map((d, i) => `<th class="${d.edited ? 'ed' : ''}">${GIORNI[i]}<small>${dates[i].getDate()}/${dates[i].getMonth() + 1}</small></th>`).join('')}</tr>
        ${[0, 1].map(k => `<tr><td class="rl">${rowsLbl[k]}</td>${tw.days.map((d, i) => `<td>${slotSel(d.slots[k], i, k)}</td>`).join('')}</tr>`).join('')}
-       <tr class="xr"><td class="rl">I miei extra</td>${tw.days.map((d, i) => `<td><select class="fsel ${d.x === 'riposo' || d.x === 'compiti' ? 'p-rest' : 's-solo'}" data-d="${i}" data-f="x" ${past ? 'disabled' : ''}>${persOpts(d.x, '', d.match.length > 0)}</select></td>`).join('')}</tr>
+       <tr class="xr"><td class="rl">I miei extra</td>${tw.days.map((d, i) => `<td><select class="fsel ${d.x === 'riposo' || d.x === 'compiti' ? 'p-rest' : 's-solo'}" data-d="${i}" data-f="x" ${past ? 'disabled' : ''}>${persOpts(d.x, '', d.match.length > 0 || d.inj)}</select></td>`).join('')}</tr>
        <tr><td class="rl">Carico</td>${tw.dayLoad.map(l => `<td><div class="lbar"><i style="width:${Math.min(100, l / maxL * 100)}%;background:${l > 3 ? 'var(--bad)' : l > 2 ? 'var(--warn)' : 'var(--ok)'}"></i></div></td>`).join('')}</tr>
      </table></div>
      <div class="row" style="margin-top:10px;gap:18px;font-size:.88rem"><span>Sedute di squadra: <b>${tw.n}/${tw.sched}</b></span><span>Sedute extra: <b>${tw.extraN}</b></span>
@@ -362,6 +365,7 @@ function playerCalDecor(w, di) {
   if (w <= S.week) return null;
   const d = dayChoices(w).days[di];
   let h = '';
+  if (d.inj) return di === 0 ? '<div class="dot s-skip">🩹 Infortunato</div>' : null;
   if (d.slots.some(s => s.kind === 'team' && s.v !== 'team')) h += '<div class="dot s-skip">Salto</div>';
   if (d.slots.some(s => s.kind === 'match' && s.v === 'nomatch')) h += '<div class="dot s-skip">No partita</div>';
   const mine = d.slots.filter(s => s.kind === 'free' && PERS[s.v] && PERS[s.v].f > 0.15).map(s => s.v).concat(PERS[d.x] && PERS[d.x].f > 0.05 ? [d.x] : []);
