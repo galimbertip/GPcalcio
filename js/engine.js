@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.5.7', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.5.8', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -196,7 +196,13 @@ function buildSeniorComps() {
 }
 function compOfClub(cid) { const c = club(cid); return S.comps.find(x => x.tier === c.tier && x.girone === c.girone); }
 function compById(id) { return id === 'Y' ? S.youth : id === 'T' ? S.torneo : S.comps.find(c => c.id === id); }
-function teamStr(comp, id) { return comp.kind === 'senior' ? S.clubs[id].str : comp.str[id]; }
+// nelle giovanili le squadre crescono durante la stagione insieme ai ragazzi
+function youthGrowth(comp) {
+  if (!comp || comp.age0 == null || comp.season !== S.season || (S.mode && S.mode !== 'player')) return 1;
+  const a = comp.age0, w = Math.min(Math.max(S.week - 1, 0), 39) / 52;
+  return interp(AGE_CURVE, a + w) / interp(AGE_CURVE, a);
+}
+function teamStr(comp, id) { return comp.kind === 'senior' ? S.clubs[id].str : comp.str[id] * youthGrowth(comp); }
 function sortedTable(comp) {
   return Object.entries(comp.table).map(([id, r]) => Object.assign({ id: +id }, r))
     .sort((a, b) => b.pt - a.pt || (b.gf - b.gs) - (a.gf - a.gs) || b.gf - a.gf || a.id - b.id);
@@ -223,7 +229,7 @@ function youthCompFor(c, cat) {
   else if (pro && cat.d >= 15) level = 'Campionato Nazionale ' + cat.name;
   else if (pro) level = 'Campionato Nazionale ' + cat.u;
   else level = (c.tier <= 4 ? 'Regionale ' : 'Provinciale ') + cat.name;
-  return makeComp('Y', cat.name + ' ' + cat.u + ' · ' + level, teams, cat.base ? 5 : 4, cat.base ? 36 : 34, 'youth', { str, base: cat.base, cat: cat.name });
+  return makeComp('Y', cat.name + ' ' + cat.u + ' · ' + level, teams, cat.base ? 5 : 4, cat.base ? 36 : 34, 'youth', { str, base: cat.base, cat: cat.name, age0: age, season: S.season });
 }
 
 function simMatch(sh, sa) {
@@ -517,7 +523,7 @@ function formatOfTeam(kind) {
 function slotsOf(f) { const L = f.mod.split('-').map(Number); return { P: f.gk ? 1 : 0, D: L[0], C: L.slice(1, -1).reduce((a, b) => a + b, 0), A: L[L.length - 1] }; }
 function genRoster(kind) {
   const c = myClub(), f = formatOfTeam(kind), sl = slotsOf(f), age = ageNow();
-  const str = kind === 'Y' ? S.youth.str[c.id] : c.str;
+  const str = kind === 'Y' ? teamStr(S.youth, c.id) : c.str;
   const cnt = { P: f.gk ? 2 : 0, D: Math.max(2, sl.D * 2), C: Math.max(2, sl.C * 2), A: Math.max(2, sl.A * 2) };
   if (f.n === 11) { cnt.P = 3; cnt.D = sl.D + 4; cnt.C = sl.C + 4; cnt.A = sl.A + 3; }
   cnt[effRole(f)]--;
@@ -689,7 +695,9 @@ function weekly(pm) {
   const target = p.pa * interp(AGE_CURVE, age);
   const cur = ovr();
   let d;
-  if (target > cur) d = (target - cur) * 0.024 * trainQ * playQ * mor;
+  // crescita naturale (si cresce con l'età, come i compagni) + recupero verso il proprio potenziale
+  const q = trainQ * playQ * mor, slope = Math.max(0, p.pa * (interp(AGE_CURVE, age) - interp(AGE_CURVE, age - 1 / 52)));
+  if (target > cur) d = slope * clamp(q, 0.6, 1.3) + (target - cur) * 0.02 * q;
   else d = (target - cur) * 0.028 / Math.sqrt(tw.im.g);
   d += gauss() * 0.035;
   if (p.injury > 0) d = Math.min(d, 0) - 0.015;
@@ -724,6 +732,12 @@ function weekly(pm) {
     if (age >= 11 && old >= 25 && p.sp < 25) addMsg('Spogliatoio', 'Ti senti isolato', 'Nello spogliatoio parlano poco con te. Assenze, musi lunghi, qualche risposta di troppo: i compagni ti considerano uno che pensa solo a sé.');
     if (age >= 11 && old < 80 && p.sp >= 80) addMsg('Spogliatoio', 'Uno dei leader', 'I compagni ti cercano, ti ascoltano e ti difendono: sei diventato uno dei punti di riferimento dello spogliatoio.');
     p.morale = clamp(p.morale + (p.sp - 50) * 0.015, 5, 100);
+  }
+  // anche i compagni delle giovanili crescono settimana dopo settimana (non solo a inizio stagione)
+  if (c && S.rosters && S.rosters.Y && S.rosters.Y.clubId === c.id && age < 21) {
+    const g = c.youth * (interp(AGE_CURVE, age) - interp(AGE_CURVE, age - 1 / 52));
+    S.rosters.Y.list.forEach(x => { x.ovr = Math.round((x.ovr + g * rnd(0.6, 1.4)) * 100) / 100; });
+    S.rosters.Y.str = (S.rosters.Y.str || 0) + g;
   }
   // fiducia del mister
   if (c && tw.sched > 0) {
@@ -1268,7 +1282,7 @@ function migrate() {
   if (!S.npcId) S.npcId = 0;
   if (!p.studio) p.studio = 'diploma';
   if (!p.cal) p.cal = {};
-  if (!p.tmpl) {                                   // dalla V.0.5.7 l'extra abituale diventa un programma settimanale
+  if (!p.tmpl) {                                   // dalla V.0.5.8 l'extra abituale diventa un programma settimanale
     p.tmpl = {}; const k = EXTRA_TO_PERS[(p.train && p.train.extra) || 'none'];
     if (k) { p.tmpl[1] = { x: k }; p.tmpl[3] = { x: k }; }
   }

@@ -157,6 +157,12 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
 - Camp estivo: organizzato dal settore giovanile di un club professionistico vicino (nome, serie, città). Se vai forte, a volte quel club ti offre un posto.
 - Allo stadio: la partita vera di Serie A (squadra di casa più vicina a te).
 
+## V.0.5.8 — crescita alla pari con i compagni (fatto)
+- Prima i compagni delle giovanili erano generati già "in pari" con la loro età e facevano un salto a ogni nuova stagione, mentre il giocatore inseguiva il proprio livello con circa un anno di ritardo: sembrava crescere più piano.
+- Ora la crescita del giocatore ha due parti: quella naturale dell'età (come i compagni) e il recupero verso il potenziale, che dipende da allenamento, minuti e morale.
+- I compagni e le squadre giovanili crescono settimana dopo settimana durante la stagione, non più a scatti.
+- In Formazione le stelle relative alla squadra sono meno nervose (una stella ogni 3,5 punti invece di 2).
+
 ## Roadmap
 - **V.0.6.0 — Presidente.** Bilancio, stadio, tifosi, nomine di DS e allenatore. Offerte più probabili dove eri un idolo.
 - **V.0.7.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.

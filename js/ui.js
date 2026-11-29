@@ -466,7 +466,7 @@ VIEWS.form = () => {
      <h3 style="margin-top:12px">${base ? 'Cambi' : 'Panchina'}</h3><div class="benchl">${lu.bench.map(x => `<span class="pill ${x.me ? 'meb' : ''}">${x.r} · ${esc(x.n)}</span>`).join('') || '<span class="mute">—</span>'}</div></div>
    <div class="card"><h3>Rosa</h3><table class="stack"><tr><th>Ruolo</th><th>Giocatore</th><th class="n">Età</th><th>Nella squadra</th><th></th></tr>
     ${ros.map(x => `<tr class="${x.me ? 'me' : ''}"><td>${ROLES[x.ruolo].name}</td><td>${esc(x.nome)} ${esc(x.cognome)}</td><td class="n">${x.eta}</td>
-      <td>${starStr(clamp(2.5 + (x.ovr - str) / 2, 0.5, 5))}</td><td class="mute">${inXI(x.id) ? 'titolare' : 'riserva'}</td></tr>`).join('')}</table>
+      <td>${starStr(clamp(2.5 + (x.ovr - str) / 3.5, 0.5, 5))}</td><td class="mute">${inXI(x.id) ? 'titolare' : 'riserva'}</td></tr>`).join('')}</table>
     <p class="mute" style="font-size:.8rem">Le stelle dicono quanto vale ogni giocatore rispetto al livello della squadra. Il mister sceglie anche in base a fiducia e condizione.</p></div></div>`;
 };
 function pitchHTML(lu) {
