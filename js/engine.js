@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.5.4', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.5.5', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -556,9 +556,35 @@ function ensureRosters() {
   }
   if ((p.status === 'senior' || p.callUp) && !ok(S.rosters.S)) S.rosters.S = carryRoster(S.rosters.S, genRoster('S'), 0.65);
 }
+/* Posizioni nel calcio a 11: ogni modulo ha le sue caselle (da sinistra a destra) e ognuno
+   va nella casella più vicina al suo lato preferito, così il terzino destro gioca a destra. */
+const SIDE_I = { s: 0, c: 1, d: 2 };
+function lineSlots(f) {
+  if (!f || f.n < 11) return null;
+  const L = f.mod.split('-').map(Number), def = L[0], att = L[L.length - 1], mids = L.slice(1, -1), rows = [{ r: 'P', c: ['P'] }];
+  rows.push({ r: 'D', c: { 2: ['DC', 'DC'], 3: ['DCS', 'DC', 'DCD'], 4: ['TS', 'DC', 'DC', 'TD'], 5: ['TS', 'DCS', 'DC', 'DCD', 'TD'] }[def] || Array(def).fill('DC') });
+  mids.forEach((n, i) => {
+    const top = mids.length > 1 && i === mids.length - 1;
+    const c = top ? { 1: ['TRQ'], 2: ['TRQ', 'TRQ'], 3: ['ES', 'TRQ', 'ED'] }[n] : { 1: ['MED'], 2: ['MED', 'MED'], 3: ['MEZS', 'MED', 'MEZD'], 4: ['ES', 'CC', 'CC', 'ED'], 5: ['ES', 'MEZS', 'MED', 'MEZD', 'ED'] }[n];
+    rows.push({ r: 'C', c: c || Array(n).fill('CC') });
+  });
+  rows.push({ r: 'A', c: { 1: ['PC'], 2: ['PC', 'PC'], 3: ['AS', 'PC', 'AD'] }[att] || Array(att).fill('PC') });
+  return rows;
+}
+function rosterLato(x) { if (!x.lato) x.lato = x.ruolo === 'P' ? 'c' : pick(x.ruolo === 'A' ? ['s', 'c', 'd'] : ['s', 'c', 'c', 'd']); return x.lato; }
+function assignPositions(starters, f) {
+  const rows = lineSlots(f); if (!rows) return;
+  const slots = []; rows.forEach((row, ri) => row.c.forEach((code, ci) => slots.push({ code, r: row.r, ri, ci, n: row.c.length, x: null })));
+  const dist = (x, s) => Math.abs(SIDE_I[x.lato || 'c'] - SIDE_I[POSTI[s.code].s]);
+  const put = (x, list) => { let best = null; list.forEach(s => { if (!s.x && (!best || dist(x, s) < dist(x, best))) best = s; }); if (best) { best.x = x; x.pos = best.code; x.ri = best.ri; x.ci = best.ci; x.rn = best.n; } };
+  const ord = starters.slice().sort((a, b) => (b._s || 0) - (a._s || 0));
+  ord.forEach(x => put(x, slots.filter(s => s.r === x.ruolo)));     // prima nel proprio reparto
+  ord.filter(x => !x.pos).forEach(x => put(x, slots));               // chi avanza va dove c'è posto
+}
 function pickLineup(ros, f, base, noise) {
   const p = S.player, sl = slotsOf(f);
-  const me = { id: 'me', nome: p.nome, cognome: p.cognome, ruolo: effRole(f), ovr: ovrOf(p.attrs, playRole()), eta: ageNow(), me: true };
+  const me = { id: 'me', nome: p.nome, cognome: p.cognome, ruolo: effRole(f), ovr: ovrOf(p.attrs, playRole()), eta: ageNow(), me: true, lato: p.trial ? 'c' : (p.lato || 'c') };
+  ros.list.forEach(rosterLato);
   const all = ros.list.map(x => Object.assign({}, x)).concat(p.injury > 0 || S._absent ? [] : [me]);
   const nz = noise == null ? 1.5 : noise;
   const ub = ros.kind === 'S' && myClub() ? underBonus(myClub().tier) : 0;          // gli under devono giocare
@@ -567,7 +593,8 @@ function pickLineup(ros, f, base, noise) {
   for (const r of ['P', 'D', 'C', 'A']) all.filter(x => x.ruolo === r).sort((a, b) => b._s - a._s).slice(0, sl[r]).forEach(x => { starters.push(x); used.add(x); });
   all.filter(x => !used.has(x)).sort((a, b) => b._s - a._s).slice(0, f.n - starters.length).forEach(x => { starters.push(x); used.add(x); });
   const bench = all.filter(x => !used.has(x)).sort((a, b) => b._s - a._s).slice(0, base ? 99 : (f.n >= 11 ? 9 : f.n));
-  const slim = x => ({ id: x.id, n: x.cognome, r: x.ruolo, me: !!x.me });
+  if (!base) assignPositions(starters, f);
+  const slim = x => ({ id: x.id, n: x.cognome, r: x.ruolo, me: !!x.me, pos: x.pos, ri: x.ri, ci: x.ci, rn: x.rn, lato: x.lato });
   return { starters: starters.map(slim), bench: bench.map(slim), fmt: f };
 }
 
@@ -605,7 +632,14 @@ function planPlayerMatch() {
   const ts = teamStr(comp, c.id), frac = mins / f.min;
   const boost = played ? (o - ts) * frac * 0.12 : 0;
   S.lastLineup = { kind, fmt: f, comp: comp.name, season: S.season, week: wk, starters: lu.starters, bench: lu.bench, played, starter, why };
-  return { compId: comp.id, clubId: c.id, senior, played, starter, mins, frac, boost, why, ts, base };
+  // la posizione in cui giochi: da titolare la tua casella, da subentrato quella del compagno del tuo lato che sostituisci
+  let pos = null;
+  if (played && lu.starters.some(x => x.pos)) {
+    const mine = lu.starters.find(x => x.me);
+    if (mine) pos = mine.pos;
+    else { const r = effRole(f), my = SIDE_I[p.lato || 'c'], cand = lu.starters.filter(x => x.r === r && x.pos).sort((a, b) => Math.abs(SIDE_I[POSTI[a.pos].s] - my) - Math.abs(SIDE_I[POSTI[b.pos].s] - my)); pos = cand.length ? cand[0].pos : null; }
+  }
+  return { compId: comp.id, clubId: c.id, senior, played, starter, mins, frac, boost, why, ts, base, pos };
 }
 function processPlayerMatch(pm) {
   const p = S.player, r = pm.result, comp = compById(pm.compId);
@@ -625,6 +659,7 @@ function processPlayerMatch(pm) {
     if (!pm.starter) v = 6 + (v - 6) * 0.6;
     rec.voto = Math.round(clamp(v, 4.5, 10) * 2) / 2;
     const s = S.ss; s.pres++; s.min += pm.mins; s.gol += rec.g; s.ass += rec.a; s.voti.push(rec.voto);
+    if (pm.pos) { rec.pos = pm.pos; s.posti = s.posti || {}; s.posti[pm.pos] = (s.posti[pm.pos] || 0) + 1; }
     if (pm.senior) s.presPS++;
     const cs = S.clubStats[pm.clubId] || (S.clubStats[pm.clubId] = { pres: 0, gol: 0, stagioni: [] });
     cs.pres++; cs.gol += rec.g;
@@ -1232,7 +1267,7 @@ function migrate() {
   if (!S.npcId) S.npcId = 0;
   if (!p.studio) p.studio = 'diploma';
   if (!p.cal) p.cal = {};
-  if (!p.tmpl) {                                   // dalla V.0.5.4 l'extra abituale diventa un programma settimanale
+  if (!p.tmpl) {                                   // dalla V.0.5.5 l'extra abituale diventa un programma settimanale
     p.tmpl = {}; const k = EXTRA_TO_PERS[(p.train && p.train.extra) || 'none'];
     if (k) { p.tmpl[1] = { x: k }; p.tmpl[3] = { x: k }; }
   }
@@ -1240,6 +1275,7 @@ function migrate() {
   if (!S.attrStart) S.attrStart = Object.assign({}, p.attrs);
   if (!S.mode) S.mode = 'player';
   if (p && p.sp == null) p.sp = 50;
+  if (p && !p.lato) p.lato = 'c';
   S.clubs.forEach(c => {
     if (!c.style) c.style = ['tec', 'fis', 'tat'][c.id % 3];
     if (!c.coach) c.coach = pick(NOMI) + ' ' + pick(COGNOMI);

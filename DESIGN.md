@@ -141,6 +141,12 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
 - **Giovanili coerenti con il livello:** a fine stagione chi è molto indietro rispetto ai compagni non viene confermato e riceve proposte da società del suo livello (se non scegli, vai in quella che ti ha cercato).
 - **Regola degli under:** in Serie D e tra i dilettanti le squadre devono schierare dei giovani, quindi a 19–21 anni si trovano posti e minuti un po' sopra il proprio livello. Chi esce dalla Juniores senza conferma riceve offerte da squadre che cercano under.
 
+## V.0.5.5 — posizioni coerenti nel calcio a 11 (fatto)
+- Dai Giovanissimi in su ogni modulo ha le sue caselle da sinistra a destra: terzini e centrali, esterni, mezzali, mediano, trequartista, ali e punta (es. 4-4-2: TS DC DC TD · ES CC CC ED · PC PC; 3-5-2: DCS DC DCD · ES MEZS MED MEZD ED).
+- Ogni giocatore ha un lato preferito (sinistra, centro, destra) e il mister lo mette nella casella più vicina: un terzino destro gioca a destra; se il modulo non ha terzini (difesa a 3) fa il centrale di destra. I compagni hanno il loro lato e restano stabili.
+- Posizione preferita scelta nella scheda Giocatore. Nell'attività di base (fino agli Esordienti) le posizioni ruotano.
+- In Formazione il campo mostra le posizioni; in ogni partita è segnata la posizione in cui hai giocato; nella stagione il riepilogo delle posizioni.
+
 ## Roadmap
 - **V.0.6.0 — Presidente.** Bilancio, stadio, tifosi, nomine di DS e allenatore. Offerte più probabili dove eri un idolo.
 - **V.0.7.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.

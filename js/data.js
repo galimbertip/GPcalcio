@@ -179,6 +179,16 @@ const EXTRA = {
 const FORMATI = { pa: { n: 3, mod: '1-1-1', gk: false, min: 45 }, pc: { n: 5, mod: '2-1-1', gk: true, min: 50 },
   pu: { n: 7, mod: '2-3-1', gk: true, min: 60 }, es: { n: 9, mod: '3-3-2', gk: true, min: 70 } };
 const MODULI = ['4-4-2', '4-3-3', '3-5-2', '4-2-3-1', '4-3-1-2', '3-4-3', '4-5-1', '5-3-2'];
+// posizioni nel calcio a 11 (dai Giovanissimi in su): s = sinistra, c = centro, d = destra
+const POSTI = {
+  P: { n: 'Portiere', s: 'c' },
+  TS: { n: 'Terzino sinistro', s: 's' }, DCS: { n: 'Centrale di sinistra', s: 's' }, DC: { n: 'Difensore centrale', s: 'c' }, DCD: { n: 'Centrale di destra', s: 'd' }, TD: { n: 'Terzino destro', s: 'd' },
+  ES: { n: 'Esterno sinistro', s: 's' }, MEZS: { n: 'Mezzala sinistra', s: 's' }, MED: { n: 'Mediano', s: 'c' }, CC: { n: 'Centrocampista centrale', s: 'c' }, MEZD: { n: 'Mezzala destra', s: 'd' }, ED: { n: 'Esterno destro', s: 'd' }, TRQ: { n: 'Trequartista', s: 'c' },
+  AS: { n: 'Ala sinistra', s: 's' }, PC: { n: 'Punta centrale', s: 'c' }, AD: { n: 'Ala destra', s: 'd' },
+};
+// posizione preferita: lato del campo per ogni reparto
+const LATI = { D: { s: 'Terzino sinistro', c: 'Difensore centrale', d: 'Terzino destro' }, C: { s: 'Esterno / mezzala sinistra', c: 'Centrocampista centrale', d: 'Esterno / mezzala destra' },
+  A: { s: 'Ala sinistra', c: 'Punta centrale', d: 'Ala destra' }, P: { c: 'Portiere' } };
 // disposizioni possibili nel calcio a 5, 7 e 9 (ogni mister ha la sua)
 const MODULI_FMT = { pc: ['2-1-1', '1-2-1'], pu: ['2-3-1', '3-2-1', '2-2-2'], es: ['3-3-2', '3-2-3', '4-3-1'] };
 

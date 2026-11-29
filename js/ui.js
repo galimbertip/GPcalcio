@@ -219,6 +219,7 @@ VIEWS.home = () => {
      <div class="kv"><span>Presenze</span><span>${s.pres}${s.presPS && p.status === 'youth' ? ` (di cui ${s.presPS} in prima squadra)` : ''}</span>
      <span>Minuti</span><span>${s.min}</span><span>Gol</span><span>${s.gol}</span><span>Assist</span><span>${s.ass}</span>
      <span>Cartellini</span><span>${s.gialli || 0} 🟨 · ${s.rossi || 0} 🟥${p.diff ? ` <span class="mute">(${p.diff} ammonizioni in stagione)</span>` : ''}</span>
+     ${s.posti ? `<span>Posizioni</span><span>${Object.entries(s.posti).sort((x, y) => y[1] - x[1]).map(([k, n]) => esc(POSTI[k].n) + ' ' + n).join(' · ')}</span>` : ''}
      <span>Voto medio</span><span>${s.voti.length ? perf().toFixed(2) : '—'}</span></div>
      <h3 style="margin-top:14px">Ultime partite</h3>${resTable(last)}</div>
    <div class="card"><h3>Posta recente</h3>${msgs.map(m => `<div class="msg ${m.read ? '' : 'unread'}" data-m="${m.id}"><div><div class="t">${esc(m.title)}${m.state === 'open' ? ' <span class="pill gold">da decidere</span>' : ''}</div><div class="f">${esc(m.from)}</div></div></div>`).join('') || '<p class="mute">Nessun messaggio</p>'}</div>
@@ -237,7 +238,7 @@ function resTable(list) {
   return `<table>${list.map(r => {
     const res = r.gf > r.ga ? 'ok-t' : r.gf < r.ga ? 'bad-t' : '';
     return `<tr><td>${r.home ? 'Casa' : 'Trasf.'}</td><td>${esc(r.opp)}${r.senior && S.player.status === 'youth' ? ' <span class="pill">1ª squadra</span>' : ''}</td><td class="n ${res}"><b>${r.gf}-${r.ga}</b></td>
-     <td class="n">${r.played ? (r.voto != null ? r.voto.toFixed(1) : '') + (r.g ? ' ⚽' + (r.g > 1 ? r.g : '') : '') + (r.yc ? ' 🟨' : '') + (r.rc ? ' 🟥' : '') : '<span class="mute">' + esc(r.why) + '</span>'}</td></tr>`;
+     <td class="n">${r.played ? (r.pos ? `<span class="mute" title="${esc(POSTI[r.pos].n)}" style="font-size:.75rem">${r.pos}</span> ` : '') + (r.voto != null ? r.voto.toFixed(1) : '') + (r.g ? ' ⚽' + (r.g > 1 ? r.g : '') : '') + (r.yc ? ' 🟨' : '') + (r.rc ? ' 🟥' : '') : '<span class="mute">' + esc(r.why) + '</span>'}</td></tr>`;
   }).join('')}</table>`;
 }
 
@@ -286,6 +287,7 @@ VIEWS.gioc = () => {
      <span>Nato il</span><span>${new Date(p.nascita).toLocaleDateString('it-IT')} a ${esc(p.luogo)}</span><span>Età</span><span>${ageNow()} anni</span>
      <span>Nazionalità</span><span>${esc(p.naz)}</span><span>Vive a</span><span>${esc(p.citta)}</span>
      <span>Ruolo</span><span><select id="ruoloSel" style="width:auto">${Object.entries(ROLES).map(([k, r]) => `<option value="${k}" ${p.ruolo === k ? 'selected' : ''}>${r.name}</option>`).join('')}</select></span>
+     ${p.ruolo !== 'P' ? `<span>Posizione preferita</span><span><select id="latoSel" style="width:auto">${Object.entries(LATI[p.ruolo]).map(([k, n]) => `<option value="${k}" ${(p.lato || 'c') === k ? 'selected' : ''}>${n}</option>`).join('')}</select> <span class="mute" style="font-size:.8rem">dai Giovanissimi in su (calcio a 11)</span></span>` : ''}
      <span>Piede</span><span>${p.piede}</span><span>Maglia preferita</span><span>${p.numero}</span><span>Altezza da adulto</span><span>${p.altezza} cm</span>
      <span>Reputazione</span><span>${starStr(clamp(p.rep / 12, 0, 5))}</span><span>Risparmi</span><span>${eur(Math.round(p.money))}</span>
      ${p.contract ? `<span>Contratto</span><span>${p.contract.years} ${p.contract.years > 1 ? 'stagioni' : 'stagione'} · ${eur(p.contract.salary)}/anno</span>` : ''}
@@ -299,6 +301,7 @@ VIEWS.gioc = () => {
     }).join('')}</div>`).join('')}</div></div></div>`;
 };
 BIND.gioc = () => {
+  if ($('#latoSel')) $('#latoSel').onchange = e => { S.player.lato = e.target.value; saveLocal(); render(); toast('Posizione preferita aggiornata'); };
   $('#ruoloSel').onchange = e => { S.player.ruolo = e.target.value; S.player.trial = null; saveLocal(); render(); toast('Ruolo cambiato'); };
   $('#bRit').onclick = async () => {
     const r = await modal('Ritirarsi?', `Vuoi davvero chiudere qui la carriera da calciatore, a ${ageNow()} anni? Non si torna indietro.`, [['No, continuo'], ['Sì, mi ritiro', 'no']]);
@@ -470,6 +473,11 @@ function pitchHTML(lu) {
   const order = { P: 0, D: 1, C: 2, A: 3 };
   const pl = lu.starters.slice().sort((a, b) => order[a.r] - order[b.r]);
   let html = '', idx = 0;
+  if (pl.every(q => q.pos)) {                         // calcio a 11: ognuno nella sua casella
+    pl.forEach(q => { const y = rows.length === 1 ? 50 : 90 - q.ri * (78 / (rows.length - 1)), x = (q.ci + 1) / (q.rn + 1) * 100;
+      html += `<div class="pp ${q.me ? 'me' : ''}" style="left:${x}%;top:${y}%" title="${esc(POSTI[q.pos].n)}"><i style="${q.pos.length > 3 ? 'font-size:.6rem' : q.pos.length > 2 ? 'font-size:.68rem' : ''}">${q.pos}</i><span>${esc(q.n)}</span></div>`; });
+    return `<div class="pitch"><div class="pl half"></div><div class="pl circle"></div><div class="pl box b1"></div><div class="pl box b2"></div>${html}</div>`;
+  }
   rows.forEach((n, ri) => {
     const y = rows.length === 1 ? 50 : 90 - ri * (78 / (rows.length - 1));
     for (let i = 0; i < n && idx < pl.length; i++, idx++) {
