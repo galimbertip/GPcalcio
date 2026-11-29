@@ -188,6 +188,16 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
 - Salvataggio dell'anagrafe a parte e compresso (circa 0,5 MB); viene incluso nell'esportazione.
 - Per ora l'anagrafe vale nella carriera da calciatore; nelle carriere da allenatore e dirigente le rose restano quelle di prima.
 
+## V.0.6.1 — vita da staff, patentini, carriera in ordine (fatto)
+- **Allenatore in seconda e collaboratore tecnico:**
+  - Il mister ti affida sedute (tattica, tecnica, atletica), un reparto, singoli giocatori (con nome, che migliorano davvero) e l'analisi del prossimo avversario: tutto pesa su forma, intesa, morale e sulla partita successiva.
+  - Spogliatoio, società, giornalisti e tifosi ti cercano; puoi non essere d'accordo con il mister.
+  - Due rapporti nuovi: fiducia del mister in te e fiducia della società.
+  - Il mister può essere espulso (finisci tu la partita) o squalificato o malato: la domenica dopo la squadra la guidi tu, scegliendo come impostarla.
+  - Esoneri realistici per chi va male: il vice con la licenza giusta può diventare traghettatore (stessa squadra, stessa classifica), altrimenti arriva un nuovo mister che può tenerti o mandarti via; puoi anche andartene con il tuo mister. A fine stagione un mister che ti stima ti porta con sé, o la società ti offre la panchina.
+- **Patentini:** la UEFA B (e superiori) comprende la Licenza D anche nella pagina Patentini; il test di idoneità risulta superato anche dopo i 24 mesi se hai già la UEFA C; per i patentini posseduti non compaiono più i requisiti.
+- **Carriera:** un'unica tabella in ordine cronologico — stagione, società, squadra, ruolo, statistiche — per calciatore, allenatore e dirigente.
+
 ## Roadmap
 - **V.0.7.0 — Presidente.** Bilancio, stadio, tifosi, nomine di DS e allenatore. Offerte più probabili dove eri un idolo.
 - **V.0.8.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.

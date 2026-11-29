@@ -566,6 +566,7 @@ BIND.mondo = () => {
 VIEWS.carriera = () => {
   const h = S.hist, tot = h.reduce((a, x) => ({ pres: a.pres + x.pres, gol: a.gol + x.gol, ass: a.ass + x.ass }), { pres: 0, gol: 0, ass: 0 });
   const idols = Object.entries(S.clubStats).filter(([, v]) => v.pres > 0).sort((a, b) => b[1].pres - a[1].pres).slice(0, 5);
+  if (S.coach || S.exec) return `<div class="grid">${lifeCareerCard()}</div>`;
   return `<div class="grid"><div class="card" style="grid-column:1/-1"><h3>Storico stagioni</h3>
     ${h.length ? `<table><tr><th>Stagione</th><th>Età</th><th>Società</th><th class="hide-m">Squadra</th><th class="n">Pres</th><th class="n">Gol</th><th class="n hide-m">Ass</th><th class="n">Voto</th><th class="hide-m">Note</th></tr>
     ${h.map(x => `<tr><td>${x.stagione}</td><td>${x.eta}</td><td>${esc(x.club)}</td><td class="hide-m">${esc(x.squadra)}</td><td class="n">${x.pres}</td><td class="n">${x.gol}</td><td class="n hide-m">${x.ass}</td><td class="n">${x.voto ? x.voto.toFixed(2) : '—'}</td><td class="hide-m mute">${esc(x.note)}</td></tr>`).join('')}
@@ -827,4 +828,22 @@ document.addEventListener('click', e => {
 const SORTS = {};
 function reapplySorts() {
   document.querySelectorAll('#view table').forEach(t => { const s = SORTS[tableSig(t)]; if (s) sortTable(t, s.col, s.dir); });
+}
+
+/* ---------- la carriera intera, in ordine: anno · società · squadra · ruolo · statistiche ---------- */
+function lifeCareerRows() {
+  const rows = [];
+  (S.hist || []).forEach(x => rows.push({ s: x.stagione, o: 0, club: x.club, clubId: x.clubId, sq: x.squadra, ruolo: 'Calciatore (' + (x.eta != null ? x.eta + ' anni' : '') + ')',
+    st: `${x.pres} pres · ${x.gol} gol${x.ass ? ' · ' + x.ass + ' ass' : ''}${x.voto ? ' · voto ' + x.voto.toFixed(2) : ''}`, note: x.note || '' }));
+  ((S.coach && S.coach.hist) || []).forEach(x => rows.push({ s: x.stagione, o: 1, club: x.club, clubId: x.clubId, sq: x.squadra, ruolo: x.ruolo,
+    st: `${x.v}V ${x.n}N ${x.p}P${x.pos ? ' · ' + x.pos + '° posto' : ''}`, note: x.note || '' }));
+  ((S.exec && S.exec.hist) || []).forEach(x => rows.push({ s: x.stagione, o: 2, club: x.club, clubId: x.clubId, sq: 'Società', ruolo: x.ruolo,
+    st: x.pos ? 'prima squadra ' + x.pos + '°' : '—', note: x.note || '' }));
+  return rows.sort((a, b) => a.s.localeCompare(b.s) || a.o - b.o);
+}
+function lifeCareerCard(title) {
+  const rows = lifeCareerRows();
+  return `<div class="card" style="grid-column:1/-1"><h3>${title || 'Carriera'}</h3>${rows.length ? `<table class="stack"><tr><th>Stagione</th><th>Società</th><th>Squadra</th><th>Ruolo</th><th>Statistiche</th><th class="hide-m">Note</th></tr>
+    ${rows.map(r => `<tr><td>${r.s}</td><td>${r.clubId != null && S.clubs[r.clubId] ? `<a class="lnk" data-lc="${r.clubId}">${esc(r.club)}</a>` : esc(r.club)}</td><td>${esc(r.sq)}</td><td>${esc(r.ruolo)}</td><td>${r.st}</td><td class="hide-m mute">${esc(r.note)}</td></tr>`).join('')}</table>`
+    : '<p class="mute">La prima stagione si chiude a giugno.</p>'}</div>`;
 }

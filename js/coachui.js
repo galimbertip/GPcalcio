@@ -23,7 +23,7 @@ function renderCoach() {
 }
 function licBadges() {
   const co = S.coach;
-  return LIC_ORDER.map(l => `<span class="pill ${co.lic[l] ? 'lic-on' : 'lic-off'}">${LIC[l]}</span>`).join(' ');
+  return LIC_ORDER.map(l => `<span class="pill ${hasLic(l) ? 'lic-on' : 'lic-off'}">${LIC[l]}</span>`).join(' ');
 }
 function confBar(v) { return `<div class="bar"><i style="width:${v}%;background:${v < 25 ? 'var(--bad)' : v < 50 ? 'var(--warn)' : 'var(--ok)'}"></i></div>`; }
 
@@ -41,7 +41,7 @@ CVIEWS.home = () => {
      <span>Corso in corso</span><span>${cr ? esc(COURSES[cr.k].n) + (cr.state === 'domanda' ? ' (domanda inviata)' : ' · fine settimana ' + ((cr.end - 1) % 52 + 1)) : '—'}</span>
      ${co.test && !hasLic('C') ? `<span>Test di idoneità</span><span>superato (${co.test.score}/60)</span>` : ''}
      ${j ? `<span>Contratto</span><span>${j.years} ${j.years > 1 ? 'stagioni' : 'stagione'} · ${j.salary ? eur(j.salary) + '/anno' : 'rimborso spese'}</span>` : ''}
-     ${j && j.role !== 'capo' ? `<span>Primo allenatore</span><span>${esc(j.npc)}</span>` : ''}</div>
+     ${j && j.role !== 'capo' ? `<span>Primo allenatore</span><span>${esc(j.npc)}${j.acting ? ' · <span class="gold">domenica in panchina ci vai tu</span>' : ''}</span>` : ''}${j && j.role === 'capo' && j.interim ? '<span>Incarico</span><span class="gold">traghettatore fino a fine stagione</span>' : ''}</div>
      ${!j ? '<p class="mute">Sei senza panchina: guarda le offerte in <b>Lavoro</b> e i corsi in <b>Patentini</b>.</p>' : ''}</div>
    ${j ? `<div class="card"><h3>Stagione ${seasonLabel(S.season)}</h3><div class="kv">
      <span>Campionato</span><span>${esc(comp.name)}</span>
@@ -49,7 +49,8 @@ CVIEWS.home = () => {
      <span>Bilancio</span><span>${ss.v}V ${ss.n}N ${ss.p}P · gol ${ss.gf}-${ss.gs}</span>
      <span>Prossima partita</span><span>${next || '—'}</span>
      ${j.role === 'capo' && co.board ? `<span>Obiettivo</span><span>${esc(co.board.label)}</span><span>Fiducia società</span><span>${confBar(co.board.conf)}</span>` : ''}
-     ${j.role === 'capo' ? `<span>Forma fisica</span><span>${confBar(co.team.forma)}</span><span>Intesa tattica</span><span>${confBar(co.team.intesa)}</span><span>Morale</span><span>${confBar(co.team.morale)}</span>` : ''}
+     <span>Forma fisica</span><span>${confBar(co.team.forma)}</span><span>Intesa tattica</span><span>${confBar(co.team.intesa)}</span><span>Morale</span><span>${confBar(co.team.morale)}</span>
+     ${j.role !== 'capo' ? `<span>Fiducia del mister in te</span><span>${confBar(co.mfid == null ? 55 : co.mfid)}</span><span>Fiducia della società</span><span>${confBar(co.sfid == null ? 50 : co.sfid)}</span>` : ''}
      </div><h3 style="margin-top:12px">Ultimi risultati</h3>${resTable(S.myRes.slice(-5).reverse())}</div>` : ''}
    <div class="card"><h3>Posta recente</h3>${S.msgs.slice(0, 5).map(m => `<div class="msg ${m.read ? '' : 'unread'}" data-m="${m.id}"><div><div class="t">${esc(m.title)}${m.state === 'open' ? ' <span class="pill gold">da decidere</span>' : ''}</div><div class="f">${esc(m.from)}</div></div></div>`).join('')}</div>
   </div>`;
@@ -102,15 +103,17 @@ CVIEWS.patentini = () => {
   const co = S.coach, rp = rankingPoints(), cr = co.course;
   const row = k => {
     const K = COURSES[k], reqs = courseReqs(k), ok = reqs.every(r => r.ok), open = courseWindowOpen(k);
-    const got = k === 'T' ? (co.test && co.test.exp >= nowAbs()) : !!co.lic[k];
+    // chi ha già un patentino superiore lo "contiene": la UEFA B comprende la Licenza D, e così via
+    const got = k === 'T' ? (hasLic('C') || (co.test && co.test.exp >= nowAbs())) : hasLic(k);
+    const by = !co.lic[k] && k !== 'T' ? ['B', 'A', 'PRO'].find(l => co.lic[l]) : null;
     const win = K.win.map(([a, b]) => k === 'T' ? 'sempre aperte' : `${shortDate(a)} – ${shortDate(b)}`).join(' e ');
     let st;
-    if (got) st = `<span class="ok-t">✔ ${k === 'T' ? 'Idoneo (' + co.test.score + '/60)' : 'Conseguita ' + seasonLabel(co.lic[k].season) + ' · ' + co.lic[k].voto + '/100'}</span>`;
+    if (got) st = `<span class="ok-t">✔ ${k === 'T' ? (hasLic('C') ? 'Superato (hai già la UEFA C)' : 'Idoneo (' + co.test.score + '/60)') : co.lic[k] ? 'Conseguita ' + seasonLabel(co.lic[k].season) + ' · ' + co.lic[k].voto + '/100' : 'Compresa nella ' + LIC[by]}</span>`;
     else if (cr && cr.k === k) st = `<span class="gold">${cr.state === 'domanda' ? 'Domanda inviata' : 'In corso'}</span>`;
     else st = `<button class="pri" data-en="${k}" ${ok && open && !cr ? '' : 'disabled'}>Iscriviti</button>`;
     return `<div class="course"><div class="row" style="justify-content:space-between"><b>${esc(K.n)}</b>${st}</div>
       <div class="mute" style="font-size:.8rem;margin:4px 0">Iscrizioni: ${win} · durata ${K.dur} settimane</div>
-      <div class="reqs">${reqs.map(r => `<span class="${r.ok ? 'ok-t' : 'bad-t'}">${r.ok ? '✔' : '✖'} ${esc(r.t)}</span>`).join('')}</div>
+      ${got ? '' : `<div class="reqs">${reqs.map(r => `<span class="${r.ok ? 'ok-t' : 'bad-t'}">${r.ok ? '✔' : '✖'} ${esc(r.t)}</span>`).join('')}</div>`}
       ${!got && k !== 'T' ? `<div class="mute" style="font-size:.8rem;margin-top:4px">${esc(licenceText(k))}</div>` : ''}</div>`;
   };
   return `<div class="grid">
@@ -220,10 +223,7 @@ CBIND.mondo = () => BIND.mondo();
 CVIEWS.carriera = () => {
   const co = S.coach, h = co.hist, ph = S.hist;
   const tot = ph.reduce((a, x) => ({ pres: a.pres + x.pres, gol: a.gol + x.gol }), { pres: 0, gol: 0 });
-  return `<div class="grid"><div class="card" style="grid-column:1/-1"><h3>Carriera da allenatore</h3>
-    ${h.length ? `<table class="stack"><tr><th>Stagione</th><th>Società</th><th>Squadra</th><th>Ruolo</th><th class="n">V</th><th class="n">N</th><th class="n">P</th><th class="n">Pos</th><th>Note</th></tr>
-    ${h.map(x => `<tr><td>${x.stagione}</td><td>${esc(x.club)}</td><td>${esc(x.squadra)}</td><td>${esc(x.ruolo)}</td><td class="n">${x.v}</td><td class="n">${x.n}</td><td class="n">${x.p}</td><td class="n">${x.pos || '—'}</td><td class="mute">${esc(x.note)}</td></tr>`).join('')}</table>`
-      : '<p class="mute">La prima stagione si chiude a giugno.</p>'}</div>
+  return `<div class="grid">${lifeCareerCard()}
    <div class="card"><h3>Patentini</h3>${LIC_ORDER.map(l => `<div class="attr"><span>${LIC[l]}</span><b>${co.lic[l] ? seasonLabel(co.lic[l].season) : '—'}</b></div>`).join('')}</div>
    <div class="card"><h3>Da calciatore</h3>${ph.length ? `<div class="kv"><span>Stagioni</span><span>${ph.length}</span><span>Presenze</span><span>${tot.pres}</span><span>Gol</span><span>${tot.gol}</span><span>Trofei</span><span>${S.player.trofei.length}</span></div>` : `<p class="mute">${esc(PASSATO[co.from] ? PASSATO[co.from].n : '—')}</p>`}</div></div>`;
 };

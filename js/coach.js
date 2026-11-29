@@ -194,6 +194,14 @@ function coachAcceptOffer(m) {
     return;
   }
   S.msgs.forEach(z => { if (z !== m && z.type === 'joboffer' && z.state === 'open') z.state = 'expired'; });
+  if (j && j.clubId === o.clubId && j.team === o.team && co.team) {      // stessa squadra, nuovo ruolo: niente da rifare
+    closeJobSeason('Promosso a ' + RUOLI_T[o.role].toLowerCase());
+    const was = j.role; j.role = o.role; j.years = Math.max(1, o.years); j.salary = o.salary; j.npc = o.role === 'capo' ? null : (j.npc || pick(NOMI) + ' ' + pick(COGNOMI));
+    if (o.role === 'capo') { co.board = boardObjective(); co.team.xi = null; j.interim = !!o.interim; }
+    addMsg('Società — ' + club(o.clubId).name, o.role === 'capo' ? 'La squadra è tua' : 'Nuovo ruolo nello staff',
+      o.role === 'capo' ? `Da oggi sei il primo allenatore${o.interim ? ' (traghettatore fino a fine stagione)' : ''}. Obiettivo della società: ${co.board.label}.` : `Da ${RUOLI_T[was].toLowerCase()} passi a ${RUOLI_T[o.role].toLowerCase()}.`);
+    return;
+  }
   if (co.job) closeJobSeason('Lasciato per un nuovo incarico');
   startJob(o.clubId, o.team, o.role, o.years, o.salary);
 }
@@ -419,12 +427,12 @@ function advanceCoachWeek() {
   let pm = null;
   if (j) {
     const comp = jobComp();
-    if (comp && comp.weeks.includes(S.week)) pm = { compId: comp.id, clubId: j.clubId, boost: j.role === 'capo' ? coachTeamStr() - teamStr(comp, j.clubId) : 0 };
+    if (comp && comp.weeks.includes(S.week)) pm = { compId: comp.id, clubId: j.clubId, boost: j.role === 'capo' ? coachTeamStr() - teamStr(comp, j.clubId) : staffBoost() };
   }
   for (const c of S.comps) simRound(c, S.week, pm);
   if (S.youth) simRound(S.youth, S.week, pm);
   let rec = null;
-  if (pm && pm.result) rec = coachMatch(pm);
+  if (pm && pm.result) { rec = coachMatch(pm); if (j && j.role !== 'capo') staffAfterMatch(pm, rec); }
   coachWeekly();
   coachEvents();
   return rec;
@@ -471,17 +479,7 @@ function coachWeekly() {
     co.rep = clamp(co.rep + 0.01 + prestige(j.clubId, j.team, j.role) / 4000, 0, 100);
     if (j.role === 'capo') teamWeek();
     else if (co.team) co.team.roster.forEach(x => { if (x.inj > 0) x.inj--; });
-    // esonero del mister: il vice può diventare il traghettatore
-    if (j.role !== 'capo' && j.team === 'S' && S.week > 8 && S.week < 36) {
-      const comp = jobComp(), pos = teamPosition(), n = comp.teams.length;
-      if (pos > n * 0.75 && R() < 0.03) {
-        const c = club(j.clubId), old = j.npc;
-        j.npc = pick(NOMI) + ' ' + pick(COGNOMI);
-        if (j.role === 'vice' && qualified(j.clubId, 'S', 'capo') && R() < 0.6)
-          jobOffer(j.clubId, 'S', 'capo', `Il mister ${old} è stato esonerato. La società vuole affidare a te la prima squadra fino a fine stagione.`);
-        else addMsg('Società — ' + c.name, 'Cambio in panchina', `Il mister ${old} è stato esonerato: arriva ${j.npc}. Tu resti nello staff.`);
-      }
-    }
+    if (j.role !== 'capo') staffWeek();
   }
   const age = ageNow();
   if (age > 62 && R() < 0.003) CATTR.forEach(([k]) => co.attrs[k] = clamp(co.attrs[k] - 0.1, 1, 20));
@@ -499,8 +497,11 @@ function coachEvents() {
     const l = co.vac.filter(v => qualified(v.clubId, v.team, v.role) && (!co.job || prestige(v.clubId, v.team, v.role) > prestige(co.job.clubId, co.job.team, co.job.role) + 2));
     if (l.length) { const v = pick(l); jobOffer(v.clubId, v.team, v.role, `Ti seguiamo da tempo: vorremmo te come ${RUOLI_T[v.role].toLowerCase()} della ${teamLabel(v.clubId, v.team)}.`); co.vac = co.vac.filter(x => x !== v); }
   }
+  // scelte non fatte in tempo
+  S.msgs.forEach(m => { if (m.type === 'event' && m.state === 'open' && m.exp < w && typeof resolveEvent === 'function') resolveEvent(m.id, -1, true); });
   if (w === END_WEEK) coachSeasonEnd();
   if (w === 36 && co.job && co.job.years === 1) renewalCoach();
+  if (w === 38 && co.job) staffSeasonEnd();
 }
 function renewalCoach() {
   const co = C_(), j = co.job, c = club(j.clubId);
@@ -553,4 +554,163 @@ function newCoachGame(cfg) {
   S.player.retired = { age: ageNow(), season: seasonLabel(S.season), reason: 'allenatore' };
   S.player.studio = cfg.studio;
   initCoach(cfg.passato);
+}
+
+
+/* ================= lo staff: allenatore in seconda e collaboratore tecnico =================
+   Il primo allenatore ti affida sedute, reparti, singoli giocatori, l'analisi degli avversari; giocatori, società,
+   giornalisti e tifosi ti cercano. Contano due rapporti: la fiducia del mister (mfid) e quella della società (sfid).
+   Se il mister viene espulso o squalificato vai in panchina tu; se viene esonerato puoi diventare il traghettatore,
+   restare con il nuovo mister o essere mandato via con lui. A fine stagione un mister che ti stima può portarti con sé. */
+function staffInit() { const co = C_(); if (co.mfid == null) co.mfid = 55; if (co.sfid == null) co.sfid = 50; if (co.sboost == null) co.sboost = 0; }
+function staffBoost() {
+  const co = C_(), t = co.team; staffInit();
+  let b = co.sboost + (t ? (t.intesa - 45) / 30 + (t.forma - 70) / 45 + (t.morale - 60) / 60 : 0);
+  if (co.job.acting) b += actingBoost();
+  return clamp(b, -3, 4);
+}
+function actingBoost() { const co = C_(), a = co.attrs, ac = co.job.acting; return (a.let - 10) / 5 + (a.mot - 10) / 8 + (ac.mode === 'att' ? 0.6 : ac.mode === 'dif' ? -0.2 : 0) + gauss() * 0.5; }
+function staffMate() { const t = C_().team; if (!t || !t.roster.length) return null; const l = t.roster.filter(x => x.inj === 0); return l.length ? pick(l) : null; }
+function sfx(o) {                       // effetti delle scelte nello staff
+  const co = C_(), t = co.team, out = [];
+  const sg = v => (v > 0 ? '+' : '') + Math.round(v);
+  if (o.mfid) { co.mfid = clamp(co.mfid + o.mfid, 0, 100); out.push('fiducia del mister ' + sg(o.mfid)); }
+  if (o.sfid) { co.sfid = clamp(co.sfid + o.sfid, 0, 100); out.push('fiducia della società ' + sg(o.sfid)); }
+  if (t && o.intesa) { t.intesa = clamp(t.intesa + o.intesa, 10, 100); out.push('intesa ' + sg(o.intesa)); }
+  if (t && o.forma) { t.forma = clamp(t.forma + o.forma, 20, 100); out.push('forma ' + sg(o.forma)); }
+  if (t && o.tmor) { t.morale = clamp(t.morale + o.tmor, 10, 100); out.push('morale squadra ' + sg(o.tmor)); }
+  if (o.boost) { co.sboost = clamp(co.sboost + o.boost, -1.5, 2.5); out.push('preparazione partita ' + (o.boost > 0 ? 'migliore' : 'peggiore')); }
+  if (o.rep) { co.rep = clamp(co.rep + o.rep, 0, 100); out.push('reputazione ' + sg(o.rep)); }
+  if (o.attr) for (const k in o.attr) { co.attrs[k] = clamp(co.attrs[k] + o.attr[k], 1, 20); out.push((CATTR.find(c => c[0] === k) || [k, k])[1].toLowerCase() + ' +' + o.attr[k].toFixed(1)); }
+  return { _r: (o._r || '') + (out.length ? ' (' + out.join(', ') + ')' : '') };
+}
+const FOCUS_N = { tat: 'tattica', tec: 'tecnica', fis: 'atletica' };
+EVENTS.push(
+  { k: 'st_seduta', from: () => 'Mister ' + C_().job.npc, when: () => false, t: 'Ti affido la seduta di domani',
+    b: () => `Il mister ha un impegno con la società: la seduta di domani la conduci tu. "Fai tu, mi fido."`, def: 3,
+    o: [['Seduta tattica: movimenti e distanze', () => sfx({ intesa: 4, mfid: 2, attr: { tat: 0.3 }, _r: 'Squadra corta e ordinata: il mister ha visto il video e approva.' }), ''],
+        ['Seduta tecnica: possesso e uno contro uno', () => sfx({ tmor: 3, mfid: 2, boost: 0.2, attr: { tec: 0.3 }, _r: 'Ritmo alto e tanto pallone: i ragazzi si sono divertiti.' }), ''],
+        ['Seduta atletica: forza e resistenza', () => R() < 0.15 ? (staffInjure(), sfx({ forma: 3, mfid: -2, _r: 'Carico forse eccessivo: un giocatore si è fermato.' })) : sfx({ forma: 5, mfid: 1, attr: { fis: 0.3 }, _r: 'Gambe pesanti oggi, ma la condizione cresce.' }), ''],
+        ['Chiedo al mister cosa preferisce', () => sfx({ mfid: 1, intesa: 1, _r: 'Il mister ti dà le indicazioni: tutto liscio, senza iniziativa.' }), '']] },
+  { k: 'st_singolo', from: () => 'Mister ' + C_().job.npc, when: () => false, t: (c, d) => 'Lavoro individuale con ' + d.name,
+    prep: () => { const x = staffMate(); return x ? { id: x.id, name: x.nome + ' ' + x.cognome, ruolo: x.ruolo } : null; },
+    b: (c, d) => `Il mister ti chiede di seguire ${d.name} (${ROLES[d.ruolo].name.toLowerCase()}) per qualche settimana: "Ha qualità, ma deve crescere."`, def: 0,
+    o: [['Lavoro sulla tecnica', (c, m) => { staffGrow(m.data.id, 0.8); return sfx({ mfid: 2, attr: { tec: 0.2, gio: 0.2 }, _r: m.data.name + ' è migliorato nei fondamentali.' }); }, ''],
+        ['Lavoro sul fisico', (c, m) => { staffGrow(m.data.id, 0.5); return sfx({ mfid: 1, forma: 1, attr: { fis: 0.2 }, _r: m.data.name + ' è più reattivo e resistente.' }); }, ''],
+        ['Parlo con lui: testa e fiducia', (c, m) => { staffGrow(m.data.id, 0.3); return sfx({ tmor: 3, mfid: 1, attr: { mot: 0.3 }, _r: m.data.name + ' si sente considerato: in allenamento è un altro.' }); }, '']] },
+  { k: 'st_reparto', from: () => 'Mister ' + C_().job.npc, when: () => false, t: (c, d) => 'Ti affido ' + d.rep,
+    prep: () => { const r = pick([['D', 'la difesa'], ['C', 'il centrocampo'], ['A', 'gli attaccanti'], ['P', 'i portieri']]); return { r: r[0], rep: r[1] }; },
+    b: (c, d) => `Per tutta la settimana lavorerai a parte con ${d.rep}. "Voglio vedere i movimenti fatti a memoria."`, def: 0,
+    o: [['Lavoro sui movimenti di reparto', () => sfx({ intesa: 5, mfid: 2, boost: 0.3, attr: { tat: 0.3 }, _r: 'Il reparto si muove meglio insieme.' }), ''],
+        ['Lavoro sulle situazioni da palla inattiva', () => sfx({ boost: 0.5, mfid: 2, attr: { let: 0.2 }, _r: 'Schemi su corner e punizioni pronti per domenica.' }), ''],
+        ['Lavoro leggero, la squadra è stanca', () => sfx({ forma: 4, mfid: -1, _r: 'Recupero fatto, il mister avrebbe voluto di più.' }), '']] },
+  { k: 'st_avversario', from: () => 'Mister ' + C_().job.npc, when: () => false, t: 'Studia il prossimo avversario',
+    b: () => 'Il mister ti chiede una relazione sul prossimo avversario: moduli, palle inattive, giocatori chiave.', def: 1,
+    o: [['La studio a fondo (anche di sera)', () => sfx({ boost: 0.4 + C_().attrs.let / 40, mfid: 3, attr: { let: 0.3 }, _r: 'Relazione dettagliatissima: il mister la usa per il piano partita.' }), ''],
+        ['Relazione veloce sui punti chiave', () => sfx({ boost: 0.2, mfid: 1, _r: 'Il necessario c\'è.' }), '']] },
+  { k: 'st_lamentela', from: () => 'Spogliatoio', when: () => false, t: (c, d) => d.name + ' si sfoga con te',
+    prep: () => { const x = staffMate(); return x ? { name: x.nome + ' ' + x.cognome } : null; },
+    b: (c, d) => `${d.name} gioca poco e si sfoga con te: "Il mister non mi vede. Tu cosa dici?"`, def: 2,
+    o: [['Difendo il mister', () => sfx({ mfid: 3, tmor: -1, _r: 'Il ragazzo non è convinto, il mister lo viene a sapere e apprezza.' }), ''],
+        ['Riferisco tutto al mister', () => sfx({ mfid: 4, tmor: -3, _r: 'Il mister ti ringrazia, ma nello spogliatoio ti guardano storto.' }), ''],
+        ['Lo ascolto e lo motivo', () => sfx({ tmor: 3, attr: { mot: 0.2 }, _r: 'Il ragazzo si allena con un\'altra faccia.' }), '']] },
+  { k: 'st_disaccordo', from: () => 'Il tuo istinto', when: () => false, t: 'Non sei d\'accordo con il mister',
+    b: () => `Il mister ${C_().job.npc} vuole cambiare modulo proprio adesso. Secondo te è un errore.`, def: 1,
+    o: [['Glielo dico in privato', () => R() < 0.5 + (C_().mfid - 50) / 100 ? sfx({ mfid: 3, boost: 0.3, _r: 'Ci ripensa: "Hai ragione, teniamo il nostro sistema."' }) : sfx({ mfid: -4, _r: '"Le scelte le faccio io." Il clima si raffredda.' }), ''],
+        ['Faccio il mio lavoro e taccio', () => sfx({ mfid: 1, _r: 'Il mister va avanti per la sua strada.' }), ''],
+        ['Ne parlo con qualche giocatore', () => sfx({ mfid: -10, tmor: -2, sfid: -2, _r: 'Il mister lo scopre: tra voi è calato il gelo.' }), '']] },
+  { k: 'st_societa', from: () => 'Direttore sportivo — ' + club(C_().job.clubId).name, when: () => false, t: 'Il direttore vuole un tuo parere',
+    b: () => 'Le cose non vanno bene. Il direttore ti prende da parte: "Tu che lo vedi ogni giorno, il mister ha ancora la squadra in mano?"', def: 2,
+    o: [['Sì, ha la squadra in mano: va sostenuto', () => sfx({ mfid: 5, sfid: -1, _r: 'Il mister lo viene a sapere e te ne è grato.' }), ''],
+        ['Serve una scossa', () => { const r = sfx({ sfid: 5, mfid: R() < 0.35 ? -20 : 0, _r: 'Il direttore prende nota.' }); return r; }, ''],
+        ['Non spetta a me giudicare', () => sfx({ sfid: 1, _r: 'Risposta diplomatica.' }), '']] },
+  { k: 'st_giornalista', from: () => 'Stampa locale', when: () => false, t: 'Un giornalista ti cerca',
+    b: () => 'Un giornalista ti chiede un\'intervista: "Si parla di te come futuro allenatore della squadra. Cosa rispondi?"', def: 1,
+    o: [['"Sono qui per aiutare il mister"', () => sfx({ mfid: 3, rep: 0.5, _r: 'Intervista pulita, il mister apprezza.' }), ''],
+        ['Non rilascio interviste', () => sfx({ _r: 'Nessun titolo, nessun problema.' }), ''],
+        ['"Un giorno mi piacerebbe, certo"', () => sfx({ rep: 2, sfid: 1, mfid: -8, _r: 'Il titolo del giorno dopo non piace al mister.' }), '']] },
+  { k: 'st_tifosi', from: () => 'Curva', when: () => false, t: 'I tifosi contestano',
+    b: () => 'Dopo l\'ennesima sconfitta i tifosi aspettano lo staff all\'uscita.', def: 1,
+    o: [['Vado a parlarci io', () => R() < 0.6 ? sfx({ sfid: 3, rep: 1, _r: 'Hai messo la faccia: la tensione cala.' }) : sfx({ mfid: 1, _r: 'Insulti e fischi, ma il mister ha visto che ci hai provato.' }), ''],
+        ['Lascio parlare la società', () => sfx({ _r: 'Ci pensa il presidente.' }), '']] },
+  { k: 'st_acting', from: () => 'Mister ' + C_().job.npc, when: () => false, t: 'Domenica in panchina ci vai tu',
+    b: (c, d) => d.why + ' Domenica la squadra la guidi tu. Come la imposti?', def: 0,
+    o: [['Come farebbe il mister', () => { C_().job.acting = { mode: 'std' }; return sfx({ mfid: 3, _r: 'Stesso piano gara del mister.' }); }, ''],
+        ['Più offensiva', () => { C_().job.acting = { mode: 'att' }; return sfx({ _r: 'Ci prendiamo qualche rischio per vincerla.' }); }, ''],
+        ['Più prudente', () => { C_().job.acting = { mode: 'dif' }; return sfx({ _r: 'Prima non prenderle.' }); }, '']] },
+  { k: 'st_esonero', from: (c, d) => 'Società — ' + club(C_().job.clubId).name, when: () => false, t: (c, d) => 'Esonerato il mister ' + d.old,
+    b: (c, d) => `Con la squadra al ${d.pos}° posto la società ha esonerato ${d.old}. Arriva ${d.nuovo}, che si porta il suo staff: vuole sapere se resti.`, def: 0,
+    o: [['Resto e mi metto a disposizione', () => R() < 0.45 + (C_().sfid - 50) / 80 ? sfx({ _r: 'Il nuovo mister ti conferma nello staff. Si riparte da capo.' }) : (staffDismiss('Il nuovo mister ha preferito i suoi collaboratori.'), { _r: 'Il nuovo mister ha preferito i suoi collaboratori: sei fuori.' }), ''],
+        ['Me ne vado con il vecchio mister', () => { const d = staffDismiss('Hai lasciato la società insieme al tuo mister.'); return { _r: 'Lealtà: lasci la squadra con lui.' }; }, '']] }
+);
+function staffGrow(id, d) { const x = C_().team.roster.find(z => z.id === id); if (x) x.ovr = Math.round((x.ovr + d) * 10) / 10; }
+function staffInjure() { const x = staffMate(); if (x) x.inj = rint(1, 3); }
+function staffSpawn(k, data) { const ev = EVENTS.find(e => e.k === k); return ev && spawnEvent(ev, data); }
+function staffDismiss(why) {
+  const co = C_(), j = co.job; if (!j) return;
+  const c = club(j.clubId);
+  closeJobSeason('Esonerato con lo staff');
+  S.player.money += j.salary * 0.25;
+  addMsg('Società — ' + c.name, 'Fuori dallo staff', why + ' La società ti liquida una parte del contratto.');
+  co.job = null; co.team = null; co.board = null; S.youth = null; co.mfid = 55; co.sfid = 50; co.sboost = 0;
+}
+function staffWeek() {
+  const co = C_(), j = co.job; staffInit();
+  co.sboost *= 0.6;                                              // la preparazione vale per la partita successiva
+  co.mfid = clamp(co.mfid + (55 - co.mfid) * 0.01, 0, 100);
+  if (S.msgs.some(m => m.type === 'event' && m.state === 'open')) return;
+  const w = S.week, inS = w >= 2 && w <= 38, comp = jobComp(), pos = teamPosition(), n = comp ? comp.teams.length : 16;
+  // esonero del mister
+  if (inS && w > 7 && pos && pos > n * 0.7 && R() < (pos > n * 0.85 ? 0.05 : 0.025)) return staffSacking(pos);
+  if (!inS) return;
+  // il mister delega di più a chi stima (il collaboratore un po' meno del vice)
+  const pDel = (j.role === 'vice' ? 0.3 : 0.22) + (co.mfid - 50) / 250;
+  if (R() < pDel) return staffSpawn(pick(['st_seduta', 'st_singolo', 'st_singolo', 'st_reparto', 'st_avversario']));
+  if (R() < 0.1) {
+    const bad = pos && pos > n * 0.6;
+    const l = ['st_lamentela', 'st_disaccordo', 'st_giornalista'].concat(bad ? ['st_societa', 'st_tifosi'] : []);
+    return staffSpawn(pick(l));
+  }
+}
+function staffSacking(pos) {
+  const co = C_(), j = co.job, c = club(j.clubId), old = j.npc;
+  // il vice con la licenza giusta e la fiducia della società può diventare il traghettatore
+  if (j.role === 'vice' && qualified(j.clubId, j.team, 'capo') && R() < 0.35 + (co.sfid - 50) / 60) {
+    j.npc = old;
+    jobOffer(j.clubId, j.team, 'capo', `Il mister ${old} è stato esonerato (squadra al ${pos}° posto). La società vuole affidare a te la squadra fino a fine stagione, da traghettatore.`);
+    const m = S.msgs[0]; if (m && m.offer) m.offer.interim = true;
+    j.pendingNpc = pick(NOMI) + ' ' + pick(COGNOMI);
+    return;
+  }
+  const nuovo = pick(NOMI) + ' ' + pick(COGNOMI);
+  j.npc = nuovo; co.mfid = 45;
+  staffSpawn('st_esonero', { old, nuovo, pos });
+}
+// dopo la partita: espulsioni del mister, panchina da traghettatore
+function staffAfterMatch(pm, rec) {
+  const co = C_(), j = co.job; staffInit();
+  if (j.acting) {
+    const r = pm.result, win = r.gf > r.ga, loss = r.gf < r.ga;
+    sfx({ sfid: win ? 5 : loss ? -2 : 1, rep: win ? 1.5 : 0.3, mfid: win ? 2 : 0 });
+    addMsg('Società — ' + club(j.clubId).name, 'La tua partita in panchina', `${rec.home ? 'vs' : '@'} ${rec.opp}: ${r.gf}-${r.ga}. ` + (win ? 'Vittoria con te in panchina: in società se ne parla bene.' : loss ? 'Sconfitta, ma hai tenuto la squadra in mano.' : 'Pareggio: prova ordinata.'));
+    j.acting = null;
+  }
+  if (j.pendingNpc && j.role !== 'capo') { j.npc = j.pendingNpc; delete j.pendingNpc; co.mfid = 45; addMsg('Società — ' + club(j.clubId).name, 'Nuovo allenatore', `Arriva il nuovo mister ${j.npc}. Tu resti nel suo staff.`); }
+  // il mister espulso: finisci tu la partita e la prossima tocca a te
+  if (R() < 0.035) {
+    addMsg('Mister ' + j.npc, 'Il mister è stato espulso', `Contro ${rec.opp} il mister è stato espulso nel secondo tempo: hai guidato tu la squadra fino alla fine. Il giudice sportivo lo ha squalificato per una giornata.`);
+    sfx({ rep: 0.5 });
+    staffSpawn('st_acting', { why: 'Il mister è squalificato.' });
+  } else if (R() < 0.012) staffSpawn('st_acting', { why: 'Il mister ha l\'influenza.' });
+}
+// a fine stagione un mister che ti stima ti porta con sé
+function staffSeasonEnd() {
+  const co = C_(), j = co.job; if (!j || j.role === 'capo') return;
+  staffInit();
+  if (co.mfid >= 72 && R() < 0.4) {
+    const cur = club(j.clubId), l = S.clubs.filter(z => z.tier < cur.tier && z.tier >= Math.max(0, cur.tier - 2) && z.id !== cur.id);
+    const z = l.length ? pick(l) : null;
+    if (z) jobOffer(z.id, 'S', j.role === 'collab' && R() < 0.5 ? 'vice' : j.role, `Il mister ${j.npc} ha firmato con il ${z.name} e vuole portarti con sé nel suo staff.`);
+  } else if (co.sfid >= 70 && j.role === 'vice' && qualified(j.clubId, j.team, 'capo') && R() < 0.35)
+    jobOffer(j.clubId, j.team, 'capo', `${club(j.clubId).name} cambia allenatore e pensa a te per la prossima stagione: conosci la squadra meglio di chiunque.`);
 }

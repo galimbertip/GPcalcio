@@ -221,8 +221,7 @@ XBIND.mondo = () => BIND.mondo();
 XVIEWS.carriera = () => {
   const e = S.exec, h = e.hist, ch = S.coach ? S.coach.hist : [], ph = S.hist;
   const tot = ph.reduce((a, x) => ({ pres: a.pres + x.pres, gol: a.gol + x.gol }), { pres: 0, gol: 0 });
-  return `<div class="grid"><div class="card" style="grid-column:1/-1"><h3>Carriera da dirigente</h3>
-    ${h.length ? `<table class="stack"><tr><th>Stagione</th><th>Società</th><th>Ruolo</th><th class="n">Pos. squadra</th><th>Note</th></tr>${h.map(x => `<tr><td>${x.stagione}</td><td>${esc(x.club)}</td><td>${esc(x.ruolo)}</td><td class="n">${x.pos || '—'}</td><td class="mute">${esc(x.note)}</td></tr>`).join('')}</table>` : '<p class="mute">La prima stagione si chiude a giugno.</p>'}</div>
+  return `<div class="grid">${lifeCareerCard()}
    <div class="card"><h3>Da allenatore</h3>${ch.length ? `<div class="kv"><span>Stagioni</span><span>${ch.length}</span><span>Patentino più alto</span><span>${esc(bestLic())}</span></div>` : '<p class="mute">—</p>'}</div>
    <div class="card"><h3>Da calciatore</h3>${ph.length ? `<div class="kv"><span>Stagioni</span><span>${ph.length}</span><span>Presenze</span><span>${tot.pres}</span><span>Gol</span><span>${tot.gol}</span></div>` : `<p class="mute">${esc(PASSATO[e.from] ? PASSATO[e.from].n : '—')}</p>`}</div></div>`;
 };
