@@ -198,6 +198,11 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
 - **Patentini:** la UEFA B (e superiori) comprende la Licenza D anche nella pagina Patentini; il test di idoneità risulta superato anche dopo i 24 mesi se hai già la UEFA C; per i patentini posseduti non compaiono più i requisiti.
 - **Carriera:** un'unica tabella in ordine cronologico — stagione, società, squadra, ruolo, statistiche — per calciatore, allenatore e dirigente.
 
+## V.0.6.2 — dalla scrivania di nuovo in panchina; iscrizioni chiare (fatto)
+- Da dirigente puoi tornare ad allenare (Lavoro → "Torna in panchina"): patentini, qualità e storico da allenatore restano; chi non ha mai allenato parte dal corso propedeutico. E viceversa si può tornare dirigente quante volte si vuole, senza perdere lo storico.
+- Da dirigente arrivano ogni tanto offerte per tornare in panchina (se hai almeno la UEFA C); accettandole torni allenatore.
+- Diploma DS e patentini: tra i requisiti compare anche "Iscrizioni aperte adesso" o "chiuse" (con la data di riapertura per il diploma), e il pulsante dice perché è disattivato. Prima i requisiti erano tutti verdi ma il bando era chiuso.
+
 ## Roadmap
 - **V.0.7.0 — Presidente.** Bilancio, stadio, tifosi, nomine di DS e allenatore. Offerte più probabili dove eri un idolo.
 - **V.0.8.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.

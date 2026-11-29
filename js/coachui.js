@@ -58,7 +58,7 @@ CVIEWS.home = () => {
 CBIND.home = () => bindMsgs();
 
 function jobOfferBox(m) {
-  const o = m.offer, c = club(o.clubId), q = S.mode === 'coach' && qualified(o.clubId, o.team, o.role);
+  const o = m.offer, c = club(o.clubId), q = !!S.coach && qualified(o.clubId, o.team, o.role);
   return `<div class="card" style="margin-top:14px;background:var(--panel2)"><div class="row">${crest(c, true)}<div><b>${esc(c.name)}</b><br>
     <span class="mute">${esc(teamLabel(o.clubId, o.team))} · ${TIERS[c.tier].name} · ${esc(c.city)}</span></div></div>
     <div class="kv" style="margin-top:10px"><span>Ruolo</span><span>${RUOLI_T[o.role]}</span><span>Licenza richiesta</span><span>${reqLabel(reqFor(o.clubId, o.team, o.role))} ${q ? '<span class="ok-t">✔</span>' : '<span class="bad-t">✖</span>'}</span>
@@ -110,10 +110,10 @@ CVIEWS.patentini = () => {
     let st;
     if (got) st = `<span class="ok-t">✔ ${k === 'T' ? (hasLic('C') ? 'Superato (hai già la UEFA C)' : 'Idoneo (' + co.test.score + '/60)') : co.lic[k] ? 'Conseguita ' + seasonLabel(co.lic[k].season) + ' · ' + co.lic[k].voto + '/100' : 'Compresa nella ' + LIC[by]}</span>`;
     else if (cr && cr.k === k) st = `<span class="gold">${cr.state === 'domanda' ? 'Domanda inviata' : 'In corso'}</span>`;
-    else st = `<button class="pri" data-en="${k}" ${ok && open && !cr ? '' : 'disabled'}>Iscriviti</button>`;
+    else st = `<button class="pri" data-en="${k}" ${ok && open && !cr ? '' : 'disabled'}>${!open ? 'Iscrizioni chiuse' : cr ? 'Hai già un corso' : 'Iscriviti'}</button>`;
     return `<div class="course"><div class="row" style="justify-content:space-between"><b>${esc(K.n)}</b>${st}</div>
       <div class="mute" style="font-size:.8rem;margin:4px 0">Iscrizioni: ${win} · durata ${K.dur} settimane</div>
-      ${got ? '' : `<div class="reqs">${reqs.map(r => `<span class="${r.ok ? 'ok-t' : 'bad-t'}">${r.ok ? '✔' : '✖'} ${esc(r.t)}</span>`).join('')}</div>`}
+      ${got ? '' : `<div class="reqs">${reqs.map(r => `<span class="${r.ok ? 'ok-t' : 'bad-t'}">${r.ok ? '✔' : '✖'} ${esc(r.t)}</span>`).join('')}${k !== 'T' ? `<span class="${open ? 'ok-t' : 'bad-t'}">${open ? '✔ Iscrizioni aperte adesso' : '✖ Iscrizioni chiuse in questo periodo'}</span>` : ''}</div>`}
       ${!got && k !== 'T' ? `<div class="mute" style="font-size:.8rem;margin-top:4px">${esc(licenceText(k))}</div>` : ''}</div>`;
   };
   return `<div class="grid">

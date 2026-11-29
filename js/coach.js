@@ -714,3 +714,23 @@ function staffSeasonEnd() {
   } else if (co.sfid >= 70 && j.role === 'vice' && qualified(j.clubId, j.team, 'capo') && R() < 0.35)
     jobOffer(j.clubId, j.team, 'capo', `${club(j.clubId).name} cambia allenatore e pensa a te per la prossima stagione: conosci la squadra meglio di chiunque.`);
 }
+
+/* ---------- dalla scrivania di nuovo in panchina ---------- */
+function backToCoach() {
+  if (S.exec && S.exec.job) { closeExecSeason('Tornato ad allenare'); addMsg('GPverse', 'Torni in panchina', `Lasci ${club(S.exec.job.clubId).name}: riparte la carriera da allenatore.`); S.exec.job = null; S.exec.cl = null; S.exec.board = null; }
+  if (S.coach && S.coach.hist) {
+    const co = S.coach; S.mode = 'coach'; co.job = null; co.team = null; co.board = null; co.apps = []; co.vac = [];
+    S.youth = null; S.myRes = []; coachResetSS();
+    S.msgs.forEach(m => { if (m.state === 'open' && m.type !== 'joboffer') m.state = 'expired'; });
+    refreshVacancies(12);
+  } else {
+    initCoach(S.exec && PASSATO[S.exec.from] ? S.exec.from : undefined);
+    refreshVacancies(12);
+  }
+}
+// da dirigente, ogni tanto qualcuno ti rivuole in panchina
+function coachReturnOffer() {
+  const co = S.coach; if (!co || !co.lic || !hasLic('C') || R() > 0.012) return;
+  const l = S.clubs.filter(c => qualified(c.id, 'S', 'capo') && Math.abs([85, 68, 52, 40, 30, 21, 14, 9, 5][c.tier] - (co.rep + (S.exec ? S.exec.rep : 0) / 2)) < 14);
+  if (l.length) jobOffer(pick(l).id, 'S', 'capo', 'Ci serve un allenatore e abbiamo pensato a te: lasceresti la scrivania per tornare in panchina?');
+}

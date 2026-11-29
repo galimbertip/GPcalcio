@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.6.1', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.6.2', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -945,7 +945,7 @@ function acceptOffer(msgId) {
   const m = S.msgs.find(x => x.id === msgId); if (!m || m.state !== 'open') return;
   const p = S.player;
   if (m.type === 'career') { m.state = 'accepted'; retire('infortunio'); return; }
-  if (m.type === 'joboffer') { coachAcceptOffer(m); return; }
+  if (m.type === 'joboffer') { if (S.mode === 'exec') { if (!S.coach || !S.coach.hist) initCoach(); else S.mode = 'coach'; if (S.exec && S.exec.job) { closeExecSeason('Tornato ad allenare'); S.exec.job = null; S.exec.cl = null; S.exec.board = null; } } coachAcceptOffer(m); return; }
   if (m.type === 'execjob') { execAcceptJob(m); return; }
   if (m.type === 'sellofer') { execAcceptSale(m); return; }
   if (m.type === 'execswitch') { execAcceptSwitch(m); return; }
@@ -1406,7 +1406,7 @@ function migrate() {
   if (!S.npcId) S.npcId = 0;
   if (!p.studio) p.studio = 'diploma';
   if (!p.cal) p.cal = {};
-  if (!p.tmpl) {                                   // dalla V.0.6.1 l'extra abituale diventa un programma settimanale
+  if (!p.tmpl) {                                   // dalla V.0.6.2 l'extra abituale diventa un programma settimanale
     p.tmpl = {}; const k = EXTRA_TO_PERS[(p.train && p.train.extra) || 'none'];
     if (k) { p.tmpl[1] = { x: k }; p.tmpl[3] = { x: k }; }
   }
@@ -1416,7 +1416,7 @@ function migrate() {
   if (!S.gameId) S.gameId = Date.now().toString(36) + Math.floor(R() * 1e6).toString(36);
   if (p && p.sp == null) p.sp = 50;
   if (p && !p.lato) p.lato = 'c';
-  // salvataggi di prima della V.0.6.1: le giovanili crescono da questa settimana in poi, senza salti
+  // salvataggi di prima della V.0.6.2: le giovanili crescono da questa settimana in poi, senza salti
   if (S.youth && S.youth.age0 == null && S.youth.str) { const y = youthCat(myClub()); if (y) { S.youth.age0 = y.d - 0.6; S.youth.season = S.season; S.youth.w0 = S.week; } }
   S.clubs.forEach(c => {
     if (!c.style) c.style = ['tec', 'fis', 'tat'][c.id % 3];
@@ -1427,7 +1427,7 @@ function migrate() {
 }
 function saveLocal() { try { localStorage.setItem(GAME.saveKey, JSON.stringify(S)); } catch (e) { } if (typeof dbSaveSoon === 'function') dbSaveSoon(); }
 function loadLocal() { try { const t = localStorage.getItem(GAME.saveKey); if (t) { S = JSON.parse(t); migrate(); dbAfterLoad(); return true; } } catch (e) { } return false; }
-// l'anagrafe va con la partita: se manca (salvataggio di prima della V.0.6.1) si crea adesso
+// l'anagrafe va con la partita: se manca (salvataggio di prima della V.0.6.2) si crea adesso
 function dbAfterLoad() {
   if (typeof dbLoad !== 'function') return;
   DB = dbLoad();

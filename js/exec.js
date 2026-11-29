@@ -25,6 +25,13 @@ function playerValue(o, age, tier) {
 /* ---------- avvio ---------- */
 function initExec(from, bg) {
   const p = S.player;
+  // si torna alla scrivania: lo storico e le qualità da dirigente restano
+  if (S.exec && S.exec.hist) {
+    S.mode = 'exec'; const e = S.exec; e.job = null; e.cl = null; e.board = null; e.apps = []; e.vac = [];
+    S.youth = null; S.myRes = []; if (S.coach) S.coach.job = null;
+    S.msgs.forEach(m => { if (m.state === 'open' && m.type !== 'execswitch') m.state = 'expired'; });
+    refreshExecVac(14); return;
+  }
   let a;
   if (bg) { const b = PASSATO[bg].a; a = { val: b + gauss(), tra: 6 + gauss(), eco: 5 + STUDIO[p.studio].pt / 2 + gauss(), ret: b - 1 + PASSATO[bg].rep / 8 + gauss(), lea: b - 1 + gauss() }; }
   else if (from === 'coach') { const c = S.coach.attrs; a = { val: 4 + (c.gio + c.tat) * 0.3, tra: 6 + gauss(), eco: 5 + STUDIO[p.studio].pt / 2, ret: 5 + S.coach.rep / 8, lea: 4 + c.mot * 0.45 }; }
@@ -403,6 +410,7 @@ function execEvents() {
   const e = E_(), w = S.week;
   S.msgs.forEach(m => { if (m.state === 'open' && m.exp && (m.exp < w || (w === 1 && m.exp > 40))) m.state = 'expired'; });
   execDecideApps();
+  if (typeof coachReturnOffer === 'function') coachReturnOffer();
   e.vac = e.vac.filter(v => v.exp >= nowAbs());
   const target = w >= 36 || w <= 4 ? 16 : 8;
   if (e.vac.length < target) refreshExecVac(Math.min(3, target - e.vac.length));

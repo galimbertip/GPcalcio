@@ -71,6 +71,7 @@ XVIEWS.lavoro = () => {
   const list = e.vac.slice().sort((a, b) => execPrestige(b.clubId, b.role) - execPrestige(a.clubId, a.role));
   const pend = new Set(e.apps.map(a => a.vid));
   return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">
+   <div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Tornare ad allenare?</h3><span class="mute">Puoi lasciare la scrivania e tornare in panchina: patentini, qualità e storico da allenatore restano tuoi${S.coach ? '' : ' (se non hai patentini, si parte dal corso propedeutico)'}.</span></div><button id="bToCoach">Torna in panchina…</button></div></div>
    ${j ? `<div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Incarico attuale</h3>${esc(EROLE[j.role])} · <b>${esc(club(j.clubId).name)}</b> (${TIERS[club(j.clubId).tier].name})</div><button class="no" id="bRes">Dimettiti…</button></div></div>` : ''}
    <div class="card"><h3>Incarichi liberi</h3>
     <p class="mute" style="font-size:.85rem;margin-top:0">Osservatore e responsabile del settore giovanile non richiedono qualifiche. Il DS nei professionisti deve essere iscritto all'Elenco Speciale; il DT, nel gioco, deve avere un patentino alto da allenatore.</p>
@@ -82,10 +83,15 @@ XVIEWS.lavoro = () => {
       : '<p class="mute">Nessun incarico libero al momento.</p>'}</div></div>`;
 };
 XBIND.lavoro = () => {
+  $('#bToCoach').onclick = async () => {
+    const r = await modal('Tornare ad allenare?', 'Lasci l\'incarico da dirigente (se ne hai uno) e torni alla carriera da allenatore: cercherai una panchina tra le offerte in Lavoro.', [['Annulla'], ['Torno in panchina', 'pri']]);
+    if (r.i === 1) { backToCoach(); saveLocal(); VIEW = 'lavoro'; render(); }
+  };
   document.querySelectorAll('[data-ap]').forEach(b => b.onclick = () => { const er = execApply(+b.dataset.ap); toast(er || 'Candidatura inviata'); saveLocal(); render(); });
   if ($('#bRes')) $('#bRes').onclick = async () => { const r = await modal('Dimettersi?', 'Lasci subito la società.', [['Annulla'], ['Mi dimetto', 'no']]); if (r.i === 1) { execResign(); saveLocal(); render(); } };
 };
 
+function nextWin(win) { const w = S.week; const f = win.map(x => x[0]).sort((a, b) => a - b); return f.find(a => a > w) || f[0]; }
 XVIEWS.diploma = () => {
   const e = S.exec, rk = execRanking();
   const row = k => {
@@ -93,10 +99,11 @@ XVIEWS.diploma = () => {
     let st;
     if (e.dip) st = '<span class="ok-t">✔ Diplomato</span>';
     else if (e.course && e.course.k === k) st = `<span class="gold">${e.course.state === 'domanda' ? 'Domanda inviata' : 'In corso'}</span>`;
-    else st = `<button class="pri" data-en="${k}" ${reqs.every(r => r.ok) && open && !e.course ? '' : 'disabled'}>Iscriviti</button>`;
+    else st = `<button class="pri" data-en="${k}" ${reqs.every(r => r.ok) && open && !e.course ? '' : 'disabled'}>${!open ? 'Iscrizioni chiuse' : e.course ? 'Hai già un corso' : 'Iscriviti'}</button>`;
     return `<div class="course"><div class="row" style="justify-content:space-between"><b>${esc(K.n)}</b>${st}</div>
       <div class="mute" style="font-size:.8rem;margin:4px 0">Iscrizioni: ${K.win.map(([a, b]) => shortDate(a) + ' – ' + shortDate(b)).join(' e ')} · ${esc(K.note)}</div>
-      <div class="reqs">${reqs.map(r => `<span class="${r.ok ? 'ok-t' : 'bad-t'}">${r.ok ? '✔' : '✖'} ${esc(r.t)}</span>`).join('')}</div></div>`;
+      <div class="reqs">${reqs.map(r => `<span class="${r.ok ? 'ok-t' : 'bad-t'}">${r.ok ? '✔' : '✖'} ${esc(r.t)}</span>`).join('')}
+        ${e.dip ? '' : `<span class="${open ? 'ok-t' : 'bad-t'}">${open ? '✔ Iscrizioni aperte adesso' : '✖ Iscrizioni chiuse: riaprono il ' + shortDate(nextWin(K.win))}</span>`}</div></div>`;
   };
   return `<div class="grid">
    <div class="card"><h3>Diploma di Direttore Sportivo</h3>${row('DSC')}${row('DSA')}
