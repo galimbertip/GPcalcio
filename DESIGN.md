@@ -163,6 +163,9 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
 - I compagni e le squadre giovanili crescono settimana dopo settimana durante la stagione, non più a scatti.
 - In Formazione le stelle relative alla squadra sono meno nervose (una stella ogni 3,5 punti invece di 2).
 
+## V.0.5.9 — nessun salto nei salvataggi in corso (fatto)
+- Nei salvataggi iniziati prima della V.0.5.8 la crescita delle squadre giovanili parte dalla settimana in cui si carica la partita, così compagni e squadre crescono insieme senza scatti.
+
 ## Roadmap
 - **V.0.6.0 — Presidente.** Bilancio, stadio, tifosi, nomine di DS e allenatore. Offerte più probabili dove eri un idolo.
 - **V.0.7.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.

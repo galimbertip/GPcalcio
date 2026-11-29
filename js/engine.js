@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.5.8', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.5.9', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -199,7 +199,7 @@ function compById(id) { return id === 'Y' ? S.youth : id === 'T' ? S.torneo : S.
 // nelle giovanili le squadre crescono durante la stagione insieme ai ragazzi
 function youthGrowth(comp) {
   if (!comp || comp.age0 == null || comp.season !== S.season || (S.mode && S.mode !== 'player')) return 1;
-  const a = comp.age0, w = Math.min(Math.max(S.week - 1, 0), 39) / 52;
+  const a = comp.age0 + Math.min(Math.max((comp.w0 || 1) - 1, 0), 39) / 52, w = Math.min(Math.max(S.week - (comp.w0 || 1), 0), 39 - Math.min((comp.w0 || 1) - 1, 39)) / 52;
   return interp(AGE_CURVE, a + w) / interp(AGE_CURVE, a);
 }
 function teamStr(comp, id) { return comp.kind === 'senior' ? S.clubs[id].str : comp.str[id] * youthGrowth(comp); }
@@ -1282,7 +1282,7 @@ function migrate() {
   if (!S.npcId) S.npcId = 0;
   if (!p.studio) p.studio = 'diploma';
   if (!p.cal) p.cal = {};
-  if (!p.tmpl) {                                   // dalla V.0.5.8 l'extra abituale diventa un programma settimanale
+  if (!p.tmpl) {                                   // dalla V.0.5.9 l'extra abituale diventa un programma settimanale
     p.tmpl = {}; const k = EXTRA_TO_PERS[(p.train && p.train.extra) || 'none'];
     if (k) { p.tmpl[1] = { x: k }; p.tmpl[3] = { x: k }; }
   }
@@ -1291,6 +1291,8 @@ function migrate() {
   if (!S.mode) S.mode = 'player';
   if (p && p.sp == null) p.sp = 50;
   if (p && !p.lato) p.lato = 'c';
+  // salvataggi di prima della V.0.5.9: le giovanili crescono da questa settimana in poi, senza salti
+  if (S.youth && S.youth.age0 == null && S.youth.str) { const y = youthCat(myClub()); if (y) { S.youth.age0 = y.d - 0.6; S.youth.season = S.season; S.youth.w0 = S.week; } }
   S.clubs.forEach(c => {
     if (!c.style) c.style = ['tec', 'fis', 'tat'][c.id % 3];
     if (!c.coach) c.coach = pick(NOMI) + ' ' + pick(COGNOMI);
