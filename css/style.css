@@ -164,3 +164,6 @@ table.fm tr.xr td.rl{color:var(--gold)}
 .fsel.p-rest{background:#2a2f3c;color:var(--mute)}
 .fsel option{background:#1e222c;color:var(--txt)}
 .lbar{height:8px;background:#0e1016;border-radius:4px;overflow:hidden}.lbar i{display:block;height:100%}
+
+.lnk{color:#c9b6ff;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px}.lnk:hover{color:#fff}
+.modal .card{max-height:86vh;overflow:auto;max-width:620px}

@@ -166,6 +166,16 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
 ## V.0.5.9 — nessun salto nei salvataggi in corso (fatto)
 - Nei salvataggi iniziati prima della V.0.5.8 la crescita delle squadre giovanili parte dalla settimana in cui si carica la partita, così compagni e squadre crescono insieme senza scatti.
 
+## V.0.5.10 — riepilogo di fine stagione, ruolo previsto, schede (fatto)
+- **Campionati giovanili con promozioni e retrocessioni:** ogni categoria (Giovanissimi, Allievi, Juniores) di ogni club gioca Provinciale o Regionale (Nazionale per i professionisti). Il livello di partenza dipende dalla prima squadra; chi vince il girone sale, le ultime due scendono. Gli avversari sono club dello stesso livello.
+- **Riepilogo di fine stagione** (in Posta e in Squadra → "Le formazioni del club"): piazzamento e destino della prima squadra, piazzamento e promozione/retrocessione della tua formazione, in che campionato gioca ogni formazione l'anno dopo, dove giochi tu (o che non sei confermato).
+- **Ruolo previsto nelle offerte da calciatore:** titolare fisso, titolare, rotazione, riserva, ultimo della rosa (le offerte da allenatore e dirigente mostravano già il ruolo). Per le giovanili anche categoria e campionato.
+- **Schede cliccabili:** nomi di società, allenatori, compagni e del tuo amico in Posta, nelle classifiche, nei risultati e nella rosa aprono una scheda.
+  - Società: categoria e posizione, forza, vivaio, strutture, allenatore (stile e modulo), ambizioni, situazione economica, livello delle giovanili, ultime stagioni con promozioni e retrocessioni, le tue presenze, e i concorrenti nel tuo ruolo (gli stessi che troverai se ci vai).
+  - Allenatore: squadra, stile, modulo, da quando è in panchina, fiducia in te.
+  - Compagno: ruolo e posizione, età, livello, amico o nuovo arrivato.
+- Ogni club tiene lo storico delle ultime 8 stagioni.
+
 ## Roadmap
 - **V.0.6.0 — Presidente.** Bilancio, stadio, tifosi, nomine di DS e allenatore. Offerte più probabili dove eri un idolo.
 - **V.0.7.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.
