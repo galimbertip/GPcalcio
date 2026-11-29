@@ -343,7 +343,8 @@ VIEWS.allen = () => {
      <div class="row" style="margin-top:10px;gap:18px;font-size:.88rem"><span>Sedute di squadra: <b>${tw.n}/${tw.sched}</b></span><span>Sedute extra: <b>${tw.extraN}</b></span>
        <span>Indice di lavoro: <b class="${tw.work == null ? '' : tw.work >= 1.15 ? 'ok-t' : tw.work < 0.9 ? 'bad-t' : ''}">${tw.work == null ? '—' : tw.work.toFixed(2)}</b></span></div>
      ${warn.map(x => `<div class="warn">⚠ ${esc(x)}</div>`).join('')}
-     <div class="row" style="margin-top:10px"><button id="bTmpl" ${past ? 'disabled' : ''}>Usa i miei extra come programma abituale</button><button id="bReset" ${past ? 'disabled' : ''}>Ripristina il programma del mister</button></div>
+     <div class="row" style="margin-top:10px"><button id="bReset" ${past ? 'disabled' : ''}>Annulla le modifiche a questa settimana</button><button id="bTmpl" ${past ? 'disabled' : ''}>Azzera il mio programma abituale</button></div>
+     <p class="mute" style="font-size:.82rem;margin:8px 0 0">Il tuo programma si ripete da solo nelle settimane successive. Se in un giorno che usi per te il mister mette allenamento o partita, vale quello del mister. Vacanze e sosta hanno un programma a parte.</p>
      <p class="mute" style="font-size:.82rem;margin:10px 0 0">Le sedute di squadra le decide il mister: puoi andarci, saltarle o sostituirle. La riga "I miei extra" e i giorni liberi sono tuoi. Gli extra disponibili cambiano con l'età (oggi ne hai ${pl.length - 1}): i più piccoli giocano al parchetto, poi arrivano corsa, palestra, analisi video, personal trainer.</p></div>
    <div class="grid">
     <div class="card"><h3>Cosa alleni questa settimana</h3>${focus.map(([n, v]) => `<div class="attr"><span>${n}</span><span style="flex:1;margin-left:12px"><div class="bar"><i style="width:${v / fmax * 100}%"></i></div></span></div>`).join('')}</div>
@@ -370,7 +371,7 @@ function playerCalDecor(w, di) {
 BIND.allen = () => {
   const el = $('#tImp'); if (el) el.onchange = e => { S.player.train.imp = e.target.value; saveLocal(); render(); toast('Impegno aggiornato'); };
   document.querySelectorAll('.fsel').forEach(x => x.onchange = () => { setDayChoice(SEL.wk, +x.dataset.d, x.dataset.f, x.value); saveLocal(); render(); });
-  $('#bTmpl').onclick = () => { saveTemplate(SEL.wk); saveLocal(); render(); toast('Programma abituale salvato: vale per tutte le settimane che non modifichi'); };
+  $('#bTmpl').onclick = () => { clearTemplate(); saveLocal(); render(); toast('Programma abituale azzerato: le prossime settimane ripartono da quello del mister'); };
   $('#bReset').onclick = () => { resetWeek(SEL.wk); saveLocal(); render(); toast('Settimana ripristinata'); };
   $('#wPrev').onclick = () => { SEL.wk--; render(); }; $('#wNext').onclick = () => { SEL.wk++; render(); }; $('#wNow').onclick = () => { SEL.wk = S.week + 1; render(); };
   document.querySelectorAll('.cd[data-w]').forEach(c => c.onclick = () => { const w = +c.dataset.w; if (w > S.week) { SEL.wk = w; render(); } });
@@ -485,6 +486,7 @@ VIEWS.comp = () => {
   if (!c) return `<div class="card"><p class="mute">Nessuna competizione: sei svincolato. Puoi consultare tutti i campionati nella sezione Campionati.</p></div>`;
   let out = '';
   if (S.youth) out += S.youth.base ? `<div class="card"><h2>${esc(S.youth.name)}</h2><p class="mute">Nell'attività di base la FIGC non prevede classifiche: si gioca per imparare e giocano tutti.</p>${resTable(S.myRes.filter(r => !r.senior).slice().reverse())}</div>` : tableCard(S.youth, c.id);
+  if (S.torneo && S.torneo.teams.includes(c.id)) out += tableCard(S.torneo, c.id);
   out += tableCard(compOfClub(c.id), c.id);
   return `<div class="grid">${out}</div>`;
 };

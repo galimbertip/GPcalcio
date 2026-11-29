@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.5.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.5.1', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -195,7 +195,7 @@ function buildSeniorComps() {
   });
 }
 function compOfClub(cid) { const c = club(cid); return S.comps.find(x => x.tier === c.tier && x.girone === c.girone); }
-function compById(id) { return id === 'Y' ? S.youth : S.comps.find(c => c.id === id); }
+function compById(id) { return id === 'Y' ? S.youth : id === 'T' ? S.torneo : S.comps.find(c => c.id === id); }
 function teamStr(comp, id) { return comp.kind === 'senior' ? S.clubs[id].str : comp.str[id]; }
 function sortedTable(comp) {
   return Object.entries(comp.table).map(([id, r]) => Object.assign({ id: +id }, r))
@@ -308,7 +308,10 @@ function myWeekPlan(week) {
   if (!lvl) return weekPlan(week, null);
   const comp = p.status === 'youth' ? S.youth : compOfClub(c.id);
   const sc = p.status === 'youth' && p.callUp ? compOfClub(c.id) : null;
-  return weekPlan(week, lvl, c, comp, sc);
+  const pl = weekPlan(week, lvl, c, comp, sc);
+  const mt = p.status === 'youth' && S.torneo ? matchOfWeek(S.torneo, c.id, week) : null;
+  if (mt && pl.phase === 'stagione') { pl.days[PLANS[lvl].md].m.push(mt); pl.label += ' · torneo di fine stagione'; }
+  return pl;
 }
 /* calendario personale: per ogni giorno cosa fai davvero (il mister propone, tu decidi) */
 const calKey = (season, week) => season * 100 + week;
@@ -323,7 +326,7 @@ function persList() { return Object.keys(PERS).filter(persAvailable); }
 // giorno per giorno: due sedute (quelle del mister, se ci sono) + la riga "i miei extra"
 function dayChoices(week) {
   const p = S.player, plan = myWeekPlan(week), ov = (p.cal && p.cal[calKey(S.season, week)]) || {};
-  const off = plan.phase === 'vacanze' || plan.phase === 'sosta', tm = off ? {} : (p.tmpl || {});
+  const off = plan.phase === 'vacanze' || plan.phase === 'sosta', tm = (off ? p.tmplOff : p.tmpl) || {};
   const days = plan.days.map((d, i) => {
     const o = ov[i] || {}, t = tm[i] || {};
     const slots = [0, 1].map(k => {
@@ -344,7 +347,27 @@ function setDayChoice(week, day, field, val) {
   const k = calKey(S.season, week), o = p.cal[k] || (p.cal[k] = {});
   o[day] = Object.assign({}, o[day] || {}, { [field]: val });
   for (const key in p.cal) if (+key < calKey(S.season, S.week)) delete p.cal[key];
+  carryTemplate(week);
 }
+/* Il tuo programma si ripete da solo nelle settimane successive: ogni modifica alle sedute personali
+   aggiorna il "programma abituale". Le sedute e le partite del mister restano sempre prioritarie:
+   se un giorno libero diventa giorno di allenamento, vale l'allenamento.
+   C'è un programma per la stagione e uno per vacanze e sosta. */
+function carryTemplate(week) {
+  const p = S.player, dc = dayChoices(week), key = dc.off ? 'tmplOff' : 'tmpl';
+  const t = Object.assign({}, p[key] || {});
+  dc.days.forEach((d, i) => {
+    const o = Object.assign({}, t[i] || {});
+    d.slots.forEach((s, k) => {
+      if (s.kind !== 'free' || s.post) return;                  // giorno del mister: non tocca la tua abitudine
+      if (s.v !== 'riposo') o['s' + k] = s.v; else delete o['s' + k];
+    });
+    if (!d.match.length) { if (d.x !== 'riposo') o.x = d.x; else delete o.x; }
+    if (Object.keys(o).length) t[i] = o; else delete t[i];
+  });
+  p[key] = t;
+}
+function clearTemplate() { const p = S.player; p.tmpl = {}; p.tmplOff = {}; }
 function resetWeek(week) { const p = S.player; if (p.cal) delete p.cal[calKey(S.season, week)]; }
 // salva le sedute personali di questa settimana come programma abituale
 function saveTemplate(week) {
@@ -448,6 +471,7 @@ function planPlayerMatch() {
       if ((t.starters.some(x => x.me) || t.bench.some(x => x.me)) && R() < 0.75) { comp = sc; senior = true; lu = t; }
     }
     if (!comp && youthToday) comp = S.youth;
+    if (!comp && S.torneo && S.torneo.weeks.includes(wk) && S.torneo.teams.includes(c.id)) comp = S.torneo;
   }
   if (!comp) return null;
   const kind = senior ? 'S' : 'Y', f = formatOfTeam(kind), base = comp.kind === 'youth' && comp.base;
@@ -689,6 +713,7 @@ function moveTo(cid, status, contract) {
     (old ? 'Lasci ' + old.name + '. ' : '') + 'Da oggi sei un giocatore di ' + x.name + ' (' + TIERS[x.tier].name + ').' +
     (status === 'youth' ? ' Giocherai nel settore giovanile.' : ''));
   if (status === 'youth') buildYouthComp(); else S.youth = null;
+  S.torneo = null;
   // a metà stagione il bilancio della stagione resta unico
 }
 function closeClubSpell() { /* riservato alle prossime versioni (storico trasferimenti) */ }
@@ -708,7 +733,81 @@ function calendarEvents() {
   if (wk > END_WEEK && wk <= 50) genOffers(wk <= 46 ? 1.2 : 0.6);
   if (p.status === 'free' && S.freeWeeks === 40)
     addMsg('Il tuo procuratore', 'Un anno senza squadra', 'È passato quasi un anno senza contratto. Puoi continuare ad allenarti da solo e sperare in una chiamata, oppure pensare al ritiro (lo trovi nel tuo profilo).');
+  if (wk === 36) buildTorneo();
+  if (wk === END_WEEK && S.torneo) torneoEnd();
+  if (wk >= 37 && wk <= 46) provinoInvite();
   if (typeof playerEvents === 'function') playerEvents();
+}
+/* ---------- tornei di fine stagione e provini (bambini e ragazzi) ---------- */
+const TORNEI = ['Memorial', 'Trofeo', 'Torneo', 'Coppa'];
+function buildTorneo() {
+  S.torneo = null;
+  const p = S.player, c = myClub(); if (p.status !== 'youth' || !c) return;
+  const cat = youthCat(c); if (!cat || cat.d > 14) return;
+  const near = S.clubs.filter(x => x.id !== c.id && cityDist(x, c) < 8).sort((a, b) => cityDist(a, c) - cityDist(b, c));
+  const big = shuffle(S.clubs.filter(x => x.id !== c.id && x.youth > c.youth + 4 && cityDist(x, c) < (cat.d <= 12 ? 7 : 12))).slice(0, 2);
+  const teams = [c.id];
+  for (const x of big.concat(shuffle(near.slice(0, 10)))) { if (teams.length >= 4) break; if (!teams.includes(x.id)) teams.push(x.id); }
+  if (teams.length < 4) return;
+  const age = cat.d - 0.6, str = {};
+  teams.forEach(id => str[id] = Math.round(S.clubs[id].youth * interp(AGE_CURVE, age) * 10) / 10);
+  const host = S.clubs[teams[1 + rint(0, 2)]];
+  const name = pick(TORNEI) + ' ' + (R() < 0.5 ? 'Città di ' + host.city : host.name) + ' · ' + cat.name;
+  const comp = makeComp('T', name, teams, 37, 39, 'youth', { str, base: cat.base, torneo: true });
+  comp.rounds = comp.rounds.slice(0, teams.length - 1); comp.weeks = [37, 38, 39];
+  S.torneo = comp;
+  addMsg('Settore giovanile — ' + c.name, 'Torneo di fine stagione',
+    `Finito il campionato, la squadra partecipa al "${name}": tre partite in tre weekend, a partire da sabato prossimo. Ci saranno anche ` +
+    `${big.length ? big.map(x => x.name).join(' e ') + ' e ' : ''}gli osservatori di diverse società: è l'occasione per farsi notare.`);
+}
+function torneoEnd() {
+  const t = S.torneo, p = S.player, c = myClub(); S.torneo = null;
+  if (!c || !t.teams.includes(c.id)) return;
+  const tb = sortedTable(t), pos = tb.findIndex(r => r.id === c.id) + 1;
+  const mine = S.myRes.filter(r => r.comp === t.name), pres = mine.filter(r => r.played), g = mine.reduce((a, r) => a + r.g, 0);
+  const vm = pres.length ? pres.reduce((a, r) => a + (r.voto || 6), 0) / pres.length : 0;
+  if (pos === 1) { p.morale = clamp(p.morale + 8, 0, 100); (S.trophiesP = S.trophiesP || []).push({ season: S.season, name: t.name }); }
+  addMsg('Settore giovanile — ' + c.name, pos === 1 ? 'Avete vinto il torneo!' : 'Torneo concluso: ' + pos + '° posto',
+    `${t.name}. Classifica finale: ${tb.map((r, i) => (i + 1) + '. ' + S.clubs[r.id].name + ' ' + r.pt + ' pt').join(' · ')}.` +
+    (pres.length ? ` Tu: ${pres.length} partite, ${g} gol${g === 1 ? '' : ''}.` : ''));
+  // gli osservatori presenti al torneo
+  if (pres.length && vm >= 6.5) {
+    const x = t.teams.map(id => S.clubs[id]).filter(x => x.id !== c.id && x.youth > c.youth + 1).sort((a, b) => b.youth - a.youth)[0];
+    if (x && R() < 0.25 + (vm - 6.5) * 0.4 && !S.msgs.some(m => m.state === 'open' && m.offer && m.offer.clubId === x.id))
+      addMsg('Osservatori — ' + x.name, 'Ti abbiamo visto al torneo',
+        `Gli osservatori di ${x.name} (${TIERS[x.tier].name}) erano al torneo e ti hanno notato. Ti propongono di entrare nel loro settore giovanile dalla prossima stagione.`,
+        { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'youth' }, exp: S.week + 6 });
+  }
+}
+// a fine stagione le società più importanti invitano i ragazzi ai provini
+function provinoInvite() {
+  const p = S.player, c = myClub(); if (p.status !== 'youth' || !c) return;
+  const age = ageNow(); if (age < 6 || age > 15) return;
+  if ((S.provinoS || 0) >= S.season * 10 + 2) return;              // massimo due inviti a stagione
+  if (S.msgs.some(m => m.ev === 'provino' && m.state === 'open')) return;
+  const pf = perf(), o = ovr(), af = ageFloat();
+  const pr = 0.06 + Math.max(0, pf - 6.2) * 0.12 + (o > youthStrAt(c, af) + 3 ? 0.08 : 0);
+  if (R() > pr) return;
+  const x = shuffle(S.clubs.filter(x => x.id !== c.id && youthStrAt(x, af) > youthStrAt(c, af) + 1.5 && youthStrAt(x, af) < o + 8 && (age >= 13 || cityDist(x, p) < 10)))[0];
+  if (!x) return;
+  S.provinoS = Math.max(S.provinoS || 0, S.season * 10) + 1;
+  addMsg('Osservatori — ' + x.name, 'Invito a un provino: ' + x.name,
+    `${x.name} (${TIERS[x.tier].name}) organizza i provini per la prossima stagione e ti invita a partecipare. ` +
+    (age >= 14 && cityDist(x, p) > 15 ? 'È lontano: se ti prendono andresti in convitto. ' : '') + 'Una mattinata di esercizi e partitelle davanti ai loro tecnici.',
+    { type: 'event', state: 'open', ev: 'provino', club: x.id, exp: Math.min(52, S.week + 2) });
+}
+// esito del provino: dipende da quanto sei forte rispetto ai ragazzi di quella società, più un po' di fortuna
+function provinoResult(m) {
+  if (!m || m.club == null) return { offers: 1 };
+  const x = S.clubs[m.club], af = ageFloat(), gap = ovr() - youthStrAt(x, af);
+  const cond = (S.player.cond - 80) / 40, ch = clamp(0.45 + gap * 0.06 + cond * 0.15 + gauss() * 0.12, 0.05, 0.92);
+  if (R() < ch) {
+    addMsg('Osservatori — ' + x.name, 'Provino superato: ' + x.name,
+      `Hai convinto i tecnici di ${x.name}: ti vogliono nel loro settore giovanile.`,
+      { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'youth' }, exp: S.week + 4 });
+    return { morale: 8, rep: 2, _r: 'Sei andato forte: ' + x.name + ' ti ha fatto un\'offerta (la trovi in Posta).' };
+  }
+  return { morale: -5, attr: { det: 0.2 }, _r: 'Non è andata: ' + x.name + ' ti ringrazia e ti terrà d\'occhio. Esperienza che fa crescere.' };
 }
 function checkCallUp() {
   const p = S.player, c = myClub();
@@ -804,7 +903,7 @@ function promoteRelegate() {
 }
 
 function newSeason() {
-  S.season++; S.week = 1;
+  S.torneo = null; S.season++; S.week = 1;
   const p = S.player;
   // contratti
   if (p.status === 'senior' && p.contract) {
@@ -908,6 +1007,7 @@ function advanceWeek() {
   const pm = planPlayerMatch();
   for (const c of S.comps) simRound(c, S.week, pm);
   if (S.youth) simRound(S.youth, S.week, pm);
+  if (S.torneo) simRound(S.torneo, S.week, pm);
   let rec = null;
   if (pm && pm.result) rec = processPlayerMatch(pm);
   weekly(pm);
@@ -938,7 +1038,7 @@ function migrate() {
   if (!S.npcId) S.npcId = 0;
   if (!p.studio) p.studio = 'diploma';
   if (!p.cal) p.cal = {};
-  if (!p.tmpl) {                                   // dalla V.0.5.0 l'extra abituale diventa un programma settimanale
+  if (!p.tmpl) {                                   // dalla V.0.5.1 l'extra abituale diventa un programma settimanale
     p.tmpl = {}; const k = EXTRA_TO_PERS[(p.train && p.train.extra) || 'none'];
     if (k) { p.tmpl[1] = { x: k }; p.tmpl[3] = { x: k }; }
   }

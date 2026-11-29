@@ -105,6 +105,15 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
   - Rosso diretto 1–3 giornate, doppio giallo 1. Durante la squalifica non vieni convocato.
 - **Fix:** un contratto firmato a stagione finita (mercato estivo) non scade più alla nuova stagione: conta dalla stagione che inizia. Vale anche per i contratti di allenatore, dirigente e i giocatori presi dal DS.
 
+## V.0.5.1 — programma che si ripete, tornei e provini (fatto)
+- **Il programma personale si ripete da solo:**
+  - Ogni modifica ai giorni liberi e alla riga "I miei extra" diventa il programma abituale delle settimane successive.
+  - Le sedute e le partite del mister hanno sempre la precedenza: se un tuo giorno libero diventa giorno di allenamento, vale l'allenamento.
+  - Saltare una seduta del mister vale solo per quella settimana.
+  - Un programma per la stagione e uno per vacanze e sosta. Pulsanti: annulla le modifiche della settimana, azzera il programma abituale.
+- **Tornei di fine stagione (fino ai Giovanissimi):** a fine campionato la squadra gioca un torneo a 4 squadre, con 3 partite nelle settimane 37–39, spesso contro società più forti. Ci sono la classifica in Competizione e il resoconto finale. Chi gioca bene può ricevere un'offerta dagli osservatori presenti.
+- **Provini (6–15 anni):** tra fine stagione e agosto le società più forti invitano ai provini (massimo due a stagione, più probabili se giochi bene). Se vai, l'esito dipende dal tuo livello rispetto ai loro ragazzi e dalla condizione; se lo superi arriva l'offerta.
+
 ## Roadmap
 - **V.0.6.0 — Presidente.** Bilancio, stadio, tifosi, nomine di DS e allenatore. Offerte più probabili dove eri un idolo.
 - **V.0.7.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.

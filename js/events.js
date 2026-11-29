@@ -130,7 +130,10 @@ const EVENTS = [
     b: 'Un avversario della prossima partita ti prende in giro sui social.', def: 1,
     o: [['Rispondo a tono', { rep: 1, morale: 2, hot: 1 }, 'Domenica sarà una battaglia.'],
         ['Ignoro', { attr: { det: 0.1 } }, 'Risponderai sul campo.']] },
-  { k: 'provino', from: 'Un osservatore', when: c => c.free && c.age >= 14, t: 'Un provino',
+  { k: 'provino', from: 'Osservatori', when: () => false, t: 'Provino', b: '', def: 1,
+    o: [['Vado al provino', (c, m) => provinoResult(m), ''],
+        ['No, resto nella mia squadra', { fid: 2, morale: -1 }, 'Il tuo mister apprezza la fedeltà.']] },
+  { k: 'provinoS', from: 'Un osservatore', when: c => c.free && c.age >= 14, t: 'Un provino',
     b: 'Un osservatore ti invita a un provino con una squadra della zona.', def: 0,
     o: [['Vado', { offers: 1, cond: -5 }, 'Hai dato tutto: vedremo.'],
         ['Non mi sento pronto', { morale: -3 }, 'Peccato.']] },
@@ -150,7 +153,7 @@ function resolveEvent(id, i, auto) {
   const m = S.msgs.find(x => x.id === id); if (!m || m.type !== 'event' || m.state !== 'open') return '';
   const ev = EVENTS.find(e => e.k === m.ev); if (!ev) { m.state = 'declined'; return ''; }
   const o = ev.o[i] || ev.o[ev.def || 0];
-  let fx = typeof o[1] === 'function' ? o[1](evCtx()) : o[1];
+  let fx = typeof o[1] === 'function' ? o[1](evCtx(), m) : o[1];
   const txt = (fx && fx._r) || o[2] || '';
   const eff = evFx(fx);
   m.state = 'done'; m.choice = i; m.auto = !!auto;
