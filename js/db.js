@@ -1,0 +1,335 @@
+/* GPverse · GP Calcio — il mondo persistente (carriera da calciatore).
+   Ogni prima squadra ha una rosa vera di giocatori con nome, età, attributi, potenziale, contratto e storico;
+   ogni squadra ha il suo allenatore con attributi e storico delle panchine. Le rose non si rifanno da zero:
+   i giocatori crescono, invecchiano, si ritirano, scadono i contratti e c'è il calciomercato (estate e gennaio).
+   La forza di una squadra viene dalla sua rosa. L'anagrafe si salva a parte, compressa. */
+
+let DB = null;
+const DB_KEY = 'gpverse_gpcalcio_db';
+const DB_TARGET = { P: 3, D: 8, C: 8, A: 5 };
+const XI_N = { P: 1, D: 4, C: 4, A: 2 };
+const AK = ATTRS.map(a => a[0]);
+const CAK = [['tat', 'Conoscenza tattica'], ['tec', 'Insegnamento tecnico'], ['fis', 'Preparazione fisica'], ['gio', 'Lavoro con i giovani'], ['mot', 'Motivazione'], ['let', 'Lettura della partita']];
+
+function dbOn() { return !!DB && S && (S.mode === 'player' || !S.mode); }
+function ageAtNato(nato) { return S.season + 0.67 + Math.max(0, S.week - 1) / 52 - nato; }
+function plEta(x) { return Math.floor(ageAtNato(x.nato)); }
+function plOvr(x) { return Math.round(ovrOf(x.at, x.ruolo) * 10) / 10; }
+function dbTouch() { DB.dirty = true; DB.v = (DB.v || 0) + 1; }
+
+/* ---------- creazione ---------- */
+function dbNewPlayer(o) {
+  const id = DB.next++, ruolo = o.ruolo;
+  const at = makeAttrs(Math.max(3, o.ovr), ruolo); AK.forEach(k => at[k] = Math.round(clamp(at[k], 1, 20) * 4) / 4);
+  const age = o.age, cur = interp(AGE_CURVE, age);
+  const pa = clamp(o.ovr / cur * (age < 24 ? rnd(0.98, 1.15) : rnd(0.99, 1.04)), o.ovr, 99);
+  const x = { id, nome: o.nome || pick(NOMI), cognome: o.cognome || pick(COGNOMI), ruolo, lato: o.lato || (ruolo === 'P' ? 'c' : pick(ruolo === 'A' ? ['s', 'c', 'd'] : ['s', 'c', 'c', 'd'])),
+    nato: Math.round((S.season + 0.67 - age - R() * 0.95) * 100) / 100, pa: Math.round(pa * 10) / 10, at, cl: o.cl == null ? -1 : o.cl, ct: o.ct || rint(1, 3), js: o.js != null ? o.js : (S.week > END_WEEK ? S.season + 1 : S.season), h: [] };
+  x.ovr = plOvr(x);
+  DB.pl[id] = x;
+  if (DB._idx && x.cl >= 0) { if (!DB._idx.has(x.cl)) DB._idx.set(x.cl, []); DB._idx.get(x.cl).push(x); }
+  return x;
+}
+function seniorAge() { return Math.round(clamp(19 + Math.abs(gauss()) * 5 + R() * 6, 18, 36)); }
+function coachLevel(tier) { return clamp(6 + (8 - tier) * 1.35, 4, 18); }
+function dbNewCoach(o) {
+  const id = DB.next++, b = o.level, a = {};
+  CAK.forEach(([k]) => a[k] = Math.round(clamp(b + gauss() * 2.4, 1, 20)));
+  if (o.youth) a.gio = Math.round(clamp(a.gio + 3, 1, 20));
+  const top = ['tat', 'tec', 'fis'].sort((p, q) => a[q] - a[p])[0];
+  const x = { id, name: o.name || (pick(NOMI) + ' ' + pick(COGNOMI)), style: o.style || top, mod: o.mod || pick(MODULI), nato: Math.round((S.season + 0.67 - (o.age || rint(34, 64))) * 100) / 100,
+    a, cl: o.cl == null ? -1 : o.cl, job: o.job || null, since: o.since || S.season, h: [] };
+  DB.co[id] = x; return x;
+}
+function dbGenRoster(c) {
+  for (const r of ['P', 'D', 'C', 'A']) for (let i = 0; i < DB_TARGET[r]; i++) {
+    const lvl = i < XI_N[r] ? c.str + 1 + gauss() * 1.5 : i < XI_N[r] * 2 ? c.str - 2.5 + gauss() * 2 : c.str - 6 + gauss() * 2.5;
+    dbNewPlayer({ ruolo: r, ovr: Math.max(4, lvl), age: seniorAge(), cl: c.id, js: S.season - rint(0, 4) });   // in rosa già da qualche stagione
+  }
+}
+// da una partita nuova o da un salvataggio di prima della V.0.6.0
+function dbInit() {
+  DB = { gid: S.gameId, next: 1, v: 1, pl: {}, co: {}, news: [], dirty: true };
+  S.clubs.forEach(c => {
+    const mine = S.rosters && S.rosters.S && S.rosters.S.clubId === c.id && S.rosters.S.list && S.rosters.S.list.length;
+    if (mine) S.rosters.S.list.filter(x => !x.gone).forEach(x => dbNewPlayer({ ruolo: x.ruolo, ovr: x.ovr, age: x.eta || seniorAge(), cl: c.id, nome: x.nome, cognome: x.cognome, lato: x.lato }));
+    else dbGenRoster(c);
+    const co = dbNewCoach({ level: coachLevel(c.tier), name: c.coach, style: c.style, mod: c.mod, cl: c.id, job: 'S', since: S.season - rint(0, 2) });
+    c.coach = co.name; c.style = co.style; c.mod = co.mod;
+  });
+  // svincolati e allenatori senza squadra
+  for (let i = 0; i < 260; i++) { const t = rint(2, 8); dbNewPlayer({ ruolo: pick(['P', 'D', 'D', 'C', 'C', 'A']), ovr: TIERS[t].base - 4 + gauss() * 4, age: seniorAge(), cl: -1 }); }
+  for (let i = 0; i < 220; i++) dbNewCoach({ level: coachLevel(rint(1, 8)), youth: R() < 0.5 });
+  // i mister già conosciuti (salvataggi precedenti) entrano nell'anagrafe
+  if (S.mister) for (const k in S.mister) {
+    const m = S.mister[k]; if (typeof m !== 'object' || !m) continue;
+    const [cid, job] = k.split(':');
+    let co = job === 'S' ? Object.values(DB.co).find(z => z.cl === +cid && z.job === 'S') : null;
+    if (co) { co.name = m.name; co.style = m.style; co.mod = m.mod; co.since = m.since; }
+    else co = dbNewCoach({ level: coachLevel(club(+cid).tier) - 2, youth: true, name: m.name, style: m.style, mod: m.mod, cl: +cid, job, since: m.since });
+    S.mister[k] = co.id;
+  }
+  dbSyncStr(true);
+  DB.tierMean = TIERS.map((t, ti) => { const cl = S.clubs.filter(c => c.tier === ti); return cl.reduce((a, c) => a + c.str, 0) / cl.length; });
+  if (S.rosters) delete S.rosters.S;
+}
+
+/* ---------- indici e forza ---------- */
+function dbIndex() {
+  if (DB._idx) return DB._idx;
+  const m = new Map();
+  for (const id in DB.pl) { const x = DB.pl[id]; if (x.cl < 0) continue; if (!m.has(x.cl)) m.set(x.cl, []); m.get(x.cl).push(x); }
+  return (DB._idx = m);
+}
+function rosterOf(cid) { return dbIndex().get(cid) || []; }
+function freeAgents() { return Object.values(DB.pl).filter(x => x.cl === -1); }
+function dbBestXI(list) {
+  const out = [], by = { P: [], D: [], C: [], A: [] };
+  list.forEach(x => by[x.ruolo].push(x));
+  for (const r in by) { by[r].sort((a, b) => b.ovr - a.ovr); out.push(...by[r].slice(0, XI_N[r])); }
+  if (out.length < 11) out.push(...list.filter(x => !out.includes(x)).sort((a, b) => b.ovr - a.ovr).slice(0, 11 - out.length));
+  return out;
+}
+function clubStrDB(cid) { const xi = dbBestXI(rosterOf(cid)); return xi.length ? xi.reduce((a, x) => a + x.ovr, 0) / Math.max(11, xi.length) : 5; }
+// la forza della prima squadra è quella della sua rosa
+// ogni categoria resta del suo livello: se una categoria si è alzata o abbassata troppo, si riallinea piano piano
+function dbCalibrate() {
+  if (!DB.tierMean) return;
+  TIERS.forEach((t, ti) => {
+    const cl = S.clubs.filter(c => c.tier === ti); if (!cl.length) return;
+    const m = cl.reduce((a, c) => a + clubStrDB(c.id), 0) / cl.length, want = DB.tierMean[ti];
+    const k = 1 + (want / m - 1) * 0.7; if (Math.abs(k - 1) < 0.002) return;
+    cl.forEach(c => rosterOf(c.id).forEach(x => { AK.forEach(a => { x.at[a] = Math.round(clamp(x.at[a] * k, 1, 20) * 4) / 4; }); x.ovr = plOvr(x); }));
+  });
+}
+function dbFill() {
+  S.clubs.forEach(c => {
+    const l = rosterOf(c.id), cnt = { P: 0, D: 0, C: 0, A: 0 }; l.forEach(x => cnt[x.ruolo]++);
+    for (const r in DB_TARGET) while (cnt[r] < Math.max(XI_N[r] + 1, DB_TARGET[r] - 2)) {
+      dbNews(dbNewPlayer({ ruolo: r, ovr: TIERS[c.tier].base - 3 + gauss() * 2.5, age: seniorAge(), cl: c.id }), -1, c.id, 'firma'); cnt[r]++;
+    }
+  });
+  DB._idx = null;
+}
+function dbSyncStr(first) {
+  if (!first) { dbFill(); dbCalibrate(); }
+  S.clubs.forEach(c => {
+    const s = clubStrDB(c.id);
+    c.str = Math.round((first ? s : s) * 10) / 10;
+  });
+}
+
+/* ---------- allenatori ---------- */
+function coachById(id) { return DB && DB.co[id]; }
+function coachOfClub(cid, job) { for (const id in DB.co) { const z = DB.co[id]; if (z.cl === cid && z.job === job) return z; } return null; }
+function freeCoaches() { return Object.values(DB.co).filter(z => z.cl === -1 && ageAtNato(z.nato) < 70); }
+function dbHireCoach(cid, job, youth) {
+  const c = club(cid), lv = coachLevel(c.tier) - (youth ? 2.5 : 0);
+  const pool = freeCoaches().filter(z => Math.abs(coachQ(z) - lv) < 3.5);
+  const z = pool.length ? pick(pool) : dbNewCoach({ level: lv, youth });
+  z.cl = cid; z.job = job; z.since = S.season;
+  if (job === 'S') { c.coach = z.name; c.style = z.style; c.mod = z.mod; }
+  dbTouch(); return z;
+}
+function coachQ(z) { return CAK.reduce((a, [k]) => a + z.a[k], 0) / CAK.length; }
+function releaseCoach(z) { if (!z) return; coachHist(z); z.cl = -1; z.job = null; dbTouch(); }
+function coachHist(z) {
+  if (z.cl < 0) return;
+  const last = z.h[z.h.length - 1];
+  if (last && last[0] === S.season && last[1] === z.cl && last[2] === z.job) return;
+  z.h.push([S.season, z.cl, z.job]); if (z.h.length > 30) z.h.shift();
+}
+
+/* ---------- fine stagione: statistiche, storico, crescita, ritiri, contratti, vivai ---------- */
+function dbSeasonEnd() {
+  if (!dbOn()) return;
+  const idx = dbIndex();
+  // presenze e gol (stima) per chi non sei tu, e storico
+  idx.forEach((list, cid) => {
+    const xi = new Set(dbBestXI(list).map(x => x.id)), c = club(cid);
+    list.slice().sort((a, b) => b.ovr - a.ovr).forEach((x, i) => {
+      const apps = xi.has(x.id) ? rint(22, 34) : i < 16 ? rint(6, 22) : rint(0, 7);
+      const gf = { P: 0, D: 0.035, C: 0.1, A: 0.32 }[x.ruolo] * apps * clamp(x.ovr / Math.max(c.str, 1), 0.6, 1.5) * rnd(0.6, 1.4);
+      x.h.push([S.season, cid, apps, Math.round(gf)]); if (x.h.length > 25) x.h.shift();
+      x._apps = apps;
+    });
+  });
+  Object.values(DB.co).forEach(coachHist);
+  // crescita e declino
+  const gone = [];
+  for (const id in DB.pl) {
+    const x = DB.pl[id], a = ageAtNato(x.nato);
+    const exp = x.pa * interp(AGE_CURVE, a), r = x.ovr / Math.max(1, exp);
+    const r2 = r + (1 - r) * 0.35 + gauss() * 0.03 + (x._apps >= 22 ? 0.008 : x._apps != null && x._apps < 8 ? -0.012 : 0);
+    const target = x.pa * interp(AGE_CURVE, a + 1) * r2, f = target / Math.max(1, x.ovr);
+    AK.forEach(k => { if (x.at[k] != null) x.at[k] = Math.round(clamp(x.at[k] * f + gauss() * 0.12, 1, 20) * 4) / 4; });
+    x.ovr = plOvr(x); delete x._apps;
+    // ritiro
+    const ret = a >= 38.5 || (a >= 33 && R() < (a - 32) * 0.13) || (x.cl === -1 && a >= 30 && R() < 0.35) || (x.ovr < 14 && a >= 26 && R() < 0.4);
+    if (ret) gone.push(x);
+  }
+  gone.forEach(x => { if (x.mate) { x.cl = -2; x.rit = S.season; } else delete DB.pl[x.id]; });
+  DB._idx = null;
+  // contratti
+  for (const id in DB.pl) {
+    const x = DB.pl[id]; if (x.cl < 0) continue;
+    if (--x.ct > 0) continue;
+    const c = club(x.cl), a = ageAtNato(x.nato), q = x.ovr - c.str;
+    if (R() < clamp(0.72 + q * 0.05 - (a > 31 ? 0.2 : 0), 0.1, 0.95)) x.ct = rint(1, 3);
+    else { dbNews(x, x.cl, -1, 'svincolato'); x.cl = -1; }
+  }
+  // vivai: ragazzi che salgono in prima squadra (nella tua società i compagni della tua Juniores)
+  const me = myClub(), yr = S.rosters && S.rosters.Y && me && S.rosters.Y.clubId === me.id ? S.rosters.Y : null;
+  S.clubs.forEach(c => {
+    if (yr && c.id === me.id) {
+      yr.list.filter(x => !x.gone && x.eta >= 18).sort((a, b) => b.ovr - a.ovr).slice(0, 3).forEach(x => {
+        const n = dbNewPlayer({ ruolo: x.ruolo, ovr: x.ovr, age: x.eta + 0.3, cl: c.id, nome: x.nome, cognome: x.cognome, lato: x.lato, ct: 2 });
+        n.mate = 1; if (x.amico) n.amico = 1; dbNews(n, -3, c.id, 'vivaio');
+      });
+    } else for (let i = 0, n = rint(1, 3); i < n; i++) {
+      const o = c.youth * interp(AGE_CURVE, 18.6) * rnd(0.85, 1.12);
+      dbNews(dbNewPlayer({ ruolo: pick(['P', 'D', 'D', 'C', 'C', 'A', 'A']), ovr: o, age: 18 + R(), cl: c.id, ct: rint(1, 3) }), -3, c.id, 'vivaio');
+    }
+  });
+  // allenatori: chi va male rischia, qualcuno cambia comunque
+  S.comps.filter(cm => cm.kind === 'senior').forEach(cm => {
+    const t = sortedTable(cm);
+    t.forEach((r, i) => {
+      const z = coachOfClub(r.id, 'S'); if (!z) { dbHireCoach(r.id, 'S'); return; }
+      const bad = i >= t.length * 0.75, age = ageAtNato(z.nato);
+      if ((bad && R() < 0.5) || R() < 0.1 || age > 68) { releaseCoach(z); const n = dbHireCoach(r.id, 'S'); if (r.id === (me && me.id)) S.misterNews = n.id; }
+    });
+  });
+  // pulizia: non più di 1500 svincolati
+  const fa = freeAgents().sort((a, b) => b.ovr - a.ovr); fa.slice(2500).forEach(x => { if (!x.mate) delete DB.pl[x.id]; });
+  dbTouch();
+}
+// a metà stagione: esoneri nelle altre squadre
+function dbMidSeason() {
+  if (!dbOn()) return;
+  const me = myClub();
+  S.comps.filter(cm => cm.kind === 'senior').forEach(cm => {
+    const t = sortedTable(cm);
+    t.forEach((r, i) => {
+      if (me && r.id === me.id) return;                       // la tua squadra ha la sua logica (misterSacking)
+      if (i >= t.length * 0.8 && R() < 0.22) { releaseCoach(coachOfClub(r.id, 'S')); dbHireCoach(r.id, 'S'); }
+    });
+  });
+}
+
+/* ---------- calciomercato (estate: settimane 41-52; gennaio: 21-24) ---------- */
+function dbNews(x, from, to, t) {
+  DB.news.push([S.season, S.week, x.id, from, to, t]); if (DB.news.length > 400) DB.news.shift();
+}
+function dbMove(x, to, t) {
+  const from = x.cl;
+  if (DB._idx) {                                   // indice aggiornato al volo (niente ricalcoli su 20.000 giocatori)
+    if (from >= 0 && DB._idx.has(from)) { const l = DB._idx.get(from), i = l.indexOf(x); if (i >= 0) l.splice(i, 1); }
+    if (to >= 0) { if (!DB._idx.has(to)) DB._idx.set(to, []); DB._idx.get(to).push(x); }
+  }
+  x.cl = to; x.ct = rint(1, 3); x.js = S.week > END_WEEK ? S.season + 1 : S.season;
+  dbNews(x, from, to, t); dbTouch();
+  const me = myClub();
+  if (me && (from === me.id || to === me.id) && dbOn()) (S.mktMine = S.mktMine || []).push([x.id, from, to]);
+}
+function dbMarketWeek() {
+  if (!dbOn()) return;
+  const wk = S.week, summer = wk > END_WEEK, winter = wk >= 21 && wk <= 24;
+  if (!summer && !winter) return;
+  dbIndex();
+  // candidati per ruolo, ordinati per livello (una volta a settimana)
+  const byRole = { P: [], D: [], C: [], A: [] }, free = { P: [], D: [], C: [], A: [] };
+  for (const id in DB.pl) { const x = DB.pl[id]; if (x.cl === -1) { if (ageAtNato(x.nato) <= 34) free[x.ruolo].push(x); } else if (x.cl >= 0) byRole[x.ruolo].push(x); }
+  for (const r in byRole) { byRole[r].sort((a, b) => a.ovr - b.ovr); free[r].sort((a, b) => b.ovr - a.ovr); }
+  const lowIdx = (arr, v) => { let lo = 0, hi = arr.length; while (lo < hi) { const m = (lo + hi) >> 1; if (arr[m].ovr < v) lo = m + 1; else hi = m; } return lo; };
+  const clubs = shuffle(S.clubs.slice()).slice(0, summer ? S.clubs.length : 150);
+  for (const c of clubs) for (let rep = 0; rep < (summer ? 2 : 1); rep++) {
+    const list = rosterOf(c.id), cnt = { P: 0, D: 0, C: 0, A: 0 }; list.forEach(x => cnt[x.ruolo]++);
+    const base = TIERS[c.tier].base, target = Math.min(c.str * 0.6 + base * 0.4, base + 3);   // chi sale si rinforza, ma senza strafare
+    if (list.length > 28) { const w = list.slice().sort((a, b) => a.ovr - b.ovr)[0]; dbMove(w, -1, 'svincolato'); continue; }
+    for (const r of shuffle(['P', 'D', 'C', 'A'])) {
+      const mine = list.filter(x => x.ruolo === r).sort((a, b) => b.ovr - a.ovr), weak = mine[XI_N[r] - 1];
+      const need = cnt[r] < DB_TARGET[r] || (weak && weak.ovr < target - 2.5 && R() < 0.3);
+      if (!need) continue;
+      let cand = null, t = 'firma';
+      const fr = free[r]; for (let k = 0; k < fr.length; k++) { const x = fr[k]; if (x.cl !== -1) continue; if (x.ovr <= target + 2.5 && x.ovr >= target - 5) { cand = x; break; } }
+      if (!cand && R() < 0.6) {
+        const arr = byRole[r], from = lowIdx(arr, target - 1), to = lowIdx(arr, target + 3.5), pool = [];
+        for (let k = from; k < to && pool.length < 8; k++) {
+          const x = arr[(from + Math.floor(R() * (to - from)))]; if (!x || x.cl < 0 || x.cl === c.id || x.noSell) continue;
+          const z = club(x.cl); if (z.str >= target - 0.5 || Math.abs(z.tier - c.tier) > 2) continue;
+          if (rosterOf(z.id).filter(y => y.ruolo === r).length <= XI_N[r] + 1) continue;
+          pool.push(x);
+        }
+        if (pool.length) { cand = pool.sort((a, b) => b.ovr - a.ovr)[0]; t = 'acquisto'; }
+      }
+      if (cand) { dbMove(cand, c.id, t); cnt[r]++; break; }
+    }
+  }
+  mktDigest();
+}
+// i movimenti della tua squadra, in un unico messaggio a settimana
+function mktDigest() {
+  const me = myClub(), l = S.mktMine; S.mktMine = [];
+  if (!me || !l || !l.length) return;
+  const pl = id => DB.pl[id], nm = x => `${x.nome} ${x.cognome} (${ROLES[x.ruolo].name.toLowerCase()}, ${plEta(x)} anni)`;
+  const inn = l.filter(e => e[2] === me.id).map(e => nm(pl(e[0])) + (e[1] >= 0 ? ' dal ' + club(e[1]).name : ' (svincolato)'));
+  const out = l.filter(e => e[1] === me.id).map(e => nm(pl(e[0])) + (e[2] >= 0 ? ' al ' + club(e[2]).name : ' (svincolato)'));
+  if (!inn.length && !out.length) return;
+  const myRole = S.player.ruolo, rival = l.filter(e => e[2] === me.id).map(e => pl(e[0])).find(x => x.ruolo === myRole && x.ovr > ovr());
+  addMsg('Mercato — ' + me.name, 'Movimenti di mercato',
+    (inn.length ? 'Arrivano: ' + inn.join('; ') + '.' : '') + (inn.length && out.length ? '\n' : '') + (out.length ? 'Partono: ' + out.join('; ') + '.' : '') +
+    (rival && S.player.status === 'senior' ? `\nAttenzione: ${rival.nome} ${rival.cognome} gioca nel tuo ruolo ed è forte. Il posto è in discussione.` : ''));
+}
+
+/* ---------- salvataggio: compatto e compresso ---------- */
+function atEnc(at, keys) { return keys.map(k => String.fromCharCode(40 + Math.round((at[k] || 1) * 4))).join(''); }
+function atDec(s, keys, q) { const o = {}; keys.forEach((k, i) => o[k] = (s.charCodeAt(i) - 40) / (q || 4)); return o; }
+function dbEncode() {
+  const pl = Object.values(DB.pl).map(x => [x.id, x.nome, x.cognome, x.ruolo, x.lato, Math.round(x.nato * 100), Math.round(x.pa * 10), atEnc(x.at, AK), x.cl, x.ct, x.js, x.h.flat(), (x.amico ? 1 : 0) | (x.mate ? 2 : 0), x.rit || 0]);
+  const co = Object.values(DB.co).map(z => [z.id, z.name, z.style, z.mod, Math.round(z.nato * 100), CAK.map(([k]) => String.fromCharCode(40 + z.a[k] * 4)).join(''), z.cl, z.job, z.since, z.h.flat()]);
+  return JSON.stringify({ g: DB.gid, n: DB.next, v: DB.v, tm: DB.tierMean, pl, co, nw: DB.news });
+}
+function dbDecode(json) {
+  const o = JSON.parse(json), D = { gid: o.g, next: o.n, v: o.v || 1, tierMean: o.tm, pl: {}, co: {}, news: o.nw || [] };
+  o.pl.forEach(a => { const h = []; for (let i = 0; i < a[11].length; i += 4) h.push(a[11].slice(i, i + 4));
+    const x = { id: a[0], nome: a[1], cognome: a[2], ruolo: a[3], lato: a[4], nato: a[5] / 100, pa: a[6] / 10, at: atDec(a[7], AK), cl: a[8], ct: a[9], js: a[10], h };
+    if (a[12] & 1) x.amico = 1; if (a[12] & 2) x.mate = 1; if (a[13]) x.rit = a[13];
+    x.ovr = Math.round(ovrOf(x.at, x.ruolo) * 10) / 10; D.pl[x.id] = x; });
+  o.co.forEach(a => { const h = []; for (let i = 0; i < a[9].length; i += 3) h.push(a[9].slice(i, i + 3));
+    D.co[a[0]] = { id: a[0], name: a[1], style: a[2], mod: a[3], nato: a[4] / 100, a: atDec(a[5], CAK.map(c => c[0])), cl: a[6], job: a[7], since: a[8], h }; });
+  return D;
+}
+// LZW → testo compatto (sincrono, nessuna libreria)
+function lzwPack(s) {
+  const alpha = [...new Set(s)], ai = new Map(); alpha.forEach((ch, i) => ai.set(ch.charCodeAt(0), i));
+  // dizionario con chiavi numeriche (prefisso * 65536 + carattere): veloce anche su qualche MB
+  const d = new Map(); let n = alpha.length, w = -1; const out = [];
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    if (w < 0) { w = ai.get(c); continue; }
+    const key = w * 65536 + c, hit = d.get(key);
+    if (hit !== undefined) w = hit; else { out.push(w); d.set(key, n++); w = ai.get(c); }
+  }
+  if (w >= 0) out.push(w);
+  let r = String.fromCharCode(0x100 + alpha.length) + alpha.map(ch => String.fromCharCode(0x100 + ch.charCodeAt(0))).join('');
+  const parts = [];
+  for (const v of out) parts.push(v < 30000 ? String.fromCharCode(0x100 + v) : String.fromCharCode(0x100 + 30000 + (v >> 15)) + String.fromCharCode(0x100 + (v & 32767)));
+  return r + parts.join('');
+}
+function lzwUnpack(t) {
+  let p = 0; const na = t.charCodeAt(p++) - 0x100, dict = [];
+  for (let i = 0; i < na; i++) dict.push(String.fromCharCode(t.charCodeAt(p++) - 0x100));
+  const next = () => { const v = t.charCodeAt(p++) - 0x100; return v < 30000 ? v : ((v - 30000) << 15) + (t.charCodeAt(p++) - 0x100); };
+  if (p >= t.length) return '';
+  let w = dict[next()]; const out = [w];
+  while (p < t.length) { const k = next(); const e = k < dict.length ? dict[k] : w + w[0]; out.push(e); dict.push(w + e[0]); w = e; }
+  return out.join('');
+}
+function dbSaveNow() { if (!DB) return; try { localStorage.setItem(DB_KEY, lzwPack(dbEncode())); DB.dirty = false; } catch (e) { } }
+function dbSaveSoon() { if (!DB || !DB.dirty) return; clearTimeout(dbSaveSoon.t); dbSaveSoon.t = setTimeout(dbSaveNow, 60); }
+function dbLoad() {
+  try { const t = localStorage.getItem(DB_KEY); if (!t) return null; const D = dbDecode(lzwUnpack(t)); return D.gid === S.gameId ? D : null; } catch (e) { return null; }
+}
+function dbExport() { return DB ? lzwPack(dbEncode()) : null; }
+function dbImport(t) { DB = t ? dbDecode(lzwUnpack(t)) : null; if (DB) { DB.gid = S.gameId; DB.dirty = true; } }

@@ -19,6 +19,7 @@ function renderCoach() {
   const b = CBIND[VIEW] || (CVIEWS[VIEW] ? null : BIND[VIEW]);
   if (b) b();
   $('#view').scrollTop = 0;
+  if (typeof reapplySorts === 'function') reapplySorts();
 }
 function licBadges() {
   const co = S.coach;

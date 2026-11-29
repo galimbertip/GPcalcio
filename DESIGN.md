@@ -176,9 +176,21 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
   - Compagno: ruolo e posizione, età, livello, amico o nuovo arrivato.
 - Ogni club tiene lo storico delle ultime 8 stagioni.
 
+## V.0.6.0 — mondo persistente, calciomercato, schede, tabelle ordinabili (fatto)
+- **Anagrafe di tutto il calcio (carriera da calciatore):** circa 19.000 giocatori di tutte le prime squadre, dalla Serie A alla Terza Categoria, più gli svincolati, e un allenatore per ogni squadra più quelli senza panchina.
+  - Ogni giocatore ha nome, età, ruolo e lato, 14 attributi, potenziale, contratto e carriera (stagioni, squadre, presenze, gol).
+  - Ogni allenatore ha 6 attributi (tattica, insegnamento tecnico, preparazione fisica, giovani, motivazione, lettura della partita), stile, modulo e la carriera in panchina.
+- **Le rose non si rifanno più da zero:** a fine stagione i giocatori crescono o calano, i più anziani si ritirano, scadono i contratti (rinnovo o svincolo), dal vivaio salgono i ragazzi (nella tua società i tuoi compagni della Juniores). Gli allenatori che vanno male vengono esonerati, anche a metà stagione.
+- **Calciomercato:** in estate (dopo la fine del campionato) e a gennaio le squadre firmano svincolati e comprano dalle squadre più deboli. Ogni settimana arriva in Posta il riepilogo dei movimenti della tua squadra, con avviso se arriva un concorrente nel tuo ruolo. In Squadra e nella scheda di ogni società c'è lo storico del mercato.
+- **La forza di una squadra viene dalla sua rosa** (migliori undici). Ogni anno le categorie vengono riallineate perché restino del loro livello.
+- **Schede:** giocatore (attributi, potenziale stimato, contratto, carriera), allenatore (attributi, carriera, "ti ha allenato"), società (rosa completa, mercato). Quando cambi mister, se ti aveva già allenato te lo dice.
+- **Tabelle ordinabili:** tocca l'intestazione di una colonna per ordinare in modo crescente o decrescente; l'ordine resta anche quando la schermata si aggiorna.
+- Salvataggio dell'anagrafe a parte e compresso (circa 0,5 MB); viene incluso nell'esportazione.
+- Per ora l'anagrafe vale nella carriera da calciatore; nelle carriere da allenatore e dirigente le rose restano quelle di prima.
+
 ## Roadmap
-- **V.0.6.0 — Presidente.** Bilancio, stadio, tifosi, nomine di DS e allenatore. Offerte più probabili dove eri un idolo.
-- **V.0.7.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.
+- **V.0.7.0 — Presidente.** Bilancio, stadio, tifosi, nomine di DS e allenatore. Offerte più probabili dove eri un idolo.
+- **V.0.8.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.
 - **Dati:** completare Eccellenza (Liguria, Trentino-Alto Adige, Abruzzo, Molise, Basilicata, Sicilia A) e Promozione delle regioni mancanti; Prima, Seconda e Terza Categoria regione per regione.
 - Più avanti: rose che restano da una stagione all'altra per tutti i club, partita da allenatore più profonda, vita privata, media, gironi dilettanti regionali reali.
 

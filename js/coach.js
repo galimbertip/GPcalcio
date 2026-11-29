@@ -548,6 +548,7 @@ function coachNewSeason() {
 /* ---------- avvio da nuova partita ---------- */
 function newCoachGame(cfg) {
   newGame(Object.assign({}, cfg, { destino: 'casuale' }));
+  if (typeof DB !== 'undefined') DB = null;
   S.player.status = 'retired';
   S.player.retired = { age: ageNow(), season: seasonLabel(S.season), reason: 'allenatore' };
   S.player.studio = cfg.studio;

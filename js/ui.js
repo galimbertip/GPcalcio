@@ -166,6 +166,7 @@ function render() {
   $('#view').innerHTML = (VIEWS[VIEW] || VIEWS.home)();
   if (BIND[VIEW]) BIND[VIEW]();
   $('#view').scrollTop = 0;
+  reapplySorts();
 }
 function nextLabel() {
   const w = S.week;
@@ -507,6 +508,7 @@ VIEWS.squadra = () => {
     ${cs ? `<span>Con questa maglia</span><span>${cs.pres} presenze, ${cs.gol} gol</span>` : ''}</div></div>
     ${clubTeamsCard(c)}
     ${rosaCards()}
+    ${marketCard(c)}
     ${S.friendAt && S.friendAt.clubId !== c.id && club(S.friendAt.clubId) ? `<div class="card"><h3>Amici in altre squadre</h3><p style="margin:0">🤝 <b>${esc(S.friendAt.name)}</b> gioca nel ${esc(club(S.friendAt.clubId).name)} (${esc(club(S.friendAt.clubId).city)}) · ${(youthCat(club(S.friendAt.clubId)) || { name: 'prima squadra' }).name}, società di ${TIERS[club(S.friendAt.clubId).tier].name}.</p></div>` : ''}
     <div class="card"><h3>Calendario e risultati</h3>${resTable(S.myRes.slice().reverse())}</div></div>`;
 };
@@ -520,9 +522,9 @@ function rosaCards() {
     const list = r.list.filter(x => !x.gone).concat([me]).sort((a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo) || b.ovr - a.ovr);
     const tag = x => (x.me ? ' <span class="gold">Tu</span>' + (p.captain ? ' · capitano' : p.vice ? ' · vice' : '') : '') + (x.amico ? ' <span title="Amico">🤝</span>' : '') + (x.nuovo === S.season && !x.me ? ' <span class="mute">nuovo</span>' : '');
     return `<div class="card"><h3>Rosa · ${k === 'Y' ? esc(youthCat(c).name) : 'Prima squadra'}</h3>
-      <p class="mute" style="margin:0 0 8px">Mister <b><a class="lnk" data-lm="${k}">${esc(m.name)}</a></b> · stile ${STILI[m.style].toLowerCase()} · ${f.n === 11 ? 'modulo ' + f.mod : f.n + ' contro ' + f.n + ', disposizione ' + f.mod} · in panchina dal ${seasonLabel(m.since)}</p>
+      <p class="mute" style="margin:0 0 8px">Mister <b><a class="lnk" ${m.id != null ? `data-lk="${m.id}"` : `data-lm="${k}"`}>${esc(m.name)}</a></b> · stile ${STILI[m.style].toLowerCase()} · ${f.n === 11 ? 'modulo ' + f.mod : f.n + ' contro ' + f.n + ', disposizione ' + f.mod} · in panchina dal ${seasonLabel(m.since)}</p>
       <table><tr><th>Giocatore</th><th>Ruolo</th><th class="n">Età</th><th>Livello</th></tr>
-      ${list.map(x => `<tr class="${x.me ? 'me' : ''}"><td>${x.me ? esc(x.nome + ' ' + x.cognome) : `<a class="lnk" data-lp="${x.id}">${esc(x.nome + ' ' + x.cognome)}</a>`}${tag(x)}</td><td>${ROLES[x.ruolo].name}</td><td class="n">${x.eta}</td><td>${starStr(stars(x.ovr))}</td></tr>`).join('')}</table></div>`;
+      ${list.map(x => `<tr class="${x.me ? 'me' : ''}"><td>${x.me ? esc(x.nome + ' ' + x.cognome) : `<a class="lnk" ${r.db ? 'data-lq' : 'data-lp'}="${x.id}">${esc(x.nome + ' ' + x.cognome)}</a>`}${tag(x)}</td><td>${ROLES[x.ruolo].name}</td><td class="n">${x.eta}</td><td>${starStr(stars(x.ovr))}</td></tr>`).join('')}</table></div>`;
   }).join('');
 }
 
@@ -594,7 +596,7 @@ function retiredView() {
 
 /* ================= salvataggi su file ================= */
 function exportSave() {
-  const txt = JSON.stringify(S);
+  const txt = JSON.stringify(Object.assign({}, S, typeof dbExport === 'function' && DB ? { _db: dbExport() } : {}));
   try {
     const b = new Blob([txt], { type: 'application/json' });
     const a = document.createElement('a');
@@ -606,7 +608,9 @@ function exportSave() {
     [['Copia codice', 'pri'], ['Chiudi']]).then(r => { if (r.i === 0) { try { navigator.clipboard.writeText(txt).then(() => toast('Copiato'), () => toast('Copia non riuscita: seleziona il testo a mano')); } catch (e) { } } });
 }
 function loadData(t) {
-  try { const d = JSON.parse(t); if (!d.player || !d.clubs) throw 0; S = d; migrate(); saveLocal(); bootGame(); toast('Salvataggio caricato'); }
+  try { const d = JSON.parse(t); if (!d.player || !d.clubs) throw 0; const dbt = d._db; delete d._db; S = d; migrate();
+    if (typeof dbImport === 'function') { DB = null; if (dbt) dbImport(dbt); else if ((S.mode === 'player' || !S.mode) && S.player.status !== 'retired') dbInit(); if (DB) dbSaveNow(); }
+    saveLocal(); bootGame(); toast('Salvataggio caricato'); }
   catch (e) { toast('Salvataggio non valido'); }
 }
 async function importSave() {
@@ -645,8 +649,12 @@ function linkify(text) {
   const p = S.player, items = [];
   S.clubs.forEach(c => items.push([esc(c.name), `data-lc="${c.id}"`]));
   if (S.mode === 'player' || !S.mode) {
-    if (S.mister) for (const k in S.mister) if (myClub() && k.startsWith(myClub().id + ':')) items.push([esc(S.mister[k].name), `data-lm="${k}"`]);
-    if (S.rosters) for (const k in S.rosters) { const r = S.rosters[k]; if (r && r.list) r.list.forEach(x => items.push([esc(x.nome + ' ' + x.cognome), `data-lp="${x.id}"`])); }
+    if (S.mister) for (const k in S.mister) { const v = S.mister[k];
+      if (typeof v === 'number') { const z = typeof coachById === 'function' && coachById(v); if (z) items.push([esc(z.name), `data-lk="${z.id}"`]); }
+      else if (v && myClub() && k.startsWith(myClub().id + ':')) items.push([esc(v.name), `data-lm="${k}"`]); }
+    if (typeof dbOn === 'function' && dbOn() && myClub()) { const me = myClub().id;
+      DB.news.slice(-80).forEach(n => { if (n[3] !== me && n[4] !== me) return; const x = DB.pl[n[2]]; if (x) items.push([esc(x.nome + ' ' + x.cognome), `data-lq="${x.id}"`]); }); }
+    if (S.rosters) for (const k in S.rosters) { const r = S.rosters[k]; if (r && r.list) r.list.forEach(x => items.push([esc(x.nome + ' ' + x.cognome), `${r.db ? 'data-lq' : 'data-lp'}="${x.id}"`])); }
     if (S.friendAt) items.push([esc(S.friendAt.name), `data-lf="1"`]);
   }
   const key = items.length + '|' + S.season + '|' + S.week + '|' + (S.msgId || 0);
@@ -673,15 +681,16 @@ function finance(c) {
 function clubCard(id) {
   const c = club(id), p = S.player, mine = myClub() && myClub().id === c.id, t = TIERS[c.tier];
   const comp = S.comps.find(cm => cm.kind === 'senior' && cm.teams.includes(c.id)), tb = comp ? sortedTable(comp) : [], pos = tb.findIndex(r => r.id === c.id) + 1;
-  const m = mine && (S.mode === 'player' || !S.mode) ? misterOf('S') : { name: c.coach || '—', style: c.style || 'tec', mod: c.mod || '4-4-2' };
+  const dbw = typeof dbOn === 'function' && dbOn();
+  const m = mine && (S.mode === 'player' || !S.mode) ? misterOf('S') : (dbw && coachOfClub(c.id, 'S')) || { name: c.coach || '—', style: c.style || 'tec', mod: c.mod || '4-4-2' };
   const hist = (c.hist || []).slice().reverse();
   let rivals = '';
   if ((S.mode === 'player' || !S.mode) && p.status !== 'retired' && !mine) {
     const kind = p.status === 'youth' && ageNow() < 19 ? 'Y' : 'S', role = playRole();
-    const l = previewRoster(c, kind).filter(x => x.ruolo === role).sort((a, b) => b.ovr - a.ovr);
+    const l = (dbw && kind === 'S' ? rosterOf(c.id) : previewRoster(c, kind)).filter(x => x.ruolo === role).sort((a, b) => b.ovr - a.ovr);
     const meO = ovrOf(p.attrs, role);
     rivals = `<h3 style="margin-top:14px">Nel tuo ruolo (${ROLES[role].name.toLowerCase()}${kind === 'Y' ? ', ' + esc((catNext(c) || { name: 'giovanili' }).name) : ', prima squadra'})</h3>
-      <table>${l.map(x => `<tr><td>${esc(x.nome + ' ' + x.cognome)}</td><td class="n">${x.eta}</td><td>${starStr(stars(x.ovr))}</td></tr>`).join('')}
+      <table><tr><th>Giocatore</th><th class="n">Età</th><th>Livello</th></tr>${l.map(x => `<tr><td>${dbw && kind === 'S' ? `<a class="lnk" data-lq="${x.id}">${esc(x.nome + ' ' + x.cognome)}</a>` : esc(x.nome + ' ' + x.cognome)}</td><td class="n">${dbw && kind === 'S' ? plEta(x) : x.eta}</td><td>${starStr(stars(x.ovr))}</td></tr>`).join('')}
       <tr class="me"><td>Tu</td><td class="n">${ageNow()}</td><td>${starStr(stars(meO))}</td></tr></table>`;
   }
   const yrow = YCATS.filter(y => !y[3]).map(([k, n, u]) => { const name = k === 'ju' && t.pro ? 'Primavera' : n; return `<span>${name}</span><span>${esc(ylvlName(c, { key: k, name, u, base: false, d: { gi: 14, al: 16, ju: 19 }[k] }))}</span>`; }).join('');
@@ -689,14 +698,18 @@ function clubCard(id) {
    <div class="kv" style="margin-top:10px">
     <span>Prima squadra</span><span>${comp ? esc(comp.name) + (pos ? ` · ${pos}° (${tb[pos - 1].pt} pt)` : '') : t.name}</span>
     <span>Forza</span><span>${starStr(stars(c.str))}</span><span>Settore giovanile</span><span>${starStr(stars(c.youth))}</span><span>Strutture</span><span>${starStr(t.fac * 5)}</span>
-    <span>Allenatore</span><span>${esc(m.name)} · stile ${STILI[m.style].toLowerCase()} · ${esc(m.mod)}</span>
+    <span>Allenatore</span><span>${m.id != null ? `<a class="lnk" data-lk="${m.id}">${esc(m.name)}</a>` : esc(m.name)} · stile ${STILI[m.style].toLowerCase()} · ${esc(m.mod)}</span>
     <span>Ambizioni</span><span>${ambition(c)}</span><span>Situazione economica</span><span>${finance(c)}</span>${yrow}
     ${S.clubStats[c.id] ? `<span>Tu con questa maglia</span><span>${S.clubStats[c.id].pres} presenze, ${S.clubStats[c.id].gol} gol</span>` : ''}</div>
    <h3 style="margin-top:14px">Ultime stagioni</h3>${hist.length ? `<table>${hist.map(h => `<tr><td>${seasonLabel(h.s)}</td><td>${TIERS[h.t].name}${TIERS[h.t].gironi > 1 ? ' ' + GIRONI[h.g] : ''}</td><td class="n">${h.p}°/${h.n}</td><td>${h.e === 'P' ? '<span class="ok-t">promossa</span>' : h.e === 'R' ? '<span class="bad-t">retrocessa</span>' : ''}</td></tr>`).join('')}</table>` : '<p class="mute">Nessuna stagione conclusa da quando giochi.</p>'}
-   ${rivals}`;
+   ${rivals}
+   ${dbw ? `<h3 style="margin-top:14px">Rosa della prima squadra</h3><table><tr><th>Giocatore</th><th>Ruolo</th><th class="n">Età</th><th>Livello</th><th class="n">Contratto</th></tr>
+     ${rosterOf(c.id).slice().sort((a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo) || b.ovr - a.ovr).map(x => `<tr><td><a class="lnk" data-lq="${x.id}">${esc(x.nome + ' ' + x.cognome)}</a></td><td>${ROLES[x.ruolo].name}</td><td class="n">${plEta(x)}</td><td>${starStr(stars(x.ovr))}</td><td class="n">${x.ct} ${x.ct > 1 ? 'anni' : 'anno'}</td></tr>`).join('')}</table>
+     ${mktTable(DB.news.filter(n => n[3] === c.id || n[4] === c.id).slice(-12).reverse(), 'Mercato recente')}` : ''}`;
 }
 function misterCard(key) {
   const m = S.mister && S.mister[key]; if (!m) return '<p class="mute">Allenatore non trovato.</p>';
+  if (typeof m === 'number') return coachCard(m);
   const [cid, team] = key.split(':'), c = club(+cid), y = team === 'S' ? null : YCATS.find(z => z[0] === team);
   const mine = teamKey(myKind()) === key;
   return `<div class="kv"><span>Squadra</span><span>${esc(c.name)} · ${y ? y[1] : 'prima squadra'}</span><span>Stile</span><span>${STILI[m.style]}</span>
@@ -706,9 +719,12 @@ function misterCard(key) {
 function mateCard(id) {
   let x = null; if (S.rosters) for (const k in S.rosters) { const r = S.rosters[k]; const f = r && r.list && r.list.find(z => z.id === id); if (f) x = f; }
   if (!x) return '<p class="mute">Giocatore non più in rosa.</p>';
+  if (typeof x.id === 'number' && DB && DB.pl[x.id]) return playerCard(x.id);
+  if (!x.at) { x.at = makeAttrs(x.ovr, x.ruolo); for (const k in x.at) x.at[k] = Math.round(x.at[k]); }
   const f11 = formatOfTeam(myKind()).n === 11;
   return `<div class="kv"><span>Ruolo</span><span>${ROLES[x.ruolo].name}${f11 && x.lato && x.ruolo !== 'P' ? ' · ' + LATI[x.ruolo][x.lato].toLowerCase() : ''}</span><span>Età</span><span>${x.eta}</span>
-    <span>Livello</span><span>${starStr(stars(x.ovr))}</span>${x.amico ? '<span>Rapporto</span><span>🤝 amico</span>' : ''}${x.nuovo === S.season ? '<span>In squadra</span><span>arrivato quest\'anno</span>' : ''}${x.gone ? '<span>Stato</span><span>ha lasciato la squadra</span>' : ''}</div>`;
+    <span>Livello</span><span>${starStr(stars(x.ovr))}</span>${x.amico ? '<span>Rapporto</span><span>🤝 amico</span>' : ''}${x.nuovo === S.season ? '<span>In squadra</span><span>arrivato quest\'anno</span>' : ''}${x.gone ? '<span>Stato</span><span>ha lasciato la squadra</span>' : ''}</div>
+    ${attrGrid(x.at, x.ruolo)}`;
 }
 function clubTeamsCard(c) {
   const p = S.player, sc = compOfClub(c.id), t = sortedTable(sc), pos = t.findIndex(r => r.id === c.id) + 1;
@@ -722,10 +738,93 @@ function clubTeamsCard(c) {
     ${S.lastSummary && S.lastSummary.clubId === c.id ? `<p class="mute" style="font-size:.85rem;margin-top:10px;white-space:pre-line">Stagione ${seasonLabel(S.lastSummary.season)}:\n${esc(S.lastSummary.lines.join('\n'))}</p>` : '<p class="mute" style="font-size:.85rem;margin-top:10px">A fine stagione trovi qui (e in Posta) il riepilogo: piazzamenti, promozioni e retrocessioni e in che campionato gioca ogni formazione l\'anno dopo.</p>'}</div>`;
 }
 document.addEventListener('click', e => {
-  const a = e.target.closest('[data-lc],[data-lm],[data-lp],[data-lf]'); if (!a || !S || !S.clubs) return;
+  const a = e.target.closest('[data-lc],[data-lm],[data-lp],[data-lf],[data-lk],[data-lq]'); if (!a || !S || !S.clubs) return;
   e.preventDefault(); e.stopPropagation();
   if (a.dataset.lc != null) { const c = club(+a.dataset.lc); modal(esc(c.name), clubCard(c.id), [['Chiudi']]).then(() => saveLocal()); }
-  else if (a.dataset.lm) modal('Mister ' + esc(S.mister[a.dataset.lm].name), misterCard(a.dataset.lm), [['Chiudi']]);
+  else if (a.dataset.lm) { const v = S.mister[a.dataset.lm]; modal('Mister ' + esc(typeof v === 'number' ? coachById(v).name : v.name), misterCard(a.dataset.lm), [['Chiudi']]); }
+  else if (a.dataset.lk) { const z = coachById(+a.dataset.lk); if (z) modal('Mister ' + esc(z.name), coachCard(z.id), [['Chiudi']]); }
+  else if (a.dataset.lq) { const x = DB && DB.pl[+a.dataset.lq]; if (x) modal(esc(x.nome + ' ' + x.cognome), playerCard(x.id), [['Chiudi']]); else modal('Giocatore', '<p class="mute">Si è ritirato e non è più nell\'anagrafe.</p>', [['Chiudi']]); }
   else if (a.dataset.lp) modal(esc(a.textContent), mateCard(a.dataset.lp), [['Chiudi']]);
   else if (a.dataset.lf && S.friendAt) { const x = club(S.friendAt.clubId); modal(esc(S.friendAt.name), `<p>Il tuo amico gioca nel <a class="lnk" data-lc="${x.id}">${esc(x.name)}</a> (${esc(x.city)}, ${TIERS[x.tier].name}).</p>`, [['Chiudi']]); }
 }, true);
+
+/* ---------- schede giocatore e allenatore (anagrafe) ---------- */
+function attrGrid(at, ruolo) {
+  const groups = {}; ATTRS.forEach(([k, n, g]) => { if (g === 'Portiere' && ruolo !== 'P') return; (groups[g] = groups[g] || []).push([k, n]); });
+  const col = v => v >= 15 ? 'ok-t' : v >= 10 ? '' : v >= 6 ? 'mute' : 'bad-t';
+  return `<h3 style="margin-top:14px">Attributi</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">${Object.entries(groups).map(([g, l]) =>
+    `<div><div class="mute" style="font-size:.8rem;margin-bottom:4px">${g}</div>${l.map(([k, n]) => `<div class="row" style="justify-content:space-between;gap:6px"><span>${n}</span><b class="${col(at[k])}">${Math.round(at[k])}</b></div>`).join('')}</div>`).join('')}</div>`;
+}
+function playerCard(id) {
+  const x = DB.pl[id], c = x.cl >= 0 ? club(x.cl) : null, age = plEta(x);
+  const pot = x.pa, est = [Math.max(x.ovr, pot - 6 + (age > 24 ? 5 : 0)), pot + (age > 24 ? 1 : 5)];
+  const hist = x.h.slice().reverse();
+  return `<div class="kv">
+    <span>Squadra</span><span>${c ? `<a class="lnk" data-lc="${c.id}">${esc(c.name)}</a> (${TIERS[c.tier].name})` : x.cl === -2 ? 'ritirato' + (x.rit ? ' nel ' + seasonLabel(x.rit) : '') : 'svincolato'}</span>
+    <span>Ruolo</span><span>${ROLES[x.ruolo].name}${x.ruolo !== 'P' ? ' · ' + LATI[x.ruolo][x.lato || 'c'].toLowerCase() : ''}</span>
+    <span>Età</span><span>${age} anni</span>
+    <span>Livello</span><span>${starStr(stars(x.ovr))}</span>
+    <span>Potenziale (stima)</span><span>${starStr(stars(est[0]))} – ${starStr(stars(Math.min(99, est[1])))}</span>
+    ${c ? `<span>Contratto</span><span>ancora ${x.ct} ${x.ct > 1 ? 'stagioni' : 'stagione'} · ${TIERS[c.tier].pro ? eur(salaryFor(c.tier, x.ovr)) + ' / stagione' : 'rimborso spese ' + eur(salaryFor(c.tier, x.ovr))}</span>` : ''}
+    ${x.mate ? '<span>Con te</span><span>compagno di squadra' + (x.amico ? ' · 🤝 amico' : '') + '</span>' : ''}</div>
+    ${attrGrid(x.at, x.ruolo)}
+    <h3 style="margin-top:14px">Carriera</h3>${hist.length ? `<table><tr><th>Stagione</th><th>Squadra</th><th>Categoria</th><th class="n">Pres.</th><th class="n">Gol</th></tr>${hist.map(h => { const z = club(h[1]); return `<tr><td>${seasonLabel(h[0])}</td><td><a class="lnk" data-lc="${z.id}">${esc(z.name)}</a></td><td>${z.hist && z.hist.find(e => e.s === h[0]) ? TIERS[z.hist.find(e => e.s === h[0]).t].short : ''}</td><td class="n">${h[2]}</td><td class="n">${h[3]}</td></tr>`; }).join('')}</table>` : '<p class="mute">Nessuna stagione conclusa da quando giochi.</p>'}`;
+}
+function coachCard(id) {
+  const z = coachById(id); if (!z) return '<p class="mute">Allenatore non trovato.</p>';
+  const c = z.cl >= 0 ? club(z.cl) : null, age = Math.floor(ageAtNato(z.nato));
+  const jobName = j => j === 'S' ? 'prima squadra' : ((YCATS.find(y => y[0] === j) || [0, j])[1]);
+  // carriera: stagioni consecutive nella stessa panchina raggruppate
+  const h = z.h.slice(); if (c && !h.some(e => e[0] === S.season && e[1] === z.cl && e[2] === z.job)) h.push([S.season, z.cl, z.job]);
+  const runs = []; h.forEach(e => { const l = runs[runs.length - 1]; if (l && l.cl === e[1] && l.job === e[2] && e[0] - l.to <= 1) l.to = e[0]; else runs.push({ from: e[0], to: e[0], cl: e[1], job: e[2] }); });
+  const mine = S.player && S.player.coached && S.player.coached[id];
+  return `<div class="kv">
+    <span>Panchina</span><span>${c ? `<a class="lnk" data-lc="${c.id}">${esc(c.name)}</a> · ${jobName(z.job)}` : 'senza squadra'}</span>
+    <span>Età</span><span>${age} anni</span><span>Stile</span><span>${STILI[z.style]}</span><span>Modulo preferito</span><span>${esc(z.mod)}</span>
+    ${mine ? `<span>Con te</span><span class="gold">ti ha allenato: ${mine.map(e => seasonLabel(e[0]) + ' (' + esc(e[2]) + ', ' + esc(club(e[1]).name) + ')').join(', ')}</span>` : ''}</div>
+    <h3 style="margin-top:14px">Attributi</h3><div class="kv">${CAK.map(([k, n]) => `<span>${n}</span><span><b>${z.a[k]}</b></span>`).join('')}</div>
+    <h3 style="margin-top:14px">Carriera da allenatore</h3>${runs.length ? `<table><tr><th>Stagioni</th><th>Squadra</th><th>Formazione</th></tr>${runs.reverse().map(r => `<tr><td>${seasonLabel(r.from)}${r.to > r.from ? ' – ' + seasonLabel(r.to) : ''}</td><td><a class="lnk" data-lc="${r.cl}">${esc(club(r.cl).name)}</a></td><td>${jobName(r.job)}</td></tr>`).join('')}</table>` : '<p class="mute">Nessuna panchina registrata.</p>'}`;
+}
+function mktTable(news, title) {
+  if (!news.length) return '';
+  const T = { firma: 'firma da svincolato', acquisto: 'acquisto', svincolato: 'svincolato', vivaio: 'dal vivaio' };
+  return `<h3 style="margin-top:14px">${title}</h3><table><tr><th>Quando</th><th>Giocatore</th><th>Da</th><th>A</th><th>Tipo</th></tr>${news.map(n => { const x = DB.pl[n[2]];
+    const cl = v => v >= 0 ? `<a class="lnk" data-lc="${v}">${esc(club(v).name)}</a>` : v === -3 ? 'giovanili' : '—';
+    return `<tr><td>${seasonLabel(n[0])} s.${n[1]}</td><td>${x ? `<a class="lnk" data-lq="${x.id}">${esc(x.nome + ' ' + x.cognome)}</a>` : 'ritirato'}</td><td>${cl(n[3])}</td><td>${cl(n[4])}</td><td class="mute">${T[n[5]] || n[5]}</td></tr>`; }).join('')}</table>`;
+}
+function marketCard(c) {
+  if (!(typeof dbOn === 'function' && dbOn())) return '';
+  const comp = compOfClub(c.id), ids = new Set(comp.teams);
+  const mine = DB.news.filter(n => (n[3] === c.id || n[4] === c.id) && n[0] >= S.season - 1).slice(-15).reverse();
+  const lg = DB.news.filter(n => (ids.has(n[3]) || ids.has(n[4])) && n[3] !== n[4] && n[5] !== 'vivaio').slice(-15).reverse();
+  return `<div class="card"><h3>Calciomercato</h3><p class="mute" style="margin:0">Finestre: estate (dopo la fine del campionato) e gennaio. Tocca un nome per la scheda.</p>
+    ${mktTable(mine, 'La tua squadra') || '<p class="mute">Nessun movimento della tua squadra.</p>'}${mktTable(lg, 'Il tuo girone')}</div>`;
+}
+
+/* ---------- tabelle ordinabili: tocca l'intestazione di una colonna (crescente / decrescente) ---------- */
+function cellKey(td) {
+  const st = td.querySelector('.stars');
+  if (st) { const t = st.textContent.length, e = st.querySelectorAll('.empty').length, h = st.querySelectorAll('.half').length; return t - e - h * 0.5; }
+  const s = td.textContent.trim(); const m = s.replace(/(\d)\.(\d{3})/g, '$1$2').match(/-?\d+(?:[.,]\d+)?/);
+  return m && /^[\s\d°@vs.\-+,/€%]|^\d/.test(s) ? parseFloat(m[0].replace(',', '.')) : s.toLowerCase();
+}
+function sortTable(table, col, dir) {
+  const rows = [...table.querySelectorAll('tr')].filter(r => !r.querySelector('th'));
+  rows.sort((a, b) => { const x = a.children[col] ? cellKey(a.children[col]) : '', y = b.children[col] ? cellKey(b.children[col]) : '';
+    const r = typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'it'); return dir === 'asc' ? r : -r; });
+  const parent = rows.length ? rows[0].parentNode : null; if (parent) rows.forEach(r => parent.appendChild(r));
+  table.querySelectorAll('th').forEach((h, i) => { h.dataset.sorted = i === col ? dir : ''; h.textContent = h.textContent.replace(/ [▲▼]$/, '') + (i === col ? (dir === 'asc' ? ' ▲' : ' ▼') : ''); });
+}
+function tableSig(table) { return [...table.querySelectorAll('th')].map(h => h.textContent.replace(/ [▲▼]$/, '')).join('|'); }
+document.addEventListener('click', e => {
+  const th = e.target.closest('th'); if (!th) return;
+  const table = th.closest('table'); if (!table || table.closest('.fmwrap') || table.classList.contains('nosort')) return;
+  const col = [...th.parentNode.children].indexOf(th), dir = th.dataset.sorted === 'desc' ? 'asc' : 'desc';
+  sortTable(table, col, dir);
+  SORTS[tableSig(table)] = { col, dir };
+});
+// dopo ogni aggiornamento dello schermo restano gli ordinamenti scelti
+const SORTS = {};
+function reapplySorts() {
+  document.querySelectorAll('#view table').forEach(t => { const s = SORTS[tableSig(t)]; if (s) sortTable(t, s.col, s.dir); });
+}

@@ -25,6 +25,7 @@ function renderExec() {
   const b = XBIND[VIEW] || (XVIEWS[VIEW] ? null : BIND[VIEW]);
   if (b) b();
   $('#view').scrollTop = 0;
+  if (typeof reapplySorts === 'function') reapplySorts();
 }
 const starsOf = v => starStr(clamp(v / 20, 0.5, 5));
 function rangeStars(lo, hi) { return `${starStr(clamp(Math.round(lo / 10) / 2, 0.5, 5))} – ${starStr(clamp(Math.round(hi / 10) / 2, 0.5, 5))}`; }

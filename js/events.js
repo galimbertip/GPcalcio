@@ -33,6 +33,10 @@ function mateById(id) { const r = evRoster(); return r ? r.list.find(x => x.id =
 function mateName(x) { return x ? x.nome + ' ' + x.cognome : 'un compagno'; }
 function evAddMate(o) {
   const r = evRoster(); if (!r) return null;
+  if (r.db) {                                    // prima squadra: un giocatore vero dell'anagrafe
+    const c = myClub(), x = dbNewPlayer(Object.assign({ ruolo: pick(['D', 'C', 'A']), ovr: c.str - 2 + gauss() * 2, age: o && o.eta ? o.eta : seniorAge(), cl: c.id }, o || {}, { eta: undefined }));
+    x.mate = 1; dbNews(x, -1, c.id, 'firma'); dbTouch(); ensureRosters(); x.eta = plEta(x); x.nuovo = S.season; return x;
+  }
   S.npcId = (S.npcId || 0) + 1;
   const x = Object.assign({ id: 'n' + S.npcId, nome: pick(NOMI), cognome: pick(COGNOMI), ruolo: pick(['D', 'C', 'A']),
     eta: S.player.status === 'youth' ? ageNow() + pick([0, 0, 1]) : rint(19, 31), ovr: Math.round((r.str || ovr()) * 10 - 20) / 10, nuovo: S.season }, o);
@@ -241,7 +245,14 @@ const EVENTS = [
     o: [['Ci sto', { cond: -8, attr: { for: 0.3, res: 0.2 }, fid: 2 }, 'Fatica, ma il corpo risponde.'],
         ['No, sono già carico', { cond: 4 }, 'Ok, se ne riparla.']] },
   { k: 'rivale', from: 'Segreteria', when: c => c.senior && c.summer && c.hasClub,
-    prep: c => { const p = S.player, from = pick(S.clubs.filter(z => z.id !== p.clubId && Math.abs(z.tier - myClub().tier) <= 1));
+    prep: c => { const p = S.player, me = myClub();
+      if (typeof dbOn === 'function' && dbOn()) {               // un giocatore vero, preso da un'altra squadra
+        const o = ovr(), cand = Object.values(DB.pl).filter(x => x.cl >= 0 && x.cl !== me.id && x.ruolo === p.ruolo && x.ovr >= o - 0.5 && x.ovr <= o + 4 && Math.abs(club(x.cl).tier - me.tier) <= 1);
+        const x = cand.length ? pick(cand) : null; if (!x) return null;
+        const from = club(x.cl).name; dbMove(x, me.id, 'acquisto'); S.mktMine = []; x.mate = 1; ensureRosters();
+        return { id: x.id, name: mateName(x), from };
+      }
+      const from = pick(S.clubs.filter(z => z.id !== p.clubId && Math.abs(z.tier - me.tier) <= 1));
       const x = evAddMate({ ruolo: p.ruolo === 'P' ? 'P' : p.ruolo, ovr: Math.round((ovr() + rnd(-0.5, 2.5)) * 10) / 10, eta: rint(20, 30) });
       return x ? { id: x.id, name: mateName(x), from: from ? from.name : 'un\'altra squadra' } : null; },
     t: (c, d) => 'Arriva ' + d.name, b: (c, d) => `La società ha preso ${d.name} dal ${d.from}: gioca nel tuo stesso ruolo. Il posto da titolare adesso è in discussione.`, def: 0,

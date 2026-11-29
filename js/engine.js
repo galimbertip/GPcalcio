@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.5.10', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.6.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -477,6 +477,13 @@ function newMister(kind) {
 function misterOf(kind) {
   const k = teamKey(kind); if (!k) return null;
   S.mister = S.mister || {};
+  if (typeof dbOn === 'function' && dbOn()) {
+    const c = myClub(), job = k.split(':')[1];
+    let z = coachById(S.mister[k]);
+    if (!z || z.cl !== c.id || z.job !== job) { z = coachOfClub(c.id, job) || dbHireCoach(c.id, job, job !== 'S'); S.mister[k] = z.id; }
+    return z;
+  }
+  if (typeof S.mister[k] === 'number') delete S.mister[k];
   if (!S.mister[k]) {
     const c = myClub();
     // la prima squadra parte dall'allenatore che il club aveva già
@@ -489,6 +496,10 @@ function misterName() { const m = myMister(); return m ? m.name : 'l\'allenatore
 // cambio di allenatore nella squadra in cui giochi
 function replaceMister(kind, why) {
   const k = teamKey(kind); if (!k) return;
+  if (typeof dbOn === 'function' && dbOn()) {
+    const old = misterOf(kind); releaseCoach(old); const m = dbHireCoach(myClub().id, k.split(':')[1], kind !== 'S'); S.mister[k] = m.id;
+    return { old, m, why };
+  }
   const old = S.mister && S.mister[k], m = newMister(kind);
   S.mister[k] = m;
   if (kind === 'S') { const c = myClub(); c.coach = m.name; c.style = m.style; c.mod = m.mod; }
@@ -500,6 +511,10 @@ function misterTurnover() {
   for (const k in S.mister) {
     if (!k.startsWith(c.id + ':')) continue;
     const senior = k.endsWith(':S');
+    if (typeof dbOn === 'function' && dbOn()) {                      // la prima squadra la gestisce l'anagrafe a fine stagione
+      if (!senior && R() < 0.35) { releaseCoach(coachById(S.mister[k])); delete S.mister[k]; }
+      continue;
+    }
     if (R() < (senior ? 0.25 : 0.35)) delete S.mister[k];
   }
 }
@@ -510,13 +525,19 @@ function checkMister() {
   if (p.misterSeen === key) return;
   const sameClub = p.misterClub === p.clubId, first = !p.misterSeen;
   p.misterSeen = key; p.misterClub = p.clubId;
+  // registro degli allenatori che hai avuto
+  const team = myKind() === 'Y' ? (youthCat(myClub()) || {}).name : 'prima squadra', ck = m.id != null ? m.id : m.name;
+  p.coached = p.coached || {};
+  const before = p.coached[ck] ? p.coached[ck].slice() : null;
+  (p.coached[ck] = p.coached[ck] || []).push([S.season, p.clubId, team]);
   if (first) return;
+  const gia = before && before.length ? ` Ti conosce già: ti ha allenato nel ${before.map(e => seasonLabel(e[0]) + ' (' + e[2] + ', ' + club(e[1]).name + ')').join(', ')}.` : '';
   if (sameClub) p.fid = clamp(50 + (p.fid - 50) * 0.35, 0, 100);   // un mister nuovo ti deve ancora conoscere
   const f = formatOfTeam(myKind());
   addMsg('Mister ' + m.name, 'Il tuo nuovo allenatore',
     `${sameClub ? 'Cambio in panchina: ' : ''}la tua squadra ha un nuovo mister, ${m.name}. Stile ${STILI[m.style].toLowerCase()}, ` +
     (f.n === 11 ? 'modulo ' + m.mod : 'gioca ' + f.n + ' contro ' + f.n + ' con la disposizione ' + m.mod) + '.' +
-    (sameClub ? ' Dovrai conquistarti di nuovo la sua fiducia.' : ''));
+    (sameClub ? ' Dovrai conquistarti di nuovo la sua fiducia.' : '') + gia);
 }
 // esonero a metà stagione se la prima squadra va male
 function misterSacking() {
@@ -614,7 +635,13 @@ function ensureRosters() {
     if (S.friendAt && S.friendAt.clubId === c.id && !keep.some(x => x.id === S.friendAt.id)) keep.push(Object.assign({}, S.friendAt.p, { amico: true, gone: false }));
     keep.forEach(x => { x.eta = Math.max(5, ageNow() + (x.eta0 || 0)); S.rosters.Y.list.push(x); });
   }
-  if ((p.status === 'senior' || p.callUp) && !ok(S.rosters.S)) S.rosters.S = carryRoster(S.rosters.S, genRoster('S'), 0.65);
+  if ((p.status === 'senior' || p.callUp) && typeof dbOn === 'function' && dbOn()) {
+    const r = S.rosters.S;
+    if (!r || r.clubId !== c.id || r.dbv !== DB.v || r.season !== S.season) {
+      const list = rosterOf(c.id); const ns = S.week > END_WEEK ? S.season + 1 : S.season; list.forEach(x => { x.eta = plEta(x); x.nuovo = x.js === ns ? S.season : undefined; x.mate = 1; });
+      S.rosters.S = { clubId: c.id, kind: 'S', season: S.season, str: c.str, dbv: DB.v, db: true, list };
+    }
+  } else if ((p.status === 'senior' || p.callUp) && !ok(S.rosters.S)) S.rosters.S = carryRoster(S.rosters.S, genRoster('S'), 0.65);
 }
 /* Posizioni nel calcio a 11: ogni modulo ha le sue caselle (da sinistra a destra) e ognuno
    va nella casella più vicina al suo lato preferito, così il terzino destro gioca a destra. */
@@ -984,6 +1011,11 @@ function calendarEvents() {
   if (wk > END_WEEK && wk <= 50) genOffers(wk <= 46 ? 1.2 : 0.6);
   if (p.status === 'free' && S.freeWeeks === 40)
     addMsg('Il tuo procuratore', 'Un anno senza squadra', 'È passato quasi un anno senza contratto. Puoi continuare ad allenarti da solo e sperare in una chiamata, oppure pensare al ritiro (lo trovi nel tuo profilo).');
+  if (typeof dbOn === 'function' && dbOn()) {
+    dbMarketWeek();
+    if (wk === 25) dbSyncStr();
+    if (wk === 14 || wk === 26) dbMidSeason();
+  }
   if (wk === 3) chooseCaptain();
   if ((wk === 14 || wk === 26) && p.status !== 'youth') misterSacking();
   checkMister();
@@ -1222,9 +1254,11 @@ function promoteRelegate() {
   }
   fillWorld();
   // evoluzione della forza dei club
+  const dbw = typeof dbOn === 'function' && dbOn();
+  if (dbw) dbSeasonEnd();                       // crescita, ritiri, contratti, vivai, allenatori: la forza verrà dalle rose
   S.clubs.forEach(c => {
     const b = TIERS[c.tier].base;
-    c.str = Math.round((c.str + (b - c.str) * 0.3 + gauss() * 1.6) * 10) / 10;
+    if (!dbw) c.str = Math.round((c.str + (b - c.str) * 0.3 + gauss() * 1.6) * 10) / 10;
     c.youth = Math.round((c.youth + (b + (TIERS[c.tier].pro ? 3 : 0) - c.youth) * 0.15 + gauss() * 1.5) * 10) / 10;
   });
   assignGironi(true);
@@ -1252,6 +1286,7 @@ function newSeason() {
     p.status = 'free'; p.clubId = null; p.callUp = false; S.freeWeeks = 0;
   }
   applyCut();
+  if (typeof dbOn === 'function' && dbOn()) dbSyncStr();     // dopo il mercato estivo
   buildSeniorComps();
   buildYouthComp();
   S.ss = { pres: 0, presPS: 0, min: 0, gol: 0, ass: 0, voti: [], team: 0, gialli: 0, rossi: 0 };
@@ -1304,6 +1339,7 @@ function newGame(cfg) {
   };
   migrate();
   buildSeniorComps();
+  if (typeof dbInit === 'function') dbInit();          // anagrafe: rose e allenatori di tutte le prime squadre
   return S;
 }
 function startingClubs() {
@@ -1370,16 +1406,17 @@ function migrate() {
   if (!S.npcId) S.npcId = 0;
   if (!p.studio) p.studio = 'diploma';
   if (!p.cal) p.cal = {};
-  if (!p.tmpl) {                                   // dalla V.0.5.10 l'extra abituale diventa un programma settimanale
+  if (!p.tmpl) {                                   // dalla V.0.6.0 l'extra abituale diventa un programma settimanale
     p.tmpl = {}; const k = EXTRA_TO_PERS[(p.train && p.train.extra) || 'none'];
     if (k) { p.tmpl[1] = { x: k }; p.tmpl[3] = { x: k }; }
   }
   for (const key in p.cal) for (const d in p.cal[key]) { const o = p.cal[key][d]; if (o.a) { delete o.a; } }
   if (!S.attrStart) S.attrStart = Object.assign({}, p.attrs);
   if (!S.mode) S.mode = 'player';
+  if (!S.gameId) S.gameId = Date.now().toString(36) + Math.floor(R() * 1e6).toString(36);
   if (p && p.sp == null) p.sp = 50;
   if (p && !p.lato) p.lato = 'c';
-  // salvataggi di prima della V.0.5.10: le giovanili crescono da questa settimana in poi, senza salti
+  // salvataggi di prima della V.0.6.0: le giovanili crescono da questa settimana in poi, senza salti
   if (S.youth && S.youth.age0 == null && S.youth.str) { const y = youthCat(myClub()); if (y) { S.youth.age0 = y.d - 0.6; S.youth.season = S.season; S.youth.w0 = S.week; } }
   S.clubs.forEach(c => {
     if (!c.style) c.style = ['tec', 'fis', 'tat'][c.id % 3];
@@ -1388,8 +1425,14 @@ function migrate() {
   });
   S.v = GAME.version;
 }
-function saveLocal() { try { localStorage.setItem(GAME.saveKey, JSON.stringify(S)); } catch (e) { } }
-function loadLocal() { try { const t = localStorage.getItem(GAME.saveKey); if (t) { S = JSON.parse(t); migrate(); return true; } } catch (e) { } return false; }
+function saveLocal() { try { localStorage.setItem(GAME.saveKey, JSON.stringify(S)); } catch (e) { } if (typeof dbSaveSoon === 'function') dbSaveSoon(); }
+function loadLocal() { try { const t = localStorage.getItem(GAME.saveKey); if (t) { S = JSON.parse(t); migrate(); dbAfterLoad(); return true; } } catch (e) { } return false; }
+// l'anagrafe va con la partita: se manca (salvataggio di prima della V.0.6.0) si crea adesso
+function dbAfterLoad() {
+  if (typeof dbLoad !== 'function') return;
+  DB = dbLoad();
+  if (!DB && (S.mode === 'player' || !S.mode) && S.player && S.player.status !== 'retired') { dbInit(); dbSaveNow(); }
+}
 function hasLocal() { try { return !!localStorage.getItem(GAME.saveKey); } catch (e) { return false; } }
 
 if (typeof module !== 'undefined') module.exports = { get S() { return S; }, newGame, advanceWeek, startingClubs, joinStartingClub, ovr, ageNow, acceptOffer, declineOffer, retire, openOffers, sortedTable };
