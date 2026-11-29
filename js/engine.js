@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.5.5', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.5.6', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -571,6 +571,7 @@ function lineSlots(f) {
   rows.push({ r: 'A', c: { 1: ['PC'], 2: ['PC', 'PC'], 3: ['AS', 'PC', 'AD'] }[att] || Array(att).fill('PC') });
   return rows;
 }
+function myLato() { const p = S.player; return p.trial ? 'c' : p.latoTrial ? p.latoTrial.lato : (p.lato || 'c'); }
 function rosterLato(x) { if (!x.lato) x.lato = x.ruolo === 'P' ? 'c' : pick(x.ruolo === 'A' ? ['s', 'c', 'd'] : ['s', 'c', 'c', 'd']); return x.lato; }
 function assignPositions(starters, f) {
   const rows = lineSlots(f); if (!rows) return;
@@ -583,7 +584,7 @@ function assignPositions(starters, f) {
 }
 function pickLineup(ros, f, base, noise) {
   const p = S.player, sl = slotsOf(f);
-  const me = { id: 'me', nome: p.nome, cognome: p.cognome, ruolo: effRole(f), ovr: ovrOf(p.attrs, playRole()), eta: ageNow(), me: true, lato: p.trial ? 'c' : (p.lato || 'c') };
+  const me = { id: 'me', nome: p.nome, cognome: p.cognome, ruolo: effRole(f), ovr: ovrOf(p.attrs, playRole()), eta: ageNow(), me: true, lato: myLato() };
   ros.list.forEach(rosterLato);
   const all = ros.list.map(x => Object.assign({}, x)).concat(p.injury > 0 || S._absent ? [] : [me]);
   const nz = noise == null ? 1.5 : noise;
@@ -637,7 +638,7 @@ function planPlayerMatch() {
   if (played && lu.starters.some(x => x.pos)) {
     const mine = lu.starters.find(x => x.me);
     if (mine) pos = mine.pos;
-    else { const r = effRole(f), my = SIDE_I[p.lato || 'c'], cand = lu.starters.filter(x => x.r === r && x.pos).sort((a, b) => Math.abs(SIDE_I[POSTI[a.pos].s] - my) - Math.abs(SIDE_I[POSTI[b.pos].s] - my)); pos = cand.length ? cand[0].pos : null; }
+    else { const r = effRole(f), my = SIDE_I[myLato()], cand = lu.starters.filter(x => x.r === r && x.pos).sort((a, b) => Math.abs(SIDE_I[POSTI[a.pos].s] - my) - Math.abs(SIDE_I[POSTI[b.pos].s] - my)); pos = cand.length ? cand[0].pos : null; }
   }
   return { compId: comp.id, clubId: c.id, senior, played, starter, mins, frac, boost, why, ts, base, pos };
 }
@@ -1267,7 +1268,7 @@ function migrate() {
   if (!S.npcId) S.npcId = 0;
   if (!p.studio) p.studio = 'diploma';
   if (!p.cal) p.cal = {};
-  if (!p.tmpl) {                                   // dalla V.0.5.5 l'extra abituale diventa un programma settimanale
+  if (!p.tmpl) {                                   // dalla V.0.5.6 l'extra abituale diventa un programma settimanale
     p.tmpl = {}; const k = EXTRA_TO_PERS[(p.train && p.train.extra) || 'none'];
     if (k) { p.tmpl[1] = { x: k }; p.tmpl[3] = { x: k }; }
   }

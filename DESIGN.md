@@ -147,6 +147,11 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
 - Posizione preferita scelta nella scheda Giocatore. Nell'attività di base (fino agli Esordienti) le posizioni ruotano.
 - In Formazione il campo mostra le posizioni; in ogni partita è segnata la posizione in cui hai giocato; nella stagione il riepilogo delle posizioni.
 
+## V.0.5.6 — proposta di cambio lato (fatto)
+- Dai 13 anni il mister può proporti di provare un'altra posizione nel tuo reparto (es. da terzino destro a centrale, o sulla fascia del tuo piede), con il motivo.
+- Se accetti: un mese nella nuova posizione, poi il mister confronta i voti (nuova posizione e partite precedenti), dice dove secondo lui rendi di più e scegli tu dove restare. Andare contro il suo parere costa un po' di fiducia.
+- La prova si interrompe se cambi squadra o se cambi a mano la posizione preferita. Al massimo due proposte in carriera.
+
 ## Roadmap
 - **V.0.6.0 — Presidente.** Bilancio, stadio, tifosi, nomine di DS e allenatore. Offerte più probabili dove eri un idolo.
 - **V.0.7.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.

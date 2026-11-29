@@ -212,6 +212,7 @@ VIEWS.home = () => {
       ${p.squal > 0 ? `<span>Squalifica</span><span class="bad-t">${p.squal} ${p.squal > 1 ? 'partite' : 'partita'}</span>` : ''}
       ${p.benched > 0 ? `<span>Mister</span><span class="bad-t">fuori la prossima partita</span>` : ''}
       ${p.captain ? `<span>Fascia</span><span class="gold">Capitano</span>` : p.vice ? `<span>Fascia</span><span>Vice capitano</span>` : ''}
+      ${p.latoTrial ? `<span>In prova</span><span>da ${LATI[p.ruolo][p.latoTrial.lato].toLowerCase()} (la tua posizione: ${LATI[p.ruolo][p.lato || 'c'].toLowerCase()})</span>` : ''}
       ${p.trial ? `<span>In prova</span><span>da ${ROLES[p.trial.role].name.toLowerCase()} (il tuo ruolo: ${ROLES[p.ruolo].name.toLowerCase()})</span>` : ''}
       ${c ? `<span>Mister</span><span>${esc(misterName())} · fiducia: ${fidTxt(p.fid).toLowerCase()}</span><span>Spogliatoio</span><span>${spBar(p.sp)}</span>` : ''}
      </div></div>
@@ -301,7 +302,7 @@ VIEWS.gioc = () => {
     }).join('')}</div>`).join('')}</div></div></div>`;
 };
 BIND.gioc = () => {
-  if ($('#latoSel')) $('#latoSel').onchange = e => { S.player.lato = e.target.value; saveLocal(); render(); toast('Posizione preferita aggiornata'); };
+  if ($('#latoSel')) $('#latoSel').onchange = e => { S.player.lato = e.target.value; S.player.latoTrial = null; saveLocal(); render(); toast('Posizione preferita aggiornata'); };
   $('#ruoloSel').onchange = e => { S.player.ruolo = e.target.value; S.player.trial = null; saveLocal(); render(); toast('Ruolo cambiato'); };
   $('#bRit').onclick = async () => {
     const r = await modal('Ritirarsi?', `Vuoi davvero chiudere qui la carriera da calciatore, a ${ageNow()} anni? Non si torna indietro.`, [['No, continuo'], ['Sì, mi ritiro', 'no']]);

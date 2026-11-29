@@ -74,6 +74,29 @@ const EVENTS = [
       return Object.assign({}, d, { voto, rec: ovrOf(p.attrs, d.role) + (voto ? (voto - 6.2) * 6 : 0) >= ovrOf(p.attrs, p.ruolo) - 1 }); }, def: 1,
     o: [[(c, d) => 'Resto ' + RUOLO(d.role), (c, m) => { const p = S.player, d = m.data; p.ruolo = d.role; p.trial = null; return { fid: d.rec ? 4 : -1, morale: 3, _r: 'Da oggi sei un ' + RUOLO(d.role) + '.' + (d.rec ? ' Il mister è d\'accordo.' : ' Il mister ha qualche dubbio, ma ti accontenta.') }; }, ''],
         [(c, d) => 'Torno ' + RUOLO(S.player.ruolo), (c, m) => { S.player.trial = null; return { fid: m.data.rec ? -3 : 2, _r: 'Torni nel tuo ruolo di sempre.' + (m.data.rec ? ' Il mister ci è rimasto un po\' male.' : '') }; }, '']] },
+  { k: 'lato', once: 2, fit: 1, from: c => 'Mister ' + c.coach, when: c => c.age >= 13 && c.hasClub && c.inSeason && !c.trial && !S.player.latoTrial && c.role !== 'P',
+    prep: c => { const p = S.player, cur = p.lato || 'c', opts = ['s', 'c', 'd'].filter(x => x !== cur);
+      const piede = p.piede === 'sinistro' ? 's' : p.piede === 'destro' ? 'd' : null;
+      const to = piede && piede !== cur && R() < 0.6 ? piede : pick(opts);
+      const why = to === piede ? 'Col tuo piede ' + p.piede + ' su quella fascia puoi crossare e chiudere meglio.' : to === 'c' ? 'In mezzo mi serve qualcuno che legga il gioco come te.' : 'Su quella fascia siamo corti e tu hai gamba.';
+      return { lato: to, from: cur, why }; },
+    t: 'Ti provo dall\'altra parte?',
+    b: (c, d) => `Il mister vuole provarti per un mese da ${LATI[S.player.ruolo][d.lato].toLowerCase()} invece che da ${LATI[S.player.ruolo][d.from].toLowerCase()}. "${d.why} Poi vediamo dove rendi di più."`, def: 0,
+    o: [['Ci provo', (c, m) => { const p = S.player; p.latoTrial = { lato: m.data.lato, from: m.data.from, at: S.season * 52 + S.week, club: p.clubId };
+          evLater(4, 'latoEsito', { lato: m.data.lato, from: m.data.from }); return { fid: 3 }; }, 'Per le prossime 4 settimane il mister ti schiera nella nuova posizione.'],
+        ['Preferisco restare dove gioco', { fid: -2, morale: 1 }, 'Il mister annuisce: per ora resti dove sei.']] },
+  { k: 'latoEsito', from: c => 'Mister ' + c.coach, when: () => false, t: 'Il nuovo lato: com\'è andata?',
+    prep: (c, d) => { const p = S.player, at = p.latoTrial ? p.latoTrial.at : 0;
+      const vs = r => r.played && r.voto != null && r.senior === (p.status === 'senior');
+      const nw = S.myRes.filter(r => vs(r) && r.season * 52 + r.week >= at), old = S.myRes.filter(r => vs(r) && r.season * 52 + r.week < at).slice(-6);
+      const avg = l => l.length ? l.reduce((a, r) => a + r.voto, 0) / l.length : 0;
+      const a = avg(nw), b = avg(old);
+      return Object.assign({}, d, { a, b, n: nw.length, rec: nw.length >= 2 && (b ? a >= b + 0.1 : a >= 6.3) }); },
+    b: (c, d) => { const L = LATI[S.player.ruolo];
+      return `Un mese da ${L[d.lato].toLowerCase()}: ` + (d.n ? `voto medio ${d.a.toFixed(1)} in ${d.n} partite` + (d.b ? ` (prima, da ${L[d.from].toLowerCase()}, ${d.b.toFixed(1)}). ` : '. ') : 'poche partite per giudicare. ') +
+        (d.rec ? `"Secondo me lì rendi di più."` : `"Secondo me sei più utile dove giocavi prima."`) + ' Tu dove ti trovi meglio?'; }, def: 1,
+    o: [[(c, d) => 'Resto ' + LATI[S.player.ruolo][d.lato].toLowerCase(), (c, m) => { const p = S.player; p.lato = m.data.lato; p.latoTrial = null; return { fid: m.data.rec ? 3 : -1, morale: 2, _r: 'Da oggi la tua posizione è ' + LATI[p.ruolo][m.data.lato].toLowerCase() + '.' }; }, ''],
+        [(c, d) => 'Torno ' + LATI[S.player.ruolo][d.from].toLowerCase(), (c, m) => { S.player.latoTrial = null; return { fid: m.data.rec ? -2 : 2, _r: 'Torni nella tua posizione di sempre.' }; }, '']] },
   { k: 'papa', fit: 2, once: 2, from: 'GPverse', when: c => c.age >= 7 && c.age <= 15 && c.inSeason && c.playedLast && !c.flags.papaOk, t: 'Tuo padre urla dalla tribuna',
     b: 'Durante la partita tuo padre ha urlato contro l\'arbitro e il mister. Ti sei vergognato.', def: 1,
     o: [['Ne parlo con lui a casa', { morale: 4, flag: 'papaOk' }, 'Ha capito: d\'ora in poi starà più tranquillo.'],
@@ -251,6 +274,7 @@ function evLaterRun() {
   S.later = (S.later || []).filter(x => x.at > now);
   for (const x of due) {
     if (x.k === 'amicoEsito') amicoEsito(x.d);
+    else if (x.k === 'latoEsito') { if (S.player.latoTrial && S.player.latoTrial.lato === x.d.lato) spawnEvent(EVENTS.find(e => e.k === 'latoEsito'), x.d); }
     else if (x.k === 'ruoloEsito') { if (S.player.trial && S.player.trial.role === x.d.role) spawnEvent(EVENTS.find(e => e.k === 'ruoloEsito'), x.d); }
     else if (x.k === 'societa') { if (myClub() && S.player.status === 'youth') spawnEvent(EVENTS.find(e => e.k === 'societa'), x.d); }
   }
@@ -303,6 +327,7 @@ function playerEvents() {
   S.msgs.forEach(m => { if (m.type === 'event' && m.state === 'open' && (m.exp < S.week || (S.week === 1 && m.exp > 40))) resolveEvent(m.id, -1, true); });
   // la prova nel nuovo ruolo finisce se cambi squadra
   if (p.trial && p.trial.club != null && p.trial.club !== p.clubId) p.trial = null;
+  if (p.latoTrial && p.latoTrial.club !== p.clubId) p.latoTrial = null;
   evLaterRun();
   if (S.msgs.some(m => m.type === 'event' && m.state === 'open')) return;
   const age = ageNow(); if (age < 6) return;
