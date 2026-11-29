@@ -109,10 +109,9 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
 - **V.0.6.0 — Presidente.** Bilancio, stadio, tifosi, nomine di DS e allenatore. Offerte più probabili dove eri un idolo.
 - **V.0.7.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.
 - **Dati:** completare Eccellenza (Liguria, Trentino-Alto Adige, Abruzzo, Molise, Basilicata, Sicilia A) e Promozione delle regioni mancanti; Prima, Seconda e Terza Categoria regione per regione.
-
 - Più avanti: rose che restano da una stagione all'altra per tutti i club, partita da allenatore più profonda, vita privata, media, gironi dilettanti regionali reali.
 
 ## Note tecniche
 - JavaScript puro, nessuna libreria. PWA installabile con icona. GitHub Pages.
 - Versione in `GAME.version`. Formato V.maior.minor.patch.
-- Club e persone di fantasia, città reali.
+- Persone di fantasia, città reali. Club professionistici reali con nome modificato; club dilettanti con il nome vero (organici 2026/27).
