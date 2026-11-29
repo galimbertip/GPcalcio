@@ -121,6 +121,11 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
 - Nuovo imprevisto "Recupero: che tempi ti dai?": forzare i tempi (rientri prima, ma con il rischio di una ricaduta), rispettare i medici, pagare un fisioterapista privato.
 - Gli inviti ai provini non arrivano a chi è infortunato. Chi è fermo da molte settimane riceve meno offerte. La serie "troppa panchina" non conta le partite saltate per infortunio o squalifica.
 
+## V.0.5.3 — imprevisti meno ripetitivi (fatto)
+- Ogni situazione può ripresentarsi solo dopo almeno 52 settimane. Alcune hanno un tetto per carriera: procuratore, fascia da capitano e combine una volta; papà in tribuna al massimo due, e mai più dopo che ci hai parlato. L'arrivo di un concorrente al massimo tre.
+- Frequenza più bassa per i bambini (circa una situazione ogni 4 settimane in stagione).
+- Nove nuove situazioni, soprattutto per i più piccoli: pallonata nella finestra, il nonno in tribuna, gita scolastica, scarpini rotti, allenamento sotto il diluvio, allo stadio con papà, manca il portiere, il nuovo arrivato preso in giro, l'amico che cambia squadra.
+
 ## Roadmap
 - **V.0.6.0 — Presidente.** Bilancio, stadio, tifosi, nomine di DS e allenatore. Offerte più probabili dove eri un idolo.
 - **V.0.7.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.
