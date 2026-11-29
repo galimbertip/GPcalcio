@@ -115,6 +115,7 @@ function initCoach(bg) {
   S.coach = { attrs, lic: {}, test: null, wAfter: { C: 0, B: 0, A: 0 }, job: null, course: null, apps: [], vac: [], vacId: 0,
     rep, pts, hist: [], team: null, board: null, ss: null, from: bg || 'ex', started: seasonLabel(S.season) };
   S.youth = null; S.myRes = []; S.lastLineup = null; S.rosters = {};
+  S.msgs.forEach(m => { if (m.state === 'open') m.state = 'expired'; });
   coachResetSS();
   refreshVacancies(14);
   const idol = idolClub();
@@ -524,6 +525,7 @@ function coachSeasonEnd() {
     }
     closeJobSeason(note);
   }
+  execSwitchOffer();
   promoteRelegate();
 }
 function coachNewSeason() {

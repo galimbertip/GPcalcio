@@ -56,11 +56,30 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
 - Crescita settimanale più legata all'impegno. Nella scheda giocatore ogni attributo mostra quanto è cresciuto dall'inizio della stagione.
 - Modalità realistica meno severa alla base: un ragazzo comune che lavora tanto arriva in Promozione o Eccellenza.
 
+## V.0.4.0 — carriera da dirigente (fatto)
+- Si inizia dal ritiro da calciatore, dalla carriera da allenatore (pulsante in Lavoro, oppure un'offerta che arriva dopo i 45 anni con buona reputazione) o da una nuova partita "Dirigente".
+- **Ruoli:**
+  - Osservatore: scegli zona e livello, segnali o scarti i ragazzi; a fine stagione si vede chi avevi visto giusto.
+  - Responsabile del settore giovanile: investimenti in strutture, tecnici e osservatori; promozione dei ragazzi.
+  - Direttore sportivo: rosa che resta da una stagione all'altra, mercato, budget, ingaggi, allenatore.
+  - Direttore tecnico: DS più vivaio.
+- **Diploma di Direttore Sportivo (bando FIGC 2026/27):**
+  - Coverciano: dal 12 ottobre al 3 dicembre, 144 ore (80 in presenza, 64 online), 40 posti in graduatoria, quota di 5.200 €.
+  - Requisito: diploma di scuola superiore, nessun limite di età. La graduatoria considera la carriera da calciatore o allenatore (fino a 35 punti) e il titolo di studio (fino a 7).
+  - In alternativa, un corso accreditato con esame a Coverciano (quota di gioco).
+- Regole del gioco: il DS nei professionisti deve essere nell'Elenco Speciale dei Direttori Sportivi. Il DT, la cui qualifica FIGC è ad esaurimento, va a chi ha UEFA A o PRO in Serie A, B e C e UEFA B in Serie D.
+- **Mercato dei giocatori:**
+  - Finestre di luglio-agosto e gennaio; gli svincolati si possono prendere sempre.
+  - La stima del valore dipende dalla capacità di valutare il talento; visionare un giocatore la rende più precisa.
+  - Offerte con cifra, ingaggio e durata. I cartellini dei dilettanti valgono poco.
+  - Si possono fare cessioni, rinnovi e svincoli (con buonuscita), e cambiare allenatore (l'esonero costa metà dell'ingaggio).
+- La forza della squadra viene dalla rosa (gli 11 migliori) e dall'allenatore. La fiducia del presidente dipende dai risultati e dal rispetto del monte ingaggi.
+- Qualità del dirigente: valutazione del talento, trattativa, gestione economica, rete di contatti, leadership.
+
 ## Roadmap
-- **V.0.4.0 — Dirigente.** Corso da Direttore Sportivo, DS e DT: mercato, osservatori, budget.
-- **V.0.5.0 — Presidente.** Bilancio, stadio, tifosi, nomine. Offerte più probabili dove eri un idolo.
+- **V.0.5.0 — Presidente.** Bilancio, stadio, tifosi, nomine di DS e allenatore. Offerte più probabili dove eri un idolo.
 - **V.0.6.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.
-- Più avanti: partita da allenatore più profonda (tattiche, cambi, partita in 2D), rose persistenti con giocatori che crescono negli anni, vita privata, media, gironi dilettanti regionali reali.
+- Più avanti: rose che restano da una stagione all'altra per tutti i club, partita da allenatore più profonda, vita privata, media, gironi dilettanti regionali reali.
 
 ## Note tecniche
 - JavaScript puro, nessuna libreria. PWA installabile con icona. GitHub Pages.

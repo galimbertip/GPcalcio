@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.3.1', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.4.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -590,6 +590,9 @@ function acceptOffer(msgId) {
   const p = S.player;
   if (m.type === 'career') { m.state = 'accepted'; retire('infortunio'); return; }
   if (m.type === 'joboffer') { coachAcceptOffer(m); return; }
+  if (m.type === 'execjob') { execAcceptJob(m); return; }
+  if (m.type === 'sellofer') { execAcceptSale(m); return; }
+  if (m.type === 'execswitch') { execAcceptSwitch(m); return; }
   const o = m.offer, x = club(o.clubId);
   m.state = 'accepted';
   // le altre offerte decadono
@@ -822,6 +825,7 @@ function joinStartingClub(cid, kind) {
 
 function advanceWeek() {
   if (S && S.mode === 'coach') return advanceCoachWeek();
+  if (S && S.mode === 'exec') return advanceExecWeek();
   if (!S || S.player.status === 'retired') return null;
   S.week++;
   if (S.week > SEASON_WEEKS) newSeason();

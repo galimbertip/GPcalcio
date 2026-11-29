@@ -69,6 +69,7 @@ CVIEWS.lavoro = () => {
   const list = co.vac.slice().sort((a, b) => prestige(b.clubId, b.team, b.role) - prestige(a.clubId, a.team, a.role));
   const pend = new Set(co.apps.map(a => a.vid));
   return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">
+   <div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Dietro la scrivania?</h3><span class="mute">Puoi lasciare la panchina e iniziare la carriera da dirigente: osservatore, responsabile del vivaio, DS o direttore tecnico.</span></div><button id="bToExec">Passa a dirigente…</button></div></div>
    ${j ? `<div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Incarico attuale</h3>
      ${esc(RUOLI_T[j.role])} · ${esc(teamLabel(j.clubId, j.team))} · <b>${esc(club(j.clubId).name)}</b> (${TIERS[club(j.clubId).tier].name})</div>
      <button class="no" id="bRes">Dimettiti…</button></div></div>` : ''}
@@ -85,6 +86,10 @@ CVIEWS.lavoro = () => {
    </div></div>`;
 };
 CBIND.lavoro = () => {
+  $('#bToExec').onclick = async () => {
+    const r = await modal('Passare alla carriera da dirigente?', 'Lasci la panchina (e l\'eventuale incarico attuale). I patentini restano tuoi: con UEFA A o PRO potrai fare il direttore tecnico.', [['Annulla'], ['Passo a dirigente', 'pri']]);
+    if (r.i === 1) { if (S.coach.job) closeJobSeason('Passato a dirigente'); initExec('coach'); saveLocal(); VIEW = 'lavoro'; render(); }
+  };
   document.querySelectorAll('[data-ap]').forEach(b => b.onclick = () => { const e = applyJob(+b.dataset.ap); toast(e || 'Candidatura inviata'); saveLocal(); render(); });
   if ($('#bRes')) $('#bRes').onclick = async () => {
     const r = await modal('Dimettersi?', 'Lasci subito la squadra e rinunci al contratto.', [['Annulla'], ['Mi dimetto', 'no']]);
