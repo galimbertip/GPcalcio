@@ -150,3 +150,17 @@ td.n,th.n{text-align:right}
 .day.edited{outline:1px dashed var(--gold)}
 .cd.click{cursor:pointer}.cd.click:hover{filter:brightness(1.25)}.cd.sel{outline:2px solid var(--gold)}
 .sess.crossed{text-decoration:line-through;opacity:.6}
+
+/* V.0.4.1 — settimana stile FM */
+.fmwrap{overflow-x:auto;margin-top:12px}
+table.fm{min-width:780px;border-collapse:separate;border-spacing:4px;table-layout:fixed}
+table.fm th{text-align:center;font-size:.8rem;color:var(--txt);text-transform:none;border:0;padding:4px}
+table.fm th small{display:block;color:var(--mute);font-weight:400}
+table.fm th.ed{color:var(--gold)}
+table.fm td{padding:0;border:0;background:none !important}
+table.fm td.rl{font-size:.75rem;color:var(--mute);width:110px;padding-right:6px}
+table.fm tr.xr td.rl{color:var(--gold)}
+.fsel{font-size:.74rem;padding:.45em .35em;color:#fff;border:0;border-radius:5px;min-height:38px}
+.fsel.p-rest{background:#2a2f3c;color:var(--mute)}
+.fsel option{background:#1e222c;color:var(--txt)}
+.lbar{height:8px;background:#0e1016;border-radius:4px;overflow:hidden}.lbar i{display:block;height:100%}

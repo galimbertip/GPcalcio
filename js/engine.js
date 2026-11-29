@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.4.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.4.1', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -102,30 +102,38 @@ function initials(name) {
 
 function genWorld() {
   const clubs = [], used = new Set();
-  let ci = 0;
   TIERS.forEach((t, ti) => {
     const n = t.gironi * t.size;
+    if (t.pro && REAL_CLUBS[ti]) {                    // squadre reali con nome modificato
+      REAL_CLUBS[ti].forEach(([name, city, c1, c2, str, gir]) => {
+        const cg = CITIES.find(c => c[0] === city) || ['?', 50];
+        used.add(name);
+        clubs.push({ id: clubs.length, name, city, geo: cg[1] + rnd(-0.3, 0.3), lon: (LON[city] || 12) + rnd(-0.03, 0.03), tier: ti, girone: gir || 0,
+          str: Math.round((str + gauss() * 0.8) * 10) / 10, youth: Math.round((str + 2 + gauss() * 3) * 10) / 10,
+          col: [c1, c2], founded: rint(1899, 1990), trophies: [], real: true });
+      });
+      return;
+    }
     for (let k = 0; k < n; k++) {
       let city, name, tries = 0;
-      if (t.pro) { city = CITIES[ci++]; name = proName(city[0]); while (used.has(name)) name = proName(city[0]); }
-      else {
-        do { city = CITIES[rint(30, CITIES.length - 1)]; name = amaName(city[0]); tries++; } while (used.has(name) && tries < 50);
-        if (used.has(name)) name += ' ' + rint(1910, 2015);
-      }
+      do { city = CITIES[rint(30, CITIES.length - 1)]; name = amaName(city[0]); tries++; } while (used.has(name) && tries < 50);
+      if (used.has(name)) name += ' ' + rint(1910, 2015);
       used.add(name);
-      const str = t.base + gauss() * (ti === 0 ? 5 : 3);
+      const str = t.base + gauss() * 3;
       clubs.push({
         id: clubs.length, name, city: city[0], geo: city[1] + rnd(-0.5, 0.5), lon: (LON[city[0]] || 12) + rnd(-0.05, 0.05), tier: ti, girone: 0,
         str: Math.round(str * 10) / 10,
-        youth: Math.round((str + (t.pro ? 3 : 0) + gauss() * 4) * 10) / 10,
+        youth: Math.round((str + gauss() * 4) * 10) / 10,
         col: pick(COLORI), founded: rint(1899, 1990), trophies: [],
       });
     }
   });
   return clubs;
 }
-function assignGironi() {
+// all'inizio i gironi di Serie C sono quelli veri; dopo promozioni e retrocessioni si rifanno per geografia
+function assignGironi(all) {
   TIERS.forEach((t, ti) => {
+    if (!all && t.pro) return;
     const list = S.clubs.filter(c => c.tier === ti).sort((a, b) => a.geo - b.geo);
     list.forEach((c, i) => { c.girone = Math.floor(i / t.size); });
   });
@@ -279,21 +287,30 @@ function myWeekPlan(week) {
 }
 /* calendario personale: per ogni giorno cosa fai davvero (il mister propone, tu decidi) */
 const calKey = (season, week) => season * 100 + week;
+// sedute personali disponibili all'età attuale
+function persAvailable(k) {
+  const x = PERS[k], age = ageNow(), p = S.player;
+  if (!x || age < x.a || (x.z && age > x.z)) return false;
+  if (x.gk && p.ruolo !== 'P') return false;
+  return true;
+}
+function persList() { return Object.keys(PERS).filter(persAvailable); }
+// giorno per giorno: due sedute (quelle del mister, se ci sono) + la riga "i miei extra"
 function dayChoices(week) {
   const p = S.player, plan = myWeekPlan(week), ov = (p.cal && p.cal[calKey(S.season, week)]) || {};
-  const off = plan.phase === 'vacanze' || plan.phase === 'sosta';
-  let free = 0;
+  const off = plan.phase === 'vacanze' || plan.phase === 'sosta', tm = off ? {} : (p.tmpl || {});
   const days = plan.days.map((d, i) => {
-    const o = ov[i] || {};
-    let a;
-    if (d.m.length) a = o.a || 'match';
-    else if (d.s.length) a = o.a || 'team';
-    else {
-      let def = 'rest';
-      if (p.train.extra !== 'none' && !off && free < 2 && i !== 6) { def = 'solo:' + p.train.extra; free++; }
-      a = o.a || def;
-    }
-    return { sched: d.s, match: d.m, a, x: o.x || 'none', edited: !!ov[i] };
+    const o = ov[i] || {}, t = tm[i] || {};
+    const slots = [0, 1].map(k => {
+      const key = 's' + k;
+      if (d.m[k]) return { kind: 'match', m: d.m[k], v: o[key] || 'match' };
+      if (d.m.length && k === 1 && !d.s.length) return { kind: 'free', v: o[key] || 'riposo', post: true };
+      const sess = d.s[k];
+      if (sess) return { kind: 'team', sess, v: o[key] || 'team' };
+      return { kind: 'free', v: o[key] || t[key] || 'riposo' };
+    });
+    const x = o.x || (d.m.length ? 'riposo' : t.x) || 'riposo';
+    return { slots, x, sched: d.s, match: d.m, edited: !!ov[i] };
   });
   return { plan, days, off };
 }
@@ -301,25 +318,49 @@ function setDayChoice(week, day, field, val) {
   const p = S.player; p.cal = p.cal || {};
   const k = calKey(S.season, week), o = p.cal[k] || (p.cal[k] = {});
   o[day] = Object.assign({}, o[day] || {}, { [field]: val });
-  for (const key in p.cal) if (+key < calKey(S.season, S.week)) delete p.cal[key];   // pulizia settimane passate
+  for (const key in p.cal) if (+key < calKey(S.season, S.week)) delete p.cal[key];
+}
+function resetWeek(week) { const p = S.player; if (p.cal) delete p.cal[calKey(S.season, week)]; }
+// salva le sedute personali di questa settimana come programma abituale
+function saveTemplate(week) {
+  const dc = dayChoices(week), t = {};
+  dc.days.forEach((d, i) => {
+    const o = {};
+    d.slots.forEach((s, k) => { if (s.kind === 'free' && s.v !== 'riposo') o['s' + k] = s.v; });
+    if (d.x !== 'riposo' && !d.match.length) o.x = d.x;
+    if (Object.keys(o).length) t[i] = o;
+  });
+  S.player.tmpl = t;
 }
 function trainingWeek(week) {
   const p = S.player, lvl = trainLevel(), dc = dayChoices(week || S.week), im = IMPEGNO[p.train.imp];
-  const w = {}; let n = 0, load = 0, extraN = 0, skipped = 0, sched = 0, skipMatch = false;
-  const addSess = k => { const s = SESS[k]; n++; load += s.f == null ? 1 : s.f; for (const a in s.w) w[a] = (w[a] || 0) + s.w[a]; };
-  const addSolo = t => { if (!EXTRA[t] || t === 'none') return; extraN++; load += 1; for (const a in EXTRA[t].w) w[a] = (w[a] || 0) + EXTRA[t].w[a]; };
+  const w = {}; let n = 0, load = 0, extraN = 0, skipped = 0, sched = 0, skipMatch = false, rec = 0, cost = 0, inj = 1;
+  const dayLoad = [];
+  const addSess = k => { const s = SESS[k]; n++; const f = s.f == null ? 1 : s.f; load += f; for (const a in s.w) w[a] = (w[a] || 0) + s.w[a]; return f; };
+  const addPers = k => {
+    if (!persAvailable(k)) return 0;
+    const x = PERS[k];
+    if (x.cost && p.money < cost + x.cost) return 0;          // non te lo puoi permettere
+    if (x.f > 0.15 || Object.keys(x.w).length) extraN++;
+    load += x.f; rec += x.rec || 0; cost += x.cost || 0; if (x.inj) inj *= x.inj;
+    for (const a in x.w) w[a] = (w[a] || 0) + x.w[a];
+    return x.f;
+  };
   dc.days.forEach(d => {
-    if (d.sched.length) { sched += d.sched.length; if (d.a === 'team') d.sched.forEach(addSess); else skipped++; }
-    if (d.match.length && d.a === 'nomatch') skipMatch = true;
-    if (d.a.startsWith('solo:')) addSolo(d.a.slice(5));
-    if (d.x !== 'none') addSolo(d.x);
+    let dl = 0;
+    d.slots.forEach(s => {
+      if (s.kind === 'match') { if (s.v === 'nomatch') skipMatch = true; else dl += 1.6; return; }
+      if (s.kind === 'team') { sched++; if (s.v === 'team') dl += addSess(s.sess); else { skipped++; if (PERS[s.v]) dl += addPers(s.v); } return; }
+      dl += addPers(s.v);
+    });
+    dl += addPers(d.x);
+    dayLoad.push(dl);
   });
   if (p.ruolo === 'P' && lvl && lvl !== 'baby' && lvl !== 'base' && n > 0) { w.rif = (w.rif || 0) + 2 * n; w.pre = (w.pre || 0) + 2 * n; } // preparatore dei portieri
   const tot = n + extraN, f = {};
   for (const a in w) f[a] = 1 + w[a] / Math.max(1, tot) * 1.2;
-  // indice di lavoro: 1 = fai quello che chiede il mister con impegno normale
-  const work = dc.off ? null : (n + extraN) * im.g / Math.max(sched, 2);
-  return { plan: dc.plan, days: dc.days, n, extraN, load, f, im, skipped, sched, skipMatch, work, off: dc.off };
+  const work = dc.off && !extraN ? null : (n + extraN) * im.g / Math.max(sched, 2);
+  return { plan: dc.plan, days: dc.days, n, extraN, load, f, w, im, skipped, sched, skipMatch, work, off: dc.off, rec, cost, inj, dayLoad };
 }
 
 /* ---------- rosa e formazione ---------- */
@@ -456,7 +497,8 @@ function weekly(pm) {
 
   // condizione e morale
   if (pm && pm.played) p.cond = clamp(p.cond - pm.mins / 9, 40, 100);
-  p.cond = clamp(p.cond + 16 + tw.im.c - tw.load * 1.1 * tw.im.g, 30, 100);
+  p.cond = clamp(p.cond + 16 + tw.im.c + tw.rec - tw.load * 1.1 * tw.im.g, 30, 100);
+  if (tw.cost) p.money = Math.max(0, p.money - tw.cost);
   if (pm) {
     if (pm.played) p.morale += pm.starter ? 2.5 : 1;
     else if (age >= 13 && pm.why !== 'infortunato') p.morale -= 2.5;
@@ -478,7 +520,7 @@ function weekly(pm) {
     p.injury--;
     if (p.injury === 0) addMsg('Staff medico', 'Recupero completato', 'Sei di nuovo a disposizione dopo: ' + p.injuryName + '.');
   } else {
-    const risk = (0.0025 * tw.im.inj * (0.5 + tw.load * 0.08) + (pm && pm.played ? 0.011 * pm.frac : 0)) * (age > 31 ? 1.5 : age < 12 ? 0.4 : 1) * (1.3 - p.cond / 330);
+    const risk = (0.0025 * tw.im.inj * tw.inj * (0.5 + tw.load * 0.08) + (pm && pm.played ? 0.011 * pm.frac : 0)) * (age > 31 ? 1.5 : age < 12 ? 0.4 : 1) * (1.3 - p.cond / 330);
     if (R() < risk) injure();
   }
   // stipendio
@@ -725,7 +767,7 @@ function promoteRelegate() {
     c.str = Math.round((c.str + (b - c.str) * 0.3 + gauss() * 1.6) * 10) / 10;
     c.youth = Math.round((c.youth + (b + (TIERS[c.tier].pro ? 3 : 0) - c.youth) * 0.15 + gauss() * 1.5) * 10) / 10;
   });
-  assignGironi();
+  assignGironi(true);
   return notes;
 }
 
@@ -862,6 +904,11 @@ function migrate() {
   if (!S.npcId) S.npcId = 0;
   if (!p.studio) p.studio = 'diploma';
   if (!p.cal) p.cal = {};
+  if (!p.tmpl) {                                   // dalla V.0.4.1 l'extra abituale diventa un programma settimanale
+    p.tmpl = {}; const k = EXTRA_TO_PERS[(p.train && p.train.extra) || 'none'];
+    if (k) { p.tmpl[1] = { x: k }; p.tmpl[3] = { x: k }; }
+  }
+  for (const key in p.cal) for (const d in p.cal[key]) { const o = p.cal[key][d]; if (o.a) { delete o.a; } }
   if (!S.attrStart) S.attrStart = Object.assign({}, p.attrs);
   if (!S.mode) S.mode = 'player';
   S.clubs.forEach(c => {

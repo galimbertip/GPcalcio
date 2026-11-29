@@ -76,6 +76,18 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
 - La forza della squadra viene dalla rosa (gli 11 migliori) e dall'allenatore. La fiducia del presidente dipende dai risultati e dal rispetto del monte ingaggi.
 - Qualità del dirigente: valutazione del talento, trattativa, gestione economica, rete di contatti, leadership.
 
+## V.0.4.1 — settimana stile FM e squadre reali (fatto)
+- **Settimana da calciatore come in FM:**
+  - Griglia giorni × sedute: due sedute di squadra decise dal mister, che puoi saltare o sostituire, più la riga "I miei extra".
+  - Sotto la griglia ci sono il carico di ogni giorno e la ripartizione di cosa alleni.
+  - Puoi salvare i tuoi extra come programma abituale oppure ripristinare il programma del mister.
+- **Gli extra cambiano con l'età:**
+  - Da bambino: parchetto, muro, altro sport, compiti.
+  - Poi arrivano dribbling, tiri e video, e dai 12 anni la corsa.
+  - Dai 14 anni: piscina, scatti e allenatore privato (a pagamento). Dai 16: palestra, analisi video e stretching. Dai 18: personal trainer e fisioterapista.
+  - Gli extra a pagamento si scalano dai risparmi.
+- **Squadre reali di Serie A, B e C 2026/27** con colori sociali veri e nome modificato (es. Milano Rossonera, Torino Granata), con i gironi veri di Serie C. I dilettanti restano generati.
+
 ## Roadmap
 - **V.0.5.0 — Presidente.** Bilancio, stadio, tifosi, nomine di DS e allenatore. Offerte più probabili dove eri un idolo.
 - **V.0.6.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.
