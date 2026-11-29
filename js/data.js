@@ -150,7 +150,27 @@ const SESS = {
   par: { n: 'Partitella', s: 'Partitella', w: { dec: 1, tec: 1, pas: 1, res: 1 } },
   rif: { n: 'Rifinitura e palle inattive', s: 'Rifinitura', w: { pos: 1, dec: 1 }, f: 0.5 },
   rec: { n: 'Defaticante', s: 'Recupero', w: {}, f: 0.2 },
+  // dalla V.0.7.0: più scelte (le usa soprattutto l'allenatore). a = area: tec, tat, fis, rec
+  dri: { n: 'Dribbling e uno contro uno', s: '1 vs 1', w: { dri: 3, tec: 1, vel: 0.5 }, a: 'tec' },
+  cro: { n: 'Cross e colpo di testa', s: 'Cross', w: { pas: 2, tir: 1.5, for: 1 }, a: 'tec' },
+  pal: { n: 'Palle inattive', s: 'Piazzati', w: { tir: 1.5, pas: 1.5, pos: 1 }, f: 0.6, a: 'tat' },
+  pre: { n: 'Pressing e riaggressione', s: 'Pressing', w: { res: 1.5, dec: 1.5, con: 1.5 }, f: 1.2, a: 'tat' },
+  tra: { n: 'Transizioni', s: 'Transizioni', w: { vel: 1.5, dec: 2, pas: 1 }, f: 1.1, a: 'tat' },
+  sch: { n: 'Schemi offensivi', s: 'Schemi', w: { pos: 1.5, pas: 1.5, dec: 1.5 }, a: 'tat' },
+  vid: { n: 'Video e analisi dell\'avversario', s: 'Video', w: { pos: 1, dec: 1.5 }, f: 0.1, a: 'tat' },
+  ric: { n: 'Rapidità e scatti', s: 'Rapidità', w: { vel: 3, res: 0.5 }, f: 1.2, a: 'fis' },
+  aer: { n: 'Resistenza aerobica', s: 'Fondo', w: { res: 3.5 }, f: 1.3, a: 'fis' },
+  pal2: { n: 'Palestra e forza', s: 'Palestra', w: { for: 3.5 }, f: 1.1, a: 'fis' },
+  pvn: { n: 'Prevenzione infortuni e core', s: 'Prevenzione', w: { for: 1, res: 0.5 }, f: 0.4, a: 'rec' },
+  por: { n: 'Allenamento specifico portieri', s: 'Portieri', w: { rif: 3, pre: 3 }, f: 0.8, a: 'tec' },
+  ind: { n: 'Lavoro individuale', s: 'Individuale', w: { tec: 1, tir: 1, dri: 1 }, f: 0.7, a: 'tec' },
+  ami: { n: 'Amichevole o test in famiglia', s: 'Amichevole', w: { dec: 1, tec: 1, res: 1.5 }, f: 1.5, a: 'tat' },
+  pis: { n: 'Piscina e scarico', s: 'Piscina', w: {}, f: 0.1, a: 'rec' },
 };
+// area di ogni seduta (per l'effetto sulla squadra e per il menu a tendina)
+const SESS_AREA = { gio: 'tec', tec: 'tec', tir: 'tec', fis: 'fis', tat: 'tat', dif: 'tat', pos: 'tat', par: 'tat', rif: 'tat', rec: 'rec' };
+for (const k in SESS) if (SESS[k].a) SESS_AREA[k] = SESS[k].a;
+const AREE_ALL = [['tec', 'Tecnica'], ['tat', 'Tattica'], ['fis', 'Atletica'], ['rec', 'Recupero']];
 const GIORNI = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
 // settimana tipo per livello (indice giorno 0 = lunedì); md = giorno partita
 const PLANS = {

@@ -727,6 +727,19 @@ function mateCard(id) {
     <span>Livello</span><span>${starStr(stars(x.ovr))}</span>${x.amico ? '<span>Rapporto</span><span>🤝 amico</span>' : ''}${x.nuovo === S.season ? '<span>In squadra</span><span>arrivato quest\'anno</span>' : ''}${x.gone ? '<span>Stato</span><span>ha lasciato la squadra</span>' : ''}</div>
     ${attrGrid(x.at, x.ruolo)}`;
 }
+// giocatore della squadra che alleni
+function coachMateCard(id) {
+  const t = S.coach && S.coach.team, x = t && t.roster.find(z => z.id === id);
+  if (!x) return '<p class="mute">Giocatore non più in rosa.</p>';
+  if (!x.at) { x.at = makeAttrs(x.ovr, x.ruolo); for (const k in x.at) x.at[k] = Math.round(x.at[k]); x.atO = x.ovr; }
+  else if (x.atO != null && Math.abs(x.ovr - x.atO) >= 0.5) { const f = x.ovr / Math.max(1, x.atO); for (const k in x.at) x.at[k] = Math.round(clamp(x.at[k] * f, 1, 20)); x.atO = x.ovr; }
+  const youth = S.coach.job.team !== 'S', pot = youth ? x.pot : null;
+  return `<div class="kv"><span>Ruolo</span><span>${ROLES[x.ruolo].name}</span><span>Età</span><span>${x.eta} anni</span>
+    <span>Livello</span><span>${starStr(stars(x.ovr))}</span>${pot ? `<span>Potenziale (stima)</span><span>${starStr(stars(Math.max(x.ovr, pot * 0.92)))} – ${starStr(stars(pot * 1.06))}</span>` : ''}
+    <span>Stagione</span><span>${x.pres} presenze · ${x.gol} gol</span>${x.tp ? `<span>Con te in totale</span><span>${x.tp + x.pres} presenze · ${x.tg + x.gol} gol</span>` : ''}
+    ${x.inj ? `<span>Stato</span><span class="bad-t">infortunato, ${x.inj} sett.</span>` : ''}${x.nuovo === S.season ? '<span>In squadra</span><span>arrivato quest\'anno</span>' : ''}</div>
+    ${attrGrid(x.at, x.ruolo)}`;
+}
 function clubTeamsCard(c) {
   const p = S.player, sc = compOfClub(c.id), t = sortedTable(sc), pos = t.findIndex(r => r.id === c.id) + 1;
   const myY = p.status === 'youth' && S.youth ? S.youth : null;
@@ -739,12 +752,13 @@ function clubTeamsCard(c) {
     ${S.lastSummary && S.lastSummary.clubId === c.id ? `<p class="mute" style="font-size:.85rem;margin-top:10px;white-space:pre-line">Stagione ${seasonLabel(S.lastSummary.season)}:\n${esc(S.lastSummary.lines.join('\n'))}</p>` : '<p class="mute" style="font-size:.85rem;margin-top:10px">A fine stagione trovi qui (e in Posta) il riepilogo: piazzamenti, promozioni e retrocessioni e in che campionato gioca ogni formazione l\'anno dopo.</p>'}</div>`;
 }
 document.addEventListener('click', e => {
-  const a = e.target.closest('[data-lc],[data-lm],[data-lp],[data-lf],[data-lk],[data-lq]'); if (!a || !S || !S.clubs) return;
+  const a = e.target.closest('[data-lc],[data-lm],[data-lp],[data-lf],[data-lk],[data-lq],[data-lr]'); if (!a || !S || !S.clubs) return;
   e.preventDefault(); e.stopPropagation();
   if (a.dataset.lc != null) { const c = club(+a.dataset.lc); modal(esc(c.name), clubCard(c.id), [['Chiudi']]).then(() => saveLocal()); }
   else if (a.dataset.lm) { const v = S.mister[a.dataset.lm]; modal('Mister ' + esc(typeof v === 'number' ? coachById(v).name : v.name), misterCard(a.dataset.lm), [['Chiudi']]); }
   else if (a.dataset.lk) { const z = coachById(+a.dataset.lk); if (z) modal('Mister ' + esc(z.name), coachCard(z.id), [['Chiudi']]); }
   else if (a.dataset.lq) { const x = DB && DB.pl[+a.dataset.lq]; if (x) modal(esc(x.nome + ' ' + x.cognome), playerCard(x.id), [['Chiudi']]); else modal('Giocatore', '<p class="mute">Si è ritirato e non è più nell\'anagrafe.</p>', [['Chiudi']]); }
+  else if (a.dataset.lr) modal(esc(a.textContent), coachMateCard(a.dataset.lr), [['Chiudi']]).then(() => saveLocal());
   else if (a.dataset.lp) modal(esc(a.textContent), mateCard(a.dataset.lp), [['Chiudi']]);
   else if (a.dataset.lf && S.friendAt) { const x = club(S.friendAt.clubId); modal(esc(S.friendAt.name), `<p>Il tuo amico gioca nel <a class="lnk" data-lc="${x.id}">${esc(x.name)}</a> (${esc(x.city)}, ${TIERS[x.tier].name}).</p>`, [['Chiudi']]); }
 }, true);

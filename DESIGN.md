@@ -203,9 +203,17 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
 - Da dirigente arrivano ogni tanto offerte per tornare in panchina (se hai almeno la UEFA C); accettandole torni allenatore.
 - Diploma DS e patentini: tra i requisiti compare anche "Iscrizioni aperte adesso" o "chiuse" (con la data di riapertura per il diploma), e il pulsante dice perché è disattivato. Prima i requisiti erano tutti verdi ma il bando era chiuso.
 
+## V.0.6.3 — da allenatore: la squadra resta tua (fatto)
+- **La rosa non si azzera più il 1° settembre.** Se alleni la stessa squadra, chi resta invecchia di un anno e cresce o cala; in prima squadra qualcuno parte, qualcuno si ritira e arrivano rinforzi per completare i ruoli. Nelle giovanili i più grandi salgono di categoria e arrivano i ragazzi dell'annata sotto. Un messaggio a inizio stagione dice chi resta, chi parte, chi si ritira e chi arriva; i nuovi hanno l'etichetta "nuovo".
+- **Il programma di allenamento resta** di stagione in stagione; cambia solo se cambia il livello della squadra (es. dai dilettanti ai professionisti) e in quel caso un messaggio lo dice.
+- **Formazione scelta da te**, posto per posto: sotto il campo c'è un menu per ogni posto del modulo con tutta la rosa (prima i giocatori di quel ruolo, poi gli altri segnati "fuori ruolo"). Se scegli uno che era già titolare, i due si scambiano il posto. Dalla rosa basta spuntare un giocatore: entra al posto del titolare meno forte del suo ruolo. Cambiando modulo i titolari restano. Un infortunato viene sostituito solo nel suo posto. Da vice o collaboratore la formazione la fa il mister, e ora la pagina lo dice.
+- **Giocatori cliccabili:** dalla rosa si apre la scheda con attributi, potenziale (giovanili), presenze e gol della stagione e totali con te.
+- **Allenamento: 26 sedute** divise per area (Tecnica, Tattica, Atletica, Recupero) e fino a tre per giorno. Nuove: 1 contro 1, cross e colpo di testa, palle inattive, pressing, transizioni, schemi offensivi, video sull'avversario, rapidità, fondo, palestra, prevenzione infortuni, allenamento portieri, lavoro individuale, amichevole, piscina. Il recupero abbassa il rischio di infortuni.
+
 ## Roadmap
-- **V.0.7.0 — Presidente.** Bilancio, stadio, tifosi, nomine di DS e allenatore. Offerte più probabili dove eri un idolo.
-- **V.0.8.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.
+- **V.0.7.0 — Calciomercato vero** (in lavorazione): trattative a più passaggi, prestiti e formule, osservatori e ricerca, sessioni FIGC/LND reali, per dirigente e calciatore.
+- **V.0.8.0 — Presidente.** Bilancio, stadio, tifosi, nomine di DS e allenatore. Offerte più probabili dove eri un idolo.
+- **V.0.9.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.
 - **Dati:** completare Eccellenza (Liguria, Trentino-Alto Adige, Abruzzo, Molise, Basilicata, Sicilia A) e Promozione delle regioni mancanti; Prima, Seconda e Terza Categoria regione per regione.
 - Più avanti: rose che restano da una stagione all'altra per tutti i club, partita da allenatore più profonda, vita privata, media, gironi dilettanti regionali reali.
 

@@ -150,14 +150,24 @@ CVIEWS.squadra = () => {
      ${capo && f.n === 11 ? `<select id="mod" style="width:auto">${MODULI.map(m => `<option ${t.mod === m ? 'selected' : ''}>${m}</option>`).join('')}</select>` : ''}</div>
      ${pitchHTML(lu)}
      ${capo && !base ? xiWarning(xi, f, t) : ''}
-     ${capo && !base ? `<div class="row" style="margin-top:10px"><button id="bAuto">Scelta automatica</button><span class="mute" style="font-size:.82rem">${t.xi ? 'Formazione tua: ' + sel + '/' + f.n + ' titolari' : 'Ora sceglie lo staff in automatico'}</span></div>` : ''}
-     ${base ? '<p class="mute" style="font-size:.82rem">Nell\'attività di base giocano tutti, a rotazione.</p>' : ''}</div>
+     ${capo && !base ? xiPicker(xi, f, t, str) : ''}
+     ${capo && !base ? `<div class="row" style="margin-top:10px"><button id="bAuto">Scelta automatica</button><span class="mute" style="font-size:.82rem">${t.xi ? 'Formazione scelta da te' : 'Ora sceglie lo staff in automatico: cambia un posto per fare la tua'}</span></div>` : ''}
+     ${base ? '<p class="mute" style="font-size:.82rem">Nell\'attività di base giocano tutti, a rotazione.</p>' : ''}
+     ${!capo ? `<p class="mute" style="font-size:.82rem">Da ${esc(RUOLI_T[j.role].toLowerCase())} la formazione la decide il mister ${esc(j.npc)}: la sceglierai tu quando sarai l'allenatore (o se ti affidano la panchina).</p>` : ''}</div>
    <div class="card"><h3>Rosa</h3><table class="stack"><tr><th>Ruolo</th><th>Giocatore</th><th class="n">Età</th><th>Valore</th><th class="n">Pres</th><th class="n">Gol</th><th>${capo && !base ? 'Titolare' : ''}</th></tr>
-    ${ros.map(x => `<tr><td>${ROLES[x.ruolo].name}</td><td>${esc(x.nome)} ${esc(x.cognome)}${x.inj ? ` <span class="bad-t">✚ ${x.inj} sett.</span>` : ''}</td><td class="n">${x.eta}</td>
+    ${ros.map(x => `<tr><td>${ROLES[x.ruolo].name}</td><td><a class="lnk" data-lr="${x.id}">${esc(x.nome)} ${esc(x.cognome)}</a>${x.nuovo === S.season ? ' <span class="pill">nuovo</span>' : ''}${x.inj ? ` <span class="bad-t">✚ ${x.inj} sett.</span>` : ''}</td><td class="n">${x.eta}</td>
       <td>${starStr(clamp(2.5 + (x.ovr - str) / 2, 0.5, 5))}</td><td class="n">${x.pres}</td><td class="n">${x.gol}</td>
       <td>${capo && !base ? `<input type="checkbox" data-xi="${x.id}" ${inXI.has(x.id) ? 'checked' : ''} ${x.inj ? 'disabled' : ''} style="width:auto">` : ''}</td></tr>`).join('')}</table>
-    ${capo && !base ? '<p class="mute" style="font-size:.8rem">Spunta gli 11 titolari (con un portiere). Chi gioca fuori ruolo rende meno; un infortunato viene sostituito in automatico.</p>' : ''}</div></div>`;
+    ${capo && !base ? '<p class="mute" style="font-size:.8rem">Spunta un giocatore per farlo titolare: prende il posto del titolare meno forte del suo ruolo. Togli la spunta per mandarlo in panchina. Oppure scegli posto per posto nel riquadro della formazione. Chi gioca fuori ruolo rende meno; un infortunato viene sostituito in automatico.</p>' : ''}</div></div>`;
 };
+// la formazione posto per posto: per ogni posto un menu con tutta la rosa (prima i giocatori di quel ruolo)
+function xiPicker(xi, f, t, str) {
+  const roles = slotRoles(f), fit = t.roster.filter(x => !x.inj), order = { P: 0, D: 1, C: 2, A: 3 };
+  const cnt = {}; const lab = r => { cnt[r] = (cnt[r] || 0) + 1; return ROLES[r].name + (roles.filter(z => z === r).length > 1 ? ' ' + cnt[r] : ''); };
+  return `<h3 style="margin-top:12px">Formazione titolare</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px">${roles.map((r, i) => {
+    const cur = xi[i], opts = fit.slice().sort((a, b) => (b.ruolo === r) - (a.ruolo === r) || order[a.ruolo] - order[b.ruolo] || b.ovr - a.ovr);
+    return `<label style="margin:0"><span class="mute" style="font-size:.78rem">${lab(r)}</span><select data-slot="${i}">${opts.map(x => `<option value="${x.id}" ${cur && cur.id === x.id ? 'selected' : ''}>${esc(x.cognome)} ${esc(x.nome[0])}. · ${x.ruolo}${x.ruolo !== r ? ' (fuori ruolo)' : ''} · ${clamp(2.5 + (x.ovr - str) / 2, 0.5, 5).toFixed(1)}★</option>`).join('')}</select></label>`; }).join('')}</div>`;
+}
 function xiWarning(xi, f, t) {
   const sl = slotsOf(Object.assign({}, f, { mod: f.n === 11 ? t.mod : f.mod })), cnt = { P: 0, D: 0, C: 0, A: 0 };
   xi.forEach(x => cnt[x.ruolo]++);
@@ -168,14 +178,22 @@ function xiWarning(xi, f, t) {
 }
 CBIND.squadra = () => {
   const t = S.coach.team; if (!t) return;
-  if ($('#mod')) $('#mod').onchange = e => { t.mod = e.target.value; t.xi = null; saveLocal(); render(); };
+  if ($('#mod')) $('#mod').onchange = e => {      // cambiando modulo restano gli stessi titolari, risistemati per ruolo
+    const keep = availableXI(false).slice().sort((a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo)).map(x => x.id);
+    t.mod = e.target.value; t.xi = t.xi ? keep : null; t.xs = 1; saveLocal(); render(); };
+  document.querySelectorAll('[data-slot]').forEach(sl => sl.onchange = () => {
+    const cur = availableXI(false).map(x => x.id), i = +sl.dataset.slot, id = sl.value, j = cur.indexOf(id);
+    if (j >= 0) cur[j] = cur[i]; cur[i] = id;            // se era già titolare, i due si scambiano il posto
+    t.xi = cur; t.xs = 1; saveLocal(); render(); });
   if ($('#bAuto')) $('#bAuto').onclick = () => { t.xi = null; saveLocal(); render(); toast('Formazione automatica'); };
   document.querySelectorAll('[data-xi]').forEach(b => b.onchange = () => {
-    const cur = t.xi ? t.xi.slice() : availableXI(true).map(x => x.id), id = b.dataset.xi;
-    const n = jobFormat().n;
-    if (b.checked) { if (cur.length >= n) { toast('Hai già ' + n + ' titolari: togline uno prima'); render(); return; } cur.push(id); }
-    else cur.splice(cur.indexOf(id), 1);
-    t.xi = cur; saveLocal(); render();
+    const xi = availableXI(false), cur = xi.map(x => x.id), id = b.dataset.xi, x = t.roster.find(z => z.id === id), roles = slotRoles(jobFormat());
+    if (b.checked) {
+      // entra al posto del titolare meno forte del suo ruolo (o, se non ce n'è, del meno forte in assoluto)
+      let k = -1, best = 1e9; xi.forEach((y, i) => { const sc = (roles[i] === x.ruolo ? 0 : 1000) + y.ovr; if (sc < best) { best = sc; k = i; } });
+      if (k >= 0) { toast(xi[k].cognome + ' va in panchina'); cur[k] = id; }
+    } else { const i = cur.indexOf(id); if (i >= 0) cur[i] = null; }   // il posto lo prende il migliore della panchina
+    t.xi = cur; t.xs = 1; saveLocal(); render();
   });
 };
 
@@ -187,15 +205,15 @@ CVIEWS.allen = () => {
   const cells = GIORNI.map((g, i) => {
     if (capo) {
       const cur = t.plan.d[i] || [];
-      const sel = n => `<select data-day="${i}" data-n="${n}" ${i === md ? 'disabled' : ''}><option value="">—</option>${opts.map(k => `<option value="${k}" ${cur[n] === k ? 'selected' : ''}>${SESS[k].s}</option>`).join('')}</select>`;
-      return `<div class="day"><div class="dh">${g}</div>${i === md ? '<div class="sess s-match">Giorno partita</div>' : sel(0) + sel(1)}</div>`;
+      const sel = n => `<select data-day="${i}" data-n="${n}" ${i === md ? 'disabled' : ''} title="${cur[n] ? esc(SESS[cur[n]].n) : 'Seduta ' + (n + 1)}"><option value="">—</option>${AREE_ALL.map(([a, an]) => `<optgroup label="${an}">${opts.filter(k => (SESS_AREA[k] || 'tec') === a).map(k => `<option value="${k}" ${cur[n] === k ? 'selected' : ''}>${esc(SESS[k].n)}</option>`).join('')}</optgroup>`).join('')}</select>`;
+      return `<div class="day"><div class="dh">${g}</div>${i === md ? '<div class="sess s-match">Giorno partita</div>' : sel(0) + sel(1) + sel(2)}</div>`;
     }
     const d = plan.days[i];
     return `<div class="day"><div class="dh">${g}</div>${d.s.map(k => `<div class="sess s-${k}">${SESS[k].s}</div>`).join('') + d.m.map(m => `<div class="sess s-match">${m.home ? 'vs' : '@'} ${esc(S.clubs[m.opp].name)}</div>`).join('') || '<div class="mute rest">Riposo</div>'}</div>`;
   }).join('');
   return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">
    <div class="card"><h3 style="margin:0">${capo ? 'Il tuo programma settimanale' : 'Programma del mister ' + esc(j.npc)}</h3>
-    <div class="mute" style="margin-top:4px">${capo ? 'Lo usi per tutta la stagione, precampionato compreso. Fisico alza la forma, tattica e partitelle l\'intesa, la tecnica fa crescere i giovani. Troppo carico porta infortuni.' : esc(plan.label)}</div>
+    <div class="mute" style="margin-top:4px">${capo ? 'Resta valido anche nelle stagioni successive, finché alleni la stessa squadra. Fino a tre sedute al giorno. Atletica alza la forma, tattica e partitelle l\'intesa, la tecnica fa crescere i giovani, il recupero abbassa il rischio di infortuni. Troppo carico porta infortuni.' : esc(plan.label)}</div>
     <div class="week">${cells}</div>
     ${capo ? `<div class="kv" style="margin-top:12px"><span>Forma fisica</span><span>${confBar(t.forma)}</span><span>Intesa tattica</span><span>${confBar(t.intesa)}</span><span>Morale</span><span>${confBar(t.morale)}</span></div>` : ''}</div>
    <div class="card">${calendarHTML(coachWeekPlan)}</div></div>`;

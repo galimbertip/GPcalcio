@@ -104,7 +104,7 @@ td.n,th.n{text-align:right}
 .sess{border-radius:4px;padding:3px 5px;margin-bottom:4px;font-size:.76rem;background:#3a3f50;line-height:1.2}
 .sess small{opacity:.8}
 .s-tec,.s-gio,.s-pos{background:#1f5f8b}.s-fis{background:#8b3a1f}.s-tat,.s-dif,.s-rif{background:#5b3a8b}.s-tir{background:#8b6d1f}
-.s-par{background:#2f7a4a}.s-rec{background:#3d4354}.s-match{background:var(--gold);color:#1a1200;font-weight:700}
+.s-par,.s-ami{background:#2f7a4a}.s-dri,.s-cro,.s-por,.s-ind{background:#1f5f8b}.s-pal,.s-pre,.s-tra,.s-sch,.s-vid{background:#5b3a8b}.s-ric,.s-aer,.s-pal2{background:#8b3a1f}.s-pvn,.s-pis{background:#3d4354}.s-rec{background:#3d4354}.s-match{background:var(--gold);color:#1a1200;font-weight:700}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:10px}
 .cal .ch{font-size:.72rem;color:var(--mute);text-align:center;padding:2px}
 .cd{background:var(--panel2);border-radius:4px;min-height:74px;padding:3px;overflow:hidden}

@@ -243,9 +243,44 @@ function setupTeam() {
   S.youth = j.team === 'S' ? null : youthCompFor(c, catByKey(j.team));
   const comp = jobComp(), lvl = levelOf(j.clubId, j.team);
   const days = {}; Object.entries(PLANS[lvl].d).forEach(([k, v]) => days[k] = v.slice());
-  co.team = { season: S.season, mod: c.mod, plan: { md: PLANS[lvl].md, d: days }, forma: 70, intesa: 45, morale: 60, xi: null, roster: [] };
+  co.team = { season: S.season, mod: c.mod, plan: { md: PLANS[lvl].md, d: days }, lvl, key: j.clubId + ':' + j.team, forma: 70, intesa: 45, morale: 60, xi: null, roster: [] };
   co.team.roster = genTeamRoster();
   co.board = boardObjective();
+}
+// a nuova stagione la squadra non si rifà da zero: chi resta invecchia di un anno (e cresce o cala),
+// nelle giovanili i più grandi salgono di categoria e arrivano i ragazzi dell'annata sotto; il programma resta il tuo
+function carryTeam() {
+  const co = C_(), j = co.job, c = club(j.clubId), old = co.team;
+  if (!old || !old.roster || old.key && old.key !== j.clubId + ':' + j.team) { setupTeam(); return; }
+  S.youth = j.team === 'S' ? null : youthCompFor(c, catByKey(j.team));
+  const comp = jobComp(), lvl = levelOf(j.clubId, j.team), cat = j.team === 'S' ? null : catByKey(j.team);
+  const str = teamStr(comp, j.clubId), out = [], up = [], rit = [];
+  old.roster.forEach(x => {
+    x.eta++; x.tp = (x.tp || 0) + x.pres; x.tg = (x.tg || 0) + x.gol; x.pres = 0; x.gol = 0; x.inj = 0; delete x.nuovo;
+    if (cat) { if (x.eta > cat.d - 1) { up.push(x); x.gone = 1; } return; }
+    // prima squadra: crescita o declino, contratti e cessioni
+    const f = interp(AGE_CURVE, x.eta) / interp(AGE_CURVE, x.eta - 1);
+    x.ovr = Math.round(Math.max(2, x.eta < 24 && x.pot > x.ovr ? x.ovr + (x.pot * interp(AGE_CURVE, x.eta) - x.ovr) * 0.6 : x.ovr * f) * 10) / 10 + Math.round(gauss() * 5) / 10;
+    if (x.eta >= 36 || (x.eta >= 33 && R() < 0.25)) { rit.push(x); x.gone = 1; }
+    else if (R() < (x.ovr < str - 6 ? 0.45 : x.ovr > str + 4 ? 0.22 : 0.14)) { out.push(x); x.gone = 1; }
+  });
+  co.team.roster = old.roster.filter(x => !x.gone);
+  // chi arriva: completa la rosa ruolo per ruolo
+  const fresh = genTeamRoster(), cnt = { P: 0, D: 0, C: 0, A: 0 }, want = { P: 0, D: 0, C: 0, A: 0 };
+  fresh.forEach(x => want[x.ruolo]++); co.team.roster.forEach(x => cnt[x.ruolo]++);
+  const arr = [];
+  fresh.forEach(x => { if (cnt[x.ruolo] < want[x.ruolo]) { cnt[x.ruolo]++; x.nuovo = S.season; if (cat) { x.eta = cat.d - 2; x.ovr = Math.round(Math.max(2, x.ovr - 1.5) * 10) / 10; } co.team.roster.push(x); arr.push(x); } });
+  // il programma resta; cambia solo se cambia il livello (es. dai dilettanti ai professionisti)
+  if (old.lvl && old.lvl !== lvl) { const days = {}; Object.entries(PLANS[lvl].d).forEach(([k, v]) => days[k] = v.slice()); co.team.plan = { md: PLANS[lvl].md, d: days }; }
+  co.team.season = S.season; co.team.lvl = lvl; if (co.team.xi) co.team.xi = co.team.xi.filter(id => co.team.roster.some(x => x.id === id));
+  co.team.forma = 62; co.team.intesa = clamp(old.intesa * 0.7 + 15, 30, 80); co.team.morale = 60;
+  co.board = boardObjective();
+  const nm = l => l.map(x => x.nome + ' ' + x.cognome).join(', ');
+  addMsg('Segreteria — ' + c.name, 'La rosa della nuova stagione',
+    `Restano ${co.team.roster.length - arr.length} giocatori della scorsa stagione.` +
+    (up.length ? `\nSalgono di categoria (età): ${nm(up)}.` : '') + (out.length ? `\nLasciano la squadra: ${nm(out)}.` : '') + (rit.length ? `\nSi ritirano: ${nm(rit)}.` : '') +
+    (arr.length ? `\nNuovi arrivi: ${nm(arr)}.` : '') + (old.lvl && old.lvl !== lvl ? '\nCambia il livello della squadra: il programma di allenamento è stato adattato, controllalo in Allenamento.' : '\nIl tuo programma di allenamento resta quello della scorsa stagione.') +
+    `\nObiettivo: ${co.board.label}.`);
 }
 function genTeamRoster() {
   const co = C_(), j = co.job, f = jobFormat(), sl = slotsOf(f), comp = jobComp();
@@ -262,14 +297,20 @@ function genTeamRoster() {
   }
   return list;
 }
+// ruolo di ogni posto in campo, nell'ordine del modulo (portiere, difesa, centrocampo, attacco)
+function slotRoles(f) { const sl = slotsOf(f), o = []; ['P', 'D', 'C', 'A'].forEach(r => { for (let i = 0; i < (sl[r] || 0); i++) o.push(r); }); while (o.length < f.n) o.push('C'); return o.slice(0, f.n); }
+// la formazione: quella scelta da te (posto per posto); chi è infortunato viene sostituito dal migliore disponibile per quel posto
 function availableXI(auto) {
-  const t = C_().team, f = jobFormat(), sl = slotsOf(f);
-  const fit = t.roster.filter(x => x.inj === 0);
-  if (!auto && t.xi && t.xi.length === f.n && t.xi.every(id => fit.some(x => x.id === id))) return t.xi.map(id => fit.find(x => x.id === id));
-  const xi = [], used = new Set();
-  for (const r of ['P', 'D', 'C', 'A']) fit.filter(x => x.ruolo === r).sort((a, b) => b.ovr - a.ovr).slice(0, sl[r]).forEach(x => { xi.push(x); used.add(x); });
-  fit.filter(x => !used.has(x)).sort((a, b) => b.ovr - a.ovr).slice(0, f.n - xi.length).forEach(x => xi.push(x));
-  return xi;
+  const t = C_().team, f = jobFormat(), roles = slotRoles(f);
+  if (t.xi && !t.xs) { t.xi = t.xi.map(id => t.roster.find(x => x.id === id)).filter(Boolean).sort((a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo)).map(x => x.id); t.xs = 1; }   // formazioni di prima della V.0.6.3
+  const fit = t.roster.filter(x => x.inj === 0), used = new Set(), xi = new Array(roles.length).fill(null);
+  if (!auto && t.xi) t.xi.forEach((id, i) => { if (i >= roles.length || id == null) return; const x = fit.find(z => z.id === id); if (x && !used.has(x)) { xi[i] = x; used.add(x); } });
+  roles.forEach((r, i) => {
+    if (xi[i]) return;
+    const c = fit.filter(x => !used.has(x)).sort((a, b) => (b.ruolo === r) - (a.ruolo === r) || b.ovr - a.ovr)[0];
+    if (c) { xi[i] = c; used.add(c); }
+  });
+  return xi.filter(Boolean);
 }
 function xiStrength(xi) {
   const f = jobFormat(), sl = slotsOf(f), cnt = { P: 0, D: 0, C: 0, A: 0 };
@@ -306,11 +347,14 @@ function teamWeek() {
   const co = C_(), t = co.team, a = co.attrs, plan = coachWeekPlan(S.week);
   let load = 0, tat = 0, fis = 0, tec = 0, rec = 0;
   plan.days.forEach(d => d.s.forEach(k => {
+    if (!SESS[k]) return;
+    const ar = SESS_AREA[k] || 'tec';
     load += SESS[k].f == null ? 1 : SESS[k].f;
-    if (['tat', 'pos', 'par', 'dif', 'rif'].includes(k)) tat++;
-    if (k === 'fis') fis++;
-    if (['tec', 'gio', 'tir', 'pos'].includes(k)) tec++;
-    if (k === 'rec') rec++;
+    if (ar === 'tat') tat += k === 'vid' ? 0.6 : 1;
+    if (ar === 'fis') fis++;
+    if (ar === 'tec' || k === 'pos' || k === 'par') tec++;
+    if (ar === 'rec') rec += k === 'pvn' ? 0.7 : 1;
+    if (k === 'pre' || k === 'ami') fis += 0.4;
   }));
   const off = plan.phase === 'vacanze' || plan.phase === 'sosta';
   t.forma = clamp(t.forma + fis * 2.4 * (0.6 + a.fis / 25) + rec * 1.2 - (off ? 2 : 4.5) - Math.max(0, load - 9) * 1.5, 30, 100);
@@ -323,7 +367,7 @@ function teamWeek() {
       const target = x.pot * interp(AGE_CURVE, x.eta + S.week / 52);
       if (target > x.ovr) x.ovr += (target - x.ovr) * 0.02 * (0.6 + tec * 0.08) * (0.7 + a.gio / 30);
     }
-    if (!off && R() < 0.0035 * (0.5 + load / 7) * (t.forma < 50 ? 1.6 : 1)) x.inj = rint(1, 6);
+    if (!off && R() < 0.0035 * (0.5 + load / 7) * (t.forma < 50 ? 1.6 : 1) * (rec >= 2 ? 0.75 : 1)) x.inj = rint(1, 6);
   });
 }
 function coachWeekPlan(week) {
@@ -540,7 +584,7 @@ function coachNewSeason() {
       const c = club(co.job.clubId);
       addMsg('GPverse', 'Contratto scaduto', `Il tuo contratto con ${c.name} è terminato. Cerca una nuova panchina in "Lavoro".`);
       co.job = null; co.team = null; co.board = null; S.youth = null;
-    } else setupTeam();
+    } else carryTeam();
   }
   S.myRes = []; coachResetSS();
   refreshVacancies(10);
