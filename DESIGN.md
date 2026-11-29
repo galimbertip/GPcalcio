@@ -45,6 +45,17 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
 - **Da primo allenatore:** scegli modulo e titolari (con avviso per il fuori ruolo e se manca il portiere) e il programma settimanale di allenamento. Il programma muove forma, intesa e infortuni e fa crescere i giovani. La società fissa un obiettivo e la sua fiducia decide l'esonero.
 - Qualità dell'allenatore (tattica, tecnica, fisico, giovani, motivazione, lettura della partita): crescono lavorando e con i corsi.
 
+## V.0.3.1 — calendario personale e crescita (fatto)
+- Programma settimanale stile FM con le tendine per ogni giorno, per tutte le settimane della stagione:
+  - In ogni giornata ci sono già l'allenamento o la partita del mister, e il giocatore può cambiarli.
+  - Le scelte possibili: andare o saltare, allenarsi da solo, aggiungere un extra serale, non andare alla partita.
+  - Ogni scelta ha conseguenze su fiducia del mister, stanchezza, infortuni e crescita.
+- Il calendario mensile segna le modifiche; cliccando un giorno si apre quella settimana.
+- Le abitudini (impegno ed extra abituale) riempiono le settimane non modificate.
+- Indice di lavoro: 1 vuol dire fare quello che chiede il mister con impegno normale. A fine stagione sposta il potenziale tra -3 e +2,5, entro pa0-10 e pa0+15.
+- Crescita settimanale più legata all'impegno. Nella scheda giocatore ogni attributo mostra quanto è cresciuto dall'inizio della stagione.
+- Modalità realistica meno severa alla base: un ragazzo comune che lavora tanto arriva in Promozione o Eccellenza.
+
 ## Roadmap
 - **V.0.4.0 — Dirigente.** Corso da Direttore Sportivo, DS e DT: mercato, osservatori, budget.
 - **V.0.5.0 — Presidente.** Bilancio, stadio, tifosi, nomine. Offerte più probabili dove eri un idolo.

@@ -272,9 +272,11 @@ VIEWS.gioc = () => {
      ${p.contract ? `<span>Contratto</span><span>${p.contract.years} ${p.contract.years > 1 ? 'stagioni' : 'stagione'} · ${eur(p.contract.salary)}/anno</span>` : ''}
    </div><p class="mute" style="font-size:.8rem">Cambiare ruolo è possibile, ma gli attributi restano quelli: un attaccante che fa il portiere parte da zero.</p>
    <button id="bRit" class="no" style="margin-top:8px">Ritirati dal calcio giocato…</button></div>
-   <div class="card"><h3>Attributi</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
+   <div class="card"><h3>Attributi</h3><div class="mute" style="font-size:.8rem;margin:-4px 0 8px">Le frecce indicano quanto sei cresciuto dall'inizio della stagione.</div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
     ${order.map(g => `<div><div class="mute" style="font-size:.75rem;margin-bottom:4px">${g.toUpperCase()}</div>${groups[g].map(([k, n]) => {
-      const v = p.attrs[k], t = v < 9.95 ? v.toFixed(1) : Math.round(v); return `<div class="attr"><span>${n}</span><b class="${aCls(v)}">${t}</b></div>`;
+      const v = p.attrs[k], t = v < 9.95 ? v.toFixed(1) : Math.round(v), d0 = S.attrStart ? v - S.attrStart[k] : 0;
+      const dd = Math.abs(d0) >= 0.05 ? `<small class="${d0 > 0 ? 'ok-t' : 'bad-t'}">${d0 > 0 ? '▲' : '▼'}${Math.abs(d0).toFixed(1)}</small>` : '';
+      return `<div class="attr"><span>${n}</span><span>${dd} <b class="${aCls(v)}">${t}</b></span></div>`;
     }).join('')}</div>`).join('')}</div></div></div>`;
 };
 BIND.gioc = () => {
@@ -286,37 +288,76 @@ BIND.gioc = () => {
 };
 
 VIEWS.allen = () => {
-  const p = S.player, c = myClub(), tw = trainingWeek(), plan = tw.plan;
-  const ws = curDate();
-  const dayCells = plan.days.map((d, i) => {
+  const p = S.player, c = myClub(), fid = p.fid;
+  const minW = Math.min(S.week + 1, 52);
+  if (!SEL.wk || SEL.wk < minW) SEL.wk = minW;
+  const wk = SEL.wk, tw = trainingWeek(wk), ws = weekDate(S.season, wk), past = wk <= S.week;
+  const name = t => EXTRA[t] ? EXTRA[t].n : t;
+  const dayCells = tw.days.map((d, i) => {
     const dt = new Date(ws); dt.setDate(dt.getDate() + i);
-    const items = d.s.map(k => `<div class="sess s-${k}">${SESS[k].s}</div>`).join('') +
-      d.m.map(m => `<div class="sess s-match">${m.home ? 'vs' : '@'} ${esc(S.clubs[m.opp].name)}${m.senior && p.status === 'youth' ? '<br><small>prima squadra</small>' : ''}</div>`).join('');
-    return `<div class="day"><div class="dh">${GIORNI[i]} <span>${dt.getDate()}/${dt.getMonth() + 1}</span></div>${items || '<div class="mute rest">Riposo</div>'}</div>`;
+    let opts;
+    if (d.match.length) {
+      const m = d.match[0];
+      opts = [['match', `Partita ${m.home ? 'vs' : '@'} ${S.clubs[m.opp].name}${m.senior && p.status === 'youth' ? ' (prima squadra)' : ''}`], ['nomatch', 'Non vado alla partita']];
+    } else if (d.sched.length) {
+      opts = [['team', 'Allenamento: ' + d.sched.map(k => SESS[k].s).join(' + ')], ['skip', 'Salto: riposo']]
+        .concat(Object.keys(EXTRA).filter(k => k !== 'none').map(k => ['solo:' + k, 'Salto, da solo: ' + name(k)]));
+    } else opts = [['rest', 'Riposo']].concat(Object.keys(EXTRA).filter(k => k !== 'none').map(k => ['solo:' + k, name(k)]));
+    const cls = d.a === 'skip' || d.a === 'nomatch' ? 's-skip' : d.match.length ? 's-match' : d.a === 'team' ? 's-' + d.sched[0] : d.a.startsWith('solo:') ? 's-solo' : '';
+    return `<div class="day ${d.edited ? 'edited' : ''}"><div class="dh">${GIORNI[i]} <span>${dt.getDate()}/${dt.getMonth() + 1}</span></div>
+      <select class="dsel ${cls}" data-d="${i}" data-f="a" ${past ? 'disabled' : ''}>${opts.map(([v, t]) => `<option value="${v}" ${d.a === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>
+      <select class="dsel x" data-d="${i}" data-f="x" ${past || d.match.length ? 'disabled' : ''}><option value="none">Niente extra</option>${Object.keys(EXTRA).filter(k => k !== 'none').map(k => `<option value="${k}" ${d.x === k ? 'selected' : ''}>+ ${esc(name(k))}</option>`).join('')}</select></div>`;
   }).join('');
-  const fid = p.fid;
+  const work = tw.work, load = tw.load;
+  const warn = [];
+  if (tw.skipped) warn.push(`Salti ${tw.skipped} ${tw.skipped > 1 ? 'allenamenti' : 'allenamento'}: il mister se ne accorge.`);
+  if (tw.skipMatch) warn.push('Non vai alla partita: la fiducia del mister crolla.');
+  if (load * tw.im.g > 11) warn.push('Settimana molto pesante: stanchezza e rischio infortuni salgono.');
   return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">
-   <div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Programma della settimana</h3>
-     <div style="margin-top:4px">${c ? `Mister <b>${esc(c.coach)}</b> · stile ${STILI[c.style]} · ${esc(plan.label)}` : esc(plan.label)}</div></div>
-     <span class="pill">${tw.n ? Math.round(tw.n / tw.pr.a) + ' sedute in programma' : 'nessuna seduta di squadra'}</span></div>
+   <div class="card"><div class="row" style="justify-content:space-between">
+     <div><h3 style="margin:0">Programma — settimana ${wk}</h3><div class="mute" style="margin-top:4px">${c ? `Mister <b>${esc(c.coach)}</b> · stile ${STILI[c.style]} · ${esc(tw.plan.label)}` : esc(tw.plan.label)}</div></div>
+     <div class="row"><button id="wPrev" ${wk <= minW ? 'disabled' : ''}>◀</button><b style="min-width:11em;text-align:center">${ws.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' })} – ${new Date(ws.getTime() + 6 * 864e5).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' })}</b><button id="wNext" ${wk >= 52 ? 'disabled' : ''}>▶</button><button id="wNow">Prossima</button></div></div>
      <div class="week">${dayCells}</div>
-     <p class="mute" style="font-size:.82rem;margin:10px 0 0">Il programma lo decide il mister. Tu decidi quanto esserci, quanto impegnarti e se allenarti anche per conto tuo.</p></div>
+     <div class="row" style="margin-top:10px;gap:18px;font-size:.88rem"><span>Sedute di squadra: <b>${tw.n}/${tw.sched}</b></span><span>Lavoro extra: <b>${tw.extraN}</b></span>
+       <span>Indice di lavoro: <b class="${work == null ? '' : work >= 1.15 ? 'ok-t' : work < 0.9 ? 'bad-t' : ''}">${work == null ? '—' : work.toFixed(2)}</b></span></div>
+     ${warn.map(w => `<div class="warn">⚠ ${esc(w)}</div>`).join('')}
+     <p class="mute" style="font-size:.82rem;margin:10px 0 0">Il mister propone, tu decidi giorno per giorno. Quello che cambi vale solo per quella settimana. Più lavori, più cresci, e anche il tuo potenziale sale stagione dopo stagione. Saltare gli allenamenti o le partite costa la fiducia del mister.</p></div>
    <div class="grid">
-    <div class="card"><h3>Le tue scelte</h3>
-     <label>Presenza agli allenamenti</label><select id="tPres" ${c ? '' : 'disabled'}>${Object.entries(PRESENZA).map(([k, v]) => `<option value="${k}" ${p.train.pres === k ? 'selected' : ''}>${v.n}</option>`).join('')}</select>
-     <label>Impegno</label><select id="tImp">${Object.entries(IMPEGNO).map(([k, v]) => `<option value="${k}" ${p.train.imp === k ? 'selected' : ''}>${v.n}</option>`).join('')}</select>
-     <label>Allenamento extra per conto tuo (due volte a settimana)</label><select id="tExt">${Object.entries(EXTRA).map(([k, v]) => `<option value="${k}" ${p.train.extra === k ? 'selected' : ''}>${v.n}</option>`).join('')}</select>
-     <p class="mute" style="font-size:.82rem;margin-top:10px">Impegnarsi al massimo e allenarsi in più fa crescere, ma stanca e aumenta il rischio di infortuni. Saltare gli allenamenti fa perdere la fiducia del mister.</p></div>
+    <div class="card"><h3>Abitudini</h3>
+     <label>Impegno quando ti alleni</label><select id="tImp">${Object.entries(IMPEGNO).map(([k, v]) => `<option value="${k}" ${p.train.imp === k ? 'selected' : ''}>${v.n}</option>`).join('')}</select>
+     <label>Extra abituale (due giorni liberi a settimana)</label><select id="tExt">${Object.entries(EXTRA).map(([k, v]) => `<option value="${k}" ${p.train.extra === k ? 'selected' : ''}>${v.n}</option>`).join('')}</select>
+     <p class="mute" style="font-size:.82rem;margin-top:10px">Le abitudini riempiono in automatico le settimane che non modifichi a mano.</p></div>
     <div class="card"><h3>Il mister e tu</h3><div class="kv">
      <span>Fiducia del mister</span><span>${c ? `<div class="bar"><i style="width:${fid}%;background:${fid < 30 ? 'var(--bad)' : fid < 60 ? 'var(--warn)' : 'var(--ok)'}"></i></div>` : '—'}</span>
      <span>Giudizio</span><span>${c ? fidTxt(fid) : 'Nessun allenatore'}</span>
      <span>Condizione</span><span>${Math.round(p.cond)}%</span>
+     <span>Lavoro scorsa stagione</span><span>${p.workLast == null ? '—' : p.workLast.toFixed(2) + (p.workLast >= 1.15 ? ' · stakanovista' : p.workLast < 0.9 ? ' · pigro' : ' · regolare')}</span>
      <span>Strutture</span><span>${starStr(c ? TIERS[c.tier].fac * 5 : 0.5)}</span></div></div>
    </div>
-   <div class="card">${calendarHTML()}</div></div>`;
+   <div class="card">${calendarHTML(myWeekPlan, playerCalDecor)}</div></div>`;
+};
+function playerCalDecor(w, di) {
+  if (w <= S.week) return null;
+  const d = dayChoices(w).days[di];
+  if (d.a === 'skip') return '<div class="dot s-skip">Salto</div>';
+  if (d.a === 'nomatch') return '<div class="dot s-skip">No partita</div>';
+  let h = '';
+  if (d.a.startsWith('solo:')) h += `<div class="dot s-solo">Da solo</div>`;
+  if (d.x !== 'none') h += `<div class="dot s-solo">Extra</div>`;
+  return h || null;
+}
+BIND.allen = () => {
+  const set = (id, k) => { const el = $(id); if (el) el.onchange = e => { S.player.train[k] = e.target.value; saveLocal(); render(); toast('Abitudine aggiornata'); }; };
+  set('#tImp', 'imp'); set('#tExt', 'extra');
+  document.querySelectorAll('.dsel').forEach(el => el.onchange = () => { setDayChoice(SEL.wk, +el.dataset.d, el.dataset.f, el.value); saveLocal(); render(); });
+  $('#wPrev').onclick = () => { SEL.wk--; render(); }; $('#wNext').onclick = () => { SEL.wk++; render(); }; $('#wNow').onclick = () => { SEL.wk = S.week + 1; render(); };
+  document.querySelectorAll('.cd[data-w]').forEach(el => el.onclick = () => { const w = +el.dataset.w; if (w > S.week) { SEL.wk = w; const keep = SEL.cm; render(); SEL.cm = keep; } });
+  const mv = d => { const [y, m] = SEL.cm; const n = new Date(y, m + d, 1); SEL.cm = [n.getFullYear(), n.getMonth()]; render(); };
+  $('#cPrev').onclick = () => mv(-1); $('#cNext').onclick = () => mv(1);
+  $('#cToday').onclick = () => { SEL.cm = null; render(); };
 };
 function fidTxt(f) { return f > 80 ? '<span class="ok-t">Punto fermo</span>' : f > 60 ? '<span class="ok-t">Ti apprezza</span>' : f > 40 ? 'Ti valuta' : f > 25 ? '<span class="bad-t">Poco convinto</span>' : '<span class="bad-t">Ai margini</span>'; }
-function calendarHTML(planFn) {
+function calendarHTML(planFn, decor) {
   planFn = planFn || myWeekPlan;
   const today = curDate(), s0 = seasonStart(S.season);
   if (!SEL.cm) SEL.cm = [today.getFullYear(), today.getMonth()];
@@ -340,23 +381,18 @@ function calendarHTML(planFn) {
           const sc = r ? `<b class="${r.gf > r.ga ? 'ok-t' : r.gf < r.ga ? 'bad-t' : ''}">${r.gf}-${r.ga}</b>` : '';
           return `<div class="sess s-match">${mm.home ? 'vs' : '@'} ${esc(initials(S.clubs[mm.opp].name))} ${sc}</div>`;
         }).join('');
-        inner += day.s.map(k => `<div class="dot s-${k}" title="${SESS[k].n}">${SESS[k].s}</div>`).join('');
+        const dec = decor ? decor(w, di) : null;
+        if (dec && /Salto|No partita/.test(dec)) inner = inner.replace('s-match', 's-match crossed') + dec;
+        else inner += day.s.map(k => `<div class="dot s-${k}" title="${SESS[k].n}">${SESS[k].s}</div>`).join('') + (dec || '');
       }
     }
-    cells += `<div class="cd${cls}"><div class="dn">${d}</div>${inner}</div>`;
+    cells += `<div class="cd${cls}${w > S.week && w <= 52 && decor ? ' click' : ''}${w === SEL.wk && decor ? ' sel' : ''}" ${w >= 1 && w <= 52 ? `data-w="${w}"` : ''}><div class="dn">${d}</div>${inner}</div>`;
   }
   return `<div class="row" style="justify-content:space-between"><h3 style="margin:0">Calendario</h3>
     <div class="row"><button id="cPrev">◀</button><b style="min-width:9em;text-align:center">${mesi[m]} ${y}</b><button id="cNext">▶</button><button id="cToday">Oggi</button></div></div>
     <div class="cal">${GIORNI.map(g => `<div class="ch">${g}</div>`).join('')}${cells}</div>
     <div class="legend">${['tec', 'fis', 'tat', 'tir', 'par', 'rec'].map(k => `<span class="dot s-${k}">${SESS[k].s}</span>`).join('')}<span class="sess s-match">Partita</span></div>`;
 }
-BIND.allen = () => {
-  const set = (id, k) => { const el = $(id); if (el) el.onchange = e => { S.player.train[k] = e.target.value; saveLocal(); render(); toast('Scelta aggiornata'); }; };
-  set('#tPres', 'pres'); set('#tImp', 'imp'); set('#tExt', 'extra');
-  const mv = d => { const [y, m] = SEL.cm; const n = new Date(y, m + d, 1); SEL.cm = [n.getFullYear(), n.getMonth()]; render(); };
-  $('#cPrev').onclick = () => mv(-1); $('#cNext').onclick = () => mv(1);
-  $('#cToday').onclick = () => { SEL.cm = null; render(); };
-};
 
 VIEWS.form = () => {
   const p = S.player, c = myClub();

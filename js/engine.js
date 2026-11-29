@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.3.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.3.1', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -277,20 +277,49 @@ function myWeekPlan(week) {
   const sc = p.status === 'youth' && p.callUp ? compOfClub(c.id) : null;
   return weekPlan(week, lvl, c, comp, sc);
 }
-function trainingWeek() {
-  const p = S.player, lvl = trainLevel(), plan = myWeekPlan(S.week);
-  const pr = PRESENZA[p.train.pres], im = IMPEGNO[p.train.imp], ex = EXTRA[p.train.extra];
-  const w = {}; let n = 0, load = 0;
-  plan.days.forEach(d => d.s.forEach(k => {
-    const s = SESS[k]; n += pr.a; load += (s.f == null ? 1 : s.f) * pr.a;
-    for (const a in s.w) w[a] = (w[a] || 0) + s.w[a] * pr.a;
-  }));
+/* calendario personale: per ogni giorno cosa fai davvero (il mister propone, tu decidi) */
+const calKey = (season, week) => season * 100 + week;
+function dayChoices(week) {
+  const p = S.player, plan = myWeekPlan(week), ov = (p.cal && p.cal[calKey(S.season, week)]) || {};
+  const off = plan.phase === 'vacanze' || plan.phase === 'sosta';
+  let free = 0;
+  const days = plan.days.map((d, i) => {
+    const o = ov[i] || {};
+    let a;
+    if (d.m.length) a = o.a || 'match';
+    else if (d.s.length) a = o.a || 'team';
+    else {
+      let def = 'rest';
+      if (p.train.extra !== 'none' && !off && free < 2 && i !== 6) { def = 'solo:' + p.train.extra; free++; }
+      a = o.a || def;
+    }
+    return { sched: d.s, match: d.m, a, x: o.x || 'none', edited: !!ov[i] };
+  });
+  return { plan, days, off };
+}
+function setDayChoice(week, day, field, val) {
+  const p = S.player; p.cal = p.cal || {};
+  const k = calKey(S.season, week), o = p.cal[k] || (p.cal[k] = {});
+  o[day] = Object.assign({}, o[day] || {}, { [field]: val });
+  for (const key in p.cal) if (+key < calKey(S.season, S.week)) delete p.cal[key];   // pulizia settimane passate
+}
+function trainingWeek(week) {
+  const p = S.player, lvl = trainLevel(), dc = dayChoices(week || S.week), im = IMPEGNO[p.train.imp];
+  const w = {}; let n = 0, load = 0, extraN = 0, skipped = 0, sched = 0, skipMatch = false;
+  const addSess = k => { const s = SESS[k]; n++; load += s.f == null ? 1 : s.f; for (const a in s.w) w[a] = (w[a] || 0) + s.w[a]; };
+  const addSolo = t => { if (!EXTRA[t] || t === 'none') return; extraN++; load += 1; for (const a in EXTRA[t].w) w[a] = (w[a] || 0) + EXTRA[t].w[a]; };
+  dc.days.forEach(d => {
+    if (d.sched.length) { sched += d.sched.length; if (d.a === 'team') d.sched.forEach(addSess); else skipped++; }
+    if (d.match.length && d.a === 'nomatch') skipMatch = true;
+    if (d.a.startsWith('solo:')) addSolo(d.a.slice(5));
+    if (d.x !== 'none') addSolo(d.x);
+  });
   if (p.ruolo === 'P' && lvl && lvl !== 'baby' && lvl !== 'base' && n > 0) { w.rif = (w.rif || 0) + 2 * n; w.pre = (w.pre || 0) + 2 * n; } // preparatore dei portieri
-  const extraN = p.train.extra !== 'none' ? 2 : 0;
-  for (const a in ex.w) w[a] = (w[a] || 0) + ex.w[a] * extraN;
   const tot = n + extraN, f = {};
   for (const a in w) f[a] = 1 + w[a] / Math.max(1, tot) * 1.2;
-  return { plan, n, extraN, load: load + extraN, f, pr, im };
+  // indice di lavoro: 1 = fai quello che chiede il mister con impegno normale
+  const work = dc.off ? null : (n + extraN) * im.g / Math.max(sched, 2);
+  return { plan: dc.plan, days: dc.days, n, extraN, load, f, im, skipped, sched, skipMatch, work, off: dc.off };
 }
 
 /* ---------- rosa e formazione ---------- */
@@ -326,7 +355,7 @@ function ensureRosters() {
 function pickLineup(ros, f, base, noise) {
   const p = S.player, sl = slotsOf(f);
   const me = { id: 'me', nome: p.nome, cognome: p.cognome, ruolo: effRole(f), ovr: ovr(), eta: ageNow(), me: true };
-  const all = ros.list.map(x => Object.assign({}, x)).concat(p.injury > 0 ? [] : [me]);
+  const all = ros.list.map(x => Object.assign({}, x)).concat(p.injury > 0 || S._absent ? [] : [me]);
   const nz = noise == null ? 1.5 : noise;
   all.forEach(x => x._s = base ? R() : x.ovr + (x.me ? (p.fid - 50) / 7 + Math.min(0, (p.cond - 85) / 10) : 0) + gauss() * nz);
   const starters = [], used = new Set();
@@ -341,13 +370,14 @@ function pickLineup(ros, f, base, noise) {
 function planPlayerMatch() {
   const p = S.player, c = myClub(); if (!c || p.status === 'retired' || p.status === 'free') return null;
   ensureRosters();
+  S._absent = trainingWeek().skipMatch;
   const o = ovr(), wk = S.week;
   const sc = compOfClub(c.id), seniorToday = sc && sc.weeks.includes(wk);
   const youthToday = S.youth && S.youth.weeks.includes(wk);
   let comp = null, senior = false, lu = null;
   if (p.status === 'senior' && seniorToday) { comp = sc; senior = true; }
   else if (p.status === 'youth') {
-    if (p.callUp && seniorToday && p.injury === 0) {
+    if (p.callUp && seniorToday && p.injury === 0 && !S._absent) {
       const t = pickLineup(S.rosters.S, formatOfTeam('S'), false);
       if ((t.starters.some(x => x.me) || t.bench.some(x => x.me)) && R() < 0.75) { comp = sc; senior = true; lu = t; }
     }
@@ -358,7 +388,9 @@ function planPlayerMatch() {
   lu = lu || pickLineup(S.rosters[kind], f, base);
   const isStart = lu.starters.some(x => x.me), isBench = lu.bench.some(x => x.me);
   let played = false, starter = false, mins = 0, why = '';
+  const tw0 = trainingWeek();
   if (p.injury > 0) why = 'infortunato';
+  else if (tw0.skipMatch) why = 'assente (scelta tua)';
   else if (isStart) { played = true; starter = true; mins = base || R() < 0.8 ? f.min : Math.round(f.min * rnd(0.6, 0.95)); }
   else if (isBench && (base || R() < 0.55)) { played = true; mins = Math.max(5, Math.round(f.min * rnd(0.15, 0.45))); }
   else why = isBench ? 'in panchina' : 'non convocato';
@@ -404,19 +436,23 @@ function weekly(pm) {
   const p = S.player, age = ageFloat(), c = myClub();
   const tw = trainingWeek(); S.wfocus = tw.f;
   const fac = c ? TIERS[c.tier].fac : 0.08;
-  const volF = clamp(0.72 + 0.06 * tw.n * tw.im.g + 0.05 * tw.extraN, 0.6, 1.3);
-  const trainQ = (0.55 + fac * 0.75) * volF * Math.sqrt(tw.im.g);
+  const volF = clamp(0.72 + 0.06 * tw.n + 0.06 * tw.extraN, 0.6, 1.4);
+  const trainQ = (0.55 + fac * 0.75) * volF * tw.im.g;
   const playQ = !inSeason() ? 0.95 : (pm && pm.played ? 1.15 : (p.status === 'free' ? 0.75 : 0.85));
   const mor = 0.8 + p.morale / 250;
   const target = p.pa * interp(AGE_CURVE, age);
   const cur = ovr();
   let d;
-  if (target > cur) d = (target - cur) * 0.019 * trainQ * playQ * mor;
+  if (target > cur) d = (target - cur) * 0.024 * trainQ * playQ * mor;
   else d = (target - cur) * 0.028 / Math.sqrt(tw.im.g);
   d += gauss() * 0.035;
   if (p.injury > 0) d = Math.min(d, 0) - 0.015;
   applyGrowth(d);
-  if (age >= 10 && age <= 22) { S.env.sum += trainQ * playQ * mor; S.env.n++; }
+  if (age >= 10 && age <= 22) { S.env.sum += (0.55 + fac * 0.75) * playQ * mor; S.env.n++; }
+  if (age >= 6.5 && age <= 23) {
+    S.env.ws = (S.env.ws || 0) + (tw.work == null ? 0 : tw.work); S.env.wn = (S.env.wn || 0) + (tw.work == null ? 0 : 1);
+    if (tw.off) S.env.wx = (S.env.wx || 0) + tw.extraN * tw.im.g;            // chi si allena anche in vacanza
+  }
 
   // condizione e morale
   if (pm && pm.played) p.cond = clamp(p.cond - pm.mins / 9, 40, 100);
@@ -430,9 +466,9 @@ function weekly(pm) {
   p.morale = clamp(p.morale + (65 - p.morale) * 0.03, 5, 100);
 
   // fiducia del mister
-  if (c && tw.n > 0) {
+  if (c && tw.sched > 0) {
     const old = p.fid;
-    p.fid = clamp(p.fid + tw.pr.fid + tw.im.fid + (50 - p.fid) * 0.015, 0, 100);
+    p.fid = clamp(p.fid + (tw.skipped ? -1.6 * tw.skipped : 0.6) + tw.im.fid + (tw.skipMatch ? -6 : 0) + (50 - p.fid) * 0.015, 0, 100);
     if (old >= 25 && p.fid < 25) addMsg('Mister ' + c.coach, 'Così non va', 'Il mister ti ha preso da parte: "Agli allenamenti ti vedo poco e senza voglia. Se continui così, in campo non ci vai."');
     if (old < 80 && p.fid >= 80) addMsg('Mister ' + c.coach, 'Il mister crede in te', '"Ti stai impegnando come pochi. Continua così e lo spazio te lo guadagni."');
   }
@@ -639,12 +675,16 @@ function seasonEnd() {
     `${label} · ${s.pres} presenze, ${s.gol} gol, ${s.ass} assist` + (entry.voto ? `, voto medio ${entry.voto.toFixed(2)}` : '') + '.' + (entry.note ? ' ' + entry.note + '!' : ''));
   // il potenziale non è fisso: l'ambiente conta
   const age = ageFloat();
-  if (age >= 10 && age <= 23 && S.env.n > 10) {
-    const env = S.env.sum / S.env.n;
-    const np = p.pa + clamp((env - 0.9) * 5, -1.5, 1.5) + gauss() * 0.6;
-    p.pa = clamp(np, Math.max(10, p.pa0 - 8), Math.min(99, p.pa0 + 4));
+  if (age >= 7 && age <= 23.5) {
+    let dp = gauss() * 0.6;
+    if (S.env.n > 10) dp += clamp((S.env.sum / S.env.n - 0.82) * 4, -1, 1);                 // ambiente e minuti
+    if (S.env.wn > 10) dp += clamp((S.env.ws / S.env.wn - 1) * 4, -3, 2.5);                    // quanto lavori
+    dp += clamp((S.env.wx || 0) / 15, 0, 1);
+    p.workLast = S.env.wn ? S.env.ws / S.env.wn : null;
+    p.pa = clamp(p.pa + dp, Math.max(10, p.pa0 - 10), Math.min(99, p.pa0 + 15));
   }
   S.env = { sum: 0, n: 0 };
+  S.attrStart = Object.assign({}, p.attrs);
 }
 function myLabel() {
   const p = S.player, c = myClub();
@@ -740,7 +780,7 @@ function newGame(cfg) {
   let pa;
   if (cfg.destino === 'fenomeno') pa = 76 + 22 * R();
   else if (cfg.destino === 'promettente') pa = 52 + 36 * Math.pow(R(), 1.3);
-  else pa = R() < 0.04 ? 60 + 36 * R() : 22 + 48 * Math.pow(R(), 2.2);   // pochi talenti veri, tanti dilettanti
+  else pa = R() < 0.03 ? 60 + 36 * R() : 25 + 47 * Math.pow(R(), 2.2);   // pochi talenti veri, tanti dilettanti
   const A = cfg.eta;
   if (A >= 9 && R() < 0.5) pa -= rnd(0, (A - 8) * 1.6);          // iniziare tardi può costare... oppure no
   pa = clamp(pa, 15, 99);
@@ -817,6 +857,8 @@ function migrate() {
   if (!S.rosters) S.rosters = {};
   if (!S.npcId) S.npcId = 0;
   if (!p.studio) p.studio = 'diploma';
+  if (!p.cal) p.cal = {};
+  if (!S.attrStart) S.attrStart = Object.assign({}, p.attrs);
   if (!S.mode) S.mode = 'player';
   S.clubs.forEach(c => {
     if (!c.style) c.style = ['tec', 'fis', 'tat'][c.id % 3];

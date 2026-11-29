@@ -142,3 +142,11 @@ td.n,th.n{text-align:right}
   table.stack td:empty{display:none}
 }
 .warn{color:var(--warn);font-size:.85rem;margin-top:6px}
+
+/* V.0.3.1 — calendario personale */
+.dsel{font-size:.78rem;padding:.3em .35em;margin-bottom:4px;color:#fff;border-color:#0000}
+.dsel.x{background:#11131a;color:var(--txt);border-color:var(--line)}
+.s-skip{background:#6e2a2a}.s-solo{background:#1f6b6b}
+.day.edited{outline:1px dashed var(--gold)}
+.cd.click{cursor:pointer}.cd.click:hover{filter:brightness(1.25)}.cd.sel{outline:2px solid var(--gold)}
+.sess.crossed{text-decoration:line-through;opacity:.6}
