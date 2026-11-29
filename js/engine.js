@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.4.1', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.5.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -100,6 +100,28 @@ function initials(name) {
   return (w[0][0] + (w[1] ? w[1][0] : (w[0][1] || ''))).toUpperCase();
 }
 
+function makeAmaClub(id, ti, used, real) {
+  const t = TIERS[ti];
+  let name, cityName, gir = 0, isReal = false;
+  if (real) { [name, cityName] = real; gir = real[2] != null && real[2] >= 0 ? real[2] : 0; isReal = true; }
+  else {
+    let city, tries = 0;
+    do { city = CITIES[rint(30, CITIES.length - 1)]; name = amaName(city[0]); tries++; } while (used.has(name) && tries < 50);
+    if (used.has(name)) name += ' ' + rint(1910, 2015);
+    cityName = city[0];
+  }
+  used.add(name);
+  const cg = CITIES.find(c => c[0] === cityName) || ['?', 50];
+  const str = t.base + gauss() * 3;
+  return { id, name, city: cityName, geo: cg[1] + rnd(-0.5, 0.5), lon: (LON[cityName] || 12) + rnd(-0.05, 0.05), tier: ti, girone: gir,
+    str: Math.round(str * 10) / 10, youth: Math.round((str + gauss() * 4) * 10) / 10,
+    col: pick(COLORI), founded: rint(1899, 1990), trophies: [], realAma: isReal || undefined };
+}
+// pesca i club reali di una categoria non ancora usati
+function amaPool(ti, used) {
+  const src = (typeof AMA_CLUBS !== 'undefined' && AMA_CLUBS[ti]) || [];
+  return shuffle(src.filter(r => !used.has(r[0])));
+}
 function genWorld() {
   const clubs = [], used = new Set();
   TIERS.forEach((t, ti) => {
@@ -114,28 +136,31 @@ function genWorld() {
       });
       return;
     }
-    for (let k = 0; k < n; k++) {
-      let city, name, tries = 0;
-      do { city = CITIES[rint(30, CITIES.length - 1)]; name = amaName(city[0]); tries++; } while (used.has(name) && tries < 50);
-      if (used.has(name)) name += ' ' + rint(1910, 2015);
-      used.add(name);
-      const str = t.base + gauss() * 3;
-      clubs.push({
-        id: clubs.length, name, city: city[0], geo: city[1] + rnd(-0.5, 0.5), lon: (LON[city[0]] || 12) + rnd(-0.05, 0.05), tier: ti, girone: 0,
-        str: Math.round(str * 10) / 10,
-        youth: Math.round((str + gauss() * 4) * 10) / 10,
-        col: pick(COLORI), founded: rint(1899, 1990), trophies: [],
-      });
-    }
+    // dilettanti: prima i club reali (Serie D: tutti, con i gironi veri), poi nomi generati
+    const pool = ti === 3 ? ((typeof AMA_CLUBS !== 'undefined' && AMA_CLUBS[3]) || []).filter(r => !used.has(r[0])) : amaPool(ti, used);
+    for (let k = 0; k < n; k++) clubs.push(makeAmaClub(clubs.length, ti, used, pool[k]));
   });
   return clubs;
 }
-// all'inizio i gironi di Serie C sono quelli veri; dopo promozioni e retrocessioni si rifanno per geografia
+// riempie le categorie se un salvataggio vecchio ha meno squadre di quelle previste ora
+function fillWorld() {
+  const used = new Set(S.clubs.map(c => c.name));
+  let added = 0;
+  TIERS.forEach((t, ti) => {
+    if (t.pro) return;
+    const need = t.gironi * t.size - S.clubs.filter(c => c.tier === ti).length;
+    if (need <= 0) return;
+    const pool = amaPool(ti, used);
+    for (let k = 0; k < need; k++) { S.clubs.push(makeAmaClub(S.clubs.length, ti, used, pool[k])); added++; }
+  });
+  return added;
+}
+// all'inizio i gironi di Serie C e Serie D sono quelli veri; dopo promozioni e retrocessioni si rifanno per geografia
 function assignGironi(all) {
   TIERS.forEach((t, ti) => {
-    if (!all && t.pro) return;
+    if (!all && (t.pro || ti === 3)) return;
     const list = S.clubs.filter(c => c.tier === ti).sort((a, b) => a.geo - b.geo);
-    list.forEach((c, i) => { c.girone = Math.floor(i / t.size); });
+    list.forEach((c, i) => { c.girone = Math.min(t.gironi - 1, Math.floor(i / t.size)); });
   });
 }
 
@@ -411,7 +436,7 @@ function pickLineup(ros, f, base, noise) {
 function planPlayerMatch() {
   const p = S.player, c = myClub(); if (!c || p.status === 'retired' || p.status === 'free') return null;
   ensureRosters();
-  S._absent = trainingWeek().skipMatch;
+  S._absent = trainingWeek().skipMatch || p.squal > 0 || p.benched > 0;
   const o = ovr(), wk = S.week;
   const sc = compOfClub(c.id), seniorToday = sc && sc.weeks.includes(wk);
   const youthToday = S.youth && S.youth.weeks.includes(wk);
@@ -431,6 +456,8 @@ function planPlayerMatch() {
   let played = false, starter = false, mins = 0, why = '';
   const tw0 = trainingWeek();
   if (p.injury > 0) why = 'infortunato';
+  else if (p.squal > 0) why = 'squalificato';
+  else if (p.benched > 0) why = 'fuori per scelta del mister';
   else if (tw0.skipMatch) why = 'assente (scelta tua)';
   else if (isStart) { played = true; starter = true; mins = base || R() < 0.8 ? f.min : Math.round(f.min * rnd(0.6, 0.95)); }
   else if (isBench && (base || R() < 0.55)) { played = true; mins = Math.max(5, Math.round(f.min * rnd(0.15, 0.45))); }
@@ -463,7 +490,9 @@ function processPlayerMatch(pm) {
     cs.pres++; cs.gol += rec.g;
     p.rep = clamp(p.rep + (rec.voto - 6.3) * 0.02 * (pm.senior ? (10 - S.clubs[pm.clubId].tier) / 3 : 0.3), 0, 100);
     p.fid = clamp(p.fid + (rec.voto - 6.2) * 1.5, 0, 100);
-  }
+    if (typeof matchDiscipline === 'function') matchDiscipline(rec, pm);
+  } else if (pm.why === 'squalificato') p.squal--;
+  else if (pm.why === 'fuori per scelta del mister') p.benched--;
   if (!pm.senior || p.status === 'senior') S.ss.team++;
   S.myRes.push(rec);
   if (S.myRes.length > 60) S.myRes.shift();
@@ -650,8 +679,9 @@ function declineOffer(msgId) {
 function moveTo(cid, status, contract) {
   const p = S.player, old = myClub(), x = club(cid);
   closeClubSpell();
-  p.clubId = cid; p.status = status; p.callUp = false; p.fid = clamp(50 + p.rep / 5, 0, 80); S.rosters = {};
+  p.clubId = cid; p.status = status; p.callUp = false; p.captain = false; p.benched = 0; p.fid = clamp(50 + p.rep / 5, 0, 80); S.rosters = {};
   p.contract = contract ? { years: contract.years, salary: contract.salary } : null;
+  if (p.contract && S.week >= END_WEEK) p.contract.fresh = true;   // firmato a stagione finita: conta dalla prossima
   S.freeWeeks = 0;
   S.spell = { clubId: cid, from: seasonLabel(S.season) };
   p.morale = clamp(p.morale + 10, 0, 100);
@@ -678,6 +708,7 @@ function calendarEvents() {
   if (wk > END_WEEK && wk <= 50) genOffers(wk <= 46 ? 1.2 : 0.6);
   if (p.status === 'free' && S.freeWeeks === 40)
     addMsg('Il tuo procuratore', 'Un anno senza squadra', 'È passato quasi un anno senza contratto. Puoi continuare ad allenarti da solo e sperare in una chiamata, oppure pensare al ritiro (lo trovi nel tuo profilo).');
+  if (typeof playerEvents === 'function') playerEvents();
 }
 function checkCallUp() {
   const p = S.player, c = myClub();
@@ -742,25 +773,26 @@ function myLabel() {
 function promoteRelegate() {
   const notes = {};
   const tabs = {}; S.comps.forEach(cm => tabs[cm.id] = sortedTable(cm));
-  for (let ti = 0; ti < TIERS.length; ti++) {
-    const t = TIERS[ti];
-    for (let g = 0; g < t.gironi; g++) { const tb = tabs['S' + ti + '-' + g]; if (tb && tb[0]) notes[tb[0].id] = ti === 0 ? 'Campione d\'Italia' : 'Promossa in ' + TIERS[ti - 1].name + ' (1ª nel girone)'; }
-  }
+  const tierTabs = ti => S.comps.filter(cm => cm.kind === 'senior' && cm.tier === ti).map(cm => tabs[cm.id]).filter(tb => tb && tb.length);
+  for (let ti = 0; ti < TIERS.length; ti++) tierTabs(ti).forEach(tb => { notes[tb[0].id] = ti === 0 ? 'Campione d\'Italia' : 'Promossa in ' + TIERS[ti - 1].name + ' (1ª nel girone)'; });
   for (let ti = 1; ti < TIERS.length; ti++) {
     const up = TIERS[ti - 1], low = TIERS[ti];
-    const k = low.gironi === 1 ? 3 : low.gironi;
+    const lowT = tierTabs(ti), upT = tierTabs(ti - 1);
+    if (!lowT.length || !upT.length) continue;
+    const k = lowT.length === 1 ? 3 : lowT.length;
     // promosse
     let prom = [];
-    if (low.gironi === 1) prom = tabs['S' + ti + '-0'].slice(0, k).map(r => r.id);
-    else for (let g = 0; g < low.gironi; g++) prom.push(tabs['S' + ti + '-' + g][0].id);
+    if (lowT.length === 1) prom = lowT[0].slice(0, k).map(r => r.id);
+    else lowT.forEach(tb => prom.push(tb[0].id));
     // retrocesse: le peggiori della categoria superiore
     let pool = [];
-    for (let g = 0; g < up.gironi; g++) tabs['S' + (ti - 1) + '-' + g].forEach((r, i, arr) => pool.push({ id: r.id, pos: arr.length - i, pt: r.pt / r.g }));
+    upT.forEach(tb => tb.forEach((r, i, arr) => pool.push({ id: r.id, pos: arr.length - i, pt: r.pt / Math.max(1, r.g) })));
     pool.sort((a, b) => a.pos - b.pos || a.pt - b.pt);
     const rel = pool.slice(0, k).map(r => r.id);
     prom.forEach(id => { S.clubs[id].tier = ti - 1; if (!notes[id]) notes[id] = 'Promossa in ' + up.name; });
     rel.forEach(id => { S.clubs[id].tier = ti; notes[id] = 'Retrocessa in ' + low.name; });
   }
+  fillWorld();
   // evoluzione della forza dei club
   S.clubs.forEach(c => {
     const b = TIERS[c.tier].base;
@@ -776,7 +808,8 @@ function newSeason() {
   const p = S.player;
   // contratti
   if (p.status === 'senior' && p.contract) {
-    p.contract.years--;
+    if (p.contract.fresh) delete p.contract.fresh;   // firmato in estate: vale dalla stagione che inizia ora
+    else p.contract.years--;
     if (p.contract.years <= 0) {
       const c = myClub();
       addMsg('Il tuo procuratore', 'Sei svincolato', `Il contratto con ${c.name} è scaduto. Ora sei un giocatore libero.`);
@@ -790,7 +823,8 @@ function newSeason() {
   }
   buildSeniorComps();
   buildYouthComp();
-  S.ss = { pres: 0, presPS: 0, min: 0, gol: 0, ass: 0, voti: [], team: 0 };
+  S.ss = { pres: 0, presPS: 0, min: 0, gol: 0, ass: 0, voti: [], team: 0, gialli: 0, rossi: 0 };
+  if (S.player) { S.player.diff = 0; S.player.hot = 0; }
   S.myRes = []; S.rosters = {}; S.lastLineup = null;
   if (p.status === 'youth') {
     p.callUp = false; checkCallUp();
@@ -904,7 +938,7 @@ function migrate() {
   if (!S.npcId) S.npcId = 0;
   if (!p.studio) p.studio = 'diploma';
   if (!p.cal) p.cal = {};
-  if (!p.tmpl) {                                   // dalla V.0.4.1 l'extra abituale diventa un programma settimanale
+  if (!p.tmpl) {                                   // dalla V.0.5.0 l'extra abituale diventa un programma settimanale
     p.tmpl = {}; const k = EXTRA_TO_PERS[(p.train && p.train.extra) || 'none'];
     if (k) { p.tmpl[1] = { x: k }; p.tmpl[3] = { x: k }; }
   }

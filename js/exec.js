@@ -125,6 +125,7 @@ function execAcceptJob(m) {
 function execStartJob(cid, role, years, salary) {
   const e = E_(), c = club(cid);
   e.job = { clubId: cid, role, years, salary, since: seasonLabel(S.season) };
+  if (S.week >= END_WEEK) e.job.fresh = true;
   e.vac = e.vac.filter(v => !(v.clubId === cid && v.role === role));
   S.myRes = []; e.ss = { v: 0, n: 0, p: 0 };
   e.cl = { coach: npcCoach(c.tier), youthInv: { str: 34, tec: 33, sco: 33 }, vivaio: [], startYouth: c.youth };
@@ -249,7 +250,7 @@ function decideBids() {
     else if (o.fee > e.cl.budget.tr) addMsg('Amministrazione', 'Operazione bloccata', 'Il budget non copre più questa spesa.');
     else {
       e.cl.budget.tr -= o.fee;
-      const pl = Object.assign({}, x, { sal: o.sal, anni: o.anni, clubId: c.id, seen: true });
+      const pl = Object.assign({}, x, { sal: o.sal, anni: o.anni, clubId: c.id, seen: true, fresh: S.week >= END_WEEK || undefined });
       delete pl.ask; delete pl.mid; delete pl.shortlist;
       e.cl.roster.push(pl);
       e.market = e.market.filter(m => m !== x);
@@ -462,7 +463,7 @@ function execNewSeason() {
         x.eta++;
         const target = x.eta < 27 ? x.pot * interp(AGE_CURVE, x.eta) : x.ovr * interp(AGE_CURVE, x.eta) / interp(AGE_CURVE, x.eta - 1);
         x.ovr = Math.max(3, x.ovr + (target - x.ovr) * 0.6 + gauss());
-        x.anni--; if (x.anni <= 0) gone.push(x);
+        if (x.fresh) delete x.fresh; else x.anni--; if (x.anni <= 0) gone.push(x);
       });
       e.cl.roster = e.cl.roster.filter(x => x.anni > 0);
       if (gone.length) addMsg('Segreteria — ' + c.name, 'Contratti scaduti', 'Lasciano la squadra a parametro zero: ' + gone.map(x => x.nome + ' ' + x.cognome).join(', ') + '.');
@@ -470,7 +471,7 @@ function execNewSeason() {
       updateClubStrength();
     }
     if (e.cl && e.cl.vivaio) { e.cl.vivaio.forEach(x => x.eta++); e.cl.vivaio = e.cl.vivaio.filter(x => x.eta <= 19); if (e.cl.vivaio.length < 4) e.cl.vivaio.push(...genVivaio(c, 2)); }
-    e.job.years--;
+    if (e.job.fresh) delete e.job.fresh; else e.job.years--;
     if (e.job.years <= 0) { addMsg('GPverse', 'Contratto scaduto', `Il contratto con ${c.name} è terminato.`); e.job = null; e.cl = null; e.board = null; }
     else e.board = execBoard();
   }

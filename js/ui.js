@@ -176,9 +176,12 @@ function nextLabel() {
 function cont() {
   const pending = openOffers().filter(m => m.type === 'career');
   if (pending.length) { VIEW = 'posta'; SEL.msg = pending[0].id; render(); toast('Devi prima prendere una decisione'); return; }
+  const evBefore = S.msgs.filter(m => m.type === 'event' && m.state === 'open').map(m => m.id);
   const rec = advanceWeek();
   saveLocal();
   render();
+  const evNew = S.mode !== 'coach' && S.mode !== 'exec' && S.msgs.find(m => m.type === 'event' && m.state === 'open' && !evBefore.includes(m.id));
+  if (evNew) setTimeout(() => toast('📨 ' + evNew.title + ' — decidi in Posta'), 1600);
   if (rec && rec.coach) toast(`${rec.home ? 'vs' : '@'} ${rec.opp}: ${rec.gf}-${rec.ga}`);
   else if (rec) {
     if (rec.played) toast(`${rec.home ? 'vs' : '@'} ${rec.opp}: ${rec.gf}-${rec.ga} · voto ${rec.voto}${rec.g ? ' · ⚽×' + rec.g : ''}${rec.a ? ' · assist ' + rec.a : ''}`);
@@ -206,10 +209,14 @@ VIEWS.home = () => {
       <span>Morale</span><span>${moraleTxt(p.morale)}</span>
       <span>Condizione</span><span><div class="bar"><i style="width:${p.cond}%"></i></div></span>
       ${p.injury ? `<span>Infortunio</span><span class="bad-t">${esc(p.injuryName)} · ${p.injury} sett.</span>` : ''}
+      ${p.squal > 0 ? `<span>Squalifica</span><span class="bad-t">${p.squal} ${p.squal > 1 ? 'partite' : 'partita'}</span>` : ''}
+      ${p.benched > 0 ? `<span>Mister</span><span class="bad-t">fuori la prossima partita</span>` : ''}
+      ${p.captain ? `<span>Fascia</span><span class="gold">Capitano</span>` : ''}
      </div></div>
    <div class="card"><h3>Stagione ${seasonLabel(S.season)}</h3>
      <div class="kv"><span>Presenze</span><span>${s.pres}${s.presPS && p.status === 'youth' ? ` (di cui ${s.presPS} in prima squadra)` : ''}</span>
      <span>Minuti</span><span>${s.min}</span><span>Gol</span><span>${s.gol}</span><span>Assist</span><span>${s.ass}</span>
+     <span>Cartellini</span><span>${s.gialli || 0} 🟨 · ${s.rossi || 0} 🟥${p.diff ? ` <span class="mute">(${p.diff} ammonizioni in stagione)</span>` : ''}</span>
      <span>Voto medio</span><span>${s.voti.length ? perf().toFixed(2) : '—'}</span></div>
      <h3 style="margin-top:14px">Ultime partite</h3>${resTable(last)}</div>
    <div class="card"><h3>Posta recente</h3>${msgs.map(m => `<div class="msg ${m.read ? '' : 'unread'}" data-m="${m.id}"><div><div class="t">${esc(m.title)}${m.state === 'open' ? ' <span class="pill gold">da decidere</span>' : ''}</div><div class="f">${esc(m.from)}</div></div></div>`).join('') || '<p class="mute">Nessun messaggio</p>'}</div>
@@ -228,7 +235,7 @@ function resTable(list) {
   return `<table>${list.map(r => {
     const res = r.gf > r.ga ? 'ok-t' : r.gf < r.ga ? 'bad-t' : '';
     return `<tr><td>${r.home ? 'Casa' : 'Trasf.'}</td><td>${esc(r.opp)}${r.senior && S.player.status === 'youth' ? ' <span class="pill">1ª squadra</span>' : ''}</td><td class="n ${res}"><b>${r.gf}-${r.ga}</b></td>
-     <td class="n">${r.played ? (r.voto != null ? r.voto.toFixed(1) : '') + (r.g ? ' ⚽' + (r.g > 1 ? r.g : '') : '') : '<span class="mute">' + esc(r.why) + '</span>'}</td></tr>`;
+     <td class="n">${r.played ? (r.voto != null ? r.voto.toFixed(1) : '') + (r.g ? ' ⚽' + (r.g > 1 ? r.g : '') : '') + (r.yc ? ' 🟨' : '') + (r.rc ? ' 🟥' : '') : '<span class="mute">' + esc(r.why) + '</span>'}</td></tr>`;
   }).join('')}</table>`;
 }
 
@@ -239,11 +246,18 @@ VIEWS.posta = () => {
    <div class="card" style="padding:0;max-height:75vh;overflow:auto">${S.msgs.map(m => `<div class="msg ${m.read ? '' : 'unread'}" data-m="${m.id}" ${sel && m.id === sel.id ? 'style="background:#2c2550"' : ''}>
      <div><div class="t">${esc(m.title)}</div><div class="f">${esc(m.from)} · ${seasonLabel(m.season)} sett. ${m.week}${m.state === 'open' ? ' · <span class="gold">da decidere</span>' : ''}</div></div></div>`).join('')}</div>
    <div class="card">${sel ? `<h2>${esc(sel.title)}</h2><div class="mute" style="margin-bottom:12px">${esc(sel.from)}</div><div class="msgbody">${esc(sel.body)}</div>
-     ${sel.type === 'offer' && sel.offer ? offerBox(sel) : ''}${sel.type === 'joboffer' ? jobOfferBox(sel) : ''}${['execjob', 'sellofer', 'execswitch'].includes(sel.type) ? execOfferBox(sel) : ''}
+     ${sel.type === 'offer' && sel.offer ? offerBox(sel) : ''}${sel.type === 'joboffer' ? jobOfferBox(sel) : ''}${['execjob', 'sellofer', 'execswitch'].includes(sel.type) ? execOfferBox(sel) : ''}${sel.type === 'event' ? eventBox(sel) : ''}
      ${sel.type === 'career' && sel.state === 'open' ? `<div class="row" style="margin-top:16px"><button class="no" data-acc="${sel.id}">Mi ritiro</button><button class="ok" data-dec="${sel.id}">Ci provo comunque</button></div>` : ''}
-     ${sel.state && sel.state !== 'open' ? `<p class="mute" style="margin-top:14px">${{ accepted: '✔ Accettata', declined: '✖ Rifiutata', expired: '⌛ Scaduta' }[sel.state]}</p>` : ''}`
+     ${sel.state && sel.state !== 'open' && sel.type !== 'event' ? `<p class="mute" style="margin-top:14px">${{ accepted: '✔ Accettata', declined: '✖ Rifiutata', expired: '⌛ Scaduta' }[sel.state]}</p>` : ''}`
     : '<p class="mute">Nessun messaggio</p>'}</div></div>`;
 };
+function eventBox(m) {
+  const ev = EVENTS.find(e => e.k === m.ev);
+  if (m.state === 'open' && ev) return `<div class="card" style="margin-top:14px;background:var(--panel2)"><b>Cosa fai?</b>
+    <div class="col" style="display:flex;flex-direction:column;gap:8px;margin-top:10px">${ev.o.map((o, i) => `<button class="${i === 0 ? 'ok' : ''}" data-ev="${m.id}" data-i="${i}" style="text-align:left">${esc(o[0])}</button>`).join('')}</div>
+    <p class="mute" style="font-size:.8rem;margin-top:8px">Se non decidi entro la prossima settimana: «${esc(ev.o[ev.def || 0][0])}».</p></div>`;
+  return m.res ? `<div class="card" style="margin-top:14px;background:var(--panel2)">${esc(m.res)}</div>` : '';
+}
 function offerBox(m) {
   const c = club(m.offer.clubId), o = m.offer;
   return `<div class="card" style="margin-top:14px;background:var(--panel2)"><div class="row">${crest(c, true)}<div><b>${esc(c.name)}</b><br>
@@ -257,6 +271,7 @@ BIND.posta = () => {
   document.querySelectorAll('.msg').forEach(x => x.onclick = () => { SEL.msg = +x.dataset.m; render(); });
   document.querySelectorAll('[data-acc]').forEach(b => b.onclick = () => { acceptOffer(+b.dataset.acc); saveLocal(); render(); });
   document.querySelectorAll('[data-dec]').forEach(b => b.onclick = () => { declineOffer(+b.dataset.dec); saveLocal(); render(); });
+  document.querySelectorAll('[data-ev]').forEach(b => b.onclick = () => { const r = resolveEvent(+b.dataset.ev, +b.dataset.i); saveLocal(); render(); if (r) toast(r.length > 120 ? r.slice(0, 117) + '…' : r); });
 };
 
 VIEWS.gioc = () => {

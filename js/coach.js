@@ -200,6 +200,7 @@ function coachAcceptOffer(m) {
 function startJob(cid, team, role, years, salary) {
   const co = C_(), c = club(cid);
   co.job = { clubId: cid, team, role, years, salary, since: seasonLabel(S.season), npc: role === 'capo' ? null : pick(NOMI) + ' ' + pick(COGNOMI) };
+  if (S.week >= END_WEEK) co.job.fresh = true;
   co.vac = co.vac.filter(v => vacKey(v) !== vacKey(co.job));
   coachResetSS(); S.myRes = [];
   setupTeam();
@@ -533,7 +534,7 @@ function coachNewSeason() {
   const co = C_();
   buildSeniorComps();
   if (co.job) {
-    co.job.years--;
+    if (co.job.fresh) delete co.job.fresh; else co.job.years--;
     if (co.job.years <= 0) {
       const c = club(co.job.clubId);
       addMsg('GPverse', 'Contratto scaduto', `Il tuo contratto con ${c.name} è terminato. Cerca una nuova panchina in "Lavoro".`);

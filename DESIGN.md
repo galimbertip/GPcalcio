@@ -88,9 +88,28 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
   - Gli extra a pagamento si scalano dai risparmi.
 - **Squadre reali di Serie A, B e C 2026/27** con colori sociali veri e nome modificato (es. Milano Rossonera, Torino Granata), con i gironi veri di Serie C. I dilettanti restano generati.
 
+## V.0.5.0 — dilettanti reali, imprevisti e squalifiche (fatto)
+- **Club dilettanti reali 2026/27:**
+  - Serie D con tutte le 162 squadre vere, divise nei 9 gironi veri da 18 (A–I).
+  - Eccellenza diventa 12 gironi da 16; Promozione 8 gironi da 16. I nomi vengono pescati dagli organici reali raccolti (365 club di Eccellenza e 178 di Promozione da 15 regioni).
+  - Prima e Seconda Categoria: per ora solo i gironi veronesi (circa 90 club); il resto, e tutta la Terza, resta generato con nomi di città.
+  - I nomi dei dilettanti sono quelli veri (le alterazioni stile "gioco senza licenza" restano per A, B e C). Colori generati.
+  - I salvataggi vecchi vengono completati alla fine della stagione in corso: i nuovi club entrano e i gironi si rifanno.
+- **Imprevisti e scelte (carriera da calciatore):**
+  - Circa una situazione ogni 3 settimane in stagione, in Posta, con 2–3 risposte. Esempi: verifica a scuola, festa il giorno della partita, papà in tribuna, rappresentativa, serata prima della partita, procuratore, lite con un compagno, fascia da capitano, interviste, multe, sponsor, tifosi, panchina, combine, provini da svincolato.
+  - Le conseguenze toccano fiducia del mister, morale, reputazione, condizione, soldi, attributi, offerte, squalifiche.
+  - Se non rispondi entro una settimana vale la risposta di default.
+- **Cartellini e squalifiche:**
+  - Gialli e rossi a ogni partita giocata (più frequenti per difensori, meno con buone decisioni, di più se ti sei fatto provocare).
+  - Somma di ammonizioni: squalifica alla 5ª e poi ogni 4 (giovanili: 4ª e poi ogni 3), con avviso di diffida.
+  - Rosso diretto 1–3 giornate, doppio giallo 1. Durante la squalifica non vieni convocato.
+- **Fix:** un contratto firmato a stagione finita (mercato estivo) non scade più alla nuova stagione: conta dalla stagione che inizia. Vale anche per i contratti di allenatore, dirigente e i giocatori presi dal DS.
+
 ## Roadmap
-- **V.0.5.0 — Presidente.** Bilancio, stadio, tifosi, nomine di DS e allenatore. Offerte più probabili dove eri un idolo.
-- **V.0.6.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.
+- **V.0.6.0 — Presidente.** Bilancio, stadio, tifosi, nomine di DS e allenatore. Offerte più probabili dove eri un idolo.
+- **V.0.7.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.
+- **Dati:** completare Eccellenza (Liguria, Trentino-Alto Adige, Abruzzo, Molise, Basilicata, Sicilia A) e Promozione delle regioni mancanti; Prima, Seconda e Terza Categoria regione per regione.
+
 - Più avanti: rose che restano da una stagione all'altra per tutti i club, partita da allenatore più profonda, vita privata, media, gironi dilettanti regionali reali.
 
 ## Note tecniche
