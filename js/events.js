@@ -1,7 +1,8 @@
-/* GPverse · GP Calcio — imprevisti, scelte e disciplina della carriera da calciatore.
-   Ogni settimana può arrivare in Posta una situazione da gestire: si sceglie una risposta e
-   le conseguenze toccano fiducia del mister, morale, reputazione, condizione, soldi e attributi.
-   Se non rispondi entro la settimana successiva, vale la risposta "di default". */
+/* GPverse · GP Calcio — imprevisti, scelte, compagni e disciplina della carriera da calciatore.
+   In Posta arrivano situazioni da gestire: si sceglie una risposta e le conseguenze toccano fiducia del mister,
+   rapporto con lo spogliatoio, morale, reputazione, condizione, soldi e attributi. Alcune scelte hanno un seguito
+   nelle settimane successive. Se non rispondi entro una settimana vale la risposta di default.
+   I compagni nominati sono quelli veri della tua rosa (Squadra → Rosa). */
 
 function evAttr(k, d) { const p = S.player; if (p.attrs[k] != null) p.attrs[k] = clamp(p.attrs[k] + d, 1, 20); }
 function evFx(fx) {
@@ -9,6 +10,7 @@ function evFx(fx) {
   if (!fx) return out;
   const sign = v => (v > 0 ? '+' : '') + (Math.abs(v) < 1 ? v.toFixed(1) : Math.round(v));
   if (fx.fid) { p.fid = clamp(p.fid + fx.fid, 0, 100); out.push('fiducia del mister ' + sign(fx.fid)); }
+  if (fx.sp) { spAdd(fx.sp); out.push('rapporto con i compagni ' + sign(fx.sp)); }
   if (fx.morale) { p.morale = clamp(p.morale + fx.morale, 0, 100); out.push('morale ' + sign(fx.morale)); }
   if (fx.rep) { p.rep = clamp(p.rep + fx.rep, 0, 100); out.push('reputazione ' + sign(fx.rep)); }
   if (fx.cond) { p.cond = clamp(p.cond + fx.cond, 30, 100); out.push('condizione ' + sign(fx.cond)); }
@@ -24,73 +26,123 @@ function evFx(fx) {
   return out;
 }
 
-/* Elenco delle situazioni. when(ctx) dice se può capitare; opts: [testo, effetti (o funzione), esito].
-   def = risposta automatica se non decidi. */
+/* ---------- compagni di squadra (la rosa vera) ---------- */
+function evRoster() { ensureRosters(); const p = S.player; return S.rosters && (p.status === 'youth' ? S.rosters.Y : S.rosters.S) || null; }
+function evMate(f) { const r = evRoster(); if (!r) return null; const l = r.list.filter(x => !x.gone && (!f || f(x))); return l.length ? pick(l) : null; }
+function mateById(id) { const r = evRoster(); return r ? r.list.find(x => x.id === id) : null; }
+function mateName(x) { return x ? x.nome + ' ' + x.cognome : 'un compagno'; }
+function evAddMate(o) {
+  const r = evRoster(); if (!r) return null;
+  S.npcId = (S.npcId || 0) + 1;
+  const x = Object.assign({ id: 'n' + S.npcId, nome: pick(NOMI), cognome: pick(COGNOMI), ruolo: pick(['D', 'C', 'A']),
+    eta: S.player.status === 'youth' ? ageNow() + pick([0, 0, 1]) : rint(19, 31), ovr: Math.round((r.str || ovr()) * 10 - 20) / 10, nuovo: S.season }, o);
+  r.list.push(x); return x;
+}
+const RUOLO = r => ROLES[r].name.toLowerCase();
+const OUTW = { inj: 'sei infortunato', squal: 'sei squalificato', bench: 'il mister ti ha lasciato fuori' };
+
+/* Elenco delle situazioni.
+   when(c): se può capitare · prep(c): prepara i dati (compagno, club...), null = non ora
+   t, b, etichette delle risposte: testo o funzione (c, d) · o: [risposta, effetti o funzione (c, m), esito]
+   def: risposta se non decidi · once: quante volte in carriera (di base 3)
+   fit: 1 = serve potersi allenare, 2 = serve poter giocare la prossima partita */
 const EVENTS = [
-  // ---- bambini ----
-  { k: 'verifica', fit: 1, from: 'Mamma', when: c => c.age >= 7 && c.age <= 14 && c.inSeason, t: 'Verifica domani',
+  // ---------------- bambini ----------------
+  { k: 'verifica', fit: 1, from: 'Mamma', when: c => c.age >= 7 && c.age <= 14 && c.inSeason && c.hasClub, t: 'Verifica domani',
     b: 'Domani c\'è la verifica di matematica e stasera hai allenamento. A casa sono preoccupati per i voti.', def: 1,
     o: [['Vado ad allenarmi lo stesso', { fid: 3, morale: -4 }, 'Al campo ci sei, ma a casa la musica è cambiata.'],
         ['Salto l\'allenamento e studio', { fid: -4, morale: 3 }, 'Verifica andata bene. Il mister però ha notato l\'assenza.'],
         ['Allenamento e poi studio fino a tardi', { fid: 2, cond: -10, attr: { det: 0.2 } }, 'Stanco morto, ma hai fatto tutto.']] },
-  { k: 'festa', fit: 1, from: 'Un compagno di scuola', when: c => c.age >= 6 && c.age <= 13, t: 'Festa di compleanno sabato',
-    b: 'Sei invitato alla festa di un amico proprio il sabato della partita.', def: 0,
-    o: [['Vado alla partita', { fid: 2, morale: -2 }, 'Gli amici capiranno.'],
-        ['Vado alla festa', { fid: -5, morale: 6 }, 'Ti sei divertito un mondo. Il mister non era contento.']] },
-  { k: 'ruolo', fit: 1, from: c => 'Mister ' + c.coach, when: c => c.age >= 8 && c.age <= 16 && c.hasClub, t: 'Proviamo un ruolo nuovo?',
-    b: 'Il mister vuole provarti per qualche settimana in un ruolo diverso dal tuo.', def: 0,
-    o: [['Ci provo volentieri', { fid: 5, attr: { dec: 0.3, pos: 0.2 } }, 'Il mister apprezza la disponibilità.'],
-        ['Preferisco restare nel mio ruolo', { fid: -3, morale: 2 }, 'Il mister annuisce, poco convinto.']] },
-  { k: 'papa', fit: 1, from: 'GPverse', once: 2, when: c => c.age >= 7 && c.age <= 15 && c.inSeason && !c.flags.papaOk, t: 'Tuo padre urla dalla tribuna',
+  { k: 'festa', once: 2, from: 'Un compagno di scuola', when: c => c.age >= 6 && c.age <= 13 && c.inSeason && c.hasClub && c.matchSoon, t: 'Festa di compleanno sabato',
+    b: c => 'Sei invitato alla festa di un amico proprio il giorno della partita.' + (c.out ? ' Tanto tu non puoi giocare: ' + OUTW[c.out] + '.' : ''), def: 0,
+    o: [[c => c.out ? 'Vado a vedere i compagni' : 'Vado alla partita', c => c.out ? { sp: 3, morale: -1 } : { fid: 2, sp: 1, morale: -2 }, 'Gli amici di scuola capiranno.'],
+        ['Vado alla festa', c => c.out ? { morale: 6, sp: -1 } : { fid: -5, sp: -2, morale: 6 }, 'Ti sei divertito un mondo.']] },
+  { k: 'ruolo', once: 2, fit: 1, from: c => 'Mister ' + c.coach, when: c => c.age >= 8 && c.age <= 17 && c.hasClub && c.inSeason && !c.trial,
+    prep: c => { const p = S.player, o = ['D', 'C', 'A'].filter(r => r !== p.ruolo && p.ruolo !== 'P'); if (!o.length) return null;
+      o.sort((a, b) => ovrOf(p.attrs, b) - ovrOf(p.attrs, a)); return { role: R() < 0.7 ? o[0] : pick(o) }; },
+    t: 'Proviamo un ruolo nuovo?',
+    b: (c, d) => `Il mister vuole provarti per un mese da ${RUOLO(d.role)} invece che da ${RUOLO(S.player.ruolo)}. "Poi ne riparliamo e vediamo dove rendi di più."`, def: 0,
+    o: [['Ci provo volentieri', (c, m) => { const p = S.player; p.trial = { role: m.data.role, from: p.ruolo, at: S.season * 52 + S.week, club: p.clubId };
+          evLater(4, 'ruoloEsito', { role: m.data.role }); return { fid: 4 }; }, 'Per le prossime 4 settimane giochi e ti alleni nel nuovo ruolo.'],
+        ['Preferisco restare nel mio ruolo', { fid: -3, morale: 1 }, 'Il mister annuisce, poco convinto.']] },
+  { k: 'ruoloEsito', from: c => 'Mister ' + c.coach, when: () => false, t: 'Il nuovo ruolo: com\'è andata?',
+    b: (c, d) => { const p = S.player, nw = Math.round(ovrOf(p.attrs, d.role)), old = Math.round(ovrOf(p.attrs, p.ruolo)), v = d.voto;
+      return `Un mese da ${RUOLO(d.role)}: ` + (v ? `voto medio ${v.toFixed(1)} nelle partite giocate. ` : 'poche partite per giudicare. ') +
+        `Il mister ti valuta ${nw} da ${RUOLO(d.role)} e ${old} da ${RUOLO(p.ruolo)}. ` + (d.rec ? `"Secondo me ti trovi meglio da ${RUOLO(d.role)}." ` : `"Secondo me il tuo ruolo resta quello di prima." `) + 'Tu dove ti trovi meglio?'; },
+    prep: (c, d) => { const p = S.player, at = p.trial ? p.trial.at : 0, rs = S.myRes.filter(r => r.played && r.voto != null && (r.season || S.season) * 52 + r.week >= at);
+      const voto = rs.length ? rs.reduce((a, r) => a + r.voto, 0) / rs.length : 0;
+      return Object.assign({}, d, { voto, rec: ovrOf(p.attrs, d.role) + (voto ? (voto - 6.2) * 6 : 0) >= ovrOf(p.attrs, p.ruolo) - 1 }); }, def: 1,
+    o: [[(c, d) => 'Resto ' + RUOLO(d.role), (c, m) => { const p = S.player, d = m.data; p.ruolo = d.role; p.trial = null; return { fid: d.rec ? 4 : -1, morale: 3, _r: 'Da oggi sei un ' + RUOLO(d.role) + '.' + (d.rec ? ' Il mister è d\'accordo.' : ' Il mister ha qualche dubbio, ma ti accontenta.') }; }, ''],
+        [(c, d) => 'Torno ' + RUOLO(S.player.ruolo), (c, m) => { S.player.trial = null; return { fid: m.data.rec ? -3 : 2, _r: 'Torni nel tuo ruolo di sempre.' + (m.data.rec ? ' Il mister ci è rimasto un po\' male.' : '') }; }, '']] },
+  { k: 'papa', fit: 2, once: 2, from: 'GPverse', when: c => c.age >= 7 && c.age <= 15 && c.inSeason && c.playedLast && !c.flags.papaOk, t: 'Tuo padre urla dalla tribuna',
     b: 'Durante la partita tuo padre ha urlato contro l\'arbitro e il mister. Ti sei vergognato.', def: 1,
     o: [['Ne parlo con lui a casa', { morale: 4, flag: 'papaOk' }, 'Ha capito: d\'ora in poi starà più tranquillo.'],
-        ['Lascio perdere', { morale: -3, fid: -2 }, 'Il mister ha chiesto alla società di parlare con i genitori.']] },
+        ['Lascio perdere', { morale: -3, fid: -2, sp: -1 }, 'Il mister ha chiesto alla società di parlare con i genitori.']] },
   { k: 'camp', fit: 1, from: 'Scuola calcio estiva', when: c => c.age >= 7 && c.age <= 17 && c.summer, t: 'Camp estivo',
     b: 'Un camp di una settimana con tecnici di un club professionistico. Costa 250 €.', def: 1,
     o: [['Mi iscrivo', { money: -250, attr: { tec: 0.3, pas: 0.2 }, rep: 1 }, 'Una settimana intensa: hai imparato parecchio.'],
         ['Resto in vacanza', { morale: 3, cond: 6 }, 'Riposo e mare.']] },
-  { k: 'finestra', from: 'Il vicino di casa', when: c => c.age >= 6 && c.age <= 12, t: 'Pallonata nella finestra',
+  { k: 'finestra', once: 1, from: 'Il vicino di casa', when: c => c.age >= 6 && c.age <= 12, t: 'Pallonata nella finestra',
     b: 'Giocando in cortile hai preso in pieno la finestra del vicino. Vetro rotto.', def: 1,
     o: [['Suono il campanello e chiedo scusa', { money: -60, morale: -1, attr: { det: 0.1 } }, 'Il vicino apprezza: paghi il vetro con la paghetta.'],
         ['Scappo', () => R() < 0.6 ? { morale: -5, money: -60, _r: 'Ti hanno visto: vetro da pagare e punizione, niente parchetto per un po\'.' } : { morale: 1, _r: 'Nessuno ti ha visto... per questa volta.' }, '']] },
-  { k: 'nonno', from: 'Nonno', when: c => c.age >= 6 && c.age <= 14 && c.inSeason && c.hasClub, t: 'Il nonno viene a vederti',
+  { k: 'nonno', once: 1, fit: 2, from: 'Nonno', when: c => c.age >= 6 && c.age <= 14 && c.inSeason && c.hasClub && c.matchSoon, t: 'Il nonno viene a vederti',
     b: 'Domenica il nonno viene per la prima volta a vederti giocare. Ci tiene tantissimo.', def: 0,
     o: [['Gli dedico la partita', { morale: 6, fid: 1 }, 'Il nonno è il più rumoroso della tribuna.'],
         ['Mi metto ansia da solo', { morale: -2, attr: { det: 0.15 } }, 'Un po\' teso, ma lui è fiero lo stesso.']] },
-  { k: 'gita', fit: 1, from: 'Scuola', when: c => c.age >= 8 && c.age <= 14 && c.inSeason, t: 'Gita scolastica',
-    b: 'La gita di classe di due giorni cade proprio nel fine settimana della partita.', def: 0,
-    o: [['Vado in gita', { morale: 6, fid: -3 }, 'Due giorni bellissimi con i compagni di classe.'],
-        ['Resto per la partita', { morale: -3, fid: 3 }, 'Il mister lo apprezza, i compagni di classe un po\' meno.']] },
-  { k: 'scarpini', fit: 1, from: 'Mamma', when: c => c.age >= 6 && c.age <= 15 && c.hasClub, t: 'Scarpini rotti',
+  { k: 'gita', once: 2, from: 'Scuola', when: c => c.age >= 8 && c.age <= 14 && c.inSeason && c.hasClub && c.matchSoon, t: 'Gita scolastica',
+    b: c => 'La gita di classe di due giorni cade proprio nel fine settimana della partita.' + (c.out ? ' Tu comunque non giocheresti: ' + OUTW[c.out] + '.' : ''), def: 0,
+    o: [['Vado in gita', c => c.out ? { morale: 6 } : { morale: 6, fid: -3 }, 'Due giorni bellissimi con i compagni di classe.'],
+        [c => c.out ? 'Resto per stare vicino alla squadra' : 'Resto per la partita', c => c.out ? { morale: -3, sp: 3 } : { morale: -3, fid: 3, sp: 1 }, 'La squadra lo apprezza, i compagni di classe un po\' meno.']] },
+  { k: 'scarpini', once: 2, from: 'Mamma', when: c => c.age >= 6 && c.age <= 15 && c.hasClub && c.inSeason, t: 'Scarpini rotti',
     b: 'Gli scarpini si sono aperti in punta. Ne servirebbero di nuovi, ma costano.', def: 1,
     o: [['Li compriamo nuovi', { money: -70, morale: 4 }, 'Scarpini nuovi, morale alle stelle.'],
         ['Tiro avanti con questi', () => R() < 0.2 ? { cond: -8, morale: -3, _r: 'Una vescica tremenda: hai giocato malissimo.' } : { morale: -1 }, 'Si va avanti con un po\' di nastro adesivo.']] },
-  { k: 'diluvio', fit: 1, from: c => 'Mister ' + c.coach, when: c => c.age >= 7 && c.hasClub && c.inSeason && !c.summer, t: 'Allenamento sotto il diluvio',
+  { k: 'diluvio', once: 2, fit: 1, from: c => 'Mister ' + c.coach, when: c => c.age >= 7 && c.hasClub && c.inSeason, t: 'Allenamento sotto il diluvio',
     b: 'Piove a dirotto, ma il mister conferma l\'allenamento. Metà squadra ha già detto che non viene.', def: 0,
-    o: [['Ci vado', { fid: 4, cond: -4, attr: { det: 0.2 } }, 'Eravate in sei, fango ovunque. Il mister non lo dimentica.'],
+    o: [['Ci vado', { fid: 4, sp: 1, cond: -4, attr: { det: 0.2 } }, 'Eravate in sei, fango ovunque. Il mister non lo dimentica.'],
         ['Resto a casa', { fid: -2 }, 'Come metà squadra.']] },
-  { k: 'stadio', from: 'Papà', when: c => c.age >= 6 && c.age <= 16, t: 'Allo stadio',
+  { k: 'stadio', once: 2, from: 'Papà', when: c => c.age >= 6 && c.age <= 16 && c.inSeason, t: 'Allo stadio',
     b: 'Papà ha preso i biglietti per una partita di Serie A. Si parte domenica presto.', def: 0,
     o: [['Che bello, andiamo!', { morale: 7, attr: { dec: 0.1 } }, 'Hai guardato come si muovono i campioni senza palla.'],
         ['Preferisco giocare al parchetto', { morale: 2, attr: { tec: 0.1 } }, 'Tutto il pomeriggio a palleggiare.']] },
-  { k: 'porta', fit: 1, from: c => 'Mister ' + c.coach, when: c => c.age >= 6 && c.age <= 12 && c.hasClub && c.role !== 'P', t: 'Manca il portiere',
-    b: 'Il portiere è malato e il mister chiede chi va in porta sabato.', def: 1,
-    o: [['Ci vado io', { fid: 5, morale: -1, attr: { rif: 0.3, pre: 0.2 } }, 'Qualche parata e tanto coraggio: il mister ti ringrazia.'],
+  { k: 'porta', once: 2, fit: 2, from: c => 'Mister ' + c.coach, when: c => c.age >= 6 && c.age <= 12 && c.hasClub && c.inSeason && c.matchSoon && c.role !== 'P',
+    prep: () => { const g = evMate(x => x.ruolo === 'P'); return { name: g ? mateName(g) : 'Il portiere' }; },
+    t: 'Manca il portiere', b: (c, d) => `${d.name} è malato e il mister chiede chi va in porta sabato.`, def: 1,
+    o: [['Ci vado io', { fid: 5, sp: 2, morale: -1, attr: { rif: 0.3, pre: 0.2 } }, 'Qualche parata e tanto coraggio: il mister ti ringrazia.'],
         ['Faccio finta di niente', { fid: -1 }, 'Ci va un altro, a malincuore.']] },
-  { k: 'nuovo', from: 'Spogliatoio', when: c => c.age >= 8 && c.age <= 16 && c.hasClub, t: 'Il nuovo arrivato',
-    b: 'In squadra è arrivato un ragazzo nuovo e alcuni compagni lo prendono in giro.', def: 1,
-    o: [['Lo difendo e lo faccio giocare con noi', { morale: 3, fid: 3, attr: { det: 0.1 } }, 'Hai trovato un amico. E il mister ha notato tutto.'],
-        ['Non mi immischio', { morale: -1 }, 'Il ragazzo è rimasto in disparte.']] },
-  { k: 'amico', from: 'Il tuo migliore amico', when: c => c.age >= 9 && c.age <= 16 && c.hasClub && c.summer, t: 'Vieni con me?',
-    b: 'Il tuo migliore amico cambia squadra e ti chiede di andare con lui.', def: 1,
-    o: [['Chiedo se c\'è posto anche per me', { offers: 0.8, morale: 2 }, 'Hai fatto girare il tuo nome.'],
-        ['Resto nella mia squadra', { morale: -3, fid: 2 }, 'Vi vedrete da avversari.']] },
-  // ---- ragazzi ----
+  { k: 'nuovo', from: 'Spogliatoio', when: c => c.age >= 8 && c.hasClub && (c.inSeason || c.summer),
+    prep: c => { const x = evAddMate({}); return x ? { id: x.id, name: mateName(x), ruolo: x.ruolo } : null; },
+    t: (c, d) => 'Il nuovo arrivato: ' + d.name,
+    b: (c, d) => `In squadra è arrivato ${d.name} (${RUOLO(d.ruolo)}). ` + (c.age <= 16 ? 'Alcuni compagni lo prendono in giro e lui resta sempre in disparte.' : 'Non conosce nessuno e a fine allenamento va via da solo.'), def: 1,
+    o: [[c => c.age <= 16 ? 'Lo difendo e lo faccio giocare con noi' : 'Lo invito a pranzo con il gruppo', (c, m) => { const x = mateById(m.data.id); if (x) x.amico = true; return { morale: 3, sp: 3, fid: 2 }; }, 'Hai trovato un amico. E il mister ha notato tutto.'],
+        ['Non mi immischio', { morale: -1, sp: -1 }, 'Il ragazzo è rimasto in disparte.']] },
+  { k: 'amico', once: 2, from: c => 'Il tuo amico', when: c => c.age >= 9 && c.age <= 17 && c.hasClub && c.youth && c.summer,
+    prep: c => { const p = S.player, me = myClub(), a = evMate(x => x.amico) || evMate(); if (!a) return null;
+      const af = ageFloat(), cur = youthStrAt(me, af);
+      const x = shuffle(S.clubs.filter(z => z.id !== me.id && cityDist(z, p) < (c.age >= 14 ? 20 : 9) && youthStrAt(z, af) > cur - 2 && youthStrAt(z, af) < cur + 8))[0];
+      return x ? { id: a.id, name: mateName(a), club: x.id, cname: x.name } : null; },
+    t: (c, d) => d.name + ' cambia squadra',
+    b: (c, d) => `${d.name}, il tuo compagno con cui vai più d'accordo, il prossimo anno giocherà nel ${d.cname} (${TIERS[club(d.club).tier].name}). Ti chiede di andare con lui.`, def: 1,
+    o: [['Chiedo se c\'è posto anche per me', (c, m) => { amicoLeaves(m.data); evLater(rint(1, 2), 'amicoEsito', m.data); if (R() < 0.6) evLater(1, 'societa', m.data); return { morale: 1 }; }, 'Il tuo amico parlerà con i suoi nuovi dirigenti.'],
+        ['Resto nella mia squadra', (c, m) => { amicoLeaves(m.data); return { morale: -3, fid: 2, sp: 1 }; }, 'Vi vedrete da avversari.'],
+        ['Provo a convincerlo a restare', (c, m) => R() < 0.35 ? { sp: 4, morale: 4, _r: m.data.name + ' ci ha ripensato: resta con voi!' } : (amicoLeaves(m.data), { morale: -3, _r: m.data.name + ' ha deciso: va al ' + m.data.cname + '.' }), '']] },
+  { k: 'societa', from: c => 'Settore giovanile — ' + c.clubName, when: () => false, t: 'La società ha saputo...',
+    b: (c, d) => `Il responsabile del settore giovanile ti ha chiamato: "Ci hanno detto che hai chiesto informazioni al ${d.cname}. Vuoi andare via?"`, def: 0,
+    o: [['No, voglio restare qui', { fid: 2, sp: 1, morale: 1 }, '"Bene, contiamo su di te."'],
+        ['Dipende da quanto gioco', { fid: -2 }, '"Il posto si conquista in allenamento, come per tutti."'],
+        ['Sì, voglio cambiare', { fid: -6, sp: -2 }, '"Se arriva una richiesta la valuteremo. Ma fino ad allora sei un nostro giocatore."']] },
+  { k: 'scherzo', once: 2, from: 'Spogliatoio', when: c => c.age >= 10 && c.hasClub && c.inSeason,
+    prep: () => { const a = evMate(), b = evMate(x => !a || x.id !== a.id); return a && b ? { a: mateName(a), b: mateName(b) } : null; },
+    t: 'Lo scherzo nello spogliatoio', b: (c, d) => `${d.a} vuole nascondere i vestiti di ${d.b} mentre è sotto la doccia e ti chiede di fare da palo.`, def: 1,
+    o: [['Ci sto', () => R() < 0.3 ? { sp: 2, fid: -4, _r: 'Il mister vi ha beccati: giro di campo extra per tutti e due.' } : { sp: 3, morale: 2 }, 'Risate per tutta la settimana.'],
+        ['Lascio perdere', { sp: -1 }, '"Che noia che sei."']] },
+  // ---------------- ragazzi ----------------
   { k: 'rappr', fit: 1, from: 'Federazione — Rappresentativa', when: c => c.age >= 13 && c.age <= 18 && c.inSeason && c.form >= 6.7, t: 'Convocazione in Rappresentativa',
     b: 'Le tue prestazioni sono state notate: sei convocato per un raduno della Rappresentativa regionale.', def: 0,
     o: [['Vado al raduno', { rep: 4, attr: { det: 0.2, dec: 0.2 }, cond: -8, morale: 6 }, 'Esperienza importante: ti hanno visto in tanti.'],
         ['Rinuncio, preferisco riposare', { rep: -1, cond: 6 }, 'Occasione persa.']] },
-  { k: 'serata', fit: 1, from: 'Gli amici', when: c => c.age >= 15 && c.inSeason && c.hasClub, t: 'Sabato sera in centro',
+  { k: 'serata', fit: 2, from: 'Gli amici', when: c => c.age >= 15 && c.inSeason && c.hasClub && c.matchSoon, t: 'Sabato sera in centro',
     b: 'Gli amici ti propongono di uscire la sera prima della partita. "Dai, rientri presto!"', def: 1,
     o: [['Esco', () => R() < 0.4 ? { morale: 5, cond: -15, fid: -8, _r: 'Qualcuno ti ha visto rientrare all\'alba e l\'ha riferito al mister.' } : { morale: 6, cond: -10 }, 'Serata divertente, gambe pesanti.'],
         ['Resto a casa', { morale: -2, attr: { det: 0.15 } }, 'Domani sarai al cento per cento.']] },
@@ -98,131 +150,177 @@ const EVENTS = [
     b: 'Un agente ti ha visto giocare e vorrebbe rappresentarti. Trattiene il 10% dei futuri ingaggi.', def: 1,
     o: [['Firmo con lui', () => { S.player.agent = true; return { rep: 2, offers: 0.6 }; }, 'Ha già fatto qualche telefonata.'],
         ['Per ora faccio da solo', { morale: 1 }, 'Ti ha lasciato il suo biglietto da visita.']] },
-  { k: 'lite', fit: 1, from: 'Spogliatoio', when: c => c.age >= 11 && c.hasClub && c.inSeason, t: 'Lite con un compagno',
-    b: 'In allenamento un compagno ti ha steso con un\'entrata dura e poi ti ha insultato.', def: 2,
-    o: [['Chiarisco a fine allenamento', { morale: 2, fid: 2 }, 'Vi siete stretti la mano.'],
-        ['Rispondo per le rime', () => R() < 0.5 ? { fid: -6, bench: 1, morale: -2, _r: 'È volata qualche spinta: il mister ti lascia fuori la prossima partita.' } : { fid: -3, morale: 1 }, 'Il mister vi ha separati.'],
+  { k: 'lite', fit: 1, from: 'Spogliatoio', when: c => c.age >= 11 && c.hasClub && c.inSeason,
+    prep: () => { const x = evMate(z => !z.amico); return x ? { name: mateName(x) } : null; },
+    t: (c, d) => 'Lite con ' + d.name, b: (c, d) => `In allenamento ${d.name} ti ha steso con un\'entrata dura e poi ti ha insultato.`, def: 2,
+    o: [['Chiarisco a fine allenamento', { morale: 2, fid: 2, sp: 2 }, 'Vi siete stretti la mano.'],
+        ['Rispondo per le rime', () => R() < 0.5 ? { fid: -6, sp: -3, bench: 1, morale: -2, _r: 'È volata qualche spinta: il mister ti lascia fuori la prossima partita.' } : { fid: -3, sp: -1, morale: 1 }, 'Il mister vi ha separati.'],
         ['Faccio finta di niente', { morale: -2 }, 'Brucia, ma vai avanti.']] },
   { k: 'virale', from: 'Social', when: c => c.age >= 13 && c.lastGoal, t: 'Il tuo gol è virale',
     b: 'Un video del tuo ultimo gol sta girando parecchio sui social.', def: 1,
-    o: [['Lo ripubblico con una dedica', { rep: 2, morale: 4, fid: -1 }, 'Tanti like, qualche compagno ti prende in giro.'],
-        ['Resto con i piedi per terra', { fid: 2, attr: { det: 0.1 } }, 'Il mister apprezza l\'umiltà.']] },
-  { k: 'scuola_super', from: 'Scuola', when: c => c.age >= 16 && c.age <= 19 && c.inSeason, t: 'Esami in arrivo',
+    o: [['Lo ripubblico con una dedica', { rep: 2, morale: 4, sp: -1 }, 'Tanti like, qualche compagno ti prende in giro.'],
+        ['Ringrazio i compagni per l\'assist', { sp: 3, fid: 1 }, 'Lo spogliatoio apprezza.']] },
+  { k: 'scuola_super', once: 2, from: 'Scuola', when: c => c.age >= 16 && c.age <= 19 && c.inSeason, t: 'Esami in arrivo',
     b: 'Si avvicinano gli esami: i professori ti chiedono più impegno nello studio.', def: 0,
     o: [['Riduco un po\' il calcio', { fid: -3, morale: 2, cond: 5 }, 'Gli studi ringraziano.'],
         ['Il calcio prima di tutto', { fid: 2, morale: -3, attr: { det: 0.2 } }, 'Speriamo vada bene...']] },
-  // ---- adulti ----
-  { k: 'capitano', once: 1, from: c => 'Mister ' + c.coach, when: c => c.age >= 22 && c.senior && c.fid >= 78 && !c.captain, t: 'La fascia di capitano',
-    b: 'Il mister ti chiede di diventare il capitano della squadra.', def: 0,
-    o: [['Accetto con orgoglio', { morale: 8, attr: { det: 0.3, dec: 0.2 }, rep: 2, captain: true }, 'Da oggi la fascia è tua.'],
+  // ---------------- adulti ----------------
+  { k: 'capitano', once: 1, from: c => 'Mister ' + c.coach, when: c => c.age >= 20 && c.senior && c.fid >= 78 && c.sp >= 62 && !c.captain && c.inSeason, t: 'La fascia di capitano',
+    b: 'Il capitano ha lasciato la squadra e il mister ti chiede di prendere la fascia.', def: 0,
+    o: [['Accetto con orgoglio', { morale: 8, sp: 3, attr: { det: 0.3, dec: 0.2 }, rep: 2, captain: true }, 'Da oggi la fascia è tua.'],
         ['Preferisco pensare solo a giocare', { fid: -2 }, 'Il mister rispetta la scelta.']] },
   { k: 'intervista', from: 'Ufficio stampa', when: c => c.senior && c.inSeason && c.recentLoss, t: 'Intervista dopo la sconfitta',
     b: 'Un giornalista ti chiede se la squadra è ancora con l\'allenatore.', def: 2,
-    o: [['Difendo mister e compagni', { fid: 4, rep: 1 }, 'Risposta da leader.'],
-        ['Dico che qualcosa non va', { fid: -9, rep: 2, morale: 2 }, 'Il titolo del giorno dopo è tutto per te. Il mister non ha gradito.'],
+    o: [['Difendo mister e compagni', { fid: 4, sp: 2, rep: 1 }, 'Risposta da leader.'],
+        ['Dico che qualcosa non va', { fid: -9, sp: -3, rep: 2, morale: 2 }, 'Il titolo del giorno dopo è tutto per te. Mister e compagni non hanno gradito.'],
         ['Nessun commento', {}, 'Tutto tranquillo.']] },
   { k: 'ritardo', fit: 1, from: 'Segreteria', when: c => c.hasClub && c.inSeason && c.age >= 14, t: 'Multa per ritardo',
-    b: 'Sei arrivato tardi all\'allenamento per la seconda volta. Il regolamento interno prevede una multa.', def: 0,
-    o: [['Pago e chiedo scusa', c => ({ money: -Math.max(20, Math.round((S.player.contract ? S.player.contract.salary : 500) * 0.01)), fid: 1 }), 'Questione chiusa.'],
-        ['Contesto la multa', { fid: -6, morale: 1 }, 'Il direttore ti richiama all\'ordine.']] },
-  { k: 'sponsor', from: 'Un\'azienda locale', when: c => c.age >= 17 && c.rep >= 15, t: 'Proposta di sponsorizzazione',
+    b: 'Sei arrivato tardi all\'allenamento per la seconda volta. Il regolamento interno prevede una multa da versare nella cassa comune della squadra.', def: 0,
+    o: [['Pago e chiedo scusa', () => ({ money: -Math.max(20, Math.round((S.player.contract ? S.player.contract.salary : 500) * 0.01)), fid: 1, sp: 1 }), 'Questione chiusa: la cassa servirà per la cena di fine anno.'],
+        ['Contesto la multa', { fid: -6, sp: -2, morale: 1 }, 'Il direttore ti richiama all\'ordine.']] },
+  { k: 'sponsor', once: 2, from: 'Un\'azienda locale', when: c => c.age >= 17 && c.rep >= 15, t: 'Proposta di sponsorizzazione',
     b: 'Un\'azienda della zona vuole usare la tua immagine sui social per una stagione.', def: 1,
     o: [['Accetto', c => ({ money: Math.round(300 + c.rep * c.rep * 6), rep: 1, fid: -1 }), 'Soldi facili, qualche impegno in più.'],
         ['Rifiuto, voglio concentrarmi', { fid: 1 }, 'Ci saranno altre occasioni.']] },
   { k: 'tifosi', from: 'Curva', when: c => c.senior && c.recentLoss && c.tier <= 6, t: 'Contestazione dei tifosi',
     b: 'Dopo l\'ultima sconfitta un gruppo di tifosi aspetta la squadra all\'uscita.', def: 1,
-    o: [['Vado a parlarci', () => R() < 0.6 ? { rep: 3, morale: 3 } : { morale: -6, _r: 'Non è andata bene: insulti e tensione.' }, 'Hai messo la faccia, ti rispettano.'],
+    o: [['Vado a parlarci a nome della squadra', () => R() < 0.6 ? { rep: 3, morale: 3, sp: 3 } : { morale: -6, sp: 1, _r: 'Non è andata bene: insulti e tensione. I compagni però hanno apprezzato.' }, 'Hai messo la faccia: tifosi e compagni ti rispettano.'],
         ['Tiro dritto', { rep: -1, morale: -1 }, 'Qualche fischio.']] },
   { k: 'panchina', from: 'Il tuo istinto', when: c => c.senior && c.benchRun >= 3, t: 'Troppa panchina',
     b: 'Sono tre partite che non parti titolare. Cosa fai?', def: 1,
     o: [['Chiedo spiegazioni al mister', () => R() < 0.5 ? { fid: 7, morale: 3, _r: 'Il mister ti dà fiducia: avrai la tua occasione.' } : { fid: -4, morale: -3, _r: 'Il mister non ha apprezzato il confronto.' }, ''],
-        ['Lavoro in silenzio', { fid: 3, attr: { det: 0.2 } }, 'Il mister se ne accorge.'],
-        ['Chiedo la cessione', { fid: -10, morale: -2, offers: 1 }, 'La società ascolterà le offerte.']] },
-  { k: 'cena', from: 'I compagni', when: c => c.hasClub && c.age >= 16, t: 'Cena di squadra',
+        ['Lavoro in silenzio', { fid: 3, sp: 1, attr: { det: 0.2 } }, 'Il mister se ne accorge.'],
+        ['Chiedo la cessione', { fid: -10, sp: -2, morale: -2, offers: 1 }, 'La società ascolterà le offerte.']] },
+  { k: 'cena', once: 4, from: c => c.capName ? c.capName + ' (capitano)' : 'I compagni', when: c => c.hasClub && c.age >= 16 && (c.inSeason || S.week === 40), t: 'Cena di squadra',
     b: 'I compagni organizzano una cena per fare gruppo.', def: 0,
-    o: [['Vado', { morale: 5, money: -40, fid: 1 }, 'Serata che unisce lo spogliatoio.'],
-        ['Resto a casa', { morale: -2 }, 'Qualcuno ci è rimasto male.']] },
-  { k: 'dolore', fit: 1, from: 'Staff medico', when: c => c.hasClub && c.inSeason && c.cond < 70 && c.age >= 14, t: 'Fastidio muscolare',
+    o: [['Vado', { morale: 5, money: -40, sp: 4 }, 'Serata che unisce lo spogliatoio.'],
+        ['Resto a casa', { morale: -1, sp: -3 }, 'Qualcuno ci è rimasto male.']] },
+  { k: 'dolore', fit: 2, from: 'Staff medico', when: c => c.hasClub && c.inSeason && c.cond < 70 && c.age >= 14 && c.matchSoon, t: 'Fastidio muscolare',
     b: 'Senti un fastidio alla coscia. Lo staff dice che puoi giocare, ma c\'è un rischio.', def: 1,
-    o: [['Stringo i denti e gioco', () => { if (R() < 0.3) { injure(); return { fid: 2, _r: 'Il muscolo ha ceduto: ' + S.player.injuryName + '.' }; } return { fid: 3, cond: -4 }; }, 'Hai retto. Il mister apprezza.'],
+    o: [['Stringo i denti e gioco', () => { if (R() < 0.3) { injure(); return { fid: 2, _r: 'Il muscolo ha ceduto: ' + S.player.injuryName + '.' }; } return { fid: 3, sp: 1, cond: -4 }; }, 'Hai retto. Il mister apprezza.'],
         ['Mi fermo una settimana', { bench: 1, cond: 15 }, 'Meglio una partita persa che un mese.']] },
-  { k: 'preparatore', fit: 1, from: 'Preparatore atletico', when: c => c.hasClub && c.age >= 15, t: 'Lavoro extra in palestra',
+  { k: 'preparatore', fit: 1, from: 'Preparatore atletico', when: c => c.hasClub && c.age >= 15 && c.inSeason, t: 'Lavoro extra in palestra',
     b: 'Il preparatore ti propone un ciclo di lavoro extra sulla forza dopo gli allenamenti.', def: 1,
     o: [['Ci sto', { cond: -8, attr: { for: 0.3, res: 0.2 }, fid: 2 }, 'Fatica, ma il corpo risponde.'],
         ['No, sono già carico', { cond: 4 }, 'Ok, se ne riparla.']] },
-  { k: 'rivale', once: 3, from: 'Segreteria', when: c => c.senior && c.summer, t: 'Arriva un concorrente',
-    b: 'La società ha preso un giocatore nel tuo stesso ruolo.', def: 0,
+  { k: 'rivale', from: 'Segreteria', when: c => c.senior && c.summer && c.hasClub,
+    prep: c => { const p = S.player, from = pick(S.clubs.filter(z => z.id !== p.clubId && Math.abs(z.tier - myClub().tier) <= 1));
+      const x = evAddMate({ ruolo: p.ruolo === 'P' ? 'P' : p.ruolo, ovr: Math.round((ovr() + rnd(-0.5, 2.5)) * 10) / 10, eta: rint(20, 30) });
+      return x ? { id: x.id, name: mateName(x), from: from ? from.name : 'un\'altra squadra' } : null; },
+    t: (c, d) => 'Arriva ' + d.name, b: (c, d) => `La società ha preso ${d.name} dal ${d.from}: gioca nel tuo stesso ruolo. Il posto da titolare adesso è in discussione.`, def: 0,
     o: [['Raddoppio l\'impegno', { attr: { det: 0.3 }, cond: -5, fid: 2 }, 'Che vinca il migliore.'],
-        ['Chiedo garanzie alla società', { fid: -4, morale: 2 }, 'Ti rassicurano, a parole.']] },
-  { k: 'lavoro', from: 'Un conoscente', when: c => c.age >= 18 && c.tier >= 4 && c.hasClub, t: 'Un lavoro part-time',
+        ['Chiedo garanzie alla società', { fid: -4, morale: 2 }, 'Ti rassicurano, a parole.'],
+        ['Lo accolgo bene in squadra', (c, m) => { const x = mateById(m.data.id); if (x) x.amico = true; return { sp: 4, fid: 1 }; }, 'Rivali in campo, amici fuori.']] },
+  { k: 'lavoro', once: 2, from: 'Un conoscente', when: c => c.age >= 18 && c.tier >= 4 && c.hasClub, t: 'Un lavoro part-time',
     b: 'Ti offrono un lavoro part-time in un magazzino: comodo per arrotondare, meno energie per il calcio.', def: 1,
     o: [['Accetto', { money: 1800, cond: -10, morale: -1 }, 'Qualche soldo in più in tasca.'],
         ['Rifiuto', { cond: 2 }, 'Il calcio viene prima.']] },
-  { k: 'combine', once: 1, fit: 2, from: 'Numero sconosciuto', when: c => c.senior && c.age >= 18 && c.inSeason && R() < 0.25, t: 'Una proposta strana',
+  { k: 'combine', once: 1, fit: 2, from: 'Numero sconosciuto', when: c => c.senior && c.age >= 18 && c.inSeason && c.matchSoon && R() < 0.25, t: 'Una proposta strana',
     b: 'Un tizio ti offre 3.000 € per "far perdere" la squadra domenica. Dice che nessuno lo saprà.', def: 1,
-    o: [['Rifiuto e lo segnalo alla società', { rep: 4, fid: 4 }, 'La società ti ringrazia: è partita una segnalazione.'],
+    o: [['Rifiuto e lo segnalo alla società', { rep: 4, fid: 4, sp: 2 }, 'La società ti ringrazia: è partita una segnalazione.'],
         ['Rifiuto e basta', {}, 'Hai chiuso il telefono.'],
-        ['Accetto', () => R() < 0.55 ? { money: 3000, squal: 10, rep: -20, fid: -40, morale: -15, _r: 'Scoperto. La procura federale ti squalifica per 10 giornate.' } : { money: 3000, morale: -8, _r: 'Nessuno se ne è accorto. Per ora.' }, '']] },
-  { k: 'derby', fit: 2, from: 'Social', when: c => c.senior && c.inSeason, t: 'Provocazioni prima della partita',
+        ['Accetto', () => R() < 0.55 ? { money: 3000, squal: 10, rep: -20, fid: -40, sp: -30, morale: -15, _r: 'Scoperto. La procura federale ti squalifica per 10 giornate e lo spogliatoio non ti perdona.' } : { money: 3000, morale: -8, _r: 'Nessuno se ne è accorto. Per ora.' }, '']] },
+  { k: 'derby', fit: 2, from: 'Social', when: c => c.senior && c.inSeason && c.matchSoon, t: 'Provocazioni prima della partita',
     b: 'Un avversario della prossima partita ti prende in giro sui social.', def: 1,
     o: [['Rispondo a tono', { rep: 1, morale: 2, hot: 1 }, 'Domenica sarà una battaglia.'],
         ['Ignoro', { attr: { det: 0.1 } }, 'Risponderai sul campo.']] },
-  { k: 'riab', from: 'Staff medico', when: c => c.injury >= 3, t: 'Recupero: che tempi ti dai?',
-    b: 'Lo staff medico ti spiega il percorso di recupero. Qualcuno nello spogliatoio ti dice che si può rientrare prima.', def: 1,
-    o: [['Forzo i tempi per rientrare prima', () => { const p = S.player; p.injury = Math.max(1, Math.round(p.injury * 0.6)); if (R() < 0.35) { p.injury += rint(2, 5); return { morale: -6, _r: 'Ricaduta: lo stop si allunga (' + p.injury + ' settimane).' }; } return { fid: 2, _r: 'Il corpo ha risposto: rientri prima del previsto (' + p.injury + (p.injury > 1 ? ' settimane' : ' settimana') + ').' }; }, ''],
-        ['Rispetto i tempi dei medici', { morale: -2, attr: { det: 0.1 } }, 'Pazienza: si torna quando si è pronti.'],
-        ['Pago un fisioterapista privato', c => { if (S.player.money < 300) return { morale: -1, _r: 'Non hai abbastanza soldi: rispetti i tempi dello staff.' }; S.player.injury = Math.max(1, S.player.injury - 1); return { money: -300, _r: 'Sedute extra di fisioterapia: una settimana in meno di stop.' }; }, '']] },
-  { k: 'provino', from: 'Osservatori', when: () => false, t: 'Provino', b: '', def: 1,
-    o: [['Vado al provino', (c, m) => provinoResult(m), ''],
-        ['No, resto nella mia squadra', { fid: 2, morale: -1 }, 'Il tuo mister apprezza la fedeltà.']] },
   { k: 'provinoS', fit: 1, from: 'Un osservatore', when: c => c.free && c.age >= 14, t: 'Un provino',
     b: 'Un osservatore ti invita a un provino con una squadra della zona.', def: 0,
     o: [['Vado', { offers: 1, cond: -5 }, 'Hai dato tutto: vedremo.'],
         ['Non mi sento pronto', { morale: -3 }, 'Peccato.']] },
+  { k: 'riab', once: 4, from: 'Staff medico', when: c => c.injury >= 3, t: 'Recupero: che tempi ti dai?',
+    b: 'Lo staff medico ti spiega il percorso di recupero. Qualcuno nello spogliatoio ti dice che si può rientrare prima.', def: 1,
+    o: [['Forzo i tempi per rientrare prima', () => { const p = S.player; p.injury = Math.max(1, Math.round(p.injury * 0.6)); if (R() < 0.35) { p.injury += rint(2, 5); return { morale: -6, _r: 'Ricaduta: lo stop si allunga (' + p.injury + ' settimane).' }; } return { fid: 2, _r: 'Il corpo ha risposto: rientri prima del previsto (' + p.injury + (p.injury > 1 ? ' settimane' : ' settimana') + ').' }; }, ''],
+        ['Rispetto i tempi dei medici', { morale: -2, attr: { det: 0.1 } }, 'Pazienza: si torna quando si è pronti.'],
+        ['Pago un fisioterapista privato', () => { if (S.player.money < 300) return { morale: -1, _r: 'Non hai abbastanza soldi: rispetti i tempi dello staff.' }; S.player.injury = Math.max(1, S.player.injury - 1); return { money: -300, _r: 'Sedute extra di fisioterapia: una settimana in meno di stop.' }; }, '']] },
+  // ---------------- inviti (arrivano da altre parti del gioco) ----------------
+  { k: 'provino', from: c => 'Osservatori', when: () => false, t: 'Provino', b: '', def: 1,
+    o: [['Vado al provino', (c, m) => provinoResult(m), ''],
+        ['No, resto nella mia squadra', { fid: 2, morale: -1 }, 'Il tuo mister apprezza la fedeltà.']] },
 ];
+
+// il tuo amico se ne va: esce dalla rosa, ma te lo ricordi (e se lo raggiungi, lo ritrovi)
+function amicoLeaves(d) {
+  const x = mateById(d.id); if (!x) return;
+  x.gone = true; S.friendAt = { id: x.id, clubId: d.club, name: d.name, p: Object.assign({}, x, { gone: false, eta0: x.eta - ageNow() }) };
+}
+// seguiti programmati
+function evLater(weeks, k, d) { (S.later = S.later || []).push({ at: S.season * 52 + S.week + weeks, k, d }); }
+function evLaterRun() {
+  const now = S.season * 52 + S.week, due = (S.later || []).filter(x => x.at <= now);
+  S.later = (S.later || []).filter(x => x.at > now);
+  for (const x of due) {
+    if (x.k === 'amicoEsito') amicoEsito(x.d);
+    else if (x.k === 'ruoloEsito') { if (S.player.trial && S.player.trial.role === x.d.role) spawnEvent(EVENTS.find(e => e.k === 'ruoloEsito'), x.d); }
+    else if (x.k === 'societa') { if (myClub() && S.player.status === 'youth') spawnEvent(EVENTS.find(e => e.k === 'societa'), x.d); }
+  }
+}
+function amicoEsito(d) {
+  const p = S.player, x = club(d.club), me = myClub(); if (!x || !me || p.clubId === x.id) return;
+  const af = ageFloat(), gap = ovr() - youthStrAt(x, af);
+  if (R() < clamp(0.4 + gap * 0.07 + (perf() - 6.3) * 0.3, 0.05, 0.9))
+    addMsg('Settore giovanile — ' + x.name, 'C\'è posto anche per te', `${d.name} ci ha parlato di te e i nostri tecnici ti hanno visto giocare: se vuoi, nella prossima stagione c'è un posto per te nel ${x.name}.`,
+      { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'youth' }, exp: Math.min(52, S.week + 4) });
+  else addMsg(d.name, 'Niente da fare', `Ho chiesto ai dirigenti del ${x.name}, ma per la nostra annata la rosa è già al completo. Mi dispiace! Ci vediamo da avversari.`);
+}
 
 function evCtx() {
   const p = S.player, c = myClub(), last = S.myRes.slice(-4), lr = last[last.length - 1];
   let benchRun = 0; for (let i = S.myRes.length - 1; i >= 0 && i >= S.myRes.length - 6; i--) { const r = S.myRes[i]; if (!r.senior || r.why === 'infortunato' || r.why === 'squalificato') break; if (r.played && r.mins >= 60) break; benchRun++; }
   const votes = last.filter(r => r.voto != null).map(r => r.voto);
-  return { age: ageNow(), hasClub: !!c, senior: p.status === 'senior', free: p.status === 'free', tier: c ? c.tier : 9,
-    role: p.ruolo, flags: S.evFlags || {}, injury: p.injury || 0, inSeason: inSeason(), summer: S.week > END_WEEK, rep: p.rep, fid: p.fid, cond: p.cond, agent: !!p.agent, captain: !!p.captain,
+  let nextW = null; if (c) for (let w = S.week + 1; w <= Math.min(52, S.week + 2); w++) if (hasMatchIn(w)) { nextW = w; break; }
+  return { age: ageNow(), hasClub: !!c, clubName: c ? c.name : '', youth: p.status === 'youth', senior: p.status === 'senior', free: p.status === 'free', tier: c ? c.tier : 9,
+    role: p.ruolo, trial: !!p.trial, flags: S.evFlags || {}, injury: p.injury || 0, inSeason: inSeason(), summer: S.week > END_WEEK, rep: p.rep, fid: p.fid, sp: p.sp == null ? 50 : p.sp,
+    cond: p.cond, agent: !!p.agent, captain: !!p.captain, matchSoon: nextW != null, out: nextW != null ? unavailIn(nextW) : null,
+    playedLast: !!(lr && lr.played && lr.week === S.week),
     form: votes.length ? votes.reduce((a, b) => a + b, 0) / votes.length : 0, lastGoal: !!(lr && lr.g && lr.week === S.week),
-    recentLoss: !!(lr && lr.week === S.week && lr.gf < lr.ga), benchRun,
-    coach: (S.coachName || (S.coachName = pick(COGNOMI))) };
+    recentLoss: !!(lr && lr.week === S.week && lr.gf < lr.ga), benchRun, coach: misterName(), capName: null };
 }
+function evText(v, c, d) { return typeof v === 'function' ? v(c, d) : v; }
+function spawnEvent(ev, data) {
+  const c = evCtx(); let d = data || {};
+  if (ev.prep) { const r = ev.prep(c, d); if (!r) return false; d = r; }
+  addMsg(evText(ev.from, c, d), evText(ev.t, c, d), evText(ev.b, c, d),
+    { type: 'event', state: 'open', ev: ev.k, data: d, opts: ev.o.map(o => evText(o[0], c, d)), exp: Math.min(52, S.week + 1) });
+  return true;
+}
+function evLabels(m) { const ev = EVENTS.find(e => e.k === m.ev); return m.opts || (ev ? ev.o.map(o => typeof o[0] === 'function' ? o[0](evCtx(), m.data || {}) : o[0]) : []); }
 function resolveEvent(id, i, auto) {
   const m = S.msgs.find(x => x.id === id); if (!m || m.type !== 'event' || m.state !== 'open') return '';
   const ev = EVENTS.find(e => e.k === m.ev); if (!ev) { m.state = 'declined'; return ''; }
-  const o = ev.o[i] || ev.o[ev.def || 0];
+  const idx = ev.o[i] ? i : (ev.def || 0), o = ev.o[idx], label = evLabels(m)[idx] || '';
+  m.data = m.data || {};
   let fx = typeof o[1] === 'function' ? o[1](evCtx(), m) : o[1];
   const txt = (fx && fx._r) || o[2] || '';
   const eff = evFx(fx);
-  m.state = 'done'; m.choice = i; m.auto = !!auto;
-  m.res = (auto ? 'Non hai deciso in tempo: «' + o[0] + '». ' : '«' + o[0] + '». ') + txt + (eff.length ? ' (' + eff.join(', ') + ')' : '');
+  m.state = 'done'; m.choice = idx; m.auto = !!auto;
+  m.res = (auto ? 'Non hai deciso in tempo: «' + label + '». ' : '«' + label + '». ') + txt + (eff.length ? ' (' + eff.join(', ') + ')' : '');
   return m.res;
 }
 function playerEvents() {
   const p = S.player; if (!p || p.status === 'retired') return;
   // risposte non date in tempo
   S.msgs.forEach(m => { if (m.type === 'event' && m.state === 'open' && (m.exp < S.week || (S.week === 1 && m.exp > 40))) resolveEvent(m.id, -1, true); });
+  // la prova nel nuovo ruolo finisce se cambi squadra
+  if (p.trial && p.trial.club != null && p.trial.club !== p.clubId) p.trial = null;
+  evLaterRun();
   if (S.msgs.some(m => m.type === 'event' && m.state === 'open')) return;
   const age = ageNow(); if (age < 6) return;
   if (R() > (inSeason() ? (age < 13 ? 0.24 : 0.3) : 0.18)) return;
   const c = evCtx(), last = S.evLast || (S.evLast = {}), now = S.season * 52 + S.week;
   const cnt = S.evCount || (S.evCount = {});
-  // ogni situazione al massimo una volta ogni 52 settimane; alcune solo poche volte in carriera
-  const ok = EVENTS.filter(e => (!last[e.k] || now - last[e.k] >= 52) && !(e.once && (cnt[e.k] || 0) >= e.once) && !(e.fit && p.injury > 0) && !(e.fit === 2 && p.squal > 0) && e.when(c));
-  if (!ok.length) return;
-  const ev = pick(ok); last[ev.k] = now; cnt[ev.k] = (cnt[ev.k] || 0) + 1;
-  const from = typeof ev.from === 'function' ? ev.from(c) : ev.from;
-  addMsg(from, ev.t, ev.b, { type: 'event', state: 'open', ev: ev.k, exp: Math.min(52, S.week + 1) });
+  // ogni situazione al massimo una volta ogni 52 settimane e poche volte in carriera
+  const ok = EVENTS.filter(e => (!last[e.k] || now - last[e.k] >= 52) && (cnt[e.k] || 0) < (e.once || 3) &&
+    !(e.fit && p.injury > 0) && !(e.fit === 2 && c.out) && e.when(c));
+  for (const ev of shuffle(ok).slice(0, 3)) {
+    if (spawnEvent(ev)) { last[ev.k] = now; cnt[ev.k] = (cnt[ev.k] || 0) + 1; return; }
+  }
 }
 
 /* ---------- cartellini e squalifiche ---------- */
 const CARD_P = { P: 0.03, D: 0.22, C: 0.16, A: 0.09 };
 function matchDiscipline(rec, pm) {
-  const p = S.player; if (!pm.played) return;
+  const p = S.player; if (!pm.played || pm.base) return;                 // nell'attività di base niente cartellini né squalifiche
   const youth = !pm.senior, frac = pm.frac;
   const temper = 1 + (p.hot ? 0.8 : 0) - (p.attrs.dec - 10) * 0.03;
   let yc = R() < (CARD_P[p.ruolo] || 0.12) * frac * temper;

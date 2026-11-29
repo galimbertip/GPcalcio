@@ -178,7 +178,9 @@ const EXTRA = {
 // formato di gioco per categoria (FIGC: Piccoli Amici 3c3, Primi Calci 5c5, Pulcini 7c7, Esordienti 9c9)
 const FORMATI = { pa: { n: 3, mod: '1-1-1', gk: false, min: 45 }, pc: { n: 5, mod: '2-1-1', gk: true, min: 50 },
   pu: { n: 7, mod: '2-3-1', gk: true, min: 60 }, es: { n: 9, mod: '3-3-2', gk: true, min: 70 } };
-const MODULI = ['4-4-2', '4-3-3', '3-5-2', '4-2-3-1', '4-3-1-2'];
+const MODULI = ['4-4-2', '4-3-3', '3-5-2', '4-2-3-1', '4-3-1-2', '3-4-3', '4-5-1', '5-3-2'];
+// disposizioni possibili nel calcio a 5, 7 e 9 (ogni mister ha la sua)
+const MODULI_FMT = { pc: ['2-1-1', '1-2-1'], pu: ['2-3-1', '3-2-1', '2-2-2'], es: ['3-3-2', '3-2-3', '4-3-1'] };
 
 /* ---------- V.0.4.1: i miei allenamenti extra (cambiano con l'età) ---------- */
 // a: età minima, z: età massima, f: carico, rec: recupero, inj: rischio, cost: € a seduta, gk: solo portieri

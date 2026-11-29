@@ -211,7 +211,9 @@ VIEWS.home = () => {
       ${p.injury ? `<span>Infortunio</span><span class="bad-t">${esc(p.injuryName)} · ${p.injury} sett.</span>` : ''}
       ${p.squal > 0 ? `<span>Squalifica</span><span class="bad-t">${p.squal} ${p.squal > 1 ? 'partite' : 'partita'}</span>` : ''}
       ${p.benched > 0 ? `<span>Mister</span><span class="bad-t">fuori la prossima partita</span>` : ''}
-      ${p.captain ? `<span>Fascia</span><span class="gold">Capitano</span>` : ''}
+      ${p.captain ? `<span>Fascia</span><span class="gold">Capitano</span>` : p.vice ? `<span>Fascia</span><span>Vice capitano</span>` : ''}
+      ${p.trial ? `<span>In prova</span><span>da ${ROLES[p.trial.role].name.toLowerCase()} (il tuo ruolo: ${ROLES[p.ruolo].name.toLowerCase()})</span>` : ''}
+      ${c ? `<span>Mister</span><span>${esc(misterName())} · fiducia: ${fidTxt(p.fid).toLowerCase()}</span><span>Spogliatoio</span><span>${spBar(p.sp)}</span>` : ''}
      </div></div>
    <div class="card"><h3>Stagione ${seasonLabel(S.season)}</h3>
      <div class="kv"><span>Presenze</span><span>${s.pres}${s.presPS && p.status === 'youth' ? ` (di cui ${s.presPS} in prima squadra)` : ''}</span>
@@ -252,10 +254,10 @@ VIEWS.posta = () => {
     : '<p class="mute">Nessun messaggio</p>'}</div></div>`;
 };
 function eventBox(m) {
-  const ev = EVENTS.find(e => e.k === m.ev);
+  const ev = EVENTS.find(e => e.k === m.ev), L = evLabels(m);
   if (m.state === 'open' && ev) return `<div class="card" style="margin-top:14px;background:var(--panel2)"><b>Cosa fai?</b>
-    <div class="col" style="display:flex;flex-direction:column;gap:8px;margin-top:10px">${ev.o.map((o, i) => `<button class="${i === 0 ? 'ok' : ''}" data-ev="${m.id}" data-i="${i}" style="text-align:left">${esc(o[0])}</button>`).join('')}</div>
-    <p class="mute" style="font-size:.8rem;margin-top:8px">Se non decidi entro la prossima settimana: «${esc(ev.o[ev.def || 0][0])}».</p></div>`;
+    <div class="col" style="display:flex;flex-direction:column;gap:8px;margin-top:10px">${L.map((o, i) => `<button class="${i === 0 ? 'ok' : ''}" data-ev="${m.id}" data-i="${i}" style="text-align:left">${esc(o)}</button>`).join('')}</div>
+    <p class="mute" style="font-size:.8rem;margin-top:8px">Se non decidi entro la prossima settimana: «${esc(L[ev.def || 0] || '')}».</p></div>`;
   return m.res ? `<div class="card" style="margin-top:14px;background:var(--panel2)">${esc(m.res)}</div>` : '';
 }
 function offerBox(m) {
@@ -297,7 +299,7 @@ VIEWS.gioc = () => {
     }).join('')}</div>`).join('')}</div></div></div>`;
 };
 BIND.gioc = () => {
-  $('#ruoloSel').onchange = e => { S.player.ruolo = e.target.value; saveLocal(); render(); toast('Ruolo cambiato'); };
+  $('#ruoloSel').onchange = e => { S.player.ruolo = e.target.value; S.player.trial = null; saveLocal(); render(); toast('Ruolo cambiato'); };
   $('#bRit').onclick = async () => {
     const r = await modal('Ritirarsi?', `Vuoi davvero chiudere qui la carriera da calciatore, a ${ageNow()} anni? Non si torna indietro.`, [['No, continuo'], ['Sì, mi ritiro', 'no']]);
     if (r.i === 1) { retire('scelta'); saveLocal(); VIEW = 'home'; render(); }
@@ -316,7 +318,8 @@ VIEWS.allen = () => {
   const slotSel = (s, i, k) => {
     let o;
     if (s.kind === 'inj') return `<select class="fsel s-skip" disabled><option>🩹 Infortunato · fisioterapia</option></select>`;
-    if (s.kind === 'match' && s.v === 'inj') return `<select class="fsel s-skip" disabled><option>🩹 ${s.m.home ? 'vs' : '@'} ${esc(S.clubs[s.m.opp].name)} · non disponibile</option></select>`;
+    if (s.kind === 'match' && s.out) { const why = { inj: 'infortunato', squal: 'squalificato', bench: 'fuori per scelta del mister' }[s.out], opp = (s.m.home ? 'vs ' : '@ ') + esc(S.clubs[s.m.opp].name);
+      return `<select class="fsel ${s.v === 'tribuna' ? 's-match' : 's-skip'}" data-d="${i}" data-f="s${k}" ${past ? 'disabled' : ''} title="Non giochi: ${why}"><option value="tribuna" ${s.v === 'tribuna' ? 'selected' : ''}>👀 ${opp} · vado a vedere i compagni</option><option value="casa" ${s.v === 'casa' ? 'selected' : ''}>🏠 ${opp} · resto a casa</option></select>`; }
     if (s.kind === 'match') o = `<option value="match" ${s.v === 'match' ? 'selected' : ''}>⚽ ${s.m.home ? 'vs' : '@'} ${esc(S.clubs[s.m.opp].name)}${s.m.senior && p.status === 'youth' ? ' (1ª squadra)' : ''}</option><option value="nomatch" ${s.v === 'nomatch' ? 'selected' : ''}>✖ Non vado alla partita</option>`;
     else if (s.kind === 'team') o = `<option value="team" ${s.v === 'team' ? 'selected' : ''}>${SESS[s.sess].n}</option><option value="skip" ${s.v === 'skip' ? 'selected' : ''}>✖ Salto (riposo)</option>` + persOpts(s.v, '✖ Salto e faccio: ');
     else o = persOpts(s.v, '', s.post || tw.injured);
@@ -330,12 +333,14 @@ VIEWS.allen = () => {
   const warn = [];
   if (tw.skipped) warn.push(`Salti ${tw.skipped} ${tw.skipped > 1 ? 'sedute' : 'seduta'} di squadra: il mister se ne accorge.`);
   if (tw.injured) warn.push(`Sei infortunato (${p.injuryName}, ancora ${p.injury} ${p.injury > 1 ? 'settimane' : 'settimana'}): niente allenamenti di squadra né partite. Puoi fare solo recupero e attività leggere.`);
+  if (tw.out && tw.out !== 'inj') warn.push(tw.out === 'squal' ? `Sei squalificato (ancora ${p.squal} ${p.squal > 1 ? 'partite' : 'partita'}): puoi allenarti, ma la partita la guardi dalla tribuna.` : 'Il mister ti lascia fuori dalla prossima partita: allenati bene per riprenderti il posto.');
+  if (tw.out) warn.push('Andare a vedere i compagni migliora il rapporto con lo spogliatoio; restare a casa lo peggiora un po\'.');
   if (tw.skipMatch) warn.push('Non vai alla partita: la fiducia del mister crolla.');
   if (tw.load * tw.im.g > 11) warn.push('Settimana molto pesante: stanchezza e rischio infortuni salgono.');
   if (tw.cost) warn.push(`Spese per gli extra a pagamento: ${eur(tw.cost)} (hai ${eur(Math.round(p.money))}).`);
   return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">
    <div class="card"><div class="row" style="justify-content:space-between">
-     <div><h3 style="margin:0">Programma — settimana ${wk}${tw.off ? ' · ' + esc(tw.plan.label) : ''}</h3><div class="mute" style="margin-top:4px">${c ? `Mister <b>${esc(c.coach)}</b> · stile ${STILI[c.style]} · ${esc(tw.plan.label)}` : esc(tw.plan.label)}</div></div>
+     <div><h3 style="margin:0">Programma — settimana ${wk}${tw.off ? ' · ' + esc(tw.plan.label) : ''}</h3><div class="mute" style="margin-top:4px">${c ? `Mister <b>${esc(misterName())}</b> · stile ${STILI[(myMister() || c).style]} · ${esc(tw.plan.label)}` : esc(tw.plan.label)}</div></div>
      <div class="row"><button id="wPrev" ${wk <= minW ? 'disabled' : ''}>◀</button><b style="min-width:11em;text-align:center">${dates[0].toLocaleDateString('it-IT', { day: 'numeric', month: 'short' })} – ${dates[6].toLocaleDateString('it-IT', { day: 'numeric', month: 'short' })}</b><button id="wNext" ${wk >= 52 ? 'disabled' : ''}>▶</button><button id="wNow">Prossima</button></div></div>
      <div class="fmwrap"><table class="fm">
        <tr><th></th>${tw.days.map((d, i) => `<th class="${d.edited ? 'ed' : ''}">${GIORNI[i]}<small>${dates[i].getDate()}/${dates[i].getMonth() + 1}</small></th>`).join('')}</tr>
@@ -348,24 +353,31 @@ VIEWS.allen = () => {
      ${warn.map(x => `<div class="warn">⚠ ${esc(x)}</div>`).join('')}
      <div class="row" style="margin-top:10px"><button id="bReset" ${past ? 'disabled' : ''}>Annulla le modifiche a questa settimana</button><button id="bTmpl" ${past ? 'disabled' : ''}>Azzera il mio programma abituale</button></div>
      <p class="mute" style="font-size:.82rem;margin:8px 0 0">Il tuo programma si ripete da solo nelle settimane successive. Se in un giorno che usi per te il mister mette allenamento o partita, vale quello del mister. Vacanze e sosta hanno un programma a parte.</p>
-     <p class="mute" style="font-size:.82rem;margin:10px 0 0">Le sedute di squadra le decide il mister: puoi andarci, saltarle o sostituirle. La riga "I miei extra" e i giorni liberi sono tuoi. Gli extra disponibili cambiano con l'età (oggi ne hai ${pl.length - 1}): i più piccoli giocano al parchetto, poi arrivano corsa, palestra, analisi video, personal trainer.</p></div>
+     <p class="mute" style="font-size:.82rem;margin:10px 0 0">Le sedute di squadra le decide il mister: puoi andarci, saltarle o sostituirle. La riga "I miei extra" e i giorni liberi sono tuoi. Gli extra disponibili cambiano con l'età (oggi puoi sceglierne ${pl.length - 1}): i più piccoli giocano al parchetto, poi arrivano corsa, palestra, analisi video, personal trainer.</p></div>
    <div class="grid">
     <div class="card"><h3>Cosa alleni questa settimana</h3>${focus.map(([n, v]) => `<div class="attr"><span>${n}</span><span style="flex:1;margin-left:12px"><div class="bar"><i style="width:${v / fmax * 100}%"></i></div></span></div>`).join('')}</div>
-    <div class="card"><h3>Il mister e tu</h3><div class="kv">
+    <div class="card"><h3>Mister, squadra e tu</h3><div class="kv">
      <span>Impegno</span><span><select id="tImp" style="width:auto">${Object.entries(IMPEGNO).map(([k, v]) => `<option value="${k}" ${p.train.imp === k ? 'selected' : ''}>${v.n}</option>`).join('')}</select></span>
      <span>Fiducia del mister</span><span>${c ? `<div class="bar"><i style="width:${fid}%;background:${fid < 30 ? 'var(--bad)' : fid < 60 ? 'var(--warn)' : 'var(--ok)'}"></i></div>` : '—'}</span>
      <span>Giudizio</span><span>${c ? fidTxt(fid) : 'Nessun allenatore'}</span>
+     <span>Spogliatoio</span><span>${c ? spBar(p.sp) : '—'}</span>
      <span>Condizione</span><span>${Math.round(p.cond)}%</span>
      <span>Lavoro scorsa stagione</span><span>${p.workLast == null ? '—' : p.workLast.toFixed(2) + (p.workLast >= 1.15 ? ' · stakanovista' : p.workLast < 0.9 ? ' · pigro' : ' · regolare')}</span>
      <span>Strutture</span><span>${starStr(c ? TIERS[c.tier].fac * 5 : 0.5)}</span></div></div>
    </div>
    <div class="card">${calendarHTML(myWeekPlan, playerCalDecor)}</div></div>`;
 };
+function spBar(v) {
+  v = v == null ? 50 : v;
+  const t = v < 25 ? 'isolato' : v < 45 ? 'freddo' : v < 62 ? 'buono' : v < 80 ? 'ottimo' : 'leader';
+  return `<div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="flex:1"><i style="width:${v}%;background:${v < 30 ? 'var(--bad)' : v < 55 ? 'var(--warn)' : 'var(--ok)'}"></i></div><span class="mute" style="font-size:.85rem">${t}</span></div>`;
+}
 function playerCalDecor(w, di) {
   if (w <= S.week) return null;
   const d = dayChoices(w).days[di];
   let h = '';
   if (d.inj) return di === 0 ? '<div class="dot s-skip">🩹 Infortunato</div>' : null;
+  if (d.out) h += `<div class="dot ${d.slots.some(s => s.v === 'tribuna') ? 's-match' : 's-skip'}">${d.out === 'squal' ? 'Squalificato' : 'Fuori'}</div>`;
   if (d.slots.some(s => s.kind === 'team' && s.v !== 'team')) h += '<div class="dot s-skip">Salto</div>';
   if (d.slots.some(s => s.kind === 'match' && s.v === 'nomatch')) h += '<div class="dot s-skip">No partita</div>';
   const mine = d.slots.filter(s => s.kind === 'free' && PERS[s.v] && PERS[s.v].f > 0.15).map(s => s.v).concat(PERS[d.x] && PERS[d.x].f > 0.05 ? [d.x] : []);
@@ -482,8 +494,24 @@ VIEWS.squadra = () => {
     <span>Strutture</span><span>${starStr(TIERS[c.tier].fac * 5)}</span>
     ${S.youth ? `<span>La tua squadra</span><span>${esc(S.youth.name)}</span>` : ''}
     ${cs ? `<span>Con questa maglia</span><span>${cs.pres} presenze, ${cs.gol} gol</span>` : ''}</div></div>
+    ${rosaCards()}
     <div class="card"><h3>Calendario e risultati</h3>${resTable(S.myRes.slice().reverse())}</div></div>`;
 };
+function rosaCards() {
+  const p = S.player; ensureRosters();
+  const kinds = (p.status === 'youth' ? ['Y'] : []).concat(p.status === 'senior' || p.callUp ? ['S'] : []);
+  return kinds.map(k => {
+    const r = S.rosters && S.rosters[k]; if (!r) return '';
+    const m = misterOf(k), f = formatOfTeam(k), c = myClub();
+    const me = { nome: p.nome, cognome: p.cognome, ruolo: playRole(), eta: ageNow(), ovr: ovrOf(p.attrs, playRole()), me: true };
+    const list = r.list.filter(x => !x.gone).concat([me]).sort((a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo) || b.ovr - a.ovr);
+    const tag = x => (x.me ? ' <span class="gold">Tu</span>' + (p.captain ? ' · capitano' : p.vice ? ' · vice' : '') : '') + (x.amico ? ' <span title="Amico">🤝</span>' : '') + (x.nuovo === S.season && !x.me ? ' <span class="mute">nuovo</span>' : '');
+    return `<div class="card"><h3>Rosa · ${k === 'Y' ? esc(youthCat(c).name) : 'Prima squadra'}</h3>
+      <p class="mute" style="margin:0 0 8px">Mister <b>${esc(m.name)}</b> · stile ${STILI[m.style].toLowerCase()} · ${f.n === 11 ? 'modulo ' + f.mod : f.n + ' contro ' + f.n + ', disposizione ' + f.mod} · in panchina dal ${seasonLabel(m.since)}</p>
+      <table><tr><th>Giocatore</th><th>Ruolo</th><th class="n">Età</th><th>Livello</th></tr>
+      ${list.map(x => `<tr class="${x.me ? 'me' : ''}"><td>${esc(x.nome + ' ' + x.cognome)}${tag(x)}</td><td>${ROLES[x.ruolo].name}</td><td class="n">${x.eta}</td><td>${starStr(stars(x.ovr))}</td></tr>`).join('')}</table></div>`;
+  }).join('');
+}
 
 VIEWS.comp = () => {
   const p = S.player, c = myClub();

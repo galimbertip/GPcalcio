@@ -126,6 +126,21 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
 - Frequenza più bassa per i bambini (circa una situazione ogni 4 settimane in stagione).
 - Nove nuove situazioni, soprattutto per i più piccoli: pallonata nella finestra, il nonno in tribuna, gita scolastica, scarpini rotti, allenamento sotto il diluvio, allo stadio con papà, manca il portiere, il nuovo arrivato preso in giro, l'amico che cambia squadra.
 
+## V.0.5.4 — compagni, mister, spogliatoio, coerenza (fatto)
+- **Mister per squadra:** ogni categoria giovanile e la prima squadra hanno il loro allenatore, con stile e modulo propri (anche nel calcio a 5, 7 e 9 le disposizioni cambiano). Nelle giovanili il mister cambia spesso, in prima squadra ogni tanto, più gli esoneri a metà stagione se la squadra va male. Con un mister nuovo la fiducia riparte quasi da capo.
+- **Rapporto con lo spogliatoio** (nuovo indicatore accanto alla fiducia del mister): sale con presenza, buone partite, scelte da compagno di squadra; scende con assenze, polemiche, egoismo. Influisce sul morale e sulla fascia.
+- **Capitano:** a inizio stagione il mister sceglie capitano e vice (anche nelle giovanili, ogni anno) in base a fiducia e spogliatoio.
+- **Compagni veri:** la rosa si vede in Squadra (con mister, modulo, nuovi arrivati e amici). Da una stagione all'altra resta buona parte dei compagni. Gli imprevisti nominano compagni reali: il nuovo arrivato entra in rosa, il rivale che arriva nel tuo ruolo gioca davvero contro di te per il posto.
+- **Seguiti degli imprevisti:**
+  - L'amico che cambia squadra ha un nome. Se chiedi se c'è posto, dopo una o due settimane arriva la risposta (offerta o no). La tua società spesso lo viene a sapere e ti chiama. Se lo raggiungi, lo ritrovi in rosa.
+  - Ruolo nuovo: un mese di prova nel ruolo proposto, poi il mister ti dice come sei andato (valutazione nei due ruoli, voti) e scegli tu dove restare.
+- **Infortunato, squalificato o fuori per scelta del mister:** la partita resta in programma con la scelta "vado a vedere i compagni" o "resto a casa" (pesa sullo spogliatoio). Gli imprevisti cambiano le risposte di conseguenza.
+- **Imprevisti:** tetto per carriera su ognuno (il nonno una volta sola), niente situazioni da stagione in estate, nuovo "scherzo nello spogliatoio".
+- **Attività di base:** niente cartellini né squalifiche fino agli Esordienti.
+- **Provini:** fino a tre inviti a stagione (soprattutto a fine stagione, qualcuno in stagione dai 10 anni), da società un gradino sopra la tua; esito più sensato e giudizio dei tecnici con punti forti e deboli.
+- **Giovanili coerenti con il livello:** a fine stagione chi è molto indietro rispetto ai compagni non viene confermato e riceve proposte da società del suo livello (se non scegli, vai in quella che ti ha cercato).
+- **Regola degli under:** in Serie D e tra i dilettanti le squadre devono schierare dei giovani, quindi a 19–21 anni si trovano posti e minuti un po' sopra il proprio livello. Chi esce dalla Juniores senza conferma riceve offerte da squadre che cercano under.
+
 ## Roadmap
 - **V.0.6.0 — Presidente.** Bilancio, stadio, tifosi, nomine di DS e allenatore. Offerte più probabili dove eri un idolo.
 - **V.0.7.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.
