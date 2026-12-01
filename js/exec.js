@@ -16,15 +16,10 @@ const START_MONEY = { nessuno: 8000, dilettante: 12000, semipro: 25000, pro: 180
 const E_ = () => S.exec;
 const inWindow = () => (S.week >= 44 && S.week <= 52) || S.week === 1 || (S.week >= 19 && S.week <= 23);
 function coachHas(l) { return !!(S.coach && S.coach.lic && (function () { const L = S.coach.lic; return l === 'B' ? (L.B || L.A || L.PRO) : l === 'A' ? (L.A || L.PRO) : L[l]; })()); }
-const TIER_VAL = [1, 1, 0.9, 0.35, 0.18, 0.1, 0.06, 0.04, 0.03];   // tra i dilettanti i cartellini valgono poco
-function playerValue(o, age, tier) {
-  const af = age < 21 ? 1.6 : age < 24 ? 1.35 : age < 29 ? 1.15 : age < 32 ? 0.8 : 0.45;
-  return Math.max(500, Math.round(1000 * Math.pow(1.16, o - 20) * af * TIER_VAL[tier || 0] / 500) * 500);
-}
-
 /* ---------- avvio ---------- */
 function initExec(from, bg) {
   const p = S.player;
+  if (typeof DB !== 'undefined' && !DB) { S.mode = 'exec'; dbInit(); }   // il mondo persistente vale anche per il dirigente
   // si torna alla scrivania: lo storico e le qualità da dirigente restano
   if (S.exec && S.exec.hist) {
     S.mode = 'exec'; const e = S.exec; e.job = null; e.cl = null; e.board = null; e.apps = []; e.vac = [];
@@ -137,10 +132,15 @@ function execStartJob(cid, role, years, salary) {
   S.myRes = []; e.ss = { v: 0, n: 0, p: 0 };
   e.cl = { coach: npcCoach(c.tier), youthInv: { str: 34, tec: 33, sco: 33 }, vivaio: [], startYouth: c.youth };
   if (role === 'ds' || role === 'dt') {
-    e.cl.roster = genClubRoster(c);
+    // dalla V.0.7.0 la rosa è quella vera dell'anagrafe: gli stessi giocatori che trovi nelle schede e sul mercato
+    if (!DB) dbInit();
+    e.cl.ds = true;
+    const z = coachOfClub(cid, 'S');
+    if (z) { const q = clamp(coachQ(z), 3, 20); e.cl.coach = { nome: z.name, q, sal: Math.round(coachSalaryNPC(c.tier, q) / 100) * 100, lic: e.cl.coach.lic, dbid: z.id }; }
     e.cl.budget = { tr: BUDGET[c.tier][0], wg: 0 };
     e.cl.budget.wg = Math.max(BUDGET[c.tier][1], Math.round(wageBill() * 1.08 / 1000) * 1000);   // la società copre gli ingaggi che ha già
-    e.market = []; genMarket();
+    S.mk = null; MK();
+    updateClubStrength();
   }
   if (role === 'rsg' || role === 'dt') e.cl.vivaio = genVivaio(c, 5);
   if (role === 'oss') e.task = e.task || { area: areaOf(c), liv: 'giov' };
@@ -171,28 +171,12 @@ function mkPlayer(o, eta, ruolo, tier, clubId) {
   return { id: 'x' + (++S.npcId), nome: pick(NOMI), cognome: pick(COGNOMI), ruolo, eta, ovr: Math.max(3, o), pot,
     sal: Math.round(salaryFor(tier, o) * rnd(0.8, 1.2) / 100) * 100, anni: rint(1, 4), clubId, err: gauss() };
 }
-function genClubRoster(c) {
-  const out = [], cnt = { P: 3, D: 8, C: 8, A: 5 }, sl = { P: 1, D: 4, C: 3, A: 3 };
-  for (const r in cnt) for (let i = 0; i < cnt[r]; i++) out.push(mkPlayer(c.str + (i < sl[r] ? 1.5 : -3) + gauss() * 2.5, rint(18, 34), r, c.tier, c.id));
-  return out;
-}
-function bestXI(roster) {
-  const sl = { P: 1, D: 4, C: 3, A: 3 }, xi = [], used = new Set();
-  for (const r in sl) roster.filter(x => x.ruolo === r).sort((a, b) => b.ovr - a.ovr).slice(0, sl[r]).forEach(x => { xi.push(x); used.add(x); });
-  roster.filter(x => !used.has(x)).sort((a, b) => b.ovr - a.ovr).slice(0, 11 - xi.length).forEach(x => xi.push(x));
-  return xi;
-}
-function rosterStrength(roster) {
-  const xi = bestXI(roster); if (!xi.length) return 10;
-  let s = xi.reduce((a, x) => a + x.ovr, 0) / 11;
-  if (!xi.some(x => x.ruolo === 'P')) s -= 5;
-  return s;
-}
+// la forza della squadra: i migliori undici della rosa (anagrafe) più l'allenatore
 function updateClubStrength() {
   const e = E_(), c = club(e.job.clubId);
-  c.str = Math.round((rosterStrength(e.cl.roster) + (e.cl.coach.q - 10) / 4) * 10) / 10;
+  c.str = Math.round((clubStrDB(c.id) + (e.cl.coach.q - 10) / 4) * 10) / 10;
 }
-function wageBill() { const e = E_(); return e.cl.roster.reduce((a, x) => a + x.sal, 0) + e.cl.coach.sal; }
+function wageBill() { const e = E_(); return rosterOf(e.job.clubId).reduce((a, x) => a + plWage(x), 0) + e.cl.coach.sal; }
 function execBoard() {
   const e = E_(), j = e.job, comp = compOfClub(j.clubId);
   const list = comp.teams.slice().sort((a, b) => S.clubs[b].str - S.clubs[a].str), n = list.length, r = list.indexOf(j.clubId) + 1, tier = club(j.clubId).tier;
@@ -204,104 +188,8 @@ function execBoard() {
   return { label, exp: j.role === 'ds' || j.role === 'dt' ? r : null, conf: 60 };
 }
 
-/* ---------- mercato dei giocatori ---------- */
-function estimate(x) {   // stima del valore: più sei bravo a valutare (e più lo hai visto), più è precisa
-  const e = E_(), err = clamp((21 - e.attrs.val) / 3.2, 0.6, 6) * (x.seen ? 0.45 : 1);
-  const mid = x.ovr + x.err * err * 0.8;
-  return [mid - err, mid + err];
-}
-function genMarket() {
-  const e = E_(), c = club(e.job.clubId), t = c.tier;
-  e.market = e.market.filter(x => x.shortlist);
-  const pool = S.clubs.filter(x => x.id !== c.id && x.tier >= Math.max(0, t - 1 - (e.rep > 50 ? 1 : 0)) && x.tier <= Math.min(8, t + 2));
-  for (let i = 0; i < 26; i++) {
-    const oc = pick(pool), r = pick(['P', 'D', 'D', 'C', 'C', 'A', 'A']);
-    const x = mkPlayer(oc.str + gauss() * 4, rint(17, 34), r, t, oc.id);
-    x.mid = ++e.mId; x.ask = Math.round(playerValue(x.ovr, x.eta, oc.tier) * rnd(1, 1.45) / 500) * 500;
-    x.sal = Math.round(salaryFor(t, x.ovr) * rnd(0.9, 1.25) / 100) * 100;
-    e.market.push(x);
-  }
-  for (let i = 0; i < 8; i++) {      // svincolati
-    const r = pick(['P', 'D', 'C', 'A']), x = mkPlayer(c.str - 3 + gauss() * 5, rint(21, 35), r, t, null);
-    x.mid = ++e.mId; x.ask = 0; x.sal = Math.round(salaryFor(t, x.ovr) * rnd(0.8, 1.1) / 100) * 100;
-    e.market.push(x);
-  }
-}
-function scoutPlayer(mid) {
-  const e = E_(), x = e.market.find(m => m.mid === mid); if (!x) return '';
-  if (e.seenWeek === S.week && e.seenCount >= 3) return 'Questa settimana hai già visionato tre giocatori';
-  if (e.seenWeek !== S.week) { e.seenWeek = S.week; e.seenCount = 0; }
-  e.seenCount++; x.seen = true; return '';
-}
-function makeBid(mid, fee, sal, anni) {
-  const e = E_(), x = e.market.find(m => m.mid === mid); if (!x) return 'Giocatore non più disponibile';
-  if (x.clubId != null && !inWindow()) return 'Mercato chiuso: puoi prendere solo svincolati';
-  if (fee > e.cl.budget.tr) return 'Budget per i trasferimenti insufficiente';
-  if (e.offers.some(o => o.mid === mid)) return 'Hai già una trattativa aperta per lui';
-  if (e.cl.roster.length >= 30) return 'Rosa piena (massimo 30 giocatori)';
-  e.offers.push({ mid, fee, sal, anni, ans: nowAbs() + 1 });
-  return '';
-}
-function decideBids() {
-  const e = E_(), now = nowAbs(), c = club(e.job.clubId);
-  e.offers = e.offers.filter(o => {
-    if (o.ans > now) return true;
-    const x = e.market.find(m => m.mid === o.mid); if (!x) return false;
-    const owner = x.clubId != null ? club(x.clubId) : null, nm = `${x.nome} ${x.cognome}`;
-    const tf = 1 + (e.attrs.tra - 10) * 0.012;
-    const clubOk = !owner || o.fee * tf >= x.ask * rnd(0.82, 1.05);
-    const appeal = owner ? (owner.tier - c.tier) : 1;
-    const playerOk = o.sal * tf >= x.sal * rnd(0.85, 1.02) && (appeal >= 0 || R() < 0.35 + appeal * 0.1 + e.attrs.ret * 0.02);
-    if (!clubOk) addMsg('Trattativa — ' + owner.name, 'Offerta rifiutata: ' + nm, `${owner.name} giudica bassa l'offerta di ${eur(o.fee)}. Chiedono circa ${eur(x.ask)}.`);
-    else if (!playerOk) addMsg('Procuratore di ' + nm, 'Il giocatore dice no', `${nm} non è convinto: ${appeal < 0 ? 'non vuole scendere di categoria' : 'chiede un ingaggio più alto (' + eur(x.sal) + ')'}.`);
-    else if (o.fee > e.cl.budget.tr) addMsg('Amministrazione', 'Operazione bloccata', 'Il budget non copre più questa spesa.');
-    else {
-      e.cl.budget.tr -= o.fee;
-      const pl = Object.assign({}, x, { sal: o.sal, anni: o.anni, clubId: c.id, seen: true, fresh: S.week >= END_WEEK || undefined });
-      delete pl.ask; delete pl.mid; delete pl.shortlist;
-      e.cl.roster.push(pl);
-      e.market = e.market.filter(m => m !== x);
-      addMsg('Segreteria — ' + c.name, 'Colpo di mercato: ' + nm, `${nm} (${ROLES[x.ruolo].name.toLowerCase()}, ${x.eta} anni) è un nuovo giocatore di ${c.name}` + (o.fee ? ` per ${eur(o.fee)}` : ' a parametro zero') + `. Ingaggio ${eur(o.sal)} per ${o.anni} ${o.anni > 1 ? 'stagioni' : 'stagione'}.`);
-      e.attrs.tra = clamp(e.attrs.tra + 0.08, 1, 20);
-    }
-    return false;
-  });
-}
-function toggleSale(id) { const x = E_().cl.roster.find(p => p.id === id); if (x) x.sale = !x.sale; }
-function saleOffers() {
-  const e = E_(), c = club(e.job.clubId);
-  e.cl.roster.filter(x => x.sale).forEach(x => {
-    if (R() > 0.22) return;
-    if (S.msgs.some(m => m.type === 'sellofer' && m.state === 'open' && m.offer.pid === x.id)) return;
-    const buyers = S.clubs.filter(b => b.id !== c.id && Math.abs(b.str - x.ovr) < 6);
-    if (!buyers.length) return;
-    const b = pick(buyers), fee = Math.round(playerValue(x.ovr, x.eta, Math.min(b.tier, c.tier)) * rnd(0.65, 1.2) * (1 + (e.attrs.tra - 10) * 0.015) / 1000) * 1000;
-    addMsg('Trattativa — ' + b.name, `Offerta per ${x.nome} ${x.cognome}`, `${b.name} (${TIERS[b.tier].name}) offre ${eur(fee)} per ${x.nome} ${x.cognome}.`,
-      { type: 'sellofer', state: 'open', offer: { pid: x.id, clubId: b.id, fee }, exp: Math.min(52, S.week + 2) });
-  });
-}
-function execAcceptSale(m) {
-  const e = E_(), o = m.offer, x = e.cl && e.cl.roster.find(p => p.id === o.pid);
-  m.state = 'accepted';
-  if (!x) return;
-  if (!inWindow()) { addMsg('Lega', 'Mercato chiuso', 'La cessione non si può depositare a mercato chiuso.'); m.state = 'expired'; return; }
-  e.cl.roster = e.cl.roster.filter(p => p !== x);
-  e.cl.budget.tr += o.fee;
-  addMsg('Segreteria — ' + club(e.job.clubId).name, 'Cessione: ' + x.nome + ' ' + x.cognome, `Venduto a ${club(o.clubId).name} per ${eur(o.fee)}. L'incasso va nel budget per i trasferimenti.`);
-}
-function releasePlayer(id) {
-  const e = E_(), x = e.cl.roster.find(p => p.id === id); if (!x) return '';
-  const cost = Math.round(x.sal * x.anni * 0.5);
-  if (cost > e.cl.budget.tr) return 'Non hai budget per la buonuscita (' + eur(cost) + ')';
-  e.cl.budget.tr -= cost; e.cl.roster = e.cl.roster.filter(p => p !== x);
-  return '';
-}
-function renewPlayer(id) {
-  const e = E_(), x = e.cl.roster.find(p => p.id === id), c = club(e.job.clubId); if (!x) return '';
-  const want = Math.round(salaryFor(c.tier, x.ovr) * rnd(0.95, 1.2) / 100) * 100;
-  x.sal = Math.max(x.sal, want); x.anni += x.eta > 31 ? 1 : 2;
-  return `Rinnovato fino a ${x.anni} stagioni, ingaggio ${eur(x.sal)}`;
-}
+/* ---------- mercato dei giocatori: vedi market.js (V.0.7.0) ---------- */
+function execAcceptSale(m) { m.state = 'expired'; }   // offerte dei salvataggi di prima della V.0.7.0
 function coachCandidates() {
   const e = E_(), t = club(e.job.clubId).tier;
   if (!e.cl.cands || e.cl.candsW !== S.week) { e.cl.cands = Array.from({ length: 5 }, () => npcCoach(clamp(t + rint(-1, 1), 0, 8))); e.cl.candsW = S.week; }
@@ -313,6 +201,11 @@ function hireCoach(i) {
   if (cost > e.cl.budget.tr) return 'Non hai budget per l\'esonero (' + eur(cost) + ')';
   e.cl.budget.tr -= cost;
   addMsg('Segreteria', 'Cambio in panchina', `Esonerato ${e.cl.coach.nome}. Il nuovo allenatore è ${nc.nome}.`);
+  if (DB) {      // anche nell'anagrafe: il vecchio mister resta senza panchina, il nuovo entra con la sua carriera
+    const cid = e.job.clubId, c = club(cid);
+    releaseCoach(coachOfClub(cid, 'S'));
+    const z = dbNewCoach({ level: nc.q, name: nc.nome, cl: cid, job: 'S' }); c.coach = z.name; c.style = z.style; c.mod = z.mod; nc.dbid = z.id;
+  }
   e.cl.coach = nc; e.cl.cands = null;
   if (e.board) e.board.conf = clamp(e.board.conf + 4, 0, 100);
   return '';
@@ -325,7 +218,12 @@ function genVivaio(c, n) {
 function promoteYouth(id) {
   const e = E_(), x = e.cl.vivaio.find(p => p.id === id); if (!x) return '';
   e.cl.vivaio = e.cl.vivaio.filter(p => p !== x);
-  if (e.cl.roster) { x.anni = 3; x.sal = Math.round(x.sal * 0.5 / 100) * 100; e.cl.roster.push(x); return `${x.nome} ${x.cognome} entra in prima squadra`; }
+  if (e.cl.ds) {
+    const n = dbNewPlayer({ ruolo: x.ruolo, ovr: x.ovr, age: x.eta + 0.3, cl: e.job.clubId, nome: x.nome, cognome: x.cognome, ct: 3 });
+    n.w = Math.round(salaryFor(club(e.job.clubId).tier, x.ovr) * 0.5 / 100) * 100; n.pa = Math.max(n.pa, x.pot); MK().kn[n.id] = 100;
+    dbNews(n, -3, e.job.clubId, 'vivaio'); updateClubStrength();
+    return `${x.nome} ${x.cognome} entra in prima squadra (contratto di 3 stagioni)`;
+  }
   e.promoted = (e.promoted || []).concat([{ pot: x.pot, n: x.nome + ' ' + x.cognome }]);
   return `${x.nome} ${x.cognome} è stato proposto al direttore sportivo e aggregato alla prima squadra`;
 }
@@ -355,7 +253,7 @@ function advanceExecWeek() {
   S.week++;
   if (S.week > SEASON_WEEKS) execNewSeason();
   const e = E_(), j = e.job;
-  if (j && e.cl && e.cl.roster) updateClubStrength();
+  if (j && e.cl && e.cl.ds) updateClubStrength();
   let pm = null;
   if (j) { const comp = compOfClub(j.clubId); if (comp.weeks.includes(S.week)) pm = { compId: comp.id, clubId: j.clubId, boost: 0 }; }
   for (const c of S.comps) simRound(c, S.week, pm);
@@ -398,10 +296,7 @@ function execWeekly() {
       c.youth = clamp(c.youth + (inv.str + inv.tec - 60) / 2000 * q + 0.004 * q, 5, 95);
       if (R() < inv.sco / 900 && e.cl.vivaio.length < 10) { e.cl.vivaio.push(...genVivaio(c, 1)); }
     }
-    if (e.cl && e.cl.roster) {
-      if (e.board && wageBill() > e.cl.budget.wg) e.board.conf = clamp(e.board.conf - 0.6, 0, 100);
-      e.cl.roster.forEach(x => { if (x.eta < 24 && x.pot > x.ovr) x.ovr += (x.pot * interp(AGE_CURVE, x.eta + S.week / 52) - x.ovr) * 0.01; });
-    }
+    if (e.cl && e.cl.ds && e.board && wageBill() > e.cl.budget.wg) e.board.conf = clamp(e.board.conf - 0.6, 0, 100);
   }
   const cr = e.course;
   if (cr) execCourseTick();
@@ -414,11 +309,13 @@ function execEvents() {
   e.vac = e.vac.filter(v => v.exp >= nowAbs());
   const target = w >= 36 || w <= 4 ? 16 : 8;
   if (e.vac.length < target) refreshExecVac(Math.min(3, target - e.vac.length));
-  if (e.job && e.cl && e.cl.roster) {
-    decideBids();
-    if (inWindow()) saleOffers();
-    if (w === 44 || w === 19 || (inWindow() && w % 3 === 0)) genMarket();
+  if (dbOn()) {                       // il mondo va avanti: mercato delle altre squadre, esoneri, forza
+    dbMarketWeek();
+    if (w === 25) dbSyncStr();
+    if (w === 14 || w === 26) dbMidSeason();
+    if (e.job && e.cl && e.cl.ds) updateClubStrength();
   }
+  if (e.job && e.cl && e.cl.ds) mkExecWeek();
   if (R() < 0.02 + e.rep / 2500 && (w >= 36 || w <= 4 || !e.job)) {
     const l = e.vac.filter(v => execReq(v.clubId, v.role).ok && (!e.job || execPrestige(v.clubId, v.role) > execPrestige(e.job.clubId, e.job.role) + 2));
     if (l.length) { const v = pick(l); execOffer(v.clubId, v.role, `Ti seguiamo da tempo: ti vogliamo come ${EROLE[v.role].toLowerCase()}.`); e.vac = e.vac.filter(x => x !== v); }
@@ -460,21 +357,13 @@ function execSeasonEnd() {
 function execNewSeason() {
   S.season++; S.week = 1;
   const e = E_();
+  if (dbOn()) dbSyncStr();          // dopo il mercato estivo
   buildSeniorComps();
   S.myRes = [];
   if (e.job) {
     const c = club(e.job.clubId);
     e.ss = { v: 0, n: 0, p: 0 };
-    if (e.cl && e.cl.roster) {
-      const gone = [];
-      e.cl.roster.forEach(x => {
-        x.eta++;
-        const target = x.eta < 27 ? x.pot * interp(AGE_CURVE, x.eta) : x.ovr * interp(AGE_CURVE, x.eta) / interp(AGE_CURVE, x.eta - 1);
-        x.ovr = Math.max(3, x.ovr + (target - x.ovr) * 0.6 + gauss());
-        if (x.fresh) delete x.fresh; else x.anni--; if (x.anni <= 0) gone.push(x);
-      });
-      e.cl.roster = e.cl.roster.filter(x => x.anni > 0);
-      if (gone.length) addMsg('Segreteria — ' + c.name, 'Contratti scaduti', 'Lasciano la squadra a parametro zero: ' + gone.map(x => x.nome + ' ' + x.cognome).join(', ') + '.');
+    if (e.cl && e.cl.ds) {         // crescita, età e contratti li gestisce l'anagrafe (dbSeasonEnd)
       e.cl.budget = { tr: Math.max(e.cl.budget.tr * 0.3, 0) + BUDGET[c.tier][0], wg: Math.max(BUDGET[c.tier][1], Math.round(wageBill() * 1.03 / 1000) * 1000) };
       updateClubStrength();
     }
@@ -553,7 +442,6 @@ function execAcceptSwitch(m) {
 }
 function newExecGame(cfg) {
   newGame(Object.assign({}, cfg, { destino: 'casuale' }));
-  if (typeof DB !== 'undefined') DB = null;
   S.player.status = 'retired';
   S.player.retired = { age: ageNow(), season: seasonLabel(S.season), reason: 'dirigente' };
   S.player.studio = cfg.studio;

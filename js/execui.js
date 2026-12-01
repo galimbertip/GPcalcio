@@ -4,7 +4,7 @@
 const XVIEWS = {}, XBIND = {};
 function execMenu() {
   const j = S.exec.job, r = j ? j.role : null, m = [['home', 'Panoramica'], ['posta', 'Posta'], ['lavoro', 'Lavoro'], ['diploma', 'Diploma DS']];
-  if (r === 'ds' || r === 'dt') m.push(['rosa', 'Rosa'], ['mercato', 'Mercato'], ['staff', 'Staff tecnico']);
+  if (r === 'ds' || r === 'dt') m.push(['rosa', 'Rosa e contratti'], ['mercato', 'Cerca giocatori'], ['trattative', 'Trattative'], ['osservatori', 'Osservatori'], ['staff', 'Staff tecnico']);
   if (r === 'rsg' || r === 'dt') m.push(['vivaio', 'Vivaio']);
   if (r === 'oss') m.push(['osserva', 'Osservazione']);
   return m.concat([['comp', 'Competizione'], ['mondo', 'Campionati'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']]);
@@ -15,7 +15,7 @@ function renderExec() {
   if (!menu.some(([k]) => k === VIEW)) VIEW = 'home';
   $('#top').innerHTML = `${logoHTML()}
     <div class="club">${crest(c)}<div><b>${esc(p.nome)} ${esc(p.cognome)}</b><br><span class="mute" style="font-size:.8rem">${j ? esc(EROLE[j.role]) + ' · ' + esc(c.name) : 'Dirigente senza incarico'}</span></div></div>
-    <div class="date">${fmtDate(curDate())}<br><small>Stagione ${seasonLabel(S.season)} · settimana ${S.week}${inWindow() ? ' · mercato aperto' : ''}</small></div>
+    <div class="date">${fmtDate(curDate())}<br><small>Stagione ${seasonLabel(S.season)} · settimana ${S.week}${mkMine() != null && mkSess(club(mkMine()).tier).open ? ' · mercato aperto' : ''}</small></div>
     <button id="cont">Continua ▶<span class="k">${nextLabel()}</span></button>`;
   $('#side').innerHTML = menu.map(([k, n]) => `<button data-v="${k}" class="${VIEW === k ? 'on' : ''}">${n}${k === 'posta' && unread ? `<span class="badge">${unread}</span>` : ''}</button>`).join('');
   document.querySelectorAll('#side button').forEach(b => b.onclick = () => { VIEW = b.dataset.v; SEL = {}; render(); });
@@ -45,7 +45,7 @@ XVIEWS.home = () => {
      <span>Posizione</span><span>${sortedTable(compOfClub(j.clubId)).findIndex(r => r.id === j.clubId) + 1}°</span>
      <span>Obiettivo</span><span>${esc(e.board.label)}</span>
      ${e.board.exp ? `<span>Fiducia del presidente</span><span>${confBar(e.board.conf)}</span>` : ''}
-     ${e.cl && e.cl.roster ? `<span>Budget trasferimenti</span><span>${eur(Math.round(e.cl.budget.tr))}</span><span>Monte ingaggi</span><span class="${wageBill() > e.cl.budget.wg ? 'bad-t' : ''}">${eur(wageBill())} / ${eur(e.cl.budget.wg)}</span>
+     ${e.cl && e.cl.ds ? `<span>Budget trasferimenti</span><span>${eur(Math.round(e.cl.budget.tr))}</span><span>Monte ingaggi</span><span class="${wageBill() > e.cl.budget.wg ? 'bad-t' : ''}">${eur(wageBill())} / ${eur(e.cl.budget.wg)}</span>
        <span>Allenatore</span><span>${esc(e.cl.coach.nome)} ${starsOf(e.cl.coach.q * 5)}</span><span>Forza squadra</span><span>${starStr(stars(c.str))}</span>` : ''}
      ${j.role === 'rsg' || j.role === 'dt' ? `<span>Settore giovanile</span><span>${starStr(stars(c.youth))}</span>` : ''}
    </div><h3 style="margin-top:12px">Ultimi risultati della prima squadra</h3>${resTable(S.myRes.slice(-5).reverse())}</div>` : ''}
@@ -114,56 +114,170 @@ XVIEWS.diploma = () => {
 };
 XBIND.diploma = () => document.querySelectorAll('[data-en]').forEach(b => b.onclick = () => { const er = execEnroll(b.dataset.en); toast(er || 'Domanda inviata'); saveLocal(); render(); });
 
+/* ---------- mercato del DS (V.0.7.0) ---------- */
+const MK_ORDER = { P: 0, D: 1, C: 2, A: 3 };
+function mkHead() {
+  const e = S.exec, c = club(e.job.clubId), b = e.cl.budget;
+  return `<div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><b>${esc(c.name)}</b> · ${TIERS[c.tier].name}<br><span style="font-size:.85rem">${mkSessTxt(c.tier)}</span></div>
+    <div style="text-align:right;font-size:.85rem">Budget trasferimenti <b>${eur(Math.round(b.tr))}</b><br>Monte ingaggi <b class="${wageBill() > b.wg ? 'bad-t' : ''}">${eur(wageBill())}</b> / ${eur(b.wg)}</div></div></div>`;
+}
+const mkStars = x => { const [lo, hi] = mkEst(x); return hi - lo < 1.2 ? starStr(stars(x.ovr)) : rangeStars(lo, hi); };
+const mkPlLink = x => `<a class="lnk" data-lq="${x.id}">${esc(x.nome)} ${esc(x.cognome)}</a>`;
+const mkClLink = cid => cid >= 0 ? `<a class="lnk" data-lc="${cid}">${esc(club(cid).name)}</a>` : '<i>svincolato</i>';
 XVIEWS.rosa = () => {
-  const e = S.exec, c = club(e.job.clubId), order = { P: 0, D: 1, C: 2, A: 3 };
-  const xi = new Set(bestXI(e.cl.roster).map(x => x.id));
-  const ros = e.cl.roster.slice().sort((a, b) => order[a.ruolo] - order[b.ruolo] || b.ovr - a.ovr);
-  return `<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Rosa · ${esc(c.name)} (${ros.length} giocatori)</h3>
-    <span>Budget ${eur(Math.round(e.cl.budget.tr))} · ingaggi <span class="${wageBill() > e.cl.budget.wg ? 'bad-t' : ''}">${eur(wageBill())}</span> / ${eur(e.cl.budget.wg)}</span></div>
-    <table class="stack" style="margin-top:10px"><tr><th>Ruolo</th><th>Giocatore</th><th class="n">Età</th><th>Valore tecnico</th><th class="n">Ingaggio</th><th class="n">Contratto</th><th class="n">Valore</th><th></th></tr>
-    ${ros.map(x => `<tr><td>${ROLES[x.ruolo].name}</td><td>${esc(x.nome)} ${esc(x.cognome)}${xi.has(x.id) ? ' <span class="pill">titolare</span>' : ''}${x.sale ? ' <span class="pill gold">in vendita</span>' : ''}</td>
-      <td class="n">${x.eta}</td><td>${starStr(stars(x.ovr))}</td><td class="n">${eur(x.sal)}</td><td class="n">${x.anni} ${x.anni > 1 ? 'anni' : 'anno'}</td><td class="n">${eur(playerValue(x.ovr, x.eta, c.tier))}</td>
-      <td class="n"><button data-sale="${x.id}">${x.sale ? 'Togli dal mercato' : 'Vendi'}</button> ${x.anni <= 1 ? `<button data-ren="${x.id}">Rinnova</button>` : ''} <button class="no" data-rel="${x.id}">Svincola</button></td></tr>`).join('')}</table>
-    <p class="mute" style="font-size:.8rem">I giocatori in vendita ricevono offerte durante le finestre di mercato (luglio-agosto e gennaio). Svincolare costa metà degli ingaggi rimanenti. La forza della squadra dipende dagli 11 migliori e dall'allenatore.</p></div>`;
+  const e = S.exec, cid = e.job.clubId, c = club(cid), m = MK();
+  const xi = new Set(dbBestXI(rosterOf(cid)).map(x => x.id));
+  const ros = rosterOf(cid).slice().sort((a, b) => MK_ORDER[a.ruolo] - MK_ORDER[b.ruolo] || b.ovr - a.ovr);
+  const away = Object.values(DB.pl).filter(x => x.ln && x.ln.o === cid);
+  const st = x => { const n = mkOpenFor(x.id); return (xi.has(x.id) ? ' <span class="pill">titolare</span>' : '') + (x.ln ? ` <span class="pill">in prestito dal ${esc(club(x.ln.o).name)}${x.ln.ob ? ', obbligo ' + eur(x.ln.dr) : x.ln.dr ? ', riscatto ' + eur(x.ln.dr) : ''}</span>` : '') +
+    (m.sale[x.id] === 'v' ? ' <span class="pill gold">in vendita</span>' : m.sale[x.id] === 'p' ? ' <span class="pill gold">da prestare</span>' : '') + (n ? ' <span class="pill gold">trattativa</span>' : '') + (x.pre ? ' <span class="pill">ha firmato altrove</span>' : ''); };
+  return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">${mkHead()}
+   <div class="card"><h3>Rosa (${ros.length} giocatori)</h3>
+    <table class="stack"><tr><th>Ruolo</th><th>Giocatore</th><th class="n">Età</th><th>Livello</th><th>Potenziale</th><th class="n">Ingaggio</th><th class="n">Contratto</th><th class="n">Valore</th><th>Mercato</th><th></th></tr>
+    ${ros.map(x => `<tr><td>${ROLES[x.ruolo].name}</td><td>${mkPlLink(x)}${st(x)}</td><td class="n">${plEta(x)}</td><td>${starStr(stars(x.ovr))}</td><td>${rangeStars(...mkEstPot(x))}</td>
+      <td class="n">${eur(plWage(x))}</td><td class="n ${x.ct <= 1 && !x.ln ? 'bad-t' : ''}">${x.ln ? 'prestito' : x.ct + (x.ct > 1 ? ' stagioni' : ' stagione')}</td><td class="n">${eur(mkValue(x))}</td>
+      <td>${x.ln ? '' : `<select data-sl="${x.id}" style="width:auto"><option value="">Non in vendita</option><option value="v" ${m.sale[x.id] === 'v' ? 'selected' : ''}>In vendita</option><option value="p" ${m.sale[x.id] === 'p' ? 'selected' : ''}>Da prestare</option></select>`}</td>
+      <td class="n" style="white-space:nowrap">${x.ln ? '' : `<button data-ren="${x.id}" ${mkOpenFor(x.id) ? 'disabled' : ''}>Rinnova</button> <button class="no" data-resc="${x.id}">Rescindi</button>`}</td></tr>`).join('')}</table>
+    <p class="mute" style="font-size:.8rem">Chi è "in vendita" o "da prestare" riceve offerte durante la sessione di mercato; per i titolari bravi arrivano offerte anche se non sono sul mercato. I contratti in rosso scadono a fine stagione: se non rinnovi, il giocatore se ne va a parametro zero. La rescissione costa una parte degli ingaggi che restano (molto meno, nei dilettanti, nelle liste di svincolo di dicembre e di fine stagione).</p></div>
+   ${away.length ? `<div class="card"><h3>In prestito altrove</h3><table class="stack"><tr><th>Giocatore</th><th>Ruolo</th><th class="n">Età</th><th>Squadra</th><th>Formula</th></tr>${away.map(x => `<tr><td>${mkPlLink(x)}</td><td>${ROLES[x.ruolo].name}</td><td class="n">${plEta(x)}</td><td>${mkClLink(x.cl)}</td><td>${x.ln.ob ? 'obbligo di riscatto ' + eur(x.ln.dr) : x.ln.dr ? 'diritto di riscatto ' + eur(x.ln.dr) : 'prestito secco'}</td></tr>`).join('')}</table></div>` : ''}</div>`;
 };
+async function mkRenewUI(id) {
+  const x = DB.pl[id]; if (!x) return;
+  const er = mkStart(id, 'ren', {}); if (er) { toast(er); return; }
+  saveLocal(); VIEW = 'trattative'; render();
+}
+async function mkRescUI(id) {
+  const x = DB.pl[id]; if (!x) return;
+  const q = mkRescCost(x);
+  const r = await modal('Rescindere il contratto?', `${esc(mkNm(x))} diventa svincolato. Buonuscita: <b>${eur(q.cost)}</b>${q.freeWin ? ' (siamo nelle liste di svincolo dei dilettanti: costa poco)' : ''}.`, [['Annulla'], ['Rescindi', 'no']]);
+  if (r.i === 1) { toast(mkRescind(id) || ''); saveLocal(); render(); }
+}
 XBIND.rosa = () => {
-  document.querySelectorAll('[data-sale]').forEach(b => b.onclick = () => { toggleSale(b.dataset.sale); saveLocal(); render(); });
-  document.querySelectorAll('[data-ren]').forEach(b => b.onclick = () => { toast(renewPlayer(b.dataset.ren)); saveLocal(); render(); });
-  document.querySelectorAll('[data-rel]').forEach(b => b.onclick = async () => {
-    const r = await modal('Svincolare il giocatore?', 'Paghi una buonuscita pari a metà degli ingaggi che restano.', [['Annulla'], ['Svincola', 'no']]);
-    if (r.i === 1) { const er = releasePlayer(b.dataset.rel); toast(er || 'Giocatore svincolato'); saveLocal(); render(); }
-  });
+  document.querySelectorAll('[data-sl]').forEach(b => b.onchange = () => { const v = b.value; if (v) MK().sale[b.dataset.sl] = v; else delete MK().sale[b.dataset.sl]; saveLocal(); render(); });
+  document.querySelectorAll('[data-ren]').forEach(b => b.onclick = () => mkRenewUI(+b.dataset.ren));
+  document.querySelectorAll('[data-resc]').forEach(b => b.onclick = () => mkRescUI(+b.dataset.resc));
 };
 
+// ricerca
+function mkFilt() {
+  const c = club(S.exec.job.clubId);
+  if (!SEL.mkf) SEL.mkf = { r: '', lato: '', amin: 17, amax: 34, tmin: Math.max(0, c.tier - 1), tmax: Math.min(8, c.tier + 1), lmin: Math.round(c.str - 4), pmax: 0, only: '' };
+  return SEL.mkf;
+}
 XVIEWS.mercato = () => {
-  const e = S.exec, f = SEL.mf || 'all';
-  const pend = new Set(e.offers.map(o => o.mid));
-  const list = e.market.filter(x => f === 'all' || (f === 'sv' ? x.clubId == null : x.ruolo === f)).sort((a, b) => b.ovr - a.ovr);
-  return `<div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Mercato ${inWindow() ? '<span class="ok-t">aperto</span>' : '<span class="bad-t">chiuso</span> (solo svincolati)'}</h3>
-     <span class="mute">Budget trasferimenti ${eur(Math.round(e.cl.budget.tr))} · finestre: 1 luglio – 1 settembre e gennaio</span></div>
-     <select id="mf" style="width:auto">${[['all', 'Tutti'], ['P', 'Portieri'], ['D', 'Difensori'], ['C', 'Centrocampisti'], ['A', 'Attaccanti'], ['sv', 'Svincolati']].map(([k, n]) => `<option value="${k}" ${f === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
-   <table class="stack" style="margin-top:10px"><tr><th>Giocatore</th><th>Ruolo</th><th class="n">Età</th><th>Squadra</th><th>Stima del valore</th><th class="n">Richiesta</th><th class="n">Ingaggio chiesto</th><th></th></tr>
-   ${list.map(x => { const [lo, hi] = estimate(x), oc = x.clubId != null ? club(x.clubId) : null;
-     return `<tr><td>${esc(x.nome)} ${esc(x.cognome)}</td><td>${ROLES[x.ruolo].name}</td><td class="n">${x.eta}</td><td>${oc ? esc(oc.name) + '<br><span class="mute" style="font-size:.75rem">' + TIERS[oc.tier].name + '</span>' : '<i>svincolato</i>'}</td>
-      <td>${rangeStars(lo, hi)}${x.seen ? ' <span class="pill">visionato</span>' : ''}</td><td class="n">${x.ask ? eur(x.ask) : '—'}</td><td class="n">${eur(x.sal)}</td>
-      <td class="n">${pend.has(x.mid) ? '<span class="pill gold">trattativa</span>' : `${x.seen ? '' : `<button data-see="${x.mid}">Visiona</button> `}<button class="pri" data-bid="${x.mid}">Offerta</button>`}</td></tr>`; }).join('')}</table>
-   <p class="mute" style="font-size:.8rem">La stima dipende dalla tua capacità di valutare il talento: visionare un giocatore la rende più precisa (massimo tre a settimana). Le risposte arrivano la settimana dopo.</p></div>`;
+  const f = mkFilt(), e = S.exec, m = MK(), sh = new Set(m.short), c = club(e.job.clubId);
+  const res = mkSearch(f), scouting = new Set(m.sc.map(z => z.pid));
+  const opt = (v, cur, n) => `<option value="${v}" ${String(cur) === String(v) ? 'selected' : ''}>${n}</option>`;
+  const tierOpts = cur => TIERS.map((t, i) => opt(i, cur, t.name)).join('');
+  return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">${mkHead()}
+   <div class="card"><h3>Cerca giocatori</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">
+    <label>Ruolo<select data-f="r">${opt('', f.r, 'Tutti')}${Object.entries(ROLES).map(([k, r]) => opt(k, f.r, r.name)).join('')}</select></label>
+    <label>Lato<select data-f="lato">${opt('', f.lato, 'Qualsiasi')}${opt('s', f.lato, 'Sinistra')}${opt('c', f.lato, 'Centro')}${opt('d', f.lato, 'Destra')}</select></label>
+    <label>Età da<input type="number" data-f="amin" value="${f.amin}" min="16" max="40"></label><label>Età fino a<input type="number" data-f="amax" value="${f.amax}" min="16" max="40"></label>
+    <label>Categoria da<select data-f="tmin">${tierOpts(f.tmin)}</select></label><label>Categoria fino a<select data-f="tmax">${tierOpts(f.tmax)}</select></label>
+    <label>Livello minimo (stima)<select data-f="lmin">${[0, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5].map(v => opt(v * 20 - (v ? 5 : 0), f.lmin, v ? '≈ ' + v + ' ★' : 'Qualsiasi')).join('')}${opt(f.lmin, f.lmin, '≈ ' + (stars(f.lmin)) + ' ★ (la tua squadra)')}</select></label>
+    <label>Valore massimo (€)<input type="number" data-f="pmax" value="${f.pmax || ''}" placeholder="nessun limite" step="1000"></label>
+    <label>Mostra<select data-f="only">${opt('', f.only, 'Tutti')}${opt('sv', f.only, 'Solo svincolati')}${opt('sc', f.only, 'Contratto in scadenza')}${opt('sh', f.only, 'Lista obiettivi')}</select></label></div>
+    <p class="mute" style="font-size:.8rem;margin-bottom:0">Livello e potenziale sono stime: quanto sono precise dipende da quanto conosci il giocatore (colonna "Conosci") e dalla tua capacità di valutare il talento. Vederlo giocare (3 a settimana) o mandare un osservatore le rende precise.</p></div>
+   <div class="card"><h3>Risultati (${res.length}${res.length >= 120 ? ', i primi 120' : ''})</h3>
+    <table class="stack"><tr><th>Giocatore</th><th>Ruolo</th><th class="n">Età</th><th>Squadra</th><th>Livello (stima)</th><th>Potenziale</th><th class="n">Contratto</th><th class="n">Valore</th><th class="n">Conosci</th><th></th></tr>
+    ${res.map(({ x, val, age }) => { const cc = x.cl >= 0 ? club(x.cl) : null;
+      return `<tr><td>${sh.has(x.id) ? '★ ' : ''}${mkPlLink(x)}${mkOpenFor(x.id) ? ' <span class="pill gold">trattativa</span>' : ''}</td><td>${ROLES[x.ruolo].name}${x.ruolo !== 'P' ? ' ' + (x.lato || 'c').toUpperCase() : ''}</td><td class="n">${age}</td>
+       <td>${mkClLink(x.cl)}${cc ? '<br><span class="mute" style="font-size:.75rem">' + TIERS[cc.tier].short + ' · ' + RANK_T[plRank(x)] + '</span>' : ''}</td><td>${mkStars(x)}</td><td>${rangeStars(...mkEstPot(x))}</td>
+       <td class="n">${cc ? (x.ln ? 'in prestito' : x.ct + (x.ct > 1 ? ' st.' : ' st.')) : '—'}</td><td class="n">${cc ? eur(val) : '—'}</td><td class="n">${mkKn(x)}%</td>
+       <td class="n" style="white-space:nowrap"><button data-mka="sl" data-id="${x.id}" title="Lista obiettivi">${sh.has(x.id) ? '★' : '☆'}</button> <button data-mka="vis" data-id="${x.id}">Visiona</button> <button data-mka="oss" data-id="${x.id}" ${scouting.has(x.id) ? 'disabled' : ''}>Osservatore</button> <button class="pri" data-mka="bid" data-id="${x.id}">Tratta</button></td></tr>`; }).join('') || '<tr><td colspan="10" class="mute">Nessun giocatore con questi filtri.</td></tr>'}</table></div></div>`;
 };
 XBIND.mercato = () => {
-  $('#mf').onchange = ev => { SEL.mf = ev.target.value; render(); };
-  document.querySelectorAll('[data-see]').forEach(b => b.onclick = () => { const er = scoutPlayer(+b.dataset.see); toast(er || 'Relazione dell\'osservatore ricevuta'); saveLocal(); render(); });
-  document.querySelectorAll('[data-bid]').forEach(b => b.onclick = async () => {
-    const x = S.exec.market.find(m => m.mid === +b.dataset.bid); if (!x) return;
-    const r = await modal(`Offerta per ${esc(x.nome)} ${esc(x.cognome)}`, `
-      <label>Cifra al club (€)</label><input id="oFee" type="number" min="0" step="1000" value="${x.ask}">
-      <label>Ingaggio annuo offerto (€)</label><input id="oSal" type="number" min="0" step="100" value="${x.sal}">
-      <label>Durata del contratto</label><select id="oAnni">${[1, 2, 3, 4, 5].map(n => `<option ${n === 3 ? 'selected' : ''}>${n}</option>`).join('')}</select>`,
-      [['Annulla'], ['Invia offerta', 'pri']], () => ({ fee: +$('#oFee').value, sal: +$('#oSal').value, anni: +$('#oAnni').value }));
-    if (r.i !== 1) return;
-    const er = makeBid(x.mid, r.data.fee, r.data.sal, r.data.anni); toast(er || 'Offerta inviata'); saveLocal(); render();
+  document.querySelectorAll('[data-f]').forEach(el => el.onchange = () => {
+    const f = mkFilt(), k = el.dataset.f, v = el.value;
+    f[k] = ['r', 'only', 'lato'].includes(k) ? v : +v || 0;
+    if (k === 'amin' || k === 'amax') f[k] = clamp(+v || (k === 'amin' ? 16 : 40), 15, 45);
+    render();
   });
 };
-
+// azioni sul mercato: dai risultati, dalle schede giocatore, dalle trattative (anche dentro una finestra)
+async function mkBidUI(id) {
+  const x = DB.pl[id]; if (!x) return;
+  const me = club(mkMine()), pz = x.cl >= 0 && x.ct <= 1 && S.week >= 18 && S.week <= END_WEEK;
+  if (x.cl === -1 || x.cl === mkMine()) { const er = x.cl === -1 ? mkStart(id, 'buy', {}) : mkStart(id, 'ren', {}); toast(er || 'Contatti avviati: trovi la richiesta del procuratore in Trattative'); if (!er) { VIEW = 'trattative'; } saveLocal(); render(); return; }
+  const v = mkValue(x);
+  const r = await modal(`Offerta per ${esc(mkNm(x))}`, `<div class="kv"><span>Squadra</span><span>${esc(club(x.cl).name)} (${TIERS[club(x.cl).tier].name})</span><span>Valore stimato</span><span>${eur(v)}</span><span>Contratto</span><span>ancora ${x.ct} ${x.ct > 1 ? 'stagioni' : 'stagione'}</span>${x.cr ? `<span>Clausola rescissoria</span><span>${eur(x.cr)}</span>` : ''}<span>Budget</span><span>${eur(Math.round(S.exec.cl.budget.tr))}</span></div>
+    <label>Formula</label><select id="mF">${[['def', 'Acquisto a titolo definitivo'], ['pre', 'Prestito secco (fino a fine stagione)'], ['dr', 'Prestito con diritto di riscatto'], ['ob', 'Prestito con obbligo di riscatto']].concat(pz ? [['pz', 'Precontratto a parametro zero (arriva a giugno)']] : []).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select>
+    <label>Cifra alla società adesso (€) — per i prestiti è il costo del prestito</label><input id="mFee" type="number" min="0" step="500" value="${Math.round(v * 0.85 / 500) * 500}">
+    <label>Riscatto a fine prestito (€)</label><input id="mRisc" type="number" min="0" step="500" value="${Math.round(v / 500) * 500}">
+    <label>Percentuale sulla futura rivendita a loro (solo definitivo)</label><select id="mSo">${[0, 10, 15, 20, 30].map(n => `<option value="${n}">${n ? n + '%' : 'nessuna'}</option>`).join('')}</select>
+    <p class="mute" style="font-size:.8rem">La società risponde la settimana dopo: accetta, chiede di più o rifiuta. Con l'accordo tra le società si tratta il contratto con il giocatore. Il riscatto si paga a fine stagione. Una percentuale sulla rivendita abbassa la cifra che chiedono.</p>`,
+    [['Annulla'], ['Invia', 'pri']], () => ({ f: $('#mF').value, fee: +$('#mFee').value || 0, risc: +$('#mRisc').value || 0, so: +$('#mSo').value || 0 }));
+  if (r.i !== 1) return;
+  const d = r.data; if (d.f === 'pre' || d.f === 'pz') d.risc = 0; if (d.f !== 'def') d.so = 0; if (d.f === 'pz') d.fee = 0;
+  const er = mkStart(id, 'buy', d); toast(er || 'Offerta inviata'); saveLocal(); render();
+}
+async function mkContractUI(n) {
+  const x = DB.pl[n.pid], w = n.want, pro = club(n.buyer).tier <= 2;
+  const r = await modal(`Contratto per ${esc(mkNm(x))}`, `<p>Il procuratore chiede <b>${eur(w.w)}</b> l'anno per <b>${w.y}</b> ${w.y > 1 ? 'stagioni' : 'stagione'}${w.comm ? ` (più ${eur(w.comm)} di commissione)` : ''}.</p>
+    <label>Ingaggio annuo (€)</label><input id="cW" type="number" min="0" step="100" value="${Math.round(w.w * 0.93 / 100) * 100}">
+    <label>Durata${n.kind === 'ren' ? ' (dalla prossima stagione)' : ''}</label><select id="cY">${[1, 2, 3, 4, 5].map(k => `<option ${k === w.y ? 'selected' : ''}>${k}</option>`).join('')}</select>
+    <label>Bonus alla firma (€, dal budget trasferimenti)</label><input id="cB" type="number" min="0" step="500" value="0">
+    ${pro ? '<label>Clausola rescissoria (€, 0 = nessuna)</label><input id="cR" type="number" min="0" step="10000" value="0">' : ''}
+    <p class="mute" style="font-size:.8rem">Il bonus alla firma conta come ingaggio spalmato sugli anni. Una clausola bassa piace al giocatore (può liberarsi più facilmente), una molto alta no.</p>`,
+    [['Annulla'], ['Proponi', 'pri']], () => ({ w: +$('#cW').value || 0, y: +$('#cY').value || 1, bf: +$('#cB').value || 0, cr: $('#cR') ? +$('#cR').value || 0 : 0 }));
+  if (r.i !== 1) return;
+  toast(mkAct(n.id, 'con', r.data)); saveLocal(); render();
+}
+async function mkRelUI(n) {
+  if (n.kind === 'sell') {
+    const r = await modal('Controproposta', `<label>Quanto chiedi (€)</label><input id="sF" type="number" min="0" step="500" value="${Math.round(n.fee * 1.25 / 500) * 500}">`, [['Annulla'], ['Invia', 'pri']], () => ({ fee: +$('#sF').value || 0 }));
+    if (r.i === 1) { toast(mkAct(n.id, 'rel', r.data)); saveLocal(); render(); }
+    return;
+  }
+  if (n.st === 'pl') return mkContractUI(n);
+  const r = await modal('Nuova offerta', `<label>Formula</label><select id="mF">${['def', 'pre', 'dr', 'ob'].map(k => `<option value="${k}" ${n.f === k ? 'selected' : ''}>${FORM[k]}</option>`).join('')}</select>
+    <label>Cifra adesso (€)</label><input id="mFee" type="number" min="0" step="500" value="${(n.ask && n.ask.fee) || Math.round(n.fee * 1.15 / 500) * 500}">
+    <label>Riscatto (€)</label><input id="mRisc" type="number" min="0" step="500" value="${(n.ask && n.ask.risc) || n.risc}">
+    <label>Percentuale sulla rivendita</label><select id="mSo">${[0, 10, 15, 20, 30].map(k => `<option value="${k}" ${n.so === k ? 'selected' : ''}>${k ? k + '%' : 'nessuna'}</option>`).join('')}</select>`,
+    [['Annulla'], ['Invia', 'pri']], () => ({ f: $('#mF').value, fee: +$('#mFee').value || 0, risc: +$('#mRisc').value || 0, so: +$('#mSo').value || 0 }));
+  if (r.i !== 1) return;
+  const d = r.data; if (d.f === 'pre') d.risc = 0; if (d.f !== 'def') d.so = 0;
+  toast(mkAct(n.id, 'rel', d)); saveLocal(); render();
+}
+// i pulsanti di una trattativa (in Posta, in Trattative)
+function mkNegBox(n) {
+  if (!n) return '';
+  const x = DB.pl[n.pid], me = n.turn === 'me' && !['ok', 'ko'].includes(n.st);
+  const stTxt = n.st === 'ok' ? '<span class="ok-t">✔ Conclusa</span>' : n.st === 'ko' ? '<span class="bad-t">✖ Saltata</span>' : me ? '<span class="gold">Tocca a te</span>' : '⏳ Aspetti la risposta (la settimana prossima)';
+  const phase = n.kind === 'sell' ? 'Cessione' : n.kind === 'ren' ? 'Rinnovo' : n.st === 'pl' ? 'Contratto con il giocatore' : n.f === 'sv' ? 'Svincolato' : 'Accordo tra le società';
+  let btn = '';
+  if (me) {
+    if (n.kind === 'sell') btn = `<button class="ok" data-mkn="acc" data-n="${n.id}">Accetta${n.fee ? ' ' + eur(n.fee) : ''}</button><button data-mkn="rel" data-n="${n.id}">Chiedi di più</button><button class="no" data-mkn="drop" data-n="${n.id}">Rifiuta</button>`;
+    else if (n.st === 'club') btn = (n.ask ? `<button class="ok" data-mkn="acc" data-n="${n.id}">Accetta la richiesta</button>` : '') + `<button data-mkn="rel" data-n="${n.id}">Rilancia</button><button class="no" data-mkn="drop" data-n="${n.id}">Lascia stare</button>`;
+    else btn = `<button class="ok" data-mkn="acc" data-n="${n.id}">Accetta le richieste</button><button data-mkn="rel" data-n="${n.id}">Fai una proposta</button><button class="no" data-mkn="drop" data-n="${n.id}">Lascia stare</button>`;
+  }
+  return `<div class="card" style="margin-top:14px;background:var(--panel2)"><div class="kv">
+    <span>Giocatore</span><span>${x ? mkPlLink(x) + ` (${mkR(x)}, ${plEta(x)} anni)` : '—'}</span>
+    <span>${n.kind === 'sell' ? 'Acquirente' : 'Società'}</span><span>${n.kind === 'sell' ? mkClLink(n.buyer) : n.seller >= 0 && n.kind !== 'ren' ? mkClLink(n.seller) : n.kind === 'ren' ? 'la tua' : 'svincolato'}</span>
+    <span>Fase</span><span>${phase}</span><span>Formula</span><span>${esc(mkTermsTxt(n))}</span>
+    ${n.ask && n.st === 'club' && n.kind !== 'sell' ? `<span>Loro chiedono</span><span>${esc(mkTermsTxt(Object.assign({}, n, n.ask)))}</span>` : ''}
+    ${n.want && n.st === 'pl' ? `<span>Il giocatore chiede</span><span>${eur(n.want.w)} l'anno · ${n.want.y} ${n.want.y > 1 ? 'stagioni' : 'stagione'}${n.want.comm ? ' · commissione ' + eur(n.want.comm) : ''}</span>` : ''}
+    ${n.offer ? `<span>Tua ultima proposta</span><span>${esc(mkContrTxt(n.offer))}</span>` : ''}
+    <span>Stato</span><span>${stTxt}</span></div>
+    ${btn ? `<div class="row" style="margin-top:10px">${btn}</div>` : ''}
+    <details style="margin-top:8px"><summary class="mute" style="font-size:.8rem">Cronologia</summary><div class="mute" style="font-size:.8rem;white-space:pre-line">${esc(n.log.join('\n'))}</div></details></div>`;
+}
+XVIEWS.trattative = () => {
+  const m = MK(), act = m.neg.filter(n => !['ok', 'ko'].includes(n.st)).sort((a, b) => (b.turn === 'me') - (a.turn === 'me')), done = m.neg.filter(n => ['ok', 'ko'].includes(n.st)).slice(-15).reverse();
+  return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">${mkHead()}
+   <div class="card"><h3>Trattative in corso (${act.length})</h3>${act.length ? act.map(mkNegBox).join('') : '<p class="mute">Nessuna trattativa aperta. Cerca giocatori in "Cerca giocatori" o nella scheda di un giocatore.</p>'}
+    <p class="mute" style="font-size:.8rem">Come funziona: 1) offerta alla società (cartellino o prestito, con o senza riscatto); 2) la società accetta, fa una controproposta o rifiuta (dopo troppe offerte basse chiude la porta); 3) con l'accordo tra le società si tratta l'ingaggio con il procuratore del giocatore. Le risposte arrivano la settimana dopo. Le operazioni non chiuse entro la fine della sessione saltano; svincolati, rinnovi e precontratti no.</p></div>
+   ${done.length ? `<div class="card"><h3>Ultime trattative chiuse</h3><table class="stack"><tr><th>Giocatore</th><th>Tipo</th><th>Esito</th><th>Formula</th></tr>${done.map(n => { const x = DB.pl[n.pid]; return `<tr><td>${x ? mkPlLink(x) : '—'}</td><td>${n.kind === 'sell' ? 'cessione al ' + esc(club(n.buyer).name) : n.kind === 'ren' ? 'rinnovo' : 'acquisto'}</td><td>${n.st === 'ok' ? '<span class="ok-t">fatta</span>' : '<span class="bad-t">saltata</span>'}</td><td>${esc(mkTermsTxt(n))}</td></tr>`; }).join('')}</table></div>` : ''}</div>`;
+};
+XVIEWS.osservatori = () => {
+  const m = MK(), e = S.exec, sh = m.short.map(id => DB.pl[id]).filter(Boolean);
+  return `<div class="grid">
+   <div class="card"><h3>Osservatori (${m.sc.length}/${mkScouts()} impegnati)</h3>${m.sc.length ? `<table class="stack"><tr><th>Giocatore</th><th>Squadra</th><th>Relazione</th></tr>${m.sc.map(z => { const x = DB.pl[z.pid]; return x ? `<tr><td>${mkPlLink(x)}</td><td>${mkClLink(x.cl)}</td><td>tra ${z.due - mkNow()} ${z.due - mkNow() === 1 ? 'settimana' : 'settimane'}</td></tr>` : ''; }).join('')}</table>` : '<p class="mute">Nessun osservatore al lavoro. Mandali dalla ricerca o dalla scheda di un giocatore.</p>'}
+    <p class="mute" style="font-size:.8rem">Quanti osservatori hai dipende dalla categoria della società. Una relazione arriva in 2 settimane (3 se il giocatore è lontano) e ti fa conoscere il giocatore quasi del tutto. In più puoi andare a vedere tu tre giocatori a settimana (${Math.max(0, 3 - (m.seen.w === mkNow() ? m.seen.n : 0))} rimasti).</p></div>
+   <div class="card"><h3>Lista obiettivi (${sh.length})</h3>${sh.length ? `<table class="stack"><tr><th>Giocatore</th><th>Ruolo</th><th class="n">Età</th><th>Squadra</th><th>Livello</th><th class="n">Conosci</th><th></th></tr>${sh.map(x => `<tr><td>${mkPlLink(x)}</td><td>${ROLES[x.ruolo].name}</td><td class="n">${plEta(x)}</td><td>${mkClLink(x.cl)}</td><td>${mkStars(x)}</td><td class="n">${mkKn(x)}%</td><td class="n"><button data-mka="sl" data-id="${x.id}">Togli</button> <button class="pri" data-mka="bid" data-id="${x.id}">Tratta</button></td></tr>`).join('')}</table>` : '<p class="mute">Vuota. Aggiungi giocatori con ☆ dalla ricerca o dalla scheda.</p>'}</div>
+   <div class="card" style="grid-column:1/-1"><h3>Ultime relazioni</h3>${m.rep.length ? m.rep.slice(0, 8).map(r => { const x = DB.pl[r.pid]; return `<div style="margin-bottom:10px"><b>${x ? mkPlLink(x) : '—'}</b><div class="mute" style="white-space:pre-line;font-size:.85rem">${esc(r.t)}</div></div>`; }).join('') : '<p class="mute">Nessuna relazione ancora.</p>'}</div></div>`;
+};
 XVIEWS.staff = () => {
   const e = S.exec, c = club(e.job.clubId), k = e.cl.coach, cands = coachCandidates();
   return `<div class="grid"><div class="card"><h3>Allenatore della prima squadra</h3><div class="kv">
@@ -232,3 +346,27 @@ XVIEWS.carriera = () => {
    <div class="card"><h3>Da allenatore</h3>${ch.length ? `<div class="kv"><span>Stagioni</span><span>${ch.length}</span><span>Patentino più alto</span><span>${esc(bestLic())}</span></div>` : '<p class="mute">—</p>'}</div>
    <div class="card"><h3>Da calciatore</h3>${ph.length ? `<div class="kv"><span>Stagioni</span><span>${ph.length}</span><span>Presenze</span><span>${tot.pres}</span><span>Gol</span><span>${tot.gol}</span></div>` : `<p class="mute">${esc(PASSATO[e.from] ? PASSATO[e.from].n : '—')}</p>`}</div></div>`;
 };
+
+// pulsanti di mercato ovunque (tabelle, schede, Posta): un solo gestore
+document.addEventListener('click', async ev => {
+  const a = ev.target.closest('[data-mka],[data-mkn]');
+  if (!a || typeof S === 'undefined' || !S || S.mode !== 'exec' || mkMine() == null) return;
+  const md = a.closest('.modal'); if (md) md.remove();         // chiude la scheda da cui arriva il clic
+  if (a.dataset.mkn) {
+    const n = mkNeg(+a.dataset.n); if (!n) return;
+    if (a.dataset.mkn === 'rel') return mkRelUI(n);
+    if (a.dataset.mkn === 'acc' && n.st === 'pl' && n.kind !== 'sell') {
+      const r = await modal('Accettare le richieste?', `Firmi ${esc(mkNm(DB.pl[n.pid]))} a ${eur(n.want.w)} l'anno per ${n.want.y} ${n.want.y > 1 ? 'stagioni' : 'stagione'}${n.want.comm ? ', più ' + eur(n.want.comm) + ' di commissione' : ''}${n.fee ? ', e alla società vanno ' + eur(n.fee) : ''}.`, [['Annulla'], ['Firma', 'pri']]);
+      if (r.i !== 1) return;
+    }
+    toast(mkAct(n.id, a.dataset.mkn) || ''); saveLocal(); render(); return;
+  }
+  const id = +a.dataset.id, k = a.dataset.mka;
+  if (k === 'sl') toast(mkToggleShort(id));
+  else if (k === 'vis') toast(mkVisiona(id));
+  else if (k === 'oss') toast(mkSendScout(id));
+  else if (k === 'bid') return mkBidUI(id);
+  else if (k === 'ren') return mkRenewUI(id);
+  else if (k === 'resc') return mkRescUI(id);
+  saveLocal(); render();
+});

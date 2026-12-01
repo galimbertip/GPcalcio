@@ -210,8 +210,29 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
 - **Giocatori cliccabili:** dalla rosa si apre la scheda con attributi, potenziale (giovanili), presenze e gol della stagione e totali con te.
 - **Allenamento: 26 sedute** divise per area (Tecnica, Tattica, Atletica, Recupero) e fino a tre per giorno. Nuove: 1 contro 1, cross e colpo di testa, palle inattive, pressing, transizioni, schemi offensivi, video sull'avversario, rapidità, fondo, palestra, prevenzione infortuni, allenamento portieri, lavoro individuale, amichevole, piscina. Il recupero abbassa il rischio di infortuni.
 
+## V.0.7.0 — calciomercato vero (fatto)
+- **Sessioni reali** (comunicati FIGC e LND 2026/27, ripetute ogni anno):
+  - Serie A: 29 giugno – 1 settembre. Serie B e C: 1 luglio – 1 settembre. Inverno: 2 gennaio – 1 febbraio.
+  - Dilettanti (dalla Serie D in giù): 1 luglio – 30 settembre e 1 – 16 dicembre.
+  - Svincolati tesserabili dal 1 luglio al 31 marzo. Liste di svincolo suppletive LND: 1 – 15 dicembre.
+  - Valgono per tutti: anche le altre squadre comprano solo a mercato aperto. Avvisi in Posta all'apertura e negli ultimi giorni; le operazioni non chiuse entro la scadenza saltano (una settimana di tolleranza per le risposte all'ultimo giorno).
+- **Direttore sportivo e direttore tecnico sull'anagrafe:** la rosa è quella vera, gli stessi giocatori delle schede, con ingaggio, contratto, eventuale prestito e clausola. La forza della squadra viene dai migliori undici più l'allenatore; cambiare allenatore cambia anche quello dell'anagrafe.
+- **Trattative a più passaggi** (le risposte arrivano la settimana dopo; tutto in Posta e nella pagina Trattative, con la cronologia):
+  1. Offerta alla società: acquisto definitivo (anche con percentuale sulla futura rivendita), prestito secco, prestito con diritto o con obbligo di riscatto, precontratto a parametro zero (da gennaio, con chi ha il contratto in scadenza).
+  2. La società accetta, fa una controproposta o rifiuta. Un titolare non si presta; il migliore della squadra costa molto di più; dopo troppe offerte basse la porta si chiude per un po'. Se paghi la clausola rescissoria non possono dire di no.
+  3. Contratto con il procuratore del giocatore: ingaggio, durata, bonus alla firma, clausola rescissoria (professionisti). Il giocatore chiede di più se scende di categoria o se farebbe panchina; può rifiutare di scendere di due categorie; nei professionisti il procuratore vuole la sua commissione.
+- **Cessioni:** ogni giocatore può essere "non in vendita", "in vendita" o "da prestare". Le offerte arrivano nelle sessioni (anche per i titolari bravi non in vendita); si accetta, si chiede di più o si rifiuta, e il giocatore può non voler scendere di categoria. Le percentuali sulla rivendita si pagano davvero.
+- **Contratti:** i rinnovi si trattano con il procuratore; chi non rinnovi se ne va a parametro zero (promemoria a marzo). La rescissione costa una parte degli ingaggi rimasti, molto meno nei dilettanti nelle liste di svincolo. Prestiti: a fine stagione si torna, si riscatta con l'obbligo, e per il diritto di riscatto decidi tu a fine aprile.
+- **Ricerca e osservatori:** filtri per ruolo, lato, età, categoria, livello stimato, valore, svincolati, contratti in scadenza, lista obiettivi. Livello, potenziale e attributi sono stime che dipendono da quanto conosci il giocatore (stesso girone, stessa categoria, visto giocare, relazione dell'osservatore) e dalla tua capacità di valutare. Vai a vedere tre giocatori a settimana; gli osservatori (da 1 a 4 secondo la categoria) consegnano in 2–3 settimane una relazione con punti forti e deboli, contratto, valore e un giudizio rispetto alla tua rosa.
+- **Calciatore:**
+  - Procuratore: tre candidati a stagione (bravura e percentuale), si licenzia quando vuoi. Porta più offerte e ingaggi migliori, prende la sua percentuale sullo stipendio.
+  - Sotto contratto, chi ti vuole deve prima accordarsi con la tua società, e solo a mercato aperto: se dice no lo vieni a sapere. Puoi chiedere la cessione (la società può rifiutare se sei importante, e il mister se la lega al dito) o un prestito per giocare di più.
+  - Prestiti fino a fine stagione, a volte con diritto di riscatto (se giochi bene ti tengono).
+  - Con il contratto in scadenza, da gennaio puoi firmare un precontratto a parametro zero.
+  - Ogni offerta si può trattare due volte: chiedi ingaggio e durata, il club accetta, rilancia, resta fermo o ritira l'offerta.
+- **Valori dei cartellini più realistici tra i dilettanti** (premi e rimborsi, non veri trasferimenti).
+
 ## Roadmap
-- **V.0.7.0 — Calciomercato vero** (in lavorazione): trattative a più passaggi, prestiti e formule, osservatori e ricerca, sessioni FIGC/LND reali, per dirigente e calciatore.
 - **V.0.8.0 — Presidente.** Bilancio, stadio, tifosi, nomine di DS e allenatore. Offerte più probabili dove eri un idolo.
 - **V.0.9.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.
 - **Dati:** completare Eccellenza (Liguria, Trentino-Alto Adige, Abruzzo, Molise, Basilicata, Sicilia A) e Promozione delle regioni mancanti; Prima, Seconda e Terza Categoria regione per regione.

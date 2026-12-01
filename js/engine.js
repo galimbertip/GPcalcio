@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.6.3', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.7.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -837,7 +837,7 @@ function weekly(pm) {
     if (R() < risk) injure();
   }
   // stipendio
-  if (p.contract && p.contract.salary) p.money += p.contract.salary / 52;
+  if (p.contract && p.contract.salary) p.money += p.contract.salary / 52 * (1 - (p.agent && p.agent.c ? p.agent.c / 100 : 0));   // il procuratore prende la sua percentuale
 }
 
 function injure() {
@@ -878,7 +878,8 @@ function youthStrAt(c, age) { return c.youth * interp(AGE_CURVE, age); }
 
 function genOffers(intensity) {
   const p = S.player; if (p.status === 'retired') return;
-  if (p.injury >= 8) intensity *= 0.3;                          // chi è fermo a lungo interessa poco
+  if (p.injury >= 8) intensity *= 0.3;
+  const agq = typeof agentQ === 'function' ? agentQ() : 0; intensity *= 1 + agq / 30;      // un buon procuratore ti propone in giro                          // chi è fermo a lungo interessa poco
   if (openOffers().filter(m => m.type === 'offer').length >= 3) return;
   const o = ovr(), age = ageFloat(), c = myClub();
   const pf = perf(), pfac = clamp(1 + (pf - 6.4) * 1.2, 0.3, 2.5);
@@ -930,11 +931,12 @@ function genOffers(intensity) {
       if (R() < chance) {
         made++;
         const years = age < 24 ? rint(2, 4) : age > 32 ? 1 : rint(1, 3);
-        const sal = Math.round(salaryFor(x.tier, o) * rnd(0.85, 1.15) / 100) * 100;
+        const sal = Math.round(salaryFor(x.tier, o) * rnd(0.85, 1.15) * (1 + agq * 0.004) / 100) * 100;
+        if (typeof pOfferRoute === 'function' && pOfferRoute(x, years, sal)) continue;   // sei sotto contratto: l'offerta passa dalla tua società
         addMsg('Direttore sportivo — ' + x.name, 'Offerta di contratto: ' + x.name,
           `${x.name} (${TIERS[x.tier].name}) ti offre un contratto di ${years} ${years > 1 ? 'anni' : 'anno'}` +
           ` a ${eur(sal)} lordi a stagione${x.tier >= 4 ? ' (rimborso spese da dilettante)' : ''}.`,
-          { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'senior', years, salary: sal }, exp: S.week + 3 });
+          { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'senior', years, salary: sal, k: rnd(0.95, 1.1) }, exp: S.week + 3 });
       }
     }
   }
@@ -948,17 +950,27 @@ function acceptOffer(msgId) {
   if (m.type === 'joboffer') { if (S.mode === 'exec') { if (!S.coach || !S.coach.hist) initCoach(); else S.mode = 'coach'; if (S.exec && S.exec.job) { closeExecSeason('Tornato ad allenare'); S.exec.job = null; S.exec.cl = null; S.exec.board = null; } } coachAcceptOffer(m); return; }
   if (m.type === 'execjob') { execAcceptJob(m); return; }
   if (m.type === 'sellofer') { execAcceptSale(m); return; }
+  if (m.type === 'mkrisc') { const t = mkRiscatto(m, true); if (typeof toast === 'function') toast(t); return; }
   if (m.type === 'execswitch') { execAcceptSwitch(m); return; }
   const o = m.offer, x = club(o.clubId);
   m.state = 'accepted';
   // le altre offerte decadono
   S.msgs.forEach(z => { if (z !== m && z.type === 'offer' && z.state === 'open') z.state = 'expired'; });
-  if (o.kind === 'renew') { p.contract.years += o.years; p.contract.salary = o.salary; addMsg('Società', 'Rinnovo firmato', 'Hai rinnovato con ' + x.name + '.'); return; }
+  if (o.kind === 'renew') { p.contract.years += o.years; p.contract.salary = o.salary; p.pre = null; addMsg('Società', 'Rinnovo firmato', 'Hai rinnovato con ' + x.name + '.'); return; }
+  if (o.pz) { p.pre = { clubId: x.id, years: o.years, salary: o.salary }; addMsg('Segreteria — ' + x.name, 'Precontratto firmato', `Hai firmato con ${x.name}: ci andrai a parametro zero quando scade il tuo contratto, a fine stagione. Fino ad allora resti dove sei.`); return; }
+  if (o.loan) {
+    const own = myClub(), ct = Object.assign({}, p.contract);
+    moveTo(x.id, 'senior', { years: ct.years, salary: ct.salary }); p.contract = ct;
+    p.loan = { o: own.id, u: S.week > END_WEEK ? S.season + 1 : S.season, dr: o.dr || 0 }; p.req = null;
+    addMsg('Segreteria — ' + own.name, 'In prestito al ' + x.name, `Vai in prestito al ${x.name} fino a fine stagione${o.dr ? ' (con diritto di riscatto)' : ''}. Poi torni al ${own.name}.`); return;
+  }
+  if (o.fee) p.req = null;
   if (o.kind === 'youth') moveTo(x.id, 'youth', null);
   else moveTo(x.id, 'senior', { years: o.years, salary: o.salary });
 }
 function declineOffer(msgId) {
   const m = S.msgs.find(x => x.id === msgId); if (!m || m.state !== 'open') return;
+  if (m.type === 'mkrisc') { mkRiscatto(m, false); return; }
   m.state = 'declined';
 }
 function moveTo(cid, status, contract) {
@@ -1004,13 +1016,14 @@ function calendarEvents() {
   if (wk === 20) { genOffers(0.8); checkCallUp(); }
   if (wk >= 21 && wk <= 24 && p.status === 'free') genOffers(1);
   if (p.status === 'free' && inSeason() && wk % 2 === 0) genOffers(1);
-  if (wk === 36 && p.status === 'senior' && p.contract && p.contract.years === 1) renewalDecision();
+  if (wk === 36 && p.status === 'senior' && p.contract && p.contract.years === 1 && !p.pre) renewalDecision();
   if (wk === 37 && p.status === 'youth' && yearsFromBirth() >= 19) firstTeamDecision();
   else if (wk === 37 && p.status === 'youth') youthConfirm();
   if (wk === END_WEEK) seasonEnd();
   if (wk > END_WEEK && wk <= 50) genOffers(wk <= 46 ? 1.2 : 0.6);
   if (p.status === 'free' && S.freeWeeks === 40)
     addMsg('Il tuo procuratore', 'Un anno senza squadra', 'È passato quasi un anno senza contratto. Puoi continuare ad allenarti da solo e sperare in una chiamata, oppure pensare al ritiro (lo trovi nel tuo profilo).');
+  if (typeof pMarketWeek === 'function') pMarketWeek();    // procuratore, prestiti, trattative del tuo contratto
   if (typeof dbOn === 'function' && dbOn()) {
     dbMarketWeek();
     if (wk === 25) dbSyncStr();
@@ -1274,8 +1287,11 @@ function newSeason() {
   if (p.status === 'senior' && p.contract) {
     if (p.contract.fresh) delete p.contract.fresh;   // firmato in estate: vale dalla stagione che inizia ora
     else p.contract.years--;
-    if (p.contract.years <= 0) {
-      const c = myClub();
+    if (p.contract.years <= 0 && p.pre) {              // precontratto: si parte a parametro zero
+      const q = p.pre; p.pre = null; p.loan = null;
+      moveTo(q.clubId, 'senior', { years: q.years, salary: q.salary });
+    } else if (p.contract.years <= 0) {
+      const c = myClub(); p.loan = null;
       addMsg('Il tuo procuratore', 'Sei svincolato', `Il contratto con ${c.name} è scaduto. Ora sei un giocatore libero.`);
       p.status = 'free'; p.clubId = null; p.contract = null; S.freeWeeks = 0;
     }
@@ -1285,6 +1301,7 @@ function newSeason() {
     addMsg('Il tuo procuratore', 'Fuori dal settore giovanile', `Hai concluso il percorso nelle giovanili di ${c.name}. Ora sei svincolato: aspetta le chiamate o allenati per farti notare.`);
     p.status = 'free'; p.clubId = null; p.callUp = false; S.freeWeeks = 0;
   }
+  if (p.loan && p.loan.u < S.season && typeof pLoanEnd === 'function') pLoanEnd();   // fine del prestito: si torna (o ti riscattano)
   applyCut();
   if (typeof dbOn === 'function' && dbOn()) dbSyncStr();     // dopo il mercato estivo
   buildSeniorComps();
@@ -1432,6 +1449,20 @@ function dbAfterLoad() {
   if (typeof dbLoad !== 'function') return;
   DB = dbLoad();
   if (!DB && (S.mode === 'player' || !S.mode) && S.player && S.player.status !== 'retired') { dbInit(); dbSaveNow(); }
+  // carriera da dirigente (V.0.7.0): anche il DS lavora sull'anagrafe
+  if (S.mode === 'exec' && S.exec) {
+    const e = S.exec;
+    if (!DB) { dbInit(); }
+    if (e.cl && e.cl.roster && e.job) {           // la vecchia rosa del DS entra nell'anagrafe al posto di quella generata
+      const cid = e.job.clubId;
+      rosterOf(cid).slice().forEach(x => delete DB.pl[x.id]); DB._idx = null;
+      e.cl.roster.forEach(x => { const n = dbNewPlayer({ ruolo: x.ruolo, ovr: x.ovr, age: (x.eta || 25) + 0.3, cl: cid, nome: x.nome, cognome: x.cognome, ct: Math.max(1, x.anni || 1) }); n.w = x.sal; if (x.pot) n.pa = Math.max(n.pa, x.pot); });
+      delete e.cl.roster; e.cl.ds = true; delete e.market; delete e.offers;
+      S.msgs.forEach(m => { if (m.type === 'sellofer' && m.state === 'open') m.state = 'expired'; });
+      updateClubStrength();
+    }
+    dbSaveNow();
+  }
 }
 function hasLocal() { try { return !!localStorage.getItem(GAME.saveKey); } catch (e) { return false; } }
 
