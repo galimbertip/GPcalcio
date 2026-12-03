@@ -549,6 +549,7 @@ function coachEvents() {
   if (w === END_WEEK) coachSeasonEnd();
   if (w === 36 && co.job && co.job.years === 1) renewalCoach();
   if (w === 38 && co.job) staffSeasonEnd();
+  if (typeof lifeCoachWeek === 'function') lifeCoachWeek();   // conferenze stampa
 }
 function renewalCoach() {
   const co = C_(), j = co.job, c = club(j.clubId);

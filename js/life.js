@@ -1,0 +1,291 @@
+/* GP Calcio — vita di squadra e relazioni (V.0.11.0)
+   - Rapporti uno a uno con i compagni (amico, buon rapporto, freddo, rivale, mentore) e gruppi dello spogliatoio (veterani e giovani, il senatore).
+   - Iniziative proposte da te (pizzata, cena, calcetto, serata Champions, grigliata, gita, compleanno, gruppo WhatsApp, scherzo,
+     allenamento extra, discoteca, visita benefica): chi viene e chi no, costi, rischi, effetti.
+   - Inviti e richieste che arrivano dai compagni, interviste e conferenze stampa con il tono delle risposte, social e giornali locali.
+   - Calendario della squadra oltre le partite: ritiro estivo, tornei estivi e notturni, presentazione ai tifosi, cena di Natale,
+     festa promozione, discorso del capitano.
+   - Da allenatore: conferenze stampa prima e dopo la partita e iniziative per il gruppo (cena, giornata libera, ritiro punitivo...). */
+
+/* ---------- rapporti con i compagni ---------- */
+function relMap() { return S.rel || (S.rel = {}); }
+function relOf(x) { const m = relMap(), k = String(x.id); if (m[k] == null) m[k] = x.amico ? 50 : Math.round(gauss() * 6); return m[k]; }
+function relAdd(x, d) {
+  if (!x) return 0; const m = relMap(), k = String(x.id); const v = clamp(relOf(x) + d, -100, 100); m[k] = Math.round(v);
+  if (v >= 45) x.amico = true; else if (v < 25 && x.amico) x.amico = false;
+  return v;
+}
+function relTag(x) {
+  const v = relOf(x), age = ageNow();
+  if (v >= 35 && x.eta >= age + 7 && age < 26) return ['mentore', '🎓', 'ok-t'];
+  if (v >= 45) return ['amico', '🤝', 'ok-t'];
+  if (v >= 18) return ['buon rapporto', '', 'ok-t'];
+  if (v <= -35) return ['rivale', '⚡', 'bad-t'];
+  if (v <= -12) return ['freddo', '', 'bad-t'];
+  return ['normale', '', 'mute'];
+}
+function mates() { const r = typeof evRoster === 'function' && evRoster(); return r ? r.list.filter(x => !x.gone) : []; }
+function senatore() { const l = mates(); return l.length ? l.slice().sort((a, b) => b.eta - a.eta || b.ovr - a.ovr)[0] : null; }
+function groupRel() {
+  const l = mates(), age = ageNow(), avg = a => a.length ? Math.round(a.reduce((s, x) => s + relOf(x), 0) / a.length) : null;
+  if (S.player.status === 'youth') return null;
+  return { vet: avg(l.filter(x => x.eta >= 29)), gio: avg(l.filter(x => x.eta <= 22)), all: avg(l), age };
+}
+const relWord = v => v == null ? '—' : v >= 30 ? 'ottimo' : v >= 12 ? 'buono' : v > -12 ? 'normale' : v > -30 ? 'freddo' : 'teso';
+
+/* ---------- iniziative proposte da te ---------- */
+const INIZ = [
+  { k: 'pizza', n: 'Pizzata di squadra', d: 'Tutti in pizzeria dopo l\'allenamento.', age: 8, cost: 25, sp: 3, mor: 3, att: 0.75 },
+  { k: 'cena', n: 'Cena di squadra al ristorante', d: 'Serata lunga: fa gruppo, ma se c\'è partita in settimana occhio all\'orario.', age: 16, cost: 45, sp: 4, mor: 4, att: 0.65, late: 0.25 },
+  { k: 'calcetto', n: 'Calcetto o padel tra compagni', d: 'Partitella tra amici nel giorno libero. Un po\' di tecnica, un piccolo rischio di farsi male.', age: 10, cost: 10, sp: 3, mor: 2, att: 0.6, inj: 0.04, attr: { tec: 0.1 } },
+  { k: 'champions', n: 'Serata Champions a casa tua', d: 'Tutti sul divano a vedere la partita (solo nelle settimane di Champions).', age: 15, cost: 30, sp: 3, mor: 3, att: 0.55, when: () => S.cups && S.cups.euro && S.cups.euro.some(e => e.id === 'UCL' && (e.lw.includes(S.week) || (e.ko || []).some(k => k.includes(S.week)))) },
+  { k: 'grigliata', n: 'Grigliata', d: 'In campagna o in giardino, a fine stagione o in estate.', age: 12, cost: 35, sp: 4, mor: 4, att: 0.6, when: () => S.week >= 36 || S.week <= 2 },
+  { k: 'gita', n: 'Giornata al lago o in montagna', d: 'Una giornata intera insieme: possibile solo in sosta o in estate.', age: 12, cost: 60, sp: 5, mor: 5, att: 0.5, when: () => S.week === 17 || S.week === 18 || S.week > END_WEEK },
+  { k: 'compleanno', n: 'Festa per il tuo compleanno', d: 'Solo nel mese del tuo compleanno. Inviti tutta la squadra.', age: 7, cost: 80, sp: 5, mor: 6, att: 0.7, perSeason: 1, when: () => new Date(S.player.nascita).getMonth() === curDate().getMonth() },
+  { k: 'whatsapp', n: 'Crei il gruppo WhatsApp della squadra', d: 'Se non c\'è ancora: una volta per squadra. Diventi il punto di riferimento (e dei vocali alle 2 di notte).', age: 12, cost: 0, sp: 2, mor: 1, att: 0.95, perClub: 1 },
+  { k: 'extra', n: 'Allenamento extra di gruppo nel giorno libero', d: 'Chi vuole crescere viene. Il mister apprezza, le gambe un po\' meno.', age: 13, cost: 0, sp: 2, fid: 2, att: 0.45, cond: -2, attr: { det: 0.15 } },
+  { k: 'scherzo', n: 'Organizzi uno scherzo nello spogliatoio', d: 'Può far ridere tutti… o finire male.', age: 9, cost: 5, sp: 3, mor: 2, att: 0.9, risk: 0.3 },
+  { k: 'disco', n: 'Serata in discoteca', d: 'Si fa tardi. Se ti fotografano a due giorni dalla partita, il mister non sarà contento.', age: 18, cost: 50, sp: 4, mor: 5, att: 0.6, late: 0.5, photo: 0.3 },
+  { k: 'benefica', n: 'Visita in ospedale pediatrico o in una scuola', d: 'Porti la squadra a trovare i bambini. Per capitani e giocatori conosciuti.', age: 17, cost: 0, sp: 2, rep: 3, fid: 2, att: 0.5, req: () => S.player.status === 'senior' && (S.player.captain || S.player.vice || S.player.rep >= 30) }];
+const inizCost = it => ageNow() < 16 ? 0 : it.cost;   // da ragazzino pagano mamma e papà
+function inizState(it) {
+  const p = S.player, c = myClub(), L = S.iniz || (S.iniz = { last: -99, k: {} }), now = S.season * 60 + S.week, age = ageNow();
+  if (!c || p.status === 'free' || p.status === 'retired') return 'Non sei in una squadra';
+  if (age < it.age) return 'Dai ' + it.age + ' anni';
+  if (p.injury > 3 && (it.k === 'calcetto' || it.k === 'extra')) return 'Sei infortunato';
+  if (it.req && !it.req()) return 'Serve essere capitano o conosciuto';
+  if (it.when && !it.when()) return 'Non in questo periodo';
+  if (it.perClub && L.k[it.k + ':' + c.id]) return 'Già fatto in questa squadra';
+  if (it.perSeason && L.k[it.k + ':s' + S.season]) return 'Già fatta quest\'anno';
+  if (now - L.last < 2) return 'Hai appena organizzato qualcosa';
+  if (L.k[it.k] && now - L.k[it.k] < 6) return 'Rifatta da poco: aspetta qualche settimana';
+  if (inizCost(it) && p.money < inizCost(it)) return 'Non hai abbastanza soldi';
+  return '';
+}
+function inizDo(k) {
+  const it = INIZ.find(x => x.k === k); if (!it) return '';
+  const why = inizState(it); if (why) return why;
+  const p = S.player, c = myClub(), L = S.iniz, now = S.season * 60 + S.week, age = ageNow();
+  L.last = now; L.k[k] = now; if (it.perClub) L.k[k + ':' + c.id] = 1; if (it.perSeason) L.k[k + ':s' + S.season] = 1;
+  const l = mates(), sp = p.sp == null ? 50 : p.sp;
+  const went = [], no = [];
+  l.forEach(x => { const pr = clamp(it.att + (sp - 50) / 160 + relOf(x) / 160 + (p.captain ? 0.08 : 0) - (x.eta >= 31 && age < 22 ? 0.1 : 0), 0.05, 0.98); (R() < pr ? went : no).push(x); });
+  const share = l.length ? went.length / l.length : 1;
+  const fx = { money: -inizCost(it), sp: 0, morale: 0 };
+  const lines = [];
+  if (l.length && share < 0.3 && it.att < 0.9) {
+    fx.sp = -1; fx.morale = -3; lines.push(`Sono venuti in pochi (${went.length} su ${l.length}): un mezzo flop.`);
+  } else {
+    fx.sp = Math.max(1, Math.round(it.sp * (0.5 + share * 0.5) * (1.15 - sp / 120))); fx.morale = it.mor || 0;
+    if (it.fid) fx.fid = it.fid; if (it.rep) fx.rep = it.rep; if (it.attr) fx.attr = it.attr; if (it.cond) fx.cond = it.cond;
+    lines.push(`C'erano ${went.length} compagni su ${l.length}.`);
+  }
+  went.forEach(x => relAdd(x, rint(2, 5) * (relOf(x) > 40 ? 0.5 : 1)));
+  // imprevisti
+  const soon = typeof hasMatchIn === 'function' && hasMatchIn(S.week + 1);
+  if (it.late && soon && R() < it.late) { fx.cond = (fx.cond || 0) - 5; fx.fid = (fx.fid || 0) - 3; lines.push('Si è fatto tardi e in settimana c\'è la partita: il mister l\'ha saputo.'); }
+  if (it.photo && R() < it.photo) { fx.fid = (fx.fid || 0) - 5; fx.rep = (fx.rep || 0) - 1; lines.push('Una foto della serata gira sui social: la società vi richiama tutti.'); }
+  if (it.inj && R() < it.inj) { p.injury = Math.max(p.injury || 0, rint(1, 2)); p.injuryName = 'distorsione alla caviglia'; lines.push('Una storta in un contrasto: starai fermo qualche giorno.'); }
+  if (it.risk && R() < it.risk) { const v = went.length ? pick(went) : null; if (v) relAdd(v, -18); fx.sp -= 2; fx.fid = (fx.fid || 0) - 2; lines.push(`Lo scherzo è andato storto${v ? ': ' + mateName(v) + ' non l\'ha presa bene' : ''}.`); }
+  else if (went.length >= 3 && R() < 0.2) { const v = pick(went); relAdd(v, 15); lines.push(`Hai legato molto con ${mateName(v)}.`); }
+  if (went.length && R() < 0.05 && it.k !== 'whatsapp') { const a = pick(went), b = pick(l); if (b !== a) { relAdd(a, -12); lines.push(`${mateName(a)} ha litigato con te per una sciocchezza.`); } }
+  const sen = senatore(); if (sen && went.includes(sen)) { relAdd(sen, 3); fx.sp += 1; lines.push(`È venuto anche ${mateName(sen)}, il senatore dello spogliatoio: conta.`); }
+  else if (sen && l.length > 6) lines.push(`${mateName(sen)}, il senatore, non è venuto.`);
+  const eff = evFx(fx);
+  const txt = lines.join(' ') + (eff.length ? ' (' + eff.join(', ') + ')' : '');
+  addMsg('Spogliatoio', it.n, txt + (went.length ? '\n\nPresenti: ' + went.slice(0, 8).map(mateName).join(', ') + (went.length > 8 ? ' e altri ' + (went.length - 8) : '') + '.' + (no.length && no.length <= 6 ? ' Assenti: ' + no.map(mateName).join(', ') + '.' : '') : ''));
+  (S.inizLog = S.inizLog || []).unshift({ s: S.season, w: S.week, n: it.n, t: lines[0] || '' }); if (S.inizLog.length > 12) S.inizLog.pop();
+  return it.n + ': ' + (lines[0] || 'fatto');
+}
+
+/* ---------- inviti, richieste, media (eventi in Posta) ---------- */
+const relMate = f => { const l = mates().filter(x => !f || f(x)); if (!l.length) return null; l.sort((a, b) => relOf(b) - relOf(a)); return R() < 0.6 ? l[0] : pick(l); };
+const INVITI = [['al suo compleanno', 30, 8], ['a una partita di calcetto', 10, 10], ['a mangiare una pizza', 20, 8], ['alla festa di laurea della sorella', 40, 18], ['a vedere la partita al bar', 15, 15],
+  ['al battesimo del figlio', 60, 22], ['al suo matrimonio', 150, 25], ['a pescare la domenica mattina', 0, 12], ['a una sagra di paese', 20, 12]];
+EVENTS.push(
+  { k: 'invito', once: 12, from: (c, d) => d.name, when: c => c.hasClub && c.age >= 8, t: (c, d) => d.name + ' ti invita ' + d.what,
+    prep: c => { const x = relMate(); if (!x) return null; const l = INVITI.filter(v => c.age >= v[2] && (v[2] < 20 || x.eta >= 24)); const v = pick(l); return { id: x.id, name: mateName(x), what: v[0], cost: v[1] }; },
+    b: (c, d) => `${d.name} ti scrive: "Ci sei? Mi farebbe piacere."`, def: 1,
+    o: [['Ci vado', (c, m) => { relAdd(mateById(m.data.id), rint(8, 14)); return { money: -m.data.cost, sp: 1, morale: 2 }; }, 'Bella giornata: il rapporto si rafforza.'],
+        ['Mi invento una scusa', (c, m) => { relAdd(mateById(m.data.id), -6); return {}; }, 'Ci è rimasto un po\' male.']] },
+  { k: 'aiuto', once: 6, from: (c, d) => d.name, when: c => c.hasClub && c.age >= 13, t: (c, d) => d.name + ' ti chiede una mano',
+    prep: () => { const x = relMate(z => relOf(z) >= 15); if (!x) return null; return { id: x.id, name: mateName(x), why: pick(['gioca poco e sta pensando di smettere', 'ha problemi a casa e non dorme', 'ha litigato con il mister', 'è in crisi dopo un errore decisivo', 'deve scegliere se accettare un lavoro che lo porterebbe lontano']) }; },
+    b: (c, d) => `${d.name} ${d.why}. Ti chiede di parlarne, lontano dallo spogliatoio.`, def: 2,
+    o: [['Ci passo la serata e lo ascolto', (c, m) => { relAdd(mateById(m.data.id), 15); return { sp: 2, morale: -1 }; }, 'Ti ringrazia: ora siete davvero amici.'],
+        ['Gli consiglio di parlarne con il mister', (c, m) => { relAdd(mateById(m.data.id), -4); return { fid: 2 }; }, 'Ci va, ma un po\' deluso: si aspettava di più da te.'],
+        ['Non ho tempo', (c, m) => { relAdd(mateById(m.data.id), -12); return { sp: -1 }; }, 'Non te lo dimenticherà facilmente.']] },
+  { k: 'senatore', once: 3, from: (c, d) => d.name, when: c => c.senior && c.inSeason && c.age >= 18, t: 'Il senatore parla a nome della squadra',
+    prep: () => { const x = senatore(); return x && x.eta >= 28 ? { id: x.id, name: mateName(x), what: pick(['chiedere alla società i premi partita arretrati', 'dire al mister che i carichi di lavoro sono troppi', 'chiedere di spostare l\'allenamento del sabato alla mattina', 'difendere un compagno escluso dal mister']) } : null; },
+    b: (c, d) => `${d.name}, il giocatore più esperto dello spogliatoio, vuole ${d.what}. Cerca l'appoggio dei compagni.`, def: 1,
+    o: [['Mi schiero con lui', (c, m) => { relAdd(mateById(m.data.id), 12); return R() < 0.5 ? { sp: 4, fid: -3, _r: 'La squadra fa fronte comune: il mister incassa, ma prende nota.' } : { sp: 3, fid: 1, _r: 'La richiesta passa: il gruppo ne esce più unito.' }; }, ''],
+        ['Resto neutrale', {}, 'Ognuno per sé.'],
+        ['Mi schiero con il mister', (c, m) => { relAdd(mateById(m.data.id), -15); return { fid: 5, sp: -4 }; }, 'Il mister apprezza; nello spogliatoio qualcuno ti guarda storto.']] },
+  { k: 'mentore', once: 1, from: (c, d) => d.name, when: c => c.hasClub && c.age >= 15 && c.age <= 22 && c.senior, t: 'Un veterano ti prende sotto la sua ala',
+    prep: c => { const x = mates().filter(z => z.eta >= c.age + 9 && z.ruolo === S.player.ruolo).sort((a, b) => b.ovr - a.ovr)[0] || mates().filter(z => z.eta >= c.age + 9)[0]; return x ? { id: x.id, name: mateName(x) } : null; },
+    b: (c, d) => `${d.name} ti ferma dopo l'allenamento: "Hai qualità. Se vuoi, resta dopo con me: ti insegno quello che ho imparato in tanti anni."`, def: 0,
+    o: [['Grazie, ci sto', (c, m) => { relAdd(mateById(m.data.id), 30); return { attr: { dec: 0.3, pos: 0.2, det: 0.2 }, fid: 2, sp: 2 }; }, 'Un mentore vale più di tante sedute.'],
+        ['Faccio da solo', (c, m) => { relAdd(mateById(m.data.id), -8); return {}; }, 'Ci resta male.']] },
+  { k: 'clan', once: 2, from: 'Spogliatoio', when: c => c.senior && c.inSeason && c.age >= 18, t: 'Due gruppi nello spogliatoio',
+    prep: () => { const g = groupRel(); return g && g.vet != null && g.gio != null ? {} : null; },
+    b: () => 'I veterani e i più giovani non si parlano più: a cena due tavoli, in campo musi lunghi. Qualcuno deve fare da ponte.', def: 2,
+    o: [['Faccio da ponte: cena tutti insieme', () => { mates().forEach(x => relAdd(x, 3)); return { sp: 4, money: -40, morale: 2 }; }, 'Non è stato facile, ma il gruppo torna uno.'],
+        ['Sto con i veterani', () => { mates().forEach(x => relAdd(x, x.eta >= 29 ? 8 : -6)); return { fid: 1 }; }, 'I senatori ti considerano dei loro.'],
+        ['Sto con i giovani', () => { mates().forEach(x => relAdd(x, x.eta <= 22 ? 8 : -6)); return {}; }, 'I ragazzi ti vedono come un punto di riferimento.'],
+        ['Non mi immischio', { sp: -1 }, 'Il clima resta pesante.']] },
+  // media
+  { k: 'stampaGol', once: 10, from: 'Ufficio stampa', when: c => c.senior && c.age >= 16 && c.lastGoal && c.tier <= 4, t: 'Intervista dopo il gol',
+    b: c => `Hai segnato e ${c.tier <= 2 ? 'le televisioni' : 'il giornale locale'} ti vuole${c.tier <= 2 ? 'no' : ''} sentire. Che tono usi?`, def: 0,
+    o: [['Calmo: "Il gol è della squadra"', { sp: 2, fid: 1, rep: 1 }, 'Risposta da professionista.'],
+        ['Deciso: "Voglio arrivare in alto"', { rep: 3, fid: -2, morale: 2 }, 'Il titolo ti fa pubblicità; il mister avrebbe preferito meno proclami.'],
+        ['Polemico: "L\'arbitro ci ha negato un rigore enorme"', () => R() < 0.3 ? { rep: 2, money: -Math.max(100, Math.round((S.player.contract ? S.player.contract.salary : 2000) * 0.02)), _r: 'Il giudice sportivo ti multa per le dichiarazioni.' } : { rep: 2, sp: 1, _r: 'I tifosi ti adorano, il designatore un po\' meno.' }, ''],
+        ['Scherzoso: dedica a sorpresa', { sp: 3, morale: 3, rep: 1 }, 'La clip gira sui social: simpatia generale.']] },
+  { k: 'vigilia', once: 6, from: 'Ufficio stampa', when: c => c.senior && c.matchSoon && !c.out && c.age >= 19 && (c.captain || c.rep >= 35) && c.tier <= 3, t: 'Conferenza stampa della vigilia',
+    b: 'Domani c\'è una partita importante: la società ti manda in conferenza stampa con il mister.', def: 0,
+    o: [['Calmo e rispettoso degli avversari', { fid: 2, rep: 1 }, 'Nessuna polemica, tutto tranquillo.'],
+        ['Carico: "Domani la vinciamo"', { morale: 4, sp: 2, hot: 1 }, 'La squadra è carica… forse troppo.'],
+        ['Provocatorio verso gli avversari', () => ({ rep: 2, fid: -3, hot: 1, sp: 1, _r: 'Gli avversari appendono le tue parole nello spogliatoio: sarà una battaglia.' }), ''],
+        ['Scherzoso', { sp: 2, morale: 2 }, 'Sala stampa divertita.']] },
+  { k: 'social', once: 6, from: 'Social', when: c => c.hasClub && c.age >= 14 && c.tier >= 3 && c.playedLast, t: 'Il post dopo la partita',
+    b: 'Dopo la partita il profilo della squadra e il giornale online del paese parlano di te. Cosa pubblichi?', def: 0,
+    o: [['Foto con i compagni: "Avanti così"', { sp: 2, rep: 1 }, 'Like e commenti dei compagni.'],
+        ['Una storia solo su di te', { rep: 2, sp: -2 }, 'Qualche compagno commenta con ironia.'],
+        ['Rispondo ai critici nei commenti', () => R() < 0.5 ? { rep: -2, fid: -3, _r: 'Discussione infinita: la società ti chiede di cancellare.' } : { rep: 2, morale: 2, _r: 'Li hai zittiti con classe.' }, ''],
+        ['Non pubblico niente', {}, 'Meglio parlare in campo.']] },
+  { k: 'discorso', once: 4, from: 'Il tuo istinto', when: c => c.senior && c.captain && c.matchSoon && !c.out && c.inSeason, t: 'Il discorso del capitano',
+    b: 'Prima della partita il mister lascia la parola a te, nello spogliatoio.', def: 0,
+    o: [['Parlo del gruppo e del sacrificio', { sp: 3, morale: 3, fid: 1 }, 'Silenzio, poi un urlo tutti insieme.'],
+        ['Carico a mille', { morale: 4, hot: 1, sp: 2 }, 'Si esce dallo spogliatoio con il sangue agli occhi.'],
+        ['Due parole tattiche', { fid: 2, sp: 1 }, 'Chiaro e concreto.']] },
+  // calendario della squadra (non casuali: li manda lifeWeek)
+  { k: 'ritiro', from: (c, d) => 'Mister ' + c.coach, when: () => false, t: (c, d) => 'Ritiro estivo ' + d.dove,
+    b: (c, d) => `${d.pro ? 'Dieci giorni' : 'Tre giorni'} di ritiro ${d.dove}: doppie sedute, test atletici e serate insieme.${d.pro ? ' Ci sono anche i tifosi in vacanza a vedere gli allenamenti.' : ''} Come lo affronti?`, def: 1,
+    o: [['Do tutto, anche nelle doppie', () => R() < 0.1 ? { cond: 4, fid: 4, _r: 'Hai spinto tanto: un affaticamento ti ferma qualche giorno, ma il mister ha visto.', inj: 1 } : { cond: 6, fid: 5, sp: 2, attr: { sta: 0.2 } }, 'Il mister ti indica come esempio.'],
+        ['Ritmo giusto e serate in gruppo', () => { mates().forEach(x => R() < 0.4 && relAdd(x, 5)); return { cond: 4, sp: 4, fid: 1 }; }, 'Il ritiro fa gruppo.'],
+        ['Me la prendo comoda', { cond: 1, fid: -5, sp: -1 }, 'Il preparatore ti ha segnato sul taccuino.']] },
+  { k: 'notturno', once: 8, from: 'Amici del paese', when: c => c.summer && c.age >= 15 && (c.tier >= 4 || c.youth) && !c.injury, t: 'Torneo notturno',
+    b: 'Gli amici del bar ti vogliono nella squadra del torneo notturno del paese: partite alle 22, premi in denaro, mezzo paese a bordo campo.', def: 1,
+    o: [['Ci sto', () => R() < 0.12 ? { money: 0, rep: 1, _r: 'Un brutto colpo alla caviglia: proprio a ridosso della preparazione. Il mister non è contento.', fid: -4, inj: 2 } : { money: rint(50, 200), rep: 2, morale: 4, _r: 'Gol, applausi e qualche euro: in paese ti conoscono tutti.' }, ''],
+        ['Il mister non vuole: rinuncio', { fid: 2 }, 'Il mister apprezza la serietà.']] },
+  { k: 'natale', from: (c, d) => d.cap || 'I compagni', when: () => false, t: 'Cena di Natale della squadra',
+    b: 'C\'è la cena di Natale con squadra, staff e dirigenti, e qualcuno propone il Babbo Natale segreto.', def: 1,
+    o: [['Vado e partecipo al Babbo Natale segreto', () => { mates().forEach(x => R() < 0.3 && relAdd(x, 4)); return { sp: 4, morale: 4, money: -45 }; }, 'Il tuo regalo è stato il più votato.'],
+        ['Vado', { sp: 3, morale: 3, money: -30 }, 'Bella serata.'],
+        ['Salto, torno dai miei', { sp: -3, morale: 1 }, 'Qualcuno lo ha notato.']] });
+
+/* ---------- appuntamenti della squadra durante l'anno (calciatore) ---------- */
+const RITIRI = ['a Moena', 'a Pinzolo', 'a Folgaria', 'a Castel di Sangro', 'a Bormio', 'a Sestola', 'a Roccaraso', 'a Ponte di Legno', 'a Livigno', 'a Pieve di Cadore', 'a Rovereto', 'a Bressanone'];
+const TORNEI_E = ['Trofeo', 'Memorial', 'Quadrangolare', 'Torneo dell\'Amicizia', 'Coppa della Fiera'];
+function lifeWeek() {
+  const p = S.player, c = myClub(); if (!p || !c || p.status === 'free' || p.status === 'retired') return;
+  const age = ageNow(), sen = p.status === 'senior', w = S.week;
+  const ev = k => EVENTS.find(e => e.k === k);
+  // ritiro estivo (fine luglio)
+  if (w === 48 && (sen || age >= 14) && !(p.injury > 2)) {
+    const pro = c.tier <= 3; spawnEvent(ev('ritiro'), { dove: pro ? pick(RITIRI) : 'al centro sportivo ' + (R() < 0.5 ? 'di ' + c.city : 'in collina'), pro });
+  }
+  // amichevoli e tornei estivi (agosto)
+  if (w === 51 && (sen || age >= 12)) {
+    const ts = shuffle(S.clubs.filter(x => x.id !== c.id && Math.abs(x.tier - c.tier) <= 2 && cityDist(x, c) < 12)).slice(0, 3);
+    if (ts.length) {
+      const nm = pick(TORNEI_E) + ' ' + (R() < 0.5 ? 'Città di ' + c.city : c.city), rs = ts.map(x => { const [a, b] = simMatch(c.str + 1, x.str); return `${c.name} – ${x.name} ${a}-${b}`; });
+      const played = !(p.injury > 0) && R() < clamp(0.45 + p.fid / 120, 0.3, 0.95), v = played ? Math.round(clamp(6.1 + gauss() * 0.6 + (ovr() - c.str) / 15, 4.5, 9) * 2) / 2 : null;
+      if (played) p.fid = clamp(p.fid + (v - 6.2) * 2, 0, 100);
+      addMsg('Segreteria — ' + c.name, 'Amichevoli estive: ' + nm, `Prima dell'inizio della stagione la squadra ha giocato il torneo «${nm}»:\n${rs.join('\n')}\n\n${played ? 'Hai giocato, voto ' + v + (v >= 6.5 ? ': il mister prende nota.' : '.') : 'Non hai giocato.'}`);
+    }
+  }
+  // presentazione ai tifosi (fine agosto)
+  if (w === 52 && sen && c.tier <= 4) addMsg('Società — ' + c.name, 'Presentazione della squadra', `In piazza ${aCity(c.city).replace(/^(a|ad) /, 'a ')} la presentazione ai tifosi: maglie nuove, sciarpate e la foto ufficiale.${p.captain ? ' Da capitano hai preso la parola: applausi.' : ''}`);
+  // cena di Natale
+  if (w === 16 && (sen || age >= 12)) { const cap = mates().find(x => x.cap); spawnEvent(ev('natale'), { cap: cap ? mateName(cap) : null }); }
+  // festa per la promozione o la coppa
+  if (w === 41) {
+    const h = S.hist[S.hist.length - 1];
+    if (h && h.note && /Promossa|Campione|Ripescata/.test(h.note) && h.presPS > 0) { spAdd(4); p.morale = clamp(p.morale + 6, 0, 100); mates().forEach(x => relAdd(x, 3)); addMsg('Spogliatoio', 'Festa!', `${h.note}: carosello per le strade, bagno nella fontana e una notte che non dimenticherete. Lo spogliatoio è più unito che mai.`); }
+  }
+  // i rapporti con il tempo tornano un po' verso la normalità; il rivale per il posto si fa sentire
+  if (w % 4 === 0) { const m = relMap(); mates().forEach(x => { const k = String(x.id); if (m[k] != null && Math.abs(m[k]) > 10) m[k] = Math.round(m[k] * 0.93); }); }
+  if (sen && w % 6 === 3) { const r = mates().filter(x => x.ruolo === p.ruolo && Math.abs(x.ovr - ovrOf(p.attrs, p.ruolo)) < 4); if (r.length) relAdd(pick(r), -2); }
+}
+
+/* ---------- allenatore: conferenze stampa e iniziative per il gruppo ---------- */
+function cBoard(d) { const co = C_(); if (co.board) co.board.conf = clamp(co.board.conf + d, 0, 100); }
+EVENTS.push(
+  { k: 'c_pre', from: 'Ufficio stampa', when: () => false, t: (c, d) => 'Conferenza stampa: vigilia contro ' + d.opp,
+    b: (c, d) => `Domani ${d.opp}${d.big ? ', una delle squadre più forti' : ''}. I giornalisti chiedono come la affronterete.`, def: 0,
+    o: [['Calmo: rispetto per l\'avversario', () => sfx({ intesa: 1, rep: 0.5, _r: 'Nessun titolo, nessun problema.' }), ''],
+        ['Deciso: "Giochiamo per vincere"', () => sfx({ tmor: 4, boost: 0.2, _r: 'La squadra ha letto le tue parole: carica.' }), ''],
+        ['Polemico con la Lega e gli arbitri', () => { if (R() < 0.3) { S.player.money = Math.max(0, S.player.money - 1500); cBoard(-3); return sfx({ tmor: 2, rep: 1, _r: 'Multa del giudice sportivo (1.500 €) e la società non gradisce.' }); } return sfx({ tmor: 3, rep: 1, _r: 'Fai quadrato attorno alla squadra.' }); }, ''],
+        ['Scherzoso, per togliere pressione', () => sfx({ tmor: 3, intesa: 1, _r: 'Sala stampa divertita, squadra serena.' }), '']] },
+  { k: 'c_post', from: 'Ufficio stampa', when: () => false, t: (c, d) => d.win ? 'Conferenza stampa dopo la vittoria' : 'Conferenza stampa dopo la sconfitta',
+    b: (c, d) => d.win ? `Vittoria ${d.score}: i giornalisti ti chiedono se è la svolta.` : `Sconfitta ${d.score}: le domande sono tutte sulla tua panchina.`, def: 0,
+    o: [['Difendo i miei giocatori', (c, m) => sfx({ tmor: m.data.win ? 2 : 5, intesa: 2, _r: 'I giocatori apprezzano.' }), ''],
+        ['Critico la squadra in pubblico', (c, m) => { cBoard(m.data.win ? 0 : 2); return sfx({ tmor: -6, boost: 0.3, _r: 'Messaggio forte: qualcuno si offende, qualcuno si sveglia.' }); }, ''],
+        ['Mi prendo le responsabilità', (c, m) => { cBoard(m.data.win ? 1 : 3); return sfx({ tmor: 2, rep: 1, _r: 'Risposta da allenatore vero: la società apprezza.' }); }, ''],
+        ['Me la prendo con l\'arbitro', (c, m) => { if (R() < 0.35) { S.player.money = Math.max(0, S.player.money - 2000); return sfx({ tmor: 2, _r: 'Il giudice sportivo ti multa: 2.000 €.' }); } return sfx({ tmor: 3, _r: 'Alibi servito: la squadra ci si aggrappa.' }); }, '']] });
+const CINIZ = [
+  { k: 'cena', n: 'Cena di squadra', d: 'Tutti insieme, staff compreso.', fx: { tmor: 6, intesa: 3 }, cost: 300 },
+  { k: 'libero', n: 'Giornata libera', d: 'Un giorno di riposo in più: testa e gambe.', fx: { forma: 5, tmor: 3, intesa: -1 } },
+  { k: 'punitivo', n: 'Ritiro punitivo', d: 'Dopo una sconfitta: tutti in albergo fino alla partita.', fx: { tmor: -5, intesa: 3, boost: 0.3 }, board: 2, req: () => { const r = S.myRes[S.myRes.length - 1]; return r && r.gf < r.ga; }, reqTxt: 'Solo dopo una sconfitta' },
+  { k: 'team', n: 'Team building al lago o in montagna', d: 'Giochi di squadra e una giornata all\'aria aperta. In sosta o in estate.', fx: { intesa: 6, tmor: 4 }, cost: 800, when: () => S.week === 17 || S.week === 18 || S.week > END_WEEK || S.week <= 1 },
+  { k: 'video', n: 'Video motivazionale prima della partita', d: 'I momenti migliori della stagione e i messaggi delle famiglie.', fx: { tmor: 5, boost: 0.2 } },
+  { k: 'benefica', n: 'Visita benefica (ospedale o scuola)', d: 'Fa bene al gruppo e all\'immagine della società.', fx: { tmor: 2, rep: 1.5 }, board: 3 }];
+function cInizState(it) {
+  const co = C_(), j = co && co.job; if (!j || j.role !== 'capo' || !co.team) return 'Solo da primo allenatore';
+  const L = co.iniz || (co.iniz = { last: -99, k: {} }), now = S.season * 60 + S.week;
+  if (it.req && !it.req()) return it.reqTxt || 'Non ora';
+  if (it.when && !it.when()) return 'Non in questo periodo';
+  if (now - L.last < 2) return 'Hai appena fatto un\'iniziativa';
+  if (L.k[it.k] && now - L.k[it.k] < 6) return 'Rifatta da poco';
+  return '';
+}
+function cInizDo(k) {
+  const it = CINIZ.find(x => x.k === k); if (!it) return '';
+  const why = cInizState(it); if (why) return why;
+  const co = C_(), now = S.season * 60 + S.week; co.iniz.last = now; co.iniz.k[k] = now;
+  const lvl = TIERS[club(co.job.clubId).tier].pro ? 1 : 0.3;
+  const r = sfx(Object.assign({}, it.fx));
+  if (it.board) cBoard(it.board);
+  const cost = it.cost ? Math.round(it.cost * (0.5 + lvl)) : 0;
+  addMsg('Spogliatoio', it.n, (it.d + ' ' + r._r).trim() + (cost ? ` La società ha pagato ${eur(cost)}.` : ''));
+  return it.n + ': fatto';
+}
+function lifeCoachWeek() {
+  const co = C_(), j = co && co.job; if (!j || j.role !== 'capo' || !co.team || j.team !== 'S') return;
+  if (S.msgs.some(m => m.type === 'event' && m.state === 'open' && /^c_/.test(m.ev || ''))) return;
+  const ev = k => EVENTS.find(e => e.k === k), comp = jobComp();
+  const lr = S.myRes[S.myRes.length - 1];
+  if (lr && lr.week === S.week && lr.coach && R() < 0.3) { spawnEvent(ev('c_post'), { win: lr.gf > lr.ga, score: lr.gf + '-' + lr.ga }); return; }
+  if (comp && comp.weeks.includes(S.week + 1) && R() < 0.18) {
+    const r = comp.rounds[comp.weeks.indexOf(S.week + 1)], m = r && r.find(x => x.includes(j.clubId));
+    if (m) { const o = m[0] === j.clubId ? m[1] : m[0]; spawnEvent(ev('c_pre'), { opp: club(o).name, big: club(o).str > club(j.clubId).str + 3 }); }
+  }
+}
+
+/* ---------- interfaccia ---------- */
+function spogHTML() {
+  const p = S.player, c = myClub();
+  if (!c || p.status === 'free') return `<div class="card"><p class="mute">Senza squadra non c'è spogliatoio. Le iniziative tornano quando firmi.</p></div>`;
+  const l = mates().slice().sort((a, b) => relOf(b) - relOf(a)), sen = senatore(), g = groupRel();
+  const rows = l.map(x => { const t = relTag(x), v = relOf(x); return `<tr><td>${esc(mateName(x))}${x === sen ? ' <span class="pill">senatore</span>' : ''}</td><td>${ROLES[x.ruolo].name}</td><td class="n">${x.eta}</td><td class="${t[2]}">${t[1]} ${t[0]}</td><td class="n">${v > 0 ? '+' : ''}${v}</td></tr>`; }).join('');
+  const it = INIZ.map(x => { const why = inizState(x); return `<tr><td><b>${esc(x.n)}</b><br><span class="mute" style="font-size:.82rem">${esc(x.d)}${inizCost(x) ? ' · ' + eur(inizCost(x)) : x.cost ? ' · pagano i tuoi' : ''}</span></td><td class="n"><button class="${why ? '' : 'pri'}" data-iz="${x.k}" ${why ? 'disabled title="' + esc(why) + '"' : ''}>${why ? esc(why) : 'Organizza'}</button></td></tr>`; }).join('');
+  const log = (S.inizLog || []).slice(0, 6).map(x => `<tr><td class="mute">${seasonLabel(x.s)} · sett. ${x.w}</td><td>${esc(x.n)}</td><td class="mute">${esc(x.t)}</td></tr>`).join('');
+  return `<div class="grid">
+   <div class="card hl"><h3>Lo spogliatoio</h3><div class="kv">
+     <span>Rapporto con il gruppo</span><span>${confBar(p.sp == null ? 50 : p.sp)}</span>
+     <span>Fiducia del mister</span><span>${confBar(p.fid)}</span>
+     ${sen ? `<span>Senatore</span><span>${esc(mateName(sen))} (${sen.eta} anni) · con te: ${relTag(sen)[0]}</span>` : ''}
+     ${g ? `<span>Con i veterani</span><span>${relWord(g.vet)}</span><span>Con i giovani</span><span>${relWord(g.gio)}</span>` : ''}
+     <span>Ruolo</span><span>${p.captain ? 'capitano' : p.vice ? 'vice capitano' : 'giocatore'}</span></div>
+     <p class="mute" style="margin:10px 0 0;font-size:.85rem">I rapporti crescono con le iniziative, gli inviti accettati, l'aiuto dato. Calano con liti, scherzi finiti male, inviti rifiutati e con chi ti contende il posto.</p></div>
+   <div class="card"><h3>Proponi un'iniziativa</h3><table>${it}</table></div>
+   <div class="card"><h3>Rapporti con i compagni</h3><table><tr><th>Compagno</th><th>Ruolo</th><th class="n">Età</th><th>Rapporto</th><th class="n"></th></tr>${rows || '<tr><td class="mute">—</td></tr>'}</table></div>
+   ${log ? `<div class="card"><h3>Ultime iniziative</h3><table>${log}</table></div>` : ''}</div>`;
+}
+function coachSpogHTML() {
+  const co = S.coach, t = co.team;
+  if (!co.job || co.job.role !== 'capo' || !t) return `<div class="card"><p class="mute">Le iniziative per il gruppo le decide il primo allenatore.</p></div>`;
+  const it = CINIZ.map(x => { const why = cInizState(x); return `<tr><td><b>${esc(x.n)}</b><br><span class="mute" style="font-size:.82rem">${esc(x.d)}</span></td><td class="n"><button class="${why ? '' : 'pri'}" data-ciz="${x.k}" ${why ? 'disabled' : ''}>${why ? esc(why) : 'Fallo'}</button></td></tr>`; }).join('');
+  return `<div class="grid"><div class="card hl"><h3>Il gruppo</h3><div class="kv"><span>Morale</span><span>${confBar(t.morale)}</span><span>Intesa</span><span>${confBar(t.intesa)}</span><span>Forma</span><span>${confBar(t.forma)}</span>${co.board ? `<span>Fiducia della società</span><span>${confBar(co.board.conf)}</span>` : ''}</div>
+    <p class="mute" style="margin:10px 0 0;font-size:.85rem">Prima e dopo le partite arrivano in Posta le conferenze stampa: il tono delle risposte muove morale, intesa e società.</p></div>
+    <div class="card"><h3>Iniziative per la squadra</h3><table>${it}</table></div></div>`;
+}

@@ -22,6 +22,7 @@ function evFx(fx) {
   if (fx.hot) { p.hot = fx.hot; out.push('nervi tesi in vista della partita'); }
   if (fx.offers) { genOffers(fx.offers); out.push('qualche club si informa su di te'); }
   if (fx.captain) { p.captain = true; out.push('sei il capitano'); }
+  if (fx.inj) { p.injury = Math.max(p.injury || 0, fx.inj); p.injuryName = p.injuryName || 'affaticamento muscolare'; out.push('fermo ' + fx.inj + (fx.inj > 1 ? ' settimane' : ' settimana')); }
   if (fx.flag) (S.evFlags = S.evFlags || {})[fx.flag] = S.season;
   return out;
 }

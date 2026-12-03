@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.10.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.11.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -1052,6 +1052,7 @@ function calendarEvents() {
   if (wk === END_WEEK && S.torneo) torneoEnd();
   provinoInvite();
   if (typeof playerEvents === 'function') playerEvents();
+  if (typeof lifeWeek === 'function') lifeWeek();             // vita di squadra: ritiro, tornei estivi, cena di Natale, feste
 }
 /* ---------- tornei di fine stagione e provini (bambini e ragazzi) ---------- */
 const TORNEI = ['Memorial', 'Trofeo', 'Torneo', 'Coppa'];

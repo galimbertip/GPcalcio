@@ -259,7 +259,7 @@ function showClubChoice() {
 }
 
 /* ================= gioco ================= */
-const MENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['gioc', 'Giocatore'], ['allen', 'Allenamento'], ['form', 'Formazione'], ['squadra', 'Squadra'],
+const MENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['gioc', 'Giocatore'], ['allen', 'Allenamento'], ['form', 'Formazione'], ['squadra', 'Squadra'], ['spog', 'Spogliatoio'],
   ['comp', 'Competizione'], ['mondo', 'Campionati'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']];
 
 function bootGame() {
@@ -684,6 +684,9 @@ function rosaCards() {
       ${list.map(x => `<tr class="${x.me ? 'me' : ''}"><td>${x.me ? esc(x.nome + ' ' + x.cognome) : `<a class="lnk" ${r.db ? 'data-lq' : 'data-lp'}="${x.id}">${esc(x.nome + ' ' + x.cognome)}</a>`}${tag(x)}</td><td>${ROLES[x.ruolo].name}</td><td class="n">${x.eta}</td><td>${starStr(stars(x.ovr))}</td></tr>`).join('')}</table></div>`;
   }).join('');
 }
+
+VIEWS.spog = () => spogHTML();
+BIND.spog = () => document.querySelectorAll('[data-iz]').forEach(b => b.onclick = () => { toast(inizDo(b.dataset.iz)); saveLocal(); render(); });
 
 VIEWS.comp = () => {
   const p = S.player, c = myClub();
