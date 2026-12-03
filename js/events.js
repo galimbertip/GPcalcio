@@ -210,7 +210,7 @@ const EVENTS = [
     b: 'Il capitano ha lasciato la squadra e il mister ti chiede di prendere la fascia.', def: 0,
     o: [['Accetto con orgoglio', { morale: 8, sp: 3, attr: { det: 0.3, dec: 0.2 }, rep: 2, captain: true }, 'Da oggi la fascia è tua.'],
         ['Preferisco pensare solo a giocare', { fid: -2 }, 'Il mister rispetta la scelta.']] },
-  { k: 'intervista', from: 'Ufficio stampa', when: c => c.senior && c.inSeason && c.recentLoss, t: 'Intervista dopo la sconfitta',
+  { k: 'intervista', from: 'Ufficio stampa', when: c => c.senior && c.inSeason && c.recentLoss && c.playedLast && !c.out, t: 'Intervista dopo la sconfitta',
     b: 'Un giornalista ti chiede se la squadra è ancora con l\'allenatore.', def: 2,
     o: [['Difendo mister e compagni', { fid: 4, sp: 2, rep: 1 }, 'Risposta da leader.'],
         ['Dico che qualcosa non va', { fid: -9, sp: -3, rep: 2, morale: 2 }, 'Il titolo del giorno dopo è tutto per te. Mister e compagni non hanno gradito.'],
@@ -369,6 +369,12 @@ function playerEvents() {
 }
 
 /* ---------- cartellini e squalifiche ---------- */
+// il quadro disciplinare, così è chiaro cosa hai già scontato e cosa ti resta
+function discTxt(prev) {
+  const p = S.player, sv = p.served && p.served.s === S.season ? p.served : null;
+  return (prev > 0 ? `\nSi aggiunge alla squalifica che stai scontando: in totale salti le prossime ${p.squal} partite.` : sv ? `\nLa squalifica precedente l'hai già scontata (ultima partita saltata: contro ${sv.opp}, settimana ${sv.w}).` : '') +
+    `\nAmmonizioni in stagione: ${p.diff || 0}.`;
+}
 const CARD_P = { P: 0.03, D: 0.22, C: 0.16, A: 0.09 };
 function matchDiscipline(rec, pm) {
   const p = S.player; if (!pm.played || pm.base) return;                 // nell'attività di base niente cartellini né squalifiche
@@ -382,18 +388,18 @@ function matchDiscipline(rec, pm) {
   if (rc) {
     rec.rc = true; s.rossi = (s.rossi || 0) + 1;
     const n = rec.second ? 1 : rint(1, 3);
-    p.squal = (p.squal || 0) + n;
+    const prev = p.squal || 0; p.squal = prev + n;
     rec.voto = Math.max(4.5, (rec.voto || 6) - 1);
     p.fid = clamp(p.fid - 4, 0, 100);
     addMsg('Giudice sportivo', 'Espulso: ' + n + (n > 1 ? ' giornate' : ' giornata') + ' di squalifica',
-      (rec.second ? 'Doppia ammonizione' : 'Rosso diretto') + ` contro ${rec.opp}. Il giudice sportivo ti ha squalificato per ${n} ${n > 1 ? 'giornate' : 'giornata'}.`);
+      (rec.second ? 'Doppia ammonizione' : 'Rosso diretto') + ` contro ${rec.opp}. Il giudice sportivo ti ha squalificato per ${n} ${n > 1 ? 'giornate' : 'giornata'}.` + discTxt(prev));
   } else if (yc) {
     rec.yc = true; s.gialli = (s.gialli || 0) + 1;
     p.diff = (p.diff || 0) + 1;
     const first = youth ? 4 : 5, every = youth ? 3 : 4;
     if (p.diff === first || (p.diff > first && (p.diff - first) % every === 0)) {
-      p.squal = (p.squal || 0) + 1;
-      addMsg('Giudice sportivo', 'Squalificato per somma di ammonizioni', `Con il giallo contro ${rec.opp} sei arrivato a ${p.diff} ammonizioni: salti la prossima partita.`);
+      const prev = p.squal || 0; p.squal = prev + 1;
+      addMsg('Giudice sportivo', 'Squalificato per somma di ammonizioni', `Con il giallo contro ${rec.opp} sei arrivato a ${p.diff} ammonizioni in stagione: salti la prossima partita.` + discTxt(prev));
     } else if (p.diff === first - 1 || (p.diff > first && (p.diff - first) % every === every - 1)) {
       addMsg('Giudice sportivo', 'Sei diffidato', `Ammonizione contro ${rec.opp} (${p.diff} in stagione): al prossimo giallo scatta la squalifica.`);
     }

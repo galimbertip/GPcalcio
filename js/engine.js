@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.8.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.8.1', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -759,7 +759,10 @@ function processPlayerMatch(pm) {
     p.rep = clamp(p.rep + (rec.voto - 6.3) * 0.02 * (pm.senior ? (10 - S.clubs[pm.clubId].tier) / 3 : 0.3), 0, 100);
     p.fid = clamp(p.fid + (rec.voto - 6.2) * 1.5, 0, 100);
     if (typeof matchDiscipline === 'function') matchDiscipline(rec, pm);
-  } else if (pm.why === 'squalificato') p.squal--;
+  } else if (pm.why === 'squalificato' || (pm.why === 'infortunato' && p.squal > 0)) {   // la squalifica si sconta nelle partite della squadra, anche da infortunato
+    p.squal--; p.served = { s: S.season, w: S.week, opp: rec.opp };
+    if (pm.why === 'infortunato') rec.why = 'infortunato (e squalificato)';
+  }
   else if (pm.why === 'fuori per scelta del mister') p.benched--;
   if (!pm.senior || p.status === 'senior') S.ss.team++;
   S.myRes.push(rec);
