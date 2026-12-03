@@ -268,16 +268,36 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
 ## V.0.8.2 — esoneri veri (fatto)
 - Corretto: dopo un esonero la società poteva richiamare lo stesso allenatore appena mandato via (stesso nome e stessi dati). Ora chi è stato esonerato o lasciato andare da un club non può tornarci per almeno una stagione.
 
+## V.0.9.0 — richieste alla società (fatto)
+Come nel "board" di Football Manager (strutture, vivaio, budget, stadio, staff, affiliazioni, contratto), adattato al calcio italiano e a tutte le categorie. Le risposte arrivano la settimana dopo in Posta; dopo ogni richiesta bisogna aspettare prima di riproporla, un no costa un po' di fiducia e chiedere sempre la stessa cosa funziona sempre meno.
+- **Allenatore** (nuova pagina "Richieste alla società"):
+  - Contratto: aumento di stipendio e prolungamento.
+  - Rosa: rinforzi (due giocatori nei reparti più deboli, solo a mercato aperto).
+  - Strutture e vivaio: migliorare le strutture di allenamento (fino a tre livelli: allenamenti più efficaci e meno infortuni, anche per i ragazzi delle giovanili del club), investire nel settore giovanile.
+  - Staff e stadio: un collaboratore in più nello staff; ampliare e rinnovare lo stadio (più spinta in casa, raramente concesso nei dilettanti).
+  - Squadra: ritiro precampionato in montagna (forma, intesa, morale), amichevole o torneo di prestigio.
+  - Società: affiliazione con un club professionistico (o dilettante, se sei tra i professionisti), con un giovane in prestito e un vivaio migliore.
+  - Rapporto con la dirigenza: rivedere l'obiettivo della stagione; messaggio pubblico di fiducia quando le cose vanno male.
+  - Da vice o collaboratore: stipendio, contratto e più responsabilità nello staff.
+  - La disponibilità della società dipende dalla sua fiducia, dai risultati rispetto all'obiettivo, dalla tua reputazione e, per le spese grosse, dalla categoria.
+- **Calciatore** (Giocatore → "Mercato, società e procuratore"), oltre a cessione e prestito:
+  - Prestito in una categoria superiore per mettersi in vetrina: se vai bene (media voto almeno 6,4), al rientro vali di più, la tua reputazione sale e la società ti mette sul mercato per valorizzarti.
+  - Adeguamento del contratto (se guadagni meno di quanto vali e giochi bene) e prolungamento: arrivano come offerte che puoi accettare o trattare.
+  - Colloquio con il mister per giocare di più: può andare bene (più fiducia e morale) o male.
+  - Allenarsi con la prima squadra (dai 16 anni, nelle giovanili). Il numero di maglia preferito.
+- **Maglie:** ogni società ha prima, seconda e terza maglia e due maglie da portiere, con i colori sociali e un disegno (tinta unita, strisce, righine, bande, partita, diagonale, fascia, maniche colorate). La seconda è di solito bianca o del colore secondario, la terza di un colore diverso; le maglie da portiere non si confondono con quelle dei compagni. Si vedono nella scheda della società.
+- **Formazione con le maglie:** nel campo, al posto dei pallini, il retro delle maglie con il numero; sotto, posizione e cognome. In casa la prima maglia, in trasferta la seconda (o la terza, se si confonde con la prima degli avversari); il portiere titolare ha l'1. Il tuo numero è quello che la società ti ha concesso.
+
 ## Roadmap
-- **V.0.9.0 — Vita di squadra e relazioni.** Oggi le relazioni sono soprattutto fiducia del mister e spogliatoio, mosse dagli imprevisti. Una squadra vera vive di molto altro, e le iniziative non devono arrivare solo dai personaggi del gioco: devi poterle proporre tu.
+- **V.0.10.0 — Vita di squadra e relazioni.** Oggi le relazioni sono soprattutto fiducia del mister e spogliatoio, mosse dagli imprevisti. Una squadra vera vive di molto altro, e le iniziative non devono arrivare solo dai personaggi del gioco: devi poterle proporre tu.
   - **Media.** Conferenze stampa e interviste prima e dopo la partita, come in FM, per allenatore, giocatore (quando è protagonista o capitano), DS e presidente. Domande legate a quello che succede davvero (risultato, classifica, mercato, un compagno escluso, il derby, voci di cessione); il tono delle risposte (calmo, deciso, polemico, scherzoso) muove spogliatoio, tifosi, società, avversari e il morale prima della partita. Ogni tanto squalifiche o multe per dichiarazioni sopra le righe. Social e giornali locali per le categorie basse.
   - **Calendario della squadra oltre le partite.** Ritiro estivo (dove, quanto, quanto duro), amichevoli e tornei estivi (Trofeo di paese, quadrangolari, tornei notturni, i tornei estivi dei dilettanti), presentazione ai tifosi, cena di Natale, sosta, ritiri punitivi, giornate con gli sponsor, visite in ospedale o nelle scuole, partite benefiche.
   - **Iniziative proposte da te** (come calciatore, allenatore, capitano, DS, presidente), soprattutto quando il giorno dopo non c'è partita o in sosta: cena di squadra, uscita in pizzeria, giornata al lago o in montagna, partita di calcetto o di paddle, serata a vedere una partita di Champions, grigliata, festa di compleanno, scherzi, gruppo WhatsApp. Ognuna ha costi, partecipanti (chi viene e chi no), rischi (serata lunga prima dell'allenamento, foto sui social, lite) ed effetti su intesa, spogliatoio, morale e rapporti personali.
   - **Rapporti uno a uno** con compagni, mister, staff (preparatore, fisioterapista, magazziniere, team manager), dirigenti, tifosi e giornalisti: amicizia, rivalità, mentore e allievo, clan nello spogliatoio (veterani e giovani, italiani e stranieri), il "senatore" che parla per la squadra. I rapporti fanno nascere situazioni (un compagno in crisi chiede aiuto, l'amico che ti segue in un'altra squadra, il rivale per il posto) e contano per la fascia, per le offerte e, più avanti, per la carriera da allenatore (gli ex compagni diventano colleghi, giocatori, dirigenti).
   - **Vita fuori dal campo:** famiglia, scuola e lavoro nei dilettanti (allenarsi la sera dopo il lavoro), fidanzata/o e figli, trasferimenti che pesano sulla famiglia, sponsor personali e procuratore.
   - **Momenti di squadra:** riunioni tecniche, video, discorso del capitano prima del derby, multe interne (cassa comune), rituali pre-partita, festa per una promozione, i saluti a fine carriera.
-- **V.0.10.0 — Partita in 2D.** Visuale della partita alla Football Manager: campo dall'alto, pallini con numero per i giocatori, movimenti, passaggi, tiri e azioni salienti (o la partita intera a velocità variabile), tabellino e statistiche dal vivo. Da allenatore cambi modulo, mentalità e sostituzioni durante la gara; da calciatore segui le tue azioni e la tua valutazione minuto per minuto.
-- **V.0.11.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.
+- **V.0.11.0 — Partita in 2D.** Visuale della partita alla Football Manager: campo dall'alto, pallini con numero per i giocatori, movimenti, passaggi, tiri e azioni salienti (o la partita intera a velocità variabile), tabellino e statistiche dal vivo. Da allenatore cambi modulo, mentalità e sostituzioni durante la gara; da calciatore segui le tue azioni e la tua valutazione minuto per minuto.
+- **V.0.12.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.
 - **Dati:** completare Eccellenza (Liguria, Trentino-Alto Adige, Abruzzo, Molise, Basilicata, Sicilia A) e Promozione delle regioni mancanti; Prima, Seconda e Terza Categoria regione per regione.
 - Più avanti: anagrafe anche per le squadre allenate, finanze di tutte le società, gironi dilettanti regionali reali.
 

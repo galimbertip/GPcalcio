@@ -548,14 +548,15 @@ function pLoanWeek() {
   const p = S.player, c = myClub(); if (!dbOn() || p.status !== 'senior' || !p.contract || p.loan || !c || !pTied()) return;
   if (!mkSess(c.tier).open) return;
   if (S.msgs.some(m => m.type === 'offer' && m.state === 'open' && m.offer.loan)) return;
-  const ratio = S.ss.team >= 6 ? S.ss.pres / S.ss.team : 0.6, young = ageNow() <= 23;
-  const want = p.req === 'pres' ? 0.35 : young && ratio < 0.35 ? 0.08 : 0;
+  const ratio = S.ss.team >= 6 ? S.ss.pres / S.ss.team : 0.6, young = ageNow() <= 23, up = p.req === 'presUp';
+  const want = p.req === 'pres' || up ? 0.35 : young && ratio < 0.35 ? 0.08 : 0;
   if (R() > want * (1 + agentQ() / 30)) return;
-  const o = ovr(), pool = S.clubs.filter(x => x.id !== c.id && x.tier >= c.tier && x.tier <= c.tier + 2 && x.str <= o + 1 && x.str >= o - 5 && mkSess(x.tier).open);
+  // in categoria superiore (per mettersi in vetrina) o più in basso (per giocare)
+  const o = ovr(), pool = S.clubs.filter(x => x.id !== c.id && (up ? x.tier < c.tier && x.tier >= c.tier - 1 && x.str <= o + 5 && x.str >= o - 2 : x.tier >= c.tier && x.tier <= c.tier + 2 && x.str <= o + 1 && x.str >= o - 5) && mkSess(x.tier).open);
   if (!pool.length) return;
   const x = pick(pool), dr = R() < 0.35;
-  addMsg('Direttore sportivo — ' + c.name, 'Prestito al ' + x.name, `${x.name} (${TIERS[x.tier].name}) ti chiede in prestito fino a fine stagione${dr ? ', con diritto di riscatto' : ''}: lì giocheresti con continuità. Lo stipendio resta quello del tuo contratto. La società è d'accordo, decidi tu.`,
-    { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'senior', loan: 1, dr: dr ? 1 : 0, years: p.contract.years, salary: p.contract.salary }, exp: S.week + 2 });
+  addMsg('Direttore sportivo — ' + c.name, 'Prestito al ' + x.name, `${x.name} (${TIERS[x.tier].name}) ti chiede in prestito fino a fine stagione${dr ? ', con diritto di riscatto' : ''}: ${up ? 'è una categoria sopra la tua, la vetrina che cercavi' : 'lì giocheresti con continuità'}. Lo stipendio resta quello del tuo contratto. La società è d'accordo, decidi tu.`,
+    { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'senior', loan: 1, up: up ? 1 : 0, dr: dr ? 1 : 0, years: p.contract.years, salary: p.contract.salary }, exp: S.week + 2 });
 }
 // a nuova stagione: rientro dal prestito o riscatto
 function pLoanEnd() {
@@ -564,6 +565,11 @@ function pLoanEnd() {
   if (p.status !== 'senior' || !p.contract) return;
   const vm = S.ss && S.ss.voti && S.ss.voti.length ? S.ss.voti.reduce((a, b) => a + b, 0) / S.ss.voti.length : 6;
   const cur = myClub();
+  if (L.up && vm >= 6.4) {        // il prestito in categoria superiore è andato bene: sei in vetrina
+    p.rep = clamp(p.rep + 3, 0, 100);
+    addMsg('Direttore sportivo — ' + club(L.o).name, 'Ti sei messo in vetrina', `Con il ${cur ? cur.name : 'club del prestito'} hai fatto bene in una categoria superiore (media ${vm.toFixed(2)}): ora vali di più e le richieste per te non mancheranno.`);
+    p.req = 'cess';
+  }
   if (L.dr && cur && vm >= 6.4 && R() < 0.7) {
     addMsg('Direttore sportivo — ' + cur.name, 'Ti riscattiamo', `${cur.name} ha esercitato il diritto di riscatto: resti qui a titolo definitivo, con un contratto nuovo di 2 anni.`);
     p.contract = { years: 2, salary: Math.round(Math.max(p.contract.salary, salaryFor(cur.tier, ovr())) / 100) * 100 }; return;

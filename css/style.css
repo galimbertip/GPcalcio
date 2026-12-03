@@ -125,6 +125,10 @@ td.n,th.n{text-align:right}
 .pp i{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 2px;border-radius:50%;background:#f2f2f2;color:#222;font-style:normal;font-weight:800;font-size:.75rem;border:2px solid #0006}
 .pp span{display:block;font-size:.7rem;background:#0009;border-radius:3px;padding:1px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pp.me i{background:var(--gold)}.pp.me span{background:var(--acc)}
+.pp.sh b{display:block;width:40px;margin:0 auto 1px;filter:drop-shadow(0 2px 2px #0009)}.pp.sh b svg{display:block}.pp.sh em{font-style:normal;opacity:.7;font-size:.62rem}
+.pp.me.sh b{filter:drop-shadow(0 0 4px var(--gold)) drop-shadow(0 2px 2px #0009)}
+.pkit{position:absolute;right:6px;bottom:4px;font-size:.68rem;background:#0008;border-radius:3px;padding:1px 5px;color:#ddd}
+.kits{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.kits div{text-align:center;font-size:.7rem;color:var(--mute)}.kits span{display:block;margin-top:2px}
 .benchl{display:flex;flex-wrap:wrap;gap:6px}.pill.meb{background:var(--acc)}
 @media (max-width:760px){
   .week{grid-template-columns:1fr}.day{min-height:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.day .dh{margin:0;min-width:70px}.day .sess{margin:0}

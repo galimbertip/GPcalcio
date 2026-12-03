@@ -357,17 +357,18 @@ function teamWeek() {
     if (k === 'pre' || k === 'ami') fis += 0.4;
   }));
   const off = plan.phase === 'vacanze' || plan.phase === 'sosta';
-  t.forma = clamp(t.forma + fis * 2.4 * (0.6 + a.fis / 25) + rec * 1.2 - (off ? 2 : 4.5) - Math.max(0, load - 9) * 1.5, 30, 100);
-  t.intesa = clamp(t.intesa + tat * 1.4 * (0.6 + a.tat / 25) - (off ? 1 : 2.2), 10, 100);
+  const tm = typeof rqTrainMul === 'function' ? rqTrainMul() : 1, im = typeof rqInjMul === 'function' ? rqInjMul() : 1;   // strutture e staff ottenuti dalla società
+  t.forma = clamp(t.forma + fis * 2.4 * (0.6 + a.fis / 25) * tm + rec * 1.2 - (off ? 2 : 4.5) - Math.max(0, load - 9) * 1.5, 30, 100);
+  t.intesa = clamp(t.intesa + tat * 1.4 * (0.6 + a.tat / 25) * tm - (off ? 1 : 2.2), 10, 100);
   t.morale = clamp(t.morale + (60 - t.morale) * 0.05, 10, 100);
   const youth = co.job.team !== 'S';
   t.roster.forEach(x => {
     if (x.inj > 0) { x.inj--; return; }
     if (youth) {
       const target = x.pot * interp(AGE_CURVE, x.eta + S.week / 52);
-      if (target > x.ovr) x.ovr += (target - x.ovr) * 0.02 * (0.6 + tec * 0.08) * (0.7 + a.gio / 30);
+      if (target > x.ovr) x.ovr += (target - x.ovr) * 0.02 * (0.6 + tec * 0.08) * (0.7 + a.gio / 30) * tm;
     }
-    if (!off && R() < 0.0035 * (0.5 + load / 7) * (t.forma < 50 ? 1.6 : 1) * (rec >= 2 ? 0.75 : 1)) x.inj = rint(1, 6);
+    if (!off && R() < 0.0035 * (0.5 + load / 7) * (t.forma < 50 ? 1.6 : 1) * (rec >= 2 ? 0.75 : 1) * im) x.inj = rint(1, 6);
   });
 }
 function coachWeekPlan(week) {
@@ -471,7 +472,7 @@ function advanceCoachWeek() {
   let pm = null;
   if (j) {
     const comp = jobComp();
-    if (comp && comp.weeks.includes(S.week)) pm = { compId: comp.id, clubId: j.clubId, boost: j.role === 'capo' ? coachTeamStr() - teamStr(comp, j.clubId) : staffBoost() };
+    if (comp && comp.weeks.includes(S.week)) pm = { compId: comp.id, clubId: j.clubId, boost: (j.role === 'capo' ? coachTeamStr() - teamStr(comp, j.clubId) : staffBoost()) + (club(j.clubId).stadB || 0) * 0.3 };
   }
   for (const c of S.comps) simRound(c, S.week, pm);
   if (S.youth) simRound(S.youth, S.week, pm);
@@ -524,6 +525,7 @@ function coachWeekly() {
     if (j.role === 'capo') teamWeek();
     else if (co.team) co.team.roster.forEach(x => { if (x.inj > 0) x.inj--; });
     if (j.role !== 'capo') staffWeek();
+    if (typeof rqCoachWeek === 'function') rqCoachWeek();     // risposte alle richieste alla società
   }
   const age = ageNow();
   if (age > 62 && R() < 0.003) CATTR.forEach(([k]) => co.attrs[k] = clamp(co.attrs[k] - 0.1, 1, 20));

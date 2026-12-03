@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.8.2', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.9.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -776,7 +776,7 @@ function inSeason() { return S.week >= 2 && S.week <= 39; }
 function weekly(pm) {
   const p = S.player, age = ageFloat(), c = myClub();
   const tw = trainingWeek(); S.wfocus = tw.f;
-  const fac = c ? TIERS[c.tier].fac : 0.08;
+  const fac = c ? TIERS[c.tier].fac + (c.facB || 0) * 0.02 : 0.08;
   const volF = clamp(0.72 + 0.06 * tw.n + 0.06 * tw.extraN, 0.6, 1.4);
   const trainQ = (0.55 + fac * 0.75) * volF * tw.im.g;
   const playQ = !inSeason() ? 0.95 : (pm && pm.played ? 1.15 : (p.status === 'free' ? 0.75 : 0.85));
@@ -970,7 +970,7 @@ function acceptOffer(msgId) {
   if (o.loan) {
     const own = myClub(), ct = Object.assign({}, p.contract);
     moveTo(x.id, 'senior', { years: ct.years, salary: ct.salary }); p.contract = ct;
-    p.loan = { o: own.id, u: S.week > END_WEEK ? S.season + 1 : S.season, dr: o.dr || 0 }; p.req = null;
+    p.loan = { o: own.id, u: S.week > END_WEEK ? S.season + 1 : S.season, dr: o.dr || 0, up: o.up || 0 }; p.req = null;
     addMsg('Segreteria — ' + own.name, 'In prestito al ' + x.name, `Vai in prestito al ${x.name} fino a fine stagione${o.dr ? ' (con diritto di riscatto)' : ''}. Poi torni al ${own.name}.`); return;
   }
   if (o.fee) p.req = null;
@@ -1033,6 +1033,7 @@ function calendarEvents() {
   if (p.status === 'free' && S.freeWeeks === 40)
     addMsg('Il tuo procuratore', 'Un anno senza squadra', 'È passato quasi un anno senza contratto. Puoi continuare ad allenarti da solo e sperare in una chiamata, oppure pensare al ritiro (lo trovi nel tuo profilo).');
   if (typeof pMarketWeek === 'function') pMarketWeek();
+  if (typeof rqPlayerWeek === 'function') rqPlayerWeek();    // risposte alle tue richieste alla società
   if (typeof mktMonthly === 'function') mktMonthly();       // riepilogo mensile dei movimenti della società    // procuratore, prestiti, trattative del tuo contratto
   if (typeof dbOn === 'function' && dbOn()) {
     dbMarketWeek();

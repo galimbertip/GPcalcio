@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — interfaccia della carriera da allenatore (V.0.3.0) */
 'use strict';
 
-const CMENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['lavoro', 'Lavoro'], ['patentini', 'Patentini'], ['squadra', 'Squadra'],
+const CMENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['lavoro', 'Lavoro'], ['societa', 'Richieste alla società'], ['patentini', 'Patentini'], ['squadra', 'Squadra'],
   ['allen', 'Allenamento'], ['comp', 'Competizione'], ['mondo', 'Campionati'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']];
 const CVIEWS = {}, CBIND = {};
 
@@ -99,6 +99,27 @@ CBIND.lavoro = () => {
   };
 };
 
+// richieste alla dirigenza (come nel "board" di Football Manager)
+CVIEWS.societa = () => {
+  const co = S.coach, j = co.job;
+  if (!j) return '<div class="card"><p class="mute">Senza squadra non hai una società a cui chiedere nulla.</p></div>';
+  const c = club(j.clubId), l = rqCoachList(), md = rqMood(), q = RQ(co);
+  const st = r => r.st === 'pend' ? '<span class="gold">in attesa di risposta</span>' : r.st === 'wait' ? `<span class="mute">riprova tra ${r.wait} sett.</span>` : r.st === 'no' ? '<span class="mute">non ora</span>' : `<button class="pri" data-rq="${r.k}">Chiedi</button>`;
+  return `<div class="grid">
+   <div class="card"><h3>Richieste ${j.role === 'capo' ? 'alla società' : 'al mister e alla società'}</h3>
+    <p style="margin-top:0">La ${j.role === 'capo' ? 'società' : 'squadra'} oggi è <b class="${md[1]}">${md[0]}</b> nei tuoi confronti (${Math.round(rqConf())}/100). Più va bene la squadra, più è facile ottenere quello che chiedi; un no fa perdere un po' di fiducia, e dopo ogni richiesta bisogna aspettare prima di riproporla.</p>
+    <table class="stack"><tr><th>Richiesta</th><th>Cosa comporta</th><th></th></tr>${l.map(r => `<tr><td><b>${esc(r.n)}</b></td><td class="mute" style="font-size:.85rem">${esc(r.d)}</td><td class="n" style="white-space:nowrap">${st(r)}</td></tr>`).join('')}</table></div>
+   <div class="card"><h3>La società</h3><div class="kv">
+    <span>Strutture</span><span>${starStr(clamp(TIERS[c.tier].fac * 5 + (c.facB || 0) * 0.5, 0.5, 5))}${c.facW ? ' <span class="gold">lavori in corso</span>' : ''}</span>
+    <span>Settore giovanile</span><span>${starStr(stars(c.youth))}</span>
+    <span>Stadio</span><span>${c.stadB ? 'rinnovato' + (c.stadB > 1 ? ' e ampliato' : '') : 'quello di sempre'}${c.stadW ? ' <span class="gold">lavori in corso</span>' : ''}</span>
+    <span>Staff</span><span>${co.team && co.team.staffPlus ? 'con un collaboratore in più' : 'standard'}</span>
+    <span>Affiliazione</span><span>${c.affil != null ? esc(club(c.affil).name) : 'nessuna'}</span>
+    ${j.role === 'capo' && co.board ? `<span>Obiettivo</span><span>${esc(co.board.label)}</span>` : ''}</div>
+    <h3 style="margin-top:14px">Le ultime risposte</h3>${q.log.length ? q.log.slice(0, 10).map(x => `<div style="margin-bottom:6px"><span class="${x.yes ? 'ok-t' : 'bad-t'}">${x.yes ? '✔' : '✖'}</span> <b>${esc((REQS_C.find(r => r.k === x.k) || {}).n || x.k)}</b> <span class="mute" style="font-size:.8rem">· ${seasonLabel(x.s)} sett. ${x.w}</span><br><span class="mute" style="font-size:.85rem">${esc(x.t)}</span></div>`).join('') : '<p class="mute">Nessuna richiesta finora.</p>'}</div></div>`;
+};
+CBIND.societa = () => document.querySelectorAll('[data-rq]').forEach(b => b.onclick = () => { toast(rqCoachAsk(b.dataset.rq)); saveLocal(); render(); });
+
 CVIEWS.patentini = () => {
   const co = S.coach, rp = rankingPoints(), cr = co.course;
   const row = k => {
@@ -142,13 +163,13 @@ CVIEWS.squadra = () => {
   const xi = base ? [] : availableXI(false), inXI = new Set(xi.map(x => x.id));
   const str = teamStr(comp, j.clubId), order = { P: 0, D: 1, C: 2, A: 3 };
   const ros = t.roster.slice().sort((a, b) => order[a.ruolo] - order[b.ruolo] || b.ovr - a.ovr);
-  const lu = { fmt: Object.assign({}, f, { mod: f.n === 11 ? t.mod : f.mod }), starters: (base ? ros.filter(x => !x.inj).slice(0, f.n) : xi).map(x => ({ n: x.cognome, r: x.ruolo })), bench: [] };
+  const lu = { fmt: Object.assign({}, f, { mod: f.n === 11 ? t.mod : f.mod }), starters: (base ? ros.filter(x => !x.inj).slice(0, f.n) : xi).map(x => ({ id: x.id, n: x.cognome, r: x.ruolo })), bench: [] };
   const sel = t.xi ? t.xi.length : 0;
   return `<div class="grid">
    <div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">${esc(teamLabel(j.clubId, j.team))} · ${f.n} contro ${f.n}</h3>
      <span class="mute">${capo ? 'Decidi tu modulo e titolari' : 'Formazione del mister ' + esc(j.npc)}</span></div>
      ${capo && f.n === 11 ? `<select id="mod" style="width:auto">${MODULI.map(m => `<option ${t.mod === m ? 'selected' : ''}>${m}</option>`).join('')}</select>` : ''}</div>
-     ${pitchHTML(lu)}
+     ${pitchHTML(lu, club(j.clubId), (() => { for (let w = S.week; w <= S.week + 8; w++) { const m = matchOfWeek(comp, j.clubId, w); if (m) return kitFor(club(j.clubId), S.clubs[m.opp], m.home); } return 'home'; })())}
      ${capo && !base ? xiWarning(xi, f, t) : ''}
      ${capo && !base ? xiPicker(xi, f, t, str) : ''}
      ${capo && !base ? `<div class="row" style="margin-top:10px"><button id="bAuto">Scelta automatica</button><span class="mute" style="font-size:.82rem">${t.xi ? 'Formazione scelta da te' : 'Ora sceglie lo staff in automatico: cambia un posto per fare la tua'}</span></div>` : ''}

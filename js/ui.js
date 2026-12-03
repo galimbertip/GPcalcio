@@ -61,6 +61,63 @@ function crestSVG(c, big) {
     <g clip-path="url(#${id})">${fill}${iconSvg}${band}${year}<rect width="100" height="100" fill="url(#${id}g)"/></g><path d="${P}" fill="none" stroke="${border}" stroke-width="${big ? 4 : 6}"/></svg>`;
   CREST_CACHE.set(key, svg); return svg;
 }
+/* ---------- maglie (V.0.9.0): prima, seconda e terza per i giocatori, due per il portiere ---------- */
+const KIT_CACHE = new Map();
+function hexRgb(h) { h = (h || '#888').replace('#', ''); if (h.length === 3) h = h.split('').map(x => x + x).join(''); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function colDist(a, b) { const x = hexRgb(a), y = hexRgb(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); }
+function lum(h) { const [r, g, b] = hexRgb(h); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; }
+function farthest(pal, from) { return pal.slice().sort((a, b) => Math.min(...from.map(f => colDist(b, f))) - Math.min(...from.map(f => colDist(a, f))))[0]; }
+function clubKits(c) {
+  if (KIT_CACHE.has(c.id + c.col.join())) return KIT_CACHE.get(c.id + c.col.join());
+  const r = crestRng(crestHash('kit|' + c.name + '|' + (c.founded || 0))), pk = a => a[Math.floor(r() * a.length)];
+  const c1 = c.col[0], c2 = c.col[1], white = '#f4f4f4';
+  const home = { b: c1, s: c2, p: pk(['tinta', 'tinta', 'strisce', 'strisce', 'bande', 'meta', 'diagonale', 'fascia', 'righine', 'maniche']) };
+  const awayB = lum(c1) > 0.75 ? (lum(c2) < 0.75 ? c2 : '#1d2433') : colDist(c2, c1) > 120 && r() < 0.5 ? c2 : white;
+  const away = { b: awayB, s: colDist(awayB, c1) > 90 ? c1 : c2, p: pk(['tinta', 'fascia', 'diagonale', 'maniche', 'righine']) };
+  const third = { b: farthest(['#111318', '#2a2f45', '#f2c230', '#7a1f3d', '#1e7a4c', '#e8692a', '#5b3a8b', '#8fa1b3', '#0e7c86'], [home.b, away.b]), s: pk([c1, c2, white]), p: pk(['tinta', 'fascia', 'bande', 'diagonale']) };
+  if (colDist(third.s, third.b) < 80) third.s = lum(third.b) > 0.5 ? '#111318' : white;
+  const gkPal = ['#1aa34a', '#f2d10f', '#111318', '#e86a1a', '#7d8590', '#3b6fd8', '#d43f8d', '#7ed957', '#6a1fb8'];
+  const g1 = farthest(gkPal, [home.b, away.b, third.b]), g2 = farthest(gkPal.filter(x => x !== g1), [home.b, away.b, g1]);
+  const k = { home, away, third, gk1: { b: g1, s: lum(g1) > 0.5 ? '#111318' : white, p: pk(['tinta', 'maniche', 'fascia']) }, gk2: { b: g2, s: lum(g2) > 0.5 ? '#111318' : white, p: 'tinta' } };
+  KIT_CACHE.set(c.id + c.col.join(), k); return k;
+}
+const KIT_N = { home: 'Prima maglia', away: 'Seconda maglia', third: 'Terza maglia', gk1: 'Portiere (prima)', gk2: 'Portiere (seconda)' };
+let KIT_ID = 0;
+// il retro di una maglia, con il numero
+function kitSVG(k, num, size) {
+  const id = 'kt' + (++KIT_ID), P = 'M20 4L25 2Q30 5 35 2L40 4L57 13L51 27L45 23L45 62L15 62L15 23L9 27L3 13Z';
+  let fill = `<rect width="60" height="64" fill="${k.b}"/>`;
+  if (k.p === 'strisce') fill += [17, 27, 37].map(x => `<rect x="${x}" width="6" height="64" fill="${k.s}"/>`).join('');
+  if (k.p === 'righine') fill += [18, 24, 30, 36, 42].map(x => `<rect x="${x}" width="1.6" height="64" fill="${k.s}" opacity=".8"/>`).join('');
+  if (k.p === 'bande') fill += [24, 38, 52].map(y => `<rect y="${y}" width="60" height="6" fill="${k.s}"/>`).join('');
+  if (k.p === 'meta') fill += `<rect x="30" width="30" height="64" fill="${k.s}"/>`;
+  if (k.p === 'diagonale') fill += `<path d="M0 50L50 0h12L0 62z" fill="${k.s}"/>`;
+  if (k.p === 'fascia') fill += `<rect y="28" width="60" height="9" fill="${k.s}"/>`;
+  if (k.p === 'maniche') fill += `<path d="M0 0h16v64H0zM44 0h16v64H44z" fill="${k.s}"/>`;
+  const nc = lum(k.p === 'meta' ? k.s : k.b) > 0.55 ? '#111' : '#fff', ns = nc === '#fff' ? '#0008' : '#fff8';
+  return `<svg viewBox="0 0 60 64" width="${size || 34}" height="${Math.round((size || 34) * 64 / 60)}" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="${id}"><path d="${P}"/></clipPath></defs>
+    <g clip-path="url(#${id})">${fill}<rect x="9" y="22" width="6" height="40" fill="#0002"/><rect x="45" y="22" width="6" height="40" fill="#0002"/></g>
+    <path d="M25 2Q30 6 35 2" fill="none" stroke="${k.s}" stroke-width="2"/><path d="${P}" fill="none" stroke="#000a" stroke-width="1.6"/>
+    ${num != null ? `<text x="30" y="47" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="${num > 9 ? 21 : 24}" fill="${nc}" stroke="${ns}" stroke-width=".8">${num}</text>` : ''}</svg>`;
+}
+// quale maglia: in casa la prima, fuori la seconda (la terza se si confonde con quella degli avversari)
+function kitFor(c, opp, home) {
+  const k = clubKits(c); if (home || !opp) return 'home';
+  const oh = clubKits(opp).home.b; return colDist(k.away.b, oh) < 90 ? (colDist(k.home.b, oh) > 140 ? 'home' : 'third') : 'away';
+}
+// numeri di maglia: il portiere 1, poi numeri da difensore, centrocampista, attaccante (il tuo, se te l'hanno dato)
+function shirtNumbers(list) {
+  const pref = { P: [1, 12, 22, 33], D: [2, 3, 4, 5, 6, 13, 15, 23, 26, 28], C: [8, 10, 14, 16, 17, 18, 21, 24, 25, 30], A: [7, 9, 11, 19, 20, 27, 29, 32, 99] };
+  const used = new Set(), out = {};
+  const mine = list.find(q => q.me); if (mine && S.player) { const n = S.player.maglia || null; if (n) { out[mine.id || 'me'] = n; used.add(n); } }
+  list.forEach(q => { const key = q.id || q.n; if (out[key]) return; const h = crestHash(String(key)); const cand = pref[q.r] || pref.C; let n;
+    n = (q.r === 'P' ? cand : cand.map((x, i) => cand[(i + h % cand.length) % cand.length])).find(x => !used.has(x)) || [...Array(99).keys()].map(i => i + 1).find(x => !used.has(x)); used.add(n); out[key] = n; });
+  return out;
+}
+function kitsCard(c) {
+  const k = clubKits(c);
+  return `<div class="kits">${['home', 'away', 'third', 'gk1', 'gk2'].map(x => `<div title="${KIT_N[x]}">${kitSVG(k[x], x.startsWith('gk') ? 1 : 10, 40)}<span>${KIT_N[x].replace('Portiere ', 'Port. ')}</span></div>`).join('')}</div>`;
+}
 function crest(c, big) {
   if (!c) return `<span class="crest${big ? ' big' : ''}" style="background:#333;color:#999">—</span>`;
   return `<span class="crest2${big ? ' big' : ''}" title="${esc(c.name)}">${crestSVG(c, big)}</span>`;
@@ -325,7 +382,7 @@ function offerBox(m) {
   const c = club(m.offer.clubId), o = m.offer, er = o.kind === 'renew' ? null : expectedRole(c.id, o.kind === 'youth' ? 'youth' : 'senior');
   return `<div class="card" style="margin-top:14px;background:var(--panel2)"><div class="row">${crest(c, true)}<div><b><a class="lnk" data-lc="${c.id}">${esc(c.name)}</a></b><br>
     <span class="mute">${TIERS[c.tier].name}${TIERS[c.tier].gironi > 1 ? ' · girone ' + GIRONI[c.girone] : ''} · ${esc(c.city)}</span></div></div>
-    <div class="kv" style="margin-top:10px"><span>Strutture</span><span>${starStr(TIERS[c.tier].fac * 5)}</span>
+    <div class="kv" style="margin-top:10px"><span>Strutture</span><span>${starStr(clamp(TIERS[c.tier].fac * 5 + (c.facB || 0) * 0.5, 0.5, 5))}</span>
     <span>Livello squadra</span><span>${starStr(stars(o.kind === 'youth' ? c.youth : c.str))}</span>
     ${er ? `<span>Ruolo previsto</span><span class="${er.k >= 2 ? 'ok-t' : er.k < 0 ? 'bad-t' : ''}">${er.t}</span>` : ''}
     ${o.kind === 'youth' ? `<span>Squadra</span><span>${esc((catNext(c) || { name: '' }).name)} · ${esc(ylvlName(c, catNext(c)))}</span>` : ''}
@@ -372,12 +429,19 @@ VIEWS.gioc = () => {
       return `<div class="attr"><span>${n}</span><span>${dd} <b class="${aCls(v)}">${t}</b></span></div>`;
     }).join('')}</div>`).join('')}</div></div></div>`;
 };
+// le richieste del calciatore alla società e al mister
+function pReqHTML() {
+  if (typeof rqPlayerList !== 'function' || !myClub()) return '';
+  const l = rqPlayerList().filter(r => r.st !== 'no');
+  if (!l.length) return '';
+  return `<h3 style="margin-top:12px">Richieste alla società</h3><table class="stack">${l.map(r => `<tr><td><b>${esc(r.n)}</b><br><span class="mute" style="font-size:.8rem">${esc(r.d)}</span></td><td class="n" style="white-space:nowrap">${r.st === 'pend' ? '<span class="gold">in attesa</span>' : r.st === 'wait' ? `<span class="mute">tra ${r.wait} sett.</span>` : `<button data-prq="${r.k}">Chiedi</button>`}</td></tr>`).join('')}</table>`;
+}
 // mercato del calciatore: procuratore, richieste alla società, sessioni
 function pMarketCard() {
-  const p = S.player; if (!['senior', 'free'].includes(p.status) && !(p.status === 'youth' && ageNow() >= 16)) return '';
+  const p = S.player; if (!['senior', 'free'].includes(p.status) && !(p.status === 'youth' && ageNow() >= 14)) return '';
   const a = agentOf(), c = myClub(), rk = p.status === 'senior' && dbOn() ? pRank() : null;
-  const reqT = { cess: '<span class="gold">sei sul mercato</span>', cessNo: '<span class="bad-t">cessione rifiutata dalla società</span>', pres: '<span class="gold">la società ti cerca un prestito</span>' }[p.req] || 'nessuna';
-  return `<div class="card"><h3>Mercato e procuratore</h3><div class="kv">
+  const reqT = { cess: '<span class="gold">sei sul mercato</span>', cessNo: '<span class="bad-t">cessione rifiutata dalla società</span>', pres: '<span class="gold">la società ti cerca un prestito</span>', presUp: '<span class="gold">la società ti cerca un prestito in categoria superiore</span>' }[p.req] || 'nessuna';
+  return `<div class="card"><h3>Mercato, società e procuratore</h3><div class="kv">
     ${c ? `<span>Sessione</span><span style="font-size:.85rem">${mkSessTxt(c.tier)}</span>` : ''}
     ${rk ? `<span>Nella tua squadra</span><span>${RANK_T[rk]}</span><span>Il tuo valore</span><span>${eur(pValue())}</span>` : ''}
     ${p.loan ? `<span>Prestito</span><span>dal ${esc(club(p.loan.o).name)}, fino a fine stagione${p.loan.dr ? ' (con diritto di riscatto)' : ''}</span>` : ''}
@@ -385,11 +449,13 @@ function pMarketCard() {
     ${p.status === 'senior' ? `<span>Tua richiesta</span><span>${reqT}</span>` : ''}
     <span>Procuratore</span><span>${a ? `<b>${esc(a.n)}</b> · bravura ${starStr(clamp(a.q / 4, 0.5, 5))} · prende il ${a.c}% del tuo ingaggio` : 'nessuno'}</span></div>
     ${p.status === 'senior' && !p.loan ? `<div class="row" style="margin-top:10px;flex-wrap:wrap;gap:6px">${p.req ? '<button data-pq="none">Ritira la richiesta</button>' : '<button data-pq="cess">Chiedi la cessione</button><button data-pq="pres">Chiedi di andare in prestito</button>'}</div>` : ''}
+    ${pReqHTML()}
     ${a ? '<div class="row" style="margin-top:10px"><button class="no" id="bFireAg">Licenzia il procuratore</button></div>' : `<h3 style="margin-top:12px">Procuratori disponibili</h3><table><tr><th>Nome</th><th>Bravura</th><th class="n">Commissione</th><th></th></tr>${agentCands().map((g, i) => `<tr><td>${esc(g.n)}</td><td>${starStr(clamp(g.q / 4, 0.5, 5))}</td><td class="n">${g.c}%</td><td class="n"><button class="pri" data-ag="${i}">Affidati</button></td></tr>`).join('')}</table>`}
     <p class="mute" style="font-size:.8rem">Sotto contratto, chi ti vuole deve prima accordarsi con la tua società e solo nelle sessioni di mercato; con il contratto in scadenza, da gennaio puoi firmare un precontratto a parametro zero. Un procuratore bravo ti porta più offerte e tratta ingaggi migliori, ma prende una percentuale. Ogni offerta di contratto si può trattare (due volte al massimo).</p></div>`;
 }
 BIND.gioc = () => {
   document.querySelectorAll('[data-pq]').forEach(b => b.onclick = () => { toast(pRequest(b.dataset.pq) || ''); saveLocal(); render(); });
+  document.querySelectorAll('[data-prq]').forEach(b => b.onclick = () => { toast(rqPlayerAsk(b.dataset.prq)); saveLocal(); render(); });
   document.querySelectorAll('[data-ag]').forEach(b => b.onclick = () => { toast(hireAgent(+b.dataset.ag)); saveLocal(); render(); });
   if ($('#bFireAg')) $('#bFireAg').onclick = () => { toast(fireAgent()); saveLocal(); render(); };
   if ($('#latoSel')) $('#latoSel').onchange = e => { S.player.lato = e.target.value; S.player.latoTrial = null; saveLocal(); render(); toast('Posizione preferita aggiornata'); };
@@ -551,7 +617,8 @@ VIEWS.form = () => {
      <div class="row">${kinds.length > 1 ? `<select id="fK" style="width:auto">${kinds.map(x => `<option value="${x}" ${x === k ? 'selected' : ''}>${x === 'Y' ? 'Giovanili' : 'Prima squadra'}</option>`).join('')}</select>` : ''}
      <select id="fV" style="width:auto"><option value="prob">Probabile formazione</option>${last ? `<option value="last" ${SEL.fv === 'last' ? 'selected' : ''}>Ultima partita</option>` : ''}</select></div></div>
      ${lu === last && last.res ? `<div style="margin-top:6px">${last.res.home ? 'vs' : '@'} ${esc(last.res.opp)} <b>${last.res.gf}-${last.res.ga}</b> · ${last.played ? (last.starter ? 'titolare' : 'entrato dalla panchina') : esc(last.why)}</div>` : ''}
-     ${pitchHTML(lu)}
+     ${pitchHTML(lu, c, (() => { if (lu === last && last.res) { const o = S.clubs.find(z => z.name === last.res.opp); return kitFor(c, o, last.res.home); }
+        for (let w = S.week; w <= S.week + 8; w++) { const m = typeof matchOfWeek === 'function' ? matchOfWeek(comp, c.id, w) : null; if (m) return kitFor(c, S.clubs[m.opp], m.home); } return 'home'; })())}
      ${base ? '<p class="mute" style="font-size:.82rem">Nell\'attività di base il mister fa ruotare tutti: chi parte in panchina entra comunque.</p>' : ''}
      <h3 style="margin-top:12px">${base ? 'Cambi' : 'Panchina'}</h3><div class="benchl">${lu.bench.map(x => `<span class="pill ${x.me ? 'meb' : ''}">${x.r} · ${esc(x.n)}</span>`).join('') || '<span class="mute">—</span>'}</div></div>
    <div class="card"><h3>Rosa</h3><table class="stack"><tr><th>Ruolo</th><th>Giocatore</th><th class="n">Età</th><th>Nella squadra</th><th></th></tr>
@@ -559,24 +626,27 @@ VIEWS.form = () => {
       <td>${starStr(clamp(2.5 + (x.ovr - str) / 3.5, 0.5, 5))}</td><td class="mute">${inXI(x.id) ? 'titolare' : 'riserva'}</td></tr>`).join('')}</table>
     <p class="mute" style="font-size:.8rem">Le stelle dicono quanto vale ogni giocatore rispetto al livello della squadra. Il mister sceglie anche in base a fiducia e condizione.</p></div></div>`;
 };
-function pitchHTML(lu) {
+// il campo visto dall'alto: al posto dei pallini il retro delle maglie (con il numero), nella maglia giusta per la partita
+function pitchHTML(lu, c, kit) {
   const f = lu.fmt, lines = f.mod.split('-').map(Number), rows = (f.gk ? [1] : []).concat(lines);
   const order = { P: 0, D: 1, C: 2, A: 3 };
   const pl = lu.starters.slice().sort((a, b) => order[a.r] - order[b.r]);
+  const K = c ? clubKits(c) : null, nums = K ? shirtNumbers(lu.starters.concat(lu.bench || [])) : {};
+  const shirt = q => { if (!K) return null; const gk = q.r === 'P' && f.gk, kk = gk ? (kit === 'home' ? 'gk1' : 'gk2') : (kit || 'home'); return kitSVG(K[kk], nums[q.id || q.n], 40); };
+  const box = (q, x, y, lab, title) => { const sh = shirt(q);
+    return `<div class="pp ${q.me ? 'me' : ''} ${sh ? 'sh' : ''}" style="left:${x}%;top:${y}%"${title ? ` title="${esc(title)}"` : ''}>${sh ? `<b>${sh}</b>` : `<i style="${lab.length > 3 ? 'font-size:.6rem' : lab.length > 2 ? 'font-size:.68rem' : ''}">${lab}</i>`}<span>${sh ? `<em>${lab}</em> ` : ''}${esc(q.n)}</span></div>`; };
   let html = '', idx = 0;
+  const legend = K ? `<div class="pkit">${esc(KIT_N[kit || 'home'])}</div>` : '';
   if (pl.every(q => q.pos)) {                         // calcio a 11: ognuno nella sua casella
     pl.forEach(q => { const y = rows.length === 1 ? 50 : 90 - q.ri * (78 / (rows.length - 1)), x = (q.ci + 1) / (q.rn + 1) * 100;
-      html += `<div class="pp ${q.me ? 'me' : ''}" style="left:${x}%;top:${y}%" title="${esc(POSTI[q.pos].n)}"><i style="${q.pos.length > 3 ? 'font-size:.6rem' : q.pos.length > 2 ? 'font-size:.68rem' : ''}">${q.pos}</i><span>${esc(q.n)}</span></div>`; });
-    return `<div class="pitch"><div class="pl half"></div><div class="pl circle"></div><div class="pl box b1"></div><div class="pl box b2"></div>${html}</div>`;
+      html += box(q, x, y, q.pos, POSTI[q.pos].n); });
+    return `<div class="pitch"><div class="pl half"></div><div class="pl circle"></div><div class="pl box b1"></div><div class="pl box b2"></div>${html}${legend}</div>`;
   }
   rows.forEach((n, ri) => {
     const y = rows.length === 1 ? 50 : 90 - ri * (78 / (rows.length - 1));
-    for (let i = 0; i < n && idx < pl.length; i++, idx++) {
-      const x = (i + 1) / (n + 1) * 100, q = pl[idx];
-      html += `<div class="pp ${q.me ? 'me' : ''}" style="left:${x}%;top:${y}%"><i>${q.r}</i><span>${esc(q.n)}</span></div>`;
-    }
+    for (let i = 0; i < n && idx < pl.length; i++, idx++) { const x = (i + 1) / (n + 1) * 100, q = pl[idx]; html += box(q, x, y, q.r); }
   });
-  return `<div class="pitch"><div class="pl half"></div><div class="pl circle"></div><div class="pl box b1"></div><div class="pl box b2"></div>${html}</div>`;
+  return `<div class="pitch"><div class="pl half"></div><div class="pl circle"></div><div class="pl box b1"></div><div class="pl box b2"></div>${html}${legend}</div>`;
 }
 BIND.form = () => {
   if ($('#fK')) $('#fK').onchange = e => { SEL.fk = e.target.value; SEL.fv = 'prob'; render(); };
@@ -590,7 +660,7 @@ VIEWS.squadra = () => {
   return `<div class="grid"><div class="card hl"><div class="row">${crest(c, true)}<div><h2 style="margin:0">${esc(c.name)}</h2><span class="mute">${esc(c.city)} · fondata nel ${c.founded}</span></div></div>
     <div class="kv" style="margin-top:12px"><span>Prima squadra</span><span>${esc(sc.name)} · ${pos}° posto</span>
     <span>Forza prima squadra</span><span>${starStr(stars(c.str))}</span><span>Forza settore giovanile</span><span>${starStr(stars(c.youth))}</span>
-    <span>Strutture</span><span>${starStr(TIERS[c.tier].fac * 5)}</span>
+    <span>Strutture</span><span>${starStr(clamp(TIERS[c.tier].fac * 5 + (c.facB || 0) * 0.5, 0.5, 5))}</span>
     ${S.youth ? `<span>La tua squadra</span><span>${esc(S.youth.name)}</span>` : ''}
     ${cs ? `<span>Con questa maglia</span><span>${cs.pres} presenze, ${cs.gol} gol</span>` : ''}</div></div>
     ${clubTeamsCard(c)}
@@ -789,6 +859,7 @@ function clubCard(id) {
     <span>Allenatore</span><span>${m.id != null ? `<a class="lnk" data-lk="${m.id}">${esc(m.name)}</a>` : esc(m.name)} · stile ${STILI[m.style].toLowerCase()} · ${esc(m.mod)}</span>
     <span>Ambizioni</span><span>${ambition(c)}</span><span>Situazione economica</span><span>${finance(c)}</span>${yrow}
     ${S.clubStats[c.id] ? `<span>Tu con questa maglia</span><span>${S.clubStats[c.id].pres} presenze, ${S.clubStats[c.id].gol} gol</span>` : ''}</div>
+   <h3 style="margin-top:14px">Maglie</h3>${kitsCard(c)}
    <h3 style="margin-top:14px">Ultime stagioni</h3>${hist.length ? `<table>${hist.map(h => `<tr><td>${seasonLabel(h.s)}</td><td>${TIERS[h.t].name}${TIERS[h.t].gironi > 1 ? ' ' + GIRONI[h.g] : ''}</td><td class="n">${h.p}°/${h.n}</td><td>${h.e === 'P' ? '<span class="ok-t">promossa</span>' : h.e === 'R' ? '<span class="bad-t">retrocessa</span>' : ''}</td></tr>`).join('')}</table>` : '<p class="mute">Nessuna stagione conclusa da quando giochi.</p>'}
    ${rivals}
    ${dbw ? `<h3 style="margin-top:14px">Rosa della prima squadra</h3><table><tr><th>Giocatore</th><th>Ruolo</th><th class="n">Età</th><th>Livello</th><th class="n">Contratto</th></tr>
