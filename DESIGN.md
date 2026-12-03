@@ -265,6 +265,9 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
 - I messaggi del giudice sportivo dicono il quadro completo: ammonizioni in stagione, se la squalifica si somma a una in corso (e quante partite salti in totale) oppure che la precedente è già stata scontata, con l'ultima partita saltata.
 - L'intervista dopo la sconfitta arriva solo se in quella partita hai giocato.
 
+## V.0.8.2 — esoneri veri (fatto)
+- Corretto: dopo un esonero la società poteva richiamare lo stesso allenatore appena mandato via (stesso nome e stessi dati). Ora chi è stato esonerato o lasciato andare da un club non può tornarci per almeno una stagione.
+
 ## Roadmap
 - **V.0.9.0 — Vita di squadra e relazioni.** Oggi le relazioni sono soprattutto fiducia del mister e spogliatoio, mosse dagli imprevisti. Una squadra vera vive di molto altro, e le iniziative non devono arrivare solo dai personaggi del gioco: devi poterle proporre tu.
   - **Media.** Conferenze stampa e interviste prima e dopo la partita, come in FM, per allenatore, giocatore (quando è protagonista o capitano), DS e presidente. Domande legate a quello che succede davvero (risultato, classifica, mercato, un compagno escluso, il derby, voci di cessione); il tono delle risposte (calmo, deciso, polemico, scherzoso) muove spogliatoio, tifosi, società, avversari e il morale prima della partita. Ogni tanto squalifiche o multe per dichiarazioni sopra le righe. Social e giornali locali per le categorie basse.

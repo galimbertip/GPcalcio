@@ -131,7 +131,9 @@ function coachOfClub(cid, job) { for (const id in DB.co) { const z = DB.co[id]; 
 function freeCoaches() { return Object.values(DB.co).filter(z => z.cl === -1 && ageAtNato(z.nato) < 70); }
 function dbHireCoach(cid, job, youth) {
   const c = club(cid), lv = coachLevel(c.tier) - (youth ? 2.5 : 0);
-  const pool = freeCoaches().filter(z => Math.abs(coachQ(z) - lv) < 3.5);
+  // mai richiamare chi è appena stato mandato via dallo stesso club (prima l'esonerato poteva tornare subito al suo posto)
+  const recent = z => z.h.some(h => h[1] === cid && h[0] >= S.season - 1);
+  const pool = freeCoaches().filter(z => Math.abs(coachQ(z) - lv) < 3.5 && !recent(z));
   const z = pool.length ? pick(pool) : dbNewCoach({ level: lv, youth });
   z.cl = cid; z.job = job; z.since = S.season;
   if (job === 'S') { c.coach = z.name; c.style = z.style; c.mod = z.mod; }
