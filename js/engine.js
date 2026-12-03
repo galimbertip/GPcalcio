@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.11.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.12.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -269,13 +269,14 @@ function simRound(comp, wk, pm) {
     let sh = teamStr(comp, h), sa = teamStr(comp, a);
     const mine = pm && pm.compId === comp.id && (h === pm.clubId || a === pm.clubId);
     if (mine) { if (h === pm.clubId) sh += pm.boost; else sa += pm.boost; }
-    const [gh, ga] = simMatch(sh, sa);
+    const live = mine && typeof liveMatch === 'function' ? liveMatch(sh, sa) : null;   // la mia partita si gioca minuto per minuto
+    const [gh, ga] = live ? [live.gh, live.ga] : simMatch(sh, sa);
     const th = comp.table[h], ta = comp.table[a];
     th.g++; ta.g++; th.gf += gh; th.gs += ga; ta.gf += ga; ta.gs += gh;
     if (gh > ga) { th.v++; ta.p++; th.pt += 3; } else if (gh < ga) { ta.v++; th.p++; ta.pt += 3; } else { th.n++; ta.n++; th.pt++; ta.pt++; }
     if (mine) {
       const home = h === pm.clubId;
-      pm.result = { home, opp: home ? a : h, gf: home ? gh : ga, ga: home ? ga : gh, round: r + 1, comp: comp.name };
+      pm.result = { home, opp: home ? a : h, gf: home ? gh : ga, ga: home ? ga : gh, round: r + 1, comp: comp.name, live };
     }
   }
 }
@@ -1371,7 +1372,7 @@ function advanceWeek() {
   if (S.torneo) simRound(S.torneo, S.week, pm);
   if (typeof cupWeek === 'function') cupWeek();             // coppe nazionali ed europee
   let rec = null;
-  if (pm && pm.result) { rec = processPlayerMatch(pm); pm.rec = rec; }
+  if (pm && pm.result) { rec = processPlayerMatch(pm); pm.rec = rec; if (typeof lmBuild === 'function') lmBuild(pm, rec); }
   weekly(pm);
   calendarEvents();
   return rec;

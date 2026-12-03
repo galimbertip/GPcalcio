@@ -259,7 +259,7 @@ function advanceExecWeek() {
   for (const c of S.comps) simRound(c, S.week, pm);
   if (typeof cupWeek === 'function') cupWeek();
   let rec = null;
-  if (pm && pm.result) { rec = execMatch(pm); if (j.role === 'pres' && typeof presMatch === 'function') { presMatch(pm.result); if (pm.result.spett) rec.why = pm.result.spett + ' spettatori'; } }
+  if (pm && pm.result) { rec = execMatch(pm); if (typeof lmBuild === 'function') lmBuild(pm, null); if (j.role === 'pres' && typeof presMatch === 'function') { presMatch(pm.result); if (pm.result.spett) rec.why = pm.result.spett + ' spettatori'; } }
   execWeekly();
   execEvents();
   return rec;

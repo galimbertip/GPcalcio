@@ -478,7 +478,7 @@ function advanceCoachWeek() {
   if (S.youth) simRound(S.youth, S.week, pm);
   if (typeof cupWeek === 'function') cupWeek();
   let rec = null;
-  if (pm && pm.result) { rec = coachMatch(pm); if (j && j.role !== 'capo') staffAfterMatch(pm, rec); }
+  if (pm && pm.result) { rec = coachMatch(pm); if (j && j.role !== 'capo') staffAfterMatch(pm, rec); if (typeof lmBuild === 'function') lmBuild(pm, rec); }
   coachWeekly();
   coachEvents();
   return rec;

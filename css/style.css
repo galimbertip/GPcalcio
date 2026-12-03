@@ -175,3 +175,8 @@ table.fm tr.xr td.rl{color:var(--gold)}
 
 .lnk{color:#c9b6ff;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px}.lnk:hover{color:#fff}
 .modal .card{max-height:86vh;overflow:auto;max-width:620px}
+
+/* partita 2D */
+.lm-grid{grid-template-columns:minmax(0,2.2fr) minmax(260px,1fr)} @media(max-width:900px){.lm-grid{grid-template-columns:1fr}}
+.lm-score{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:1.05rem} .lm-score span{display:flex;align-items:center;gap:6px} .lm-res{font-size:2rem;font-weight:800;letter-spacing:2px}
+.lm-feed div{padding:3px 0;border-bottom:1px solid var(--line);font-size:.9rem} .lm-feed .lm-g{color:var(--gold)}

@@ -2,7 +2,7 @@
 'use strict';
 
 const CMENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['lavoro', 'Lavoro'], ['societa', 'Richieste alla società'], ['patentini', 'Patentini'], ['squadra', 'Squadra'], ['spog', 'Spogliatoio'],
-  ['allen', 'Allenamento'], ['comp', 'Competizione'], ['mondo', 'Campionati'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']];
+  ['allen', 'Allenamento'], ['partita', 'Partita'], ['comp', 'Competizione'], ['mondo', 'Campionati'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']];
 const CVIEWS = {}, CBIND = {};
 
 function renderCoach() {

@@ -259,7 +259,7 @@ function showClubChoice() {
 }
 
 /* ================= gioco ================= */
-const MENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['gioc', 'Giocatore'], ['allen', 'Allenamento'], ['form', 'Formazione'], ['squadra', 'Squadra'], ['spog', 'Spogliatoio'],
+const MENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['gioc', 'Giocatore'], ['allen', 'Allenamento'], ['form', 'Formazione'], ['partita', 'Partita'], ['squadra', 'Squadra'], ['spog', 'Spogliatoio'],
   ['comp', 'Competizione'], ['mondo', 'Campionati'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']];
 
 function bootGame() {
@@ -295,6 +295,7 @@ function cont() {
   const evBefore = S.msgs.filter(m => m.type === 'event' && m.state === 'open').map(m => m.id);
   const rec = advanceWeek();
   saveLocal();
+  if (rec && S.opts && S.opts.watch && S.lastMatch && S.lastMatch.week === S.week && S.lastMatch.season === S.season) { VIEW = 'partita'; LMV.t = 0; LMV.play = true; }
   render();
   const evNew = S.mode !== 'coach' && S.mode !== 'exec' && S.msgs.find(m => m.type === 'event' && m.state === 'open' && !evBefore.includes(m.id));
   if (evNew) setTimeout(() => toast('📨 ' + evNew.title + ' — decidi in Posta'), 1600);
@@ -685,6 +686,8 @@ function rosaCards() {
   }).join('');
 }
 
+VIEWS.partita = () => matchView();
+BIND.partita = () => bindMatch();
 VIEWS.spog = () => spogHTML();
 BIND.spog = () => document.querySelectorAll('[data-iz]').forEach(b => b.onclick = () => { toast(inizDo(b.dataset.iz)); saveLocal(); render(); });
 
@@ -774,13 +777,17 @@ function retiredView() {
 }
 
 /* ================= salvataggi su file ================= */
+// dentro un artifact di Claude il download passa dalla capacità "downloads" (con conferma); altrimenti link classico
+let DLNS; try { if (window.claude && window.claude.use) window.claude.use('downloads').then(d => { DLNS = d; }, () => { }); } catch (e) { }
 function exportSave() {
   const txt = JSON.stringify(Object.assign({}, S, typeof dbExport === 'function' && DB ? { _db: dbExport() } : {}));
-  try {
+  const fname = `GPverse_GPCalcio_${S.player.cognome}_${S.season}.json`.replace(/\s+/g, '');
+  if (DLNS) { DLNS.save({ filename: fname, data: txt }).then(() => toast('Salvataggio scaricato'), () => toast('Download annullato: puoi copiare il codice')); }
+  else try {
     const b = new Blob([txt], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(b);
-    a.download = `GPverse_GPCalcio_${S.player.cognome}_${S.season}.json`.replace(/\s+/g, '');
+    a.download = fname;
     document.body.appendChild(a); a.click(); a.remove();
   } catch (e) { }
   modal('Esporta salvataggio', 'Se il download non è partito, copia il codice qui sotto e incollalo con «Importa» sull\'altro dispositivo.<textarea readonly style="width:100%;height:120px;margin-top:10px">' + esc(txt) + '</textarea>',
