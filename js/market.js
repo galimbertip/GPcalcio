@@ -649,7 +649,7 @@ function mktMonthly() {
   const other = id => id >= 0 ? club(id).name : null;
   const body = cats.map(cat => {
     const L = l.filter(e => e.cat === cat), inn = L.filter(e => e.to === w), out = L.filter(e => e.from === w);
-    const fi = e => `${e.n}${e.r ? ' (' + e.r + (e.a ? ', ' + e.a + ' anni' : '') + ')' : ''}` + (other(e.from) ? ' dal ' + other(e.from) : '') + (MKT_T[e.t] && e.t !== 'acquisto' ? ' — ' + MKT_T[e.t] : '');
+    const fi = e => `${e.me ? '★ ' : ''}${e.n}${e.r ? ' (' + e.r + (e.a ? ', ' + e.a + ' anni' : '') + ')' : ''}` + (other(e.from) ? ' dal ' + other(e.from) : '') + (MKT_T[e.t] && e.t !== 'acquisto' ? ' — ' + MKT_T[e.t] : '');
     const fo = e => `${e.n}${e.r ? ' (' + e.r + ')' : ''}` + (other(e.to) ? ' al ' + other(e.to) : '') + (MKT_T[e.t] && e.t !== 'cessione' && e.t !== 'acquisto' ? ' — ' + MKT_T[e.t] : '');
     return `${cat.toUpperCase()}\nArrivi (${inn.length}): ${inn.length ? inn.map(fi).join('; ') : 'nessuno'}.\nPartenze (${out.length}): ${out.length ? out.map(fo).join('; ') : 'nessuna'}.`;
   }).join('\n\n');

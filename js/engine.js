@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.9.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.10.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -984,6 +984,11 @@ function declineOffer(msgId) {
 }
 function moveTo(cid, status, contract) {
   const p = S.player, old = myClub(), x = club(cid);
+  // anche tu compari nel riepilogo mensile dei movimenti (come arrivo nella nuova squadra)
+  if (typeof mktLog === 'function' && (S.mode === 'player' || !S.mode)) {
+    const cat = status === 'youth' ? ((typeof youthCat === 'function' && youthCat(x)) || { name: 'Settore giovanile' }).name : null;
+    (S.mktLog = S.mktLog || []).push({ n: 'Tu (' + p.nome + ' ' + p.cognome + ')', r: ROLES[p.ruolo].name.toLowerCase(), a: ageNow(), from: old ? old.id : -1, to: cid, t: p.loan ? 'prestito' : old ? (contract && contract.years ? 'acquisto' : 'firma') : 'firma', cat: cat || 'Prima squadra', d: S.week, me: 1 });
+  }
   closeClubSpell();
   p.clubId = cid; p.status = status; p.callUp = false; p.captain = false; p.benched = 0; p.fid = clamp(50 + p.rep / 5, 0, 80); S.rosters = {};
   p.sp = S.friendAt && S.friendAt.clubId === cid ? 62 : 45;              // compagni nuovi (o il tuo amico)
@@ -1189,10 +1194,10 @@ function firstTeamDecision() {
 function seasonEnd() {
   const p = S.player, c = myClub(), s = S.ss;
   const label = myLabel();
+  // promozioni e retrocessioni (prima squadra), con playoff e playout: le partite di spareggio contano nelle presenze
+  const notes = promoteRelegate();
   const entry = { stagione: seasonLabel(S.season), eta: ageNow(), club: c ? c.name : 'Svincolato', clubId: c ? c.id : null,
     squadra: label, pres: s.pres, presPS: s.presPS, gol: s.gol, ass: s.ass, voto: s.voti.length ? Math.round(perf() * 100) / 100 : null, note: '' };
-  // promozioni e retrocessioni (prima squadra)
-  const notes = promoteRelegate();
   if (c && notes[c.id]) entry.note = notes[c.id];
   if (c) { const cs = S.clubStats[c.id] || (S.clubStats[c.id] = { pres: 0, gol: 0, stagioni: [] }); if (!cs.stagioni.includes(entry.stagione)) cs.stagioni.push(entry.stagione); }
   S.hist.push(entry);
@@ -1205,10 +1210,10 @@ function seasonEnd() {
   if (age >= 7 && age <= 23.5) {
     let dp = gauss() * 0.6;
     if (S.env.n > 10) dp += clamp((S.env.sum / S.env.n - 0.82) * 4, -1, 1);                 // ambiente e minuti
-    if (S.env.wn > 10) dp += clamp((S.env.ws / S.env.wn - 1) * 4, -3, 2.5);                    // quanto lavori
+    if (S.env.wn > 10) dp += clamp((S.env.ws / S.env.wn - 1) * 5, -3, 3);                      // quanto lavori
     dp += clamp((S.env.wx || 0) / 15, 0, 1);
     p.workLast = S.env.wn ? S.env.ws / S.env.wn : null;
-    p.pa = clamp(p.pa + dp, Math.max(10, p.pa0 - 10), Math.min(99, p.pa0 + 15));
+    p.pa = clamp(p.pa + dp, Math.max(10, p.pa0 - 10), Math.min(99, p.pa0 + 22));
   }
   S.env = { sum: 0, n: 0 };
   S.attrStart = Object.assign({}, p.attrs);
@@ -1246,48 +1251,7 @@ function myLabel() {
   return c ? 'Prima squadra (' + TIERS[c.tier].name + ')' : '';
 }
 
-function promoteRelegate() {
-  const notes = {};
-  const tabs = {}; S.comps.forEach(cm => tabs[cm.id] = sortedTable(cm));
-  const tierTabs = ti => S.comps.filter(cm => cm.kind === 'senior' && cm.tier === ti).map(cm => tabs[cm.id]).filter(tb => tb && tb.length);
-  // storico: ogni club ricorda categoria, girone e piazzamento delle ultime stagioni
-  S.comps.filter(cm => cm.kind === 'senior').forEach(cm => tabs[cm.id].forEach((r, i, arr) => {
-    const x = S.clubs[r.id]; x.hist = (x.hist || []).filter(h => h.s !== S.season);
-    x.hist.push({ s: S.season, t: cm.tier, g: S.clubs[r.id].girone, p: i + 1, n: arr.length, pt: r.pt });
-    if (x.hist.length > 8) x.hist.shift();
-  }));
-  for (let ti = 0; ti < TIERS.length; ti++) tierTabs(ti).forEach(tb => { notes[tb[0].id] = ti === 0 ? 'Campione d\'Italia' : 'Promossa in ' + TIERS[ti - 1].name + ' (1ª nel girone)'; });
-  for (let ti = 1; ti < TIERS.length; ti++) {
-    const up = TIERS[ti - 1], low = TIERS[ti];
-    const lowT = tierTabs(ti), upT = tierTabs(ti - 1);
-    if (!lowT.length || !upT.length) continue;
-    const k = lowT.length === 1 ? 3 : lowT.length;
-    // promosse
-    let prom = [];
-    if (lowT.length === 1) prom = lowT[0].slice(0, k).map(r => r.id);
-    else lowT.forEach(tb => prom.push(tb[0].id));
-    // retrocesse: le peggiori della categoria superiore
-    let pool = [];
-    upT.forEach(tb => tb.forEach((r, i, arr) => pool.push({ id: r.id, pos: arr.length - i, pt: r.pt / Math.max(1, r.g) })));
-    pool.sort((a, b) => a.pos - b.pos || a.pt - b.pt);
-    const rel = pool.slice(0, k).map(r => r.id);
-    prom.forEach(id => { S.clubs[id].tier = ti - 1; if (!notes[id]) notes[id] = 'Promossa in ' + up.name; });
-    rel.forEach(id => { S.clubs[id].tier = ti; notes[id] = 'Retrocessa in ' + low.name; });
-    prom.forEach(id => { const h = S.clubs[id].hist; if (h && h.length) h[h.length - 1].e = 'P'; });
-    rel.forEach(id => { const h = S.clubs[id].hist; if (h && h.length) h[h.length - 1].e = 'R'; });
-  }
-  fillWorld();
-  // evoluzione della forza dei club
-  const dbw = typeof dbOn === 'function' && dbOn();
-  if (dbw) dbSeasonEnd();                       // crescita, ritiri, contratti, vivai, allenatori: la forza verrà dalle rose
-  S.clubs.forEach(c => {
-    const b = TIERS[c.tier].base;
-    if (!dbw) c.str = Math.round((c.str + (b - c.str) * 0.3 + gauss() * 1.6) * 10) / 10;
-    c.youth = Math.round((c.youth + (b + (TIERS[c.tier].pro ? 3 : 0) - c.youth) * 0.15 + gauss() * 1.5) * 10) / 10;
-  });
-  assignGironi(true);
-  return notes;
-}
+// promoteRelegate (con playoff, playout, ripescaggi) è in cups.js
 
 function newSeason() {
   S.torneo = null; S.season++; S.week = 1;
@@ -1353,7 +1317,7 @@ function newGame(cfg) {
   let pa;
   if (cfg.destino === 'fenomeno') pa = 76 + 22 * R();
   else if (cfg.destino === 'promettente') pa = 52 + 36 * Math.pow(R(), 1.3);
-  else pa = R() < 0.03 ? 60 + 36 * R() : 25 + 47 * Math.pow(R(), 2.2);   // pochi talenti veri, tanti dilettanti
+  else pa = R() < 0.04 ? 60 + 36 * R() : 26 + 46 * Math.pow(R(), 2.1);   // pochi talenti veri, tanti dilettanti: ma chi lavora sodo può salire di 2-3 categorie
   const A = cfg.eta;
   if (A >= 9 && R() < 0.5) pa -= rnd(0, (A - 8) * 1.6);          // iniziare tardi può costare... oppure no
   pa = clamp(pa, 15, 99);
@@ -1404,6 +1368,7 @@ function advanceWeek() {
   for (const c of S.comps) simRound(c, S.week, pm);
   if (S.youth) simRound(S.youth, S.week, pm);
   if (S.torneo) simRound(S.torneo, S.week, pm);
+  if (typeof cupWeek === 'function') cupWeek();             // coppe nazionali ed europee
   let rec = null;
   if (pm && pm.result) { rec = processPlayerMatch(pm); pm.rec = rec; }
   weekly(pm);

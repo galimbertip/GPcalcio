@@ -692,17 +692,34 @@ VIEWS.comp = () => {
   if (S.youth) out += S.youth.base ? `<div class="card"><h2>${esc(S.youth.name)}</h2><p class="mute">Nell'attività di base la FIGC non prevede classifiche: si gioca per imparare e giocano tutti.</p>${resTable(S.myRes.filter(r => !r.senior).slice().reverse())}</div>` : tableCard(S.youth, c.id);
   if (S.torneo && S.torneo.teams.includes(c.id)) out += tableCard(S.torneo, c.id);
   out += tableCard(compOfClub(c.id), c.id);
+  out += cupsBox(c.id);
   return `<div class="grid">${out}</div>`;
 };
 function tableCard(comp, hl) {
   const t = sortedTable(comp), n = t.length;
   const tier = comp.tier, senior = comp.kind === 'senior';
-  const up = senior && tier > 0 ? (TIERS[tier].gironi === 1 ? 3 : 1) : 0;
-  const dn = senior && tier < TIERS.length - 1 ? (TIERS[tier + 1].gironi === 1 ? 3 : Math.ceil(TIERS[tier + 1].gironi / TIERS[tier].gironi)) : 0;
   return `<div class="card"><h2>${esc(comp.name)}</h2><table><tr><th>#</th><th></th><th>Squadra</th><th class="n">G</th><th class="n hide-m">V</th><th class="n hide-m">N</th><th class="n hide-m">P</th><th class="n">DR</th><th class="n">Pt</th></tr>
-   ${t.map((r, i) => { const cl = S.clubs[r.id]; const z = (tier === 0 && i === 0) || i < up ? 'zone-up' : i >= n - dn ? 'zone-dn' : '';
+   ${t.map((r, i) => { const cl = S.clubs[r.id]; const z = senior && typeof tableZone === 'function' ? tableZone(tier, i, n) : '';
     return `<tr class="${r.id === hl ? 'me' : ''} ${z}"><td>${i + 1}</td><td>${crest(cl)}</td><td><a class="lnk" data-lc="${cl.id}">${esc(cl.name)}</a></td><td class="n">${r.g}</td><td class="n hide-m">${r.v}</td><td class="n hide-m">${r.n}</td><td class="n hide-m">${r.p}</td><td class="n">${r.gf - r.gs}</td><td class="n"><b>${r.pt}</b></td></tr>`; }).join('')}
-  </table></div>`;
+  </table>${senior ? zoneLegend(tier) : ''}</div>`;
+}
+function zoneLegend(tier) {
+  const it = (c, t) => `<span><i style="background:${c}"></i>${t}</span>`;
+  const l = tier === 0 ? [it('var(--ok)', 'Scudetto'), it('#3b82f6', 'Champions League'), it('#f59e0b', 'Europa e Conference League')]
+    : [it('var(--ok)', 'Promozione diretta'), it('#86efac', tier === 3 ? 'Playoff (ripescaggi)' : tier === 4 ? 'Playoff (spareggi nazionali)' : 'Playoff')];
+  if (tier < TIERS.length - 1) l.push(it('#fca5a5', 'Playout'), it('var(--bad)', 'Retrocessione diretta'));
+  return `<div class="zleg">${l.join('')}</div>`;
+}
+function cupsBox(cid) {
+  const h = typeof cupsCard === 'function' ? cupsCard(cid) : '';
+  return h ? `<div class="card"><h3>Coppe</h3>${h}</div>` : '';
+}
+// tutte le coppe della stagione: vincitrici o turno in corso
+function cupsOverview() {
+  if (!S.cups || !S.cups.list || (!S.cups.list.length && !S.cups.euro.length)) return '<p class="mute">Le coppe partono a inizio stagione.</p>';
+  const nat = S.cups.list.filter(c => !c.sub).map(c => `<tr><td><b>${esc(c.name)}</b></td><td>${c.winner != null ? '🏆 ' + esc(cupName(c.winner)) + (c.runner != null ? ' <span class="mute">(finale con ' + esc(cupName(c.runner)) + ')</span>' : '') : c.sched[c.r] ? 'in corso · ' + c.alive.length + ' squadre rimaste · prossimo turno settimana ' + c.sched[c.r].w[c.sched[c.r].w.length - 1] : 'in corso'}</td></tr>`);
+  const eu = S.cups.euro.map(e => `<tr><td><b>${esc(e.name)}</b></td><td>${e.winner != null ? '🏆 ' + esc(cupName(e.winner)) : e.phase === 'lega' ? 'fase campionato' : 'eliminazione diretta'} · italiane: ${e.ita.map(id => esc(S.clubs[id].name) + (euroAlive(e, id) ? '' : ' <span class="mute">(fuori)</span>')).join(', ') || '—'}</td></tr>`);
+  return `<table>${nat.concat(eu).join('')}</table>`;
 }
 
 VIEWS.mondo = () => {
@@ -713,7 +730,8 @@ VIEWS.mondo = () => {
   return `<div class="card"><div class="row"><select id="wTier" style="width:auto">${TIERS.map((x, i) => `<option value="${i}" ${i === ti ? 'selected' : ''}>${x.name}</option>`).join('')}</select>
     ${t.gironi > 1 ? `<select id="wGir" style="width:auto">${comps.map((c, i) => `<option value="${i}" ${i === g ? 'selected' : ''}>Girone ${GIRONI[i]}</option>`).join('')}</select>` : ''}
     <span class="mute">Italia · ${S.clubs.length} società · altri paesi in arrivo</span></div></div>
-    <div style="margin-top:14px">${tableCard(comps[Math.min(g, comps.length - 1)], S.player.clubId)}</div>`;
+    <div style="margin-top:14px">${tableCard(comps[Math.min(g, comps.length - 1)], S.player ? S.player.clubId : null)}</div>
+    <div class="card" style="margin-top:14px"><h3>Coppe della stagione</h3>${cupsOverview()}</div>`;
 };
 BIND.mondo = () => {
   $('#wTier').onchange = e => { SEL.tier = +e.target.value; SEL.gir = 0; render(); };
@@ -859,6 +877,8 @@ function clubCard(id) {
     <span>Allenatore</span><span>${m.id != null ? `<a class="lnk" data-lk="${m.id}">${esc(m.name)}</a>` : esc(m.name)} · stile ${STILI[m.style].toLowerCase()} · ${esc(m.mod)}</span>
     <span>Ambizioni</span><span>${ambition(c)}</span><span>Situazione economica</span><span>${finance(c)}</span>${yrow}
     ${S.clubStats[c.id] ? `<span>Tu con questa maglia</span><span>${S.clubStats[c.id].pres} presenze, ${S.clubStats[c.id].gol} gol</span>` : ''}</div>
+   ${typeof palmaresHTML === 'function' && palmaresHTML(c) ? `<h3 style="margin-top:14px">Palmarès</h3><p>${palmaresHTML(c)}</p>` : ''}
+   ${typeof cupsCard === 'function' && cupsCard(c.id) ? `<h3 style="margin-top:14px">Coppe in corso</h3>${cupsCard(c.id)}` : ''}
    <h3 style="margin-top:14px">Maglie</h3>${kitsCard(c)}
    <h3 style="margin-top:14px">Ultime stagioni</h3>${hist.length ? `<table>${hist.map(h => `<tr><td>${seasonLabel(h.s)}</td><td>${TIERS[h.t].name}${TIERS[h.t].gironi > 1 ? ' ' + GIRONI[h.g] : ''}</td><td class="n">${h.p}°/${h.n}</td><td>${h.e === 'P' ? '<span class="ok-t">promossa</span>' : h.e === 'R' ? '<span class="bad-t">retrocessa</span>' : ''}</td></tr>`).join('')}</table>` : '<p class="mute">Nessuna stagione conclusa da quando giochi.</p>'}
    ${rivals}

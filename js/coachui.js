@@ -254,7 +254,7 @@ CVIEWS.comp = () => {
   const j = S.coach.job; if (!j) return `<div class="card"><p class="mute">Senza squadra. Puoi consultare tutti i campionati in "Campionati".</p></div>`;
   const comp = jobComp();
   if (comp.kind === 'youth' && comp.base) return `<div class="card"><h2>${esc(comp.name)}</h2><p class="mute">Attività di base: niente classifiche.</p>${resTable(S.myRes.slice().reverse())}</div>`;
-  return `<div class="grid">${tableCard(comp, j.clubId)}<div class="card"><h3>Risultati</h3>${resTable(S.myRes.slice().reverse())}</div></div>`;
+  return `<div class="grid">${tableCard(comp, j.clubId)}${j.team === 'S' ? cupsBox(j.clubId) : ''}<div class="card"><h3>Risultati</h3>${resTable(S.myRes.slice().reverse())}</div></div>`;
 };
 CVIEWS.mondo = () => VIEWS.mondo();
 CBIND.mondo = () => BIND.mondo();

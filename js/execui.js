@@ -345,7 +345,7 @@ XBIND.osserva = () => {
 
 XVIEWS.comp = () => {
   const j = S.exec.job; if (!j) return `<div class="card"><p class="mute">Senza incarico. Tutti i campionati sono in "Campionati".</p></div>`;
-  return `<div class="grid">${tableCard(compOfClub(j.clubId), j.clubId)}<div class="card"><h3>Risultati</h3>${resTable(S.myRes.slice().reverse())}</div></div>`;
+  return `<div class="grid">${tableCard(compOfClub(j.clubId), j.clubId)}${cupsBox(j.clubId)}<div class="card"><h3>Risultati</h3>${resTable(S.myRes.slice().reverse())}</div></div>`;
 };
 XVIEWS.mondo = () => VIEWS.mondo();
 XBIND.mondo = () => BIND.mondo();

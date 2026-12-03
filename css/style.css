@@ -55,6 +55,8 @@ tr:nth-child(even) td{background:#1b1f28}
 tr.me td{background:#3a2a6b !important}
 td.n,th.n{text-align:right}
 .zone-up td:first-child{box-shadow:inset 3px 0 var(--ok)} .zone-dn td:first-child{box-shadow:inset 3px 0 var(--bad)}
+.zone-cl td:first-child{box-shadow:inset 3px 0 #3b82f6} .zone-eu td:first-child{box-shadow:inset 3px 0 #f59e0b} .zone-po td:first-child{box-shadow:inset 3px 0 #86efac} .zone-pl td:first-child{box-shadow:inset 3px 0 #fca5a5}
+.zleg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin-top:8px;color:var(--mute)} .zleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 
 .attr{display:flex;justify-content:space-between;padding:.22em .4em;border-bottom:1px solid #262b37;font-size:.9rem}
 .attr b{min-width:2em;text-align:center;border-radius:4px}

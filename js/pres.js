@@ -13,7 +13,7 @@ const PR = {
 };
 // come si dividono i ricavi: tv (e mutualità), sponsor, biglietti, commerciale, contributi (soci, comune, feste: dilettanti)
 const PR_MIX = t => t <= 1 ? { tv: 0.45, sp: 0.25, bi: 0.2, co: 0.1, ct: 0 } : t === 2 ? { tv: 0.3, sp: 0.35, bi: 0.2, co: 0.05, ct: 0.1 } : { tv: 0, sp: 0.45, bi: 0.15, co: 0.1, ct: 0.3 };
-const PR_VOCI = { tv: 'Diritti TV e Lega', sp: 'Sponsor', bi: 'Biglietti e abbonamenti', co: 'Commerciale e bar', ct: 'Soci, comune e feste', ce: 'Cessioni',
+const PR_VOCI = { tv: 'Diritti TV e Lega', sp: 'Sponsor', bi: 'Biglietti e abbonamenti', co: 'Commerciale e bar', ct: 'Soci, comune e feste', ce: 'Cessioni', pr: 'Premi coppe e Europa',
   in: 'Ingaggi giocatori', st: 'Staff tecnico e dirigenti', ge: 'Gestione (trasferte, segreteria, sanitario)', sd: 'Stadio e campi', gi: 'Settore giovanile', ac: 'Acquisti', is: 'Iscrizione', la: 'Lavori', of: 'Oneri finanziari', ev: 'Iniziative' };
 const PRICE_L = [['pop', 'Popolari', 0.65], ['nor', 'Normali', 1], ['alt', 'Alti', 1.35], ['car', 'Cari', 1.8]];
 const YINV_L = [['min', 'Al minimo', 0.5], ['nor', 'Normale', 1], ['alt', 'Alto', 1.5], ['top', 'Da vivaio modello', 2.2]];
