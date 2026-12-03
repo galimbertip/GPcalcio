@@ -7,6 +7,7 @@ function execMenu() {
   if (r === 'ds' || r === 'dt') m.push(['rosa', 'Rosa e contratti'], ['mercato', 'Cerca giocatori'], ['trattative', 'Trattative'], ['osservatori', 'Osservatori'], ['staff', 'Staff tecnico']);
   if (r === 'rsg' || r === 'dt') m.push(['vivaio', 'Vivaio']);
   if (r === 'oss') m.push(['osserva', 'Osservazione']);
+  if (r === 'pres') { m.splice(m.findIndex(x => x[0] === 'diploma'), 1); m.push(['bilancio', 'Bilancio'], ['stadio', 'Stadio e tifosi'], ['pstaff', 'Allenatore e DS'], ['psquadra', 'Squadra']); }
   return m.concat([['comp', 'Competizione'], ['mondo', 'Campionati'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']]);
 }
 function renderExec() {
@@ -32,6 +33,7 @@ function rangeStars(lo, hi) { return `${starStr(clamp(Math.round(lo / 10) / 2, 0
 
 XVIEWS.home = () => {
   const p = S.player, e = S.exec, j = e.job, c = j ? club(j.clubId) : null;
+  if (j && j.role === 'pres') return presHome();
   return `<div class="grid">
    <div class="card hl"><div class="row">${crest(c, true)}<div><h2 style="margin:0">${esc(p.nome)} ${esc(p.cognome)}</h2>
     <span class="mute">${ageNow()} anni · ${j ? esc(EROLE[j.role]) + ', ' + esc(c.name) + ' (' + TIERS[c.tier].name + ')' : 'senza incarico'}</span></div></div>
@@ -72,15 +74,16 @@ XVIEWS.lavoro = () => {
   const pend = new Set(e.apps.map(a => a.vid));
   return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">
    <div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Tornare ad allenare?</h3><span class="mute">Puoi lasciare la scrivania e tornare in panchina: patentini, qualità e storico da allenatore restano tuoi${S.coach ? '' : ' (se non hai patentini, si parte dal corso propedeutico)'}.</span></div><button id="bToCoach">Torna in panchina…</button></div></div>
-   ${j ? `<div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Incarico attuale</h3>${esc(EROLE[j.role])} · <b>${esc(club(j.clubId).name)}</b> (${TIERS[club(j.clubId).tier].name})</div><button class="no" id="bRes">Dimettiti…</button></div></div>` : ''}
-   <div class="card"><h3>Incarichi liberi</h3>
+   ${presSaleCard()}
+   ${j ? `<div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Incarico attuale</h3>${esc(EROLE[j.role])} · <b>${esc(club(j.clubId).name)}</b> (${TIERS[club(j.clubId).tier].name})</div><button class="no" id="bRes">${j.role === 'pres' ? 'Vendi la società…' : 'Dimettiti…'}</button></div></div>` : ''}
+   ${j && j.role === 'pres' ? '' : `<div class="card"><h3>Incarichi liberi</h3>
     <p class="mute" style="font-size:.85rem;margin-top:0">Osservatore e responsabile del settore giovanile non richiedono qualifiche. Il DS nei professionisti deve essere iscritto all'Elenco Speciale; il DT, nel gioco, deve avere un patentino alto da allenatore.</p>
     ${list.length ? `<table class="stack"><tr><th></th><th>Società</th><th>Ruolo</th><th>Qualifica</th><th>Prestigio</th><th class="n">Distanza</th><th></th></tr>
     ${list.map(v => { const c = club(v.clubId), rq = execReq(v.clubId, v.role);
       return `<tr><td>${crest(c)}</td><td><b>${esc(c.name)}</b><br><span class="mute" style="font-size:.78rem">${TIERS[c.tier].name}</span></td><td>${EROLE[v.role]}</td>
        <td>${esc(rq.txt)} ${rq.ok ? '<span class="ok-t">✔</span>' : '<span class="bad-t">✖</span>'}</td><td>${starStr(clamp(execPrestige(v.clubId, v.role) / 17, 0.5, 5))}</td>
        <td class="n">${Math.round(cityDist(c, p) * 11)} km</td><td class="n">${pend.has(v.id) ? '<span class="pill">candidato</span>' : `<button class="pri" data-ap="${v.id}" ${rq.ok ? '' : 'disabled'}>Candidati</button>`}</td></tr>`; }).join('')}</table>`
-      : '<p class="mute">Nessun incarico libero al momento.</p>'}</div></div>`;
+      : '<p class="mute">Nessun incarico libero al momento.</p>'}</div>`}</div>`;
 };
 XBIND.lavoro = () => {
   $('#bToCoach').onclick = async () => {
@@ -88,7 +91,14 @@ XBIND.lavoro = () => {
     if (r.i === 1) { backToCoach(); saveLocal(); VIEW = 'lavoro'; render(); }
   };
   document.querySelectorAll('[data-ap]').forEach(b => b.onclick = () => { const er = execApply(+b.dataset.ap); toast(er || 'Candidatura inviata'); saveLocal(); render(); });
-  if ($('#bRes')) $('#bRes').onclick = async () => { const r = await modal('Dimettersi?', 'Lasci subito la società.', [['Annulla'], ['Mi dimetto', 'no']]); if (r.i === 1) { execResign(); saveLocal(); render(); } };
+  if ($('#bRes')) $('#bRes').onclick = async () => {
+    if (S.exec.job.role === 'pres') { const v = Math.round(clubValue(club(presCid())) * 0.85 / 1000) * 1000 + Math.min(0, P_().cash);
+      const r = await modal('Vendere la società?', `Un acquirente si trova subito, ma al ribasso: circa ${eur(Math.max(0, v))} (valore delle quote meno i debiti).`, [['Annulla'], ['Vendo', 'no']]); if (r.i === 1) { toast(presSell(Math.max(0, v))); saveLocal(); render(); } return; }
+    const r = await modal('Dimettersi?', 'Lasci subito la società.', [['Annulla'], ['Mi dimetto', 'no']]); if (r.i === 1) { execResign(); saveLocal(); render(); } };
+  document.querySelectorAll('[data-buy]').forEach(b => b.onclick = async () => {
+    const o = clubsForSale().find(x => x.id === +b.dataset.buy), c = club(o.id);
+    const r = await modal('Comprare ' + esc(c.name) + '?', `Paghi ${eur(o.price)} per le quote${o.debt > 0 ? ` e ti fai carico di ${eur(o.debt)} di debiti` : o.debt < 0 ? `; in cassa trovi ${eur(-o.debt)}` : ''}. ${S.exec.job ? 'Lasci l\'incarico attuale.' : ''}`, [['Annulla'], ['Compro', 'pri']]);
+    if (r.i === 1) { const er = buyClub(o.id); toast(er || 'Sei il nuovo presidente'); saveLocal(); if (!er) VIEW = 'home'; render(); } });
 };
 
 function nextWin(win) { const w = S.week; const f = win.map(x => x[0]).sort((a, b) => a - b); return f.find(a => a > w) || f[0]; }
@@ -369,4 +379,107 @@ document.addEventListener('click', async ev => {
   else if (k === 'ren') return mkRenewUI(id);
   else if (k === 'resc') return mkRescUI(id);
   saveLocal(); render();
+});
+
+/* ---------- presidente (V.0.8.0) ---------- */
+function presSaleCard() {
+  const e = S.exec, l = clubsForSale().slice().sort((a, b) => b.price - a.price), p = S.player;
+  if (!l.length) return '';
+  return `<div class="card"><h3>Società in vendita</h3><p class="mute" style="font-size:.85rem;margin-top:0">Il tuo patrimonio: <b>${eur(Math.round(p.money))}</b>. Il prezzo è quello delle quote; i debiti (o i soldi in cassa) passano a te. L'elenco cambia ogni tre mesi.</p>
+   <table class="stack"><tr><th></th><th>Società</th><th>Categoria</th><th>Prezzo</th><th>Debiti</th><th>Bacino</th><th></th></tr>
+   ${l.map(o => { const c = club(o.id); return `<tr><td>${crest(c)}</td><td><a class="lnk" data-lc="${c.id}">${esc(c.name)}</a>${o.idol ? ' <span class="pill gold">qui eri un idolo</span>' : ''}<br><span class="mute" style="font-size:.78rem">${esc(c.city)}</span></td><td>${TIERS[c.tier].name}</td>
+     <td>${eur(o.price)}</td><td>${o.debt > 0 ? '<span class="bad-t">' + eur(o.debt) + '</span>' : 'in cassa ' + eur(-o.debt)}</td><td>${starStr(clamp(clubSize(c) * 2.5, 0.5, 5))}</td>
+     <td class="n"><button class="pri" data-buy="${o.id}" ${p.money >= o.price ? '' : 'disabled'}>${p.money >= o.price ? 'Compra' : 'Troppo cara'}</button></td></tr>`; }).join('')}</table></div>`;
+}
+const fansBar = v => confBar(v) + `<span class="mute" style="font-size:.8rem">${Math.round(v)}/100</span>`;
+function presLedTable(led, cols) {
+  const ks = Object.keys(PR_VOCI), ent = ks.filter(k => (led[k] || 0) > 0), usc = ks.filter(k => (led[k] || 0) < 0);
+  const tot = Object.values(led).reduce((a, b) => a + b, 0);
+  return `<table><tr><th>Entrate</th><th class="n"></th></tr>${ent.map(k => `<tr><td>${PR_VOCI[k]}</td><td class="n ok-t">${eur(Math.round(led[k]))}</td></tr>`).join('') || '<tr><td class="mute">—</td><td></td></tr>'}
+    <tr><th>Uscite</th><th></th></tr>${usc.map(k => `<tr><td>${PR_VOCI[k]}</td><td class="n bad-t">${fmtK(led[k])}</td></tr>`).join('') || '<tr><td class="mute">—</td><td></td></tr>'}
+    <tr><td><b>Risultato</b></td><td class="n"><b class="${tot >= 0 ? 'ok-t' : 'bad-t'}">${fmtK(tot)}</b></td></tr></table>`;
+}
+function presHome() {
+  const e = S.exec, p = P_(), c = club(presCid()), z = presCoach(), pos = posNow();
+  const avg = p.att.length ? Math.round(p.att.reduce((a, b) => a + b, 0) / p.att.length) : 0;
+  return `<div class="grid">
+   <div class="card hl"><div class="row">${crest(c, true)}<div><h2 style="margin:0">${esc(c.name)}</h2><span class="mute">Presidente ${esc(S.player.nome)} ${esc(S.player.cognome)} · dal ${seasonLabel(p.since)} · ${TIERS[c.tier].name}</span></div></div>
+    <div class="kv" style="margin-top:12px"><span>Classifica</span><span>${pos}° in ${esc(compOfClub(c.id).name)} (obiettivo: ${OBJ_L[p.obj].toLowerCase()}, ${presExpPos()}° o meglio)</span>
+     <span>Cassa</span><span class="${p.cash < 0 ? 'bad-t' : ''}">${fmtK(p.cash)}${p.loan ? ' · prestito ' + eur(p.loan) : ''}</span><span>Risultato della stagione</span><span>${fmtK(Object.values(p.led).reduce((a, b) => a + b, 0))}</span>
+     <span>Il tuo patrimonio</span><span>${eur(Math.round(S.player.money))}</span>
+     <span>Umore dei tifosi</span><span>${fansBar(p.fans)}</span><span>Spettatori medi</span><span>${avg || '—'} / ${p.cap} posti${p.abb ? ' · ' + p.abb + ' abbonati' : ''}</span>
+     <span>Allenatore</span><span>${z ? `<a class="lnk" data-lk="${z.id}">${esc(z.name)}</a> ${starsOf(coachQ(z) * 5)}` : '—'}</span><span>Direttore sportivo</span><span>${esc(p.ds.nome)} ${starsOf(p.ds.q * 5)}</span>
+     <span>Sponsor di maglia</span><span>${p.spons ? esc(p.spons.n) + ' · ' + eur(p.spons.amt) + '/anno' : '<span class="bad-t">nessuno</span>'}</span><span>Forza squadra</span><span>${starStr(stars(c.str))}</span></div></div>
+   <div class="card"><h3>Ultimi risultati</h3>${resTable(S.myRes.slice(-6).reverse())}</div>
+   <div class="card"><h3>Posta recente</h3>${S.msgs.slice(0, 6).map(m => `<div class="msg ${m.read ? '' : 'unread'}" data-m="${m.id}"><div><div class="t">${esc(m.title)}${m.state === 'open' ? ' <span class="pill gold">da decidere</span>' : ''}</div><div class="f">${esc(m.from)}</div></div></div>`).join('')}</div></div>`;
+}
+XVIEWS.bilancio = () => {
+  const p = P_(), c = club(presCid()), sel = (id, L, cur) => `<select id="${id}">${L.map(([k, n]) => `<option value="${k}" ${cur === k ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
+  const wb = presWages();
+  return `<div class="grid">
+   <div class="card"><h3>Stagione ${seasonLabel(S.season)} (finora)</h3>${presLedTable(p.led)}
+    <p class="mute" style="font-size:.8rem">Ricavi attesi in un anno per una società come la nostra: circa ${eur(Math.round(p.R))}. Le entrate fisse arrivano settimana per settimana, i biglietti a ogni partita in casa, gli abbonamenti in estate.</p></div>
+   <div class="card"><h3>Le tue decisioni</h3><div class="kv">
+     <span>Cassa</span><span class="${p.cash < 0 ? 'bad-t' : ''}">${fmtK(p.cash)} (scoperto concesso fino a ${eur(Math.round(p.R * 0.15))}, al 7%)</span>
+     <span>Prestito bancario</span><span>${eur(p.loan)} al 5%</span>
+     <span>Monte ingaggi</span><span class="${wb > p.tetto * p.R ? 'bad-t' : ''}">${eur(wb)} (tetto ${eur(Math.round(p.tetto * p.R))})</span></div>
+    <label>Prezzo dei biglietti</label>${sel('pPrice', PRICE_L.map(x => [x[0], x[1]]), p.price_l)}
+    <label>Investimento nel settore giovanile</label>${sel('pYinv', YINV_L.map(x => [x[0], x[1]]), p.yinv)}
+    <label>Tetto ingaggi per il DS (sui ricavi attesi)</label>${sel('pTetto', [[0.5, '50%: prudente'], [0.6, '60%'], [0.65, '65%: normale'], [0.75, '75%'], [0.9, '90%: tutto sulla squadra']].map(([v, n]) => [String(v), n]), String(p.tetto))}
+    <label>Budget per i trasferimenti del DS (€)</label><input id="pMb" type="number" step="1000" min="0" value="${Math.round(p.mb)}">
+    <label>Obiettivo dichiarato</label>${sel('pObj', OBJ_L.map((n, i) => [String(i), n]), String(p.obj))}
+    <div class="row" style="margin-top:12px;flex-wrap:wrap;gap:6px"><button id="pRecap">Versa soldi tuoi in società…</button>${p.loan ? '<button id="pRepay">Restituisci il prestito…</button>' : ''}</div>
+    <p class="mute" style="font-size:.8rem">Il DS compra e firma da solo, ma solo dentro il budget e il tetto ingaggi. Un obiettivo alto alza le attese dei tifosi: se i risultati non arrivano, l'umore cala. Prezzi alti incassano di più a partita ma portano meno gente.</p></div>
+   <div class="card" style="grid-column:1/-1"><h3>Stagioni precedenti</h3>${p.hist.length ? `<table class="stack"><tr><th>Stagione</th><th>Categoria</th><th class="n">Pos.</th><th class="n">Spettatori</th><th class="n">Umore</th><th class="n">Risultato</th><th class="n">Cassa a fine anno</th></tr>
+    ${p.hist.map(h => `<tr><td>${h.s}</td><td>${TIERS[h.tier].name}</td><td class="n">${h.pos}°</td><td class="n">${h.att}</td><td class="n">${h.fans}</td><td class="n ${h.tot >= 0 ? 'ok-t' : 'bad-t'}">${fmtK(h.tot)}</td><td class="n">${fmtK(h.cash)}</td></tr>`).join('')}</table>` : '<p class="mute">Nessuna stagione chiusa da presidente.</p>'}</div></div>`;
+};
+XBIND.bilancio = () => {
+  const on = (id, k) => { if ($('#' + id)) $('#' + id).onchange = ev => { presSet(k, ev.target.value); saveLocal(); render(); }; };
+  on('pPrice', 'price_l'); on('pYinv', 'yinv'); on('pTetto', 'tetto'); on('pMb', 'mb'); on('pObj', 'obj');
+  $('#pRecap').onclick = async () => { const r = await modal('Versare soldi in società', `Hai ${eur(Math.round(S.player.money))}.<label>Quanto versi (€)</label><input id="rv" type="number" step="1000" min="0" value="${Math.max(0, Math.round(-P_().cash / 1000) * 1000)}">`, [['Annulla'], ['Versa', 'pri']], () => +$('#rv').value || 0);
+    if (r.i === 1) { toast(presRecap(r.data) || ''); saveLocal(); render(); } };
+  if ($('#pRepay')) $('#pRepay').onclick = async () => { const r = await modal('Restituire il prestito', `<label>Quanto restituisci (€)</label><input id="rv" type="number" step="1000" min="0" value="${P_().loan}">`, [['Annulla'], ['Restituisci', 'pri']], () => +$('#rv').value || 0);
+    if (r.i === 1) { toast(presRepay(r.data) || ''); saveLocal(); render(); } };
+};
+XVIEWS.stadio = () => {
+  const p = P_(), c = club(presCid()), avg = p.att.length ? Math.round(p.att.reduce((a, b) => a + b, 0) / p.att.length) : 0;
+  return `<div class="grid">
+   <div class="card"><h3>Lo stadio</h3><div class="kv"><span>Capienza</span><span>${p.cap} posti</span><span>Comfort</span><span>${starStr(p.comf)}</span>
+    <span>Spettatori medi</span><span>${avg || '—'}${avg ? ' (' + Math.round(avg / p.cap * 100) + '% di riempimento)' : ''}</span><span>Abbonati</span><span>${p.abb || '—'}</span>
+    <span>Lavori</span><span>${p.works ? `${WORKS[p.works.k].n}: finiscono tra ${p.works.end - mkNow()} settimane` : 'nessuno'}</span></div>
+    <h3 style="margin-top:14px">Investimenti</h3>${Object.entries(WORKS).map(([k, W]) => `<div class="row" style="justify-content:space-between;margin:6px 0"><span>${W.n}<br><span class="mute" style="font-size:.8rem">${eur(Math.round(p.R * W.f / 1000) * 1000)} · ${W.d} settimane</span></span><button data-work="${k}" ${p.works ? 'disabled' : ''}>Avvia</button></div>`).join('')}</div>
+   <div class="card"><h3>I tifosi</h3><div class="kv"><span>Umore</span><span>${fansBar(p.fans)}</span><span>Cosa si aspettano</span><span>${OBJ_L[p.obj]}</span><span>Ultime presenze</span><span>${p.att.slice(-6).join(' · ') || '—'}</span></div>
+    <p class="mute" style="font-size:.8rem">L'umore sale con le vittorie e con i risultati sopra le attese, scende con le sconfitte e con le promesse non mantenute. Conta per gli spettatori, il merchandising, gli sponsor e per le contestazioni.</p></div></div>`;
+};
+XBIND.stadio = () => document.querySelectorAll('[data-work]').forEach(b => b.onclick = () => { toast(presWork(b.dataset.work) || ''); saveLocal(); render(); });
+XVIEWS.pstaff = () => {
+  const p = P_(), z = presCoach(), cands = presCoachCands(), ds = presDSCands();
+  return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">
+   <div class="card"><h3>Allenatore</h3>${z ? `<div class="kv"><span>Nome</span><span><a class="lnk" data-lk="${z.id}">${esc(z.name)}</a></span><span>Qualità</span><span>${starsOf(coachQ(z) * 5)}</span><span>Stile e modulo</span><span>${{ tat: 'tattico', tec: 'tecnico', fis: 'atletico' }[z.style]} · ${z.mod}</span><span>Ingaggio</span><span>${eur(presCoachSal(z))}</span><span>In panchina dal</span><span>${seasonLabel(z.since)}</span></div>` : '<p class="bad-t">Nessun allenatore!</p>'}
+    ${p.sack ? '<p class="gold">Hai deciso l\'esonero: scegli il sostituto qui sotto.</p>' : ''}
+    <h3 style="margin-top:14px">Allenatori liberi</h3><table class="stack"><tr><th>Nome</th><th class="n">Età</th><th>Qualità</th><th>Stile</th><th>Modulo</th><th class="n">Ingaggio</th><th></th></tr>
+    ${cands.map(x => `<tr><td><a class="lnk" data-lk="${x.id}">${esc(x.name)}</a></td><td class="n">${ageAtNato(x.nato)}</td><td>${starsOf(coachQ(x) * 5)}</td><td>${{ tat: 'tattico', tec: 'tecnico', fis: 'atletico' }[x.style]}</td><td>${x.mod}</td><td class="n">${eur(presCoachSal(x))}</td><td class="n"><button class="pri" data-hc="${x.id}">${z ? 'Esonera e prendi' : 'Prendi'}</button></td></tr>`).join('') || '<tr><td colspan="7" class="mute">Nessuno disponibile.</td></tr>'}</table>
+    <p class="mute" style="font-size:.8rem">Esonerare costa metà dell'ingaggio dell'allenatore (un quarto a stagione finita).</p></div>
+   <div class="card"><h3>Direttore sportivo</h3><div class="kv"><span>Nome</span><span>${esc(p.ds.nome)}</span><span>Qualità</span><span>${starsOf(p.ds.q * 5)}</span><span>Ingaggio</span><span>${eur(p.ds.sal)}</span></div>
+    <p class="mute" style="font-size:.8rem">Un DS bravo trova giocatori migliori con gli stessi soldi.</p>
+    <table class="stack"><tr><th>Candidato</th><th>Qualità</th><th class="n">Ingaggio</th><th></th></tr>${ds.map((d, i) => `<tr><td>${esc(d.nome)}</td><td>${starsOf(d.q * 5)}</td><td class="n">${eur(d.sal)}</td><td class="n"><button data-hd="${i}">Assumi</button></td></tr>`).join('')}</table></div></div>`;
+};
+XBIND.pstaff = () => {
+  document.querySelectorAll('[data-hc]').forEach(b => b.onclick = async () => { const r = await modal('Cambiare allenatore?', 'Il nuovo allenatore arriva subito.', [['Annulla'], ['Confermo', 'pri']]); if (r.i === 1) { toast(presHireCoach(+b.dataset.hc) || 'Fatto'); saveLocal(); render(); } });
+  document.querySelectorAll('[data-hd]').forEach(b => b.onclick = () => { toast(presHireDS(+b.dataset.hd)); saveLocal(); render(); });
+};
+XVIEWS.psquadra = () => {
+  const cid = presCid(), c = club(cid), ros = rosterOf(cid).slice().sort((a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo) || b.ovr - a.ovr), xi = new Set(dbBestXI(ros).map(x => x.id));
+  const news = (DB.news || []).filter(n => n[2] === cid || n[3] === cid).slice(-12).reverse();
+  return `<div class="grid" style="grid-template-columns:minmax(0,1fr)"><div class="card"><h3>Rosa della prima squadra (${ros.length})</h3>
+   <table class="stack"><tr><th>Ruolo</th><th>Giocatore</th><th class="n">Età</th><th>Livello</th><th class="n">Ingaggio</th><th class="n">Contratto</th></tr>
+   ${ros.map(x => `<tr><td>${ROLES[x.ruolo].name}</td><td><a class="lnk" data-lq="${x.id}">${esc(x.nome)} ${esc(x.cognome)}</a>${xi.has(x.id) ? ' <span class="pill">titolare</span>' : ''}</td><td class="n">${plEta(x)}</td><td>${starStr(stars(x.ovr))}</td><td class="n">${eur(plWage(x))}</td><td class="n">${x.ln ? 'prestito' : x.ct + (x.ct > 1 ? ' stagioni' : ' stagione')}</td></tr>`).join('')}</table>
+   <p class="mute" style="font-size:.8rem">La rosa la costruisce il tuo direttore sportivo, dentro il budget e il tetto ingaggi che decidi in Bilancio. I movimenti arrivano ogni mese in Posta.</p></div></div>`;
+};
+// le scelte del presidente in Posta
+document.addEventListener('click', ev => {
+  const a = ev.target.closest('[data-pc]'); if (!a || typeof S === 'undefined' || !S || S.mode !== 'exec') return;
+  const m = S.msgs.find(x => x.id === +a.dataset.pc); if (!m) return;
+  const t = a.dataset.k === 'take' ? presTake(m) : a.dataset.k === 'no' ? (m.state = 'declined', '') : presChoice(m.id, a.dataset.k);
+  if (t) toast(t); saveLocal(); render();
 });

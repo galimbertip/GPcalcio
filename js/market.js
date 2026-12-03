@@ -445,7 +445,7 @@ function mkSeasonEnd() {        // chiamata da dbSeasonEnd prima dei contratti
 function mkExpiry(x) {
   const mine = mkMine();
   if (x.pre) { const p = x.pre; delete x.pre; dbMove(x, p.c, 'parametro zero'); x.ct = p.y + 1; x.w = p.w; if (p.cr) x.cr = p.cr; return true; }
-  if (mine != null && x.cl === mine) { (S.mkGone = S.mkGone || []).push(mkNm(x)); dbNews(x, x.cl, -1, 'svincolato'); dbMove(x, -1, 'svincolato'); delete x.w; return true; }
+  if (mine != null && x.cl === mine) { (S.mkGone = S.mkGone || []).push(mkNm(x)); dbNews(x, x.cl, -1, 'svincolato'); dbMove(x, -1, 'scaduto'); delete x.w; return true; }
   return false;
 }
 function mkExpiryMsg() {
@@ -611,4 +611,41 @@ function pMarketWeek() {
     else if (s.open && S.week <= END_WEEK && R() < 0.25) genOffers(0.6);          // mercato invernale
     else if (s.open && agentOf() && R() < agentQ() / 120) genOffers(1);
   }
+}
+
+/* ---------- riepilogo mensile dei movimenti della società (V.0.8.0) ----------
+   Tutte le squadre del club che segui (prima squadra e, da calciatore, la tua squadra giovanile): arrivi e partenze,
+   compresi svincoli, contratti scaduti, ritiri, prestiti e rientri. Arriva il primo lunedì di ogni mese. */
+function mktWatch() {
+  if (S.mode === 'exec') { const m = mkMine(); return m != null ? m : typeof presCid === 'function' ? presCid() : null; }
+  if (S.mode === 'coach') return null;
+  const c = S.player && S.player.clubId != null ? club(S.player.clubId) : null; return c ? c.id : null;
+}
+const MKT_T = { acquisto: 'acquisto', firma: 'da svincolato', prestito: 'in prestito', rientro: 'rientro dal prestito', riscatto: 'riscatto', cessione: 'cessione', svincolato: 'svincolato', 'parametro zero': 'a parametro zero', vivaio: 'dal vivaio', ritiro: 'si ritira', scaduto: 'contratto scaduto', annata: 'passa alla categoria successiva', nuovo: 'nuovo arrivo', lascia: 'lascia la squadra' };
+function mktLog(x, from, to, t, cat) {
+  const w = mktWatch(); if (w == null || (from !== w && to !== w)) return;
+  const nm = x.nome + ' ' + x.cognome, r = x.ruolo ? ROLES[x.ruolo].name.toLowerCase() : '', age = x.nato != null ? plEta(x) : x.eta;
+  (S.mktLog = S.mktLog || []).push({ n: nm, r, a: age, from, to, t, cat: cat || 'Prima squadra', d: S.week });
+  // da calciatore: un concorrente forte nel tuo ruolo lo sai subito
+  if (S.mode !== 'exec' && !S.evMove && to === w && cat == null && S.player.status === 'senior' && x.ruolo === S.player.ruolo && x.ovr > ovr() && dbOn())
+    addMsg('Mercato — ' + club(w).name, 'Arriva un concorrente: ' + nm, `${nm} (${age} anni) arriva nel tuo ruolo ed è forte. Il posto è in discussione.`);
+}
+function mktMonthly() {
+  const d = curDate(), key = d.getFullYear() * 12 + d.getMonth();
+  if (S.mktMonth == null) { S.mktMonth = key; return; }
+  if (key === S.mktMonth) return;
+  const prevD = new Date(d); prevD.setDate(prevD.getDate() - 7);
+  S.mktMonth = key;
+  const l = S.mktLog || []; S.mktLog = [];
+  const w = mktWatch(); if (w == null || !l.length) return;
+  const c = club(w), mese = prevD.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
+  const cats = [...new Set(l.map(e => e.cat))];
+  const other = id => id >= 0 ? club(id).name : null;
+  const body = cats.map(cat => {
+    const L = l.filter(e => e.cat === cat), inn = L.filter(e => e.to === w), out = L.filter(e => e.from === w);
+    const fi = e => `${e.n}${e.r ? ' (' + e.r + (e.a ? ', ' + e.a + ' anni' : '') + ')' : ''}` + (other(e.from) ? ' dal ' + other(e.from) : '') + (MKT_T[e.t] && e.t !== 'acquisto' ? ' — ' + MKT_T[e.t] : '');
+    const fo = e => `${e.n}${e.r ? ' (' + e.r + ')' : ''}` + (other(e.to) ? ' al ' + other(e.to) : '') + (MKT_T[e.t] && e.t !== 'cessione' && e.t !== 'acquisto' ? ' — ' + MKT_T[e.t] : '');
+    return `${cat.toUpperCase()}\nArrivi (${inn.length}): ${inn.length ? inn.map(fi).join('; ') : 'nessuno'}.\nPartenze (${out.length}): ${out.length ? out.map(fo).join('; ') : 'nessuna'}.`;
+  }).join('\n\n');
+  addMsg('Mercato — ' + c.name, 'Movimenti di mercato · ' + mese, body);
 }

@@ -5,9 +5,65 @@ const $ = s => document.querySelector(s);
 const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let VIEW = 'home', SEL = {}, CREATE = null;
 
+// stemmi generati (V.0.8.0): forma, disegno, simbolo e colori sociali sempre uguali per ogni società, inventati (niente loghi veri)
+const CREST_CACHE = new Map();
+function crestHash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function crestRng(seed) { let a = seed; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const CREST_SHAPES = {
+  scudo: 'M6 4h88v42c0 26-20 42-44 50C26 88 6 72 6 46z',
+  sannita: 'M6 4h88v30c0 34-22 52-44 62C28 86 6 68 6 34z',
+  francese: 'M6 4h88v54c0 12-8 20-20 24L50 96 26 82C14 78 6 70 6 58z',
+  tondo: 'M50 2a48 48 0 1 0 0.01 0z',
+  ovale: 'M50 2c26 0 42 22 42 48S76 98 50 98 8 76 8 50 24 2 50 2z',
+  quadro: 'M14 4h72a10 10 0 0 1 10 10v58c0 10-6 16-16 18L50 98 20 90C10 88 4 82 4 72V14A10 10 0 0 1 14 4z',
+};
+const CREST_ICONS = {
+  stella: 'M50 30l5.9 12 13.1 1.9-9.5 9.3 2.2 13.1L50 60.1l-11.7 6.2 2.2-13.1-9.5-9.3 13.1-1.9z',
+  torre: 'M38 68V44h-4v-10h6v5h5v-5h10v5h5v-5h6v10h-4v24zM47 68v-9a3 3 0 0 1 6 0v9z',
+  corona: 'M32 62l-3-22 11 9 10-14 10 14 11-9-3 22zM32 66h36v5H32z',
+  monti: 'M26 66l14-22 7 10 9-16 18 28z',
+  onde: 'M28 48q5.5-6 11 0t11 0 11 0 11 0v6q-5.5-6-11 0t-11 0-11 0-11 0zM28 60q5.5-6 11 0t11 0 11 0 11 0v6q-5.5-6-11 0t-11 0-11 0-11 0z',
+  sole: 'M50 40a10 10 0 1 0 .01 0zM50 26v8M50 66v8M26 50h8M66 50h8M33 33l6 6M61 61l6 6M33 67l6-6M61 39l6-6',
+  pallone: 'M50 34a16 16 0 1 0 .01 0zM50 42l6 4-2 7h-8l-2-7z',
+  croce: 'M45 32h10v13h13v10H55v15H45V55H32V45h13z',
+  giglio: 'M50 30c5 6 6 14 0 22-6-8-5-16 0-22zM36 44c6 0 10 5 11 12-7 0-11-5-11-12zM64 44c-6 0-10 5-11 12 7 0 11-5 11-12zM38 58h24v4H38zM47 62h6v8h-6z',
+  aquila: 'M50 36c4 0 6 3 6 6l14-6-6 10 8 2-12 6 2 10-6-4-6 10-6-10-6 4 2-10-12-6 8-2-6-10 14 6c0-3 2-6 6-6z',
+};
+function crestSVG(c, big) {
+  const key = c.id + (big ? 'b' : 's') + c.col.join(); if (CREST_CACHE.has(key)) return CREST_CACHE.get(key);
+  const r = crestRng(crestHash(c.name + '|' + (c.founded || 0))), pk = a => a[Math.floor(r() * a.length)];
+  const c1 = c.col[0], c2 = c.col[1], gold = '#d8b24a', pro = c.tier <= 2;
+  const shape = pk(Object.keys(CREST_SHAPES)), round = shape === 'tondo' || shape === 'ovale';
+  const pat = pk(['pieno', 'strisce', 'strisce', 'bande', 'diagonale', 'meta', 'quarti', 'cuneo', 'palo', 'croce', 'cerchi']);
+  const coast = /mare|marina|porto|lido|riva|bari|napoli|genova|livorno|palermo|ancona|pescara|venezia|trieste|salerno|cagliari|rimini|catania|taranto|messina|siracusa|brindisi|savona/i.test(c.name + ' ' + (c.city || ''));
+  const icon = coast && r() < 0.6 ? 'onde' : c.geo < 22 && r() < 0.3 ? 'monti' : pk(Object.keys(CREST_ICONS));
+  const id = 'k' + c.id + (big ? 'b' : 's'), P = CREST_SHAPES[shape];
+  let fill = '';
+  const n = pk([3, 5, 7]), w = 100 / n;
+  if (pat === 'pieno') fill = `<rect width="100" height="100" fill="${c1}"/>`;
+  if (pat === 'strisce') fill = `<rect width="100" height="100" fill="${c1}"/>` + Array.from({ length: n }, (_, i) => i % 2 ? `<rect x="${i * w}" width="${w}" height="100" fill="${c2}"/>` : '').join('');
+  if (pat === 'bande') fill = `<rect width="100" height="100" fill="${c1}"/>` + Array.from({ length: n }, (_, i) => i % 2 ? `<rect y="${i * w}" height="${w}" width="100" fill="${c2}"/>` : '').join('');
+  if (pat === 'diagonale') fill = `<rect width="100" height="100" fill="${c1}"/><path d="${r() < 0.5 ? 'M0 70L70 0h30L0 100z' : 'M30 0h30L100 40v30z'}" fill="${c2}"/>`;
+  if (pat === 'meta') fill = `<rect width="100" height="100" fill="${c1}"/><rect x="50" width="50" height="100" fill="${c2}"/>`;
+  if (pat === 'quarti') fill = `<rect width="100" height="100" fill="${c1}"/><rect x="50" width="50" height="50" fill="${c2}"/><rect y="50" width="50" height="50" fill="${c2}"/>`;
+  if (pat === 'cuneo') fill = `<rect width="100" height="100" fill="${c1}"/><path d="M0 40L50 72 100 40v22L50 94 0 62z" fill="${c2}"/>`;
+  if (pat === 'palo') fill = `<rect width="100" height="100" fill="${c1}"/><rect x="36" width="28" height="100" fill="${c2}"/>`;
+  if (pat === 'croce') fill = `<rect width="100" height="100" fill="${c1}"/><rect x="42" width="16" height="100" fill="${c2}"/><rect y="38" width="100" height="16" fill="${c2}"/>`;
+  if (pat === 'cerchi') fill = `<rect width="100" height="100" fill="${c1}"/><circle cx="50" cy="50" r="30" fill="${c2}"/><circle cx="50" cy="50" r="22" fill="${c1}"/>`;
+  // il simbolo: sul colore che contrasta di più
+  const iconCol = ['pieno', 'meta', 'quarti', 'diagonale'].includes(pat) ? c2 : pat === 'palo' || pat === 'croce' || pat === 'cerchi' ? (pro ? gold : '#fff') : '#fff';
+  const ic = CREST_ICONS[icon], stroke = icon === 'sole';
+  const iconSvg = `<g transform="translate(50 ${big ? (round ? 42 : 37) : (round ? 48 : 44)}) scale(${big ? 0.82 : 1.15}) translate(-50 -50)">${stroke ? `<path d="${ic}" fill="none" stroke="${iconCol}" stroke-width="5" stroke-linecap="round"/>` : `<path d="${ic}" fill="${iconCol}" stroke="#0007" stroke-width="1.2"/>`}</g>`;
+  const ini = initials(c.name).slice(0, 3), border = pro ? gold : c2 === '#ffffff' || c2 === '#fff' ? '#0009' : c2;
+  const band = big ? `<rect x="${round ? 14 : 8}" y="${round ? 64 : 58}" width="${round ? 72 : 84}" height="17" rx="3" fill="#000a"/><text x="50" y="${round ? 77 : 71}" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="12.5" fill="#fff" letter-spacing="1">${esc(ini)}</text>` : '';
+  const year = big && c.founded && !round ? `<text x="50" y="${shape === 'francese' ? 88 : 87}" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="7" fill="#fff" opacity=".85">${c.founded}</text>` : '';
+  const svg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="${esc(c.name)}"><defs><clipPath id="${id}"><path d="${P}"/></clipPath><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>
+    <g clip-path="url(#${id})">${fill}${iconSvg}${band}${year}<rect width="100" height="100" fill="url(#${id}g)"/></g><path d="${P}" fill="none" stroke="${border}" stroke-width="${big ? 4 : 6}"/></svg>`;
+  CREST_CACHE.set(key, svg); return svg;
+}
 function crest(c, big) {
   if (!c) return `<span class="crest${big ? ' big' : ''}" style="background:#333;color:#999">—</span>`;
-  return `<span class="crest${big ? ' big' : ''}" style="background:${c.col[0]};color:${c.col[1]}">${esc(initials(c.name))}</span>`;
+  return `<span class="crest2${big ? ' big' : ''}" title="${esc(c.name)}">${crestSVG(c, big)}</span>`;
 }
 function starStr(n) { let s = ''; for (let i = 1; i <= 5; i++) s += n >= i ? '★' : n >= i - 0.5 ? '<span class="half">★</span>' : '<span class="empty">★</span>'; return `<span class="stars">${s}</span>`; }
 function aCls(v) { return v < 6 ? 'a1' : v < 11 ? 'a2' : v < 16 ? 'a3' : 'a4'; }
@@ -49,7 +105,7 @@ function showCreate() {
     giorno: rint(1, 28), mese: rint(1, 12), eta: 5, etaAll: 35, piede: 'destro', altezza: 180, ruolo: 'C', numero: 10, destino: 'casuale', studio: 'diploma', passato: 'dilettante' };
   const c = CREATE;
   const modes = [['calciatore', 'Calciatore', 'Dai Piccoli Amici al ritiro', true], ['allenatore', 'Allenatore', 'Dalla gavetta alla panchina', true],
-    ['dirigente', 'Dirigente', 'Osservatore, DS, direttore tecnico', true], ['presidente', 'Presidente', 'Alla guida di un club', false]];
+    ['dirigente', 'Dirigente', 'Osservatore, DS, direttore tecnico', true], ['presidente', 'Presidente', 'Compri un club e lo guidi', true]];
   const cityOpts = CITIES.slice().sort((a, b) => a[0].localeCompare(b[0])).map(x => `<option ${x[0] === c.citta ? 'selected' : ''}>${esc(x[0])}</option>`).join('');
   const mesi = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
   document.body.innerHTML = `<div class="screen">
@@ -79,13 +135,14 @@ function showCreate() {
        <div><label>Altezza da adulto (cm)</label><input id="altezza" type="number" min="150" max="210" value="${c.altezza}"></div>
      </div>
    </div>
-   ${c.modo === 'allenatore' || c.modo === 'dirigente' ? `<div class="card" style="margin-top:14px"><h3>3 · Il tuo passato</h3>
+   ${c.modo === 'allenatore' || c.modo === 'dirigente' || c.modo === 'presidente' ? `<div class="card" style="margin-top:14px"><h3>3 · Il tuo passato</h3>
      <div class="f3">
        <div><label>Età: <b id="etaL">${c.etaAll}</b> anni</label><input id="eta" type="range" min="18" max="70" value="${c.etaAll}"></div>
        <div><label>Da calciatore</label><select id="passato">${Object.entries(PASSATO).map(([k, v]) => `<option value="${k}" ${c.passato === k ? 'selected' : ''}>${v.n}</option>`).join('')}</select></div>
        <div><label>Titolo di studio</label><select id="studio">${Object.entries(STUDIO).map(([k, v]) => `<option value="${k}" ${c.studio === k ? 'selected' : ''}>${v.n}</option>`).join('')}</select></div>
      </div>
-     <div class="mute" style="font-size:.82rem;margin-top:8px">${c.modo === 'dirigente' ? 'Parti senza diploma da direttore sportivo: si comincia di solito da osservatore o responsabile del vivaio. Passato da calciatore e studi contano nella graduatoria del corso DS.' : 'Parti senza patentini: dovrai fare il corso propedeutico, il test e poi la UEFA C. Il passato da calciatore e gli studi contano nelle graduatorie dei corsi di Coverciano.'}</div>
+     ${c.modo === 'presidente' ? `<div class="f3"><div><label>Patrimonio</label><select id="patr">${Object.entries(PATRIMONIO).map(([k, v]) => `<option value="${k}" ${(c.patr || 'imp') === k ? 'selected' : ''}>${v.n} — ${eur(v.m)}</option>`).join('')}</select></div></div>` : ''}
+     <div class="mute" style="font-size:.82rem;margin-top:8px">${c.modo === 'presidente' ? 'Con il tuo patrimonio compri le quote di una società (e ti fai carico dei suoi debiti). Un imprenditore locale può prendere un club di Promozione o di Prima Categoria; per la Serie A serve un magnate. Il passato da calciatore conta per i tifosi e per la rete di contatti.' : c.modo === 'dirigente' ? 'Parti senza diploma da direttore sportivo: si comincia di solito da osservatore o responsabile del vivaio. Passato da calciatore e studi contano nella graduatoria del corso DS.' : 'Parti senza patentini: dovrai fare il corso propedeutico, il test e poi la UEFA C. Il passato da calciatore e gli studi contano nelle graduatorie dei corsi di Coverciano.'}</div>
    </div>` : `<div class="card" style="margin-top:14px"><h3>3 · Da dove parti</h3>
      <div class="f2">
        <div><label>Età di partenza: <b id="etaL">${c.eta}</b> anni</label><input id="eta" type="range" min="5" max="30" value="${c.eta}">
@@ -98,7 +155,7 @@ function showCreate() {
      </div>
      <label>Titolo di studio (servirà se un giorno farai l'allenatore)</label><select id="studio" style="max-width:320px">${Object.entries(STUDIO).map(([k, v]) => `<option value="${k}" ${c.studio === k ? 'selected' : ''}>${v.n}</option>`).join('')}</select>
    </div>`}
-   <div class="row" style="justify-content:flex-end;margin:16px 0 40px"><button class="pri" id="bGo">${c.modo === 'allenatore' ? 'Inizia da allenatore →' : c.modo === 'dirigente' ? 'Inizia da dirigente →' : 'Avanti: scegli la squadra →'}</button></div>
+   <div class="row" style="justify-content:flex-end;margin:16px 0 40px"><button class="pri" id="bGo">${c.modo === 'allenatore' ? 'Inizia da allenatore →' : c.modo === 'dirigente' ? 'Inizia da dirigente →' : c.modo === 'presidente' ? 'Inizia da presidente →' : 'Avanti: scegli la squadra →'}</button></div>
   </div>${verTag()}`;
   const hint = () => {
     const e = +$('#eta').value; $('#etaL').textContent = e;
@@ -112,18 +169,19 @@ function showCreate() {
   document.querySelectorAll('.mode').forEach(b => b.onclick = () => { if (!b.disabled) { c.modo = b.dataset.m; showCreate(); } });
   $('#bBack').onclick = () => { CREATE = null; showTitle(); };
   $('#bGo').onclick = () => {
-    for (const k of ['nome', 'cognome', 'sopr', 'citta', 'luogo', 'naz', 'piede', 'ruolo', 'destino', 'studio', 'passato']) if ($('#' + k)) c[k] = $('#' + k).value.trim();
+    for (const k of ['nome', 'cognome', 'sopr', 'citta', 'luogo', 'naz', 'piede', 'ruolo', 'destino', 'studio', 'passato', 'patr']) if ($('#' + k)) c[k] = $('#' + k).value.trim();
     for (const k of ['giorno', 'mese', 'numero', 'altezza']) c[k] = +$('#' + k).value;
-    if (c.modo === 'allenatore' || c.modo === 'dirigente') c.etaAll = +$('#eta').value; else c.eta = +$('#eta').value;
+    if (c.modo === 'allenatore' || c.modo === 'dirigente' || c.modo === 'presidente') c.etaAll = +$('#eta').value; else c.eta = +$('#eta').value;
     if (!c.nome || !c.cognome) { toast('Inserisci nome e cognome'); return; }
     c.giorno = clamp(c.giorno || 1, 1, 28);
     // anno di nascita: età compiuta al 1° settembre 2026
     const after = c.mese > 9 || (c.mese === 9 && c.giorno > 1);
-    const eta = c.modo === 'allenatore' || c.modo === 'dirigente' ? c.etaAll : c.eta;
+    const eta = c.modo === 'allenatore' || c.modo === 'dirigente' || c.modo === 'presidente' ? c.etaAll : c.eta;
     const y = 2026 - eta - (after ? 1 : 0);
     const nascita = `${y}-${String(c.mese).padStart(2, '0')}-${String(c.giorno).padStart(2, '0')}`;
     if (c.modo === 'allenatore') { newCoachGame(Object.assign({}, c, { nascita, eta })); saveLocal(); bootGame(); return; }
     if (c.modo === 'dirigente') { newExecGame(Object.assign({}, c, { nascita, eta })); saveLocal(); bootGame(); return; }
+    if (c.modo === 'presidente') { newPresGame(Object.assign({}, c, { nascita, eta })); saveLocal(); VIEW = 'lavoro'; bootGame(); return; }
     newGame(Object.assign({}, c, { nascita }));
     showClubChoice();
   };
@@ -251,9 +309,9 @@ VIEWS.posta = () => {
    <div class="card" style="padding:0;max-height:75vh;overflow:auto">${S.msgs.map(m => `<div class="msg ${m.read ? '' : 'unread'}" data-m="${m.id}" ${sel && m.id === sel.id ? 'style="background:#2c2550"' : ''}>
      <div><div class="t">${esc(m.title)}</div><div class="f">${esc(m.from)} · ${seasonLabel(m.season)} sett. ${m.week}${m.state === 'open' ? ' · <span class="gold">da decidere</span>' : ''}</div></div></div>`).join('')}</div>
    <div class="card">${sel ? `<h2>${linkify(sel.title)}</h2><div class="mute" style="margin-bottom:12px">${linkify(sel.from)}</div><div class="msgbody" style="white-space:pre-line">${linkify(sel.body)}</div>
-     ${sel.type === 'offer' && sel.offer ? offerBox(sel) : ''}${sel.type === 'joboffer' ? jobOfferBox(sel) : ''}${['execjob', 'sellofer', 'execswitch'].includes(sel.type) ? execOfferBox(sel) : ''}${sel.type === 'mkneg' && typeof mkNegBox === 'function' ? mkNegBox(mkNeg(sel.neg)) : ''}${sel.type === 'mkrisc' && sel.state === 'open' ? `<div class="row" style="margin-top:14px"><button class="ok" data-acc="${sel.id}">Lo riscattiamo</button><button class="no" data-dec="${sel.id}">Torna alla sua società</button></div>` : ''}${sel.type === 'event' ? eventBox(sel) : ''}
+     ${sel.type === 'offer' && sel.offer ? offerBox(sel) : ''}${sel.type === 'joboffer' ? jobOfferBox(sel) : ''}${['execjob', 'sellofer', 'execswitch'].includes(sel.type) ? execOfferBox(sel) : ''}${sel.type === 'mkneg' && typeof mkNegBox === 'function' ? mkNegBox(mkNeg(sel.neg)) : ''}${sel.type === 'pres' && sel.state === 'open' ? `<div class="row" style="margin-top:14px;flex-wrap:wrap;gap:6px">${sel.opts.map(([t, k], i) => `<button class="${i === 0 ? 'pri' : ''}" data-pc="${sel.id}" data-k="${k}">${esc(t)}</button>`).join('')}</div>` : ''}${sel.type === 'mkrisc' && sel.state === 'open' ? `<div class="row" style="margin-top:14px"><button class="ok" data-acc="${sel.id}">Lo riscattiamo</button><button class="no" data-dec="${sel.id}">Torna alla sua società</button></div>` : ''}${sel.type === 'event' ? eventBox(sel) : ''}
      ${sel.type === 'career' && sel.state === 'open' ? `<div class="row" style="margin-top:16px"><button class="no" data-acc="${sel.id}">Mi ritiro</button><button class="ok" data-dec="${sel.id}">Ci provo comunque</button></div>` : ''}
-     ${sel.state && sel.state !== 'open' && sel.type !== 'event' && sel.type !== 'mkneg' ? `<p class="mute" style="margin-top:14px">${{ accepted: '✔ Accettata', declined: '✖ Rifiutata', expired: '⌛ Scaduta', neg: '⏳ In trattativa: la risposta arriva la settimana prossima' }[sel.state] || ''}</p>` : ''}`
+     ${sel.state && sel.state !== 'open' && sel.type !== 'event' && sel.type !== 'mkneg' && sel.type !== 'pres' ? `<p class="mute" style="margin-top:14px">${{ accepted: '✔ Accettata', declined: '✖ Rifiutata', expired: '⌛ Scaduta', neg: '⏳ In trattativa: la risposta arriva la settimana prossima' }[sel.state] || ''}</p>` : ''}`
     : '<p class="mute">Nessun messaggio</p>'}</div></div>`;
 };
 function eventBox(m) {

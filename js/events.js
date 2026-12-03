@@ -249,7 +249,7 @@ const EVENTS = [
       if (typeof dbOn === 'function' && dbOn()) {               // un giocatore vero, preso da un'altra squadra
         const o = ovr(), cand = Object.values(DB.pl).filter(x => x.cl >= 0 && x.cl !== me.id && x.ruolo === p.ruolo && x.ovr >= o - 0.5 && x.ovr <= o + 4 && Math.abs(club(x.cl).tier - me.tier) <= 1);
         const x = cand.length ? pick(cand) : null; if (!x) return null;
-        const from = club(x.cl).name; dbMove(x, me.id, 'acquisto'); S.mktMine = []; x.mate = 1; ensureRosters();
+        const from = club(x.cl).name; S.evMove = 1; dbMove(x, me.id, 'acquisto'); S.evMove = 0; x.mate = 1; ensureRosters();
         return { id: x.id, name: mateName(x), from };
       }
       const from = pick(S.clubs.filter(z => z.id !== p.clubId && Math.abs(z.tier - me.tier) <= 1));

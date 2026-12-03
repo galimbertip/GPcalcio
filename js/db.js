@@ -14,6 +14,7 @@ const CAK = [['tat', 'Conoscenza tattica'], ['tec', 'Insegnamento tecnico'], ['f
 function dbOn() { return !!DB && S && (S.mode === 'player' || !S.mode || S.mode === 'exec'); }
 const dbMe = () => S.mode === 'exec' ? null : myClub();      // la squadra del calciatore (nella carriera da dirigente: nessuna)
 const dbMine = () => typeof mkMine === 'function' ? mkMine() : null;   // la squadra del DS
+const dbLock = () => { const m = dbMine(); return m != null ? m : typeof presCid === 'function' ? presCid() : null; };   // allenatore scelto da te (DS o presidente)
 function ageAtNato(nato) { return S.season + 0.67 + Math.max(0, S.week - 1) / 52 - nato; }
 function plEta(x) { return Math.floor(ageAtNato(x.nato)); }
 function plOvr(x) { return Math.round(ovrOf(x.at, x.ruolo) * 10) / 10; }
@@ -171,7 +172,7 @@ function dbSeasonEnd() {
     x.ovr = plOvr(x); delete x._apps;
     // ritiro
     const ret = a >= 38.5 || (a >= 33 && R() < (a - 32) * 0.13) || (x.cl === -1 && a >= 30 && R() < 0.35) || (x.ovr < 14 && a >= 26 && R() < 0.4);
-    if (ret) gone.push(x);
+    if (ret) { gone.push(x); if (typeof mktLog === 'function') mktLog(x, x.cl, -2, 'ritiro'); }
   }
   gone.forEach(x => { if (x.mate) { x.cl = -2; x.rit = S.season; } else delete DB.pl[x.id]; });
   DB._idx = null;
@@ -183,7 +184,7 @@ function dbSeasonEnd() {
     if (typeof mkExpiry === 'function' && mkExpiry(x)) continue;   // precontratti e squadra del DS
     const c = club(x.cl), a = ageAtNato(x.nato), q = x.ovr - c.str;
     if (R() < clamp(0.72 + q * 0.05 - (a > 31 ? 0.2 : 0), 0.1, 0.95)) x.ct = rint(1, 3);
-    else { dbNews(x, x.cl, -1, 'svincolato'); x.cl = -1; delete x.w; }
+    else { dbNews(x, x.cl, -1, 'svincolato'); if (typeof mktLog === 'function') mktLog(x, x.cl, -1, 'scaduto'); x.cl = -1; delete x.w; }
   }
   DB._idx = null;
   if (typeof mkExpiryMsg === 'function') mkExpiryMsg();
@@ -204,7 +205,7 @@ function dbSeasonEnd() {
   S.comps.filter(cm => cm.kind === 'senior').forEach(cm => {
     const t = sortedTable(cm);
     t.forEach((r, i) => {
-      if (r.id === dbMine()) return;                                  // l'allenatore del DS lo sceglie il DS
+      if (r.id === dbLock()) return;                                  // l'allenatore lo scegli tu (DS o presidente)
       const z = coachOfClub(r.id, 'S'); if (!z) { dbHireCoach(r.id, 'S'); return; }
       const bad = i >= t.length * 0.75, age = ageAtNato(z.nato);
       if ((bad && R() < 0.5) || R() < 0.1 || age > 68) { releaseCoach(z); const n = dbHireCoach(r.id, 'S'); if (r.id === (me && me.id)) S.misterNews = n.id; }
@@ -221,7 +222,7 @@ function dbMidSeason() {
   S.comps.filter(cm => cm.kind === 'senior').forEach(cm => {
     const t = sortedTable(cm);
     t.forEach((r, i) => {
-      if ((me && r.id === me.id) || r.id === dbMine()) return;                       // la tua squadra ha la sua logica (misterSacking)
+      if ((me && r.id === me.id) || r.id === dbLock()) return;                       // la tua squadra ha la sua logica (misterSacking)
       if (i >= t.length * 0.8 && R() < 0.22) { releaseCoach(coachOfClub(r.id, 'S')); dbHireCoach(r.id, 'S'); }
     });
   });
@@ -238,9 +239,9 @@ function dbMove(x, to, t) {
     if (to >= 0) { if (!DB._idx.has(to)) DB._idx.set(to, []); DB._idx.get(to).push(x); }
   }
   x.cl = to; x.ct = rint(1, 3); x.js = S.week > END_WEEK ? S.season + 1 : S.season;
+  if (typeof presOnMove === 'function') presOnMove(x, from, to, t);   // la cassa della tua società (presidente)
   dbNews(x, from, to, t); dbTouch();
-  const me = dbMe();
-  if (me && (from === me.id || to === me.id) && dbOn()) (S.mktMine = S.mktMine || []).push([x.id, from, to]);
+  if (typeof mktLog === 'function') mktLog(x, from, to, t);       // per il riepilogo mensile della tua società
 }
 // le altre squadre comprano e firmano svincolati nelle sessioni vere della loro categoria (market.js)
 function dbMarketWeek() {
@@ -263,7 +264,8 @@ function dbMarketWeek() {
     if (!open && R() > 0.3) continue;                     // fuori sessione: solo qualche svincolato
     for (let rep = 0; rep < reps; rep++) {
       const list = rosterOf(c.id), cnt = { P: 0, D: 0, C: 0, A: 0 }; list.forEach(x => cnt[x.ruolo]++);
-      const base = TIERS[c.tier].base, target = Math.min(c.str * 0.6 + base * 0.4, base + 3);   // chi sale si rinforza, ma senza strafare
+      const pc = c.id === (typeof presCid === 'function' ? presCid() : null);
+      const base = TIERS[c.tier].base, target = Math.min(c.str * 0.6 + base * 0.4, base + 3) + (pc ? presTargetAdj() : 0);   // chi sale si rinforza, ma senza strafare (il tuo DS segue budget e tetto ingaggi)
       if (open && list.length > 28) { const w = list.filter(x => !x.ln).sort((a, b) => a.ovr - b.ovr)[0]; if (w) { dbMove(w, -1, 'svincolato'); delete w.w; touched.add(c.id); } continue; }
       for (const r of shuffle(['P', 'D', 'C', 'A'])) {
         const mineR = list.filter(x => x.ruolo === r).sort((a, b) => b.ovr - a.ovr), weak = mineR[XI_N[r] - 1];
@@ -281,28 +283,15 @@ function dbMarketWeek() {
           }
           if (pool.length) { cand = pool.sort((a, b) => b.ovr - a.ovr)[0]; t = 'acquisto'; }
         }
+        if (cand && pc && !presCanBuy(cand, t)) cand = null;
         if (cand) { if (cand.cl >= 0) touched.add(cand.cl); dbMove(cand, c.id, t); delete cand.w; delete cand.cr; touched.add(c.id); cnt[r]++; break; }
       }
     }
   }
   // a stagione in corso la forza delle squadre segue la rosa
   if (S.week <= END_WEEK) touched.forEach(id => { if (id !== mine) club(id).str = Math.round(clubStrDB(id) * 10) / 10; });
-  if (S.mode !== 'exec') mktDigest();
 }
 // i movimenti della tua squadra, in un unico messaggio a settimana
-function mktDigest() {
-  const me = myClub(), l = S.mktMine; S.mktMine = [];
-  if (!me || !l || !l.length) return;
-  const pl = id => DB.pl[id], nm = x => `${x.nome} ${x.cognome} (${ROLES[x.ruolo].name.toLowerCase()}, ${plEta(x)} anni)`;
-  const inn = l.filter(e => e[2] === me.id).map(e => nm(pl(e[0])) + (e[1] >= 0 ? ' dal ' + club(e[1]).name : ' (svincolato)'));
-  const out = l.filter(e => e[1] === me.id).map(e => nm(pl(e[0])) + (e[2] >= 0 ? ' al ' + club(e[2]).name : ' (svincolato)'));
-  if (!inn.length && !out.length) return;
-  const myRole = S.player.ruolo, rival = l.filter(e => e[2] === me.id).map(e => pl(e[0])).find(x => x.ruolo === myRole && x.ovr > ovr());
-  addMsg('Mercato — ' + me.name, 'Movimenti di mercato',
-    (inn.length ? 'Arrivano: ' + inn.join('; ') + '.' : '') + (inn.length && out.length ? '\n' : '') + (out.length ? 'Partono: ' + out.join('; ') + '.' : '') +
-    (rival && S.player.status === 'senior' ? `\nAttenzione: ${rival.nome} ${rival.cognome} gioca nel tuo ruolo ed è forte. Il posto è in discussione.` : ''));
-}
-
 /* ---------- salvataggio: compatto e compresso ---------- */
 function atEnc(at, keys) { return keys.map(k => String.fromCharCode(40 + Math.round((at[k] || 1) * 4))).join(''); }
 function atDec(s, keys, q) { const o = {}; keys.forEach((k, i) => o[k] = (s.charCodeAt(i) - 40) / (q || 4)); return o; }

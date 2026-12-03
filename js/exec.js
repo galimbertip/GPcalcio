@@ -2,7 +2,7 @@
    Diploma di Direttore Sportivo secondo il bando FIGC 2026/27 (CU 22). */
 'use strict';
 
-const EROLE = { oss: 'Osservatore', rsg: 'Responsabile del settore giovanile', ds: 'Direttore sportivo', dt: 'Direttore tecnico' };
+const EROLE = { oss: 'Osservatore', rsg: 'Responsabile del settore giovanile', ds: 'Direttore sportivo', dt: 'Direttore tecnico', pres: 'Presidente' };
 const EATTR = [['val', 'Valutazione del talento'], ['tra', 'Trattativa'], ['eco', 'Gestione economica'], ['ret', 'Rete di contatti'], ['lea', 'Leadership']];
 const AREE = { N: { n: 'Nord', lo: 0, hi: 24 }, C: { n: 'Centro', lo: 24, hi: 56 }, S: { n: 'Sud', lo: 56, hi: 79 }, I: { n: 'Sicilia e Sardegna', lo: 79, hi: 101 } };
 const LIVELLI = { giov: 'Settori giovanili', dil: 'Dilettanti', pro: 'Professionisti' };
@@ -60,7 +60,7 @@ function execReq(cid, role) {
 }
 function execPrestige(cid, role) {
   const v = [85, 68, 52, 40, 30, 21, 14, 9, 5][club(cid).tier];
-  return v * { oss: 0.35, rsg: 0.5, ds: 1, dt: 1.05 }[role];
+  return v * ({ oss: 0.35, rsg: 0.5, ds: 1, dt: 1.05, pres: 1.3 }[role] || 1);
 }
 function execSalary(cid, role) {
   const s = [700000, 180000, 60000, 22000, 9000, 4000, 1800, 800, 300][club(cid).tier];
@@ -258,7 +258,7 @@ function advanceExecWeek() {
   if (j) { const comp = compOfClub(j.clubId); if (comp.weeks.includes(S.week)) pm = { compId: comp.id, clubId: j.clubId, boost: 0 }; }
   for (const c of S.comps) simRound(c, S.week, pm);
   let rec = null;
-  if (pm && pm.result) rec = execMatch(pm);
+  if (pm && pm.result) { rec = execMatch(pm); if (j.role === 'pres' && typeof presMatch === 'function') { presMatch(pm.result); if (pm.result.spett) rec.why = pm.result.spett + ' spettatori'; } }
   execWeekly();
   execEvents();
   return rec;
@@ -284,7 +284,8 @@ function execSacked() {
 }
 function execWeekly() {
   const e = E_(), j = e.job;
-  if (j) {
+  if (j && j.role === 'pres') { e.orgW++; e.rep = clamp(e.rep + 0.01, 0, 100); const k = pick(['eco', 'ret', 'lea']); e.attrs[k] = clamp(e.attrs[k] + 0.04, 1, 20); presWeek(); }
+  else if (j) {
     S.player.money += j.salary / 52; e.orgW++;
     e.rep = clamp(e.rep + 0.01 + execPrestige(j.clubId, j.role) / 4000, 0, 100);
     const k = pick({ oss: ['val', 'val', 'ret'], rsg: ['val', 'lea', 'eco'], ds: ['tra', 'eco', 'ret', 'val'], dt: ['lea', 'val', 'tra', 'eco'] }[j.role]);
@@ -316,11 +317,13 @@ function execEvents() {
     if (e.job && e.cl && e.cl.ds) updateClubStrength();
   }
   if (e.job && e.cl && e.cl.ds) mkExecWeek();
-  if (R() < 0.02 + e.rep / 2500 && (w >= 36 || w <= 4 || !e.job)) {
+  if (typeof mktMonthly === 'function') mktMonthly();
+  if (typeof presOffer === 'function' && (!e.job || e.job.role !== 'pres') && (w >= 36 || w <= 4)) presOffer();
+  if ((!e.job || e.job.role !== 'pres') && R() < 0.02 + e.rep / 2500 && (w >= 36 || w <= 4 || !e.job)) {
     const l = e.vac.filter(v => execReq(v.clubId, v.role).ok && (!e.job || execPrestige(v.clubId, v.role) > execPrestige(e.job.clubId, e.job.role) + 2));
     if (l.length) { const v = pick(l); execOffer(v.clubId, v.role, `Ti seguiamo da tempo: ti vogliamo come ${EROLE[v.role].toLowerCase()}.`); e.vac = e.vac.filter(x => x !== v); }
   }
-  if (w === 36 && e.job && e.job.years === 1) {
+  if (w === 36 && e.job && e.job.years === 1 && e.job.role !== 'pres') {
     const c = club(e.job.clubId);
     if (!e.board || !e.board.exp || e.board.conf >= 40) execOffer(c.id, e.job.role, `${c.name} vuole confermarti anche per la prossima stagione.`);
     else addMsg('Presidente — ' + c.name, 'Non confermato', 'A fine stagione la società cambierà direttore.');
@@ -334,6 +337,7 @@ function execSeasonEnd() {
     let note = pos + '° posto', dr = 0;
     if (pos === 1) note = c.tier === 0 ? 'Campione d\'Italia' : 'Promozione in ' + TIERS[c.tier - 1].name;
     if (e.board && e.board.exp) { dr += (e.board.exp - pos) * 0.5 + (pos === 1 ? 4 : 0); }
+    if (j.role === 'pres') { presSeasonEnd(); note = pos + '° posto' + (pos === 1 && c.tier > 0 ? ' · promozione' : ''); }
     if (j.role === 'oss') {
       const sig = e.reports.filter(r => r.state === 'sig'), sca = e.reports.filter(r => r.state === 'sca' && r.pa > 72);
       const good = sig.filter(r => r.pa >= 65).length, bad = sig.filter(r => r.pa < 45).length;
@@ -368,6 +372,7 @@ function execNewSeason() {
       updateClubStrength();
     }
     if (e.cl && e.cl.vivaio) { e.cl.vivaio.forEach(x => x.eta++); e.cl.vivaio = e.cl.vivaio.filter(x => x.eta <= 19); if (e.cl.vivaio.length < 4) e.cl.vivaio.push(...genVivaio(c, 2)); }
+    if (e.job.role === 'pres') { presNewSeason(); refreshExecVac(10); return; }
     if (e.job.fresh) delete e.job.fresh; else e.job.years--;
     if (e.job.years <= 0) { addMsg('GPverse', 'Contratto scaduto', `Il contratto con ${c.name} è terminato.`); e.job = null; e.cl = null; e.board = null; }
     else e.board = execBoard();

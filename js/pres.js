@@ -1,0 +1,336 @@
+/* GPverse — GP Calcio — carriera da presidente (V.0.8.0)
+   Compri (o ti affidano) una società: bilancio, stadio, tifosi, sponsor, nomine di allenatore e DS.
+   Il mercato lo fa il tuo DS (le regole delle altre squadre), dentro il budget e il tetto ingaggi che decidi tu. */
+'use strict';
+
+// valori annui di riferimento per una società media di ogni categoria (scala del gioco)
+const PR = {
+  R: [20e6, 5.6e6, 1.4e6, 6.7e5, 3.2e5, 1.6e5, 8.2e4, 3.4e4, 1.2e4],            // ricavi di una società media
+  att: [26000, 7500, 2800, 600, 250, 130, 75, 45, 25],                           // spettatori medi
+  cap: [40000, 15000, 6000, 2500, 1500, 800, 500, 300, 200],                     // capienza tipica
+  val: [180e6, 18e6, 2.5e6, 4e5, 1.2e5, 5e4, 2e4, 8e3, 3e3],                     // valore della società (quote)
+  iscr: [0, 0, 3.5e5, 1.6e4, 6e3, 3.5e3, 2e3, 1.2e3, 6e2],                       // iscrizione (in Serie C con le garanzie)
+};
+// come si dividono i ricavi: tv (e mutualità), sponsor, biglietti, commerciale, contributi (soci, comune, feste: dilettanti)
+const PR_MIX = t => t <= 1 ? { tv: 0.45, sp: 0.25, bi: 0.2, co: 0.1, ct: 0 } : t === 2 ? { tv: 0.3, sp: 0.35, bi: 0.2, co: 0.05, ct: 0.1 } : { tv: 0, sp: 0.45, bi: 0.15, co: 0.1, ct: 0.3 };
+const PR_VOCI = { tv: 'Diritti TV e Lega', sp: 'Sponsor', bi: 'Biglietti e abbonamenti', co: 'Commerciale e bar', ct: 'Soci, comune e feste', ce: 'Cessioni',
+  in: 'Ingaggi giocatori', st: 'Staff tecnico e dirigenti', ge: 'Gestione (trasferte, segreteria, sanitario)', sd: 'Stadio e campi', gi: 'Settore giovanile', ac: 'Acquisti', is: 'Iscrizione', la: 'Lavori', of: 'Oneri finanziari', ev: 'Iniziative' };
+const PRICE_L = [['pop', 'Popolari', 0.65], ['nor', 'Normali', 1], ['alt', 'Alti', 1.35], ['car', 'Cari', 1.8]];
+const YINV_L = [['min', 'Al minimo', 0.5], ['nor', 'Normale', 1], ['alt', 'Alto', 1.5], ['top', 'Da vivaio modello', 2.2]];
+const OBJ_L = ['Salvezza', 'Metà classifica', 'Parte alta della classifica', 'Promozione / vittoria del campionato'];
+const PATRIMONIO = { loc: { n: 'Imprenditore locale', m: 250e3 }, imp: { n: 'Imprenditore', m: 3e6 }, ind: { n: 'Industriale', m: 40e6 }, mag: { n: 'Magnate', m: 450e6 } };
+
+const P_ = () => S.exec && S.exec.cl && S.exec.cl.pres;
+function presCid() { const e = S.mode === 'exec' && S.exec; return e && e.job && e.job.role === 'pres' ? e.job.clubId : null; }
+const prT = () => club(presCid()).tier;
+// quanto è "grande" una società nella sua categoria (bacino, storia, forza)
+function clubSize(c) { return clamp(1 + (c.str - TIERS[c.tier].base) / 14 + (c.real ? 0.15 : 0) + (c.trophies ? 0.1 : 0), 0.6, 1.9); }
+function presR(c) { return PR.R[c.tier] * clubSize(c); }
+function clubValue(c) { return Math.round(PR.val[c.tier] * Math.pow(clubSize(c), 1.4) / 1000) * 1000; }
+function presWages() { const cid = presCid(); return rosterOf(cid).reduce((a, x) => a + plWage(x), 0); }
+function presCoach() { return coachOfClub(presCid(), 'S'); }
+function presCoachSal(z) { return z ? Math.round(coachSalaryNPC(club(presCid()).tier, clamp(coachQ(z), 3, 20)) / 100) * 100 : 0; }
+function presDSsal(q) { return Math.round([700000, 180000, 60000, 22000, 9000, 4000, 1800, 800, 300][prT()] * (0.6 + q / 25) / 100) * 100; }
+function presStaff() { const p = P_(); return presCoachSal(presCoach()) + (p.ds ? p.ds.sal : 0); }
+function homeGames() { const cm = compOfClub(presCid()); return Math.max(1, cm.teams.length - 1); }
+const fmtK = v => (v < 0 ? '−' : '') + eur(Math.abs(Math.round(v)));
+
+/* ---------- società in vendita ---------- */
+function clubsForSale() {
+  const e = S.exec; if (!e) return [];
+  if (!e.forSale || e.forSale.s !== S.season || e.forSale.w + 13 < S.week) {
+    const money = S.player.money, idol = typeof idolClub === 'function' ? idolClub() : null;
+    const pool = shuffle(S.clubs.filter(c => clubValue(c) * 0.6 <= money * 1.3 && c.id !== presCid()));
+    const l = pool.slice(0, 7).map(c => { const debt = Math.round(presR(c) * rnd(-0.05, 0.35) / 1000) * 1000; return { id: c.id, price: Math.max(1, Math.round(clubValue(c) * rnd(0.6, 1.15) / 1000) * 1000), debt }; });
+    if (idol != null && !l.some(x => x.id === idol)) { const c = club(idol); l.unshift({ id: idol, price: Math.round(clubValue(c) * 0.8 / 1000) * 1000, debt: Math.round(presR(c) * 0.1 / 1000) * 1000, idol: 1 }); }
+    e.forSale = { s: S.season, w: S.week, l };
+  }
+  return e.forSale.l.filter(x => club(x.id));
+}
+function buyClub(id, how) {
+  const e = S.exec, o = clubsForSale().find(x => x.id === id); if (!o) return 'Non più in vendita';
+  const cost = o.price + Math.max(0, o.debt);
+  if (S.player.money < o.price) return 'Non hai abbastanza denaro (' + eur(o.price) + ')';
+  if (e.job) closeExecSeason(e.job.role === 'pres' ? 'Ceduta la società' : 'Lasciato per la presidenza');
+  S.player.money -= o.price;
+  presStart(id, o.price, -o.debt, how || 'acquisto');
+  e.forSale.l = e.forSale.l.filter(x => x.id !== id);
+  return '';
+}
+function presStart(cid, price, cash, how) {
+  const e = S.exec, c = club(cid);
+  if (!DB) dbInit();
+  S.msgs.forEach(m => { if (m.state === 'open' && ['execjob', 'execswitch', 'pres'].includes(m.type)) m.state = 'expired'; });
+  e.job = { clubId: cid, role: 'pres', years: 99, salary: 0, since: seasonLabel(S.season) }; e.ss = { v: 0, n: 0, p: 0 }; S.myRes = [];
+  e.cl = { coach: { nome: '', q: 10, sal: 0 }, vivaio: [], startYouth: c.youth };
+  const z = coachOfClub(cid, 'S') || dbHireCoach(cid, 'S');
+  const R0 = presR(c);
+  e.cl.pres = { price, cash: Math.round(cash), loan: 0, R: R0, price_l: 'nor', yinv: 'nor', mb: Math.round(R0 * 0.08 / 1000) * 1000, tetto: 0.65,
+    ds: { nome: pick(NOMI) + ' ' + pick(COGNOMI), q: clamp(7 + (8 - c.tier) * 0.7 + gauss() * 2, 3, 19) }, fans: 55 + (idolBonus ? idolBonus(cid) * 6 : 0),
+    abb: 0, cap: Math.round(PR.cap[c.tier] * clamp(clubSize(c), 0.7, 1.4) / 50) * 50, comf: 2, works: null, obj: presAutoObj(cid),
+    led: {}, hist: [], spons: { n: pick(SPONSOR), amt: Math.round(R0 * PR_MIX(c.tier).sp / 100) * 100, y: 1 }, att: [], since: S.season, how };
+  e.cl.pres.ds.sal = presDSsal(e.cl.pres.ds.q);
+  e.cl.pres.fans = clamp(e.cl.pres.fans, 20, 90);
+  e.board = { label: OBJ_L[e.cl.pres.obj], exp: null, conf: 60 };
+  e.rep = clamp(e.rep + execPrestige(cid, 'ds') / 20, 0, 100);
+  addMsg('Segreteria — ' + c.name, 'Sei il nuovo presidente', `${how === 'acquisto' ? 'Hai rilevato le quote' : 'I soci ti hanno affidato la presidenza'} di ${c.name} (${TIERS[c.tier].name})${price ? ' per ' + eur(price) : ''}. ` +
+    `${cash < 0 ? 'In cassa ci sono debiti per ' + eur(-cash) + ': andranno coperti prima dell\'iscrizione al prossimo campionato.' : 'I conti sono in ordine: in cassa ' + eur(cash) + '.'}\n` +
+    `L'allenatore è ${z.name}, il direttore sportivo ${e.cl.pres.ds.nome}. Decidi tu prezzi dei biglietti, budget di mercato, tetto ingaggi, investimenti nel vivaio e nello stadio, e chi guida la squadra.`);
+}
+const SPONSOR = ['Edilizia Rossi', 'Caseificio Valle', 'Autofficina Moderna', 'Banca del Territorio', 'Pasticceria Centrale', 'Trasporti Veloci', 'Assicurazioni Unite', 'Elettro Casa', 'Vini dei Colli', 'Supermercati Sole', 'Impianti Termici Nord', 'Gruppo Meccanica', 'Ottica Visione', 'Farmacia Comunale', 'Agri Coop'];
+function presAutoObj(cid) {
+  const comp = compOfClub(cid), list = comp.teams.slice().sort((a, b) => S.clubs[b].str - S.clubs[a].str), r = list.indexOf(cid) + 1, n = list.length;
+  return r <= 2 ? 3 : r <= Math.ceil(n * 0.35) ? 2 : r <= Math.ceil(n * 0.7) ? 1 : 0;
+}
+function presExpPos() { const p = P_(), n = compOfClub(presCid()).teams.length; return [n - 3, Math.ceil(n * 0.5), Math.ceil(n * 0.25), 1][p.obj]; }
+
+/* ---------- movimenti di cassa ---------- */
+function presBook(k, v) { const p = P_(); p.cash += v; p.led[k] = (p.led[k] || 0) + v; }
+// il DS compra solo dentro budget e tetto ingaggi (chiamata dal mercato delle squadre)
+function presCanBuy(x, t) {
+  const p = P_(); if (!p) return true;
+  const c = club(presCid()), wnew = salaryFor(c.tier, x.ovr), wb = presWages();
+  if (wb + wnew > p.tetto * p.R) return false;
+  if (t === 'acquisto') { const fee = mkValue(x); if (fee > p.mb) return false; }
+  return true;
+}
+function presOnMove(x, from, to, t) {   // incassi e spese dei trasferimenti della tua società
+  const cid = presCid(); if (cid == null || t !== 'acquisto') return;
+  if (to === cid && from >= 0) { const fee = mkValue(x, club(from).tier); P_().mb -= fee; presBook('ac', -fee); }
+  else if (from === cid && to >= 0) { const fee = mkValue(x, club(cid).tier); presBook('ce', fee); }
+}
+function presTargetAdj() { const p = P_(); if (!p) return 0; return (p.ds.q - 10) / 5 + clamp(p.mb / (p.R * 0.1) - 1, -1, 2); }
+
+/* ---------- la settimana ---------- */
+function presWeek() {
+  const p = P_(); if (!p) return;
+  const e = S.exec, c = club(presCid()), t = c.tier, mix = PR_MIX(t), R = p.R, eco = e.attrs.eco, w = S.week;
+  // entrate e uscite fisse (a rate settimanali)
+  const tvF = t <= 2 ? 1 + (presExpPos() - posNow()) / 60 : 1;
+  presBook('tv', R * mix.tv * tvF / 52);
+  presBook('sp', (p.spons ? p.spons.amt : 0) / 52);
+  presBook('co', R * mix.co * (0.6 + p.fans / 125) / 52);
+  presBook('ct', R * mix.ct * (0.7 + e.attrs.ret / 35) / 52);
+  presBook('in', -presWages() / 52);
+  presBook('st', -presStaff() / 52);
+  presBook('ge', -R * 0.13 * (1.1 - eco / 60) / 52);
+  presBook('sd', -R * 0.05 * (1 + (p.cap / PR.cap[t] - 1) * 0.5) * (p.comf >= 4 ? 1.2 : 1) / 52);
+  const yi = YINV_L.find(y => y[0] === p.yinv)[2];
+  presBook('gi', -R * 0.07 * yi / 52);
+  c.youth = clamp(c.youth + (yi - 1) * 0.012 + 0.002, 5, 95);
+  if (p.cash < 0) presBook('of', p.cash * 0.07 / 52);           // interessi sullo scoperto
+  if (p.loan > 0) presBook('of', -p.loan * 0.05 / 52);
+  // la forza: rosa e allenatore
+  const z = presCoach(); if (z && dbOn()) c.str = Math.round((clubStrDB(c.id) + (coachQ(z) - 10) / 4) * 10) / 10;
+  // lavori allo stadio
+  if (p.works && mkNow() >= p.works.end) { const k = p.works.k; if (k === 'amp') p.cap = Math.round(p.cap * 1.25 / 50) * 50; if (k === 'ris') p.comf = Math.min(5, p.comf + 1); if (k === 'cen') c.youth = clamp(c.youth + 3, 5, 95);
+    addMsg('Segreteria — ' + c.name, 'Lavori finiti', { amp: `Lo stadio ora ha ${p.cap} posti.`, ris: 'Stadio rinnovato: più comodo, più gente e più incassi.', cen: 'Il nuovo centro sportivo è pronto: il settore giovanile ne guadagnerà.' }[k]); p.works = null; }
+  presEvents(w);
+}
+function posNow() { return sortedTable(compOfClub(presCid())).findIndex(r => r.id === presCid()) + 1; }
+// la partita in casa: spettatori e incasso; l'umore dei tifosi segue i risultati rispetto alle attese
+function presMatch(r) {
+  const p = P_(); if (!p) return;
+  const c = club(presCid()), t = c.tier, pr = PRICE_L.find(x => x[0] === p.price_l)[2];
+  const win = r.gf > r.ga, lose = r.gf < r.ga, exp = presExpPos(), pos = posNow();
+  p.fans = clamp(p.fans + (win ? 2.2 : lose ? -2.6 : 0.2) + (exp - pos) * 0.12 + (55 - p.fans) * 0.02, 0, 100);
+  if (r.home) {
+    const opp = club(r.opp), derby = cityDist(c, opp) < 3 ? 1.4 : 1, big = opp.str > c.str + 4 ? 1.15 : 1;
+    const want = PR.att[t] * clubSize(c) * (0.55 + p.fans / 110) * Math.pow(pr, -0.75) * derby * big * (1 + (p.comf - 2) * 0.07) * rnd(0.88, 1.12);
+    const att = Math.round(Math.min(p.cap, Math.max(p.abb, want)));
+    const tick = presR(c) * PR_MIX(t).bi * 0.65 / (homeGames() * PR.att[t] * clubSize(c));   // prezzo medio del biglietto
+    const inc = Math.max(0, att - p.abb) * tick * pr;
+    presBook('bi', inc);
+    p.att.push(att); if (p.att.length > 40) p.att.shift();
+    r.spett = att;
+  }
+}
+function presEvents(w) {
+  const p = P_(), e = S.exec, c = club(presCid()), RV = p.R;
+  const opts = (title, body, o) => addMsg('Segreteria — ' + c.name, title, body, { type: 'pres', state: 'open', opts: o, exp: Math.min(52, w + 2) });
+  // iscrizione al prossimo campionato
+  if (w === 43) {
+    const fee = PR.iscr[c.tier];
+    if (p.cash - fee < -0.15 * RV) opts('Iscrizione a rischio', `Per iscriverci al prossimo campionato servono ${eur(fee)} e i conti in ordine: in cassa abbiamo ${fmtK(p.cash)} (la banca ci concede uno scoperto fino a ${eur(Math.round(0.15 * RV))}). Entro due settimane va trovata una soluzione, altrimenti la società non viene iscritta.`,
+      [['Ricapitalizzo con i miei soldi', 'recap'], ['Chiedo un prestito alla banca', 'loan'], ['Non iscrivo la società', 'fail']]);
+    else { presBook('is', -fee); addMsg('Segreteria — ' + c.name, 'Iscrizione fatta', `Società iscritta al prossimo campionato${fee ? ' (' + eur(fee) + ')' : ''}.`); }
+  }
+  // sponsor in scadenza: arrivano le offerte
+  if ((w === 41 || (w === 2 && !p.spons)) && (!p.spons || p.spons.y <= 1)) {
+    const base = RV * PR_MIX(c.tier).sp * (0.75 + e.attrs.ret / 40) * (0.8 + p.fans / 250);
+    const l = [0, 1, 2].map(i => ({ n: pick(SPONSOR), amt: Math.round(base * [0.85, 1, 1.15][i] * rnd(0.92, 1.08) / 100) * 100, y: [3, 2, 1][i] }));
+    opts('Sponsor principale: le offerte', 'Scade il contratto con lo sponsor di maglia. Le proposte:\n' + l.map(s => `• ${s.n}: ${eur(s.amt)} a stagione per ${s.y} ${s.y > 1 ? 'stagioni' : 'stagione'}`).join('\n'),
+      l.map((s, i) => [`${s.n} (${eur(s.amt)} × ${s.y})`, 'sp' + i])).data = l;
+  }
+  if (w === 1 && p.spons) { p.spons.y--; if (p.spons.y <= 0) { addMsg('Segreteria — ' + c.name, 'Senza sponsor di maglia', 'Il contratto con lo sponsor è finito: le offerte arrivano a breve.'); p.spons = null; } }
+  // campagna abbonamenti
+  if (w === 45) {
+    const base = PR.att[c.tier] * clubSize(c) * 0.35;
+    opts('Campagna abbonamenti', 'Come impostiamo la campagna abbonamenti? Più abbonati vuol dire stadio pieno e incasso subito, ma a prezzi bassi si guadagna meno a partita.',
+      [['Prezzi popolari: tanti abbonati', 'ab0'], ['Prezzi normali', 'ab1'], ['Prezzi alti: pochi ma buoni', 'ab2']]).data = { base };
+  }
+  // presentazione della squadra
+  if (w === 1) opts('Presentazione della squadra', 'Come presentiamo la squadra ai tifosi?', [['Festa in piazza con la squadra (' + eur(Math.round(RV * 0.006 / 100) * 100) + ')', 'fes'], ['Una cena con gli sponsor (' + eur(Math.round(RV * 0.003 / 100) * 100) + ')', 'cen'], ['Niente di speciale', 'no']]);
+  // gennaio: il mister chiede rinforzi
+  if (w === 18 && posNow() > presExpPos() + 2) opts('Il mister chiede rinforzi', `${presCoach() ? presCoach().name : 'L\'allenatore'} chiede un paio di giocatori per raddrizzare la stagione: servirebbero circa ${eur(Math.round(RV * 0.08 / 1000) * 1000)} in più per il mercato di gennaio.`,
+    [['Do il budget', 'rinf'], ['Metà', 'rinf2'], ['No: si va avanti così', 'no_r']]);
+  // crisi di risultati
+  if (w >= 8 && w <= 34 && !p.crisi && S.myRes.length >= 4 && S.myRes.slice(-4).every(x => x.gf <= x.ga) && posNow() > presExpPos() + 3) {
+    p.crisi = w;
+    opts('Crisi di risultati', `Quattro partite senza vittorie, ${posNow()}° posto: giornali e tifosi chiedono la testa di ${presCoach() ? presCoach().name : 'dell\'allenatore'}.`,
+      [['Esonero l\'allenatore (poi scegli il sostituto in Staff)', 'eso'], ['Conferma pubblica: fiducia al mister', 'conf'], ['Ritiro punitivo della squadra', 'rit']]);
+  }
+  if (p.crisi && w - p.crisi > 6) p.crisi = 0;
+  // contestazione
+  if (p.fans < 25 && R() < 0.15 && w <= END_WEEK) opts('Contestazione', 'Striscioni contro la società fuori dallo stadio: i tifosi chiedono di parlare con te.',
+    [['Li incontro', 'meet'], ['Prometto rinforzi', 'prom'], ['Non rispondo', 'ign']]);
+  // comune e stadio
+  if (w === 30 && R() < 0.3 && p.comf < 5) opts('Il comune e lo stadio', `Il comune propone di dividere a metà i costi per rinnovare lo stadio: la nostra parte è ${eur(Math.round(RV * 0.06 / 1000) * 1000)}.`, [['Accetto', 'com'], ['No, grazie', 'no']]);
+  // offerta per la società
+  if (w >= 10 && w <= 48 && R() < 0.006 + (p.cash < 0 ? 0.01 : 0)) {
+    const v = Math.round(clubValue(c) * rnd(0.8, 1.35) / 1000) * 1000;
+    const m = opts('Offerta per la società', `Una cordata di imprenditori offre ${eur(v)} per rilevare le quote di ${c.name}, debiti compresi.`, [['Non è in vendita', 'no'], ['Vendo', 'sell']]); m.data = { v };
+  }
+  // un club più grande vuole il ragazzo migliore del vivaio
+  if (w === 46 && R() < 0.35 && c.tier >= 2) {
+    const big = shuffle(S.clubs.filter(x => x.tier < c.tier && x.tier <= 2))[0];
+    if (big) { const fee = Math.round(RV * rnd(0.02, 0.06) / 100) * 100; const m = opts('Un talento del vivaio', `${big.name} vuole il ragazzo più promettente della nostra Juniores e offre ${eur(fee)}.`, [['Resta da noi', 'vivno'], ['Lo cedo', 'viv']]); m.data = { fee }; }
+  }
+}
+function presChoice(mid, k) {
+  const m = S.msgs.find(x => x.id === mid); if (!m || m.state !== 'open') return '';
+  const p = P_(), e = S.exec, c = club(presCid()), RV = p.R; m.state = 'accepted'; m.pick = k;
+  const say = t => { addMsg('Segreteria — ' + c.name, m.title + ': deciso', t); return t; };
+  switch (k) {
+    case 'recap': { const need = Math.max(0, -(p.cash - PR.iscr[c.tier]) + RV * 0.05); if (S.player.money < need) { m.state = 'open'; return `Ti servono ${eur(Math.round(need))} e ne hai ${eur(Math.round(S.player.money))}`; }
+      S.player.money -= need; p.cash += need; presBook('is', -PR.iscr[c.tier]); return say(`Hai versato ${eur(Math.round(need))}: società iscritta.`); }
+    case 'loan': { const l = Math.round(Math.max(0, -(p.cash - PR.iscr[c.tier])) + RV * 0.05); if (p.loan > RV * 0.5) { m.state = 'open'; return 'La banca non ci fa altro credito'; }
+      p.loan += l; p.cash += l; presBook('is', -PR.iscr[c.tier]); return say(`La banca presta ${eur(l)} al 5%: società iscritta. Il prestito si restituisce dal Bilancio.`); }
+    case 'fail': presFail(); return 'La società non è stata iscritta';
+    case 'fes': presBook('ev', -RV * 0.006); p.fans = clamp(p.fans + 7, 0, 100); return say('Piazza piena: i tifosi apprezzano.');
+    case 'cen': presBook('ev', -RV * 0.003); if (p.spons) p.spons.amt = Math.round(p.spons.amt * 1.04); return say('Gli sponsor sono contenti: piccolo aumento del contributo.');
+    case 'rinf': p.mb += RV * 0.08; presBook('ev', 0); return say('Budget di mercato aumentato: il DS si muove a gennaio.');
+    case 'rinf2': p.mb += RV * 0.04; return say('Metà del budget richiesto: il DS farà il possibile.');
+    case 'no_r': p.fans = clamp(p.fans - 2, 0, 100); return '';
+    case 'eso': p.sack = 1; if (typeof VIEW !== 'undefined') VIEW = 'pstaff'; return 'Scegli il nuovo allenatore in Staff';
+    case 'conf': p.fans = clamp(p.fans - 3, 0, 100); return '';
+    case 'rit': p.fans = clamp(p.fans + 2, 0, 100); presBook('ev', -RV * 0.004); return say('Squadra in ritiro: il messaggio è arrivato.');
+    case 'meet': { const ok = R() < 0.4 + e.attrs.lea / 40; p.fans = clamp(p.fans + (ok ? 10 : -4), 0, 100); return say(ok ? 'L\'incontro è andato bene: la tensione cala.' : 'L\'incontro è finito tra i fischi.'); }
+    case 'prom': p.mb += RV * 0.05; p.fans = clamp(p.fans + 6, 0, 100); return say('Promesso: più budget per il mercato.');
+    case 'ign': p.fans = clamp(p.fans - 5, 0, 100); return '';
+    case 'com': presBook('la', -RV * 0.06); p.works = { k: 'ris', end: mkNow() + 20 }; return say('Lavori allo stadio al via con il comune: circa 20 settimane.');
+    case 'sell': return presSell(m.data.v);
+    case 'viv': presBook('ce', m.data.fee); c.youth = clamp(c.youth - 0.5, 5, 95); p.fans = clamp(p.fans - 1, 0, 100); return say(`Ceduto per ${eur(m.data.fee)}.`);
+    case 'vivno': return '';
+    case 'ab0': case 'ab1': case 'ab2': {
+      const i = +k[2], b = m.data.base, f = [1.45, 1, 0.6][i] * (0.6 + p.fans / 100), pr = [0.55, 0.8, 1.1][i];
+      p.abb = Math.round(Math.min(p.cap * 0.8, b * f));
+      const tick = presR(c) * PR_MIX(c.tier).bi * 0.65 / (homeGames() * PR.att[c.tier] * clubSize(c));
+      const inc = Math.round(p.abb * tick * homeGames() * pr);
+      presBook('bi', inc); return say(`${p.abb} abbonati, incasso ${eur(inc)}.`);
+    }
+    default:
+      if (k.startsWith('sp')) { const s = m.data[+k[2]]; p.spons = Object.assign({}, s); return say(`Firmato con ${s.n}: ${eur(s.amt)} a stagione per ${s.y} ${s.y > 1 ? 'stagioni' : 'stagione'}.`); }
+  }
+  return '';
+}
+
+/* ---------- decisioni dal Bilancio, dallo Stadio, dallo Staff ---------- */
+function presSet(k, v) { const p = P_(); if (!p) return; if (k === 'price_l' || k === 'yinv') p[k] = v; if (k === 'tetto') p.tetto = clamp(+v, 0.4, 1); if (k === 'obj') { p.obj = +v; S.exec.board.label = OBJ_L[p.obj]; } if (k === 'mb') p.mb = Math.max(0, +v); }
+function presRecap(v) { const p = P_(); v = Math.round(v); if (v <= 0) return ''; if (S.player.money < v) return 'Non hai abbastanza denaro'; S.player.money -= v; p.cash += v; return `Versati ${eur(v)} nelle casse della società`; }
+function presRepay(v) { const p = P_(); v = Math.min(Math.round(v), p.loan); if (v <= 0) return ''; if (p.cash < v) return 'In cassa non ci sono abbastanza soldi'; p.cash -= v; p.loan -= v; return `Restituiti ${eur(v)} alla banca`; }
+const WORKS = { amp: { n: 'Ampliamento dello stadio (+25% posti)', f: 0.25, d: 30 }, ris: { n: 'Ristrutturazione (più comodo: più spettatori)', f: 0.12, d: 16 }, cen: { n: 'Centro sportivo per il vivaio', f: 0.18, d: 24 } };
+function presWork(k) {
+  const p = P_(), W = WORKS[k]; if (!W || p.works) return 'Ci sono già lavori in corso';
+  if (k === 'ris' && p.comf >= 5) return 'Lo stadio è già al massimo';
+  const cost = Math.round(p.R * W.f / 1000) * 1000; if (p.cash - cost < -0.15 * p.R) return 'Non ci sono i soldi (' + eur(cost) + ')';
+  presBook('la', -cost); p.works = { k, end: mkNow() + W.d }; return `Lavori avviati: ${W.d} settimane`;
+}
+function presCoachCands() {
+  const t = prT(), lv = coachLevel(t);
+  const l = freeCoaches().filter(z => coachQ(z) > lv - 4 && coachQ(z) < lv + 5).sort((a, b) => coachQ(b) - coachQ(a));
+  if (l.length <= 14) return l;
+  return Array.from({ length: 14 }, (_, i) => l[Math.round(i * (l.length - 1) / 13)]);     // dai più bravi (e cari) ai più economici
+}
+function presHireCoach(id) {
+  const p = P_(), cid = presCid(), c = club(cid), z = DB.co[id]; if (!z || z.cl !== -1) return 'Allenatore non più libero';
+  const old = presCoach(), cost = old ? Math.round(presCoachSal(old) * (S.week <= END_WEEK ? 0.5 : 0.25)) : 0;
+  if (old) { releaseCoach(old); presBook('st', -cost); }
+  z.cl = cid; z.job = 'S'; z.since = S.season; c.coach = z.name; c.style = z.style; c.mod = z.mod; dbTouch();
+  p.sack = 0; p.fans = clamp(p.fans + 3, 0, 100);
+  addMsg('Segreteria — ' + c.name, 'Nuovo allenatore', `${z.name} è il nuovo allenatore (stile ${z.style === 'tat' ? 'tattico' : z.style === 'tec' ? 'tecnico' : 'atletico'}, ${z.mod}).` + (old ? ` ${old.name} esonerato: buonuscita ${eur(cost)}.` : ''));
+  return '';
+}
+function presDSCands() {
+  const p = P_(), t = prT();
+  if (!p.dsC || p.dsC.w !== S.season * 100 + Math.floor(S.week / 8)) p.dsC = { w: S.season * 100 + Math.floor(S.week / 8), l: [0, 1, 2, 3].map(() => { const q = Math.round(clamp(7 + (8 - t) * 0.7 + gauss() * 3, 3, 19) * 10) / 10; return { nome: pick(NOMI) + ' ' + pick(COGNOMI), q, sal: presDSsal(q) }; }) };
+  return p.dsC.l;
+}
+function presHireDS(i) { const p = P_(), d = presDSCands()[i]; if (!d) return ''; presBook('st', -Math.round(p.ds.sal * 0.3)); p.ds = Object.assign({}, d); p.dsC.l.splice(i, 1); return `${d.nome} è il nuovo direttore sportivo`; }
+
+/* ---------- fine stagione, vendita, fallimento ---------- */
+function presSeasonEnd() {
+  const p = P_(); if (!p) return;
+  const c = club(presCid()), pos = posNow(), exp = presExpPos();
+  const prom = pos === 1 && c.tier > 0, rel = sortedTable(compOfClub(c.id)).length - pos < (c.tier >= 3 ? 3 : 3);
+  // premi: promozione e piazzamento
+  if (prom) { presBook('tv', p.R * 0.05); p.fans = clamp(p.fans + 15, 0, 100); }
+  const tot = Object.values(p.led).reduce((a, b) => a + b, 0);
+  p.hist.unshift({ s: seasonLabel(S.season), tier: c.tier, pos, led: Object.assign({}, p.led), tot, cash: Math.round(p.cash), fans: Math.round(p.fans), att: p.att.length ? Math.round(p.att.reduce((a, b) => a + b, 0) / p.att.length) : 0 });
+  if (p.hist.length > 12) p.hist.pop();
+  const ent = Object.entries(p.led).filter(([, v]) => v > 0).reduce((a, [, v]) => a + v, 0), usc = -Object.entries(p.led).filter(([, v]) => v < 0).reduce((a, [, v]) => a + v, 0);
+  addMsg('Amministrazione — ' + c.name, 'Bilancio della stagione ' + seasonLabel(S.season),
+    `Entrate ${eur(Math.round(ent))}, uscite ${eur(Math.round(usc))}: ${tot >= 0 ? 'utile' : 'perdita'} di ${eur(Math.abs(Math.round(tot)))}. In cassa: ${fmtK(p.cash)}${p.loan ? ', prestito bancario ' + eur(p.loan) : ''}.\n` +
+    `Classifica: ${pos}° (obiettivo: ${OBJ_L[p.obj].toLowerCase()}). Spettatori medi: ${p.hist[0].att}. Umore dei tifosi: ${Math.round(p.fans)}/100.`);
+  const dr = (exp - pos) * 0.25 + (prom ? 4 : 0) + (tot > 0 ? 0.5 : -0.5);
+  S.exec.rep = clamp(S.exec.rep + dr, 0, 100);
+  p.led = {}; p.att = []; p.abb = 0;
+}
+function presNewSeason() {
+  const p = P_(); if (!p) return;
+  const c = club(presCid());
+  p.R = presR(c); p.mb = Math.max(p.mb, 0) * 0.3 + p.R * 0.08; p.obj = Math.min(p.obj, 3);
+  S.exec.board = { label: OBJ_L[p.obj], exp: null, conf: 60 };
+  p.cap = Math.max(p.cap, Math.round(PR.cap[c.tier] * 0.5 / 50) * 50);
+}
+function presSell(v) {
+  const p = P_(), e = S.exec, c = club(presCid());
+  S.player.money += Math.max(0, v);
+  closeExecSeason('Ceduta la società');
+  addMsg('GPverse', 'Società ceduta', `Hai venduto ${c.name} per ${eur(v)}. Ora puoi comprarne un'altra, tornare dirigente o allenatore.`);
+  e.job = null; e.cl = null; e.board = null;
+  return 'Società venduta';
+}
+function presFail() {
+  const e = S.exec, c = club(presCid());
+  closeExecSeason('Società non iscritta');
+  // la società riparte dall'ultima categoria
+  c.tier = 8; c.str = TIERS[8].base; c.youth = Math.max(10, c.youth - 8);
+  e.rep = clamp(e.rep - 15, 0, 100);
+  addMsg('GPverse', 'Fallimento', `${c.name} non si è iscritta al campionato: la società riparte dalla Terza Categoria con un'altra gestione. La tua reputazione ne soffre.`);
+  e.job = null; e.cl = null; e.board = null;
+}
+// offerta della presidenza (al posto di un incarico da dirigente): soci in cerca di un presidente
+function presOffer() {
+  const e = S.exec; if (!e || (e.job && e.job.role === 'pres')) return;
+  const money = S.player.money; if (money < 50000 || e.rep < 15 || R() > 0.04) return;
+  const idol = typeof idolClub === 'function' ? idolClub() : null;
+  const pool = S.clubs.filter(c => clubValue(c) * 0.35 <= money && c.tier >= 3);
+  const c = idol != null && R() < 0.5 ? club(idol) : pool.length ? pick(pool) : null; if (!c) return;
+  const debt = Math.round(presR(c) * rnd(0.05, 0.3) / 1000) * 1000, price = Math.round(clubValue(c) * 0.3 / 1000) * 1000;
+  addMsg('Soci — ' + c.name, 'Ti offrono la presidenza di ' + c.name, `I soci di ${c.name} (${TIERS[c.tier].name}) cercano un presidente${idol === c.id ? ': qui sei ancora un idolo' : ''}. Rilevi le quote per ${eur(price)} e ti fai carico dei debiti (${eur(debt)}).`,
+    { type: 'pres', state: 'open', opts: [['Accetto', 'take'], ['No, grazie', 'no']], data: { cid: c.id, price, debt }, exp: Math.min(52, S.week + 3) });
+}
+function presTake(m) {
+  const d = m.data; if (S.player.money < d.price) { return 'Non hai abbastanza denaro'; }
+  const e = S.exec; if (e.job) closeExecSeason('Lasciato per la presidenza');
+  S.player.money -= d.price; m.state = 'accepted'; presStart(d.cid, d.price, -d.debt, 'soci'); return 'Sei il nuovo presidente';
+}
+function newPresGame(cfg) {
+  newExecGame(Object.assign({}, cfg, { passato: cfg.passato || 'nessuno' }));
+  S.player.money = PATRIMONIO[cfg.patr || 'imp'].m;
+  S.exec.attrs.eco = clamp(S.exec.attrs.eco + 3, 1, 20); S.exec.attrs.ret = clamp(S.exec.attrs.ret + 2, 1, 20);
+  S.exec.rep = Math.max(S.exec.rep, 10);
+  S.msgs = S.msgs.filter(m => m.type !== 'execjob');
+  addMsg('GPverse', 'Compra una società', `Hai un patrimonio di ${eur(S.player.money)}. In Lavoro trovi le società in vendita: il prezzo è quello delle quote, a cui si aggiungono gli eventuali debiti da coprire. Poi decidi tutto tu: allenatore, direttore sportivo, budget, prezzi, stadio.`);
+}

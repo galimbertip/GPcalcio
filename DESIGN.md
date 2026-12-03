@@ -232,11 +232,45 @@ FM fa vivere un solo pezzo di carriera. Qui si vive **una vita intera nel calcio
   - Ogni offerta si può trattare due volte: chiedi ingaggio e durata, il club accetta, rilancia, resta fermo o ritira l'offerta.
 - **Valori dei cartellini più realistici tra i dilettanti** (premi e rimborsi, non veri trasferimenti).
 
+## V.0.8.0 — presidente; movimenti di mercato mensili (fatto)
+- **Come si diventa presidente:**
+  - Nuova partita "Presidente": scegli il patrimonio (imprenditore locale 250.000 €, imprenditore 3 milioni, industriale 40 milioni, magnate 450 milioni) e compri una società.
+  - Da dirigente, in Lavoro c'è l'elenco delle società in vendita: prezzo delle quote e debiti (o soldi in cassa) che passano a te. Se c'è il club dove eri un idolo, compare in cima e costa meno.
+  - In estate, con un po' di reputazione e di soldi, i soci di un club dilettante possono offrirti la presidenza.
+- **Bilancio.** Le voci si muovono settimana per settimana; a fine stagione arriva il rendiconto, e la pagina Bilancio tiene lo storico delle stagioni.
+  - Entrate: diritti TV e Lega (A, B e mutualità in C), sponsor, biglietti e abbonamenti, commerciale e bar, contributi di soci, comune e feste (dilettanti), cessioni.
+  - Uscite: ingaggi, staff tecnico e DS, gestione, stadio, settore giovanile, acquisti, iscrizione, lavori, interessi, iniziative.
+  - Scoperto in banca fino al 15% dei ricavi (al 7%), prestiti al 5%. Puoi versare soldi tuoi nella società.
+- **Le leve del presidente:**
+  - Prezzo dei biglietti (popolari, normali, alti, cari) e investimento nel vivaio (dal minimo al "vivaio modello").
+  - Tetto ingaggi e budget per i trasferimenti del DS: il DS compra e firma da solo, ma solo dentro questi limiti; più budget e un DS migliore portano giocatori più forti.
+  - Obiettivo dichiarato: fissa le attese dei tifosi.
+- **Stadio e tifosi:**
+  - Capienza e comfort; lavori di ampliamento, ristrutturazione e centro sportivo per il vivaio.
+  - Gli spettatori dipendono da umore, prezzi, comfort, derby e avversari importanti; il prezzo medio del biglietto dipende da categoria e bacino.
+  - L'umore dei tifosi segue i risultati rispetto alle attese.
+- **Allenatore e DS:** scegli e cambi l'allenatore tra quelli liberi dell'anagrafe (qualità, stile, modulo, ingaggio; l'esonero costa metà ingaggio) e il direttore sportivo (qualità e ingaggio). Nella squadra del presidente le altre società non toccano l'allenatore: decidi tu.
+- **Situazioni in Posta:**
+  - Iscrizione al campionato: con troppi debiti ricapitalizzi, chiedi un prestito o non iscrivi la società, che fallisce e riparte dalla Terza Categoria.
+  - Sponsor di maglia: tre offerte con cifre e durate diverse. Campagna abbonamenti. Presentazione della squadra.
+  - Il mister che chiede rinforzi a gennaio. Crisi di risultati (esonero, conferma, ritiro). Contestazione dei tifosi.
+  - Il comune che divide le spese dello stadio. Un club più grande che vuole il talento del vivaio. Offerte di acquisto della società.
+- **Vendere** la società si può in ogni momento (al ribasso) o quando arriva un'offerta; poi si torna a fare il dirigente, l'allenatore o si compra un altro club.
+- **Movimenti di mercato:** non più un messaggio a settimana per la sola prima squadra ma un riepilogo mensile (il primo lunedì del mese) di tutte le squadre della società che segui: prima squadra e, da calciatore, la tua squadra giovanile. Divisi in arrivi e partenze, con il tipo di operazione (acquisto, da svincolato, prestito, rientro, riscatto, cessione, contratto scaduto, ritiro, dal vivaio, passaggio alla categoria successiva). Se arriva un concorrente forte nel tuo ruolo lo sai subito.
+- **Stemmi delle società:** al posto del cerchio con le iniziali, uno stemma disegnato per ogni club con i suoi colori sociali: forma (scudo, scudo sannitico, scudo francese, tondo, ovale), disegno (strisce, bande, diagonale, partito, inquartato, palo, croce, cerchi), un simbolo (stella, torre, corona, monti, onde per le città di mare, sole, pallone, croce, giglio, aquila), sigla e anno di fondazione. Bordo dorato per i professionisti. Sono stemmi inventati, sempre uguali per la stessa società.
+
 ## Roadmap
-- **V.0.8.0 — Presidente.** Bilancio, stadio, tifosi, nomine di DS e allenatore. Offerte più probabili dove eri un idolo.
-- **V.0.9.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.
+- **V.0.9.0 — Vita di squadra e relazioni.** Oggi le relazioni sono soprattutto fiducia del mister e spogliatoio, mosse dagli imprevisti. Una squadra vera vive di molto altro, e le iniziative non devono arrivare solo dai personaggi del gioco: devi poterle proporre tu.
+  - **Media.** Conferenze stampa e interviste prima e dopo la partita, come in FM, per allenatore, giocatore (quando è protagonista o capitano), DS e presidente. Domande legate a quello che succede davvero (risultato, classifica, mercato, un compagno escluso, il derby, voci di cessione); il tono delle risposte (calmo, deciso, polemico, scherzoso) muove spogliatoio, tifosi, società, avversari e il morale prima della partita. Ogni tanto squalifiche o multe per dichiarazioni sopra le righe. Social e giornali locali per le categorie basse.
+  - **Calendario della squadra oltre le partite.** Ritiro estivo (dove, quanto, quanto duro), amichevoli e tornei estivi (Trofeo di paese, quadrangolari, tornei notturni, i tornei estivi dei dilettanti), presentazione ai tifosi, cena di Natale, sosta, ritiri punitivi, giornate con gli sponsor, visite in ospedale o nelle scuole, partite benefiche.
+  - **Iniziative proposte da te** (come calciatore, allenatore, capitano, DS, presidente), soprattutto quando il giorno dopo non c'è partita o in sosta: cena di squadra, uscita in pizzeria, giornata al lago o in montagna, partita di calcetto o di paddle, serata a vedere una partita di Champions, grigliata, festa di compleanno, scherzi, gruppo WhatsApp. Ognuna ha costi, partecipanti (chi viene e chi no), rischi (serata lunga prima dell'allenamento, foto sui social, lite) ed effetti su intesa, spogliatoio, morale e rapporti personali.
+  - **Rapporti uno a uno** con compagni, mister, staff (preparatore, fisioterapista, magazziniere, team manager), dirigenti, tifosi e giornalisti: amicizia, rivalità, mentore e allievo, clan nello spogliatoio (veterani e giovani, italiani e stranieri), il "senatore" che parla per la squadra. I rapporti fanno nascere situazioni (un compagno in crisi chiede aiuto, l'amico che ti segue in un'altra squadra, il rivale per il posto) e contano per la fascia, per le offerte e, più avanti, per la carriera da allenatore (gli ex compagni diventano colleghi, giocatori, dirigenti).
+  - **Vita fuori dal campo:** famiglia, scuola e lavoro nei dilettanti (allenarsi la sera dopo il lavoro), fidanzata/o e figli, trasferimenti che pesano sulla famiglia, sponsor personali e procuratore.
+  - **Momenti di squadra:** riunioni tecniche, video, discorso del capitano prima del derby, multe interne (cassa comune), rituali pre-partita, festa per una promozione, i saluti a fine carriera.
+- **V.0.10.0 — Partita in 2D.** Visuale della partita alla Football Manager: campo dall'alto, pallini con numero per i giocatori, movimenti, passaggi, tiri e azioni salienti (o la partita intera a velocità variabile), tabellino e statistiche dal vivo. Da allenatore cambi modulo, mentalità e sostituzioni durante la gara; da calciatore segui le tue azioni e la tua valutazione minuto per minuto.
+- **V.0.11.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.
 - **Dati:** completare Eccellenza (Liguria, Trentino-Alto Adige, Abruzzo, Molise, Basilicata, Sicilia A) e Promozione delle regioni mancanti; Prima, Seconda e Terza Categoria regione per regione.
-- Più avanti: rose che restano da una stagione all'altra per tutti i club, partita da allenatore più profonda, vita privata, media, gironi dilettanti regionali reali.
+- Più avanti: anagrafe anche per le squadre allenate, finanze di tutte le società, gironi dilettanti regionali reali.
 
 ## Note tecniche
 - JavaScript puro, nessuna libreria. PWA installabile con icona. GitHub Pages.

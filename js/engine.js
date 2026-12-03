@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.7.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.8.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -631,6 +631,11 @@ function ensureRosters() {
   if (p.status === 'youth' && S.youth && !ok(S.rosters.Y)) {
     const old = S.rosters.Y, keep = old && old.clubId === c.id ? old.list.filter(x => x.amico && !x.gone) : [];
     S.rosters.Y = carryRoster(old && old.kind === 'Y' ? Object.assign({}, old, { list: old.list.filter(x => !x.amico) }) : null, genRoster('Y'), 0.8);
+    if (old && old.clubId === c.id && typeof mktLog === 'function') {      // riepilogo mensile: la tua squadra giovanile
+      const cat = S.youth ? S.youth.cat || 'Settore giovanile' : 'Settore giovanile', ids = new Set(S.rosters.Y.list.map(x => x.id));
+      old.list.filter(x => !x.me && !x.amico && !ids.has(x.id)).forEach(x => mktLog(x, c.id, -3, x.eta >= 17 ? 'annata' : 'lascia', cat));
+      S.rosters.Y.list.filter(x => x.nuovo === S.season).forEach(x => mktLog(x, -3, c.id, 'nuovo', cat));
+    }
     // l'amico resta tuo compagno; se vai nella sua squadra lo ritrovi
     if (S.friendAt && S.friendAt.clubId === c.id && !keep.some(x => x.id === S.friendAt.id)) keep.push(Object.assign({}, S.friendAt.p, { amico: true, gone: false }));
     keep.forEach(x => { x.eta = Math.max(5, ageNow() + (x.eta0 || 0)); S.rosters.Y.list.push(x); });
@@ -864,6 +869,7 @@ function injure() {
 function addMsg(from, title, body, extra) {
   S.msgs.unshift(Object.assign({ id: ++S.msgId, from, title, body, season: S.season, week: S.week, read: false }, extra || {}));
   if (S.msgs.length > 150) S.msgs.pop();
+  return S.msgs[0];
 }
 function openOffers() { return S.msgs.filter(m => m.state === 'open'); }
 
@@ -1023,7 +1029,8 @@ function calendarEvents() {
   if (wk > END_WEEK && wk <= 50) genOffers(wk <= 46 ? 1.2 : 0.6);
   if (p.status === 'free' && S.freeWeeks === 40)
     addMsg('Il tuo procuratore', 'Un anno senza squadra', 'È passato quasi un anno senza contratto. Puoi continuare ad allenarti da solo e sperare in una chiamata, oppure pensare al ritiro (lo trovi nel tuo profilo).');
-  if (typeof pMarketWeek === 'function') pMarketWeek();    // procuratore, prestiti, trattative del tuo contratto
+  if (typeof pMarketWeek === 'function') pMarketWeek();
+  if (typeof mktMonthly === 'function') mktMonthly();       // riepilogo mensile dei movimenti della società    // procuratore, prestiti, trattative del tuo contratto
   if (typeof dbOn === 'function' && dbOn()) {
     dbMarketWeek();
     if (wk === 25) dbSyncStr();
