@@ -1,14 +1,14 @@
-/* GP Calcio — la partita in 2D (V.0.12.0)
-   La tua partita si gioca minuto per minuto (stessa media gol di prima): tiri, parate, pali, angoli, falli, cartellini, cambi.
-   Si rivede su un campo visto dall'alto, con i giocatori con il colore e il numero di maglia, il pallone che gira,
-   le azioni che portano ai tiri, a velocità variabile o solo le azioni salienti; tabellino e statistiche dal vivo.
-   Da primo allenatore, mentre guardi, puoi cambiare mentalità e fare le sostituzioni: il resto della partita si rigioca. */
+/* GP Calcio — la partita in 2D (V.0.12.0, V.0.12.1)
+   La tua partita (campionato, coppe, playoff e playout) si gioca minuto per minuto, con la stessa media gol di prima:
+   tiri, parate, pali, angoli, falli, cartellini, cambi (anche degli avversari).
+   Si guarda dal vivo dopo "Continua", prima di vedere il risultato, su un campo visto dall'alto; a velocità variabile o solo le azioni salienti.
+   Da primo allenatore, mentre guardi, cambi mentalità e fai le sostituzioni: il resto della partita si rigioca
+   (e in coppa può cambiare chi passa il turno). I marcatori della cronaca sono quelli delle statistiche della rosa. */
 
 /* ---------- motore minuto per minuto ---------- */
 const SPG = 8.5;                       // tiri per gol
 function lmRng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-function lmLambdas(sh, sa) { const d = (sh - sa) / 9; return [clamp(1.4 + 0.5 * d, 0.15, 6), clamp(1.15 - 0.5 * d, 0.12, 6)]; }
-// genera gli eventi dal minuto "from" (indice di minuto 0..len-1) in poi; ev: eventi già accaduti
+function lmLambdas(sh, sa, neutral) { const d = (sh - sa) / 9; return neutral ? [clamp(1.27 + 0.5 * d, 0.15, 6), clamp(1.27 - 0.5 * d, 0.15, 6)] : [clamp(1.4 + 0.5 * d, 0.15, 6), clamp(1.15 - 0.5 * d, 0.12, 6)]; }
 function lmPlay(M, from, rr) {
   rr = rr || R; const ev = M.ev.filter(e => e.k < from), L = M.len;
   const lam = [M.lam[0] * M.mod[0], M.lam[1] * M.mod[1]];
@@ -31,92 +31,158 @@ function lmPlay(M, from, rr) {
 }
 function lmScore(M) { M.gh = M.ev.filter(e => e.t === 'gol' && e.s === 0).length; M.ga = M.ev.filter(e => e.t === 'gol' && e.s === 1).length; }
 function lmMinLab(M, k) { const h1 = 45 + M.st[0]; if (k < h1) return k < 45 ? (k + 1) + "'" : '45+' + (k - 44) + "'"; const k2 = k - h1; return k2 < 45 ? (k2 + 46) + "'" : '90+' + (k2 - 44) + "'"; }
-// la partita della mia squadra in simRound: stessa distribuzione di simMatch
-function liveMatch(sh, sa) {
-  const M = { lam: lmLambdas(sh, sa), mod: [1, 1], st: [rint(1, 3), rint(2, 6)], seed: (R() * 1e9) | 0, ev: [] };
+function liveMatch(sh, sa, neutral) {
+  const M = { lam: lmLambdas(sh, sa, neutral), mod: [1, 1], st: [rint(1, 3), rint(2, 6)], seed: (R() * 1e9) | 0, ev: [] };
   M.len = 90 + M.st[0] + M.st[1];
   lmPlay(M, 0);
   return M;
 }
 
-/* ---------- la partita da rivedere: squadre, formazioni, nomi ---------- */
+/* ---------- squadre, formazioni, nomi ---------- */
+// i club stranieri delle coppe europee: nome e colori per maglie e stemma
+const LM_FC = {}, LM_COL = [['#ffffff', '#1d3c8c'], ['#c8102e', '#ffffff'], ['#0b2a6b', '#e4b021'], ['#111111', '#ffffff'], ['#2f8f3a', '#ffffff'], ['#6cabdd', '#ffffff'], ['#f2c200', '#111111'], ['#7a1b2c', '#7fb3e6'], ['#5b2a86', '#ffffff'], ['#ff7a00', '#111111'], ['#e30613', '#111111'], ['#003da5', '#e30613']];
+function lmClub(id) {
+  if (typeof id !== 'string') return club(id);
+  if (LM_FC[id]) return LM_FC[id];
+  const i = +id.slice(1), f = FOREIGN[i];
+  return LM_FC[id] = { id: 'F' + i, name: f[0], col: LM_COL[(i * 7) % LM_COL.length], tier: 0, founded: 1890 + (i * 13) % 80, str: f[2], city: f[0].split(' ')[0] };
+}
 function lmSlots(mod, n, gk) {
   const lines = (mod || '4-4-2').split('-').map(Number), rows = (gk ? [1] : []).concat(lines), out = [];
   rows.forEach((cnt, ri) => { for (let ci = 0; ci < cnt; ci++) out.push({ ri, ci, rn: cnt, R: rows.length, r: gk && ri === 0 ? 'P' : ri <= (gk ? 1 : 0) ? 'D' : ri === rows.length - 1 ? 'A' : 'C' }); });
   return out.slice(0, n);
 }
 function lmBase(q) { const pr = q.R > 1 ? q.ri / (q.R - 1) : 0.5; return { x: q.r === 'P' ? 4 : 14 + pr * 34, y: (q.ci + 1) / (q.rn + 1) * 68 }; }
-function lmTeam(cid, list, fmt) {
-  // list: [{id, n, r, me, ri, ci, rn, R}] già in ordine di formazione
+function lmTeam(list) {
   const nums = typeof shirtNumbers === 'function' ? shirtNumbers(list.map(x => ({ id: x.id, r: x.r, me: x.me }))) : {};
-  return list.map((x, i) => { const b = lmBase(x); return { id: x.id, n: x.n, r: x.r, me: !!x.me, num: nums[x.id] || i + 1, bx: b.x, by: b.y }; });
+  return list.map((x, i) => { const b = lmBase(x); return { id: x.id, n: x.n, r: x.r, me: !!x.me, num: nums[x.id] || i + 1, bx: b.x, by: b.y, hist: [] }; });
 }
-function lmOppList(cid, fmt, rng) {
-  const c = club(cid), slots = lmSlots(fmt.n === 11 ? ((typeof coachOfClub === 'function' && typeof dbOn === 'function' && dbOn() && coachOfClub(cid, 'S') || {}).mod || c.mod || '4-4-2') : fmt.mod, fmt.n, fmt.gk !== false);
-  let pool = typeof dbOn === 'function' && dbOn() && fmt.n === 11 ? rosterOf(cid).slice() : [];
-  return slots.map((q, i) => {
-    let x = null;
-    if (pool.length) { const l = pool.filter(z => z.ruolo === q.r).sort((a, b) => b.ovr - a.ovr); x = l[0] || pool.sort((a, b) => b.ovr - a.ovr)[0]; pool = pool.filter(z => z !== x); }
-    return Object.assign({}, q, { id: x ? 'o' + x.id : 'o' + i, n: x ? x.cognome : COGNOMI[Math.floor(rng() * COGNOMI.length)] });
-  });
+// chi occupa quel posto al minuto k (dopo i cambi)
+function slotAt(q, k) { let o = q; (q.hist || []).forEach(h => { if (h.k <= k) o = h; }); return o; }
+function lmFmtOf() {
+  if (S.mode === 'coach' && S.coach.job) return Object.assign({ gk: true }, jobFormat());
+  const f = S.lastLineup && S.lastLineup.fmt; if (f) return Object.assign({}, f, { gk: f.gk != null ? f.gk : f.n > 3 });
+  return { n: 11, mod: '4-4-2', gk: true };
+}
+function lmPool(cid, n) {
+  // giocatori dell'avversario: dall'anagrafe se c'è, altrimenti nomi inventati (sempre gli stessi per quella squadra e stagione)
+  if (n === 11 && typeof dbOn === 'function' && dbOn()) { const l = rosterOf(cid).slice().sort((a, b) => b.ovr - a.ovr); if (l.length >= 14) return l.map(x => ({ id: 'o' + x.id, n: x.cognome, r: x.ruolo })); }
+  const rng = lmRng((typeof cid === 'string' ? 5000 + +cid.slice(1) : cid) * 977 + S.season * 13), out = [];
+  ['P', 'P', 'D', 'D', 'D', 'D', 'D', 'D', 'C', 'C', 'C', 'C', 'C', 'C', 'A', 'A', 'A', 'A', 'C', 'D'].forEach((r, i) => out.push({ id: 'g' + cid + '_' + i, n: COGNOMI[Math.floor(rng() * COGNOMI.length)], r }));
+  return out;
+}
+function lmOppList(cid, fmt) {
+  const c = lmClub(cid), cm = (typeof coachOfClub === 'function' && typeof dbOn === 'function' && dbOn() && coachOfClub(cid, 'S')) || null;
+  const slots = lmSlots(fmt.n === 11 ? ((cm && cm.mod) || c.mod || '4-4-2') : fmt.mod, fmt.n, fmt.gk !== false);
+  let pool = lmPool(cid, fmt.n);
+  const list = slots.map(q => { const x = pool.find(z => z.r === q.r) || pool[0]; pool = pool.filter(z => z !== x); return Object.assign({}, q, x); });
+  return { list, bench: pool };
 }
 function lmMyList(fmt) {
-  // calciatore: la formazione dell'ultima partita; allenatore: i tuoi titolari
   if (S.mode === 'coach') {
-    const t = S.coach.team, xi = typeof availableXI === 'function' ? availableXI(false) : [], slots = lmSlots(jobFormat().mod, xi.length, true);
-    return xi.map((x, i) => Object.assign({}, slots[i] || { ri: 1, ci: i, rn: 11, R: 4 }, { id: x.id, n: x.cognome, r: x.ruolo, obj: x }));
+    const xi = typeof availableXI === 'function' ? availableXI(false).filter(Boolean) : [], slots = lmSlots(jobFormat().mod, xi.length, true);
+    return { list: xi.map((x, i) => Object.assign({}, slots[i] || { ri: 1, ci: i, rn: 11, R: 4 }, { id: x.id, n: x.cognome, r: x.ruolo })), bench: [] };
   }
   const lu = S.lastLineup; if (!lu) return null;
   const rows = (fmt.gk ? [1] : []).concat(fmt.mod.split('-').map(Number));
   const ord = { P: 0, D: 1, C: 2, A: 3 }, st = lu.starters.slice().sort((a, b) => ord[a.r] - ord[b.r]);
   const slots = lmSlots(fmt.mod, st.length, fmt.gk);
-  return st.map((x, i) => Object.assign({}, x.ri != null && x.pos ? { ri: x.ri, ci: x.ci, rn: x.rn, R: rows.length } : slots[i], { id: x.me ? 'me' : (x.id || 'm' + i), n: x.me ? S.player.cognome : (x.cognome || x.n || '?'), r: x.r, me: !!x.me }));
+  const one = (x, i) => ({ id: x.me ? 'me' : (x.id || 'm' + i), n: x.me ? S.player.cognome : (x.cognome || x.n || '?'), r: x.r, me: !!x.me });
+  return { list: st.map((x, i) => Object.assign({}, x.ri != null && x.pos ? { ri: x.ri, ci: x.ci, rn: x.rn, R: rows.length } : slots[i], one(x, i))), bench: (lu.bench || []).map(one) };
 }
+// costruisce la partita da guardare (campionato o coppa)
+function lmMake(o) {
+  // o: { M, mine, opp, home, comp, compId, rec, starter, cupRef, post }
+  const fmt = lmFmtOf(), rng = lmRng(o.M.seed);
+  let my = S.mode === 'exec' ? null : lmMyList(fmt);
+  if (!my || !my.list.length) { const x = lmOppList(o.mine, fmt); my = { list: x.list.map(z => Object.assign(z, { id: 'h' + z.id })), bench: x.bench.map(z => Object.assign(z, { id: 'h' + z.id })) }; }
+  const op = lmOppList(o.opp, Object.assign({}, fmt, { n: my.list.length }));
+  const hid = o.home ? o.mine : o.opp, aid = o.home ? o.opp : o.mine, mySide = o.home ? 0 : 1;
+  const T = o.home ? [lmTeam(my.list), lmTeam(op.list)] : [lmTeam(op.list), lmTeam(my.list)];
+  const benches = o.home ? [my.bench, op.bench] : [op.bench, my.bench];
+  const kh = typeof kitFor === 'function' ? kitFor(lmClub(hid), lmClub(aid), true) : 'home', ka = typeof kitFor === 'function' ? kitFor(lmClub(aid), lmClub(hid), false) : 'away';
+  const rc = o.rec;
+  const LM = { season: S.season, week: S.week, comp: o.comp, compId: o.compId, h: hid, a: aid, mySide, M: o.M, T, kits: [kh, ka], seen: 0, mode: S.mode || 'player',
+    rec: rc ? { voto: rc.voto, g: rc.g || 0, a: rc.a || 0, mins: rc.mins || 0, played: !!rc.played, starter: !!o.starter, yc: !!rc.yc, rc: !!rc.rc, why: rc.why || '' } : null,
+    coach: S.mode === 'coach' && S.coach.job && S.coach.job.role === 'capo' && S.coach.job.team === 'S' && !o.post, cupRef: o.cupRef || null, post: !!o.post, subs: [], ment: 'eq', base: !!o.base };
+  if (LM.mode === 'coach' && !(S.coach.job && S.coach.job.role === 'capo') && o.compId) LM.coach = false;
+  // tu che entri dalla panchina
+  const me = T[mySide].findIndex(x => x.me);
+  if (LM.rec && LM.rec.played && me < 0 && !LM.base) {
+    const k = Math.max(46, o.M.len - LM.rec.mins), cand = T[mySide].map((q, i) => i).filter(i => T[mySide][i].r !== 'P');
+    const i = cand.find(i => T[mySide][i].r === S.player.ruolo) ?? cand[cand.length - 1];
+    const q = T[mySide][i]; LM.subs.push({ k, s: mySide, out: q.n, inN: S.player.cognome, inMe: 1 });
+    q.hist.push({ k, id: 'me', n: S.player.cognome, num: S.player.num || 99, me: true, r: q.r });
+  } else if (LM.rec && LM.rec.played && me >= 0 && LM.rec.mins < 85 && !LM.base) {
+    const b = benches[mySide].find(x => x.r === T[mySide][me].r) || benches[mySide][0];
+    if (b) { benches[mySide] = benches[mySide].filter(x => x !== b); T[mySide][me].hist.push({ k: LM.rec.mins, id: b.id, n: b.n, num: 12 + LM.subs.length, r: T[mySide][me].r }); LM.subs.push({ k: LM.rec.mins, s: mySide, out: S.player.cognome, inN: b.n, outMe: 1 }); }
+  }
+  // cambi automatici: gli avversari sempre, la tua squadra solo se non sei tu l'allenatore
+  for (let s = 0; s < 2; s++) {
+    if (LM.base || (s === mySide && LM.mode === 'coach' && LM.coach)) continue;
+    const n = rint(2, 4), ks = Array.from({ length: n }, () => rint(55, 86)).sort((a, b) => a - b);
+    ks.forEach((k, j) => {
+      const cand = T[s].map((q, i) => i).filter(i => T[s][i].r !== 'P' && !slotAt(T[s][i], 999).me && !T[s][i].hist.length && !(s === mySide && T[s][i].me));
+      if (!cand.length || !benches[s].length) return;
+      const i = cand[Math.floor(rng() * cand.length)], q = T[s][i], b = benches[s].find(x => x.r === q.r) || benches[s][0];
+      benches[s] = benches[s].filter(x => x !== b);
+      q.hist.push({ k, id: b.id, n: b.n, num: 14 + j + s * 5, r: q.r });
+      LM.subs.push({ k, s, out: q.n, inN: b.n });
+    });
+  }
+  lmNames(LM, 0);
+  return LM;
+}
+// partita di campionato (chiamata dopo processPlayerMatch, coachMatch o execMatch)
 function lmBuild(pm, rec) {
   const r = pm && pm.result; if (!r || !r.live) return;
-  const comp = compById(pm.compId), mine = pm.clubId, opp = r.opp, home = r.home;
-  const M = r.live, rng = lmRng(M.seed);
-  const fmt = S.mode === 'coach' ? Object.assign({ gk: true }, jobFormat()) : (S.lastLineup && S.lastLineup.fmt) || { n: 11, mod: '4-4-2', gk: true };
-  if (fmt.gk == null) fmt.gk = fmt.n > 3;
-  let myL = S.mode === 'exec' ? null : lmMyList(fmt);
-  if (!myL || !myL.length) myL = lmOppList(mine, fmt, rng).map(x => Object.assign(x, { id: 'h' + x.id }));
-  const opL = lmOppList(opp, Object.assign({}, fmt, { n: myL.length }), rng);
-  const hL = home ? myL : opL, aL = home ? opL : myL, hid = home ? mine : opp, aid = home ? opp : mine;
-  const T = [lmTeam(hid, hL, fmt), lmTeam(aid, aL, fmt)];
-  const mySide = home ? 0 : 1;
-  const kh = typeof kitFor === 'function' ? kitFor(club(hid), club(aid), true) : 'home', ka = typeof kitFor === 'function' ? kitFor(club(aid), club(hid), false) : 'away';
-  const LM = { season: S.season, week: S.week, comp: comp ? comp.name : r.comp, compId: pm.compId, h: hid, a: aid, mySide, M, T, kits: [kh, ka], seen: 0, mode: S.mode || 'player',
-    rec: rec ? { voto: rec.voto, g: rec.g || 0, a: rec.a || 0, mins: rec.mins || 0, played: !!rec.played, starter: !!pm.starter, yc: !!rec.yc, rc: !!rec.rc, why: rec.why || '' } : null,
-    coach: S.mode === 'coach' && S.coach.job && S.coach.job.role === 'capo', subs: [], ment: 'eq', base: comp && comp.kind === 'youth' && comp.base };
-  lmNames(LM);
-  S.lastMatch = LM;
+  const comp = compById(pm.compId);
+  const LM = lmMake({ M: r.live, mine: pm.clubId, opp: r.opp, home: r.home, comp: comp ? comp.name : r.comp, compId: pm.compId, rec, starter: !!pm.starter, base: comp && comp.kind === 'youth' && comp.base });
+  if (LM.mode === 'coach') lmCoachGoals(LM, 1, 0);
+  lmPush(LM);
 }
-// marcatori, assist, ammoniti: coerenti con quello che è successo a te (gol, assist, cartellini, minuti)
-function lmNames(LM) {
-  const M = LM.M, rng = lmRng(M.seed + 7), pickW = (side, w) => { const l = LM.T[side].filter((x, i) => !x.me && !lmOff(LM, side, i, 999)); const ws = l.map(x => w[x.r] || 0.1), tot = ws.reduce((a, b) => a + b, 0); let q = rng() * tot; for (let i = 0; i < l.length; i++) { q -= ws[i]; if (q <= 0) return LM.T[side].indexOf(l[i]); } return 0; };
-  const me = LM.T[LM.mySide].findIndex(x => x.me), rc = LM.rec;
+function lmPush(LM) {
+  const key = S.season + ':' + S.week;
+  if (S.lmKey !== key) { S.lmKey = key; S.weekMatches = []; S.lmSel = 0; }
+  if (S.lastMatch && S.weekMatches[S.lmSel] && S.lastMatch.week === S.week) S.weekMatches[S.lmSel] = S.lastMatch;
+  S.weekMatches.push(LM); S.lmSel = S.weekMatches.length - 1; S.lastMatch = LM;
+}
+function lmSelect(i) {
+  if (!S.weekMatches || !S.weekMatches[i]) return;
+  S.weekMatches[S.lmSel] = S.lastMatch; S.lmSel = i; S.lastMatch = S.weekMatches[i]; LMV.seenKey = '';
+}
+// marcatori, assist, ammoniti dal minuto "from": coerenti con il tuo tabellino (gol, assist, cartellini, minuti)
+function lmNames(LM, from) {
+  const M = LM.M, rng = lmRng(M.seed + 7 + from);
+  const pickW = (side, w, k) => { const l = LM.T[side].map((q, i) => i).filter(i => !slotAt(LM.T[side][i], k).me); const ws = l.map(i => w[LM.T[side][i].r] || 0.1), tot = ws.reduce((a, b) => a + b, 0); let q = rng() * tot; for (let j = 0; j < l.length; j++) { q -= ws[j]; if (q <= 0) return l[j]; } return l[0]; };
+  const mySlot = LM.T[LM.mySide].findIndex(q => q.me || (q.hist || []).some(h => h.me)), rc = LM.rec;
+  const onPitch = k => mySlot >= 0 && slotAt(LM.T[LM.mySide][mySlot], k).me;
   let myG = rc && rc.played ? rc.g : 0, myA = rc && rc.played ? rc.a : 0;
-  const onPitch = k => { if (!rc || !rc.played || me < 0) return false; const inK = rc.starter ? 0 : M.len - rc.mins, outK = rc.starter ? rc.mins >= 90 ? 999 : rc.mins : 999; return k >= inK && k < outK; };
+  M.ev.forEach(e => { if (e.p != null && e.k < from) { if (e.s === LM.mySide && e.t === 'gol' && e.p === mySlot && onPitch(e.k)) myG--; if (e.as === mySlot && e.s === LM.mySide && onPitch(e.k)) myA--; } });
+  const mine = M.ev.filter(e => e.k >= from && e.t === 'gol' && e.s === LM.mySide && onPitch(e.k));
+  // i tuoi gol sui gol della squadra quando eri in campo
+  shuffle(mine.slice()).forEach(e => { if (myG > 0) { e.p = mySlot; myG--; } });
   M.ev.forEach(e => {
-    if (e.p != null) return;
+    if (e.k < from || (e.p != null && e.p === mySlot && e.t === 'gol')) { if (e.t === 'gol' && e.p === mySlot && e.as == null && rng() < 0.7) { const a = pickW(e.s, { A: 2, C: 3, D: 1, P: 0.05 }, e.k); if (a !== e.p) e.as = a; } return; }
     if (e.t === 'gol') {
-      if (e.s === LM.mySide && myG > 0 && me >= 0) { e.p = me; myG--; }
-      else e.p = pickW(e.s, { A: 5, C: 2.2, D: 0.7, P: 0.02 });
-      if (rng() < 0.7) { if (e.s === LM.mySide && myA > 0 && me >= 0 && e.p !== me) { e.as = me; myA--; } else { let a = pickW(e.s, { A: 2, C: 3, D: 1, P: 0.05 }); if (a !== e.p) e.as = a; } }
-    } else if (e.t === 'fallo' && e.c) e.p = pickW(e.s, { D: 3, C: 2, A: 1, P: 0.1 });
-    else if (e.t !== 'ang') e.p = pickW(e.s, { A: 4, C: 2.5, D: 0.8, P: 0 });
+      e.p = pickW(e.s, { A: 5, C: 2.2, D: 0.7, P: 0.02 }, e.k);
+      if (e.s === LM.mySide && myA > 0 && onPitch(e.k)) { e.as = mySlot; myA--; }
+      else if (rng() < 0.7) { const a = pickW(e.s, { A: 2, C: 3, D: 1, P: 0.05 }, e.k); if (a !== e.p) e.as = a; }
+    } else if (e.t === 'fallo' && e.c) e.p = pickW(e.s, { D: 3, C: 2, A: 1, P: 0.1 }, e.k);
+    else if (e.t !== 'ang') e.p = pickW(e.s, { A: 4, C: 2.5, D: 0.8, P: 0 }, e.k);
   });
-  // gol e assist tuoi non ancora assegnati: sui gol della tua squadra quando eri in campo
-  M.ev.filter(e => e.t === 'gol' && e.s === LM.mySide && e.p !== me).forEach(e => { if (myG > 0 && onPitch(e.k)) { e.p = me; myG--; } });
   // il tuo cartellino
-  if (rc && (rc.yc || rc.rc) && me >= 0) { const k = clamp(Math.round((rc.starter ? 10 : M.len - rc.mins) + rng() * Math.max(1, rc.mins - 10)), 1, M.len - 1); M.ev.push({ k, s: LM.mySide, t: 'fallo', c: rc.rc ? 'r' : 'y', p: me }); M.ev.sort((a, b) => a.k - b.k); }
-  // il tuo ingresso o la tua uscita
-  if (rc && rc.played && me >= 0 && !LM.base) {
-    if (!rc.starter) LM.subs.push({ k: Math.max(46, M.len - rc.mins), s: LM.mySide, inMe: 1, out: LM.T[LM.mySide].findIndex((x, i) => i !== me && x.r === LM.T[LM.mySide][me].r) });
-    else if (rc.mins < 85) LM.subs.push({ k: rc.mins, s: LM.mySide, outMe: 1 });
+  if (from === 0 && rc && (rc.yc || rc.rc) && mySlot >= 0 && rc.played) {
+    const ks = []; for (let k = 1; k < M.len; k++) if (onPitch(k)) ks.push(k);
+    if (ks.length) { M.ev.push({ k: ks[Math.floor(rng() * ks.length)], s: LM.mySide, t: 'fallo', c: rc.rc ? 'r' : 'y', p: mySlot }); M.ev.sort((a, b) => a.k - b.k); }
   }
 }
-function lmOff(LM, side, i, k) { return false; }   // (le uscite per espulsione restano in campo nel disegno, si segnano nel tabellino)
+function lmPName(LM, s, i, k) { if (i == null || !LM.T[s][i]) return ''; const o = slotAt(LM.T[s][i], k); return o.me ? 'Tu' : o.n; }
+// da allenatore: i gol della cronaca vanno nelle statistiche della rosa
+function lmCoachGoals(LM, sign, from) {
+  const t = S.coach && S.coach.team; if (!t) return;
+  LM.M.ev.forEach(e => { if (e.t !== 'gol' || e.s !== LM.mySide || e.k < from) return; const id = slotAt(LM.T[LM.mySide][e.p], e.k).id, x = t.roster.find(z => z.id === id); if (x) x.gol = Math.max(0, x.gol + sign); });
+}
 
 /* ---------- il pallone: azioni, passaggi, tiri (deterministici per la stessa partita) ---------- */
 function lmBall(LM) {
@@ -126,11 +192,12 @@ function lmBall(LM) {
   const pos = (s, i, bx) => lmPos(LM, s, i, bx, 0);
   let t = 0, s = 0, h = LM.T[0].length - 1, bx = 52.5, by = 34, ei = 0;
   push(0, 52.5, 34, 0, h);
+  const passTo = (side, dt, i) => { const p = pos(side, i, bx); t += dt; h = i; bx = p.x; by = p.y; push(t, bx, by, side, h); };
   const pass = (side, dt, adv) => {
     const tm = LM.T[side], dir = side === 0 ? 1 : -1;
     const c = tm.map((q, i) => { const p = pos(side, i, bx); const prog = (p.x - bx) * dir; return { i, p, w: q.r === 'P' && adv > 0 ? 0.02 : Math.max(0.05, 1 + prog / 15 * adv) / (1 + Math.hypot(p.x - bx, p.y - by) / 30) }; }).filter(o => o.i !== h);
     const tot = c.reduce((a, o) => a + o.w, 0); let q = rng() * tot, o = c[0]; for (const z of c) { q -= z.w; if (q <= 0) { o = z; break; } }
-    t += dt; h = o.i; bx = o.p.x; by = o.p.y; push(t, bx, by, side, h);
+    passTo(side, dt, o.i);
   };
   const half2 = () => { t = H1 + 1; s = 1; h = LM.T[1].length - 1; bx = 52.5; by = 34; push(t, bx, by, s, h, 'ko'); };
   let didHalf = false;
@@ -139,32 +206,29 @@ function lmBall(LM) {
     const e = evT[ei];
     if (e && e.at <= t) { ei++; continue; }
     if (e && e.at - t < 22 && !(e.at > H1 && t < H1)) {
-      // costruzione dell'azione che porta all'evento
       if (e.t === 'fallo') { t = e.at; push(t, bx, by, s, h, 'fallo'); t += 6; push(t, bx, by, s, h); ei++; continue; }
-      if (s !== e.s) { t = Math.max(t + 1, e.at - 18); s = e.s; h = LM.T[s].reduce((b, q, i) => Math.hypot(pos(s, i, bx).x - bx, pos(s, i, bx).y - by) < Math.hypot(pos(s, b, bx).x - bx, pos(s, b, bx).y - by) ? i : b, 0); push(t, bx, by, s, h, 'rec'); }
-      while (e.at - t > 4) pass(s, Math.min(e.at - t - 2, 3 + rng() * 3), 2.2);
-      const gx = s === 0 ? 105 : 0, sh = { x: bx, y: by };
+      if (s !== e.s) { t = Math.max(t + 1, e.at - 18); s = e.s; h = pickNear(s); push(t, bx, by, s, h, 'rec'); }
+      while (e.at - t > 6) pass(s, Math.min(e.at - t - 4, 3 + rng() * 3), 2.2);
+      if (e.p != null && e.p !== h && e.t !== 'ang') passTo(s, Math.max(1, e.at - t - 1), e.p);   // la palla arriva a chi tira
+      const gx = s === 0 ? 105 : 0;
       if (e.t === 'ang') { t = e.at; const cy = rng() < 0.5 ? 0.5 : 67.5; push(t, gx === 105 ? 104.5 : 0.5, cy, s, -1, 'ang'); t += 7; push(t, gx === 105 ? 96 : 9, 30 + rng() * 8, s, -1, 'cross'); t += 2; s = 1 - s; h = 0; bx = gx === 105 ? 99 : 6; by = 34; push(t, bx, by, s, h); ei++; continue; }
-      t = e.at; push(t, sh.x, sh.y, s, h, 'tiro');
+      t = Math.max(t + 0.5, e.at); push(t, bx, by, s, h, 'tiro');
       t += 1.2;
       if (e.t === 'gol') { push(t, gx === 105 ? 105.8 : -0.8, 30.5 + rng() * 7, s, -1, 'gol'); t += 25; s = 1 - s; h = LM.T[s].length - 1; bx = 52.5; by = 34; push(t, bx, by, s, h, 'ko'); }
-      else if (e.t === 'parata') { const gk = 0; push(t, gx === 105 ? 101.5 : 3.5, 31 + rng() * 6, 1 - s, gk, 'parata'); s = 1 - s; h = gk; bx = gx === 105 ? 101.5 : 3.5; by = 34; t += 4; push(t, bx, by, s, h); }
+      else if (e.t === 'parata') { push(t, gx === 105 ? 101.5 : 3.5, 31 + rng() * 6, 1 - s, 0, 'parata'); s = 1 - s; h = 0; bx = gx === 105 ? 101.5 : 3.5; by = 34; t += 4; push(t, bx, by, s, h); }
       else if (e.t === 'palo') { push(t, gx === 105 ? 104.7 : 0.3, rng() < 0.5 ? 30.4 : 37.6, s, -1, 'palo'); t += 1; bx = gx === 105 ? 95 : 10; by = 25 + rng() * 18; s = rng() < 0.5 ? s : 1 - s; h = pickNear(s); push(t, bx, by, s, h); }
       else { push(t, gx === 105 ? 106 : -1, rng() < 0.5 ? 26 + rng() * 2 : 40 + rng() * 2, s, -1, 'fuori'); t += 8; s = 1 - s; h = 0; bx = gx === 105 ? 99.5 : 5.5; by = 34; push(t, bx, by, s, h, 'rinvio'); }
       ei++; continue;
     }
-    // gioco normale: passaggi, ogni tanto la palla cambia squadra
     const keep = s === 0 ? M.poss : 1 - M.poss;
     if (rng() < 0.16 * (1.1 - keep)) { s = 1 - s; h = pickNear(s); const p = pos(s, h, bx); t += 1.5 + rng() * 2; bx = (bx + p.x) / 2; by = (by + p.y) / 2; push(t, bx, by, s, h, 'rec'); }
     else pass(s, 2 + rng() * 3.5, 0.5);
-    // le difese chiudono: niente azioni pericolose senza un evento vero
     if ((s === 0 && bx > 88) || (s === 1 && bx < 17)) { pass(s, 2.5, -1.5); }
   }
   push(T, bx, by, s, h, 'fine');
   return kf;
-  function pickNear(side) { let b = 0, bd = 1e9; LM.T[side].forEach((q, i) => { if (q.r === 'P') return; const p = pos(side, i, bx), d = Math.hypot(p.x - bx, p.y - by); if (d < bd) { bd = d; b = i; } }); return b; }
+  function pickNear(side) { let b = 1, bd = 1e9; LM.T[side].forEach((q, i) => { if (q.r === 'P') return; const p = pos(side, i, bx), d = Math.hypot(p.x - bx, p.y - by); if (d < bd) { bd = d; b = i; } }); return b; }
 }
-// posizione di un giocatore: formazione + blocco che segue il pallone + piccoli movimenti
 function lmPos(LM, s, i, bx, t, poss) {
   const q = LM.T[s][i]; let x = q.bx, y = q.by;
   if (s === 1) { x = 105 - x; y = 68 - y; }
@@ -175,32 +239,36 @@ function lmPos(LM, s, i, bx, t, poss) {
 }
 
 /* ---------- vista ---------- */
-const LMV = { play: true, speed: 'hl', t: 0, last: 0, raf: 0, kf: null, kfKey: '' };
+const LMV = { play: true, speed: 'hl', t: 0, last: 0, raf: 0, kf: null, kfKey: '', seenKey: '' };
+function lmWatch() { return !S.opts || S.opts.watch !== false; }   // di default si guarda dal vivo
 function lmStats(LM, k) {
-  const ev = LM.M.ev.filter(e => e.k <= k), st = [0, 1].map(s => ({ tiri: 0, porta: 0, ang: 0, falli: 0, y: 0, r: 0, g: 0 }));
+  const ev = LM.M.ev.filter(e => e.k <= k), st = [0, 1].map(() => ({ tiri: 0, porta: 0, ang: 0, falli: 0, y: 0, r: 0, g: 0 }));
   ev.forEach(e => { const z = st[e.s]; if (['gol', 'parata', 'palo', 'fuori'].includes(e.t)) { z.tiri++; if (e.t === 'gol' || e.t === 'parata') z.porta++; } if (e.t === 'gol') z.g++; if (e.t === 'ang') z.ang++; if (e.t === 'fallo') { z.falli++; if (e.c === 'y') z.y++; if (e.c === 'r') z.r++; } });
   return st;
 }
 function lmFeed(LM, k) {
-  const nm = (s, i) => i == null || !LM.T[s][i] ? '' : (LM.T[s][i].me ? 'Tu' : LM.T[s][i].n);
   const out = [];
   LM.M.ev.filter(e => e.k <= k).forEach(e => {
-    const ml = lmMinLab(LM.M, e.k), team = club(e.s === 0 ? LM.h : LM.a).name;
-    if (e.t === 'gol') out.push([e.k, `⚽ <b>${ml}</b> ${esc(nm(e.s, e.p))} (${esc(team)})${e.as != null ? ' · assist ' + esc(nm(e.s, e.as)) : ''}`, 1]);
-    else if (e.t === 'fallo' && e.c) out.push([e.k, `${e.c === 'r' ? '🟥' : '🟨'} <b>${ml}</b> ${esc(nm(e.s, e.p))} (${esc(team)})`, 0]);
-    else if (e.t === 'palo') out.push([e.k, `🥅 <b>${ml}</b> palo di ${esc(nm(e.s, e.p))}`, 0]);
-    else if (e.t === 'parata' && LM.M.ev.length < 400 && Math.abs(e.k - k) < 3) out.push([e.k, `🧤 <b>${ml}</b> parata sul tiro di ${esc(nm(e.s, e.p))}`, 0]);
+    const ml = lmMinLab(LM.M, e.k), team = lmClub(e.s === 0 ? LM.h : LM.a).name, nm = i => esc(lmPName(LM, e.s, i, e.k));
+    if (e.t === 'gol') out.push([e.k, `⚽ <b>${ml}</b> ${nm(e.p)} (${esc(team)})${e.as != null ? ' · assist ' + nm(e.as) : ''}`, 1]);
+    else if (e.t === 'fallo' && e.c) out.push([e.k, `${e.c === 'r' ? '🟥' : '🟨'} <b>${ml}</b> ${nm(e.p)} (${esc(team)})`, 0]);
+    else if (e.t === 'palo') out.push([e.k, `🥅 <b>${ml}</b> palo di ${nm(e.p)}`, 0]);
+    else if (e.t === 'parata' && Math.abs(e.k - k) < 3) out.push([e.k, `🧤 <b>${ml}</b> parata sul tiro di ${nm(e.p)}`, 0]);
   });
-  LM.subs.filter(x => x.k <= k).forEach(x => out.push([x.k, `🔁 <b>${lmMinLab(LM.M, x.k)}</b> ${x.inMe ? 'entri tu' + (x.out >= 0 && LM.T[x.s][x.out] ? ' al posto di ' + esc(LM.T[x.s][x.out].n) : '') : x.outMe ? 'esci tu' : 'esce ' + esc(x.outN || '') + ', entra ' + esc(x.inN || '')}`, 0]));
-  return out.sort((a, b) => b[0] - a[0]).slice(0, 12).map(x => `<div class="${x[2] ? 'lm-g' : ''}">${x[1]}</div>`).join('');
+  LM.subs.filter(x => x.k <= k).forEach(x => out.push([x.k, `🔁 <b>${lmMinLab(LM.M, x.k)}</b> ${esc(lmClub(x.s === 0 ? LM.h : LM.a).name)}: ${x.inMe ? 'entri tu' : 'entra ' + esc(x.inN)}, ${x.outMe ? 'esci tu' : 'esce ' + esc(x.out || '')}`, 0]));
+  return out.sort((a, b) => b[0] - a[0]).slice(0, 14).map(x => `<div class="${x[2] ? 'lm-g' : ''}">${x[1]}</div>`).join('');
 }
+function lmCanChange(LM) { return LM.coach && LM.seen < LM.M.len * 60 - 30 && LM.season === S.season && LM.week === S.week && !LM.post && (LM.compId != null || (LM.cupRef && !LM.cupRef.first)); }
 function matchView() {
   const LM = S.lastMatch;
-  if (!LM) return `<div class="card"><h2>Partita</h2><p class="mute">Qui rivedi l'ultima partita della tua squadra in 2D. Gioca la prossima e torna qui.</p></div>`;
-  const ch = club(LM.h), ca = club(LM.a), K = [clubKits(ch)[LM.kits[0]], clubKits(ca)[LM.kits[1]]];
-  const ctrl = LM.coach && LM.seen < LM.M.len * 60 && LM.season === S.season && LM.week === S.week;
-  const bench = ctrl ? (S.coach.team.roster.filter(x => x.inj === 0 && !LM.T[LM.mySide].some(q => q.id === x.id))) : [];
-  return `<div class="grid lm-grid">
+  if (!LM) return `<div class="card"><h2>Partita</h2><p class="mute">Qui guardi le partite della tua squadra in 2D. Gioca la prossima e torna qui.</p>
+    <label style="display:flex;align-items:center;gap:6px;width:auto;margin:0"><input type="checkbox" id="lmAuto" style="width:auto" ${lmWatch() ? 'checked' : ''}> guarda la partita dal vivo dopo «Continua»</label></div>`;
+  const ch = lmClub(LM.h), ca = lmClub(LM.a);
+  const ctrl = lmCanChange(LM);
+  const bench = ctrl ? S.coach.team.roster.filter(x => x.inj === 0 && !LM.T[LM.mySide].some(q => slotAt(q, 999).id === x.id || q.id === x.id)) : [];
+  const tabs = S.weekMatches && S.weekMatches.length > 1 && S.weekMatches.some(x => x.week === LM.week && x.season === LM.season) ? `<div class="row" style="gap:6px;margin-bottom:8px;flex-wrap:wrap">${S.weekMatches.map((x, i) => `<button data-lms="${i}" class="${i === S.lmSel ? 'pri' : ''}">${esc(x.comp)}: ${esc(lmClub(x.h).name)} – ${esc(lmClub(x.a).name)}</button>`).join('')}</div>` : '';
+  const used = LM.subs.filter(x => x.coach).length;
+  return `${tabs}<div class="grid lm-grid">
    <div class="card lm-main">
     <div class="lm-score"><span>${crest(ch)} <b>${esc(ch.name)}</b></span><span class="lm-res" id="lmRes">0 - 0</span><span><b>${esc(ca.name)}</b> ${crest(ca)}</span></div>
     <div class="mute" style="text-align:center;font-size:.85rem">${esc(LM.comp)} · <span id="lmMin">0'</span></div>
@@ -209,7 +277,7 @@ function matchView() {
       <button class="pri" id="lmPlay">${LMV.play ? '⏸ Pausa' : '▶ Gioca'}</button>
       <select id="lmSpd" style="width:auto">${[['hl', 'Azioni salienti'], ['60', 'Normale (1 minuto al secondo)'], ['180', 'Veloce'], ['600', 'Velocissima']].map(([k, n]) => `<option value="${k}" ${LMV.speed === k ? 'selected' : ''}>${n}</option>`).join('')}</select>
       <button id="lmRestart">⏮ Dall'inizio</button><button id="lmEnd">⏭ Risultato finale</button>
-      <label style="display:flex;align-items:center;gap:6px;width:auto;margin:0"><input type="checkbox" id="lmAuto" style="width:auto" ${S.opts && S.opts.watch ? 'checked' : ''}> apri la partita dopo ogni gara</label>
+      <label style="display:flex;align-items:center;gap:6px;width:auto;margin:0"><input type="checkbox" id="lmAuto" style="width:auto" ${lmWatch() ? 'checked' : ''}> guarda dal vivo dopo «Continua»</label>
     </div>
    </div>
    <div class="card"><h3>Cronaca</h3><div id="lmFeed" class="lm-feed"></div>
@@ -217,22 +285,25 @@ function matchView() {
      ${LM.rec && LM.rec.played && LM.mode !== 'coach' ? `<h3 style="margin-top:12px">Tu</h3><div id="lmMe"></div>` : LM.rec && LM.mode !== 'coach' && LM.mode !== 'exec' ? `<p class="mute">Non hai giocato: ${esc(LM.rec.why || '')}.</p>` : ''}
      ${ctrl ? `<h3 style="margin-top:12px">Dalla panchina</h3>
        <div class="kv"><span>Mentalità</span><span><select id="lmMent" style="width:auto">${[['dif', 'Difensiva'], ['eq', 'Equilibrata'], ['off', 'Offensiva'], ['all', 'Tutti in attacco']].map(([k, n]) => `<option value="${k}" ${LM.ment === k ? 'selected' : ''}>${n}</option>`).join('')}</select></span>
-       <span>Cambio</span><span><select id="lmOut" style="width:auto">${LM.T[LM.mySide].map((q, i) => `<option value="${i}">esce ${esc(q.n)} (${q.r})</option>`).join('')}</select>
-       <select id="lmIn" style="width:auto">${bench.map(x => `<option value="${x.id}">entra ${esc(x.cognome)} (${x.ruolo}, ${Math.round(x.ovr)})</option>`).join('')}</select> <button id="lmSub" ${bench.length && LM.subs.filter(x => x.coach).length < 5 ? '' : 'disabled'}>Cambia</button></span></div>
-       <p class="mute" style="font-size:.82rem;margin:6px 0 0">Le scelte valgono dal minuto in cui le fai: il resto della partita si rigioca. Massimo 5 cambi.</p>` : ''}
+       <span>Cambio</span><span><select id="lmOut" style="width:auto">${LM.T[LM.mySide].map((q, i) => { const o = slotAt(q, 999); return `<option value="${i}">esce ${esc(o.n)} (${q.r})</option>`; }).join('')}</select>
+       <select id="lmIn" style="width:auto">${bench.map(x => `<option value="${x.id}">entra ${esc(x.cognome)} (${x.ruolo}, ${Math.round(x.ovr)})</option>`).join('')}</select> <button id="lmSub" ${bench.length && used < 5 ? '' : 'disabled'}>Cambia (${used}/5)</button></span></div>
+       <p class="mute" style="font-size:.82rem;margin:6px 0 0">Le scelte valgono dal minuto in cui le fai: il resto della partita si rigioca${LM.cupRef ? ' (e può cambiare chi passa il turno)' : ''}.</p>`
+       : LM.coach && LM.post ? '<p class="mute">Playoff e playout si giocano tutti insieme a fine stagione: qui li rivedi.</p>' : ''}
    </div></div>`;
 }
-function lmKey(LM) { return LM.season + ':' + LM.week + ':' + LM.M.seed + ':' + LM.M.ev.length + ':' + LM.subs.length + ':' + LM.ment; }
+function lmKey(LM) { return LM.season + ':' + LM.week + ':' + LM.M.seed + ':' + LM.M.ev.length + ':' + LM.subs.length + ':' + LM.ment + ':' + LM.comp; }
 function bindMatch() {
+  document.querySelectorAll('[data-lms]').forEach(b => b.onclick = () => { lmSelect(+b.dataset.lms); render(); });
+  if ($('#lmAuto')) $('#lmAuto').onchange = e => { S.opts = S.opts || {}; S.opts.watch = e.target.checked; saveLocal(); };
   const LM = S.lastMatch; if (!LM) return;
   const cv = $('#lmCv'); if (!cv) return;
-  const key = lmKey(LM);
-  if (LMV.kfKey !== key) { LM.M.poss = clamp(0.5 + (LM.M.lam[0] - LM.M.lam[1]) / 6, 0.32, 0.68); LMV.kf = lmBall(LM); LMV.kfKey = key; if (LMV.seenKey !== LM.season + ':' + LM.week) { LMV.t = LM.seen || 0; LMV.seenKey = LM.season + ':' + LM.week; } }
+  const key = lmKey(LM), sk = LM.season + ':' + LM.week + ':' + LM.comp + ':' + LM.h;
+  if (LMV.kfKey !== key) { LM.M.poss = clamp(0.5 + (LM.M.lam[0] * LM.M.mod[0] - LM.M.lam[1] * LM.M.mod[1]) / 6, 0.32, 0.68); LMV.kf = lmBall(LM); LMV.kfKey = key; }
+  if (LMV.seenKey !== sk) { LMV.t = LM.seen || 0; LMV.seenKey = sk; }
   $('#lmPlay').onclick = () => { LMV.play = !LMV.play; $('#lmPlay').textContent = LMV.play ? '⏸ Pausa' : '▶ Gioca'; };
   $('#lmSpd').onchange = e => { LMV.speed = e.target.value; };
   $('#lmRestart').onclick = () => { LMV.t = 0; LMV.play = true; $('#lmPlay').textContent = '⏸ Pausa'; };
-  $('#lmEnd').onclick = () => { LMV.t = LM.M.len * 60; };
-  $('#lmAuto').onchange = e => { S.opts = S.opts || {}; S.opts.watch = e.target.checked; saveLocal(); };
+  $('#lmEnd').onclick = () => { LMV.t = LM.M.len * 60; LM.seen = LMV.t; };
   if ($('#lmMent')) $('#lmMent').onchange = e => { lmCoachChange(LM, { ment: e.target.value }); render(); };
   if ($('#lmSub')) $('#lmSub').onclick = () => { lmCoachChange(LM, { out: +$('#lmOut').value, inId: $('#lmIn').value }); render(); };
   cancelAnimationFrame(LMV.raf); LMV.last = performance.now(); LMV.lastK = -1;
@@ -249,24 +320,30 @@ function bindMatch() {
     }
     lmDraw(ctx, LM, LMV.t);
     const k = Math.min(LM.M.len - 1, Math.floor(LMV.t / 60));
-    if (k !== LMV.lastK || LMV.t >= END) { LMV.lastK = k; lmPanel(LM, LMV.t >= END ? LM.M.len : k, LMV.t >= END); }
+    if (k !== LMV.lastK || LMV.t >= END) {
+      const was = LMV.lastK; LMV.lastK = k; lmPanel(LM, LMV.t >= END ? LM.M.len : k, LMV.t >= END);
+      if (LMV.t >= END && was !== -2) { LMV.lastK = -2; if ($('#lmSub')) render(); }   // a fine partita si chiude la panchina
+    }
     LMV.raf = requestAnimationFrame(step);
   };
   LMV.raf = requestAnimationFrame(step);
 }
 function lmPanel(LM, k, end) {
-  const st = lmStats(LM, k), ch = club(LM.h), ca = club(LM.a);
+  const st = lmStats(LM, k);
+  if (!$('#lmRes')) return;
   $('#lmRes').textContent = st[0].g + ' - ' + st[1].g;
-  $('#lmMin').textContent = end ? 'Finale' : (k < 45 + LM.M.st[0] && k >= 45 ? lmMinLab(LM.M, k) : lmMinLab(LM.M, k));
+  $('#lmMin').textContent = end ? 'Finale' : lmMinLab(LM.M, k);
   $('#lmFeed').innerHTML = lmFeed(LM, k) || '<span class="mute">Calcio d\'inizio.</span>';
   const poss = Math.round((LM.M.poss || 0.5) * 100), row = (n, a, b) => `<tr><td class="n">${a}</td><td style="text-align:center" class="mute">${n}</td><td>${b}</td></tr>`;
   $('#lmStats').innerHTML = `<table>${row('Possesso', poss + '%', (100 - poss) + '%')}${row('Tiri', st[0].tiri, st[1].tiri)}${row('In porta', st[0].porta, st[1].porta)}${row('Angoli', st[0].ang, st[1].ang)}${row('Falli', st[0].falli, st[1].falli)}${row('Ammoniti', st[0].y, st[1].y)}${st[0].r + st[1].r ? row('Espulsi', st[0].r, st[1].r) : ''}</table>`;
   if ($('#lmMe') && LM.rec) {
-    const r = LM.rec, me = LM.T[LM.mySide].findIndex(x => x.me), inK = r.starter ? 0 : LM.M.len - r.mins, outK = r.starter ? r.mins : LM.M.len;
+    const r = LM.rec, slot = LM.T[LM.mySide].findIndex(q => q.me || (q.hist || []).some(h => h.me));
+    const inK = r.starter ? 0 : Math.max(46, LM.M.len - r.mins), outK = r.starter ? (r.mins < 85 ? r.mins : LM.M.len) : LM.M.len;
     const on = k >= inK, frac = clamp((k - inK) / Math.max(1, outK - inK), 0, 1);
-    const g = LM.M.ev.filter(e => e.t === 'gol' && e.k <= k && e.s === LM.mySide && e.p === me).length, a = LM.M.ev.filter(e => e.t === 'gol' && e.k <= k && e.s === LM.mySide && e.as === me).length;
+    const g = LM.M.ev.filter(e => e.t === 'gol' && e.k <= k && e.s === LM.mySide && e.p === slot && slotAt(LM.T[LM.mySide][slot], e.k).me).length;
+    const a = LM.M.ev.filter(e => e.t === 'gol' && e.k <= k && e.s === LM.mySide && e.as === slot && slotAt(LM.T[LM.mySide][slot], e.k).me).length;
     const v = end || k >= outK ? r.voto : on ? Math.round((6 + (r.voto - 6 - (r.g * 0.8 + r.a * 0.4)) * frac + g * 0.8 + a * 0.4) * 2) / 2 : null;
-    $('#lmMe').innerHTML = `<div class="kv"><span>In campo</span><span>${on ? (r.starter ? 'dal 1\'' : 'dal ' + lmMinLab(LM.M, inK)) + (r.mins < 85 && r.starter ? ', fino al ' + lmMinLab(LM.M, outK) : '') : 'in panchina, entrerai al ' + lmMinLab(LM.M, inK)}</span><span>Voto</span><span>${v != null ? '<b>' + v.toFixed(1) + '</b>' : '—'}</span>${g ? `<span>Gol</span><span>${g}</span>` : ''}${a ? `<span>Assist</span><span>${a}</span>` : ''}</div>`;
+    $('#lmMe').innerHTML = `<div class="kv"><span>In campo</span><span>${on ? (r.starter ? 'dal 1\'' : 'dal ' + lmMinLab(LM.M, inK)) + (outK < LM.M.len ? ', fino al ' + lmMinLab(LM.M, outK) : '') : 'in panchina'}</span><span>Voto</span><span>${v != null ? '<b>' + v.toFixed(1) + '</b>' : '—'}</span>${g ? `<span>Gol</span><span>${g}</span>` : ''}${a ? `<span>Assist</span><span>${a}</span>` : ''}</div>`;
   }
 }
 function lmBallAt(t) {
@@ -277,8 +354,7 @@ function lmBallAt(t) {
   return { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, s: b.s, h: b.h, a, b, u };
 }
 function lmDraw(ctx, LM, t) {
-  const W = 1050, H = 680, sx = W / 105, sy = H / 68;
-  // campo
+  const W = 1050, H = 680, sx = W / 105, sy = H / 68, k = Math.floor(t / 60);
   for (let i = 0; i < 12; i++) { ctx.fillStyle = i % 2 ? '#2f7f34' : '#2a7530'; ctx.fillRect(i * W / 12, 0, W / 12 + 1, H); }
   ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 2;
   ctx.strokeRect(4, 4, W - 8, H - 8);
@@ -290,28 +366,25 @@ function lmDraw(ctx, LM, t) {
     ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(x0 === 0 ? 0 : W - 6, (34 - 3.66) * sy, 6, 7.32 * sy);
   });
   const B = lmBallAt(t);
-  const K = [clubKits(club(LM.h)), clubKits(club(LM.a))];
+  const K = [clubKits(lmClub(LM.h)), clubKits(lmClub(LM.a))];
   for (let s = 0; s < 2; s++) {
     const kit = K[s][LM.kits[s]], gkKit = K[s][s === 0 ? 'gk1' : 'gk2'];
     const P = LM.T[s].map((q, i) => lmPos(LM, s, i, B.x, t, B.s));
-    // chi ha la palla e chi va a pressare
     let near = -1, nd = 1e9; P.forEach((p, i) => { if (LM.T[s][i].r === 'P') return; const d = Math.hypot(p.x - B.x, p.y - B.y); if (d < nd) { nd = d; near = i; } });
     if (B.h >= 0 && B.s === s && LM.T[s][B.h]) { const p = P[B.h]; const w = 0.45 + 0.55 * B.u; p.x += (B.x - p.x) * w; p.y += (B.y - p.y) * w; }
     else if (near >= 0) { const p = P[near]; p.x += (B.x - p.x) * 0.55; p.y += (B.y - p.y) * 0.55; }
     P.forEach((p, i) => {
-      const q = LM.T[s][i], k = q.r === 'P' ? gkKit : kit, x = p.x * sx, y = p.y * sy;
+      const q = LM.T[s][i], o = slotAt(q, k), kk = q.r === 'P' ? gkKit : kit, x = p.x * sx, y = p.y * sy;
       ctx.beginPath(); ctx.arc(x + 2, y + 3, 13, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fill();
-      ctx.beginPath(); ctx.arc(x, y, 13, 0, Math.PI * 2); ctx.fillStyle = k.b; ctx.fill();
-      ctx.lineWidth = q.me ? 4 : 2.5; ctx.strokeStyle = q.me ? '#ffd43b' : k.s; ctx.stroke();
-      ctx.fillStyle = lum(k.b) > 0.55 ? '#111' : '#fff'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(q.num, x, y + 1);
-      if (q.me || (B.h === i && B.s === s)) { ctx.font = '12px sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fillText(q.me ? 'Tu' : q.n, x, y - 22); }
+      ctx.beginPath(); ctx.arc(x, y, 13, 0, Math.PI * 2); ctx.fillStyle = kk.b; ctx.fill();
+      ctx.lineWidth = o.me ? 4 : 2.5; ctx.strokeStyle = o.me ? '#ffd43b' : kk.s; ctx.stroke();
+      ctx.fillStyle = lum(kk.b) > 0.55 ? '#111' : '#fff'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(o.num, x, y + 1);
+      if (o.me || (B.h === i && B.s === s)) { ctx.font = '12px sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fillText(o.me ? 'Tu' : o.n, x, y - 22); }
     });
   }
-  // pallone
   const lift = B.a.f === 'tiro' || B.a.f === 'cross' || B.a.f === 'rinvio' ? Math.sin(B.u * Math.PI) * 6 : 0;
   ctx.beginPath(); ctx.arc(B.x * sx + 2, B.y * sy + 3, 6, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fill();
   ctx.beginPath(); ctx.arc(B.x * sx, B.y * sy - lift, 6 + lift * 0.3, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#222'; ctx.lineWidth = 1; ctx.stroke();
-  // scritte
   const fl = B.a.f;
   const big = (txt, col) => { ctx.font = 'bold 54px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.fillText(txt, W / 2 + 3, 93); ctx.fillStyle = col || '#fff'; ctx.fillText(txt, W / 2, 90); };
   if (fl === 'gol' && t - B.a.t < 22) big('GOL!', '#ffd43b');
@@ -323,37 +396,95 @@ function lmDraw(ctx, LM, t) {
 
 /* ---------- l'allenatore cambia la partita mentre la guarda ---------- */
 function lmCoachChange(LM, o) {
-  if (!LM.coach || LM.season !== S.season || LM.week !== S.week) return;
+  if (!lmCanChange(LM)) return;
   const k = Math.min(LM.M.len - 1, Math.floor((LMV.t || LM.seen || 0) / 60) + 1);
   const old = [LM.M.gh, LM.M.ga], mySide = LM.mySide;
+  lmCoachGoals(LM, -1, k);
   if (o.ment) {
     LM.ment = o.ment; const m = { dif: [0.75, 0.8], eq: [1, 1], off: [1.25, 1.2], all: [1.55, 1.5] }[o.ment];
     LM.M.mod[mySide] = m[0] * (LM.subB || 1); LM.M.mod[1 - mySide] = m[1];
   }
   if (o.inId != null) {
     const t = S.coach.team, x = t.roster.find(z => String(z.id) === String(o.inId)), q = LM.T[mySide][o.out]; if (!x || !q) return;
-    const outObj = t.roster.find(z => z.id === q.id), d = ((x.ovr - (outObj ? outObj.ovr : x.ovr)) / 9) * 0.25 + 0.03;   // gambe fresche
+    const cur = slotAt(q, k), outObj = t.roster.find(z => z.id === cur.id), d = ((x.ovr - (outObj ? outObj.ovr : x.ovr)) / 9) * 0.25 + 0.03;   // gambe fresche
     LM.subB = (LM.subB || 1) * Math.exp(d); LM.M.mod[mySide] *= Math.exp(d);
-    LM.subs.push({ k, s: mySide, coach: 1, outN: q.n, inN: x.cognome });
-    Object.assign(q, { id: x.id, n: x.cognome, r: x.ruolo, num: q.num });
+    LM.subs.push({ k, s: mySide, coach: 1, out: cur.n, inN: x.cognome });
+    q.hist.push({ k, id: x.id, n: x.cognome, num: 12 + LM.subs.length, r: q.r });
     x.pres++;
   }
-  // il resto della partita si rigioca dal minuto k
-  lmPlay(LM.M, k, lmRng(LM.M.seed + k * 31 + LM.subs.length * 7)); lmNames(Object.assign({}, LM, { subs: [], rec: null }));
+  lmPlay(LM.M, k, lmRng(LM.M.seed + k * 31 + LM.subs.length * 7));
+  lmNames(LM, k);
+  lmCoachGoals(LM, 1, k);
   lmCommit(LM, old);
 }
-// aggiorna classifica, statistiche e morale se il risultato è cambiato
+// aggiorna classifica (o coppa), statistiche e morale se il risultato è cambiato
 function lmCommit(LM, old) {
   const nw = [LM.M.gh, LM.M.ga]; if (nw[0] === old[0] && nw[1] === old[1]) return;
+  const my = LM.mySide, gfO = old[my], gaO = old[1 - my], gfN = nw[my], gaN = nw[1 - my];
+  const co = S.coach, cls = (a, b) => a > b ? 'v' : a < b ? 'p' : 'n';
+  const mv = { v: 6, n: 0, p: -6 };
+  if (LM.cupRef) { lmCupCommit(LM, old); if (co.team) co.team.morale = clamp(co.team.morale + (mv[cls(gfN, gaN)] - mv[cls(gfO, gaO)]) / 2, 10, 100); return; }
   const comp = compById(LM.compId); if (!comp || !comp.table) return;
   const th = comp.table[LM.h], ta = comp.table[LM.a];
   const res = (g1, g2, row, sign) => { row.gf += sign * g1; row.gs += sign * g2; if (g1 > g2) { row.v += sign; row.pt += 3 * sign; } else if (g1 < g2) row.p += sign; else { row.n += sign; row.pt += sign; } };
   res(old[0], old[1], th, -1); res(old[1], old[0], ta, -1); res(nw[0], nw[1], th, 1); res(nw[1], nw[0], ta, 1);
-  const my = LM.mySide, gfO = old[my], gaO = old[1 - my], gfN = nw[my], gaN = nw[1 - my];
-  const co = S.coach, ss = co.ss, cls = (a, b) => a > b ? 'v' : a < b ? 'p' : 'n';
-  ss[cls(gfO, gaO)]--; ss[cls(gfN, gaN)]++; ss.gf += gfN - gfO; ss.gs += gaN - gaO;
-  const rec = S.myRes.slice().reverse().find(r => r.week === LM.week && r.season === LM.season && r.coach); if (rec) { rec.gf = gfN; rec.ga = gaN; }
-  const mv = { v: 6, n: 0, p: -6 };
+  const ss = co.ss; ss[cls(gfO, gaO)]--; ss[cls(gfN, gaN)]++; ss.gf += gfN - gfO; ss.gs += gaN - gaO;
+  const rec = S.myRes.slice().reverse().find(r => r.week === LM.week && r.season === LM.season && r.coach && !r.cup); if (rec) { rec.gf = gfN; rec.ga = gaN; }
   if (co.team) co.team.morale = clamp(co.team.morale - mv[cls(gfO, gaO)] + mv[cls(gfN, gaN)], 10, 100);
   if (co.board) co.board.conf = clamp(co.board.conf + ({ v: 2.5, n: 0, p: -2.8 }[cls(gfN, gaN)] - { v: 2.5, n: 0, p: -2.8 }[cls(gfO, gaO)]), 0, 100);
+}
+
+/* ---------- coppe: la partita della tua squadra in 2D e le scelte dalla panchina ---------- */
+// chiamata da cupGame: restituisce i gol [casa, trasferta]
+function lmCupGame(h, a, o, leg, sh, sa) {
+  const M = liveMatch(sh, sa, !!o.neutral);
+  return { g: [M.gh, M.ga], M };
+}
+function lmCupBuild(h, a, o, leg, M, rec) {
+  const me = cupMyClub(), home = h === me;
+  const ref = o.post ? null : { cup: o.cup, euro: !!o.euro, a: o.tieA, b: o.tieB, legs: o.legs || 1, leg: leg || 0, prev: o.tiePrev ? o.tiePrev.slice() : [0, 0], tie: o.tie, lp: !!o.lp };
+  if (ref && ref.legs === 2 && ref.leg === 1) ref.first = 1;
+  const LM = lmMake({ M, mine: me, opp: home ? a : h, home, comp: o.comp + ' · ' + o.round + (leg ? (leg === 1 ? ' (andata)' : ' (ritorno)') : ''), compId: null, rec, starter: rec ? rec.mins >= 85 || rec.starter : false, cupRef: ref, post: !!o.post });
+  LM.cupH = h; LM.cupA = a;
+  if (LM.mode === 'coach') lmCoachGoals(LM, 1, 0);
+  lmPush(LM);
+  if (ref) ref.idx = S.weekMatches.length - 1;
+}
+function lmCupCommit(LM, old) {
+  const r = LM.cupRef, nw = [LM.M.gh, LM.M.ga];
+  const hIsA = LM.cupH === r.a;
+  // fase campionato europea: si aggiorna la classifica
+  if (r.lp) {
+    const e = S.cups.euro.find(x => x.id === r.cup); if (!e) return;
+    const upd = (g1, g2, row, sign) => { row.gf += sign * g1; row.gs += sign * g2; if (g1 > g2) { row.v += sign; row.pt += 3 * sign; } else if (g1 < g2) row.p += sign; else { row.n += sign; row.pt += sign; } };
+    upd(old[0], old[1], e.table[LM.cupH], -1); upd(old[1], old[0], e.table[LM.cupA], -1); upd(nw[0], nw[1], e.table[LM.cupH], 1); upd(nw[1], nw[0], e.table[LM.cupA], 1);
+    return;
+  }
+  if (r.first) return;   // l'andata da sola non decide: conta il ritorno (giocato nella stessa settimana)
+  const ga = r.prev[0] + (hIsA ? nw[0] : nw[1]), gb = r.prev[1] + (hIsA ? nw[1] : nw[0]);
+  const gaO = r.prev[0] + (hIsA ? old[0] : old[1]), gbO = r.prev[1] + (hIsA ? old[1] : old[0]);
+  const win = (x, y) => x > y ? r.a : y > x ? r.b : null;
+  const wOld = r.wOld != null ? r.wOld : win(gaO, gbO);
+  let wNew = win(ga, gb);
+  if (wNew == null) wNew = r.tie === 'better' || r.tie === 'etbetter' ? r.a : (R() < 0.5 ? r.a : r.b);
+  r.wOld = wNew;
+  const lose = wNew === r.a ? r.b : r.a, txt = `${cupName(wNew)} passa il turno${ga === gb ? (r.tie === 'better' || r.tie === 'etbetter' ? ' per il miglior piazzamento' : ' ai rigori') : ''}.`;
+  if (wOld == null || wOld === wNew) { LM.cupNote = txt; return; }
+  const sw = arr => { const i = arr.indexOf(wOld); if (i >= 0) arr[i] = wNew; };
+  if (r.euro) {
+    const e = S.cups.euro.find(x => x.id === r.cup); if (!e) return;
+    if (e.alive && e.alive.cur) sw(e.alive.cur);
+    if (Array.isArray(e.alive)) sw(e.alive);
+    if (e.winner === wOld) { e.winner = wNew; e.runner = lose; }
+  } else {
+    const c = S.cups.list.find(x => x.id === r.cup); if (!c) return;
+    sw(c.alive);
+    if (c.winner === wOld) {
+      c.winner = wNew; c.runner = lose; S.cupWin[c.id] = { w: wNew, r: lose };
+      const ol = S.clubs[wOld]; if (ol && ol.pal) { const i = ol.pal.findIndex(x => x.s === S.season && x.t === c.name); if (i >= 0) ol.pal.splice(i, 1); }
+      const nc = S.clubs[wNew]; if (nc) (nc.pal = nc.pal || []).push({ s: S.season, t: c.name });
+    }
+  }
+  LM.cupNote = txt;
+  addMsg('Segreteria — ' + lmClub(cupMyClub()).name, LM.comp, `Con i cambi dalla panchina il risultato è cambiato: finisce ${nw[0]}-${nw[1]}. ${txt}`);
 }

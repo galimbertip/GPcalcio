@@ -295,8 +295,10 @@ function cont() {
   const evBefore = S.msgs.filter(m => m.type === 'event' && m.state === 'open').map(m => m.id);
   const rec = advanceWeek();
   saveLocal();
-  if (rec && S.opts && S.opts.watch && S.lastMatch && S.lastMatch.week === S.week && S.lastMatch.season === S.season) { VIEW = 'partita'; LMV.t = 0; LMV.play = true; }
+  const live = typeof lmWatch === 'function' && lmWatch() && S.lastMatch && S.lastMatch.week === S.week && S.lastMatch.season === S.season;
+  if (live) { if (S.weekMatches && S.weekMatches.length) lmSelect(0); VIEW = 'partita'; LMV.t = 0; LMV.play = true; LMV.seenKey = ''; S.lastMatch.seen = 0; }
   render();
+  if (live) { toast('⚽ Si gioca: ' + club(S.lastMatch.h).name + ' – ' + club(S.lastMatch.a).name); return; }
   const evNew = S.mode !== 'coach' && S.mode !== 'exec' && S.msgs.find(m => m.type === 'event' && m.state === 'open' && !evBefore.includes(m.id));
   if (evNew) setTimeout(() => toast('📨 ' + evNew.title + ' — decidi in Posta'), 1600);
   if (rec && rec.coach) toast(`${rec.home ? 'vs' : '@'} ${rec.opp}: ${rec.gf}-${rec.ga}`);

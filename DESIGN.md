@@ -321,9 +321,21 @@ Regole della stagione 2026/27 (FIGC, Lega B, Lega Pro, LND, UEFA). Il nostro mon
 - **Da primo allenatore, mentre guardi:** cambi la mentalità (difensiva, equilibrata, offensiva, tutti in attacco) e fai fino a 5 sostituzioni; dal minuto della scelta il resto della partita si rigioca, e classifica, statistiche, morale e fiducia della società si aggiornano.
 - **Salvataggi nell'artifact:** «Esporta» ora scarica davvero il file anche dentro Claude (con la conferma del browser); resta il codice da copiare.
 
+## V.0.12.1 — partita dal vivo anche in coppa; mercato da allenatore (fatto)
+- **La partita si guarda dal vivo:** dopo «Continua» si apre la pagina Partita dall'inizio, senza il risultato nel messaggio. Si può togliere con la casella «guarda dal vivo dopo Continua».
+- **Coppe, coppe europee, playoff e playout in 2D:** anche queste partite della tua squadra si giocano minuto per minuto. Se nella stessa settimana ce n'è più di una (campionato e coppa, andata e ritorno, turni di playoff) le scegli con i pulsanti in alto. Gli stranieri delle coppe europee hanno maglie e stemmi loro.
+- **Cambi anche in coppa:** da primo allenatore, in gara secca e al ritorno, mentalità e sostituzioni rigiocano il resto della partita; se cambia chi passa il turno si aggiorna il tabellone (e, in finale, chi alza la coppa). Nella fase campionato europea si aggiorna la classifica. Playoff e playout, che si giocano tutti a fine stagione, si possono solo rivedere.
+- **Cambi degli avversari e dei compagni:** ogni squadra fa 2-4 sostituzioni tra il 55' e l'86' (da allenatore la tua squadra cambia solo se lo decidi tu). Da calciatore si vede quando entri dalla panchina o quando esci, con chi ti sostituisce. Le maglie in campo e i nomi della cronaca seguono i cambi.
+- **Marcatori coerenti:** da allenatore i gol della cronaca sono quelli che finiscono nelle statistiche della rosa (anche quando cambi la partita dalla panchina). Da calciatore i tuoi gol, assist e cartellini cadono solo nei minuti in cui eri in campo, e chi tira è chi ha la palla.
+- **Mercato da allenatore** (nuova pagina Mercato, primo allenatore della prima squadra). In Italia l'allenatore non compra da solo: indica al direttore sportivo chi vuole e chi può partire.
+  - A ogni sessione (estiva e invernale, con le date vere della categoria) la società ti mette a disposizione un budget per i cartellini e uno spazio per gli ingaggi, più alti se il club è grande e se si fida di te; quello che non spendi in parte resta.
+  - Ricerca con filtri (ruolo, età, svincolati, nel budget): giocatori di categorie vicine e svincolati, con livello stimato (più preciso se sai leggere le partite), cartellino e ingaggio. Alcuni si possono prendere in prestito.
+  - «Chiedi al DS» (fino a 3 richieste insieme): la risposta arriva la settimana dopo. Sì; non ci sono i soldi (con un'alternativa più economica dello stesso ruolo); siamo oltre il tetto ingaggi; la società non vende il suo titolare; il giocatore non vuole scendere di categoria; all'ultimo sceglie un'altra squadra. Il DS ha una sua bravura che pesa sulle trattative.
+  - In uscita: per ogni giocatore indichi al DS in vendita, da prestare o incedibile. A mercato aperto arrivano offerte in Posta (anche non richieste per i migliori: rifiutarle non piace alla società); metà dell'incasso torna nel budget; non si scende sotto il minimo di giocatori per ruolo.
+  - I prestiti, in entrata e in uscita, finiscono a fine stagione. Elenco dei movimenti nella pagina.
+
 ## Roadmap
 - **Vita di squadra, seconda parte:** conferenze stampa per DS e presidente; vita fuori dal campo (famiglia, scuola e lavoro nei dilettanti, fidanzata/o e figli, trasferimenti che pesano sulla famiglia); amicizie che ti seguono in altre squadre e ex compagni che ritrovi da allenatore o dirigente; rapporti con staff, dirigenti e giornalisti; saluti a fine carriera.
-- **Partita 2D, seconda parte:** sostituzioni e mentalità anche nelle coppe, cambi degli avversari, marcatori coerenti con le statistiche della rosa da allenatore, la partita dal vivo prima di conoscere il risultato.
 - **V.0.13.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.
 - **Dati:** completare Eccellenza (Liguria, Trentino-Alto Adige, Abruzzo, Molise, Basilicata, Sicilia A) e Promozione delle regioni mancanti; Prima, Seconda e Terza Categoria regione per regione.
 - Più avanti: anagrafe anche per le squadre allenate, finanze di tutte le società, gironi dilettanti regionali reali.

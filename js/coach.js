@@ -492,7 +492,7 @@ function coachMatch(pm) {
   const comp = jobComp(), base = comp.kind === 'youth' && comp.base;
   const xi = j.role === 'capo' && !base ? availableXI(false) : t.roster.filter(x => x.inj === 0).sort((a, b) => b.ovr - a.ovr).slice(0, base ? 99 : jobFormat().n);
   xi.forEach(x => x.pres++);
-  for (let g = 0; g < r.gf; g++) {
+  if (!r.live) for (let g = 0; g < r.gf; g++) {   // con la partita in 2D i marcatori li decide la cronaca
     const w = xi.map(x => ({ A: 5, C: 2, D: 0.7, P: 0.02 }[x.ruolo] * x.ovr)), tot = w.reduce((a, b) => a + b, 0);
     let q = R() * tot; for (let i = 0; i < xi.length; i++) { q -= w[i]; if (q <= 0) { xi[i].gol++; break; } }
   }
@@ -550,6 +550,7 @@ function coachEvents() {
   if (w === 36 && co.job && co.job.years === 1) renewalCoach();
   if (w === 38 && co.job) staffSeasonEnd();
   if (typeof lifeCoachWeek === 'function') lifeCoachWeek();   // conferenze stampa
+  if (typeof cmWeek === 'function') cmWeek();                 // mercato: risposte del DS e offerte per i tuoi
 }
 function renewalCoach() {
   const co = C_(), j = co.job, c = club(j.clubId);

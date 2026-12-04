@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — interfaccia della carriera da allenatore (V.0.3.0) */
 'use strict';
 
-const CMENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['lavoro', 'Lavoro'], ['societa', 'Richieste alla società'], ['patentini', 'Patentini'], ['squadra', 'Squadra'], ['spog', 'Spogliatoio'],
+const CMENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['lavoro', 'Lavoro'], ['societa', 'Richieste alla società'], ['patentini', 'Patentini'], ['squadra', 'Squadra'], ['cmerc', 'Mercato'], ['spog', 'Spogliatoio'],
   ['allen', 'Allenamento'], ['partita', 'Partita'], ['comp', 'Competizione'], ['mondo', 'Campionati'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']];
 const CVIEWS = {}, CBIND = {};
 
@@ -256,6 +256,8 @@ CVIEWS.comp = () => {
   if (comp.kind === 'youth' && comp.base) return `<div class="card"><h2>${esc(comp.name)}</h2><p class="mute">Attività di base: niente classifiche.</p>${resTable(S.myRes.slice().reverse())}</div>`;
   return `<div class="grid">${tableCard(comp, j.clubId)}${j.team === 'S' ? cupsBox(j.clubId) : ''}<div class="card"><h3>Risultati</h3>${resTable(S.myRes.slice().reverse())}</div></div>`;
 };
+CVIEWS.cmerc = () => cmView();
+CBIND.cmerc = () => bindCm();
 CVIEWS.spog = () => coachSpogHTML();
 CBIND.spog = () => document.querySelectorAll('[data-ciz]').forEach(b => b.onclick = () => { toast(cInizDo(b.dataset.ciz)); saveLocal(); render(); });
 CVIEWS.mondo = () => VIEWS.mondo();

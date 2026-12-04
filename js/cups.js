@@ -81,9 +81,11 @@ function cupMine(o, h, a, gh, ga, leg) {
     if (rec.why === 'squalificato') line += ' — eri squalificato';
     S.myRes.push(rec); if (S.myRes.length > 60) S.myRes.shift();
   }
+  const recOut = (S.mode === 'player' || !S.mode) && S.myRes.length && S.myRes[S.myRes.length - 1].cup && S.myRes[S.myRes.length - 1].week === S.week ? S.myRes[S.myRes.length - 1] : null;
   if (S.mode === 'coach' && S.coach && S.coach.team) S.coach.team.morale = clamp(S.coach.team.morale + (gf > gs ? 3 : gf < gs ? -3 : 0), 10, 100);
   if (typeof presCid === 'function' && presCid() === me && o.prize) presBook('pr', gf > gs ? o.prize[0] : gf === gs ? o.prize[1] : 0);
   (S.cupLines = S.cupLines || []).push(line);
+  return recOut;
 }
 function cupFlush(title) {
   const L = S.cupLines; S.cupLines = [];
@@ -94,18 +96,22 @@ function cupFlush(title) {
 
 /* ---------- una partita e un turno a eliminazione diretta ---------- */
 function cupGame(h, a, o, leg) {
-  const sh = cupStr(h), sa = cupStr(a);
-  let g;
-  if (o.neutral) { const d = (sh - sa) / 9; g = [poisson(clamp(1.27 + 0.5 * d, 0.15, 6)), poisson(clamp(1.27 - 0.5 * d, 0.15, 6))]; }
+  const sh = cupStr(h), sa = cupStr(a), me = cupMyClub();
+  let g, M = null;
+  if (me != null && (h === me || a === me) && typeof lmCupGame === 'function') { const x = lmCupGame(h, a, o, leg, sh, sa); g = x.g; M = x.M; }   // la tua partita: minuto per minuto, da guardare in 2D
+  else if (o.neutral) { const d = (sh - sa) / 9; g = [poisson(clamp(1.27 + 0.5 * d, 0.15, 6)), poisson(clamp(1.27 - 0.5 * d, 0.15, 6))]; }
   else g = simMatch(sh, sa);
-  cupMine(o, h, a, g[0], g[1], leg);
+  const rec = cupMine(o, h, a, g[0], g[1], leg);
+  if (M) lmCupBuild(h, a, o, leg, M, rec);
   return g;
 }
 // a = squadra meglio piazzata (o testa di serie): gioca il ritorno (o la gara secca) in casa
 function koTie(a, b, o) {
   const res = []; let ga = 0, gb = 0;
+  o.tieA = a; o.tieB = b; o.tiePrev = [0, 0];
   if (o.legs === 2) {
     const g1 = cupGame(b, a, o, 1); gb += g1[0]; ga += g1[1]; res.push([b, a, g1[0], g1[1]]);
+    o.tiePrev = [ga, gb];
     const g2 = cupGame(a, b, o, 2); ga += g2[0]; gb += g2[1]; res.push([a, b, g2[0], g2[1]]);
   } else {
     const h = o.neutral || o.drawHome ? (R() < 0.5 ? a : b) : a, x = h === a ? b : a;
@@ -123,6 +129,8 @@ function koTie(a, b, o) {
     const me = cupMyClub();
     if (how && me != null && (a === me || b === me) && S.cupLines && S.cupLines.length) S.cupLines[S.cupLines.length - 1] += ` · passa ${cupName(w)} ${how}`;
   }
+  if (S.weekMatches) S.weekMatches.forEach(L => { const r = L.cupRef; if (r && r.a === a && r.b === b && r.cup === o.cup && L.week === S.week) r.wOld = w; });
+  if (S.lastMatch && S.lastMatch.cupRef && S.lastMatch.cupRef.a === a && S.lastMatch.cupRef.b === b) S.lastMatch.cupRef.wOld = w;
   return { w, l: w === a ? b : a, res, how, agg: [ga, gb] };
 }
 function koPairs(list, o, seeded) {
@@ -211,7 +219,7 @@ function euroBuild(q) {
 function nation(id) { return isF(id) ? FOREIGN[+id.slice(1)][1] : 'ITA'; }
 function euroWeek(e) {
   if (e.winner != null) return;
-  const o = { comp: e.name, cup: e.id, big: true, prize: e.prize, tie: 'pens' };
+  const o = { comp: e.name, cup: e.id, big: true, prize: e.prize, tie: 'pens', euro: true };
   const md = e.lw.indexOf(S.week);
   if (md >= 0) {
     // giornata della fase campionato: accoppiamenti senza ripetizioni e senza derby nazionali
@@ -225,7 +233,7 @@ function euroWeek(e) {
       }
       if (ok || tr === 39) best = pr;
     }
-    o.round = 'Fase campionato, ' + (md + 1) + 'ª giornata';
+    o.round = 'Fase campionato, ' + (md + 1) + 'ª giornata'; o.lp = true; o.tieA = null;
     const rows = [];
     best.forEach(([a, b]) => {
       e.met[a + '|' + b] = e.met[b + '|' + a] = 1;
@@ -248,6 +256,7 @@ function euroWeek(e) {
     return;
   }
   if (e.phase !== 'ko') return;
+  o.lp = false;
   const kw = e.ko[e.kr]; if (!kw || kw[kw.length - 1] !== S.week) return;
   o.legs = kw.length; o.neutral = kw.length === 1;
   const names = ['Spareggi', 'Ottavi di finale', 'Quarti di finale', 'Semifinali', 'Finale'];
