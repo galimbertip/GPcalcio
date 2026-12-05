@@ -185,7 +185,7 @@ function lifeWeek() {
   }
   // amichevoli e tornei estivi (agosto)
   if (w === 51 && (sen || age >= 12)) {
-    const ts = shuffle(S.clubs.filter(x => x.id !== c.id && Math.abs(x.tier - c.tier) <= 2 && cityDist(x, c) < 12)).slice(0, 3);
+    const ts = shuffle(itc().filter(x => x.id !== c.id && Math.abs(x.tier - c.tier) <= 2 && cityDist(x, c) < 12)).slice(0, 3);
     if (ts.length) {
       const nm = pick(TORNEI_E) + ' ' + (R() < 0.5 ? 'Città di ' + c.city : c.city), rs = ts.map(x => { const [a, b] = simMatch(c.str + 1, x.str); return `${c.name} – ${x.name} ${a}-${b}`; });
       const played = !(p.injury > 0) && R() < clamp(0.45 + p.fid / 120, 0.3, 0.95), v = played ? Math.round(clamp(6.1 + gauss() * 0.6 + (ovr() - c.str) / 15, 4.5, 9) * 2) / 2 : null;

@@ -72,8 +72,9 @@ function dbInit() {
     else co = dbNewCoach({ level: coachLevel(club(+cid).tier) - 2, youth: true, name: m.name, style: m.style, mod: m.mod, cl: +cid, job, since: m.since });
     S.mister[k] = co.id;
   }
+  if (typeof fxNameAll === 'function') fxNameAll();   // nei club esteri nomi del paese
   dbSyncStr(true);
-  DB.tierMean = TIERS.map((t, ti) => { const cl = S.clubs.filter(c => c.tier === ti); return cl.reduce((a, c) => a + c.str, 0) / cl.length; });
+  DB.tierMean = TIERS.map((t, ti) => { const cl = itc().filter(c => c.tier === ti); return cl.reduce((a, c) => a + c.str, 0) / cl.length; });
   if (S.rosters) delete S.rosters.S;
 }
 
@@ -99,7 +100,7 @@ function clubStrDB(cid) { const xi = dbBestXI(rosterOf(cid)); return xi.length ?
 function dbCalibrate() {
   if (!DB.tierMean) return;
   TIERS.forEach((t, ti) => {
-    const cl = S.clubs.filter(c => c.tier === ti); if (!cl.length) return;
+    const cl = itc().filter(c => c.tier === ti); if (!cl.length) return;
     const m = cl.reduce((a, c) => a + clubStrDB(c.id), 0) / cl.length, want = DB.tierMean[ti];
     const k = 1 + (want / m - 1) * 0.7; if (Math.abs(k - 1) < 0.002) return;
     cl.forEach(c => rosterOf(c.id).forEach(x => { AK.forEach(a => { x.at[a] = Math.round(clamp(x.at[a] * k, 1, 20) * 4) / 4; }); x.ovr = plOvr(x); }));
@@ -112,7 +113,7 @@ function dbFill() {
     for (const r in DB_TARGET) while (cnt[r] < (em ? XI_N[r] + 1 : Math.max(XI_N[r] + 1, DB_TARGET[r] - 2))) {
       if (em) { const n = dbNewPlayer({ ruolo: r, ovr: c.youth * interp(AGE_CURVE, 18.5), age: 18 + R(), cl: c.id, ct: 2 }); n.w = Math.round(salaryFor(c.tier, n.ovr) * 0.4 / 100) * 100; dbNews(n, -3, c.id, 'vivaio'); cnt[r]++;
         addMsg('Segreteria — ' + c.name, 'Rosa corta: sale un ragazzo', `Mancavano giocatori nel ruolo di ${ROLES[r].name.toLowerCase()}: ${n.nome} ${n.cognome} sale dal vivaio in prima squadra.`); continue; }
-      dbNews(dbNewPlayer({ ruolo: r, ovr: TIERS[c.tier].base - 3 + gauss() * 2.5, age: seniorAge(), cl: c.id }), -1, c.id, 'firma'); cnt[r]++;
+      { const n = dbNewPlayer({ ruolo: r, ovr: (c.nat && typeof fxBase === 'function' ? fxBase(c) : TIERS[c.tier].base) - 3 + gauss() * 2.5, age: seniorAge(), cl: c.id }); if (c.nat && typeof fxName === 'function') fxName(n, FXN[c.nat]); dbNews(n, -1, c.id, 'firma'); } cnt[r]++;
     }
   });
   DB._idx = null;
@@ -298,7 +299,7 @@ function dbMarketWeek() {
 function atEnc(at, keys) { return keys.map(k => String.fromCharCode(40 + Math.round((at[k] || 1) * 4))).join(''); }
 function atDec(s, keys, q) { const o = {}; keys.forEach((k, i) => o[k] = (s.charCodeAt(i) - 40) / (q || 4)); return o; }
 // dati di mercato (V.0.7.0): ingaggio trattato, prestito, clausola rescissoria, percentuale sulla rivendita, precontratto
-function dbExt(x) { const o = {}; let n = 0; for (const k of ['w', 'ln', 'cr', 'so', 'pre']) if (x[k]) { o[k] = x[k]; n++; } return n ? o : 0; }
+function dbExt(x) { const o = {}; let n = 0; for (const k of ['w', 'ln', 'cr', 'so', 'pre', 'naz']) if (x[k]) { o[k] = x[k]; n++; } return n ? o : 0; }
 function dbEncode() {
   const pl = Object.values(DB.pl).map(x => [x.id, x.nome, x.cognome, x.ruolo, x.lato, Math.round(x.nato * 100), Math.round(x.pa * 10), atEnc(x.at, AK), x.cl, x.ct, x.js, x.h.flat(), (x.amico ? 1 : 0) | (x.mate ? 2 : 0), x.rit || 0, dbExt(x)]);
   const co = Object.values(DB.co).map(z => [z.id, z.name, z.style, z.mod, Math.round(z.nato * 100), CAK.map(([k]) => String.fromCharCode(40 + z.a[k] * 4)).join(''), z.cl, z.job, z.since, z.h.flat()]);

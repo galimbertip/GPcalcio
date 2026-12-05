@@ -32,7 +32,7 @@ function cmPool(m, c) {
   const let_ = S.coach.attrs.let || 10, err = 1.5 + (20 - let_) / 4;
   const mk = (r, free) => {
     const up = R() < 0.25, fromT = free ? c.tier : clamp(c.tier + (up ? -1 : R() < 0.35 ? 1 : 0), 0, TIERS.length - 1);
-    const from = free ? -1 : (pick(S.clubs.filter(x => x.tier === fromT && x.id !== c.id)) || {}).id;
+    const from = free ? -1 : (pick(itc().filter(x => x.tier === fromT && x.id !== c.id)) || {}).id;
     const eta = rint(18, 33), ovr = Math.round((str + gauss() * 3.5 + (up ? 4 : 0) + (free ? -2 : 0) + (eta > 30 ? -1 : 0)) * 10) / 10;
     const fee = free ? 0 : Math.round(playerValue(ovr, eta, fromT) * rnd(0.85, 1.2) / 500) * 500;
     const wage = Math.round(salaryFor(c.tier, ovr) * rnd(0.85, 1.25) / 100) * 100;
@@ -120,7 +120,7 @@ function cmWeek() {
       const p = mk === 'vendi' || mk === 'prest' ? 0.25 : best.includes(x) ? 0.03 : 0;
       if (R() >= p) continue;
       const loan = mk === 'prest', bt = clamp(c.tier + (x.ovr > c.str + 2 ? -1 : R() < 0.5 ? 0 : 1), 0, TIERS.length - 1);
-      const buyer = pick(S.clubs.filter(z => z.tier === bt && z.id !== c.id)); if (!buyer) continue;
+      const buyer = pick(itc().filter(z => z.tier === bt && z.id !== c.id)); if (!buyer) continue;
       const fee = Math.round(playerValue(x.ovr, x.eta, c.tier) * (bt < c.tier ? 1.3 : 1) * rnd(0.75, !mk ? 1.5 : 1.1) / 500) * 500;
       spawnEvent(ev, { id: x.id, name: x.nome + ' ' + x.cognome, club: c.name, buyer: buyer.name, fee, loan, unsol: !mk });
       break;

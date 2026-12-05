@@ -41,8 +41,8 @@ function cupStr(id) {
   if (S.mode === 'coach' && S.coach && S.coach.job && S.coach.job.clubId === id && S.coach.job.team === 'S' && S.coach.job.role === 'capo' && typeof coachTeamStr === 'function') return coachTeamStr();
   return S.clubs[id].str + (S.clubs[id].stadB || 0) * 0.3;
 }
-function cupName(id) { return isF(id) ? FOREIGN[+id.slice(1)][0] + ' (' + FOREIGN[+id.slice(1)][1] + ')' : S.clubs[id].name; }
-function cupSeed(id) { if (isF(id)) return 2000 + cupStr(id); const c = S.clubs[id]; return (TIERS.length - c.tier) * 100 + c.str; }
+function cupName(id) { return isF(id) ? FOREIGN[+id.slice(1)][0] + ' (' + FOREIGN[+id.slice(1)][1] + ')' : S.clubs[id].name + (S.clubs[id].nat ? ' (' + S.clubs[id].nat + ')' : ''); }
+function cupSeed(id) { if (isF(id) || (S.clubs[id] && S.clubs[id].nat)) return 2000 + cupStr(id); const c = S.clubs[id]; return (TIERS.length - c.tier) * 100 + c.str; }
 
 /* ---------- la mia squadra nelle coppe ---------- */
 function cupMyClub() {
@@ -200,13 +200,19 @@ const EURO = [
   { id: 'UEL', name: 'Europa League', n: 8, lw: [3, 5, 7, 10, 12, 15, 20, 22], ko: [[24, 26], [28, 29], [32, 33], [35, 36], [38]], prize: [0.45e6, 0.15e6], part: 4.3e6, fr: [14, 85], nF: 34 },
   { id: 'UECL', name: 'Conference League', n: 6, lw: [4, 6, 8, 11, 13, 16], ko: [[24, 26], [28, 29], [32, 33], [35, 36], [38]], prize: [0.4e6, 0.13e6], part: 3.2e6, fr: [35, 200], nF: 35 }];
 function euroBuild(q) {
-  const used = new Set(), out = [];
+  const used = new Set(), out = [], fx = typeof fxEuroTeams === 'function' ? fxEuroTeams() : { UCL: [], UEL: [], UECL: [] };
+  const modeled = new Set(S.clubs.filter(c => c.nat).map(c => c.nat));
+  const rest = FOREIGN.map((f, i) => i).filter(i => !modeled.has(FOREIGN[i][1]));     // gli altri paesi (Belgio, Scozia, Turchia...)
+  let ri = 0;
   EURO.forEach(E => {
-    const ita = (q[E.id] || []).filter(id => S.clubs[id]);
-    const pool = FOREIGN.map((f, i) => i).filter(i => i >= E.fr[0] && i < E.fr[1] && !used.has(i));
+    const ita = (q[E.id] || []).filter(id => S.clubs[id]).concat(fx[E.id]);
     const need = 36 - ita.length, take = [];
-    if (E.id === 'UCL') pool.slice(0, 10).forEach(i => take.push(i));
-    shuffle(pool.filter(i => !take.includes(i))).forEach(i => { if (take.length < need) take.push(i); });
+    if (modeled.size) { for (const i of rest) { if (take.length >= need) break; if (!used.has(i)) take.push(i); } }
+    else {
+      const pool = FOREIGN.map((f, i) => i).filter(i => i >= E.fr[0] && i < E.fr[1] && !used.has(i));
+      if (E.id === 'UCL') pool.slice(0, 10).forEach(i => take.push(i));
+      shuffle(pool.filter(i => !take.includes(i))).forEach(i => { if (take.length < need) take.push(i); });
+    }
     take.forEach(i => used.add(i));
     const teams = ita.concat(take.map(i => 'f' + i)), table = {};
     teams.forEach(t => table[t] = { g: 0, v: 0, n: 0, p: 0, gf: 0, gs: 0, pt: 0 });
@@ -216,7 +222,7 @@ function euroBuild(q) {
   });
   return out;
 }
-function nation(id) { return isF(id) ? FOREIGN[+id.slice(1)][1] : 'ITA'; }
+function nation(id) { return isF(id) ? FOREIGN[+id.slice(1)][1] : (S.clubs[id] && S.clubs[id].nat) || 'ITA'; }
 function euroWeek(e) {
   if (e.winner != null) return;
   const o = { comp: e.name, cup: e.id, big: true, prize: e.prize, tie: 'pens', euro: true };
@@ -298,11 +304,11 @@ function euroTable(e) {
 /* ---------- costruzione delle coppe della stagione ---------- */
 function prevRank(ti) {
   // classifica dell'anno scorso nella categoria (se c'è), altrimenti per forza
-  return S.clubs.filter(c => c.tier === ti).map(c => { const h = (c.hist || []).find(x => x.s === S.season - 1 && x.t === ti); return { id: c.id, k: h ? h.p : 99, s: c.str }; })
+  return itc().filter(c => c.tier === ti).map(c => { const h = (c.hist || []).find(x => x.s === S.season - 1 && x.t === ti); return { id: c.id, k: h ? h.p : 99, s: c.str }; })
     .sort((a, b) => a.k - b.k || b.s - a.s).map(x => x.id);
 }
 function buildCups() {
-  const L = [], by = ti => S.clubs.filter(c => c.tier === ti).map(c => c.id);
+  const L = [], by = ti => itc().filter(c => c.tier === ti).map(c => c.id);
   const A = prevRank(0), B = by(1), C = by(2).sort((a, b) => S.clubs[b].str - S.clubs[a].str);
   // Coppa Italia: 20 di A, 20 di B, 4 di C; le prime 8 di A entrano agli ottavi
   const ci = A.slice(8).concat(B, C.slice(0, 4));
@@ -313,7 +319,7 @@ function buildCups() {
   // Coppa Italia Dilettanti: fase regionale (un tabellone per girone di Eccellenza) e fase nazionale tra le vincitrici
   const eg = TIERS[4].gironi, reg = [];
   for (let g = 0; g < eg; g++) {
-    const t = S.clubs.filter(c => c.tier === 4 && c.girone === g).map(c => c.id); if (t.length < 2) continue;
+    const t = itc().filter(c => c.tier === 4 && c.girone === g).map(c => c.id); if (t.length < 2) continue;
     reg.push('CIE' + g);
     L.push(mkCup('CIE' + g, 'Coppa Italia Eccellenza — fase regionale ' + GIRONI[g], t, [{ w: [2], to: 8 }, { w: [7], to: 4 }, { w: [12], to: 2 }, { w: [16], to: 1, neutral: true }], { drawHome: true, sub: 1 }));
   }
@@ -481,10 +487,10 @@ function postUp(ti, tabs, prom, rep, notes) {
 function promoteRelegate() {
   const notes = {};
   const tabs = {}; S.comps.forEach(cm => tabs[cm.id] = sortedTable(cm));
-  const tierTabs = ti => S.comps.filter(cm => cm.kind === 'senior' && cm.tier === ti).map(cm => tabs[cm.id]).filter(tb => tb && tb.length);
+  const tierTabs = ti => S.comps.filter(cm => cm.kind === 'senior' && cm.tier === ti && !cm.nat).map(cm => tabs[cm.id]).filter(tb => tb && tb.length);
   S.comps.filter(cm => cm.kind === 'senior').forEach(cm => tabs[cm.id].forEach((r, i, arr) => {
     const x = S.clubs[r.id]; x.hist = (x.hist || []).filter(h => h.s !== S.season);
-    x.hist.push({ s: S.season, t: cm.tier, g: S.clubs[r.id].girone, p: i + 1, n: arr.length, pt: r.pt });
+    x.hist.push({ s: S.season, t: cm.tier, g: S.clubs[r.id].girone, p: i + 1, n: arr.length, pt: r.pt, lg: cm.lg });
     if (x.hist.length > 8) x.hist.shift();
   }));
   S.cupLines = []; S.postLines = [];
@@ -494,6 +500,7 @@ function promoteRelegate() {
     euroQualify(a0);
     const q = S.euroQ; [['UCL', 'Champions League'], ['UEL', 'Europa League'], ['UECL', 'Conference League']].forEach(([k, n]) => q[k].forEach(id => { if (!notes[id]) notes[id] = 'Qualificata in ' + n; }));
   }
+  if (typeof fxPromote === 'function') fxPromote(Object.fromEntries(S.comps.filter(cm => cm.nat).map(cm => [cm.lg, tabs[cm.id]])), notes);
   const moved = new Set();
   for (let ti = 1; ti < TIERS.length; ti++) {
     const up = TIERS[ti - 1], low = TIERS[ti];
@@ -521,7 +528,9 @@ function promoteRelegate() {
   fillWorld();
   const dbw = typeof dbOn === 'function' && dbOn();
   if (dbw) dbSeasonEnd();
+  if (typeof fxFixNames === 'function') fxFixNames();
   S.clubs.forEach(c => {
+    if (c.nat) { c.youth = Math.round((c.youth + (c.str + 1 - c.youth) * 0.15 + gauss() * 1.5) * 10) / 10; return; }
     const b = TIERS[c.tier].base;
     if (!dbw) c.str = Math.round((c.str + (b - c.str) * 0.3 + gauss() * 1.6) * 10) / 10;
     c.youth = Math.round((c.youth + (b + (TIERS[c.tier].pro ? 3 : 0) - c.youth) * 0.15 + gauss() * 1.5) * 10) / 10;

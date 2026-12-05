@@ -89,9 +89,9 @@ function rqCoachYes(k, c, co, j) {
     case 'staff': t.staffPlus = 1; return 'Arriva un collaboratore in più: allenamenti più curati e meno infortuni.';
     case 'stadio': c.stadW = rqNow() + 30; if (co.board) co.board.conf = clamp(co.board.conf + 2, 0, 100); return 'Il presidente ci crede: lavori allo stadio al via, circa 30 settimane.';
     case 'ritiro': t.forma = clamp(t.forma + 12, 30, 100); t.intesa = clamp(t.intesa + 6, 10, 100); t.morale = clamp(t.morale + 4, 10, 100); return 'Ritiro in montagna organizzato: due settimane di lavoro, la squadra torna più forte e più unita.';
-    case 'amich': { const big = shuffle(S.clubs.filter(x => x.tier < c.tier && x.tier >= Math.max(0, c.tier - 3)))[0]; t.morale = clamp(t.morale + 5, 10, 100); t.intesa = clamp(t.intesa + 3, 10, 100); co.rep = clamp(co.rep + 0.5, 0, 100); return `Amichevole organizzata contro ${big ? big.name + ' (' + TIERS[big.tier].name + ')' : 'una squadra più forte'}: bella vetrina per tutti.`; }
+    case 'amich': { const big = shuffle(itc().filter(x => x.tier < c.tier && x.tier >= Math.max(0, c.tier - 3)))[0]; t.morale = clamp(t.morale + 5, 10, 100); t.intesa = clamp(t.intesa + 3, 10, 100); co.rep = clamp(co.rep + 0.5, 0, 100); return `Amichevole organizzata contro ${big ? big.name + ' (' + lgName(big) + ')' : 'una squadra più forte'}: bella vetrina per tutti.`; }
     case 'affil': {
-      const pro = c.tier <= 2, pool = S.clubs.filter(x => x.id !== c.id && (pro ? x.tier >= 3 && x.tier <= 5 : x.tier <= 2) && cityDist(x, c) < 25).sort((a, b) => cityDist(a, c) - cityDist(b, c));
+      const pro = c.tier <= 2, pool = itc().filter(x => x.id !== c.id && (pro ? x.tier >= 3 && x.tier <= 5 : x.tier <= 2) && cityDist(x, c) < 25).sort((a, b) => cityDist(a, c) - cityDist(b, c));
       const a = pool[0]; if (!a) return 'Nessun club vicino disponibile: ci riproveremo.';
       c.affil = a.id; c.youth = clamp(c.youth + 1, 5, 95);
       if (!pro) { const fresh = genTeamRoster(), x = fresh.sort((p, q) => q.ovr - p.ovr)[0]; x.eta = Math.min(x.eta, 21); x.nuovo = S.season; x.prestito = a.name; t.roster.push(x); return `Accordo con ${a.name}: ci manda in prestito ${x.nome} ${x.cognome} e ci aiuta con il vivaio.`; }

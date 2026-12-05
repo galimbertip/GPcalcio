@@ -77,7 +77,7 @@ function refreshExecVac(n) {
   while (n > 0 && tries++ < 400) {
     const near = R() < 0.5;
     let c = pick(S.clubs);
-    if (near) { const l = S.clubs.filter(x => cityDist(x, p) < 14); if (l.length) c = pick(l); }
+    if (near) { const l = itc().filter(x => cityDist(x, p) < 14); if (l.length) c = pick(l); }
     const role = pick(['oss', 'oss', 'rsg', 'rsg', 'ds', 'ds', 'dt']);
     if (role === 'dt' && c.tier > 4) continue;
     const pr = execPrestige(c.id, role);
@@ -145,7 +145,7 @@ function execStartJob(cid, role, years, salary) {
   if (role === 'rsg' || role === 'dt') e.cl.vivaio = genVivaio(c, 5);
   if (role === 'oss') e.task = e.task || { area: areaOf(c), liv: 'giov' };
   e.board = execBoard();
-  addMsg('Presidente — ' + c.name, 'Benvenuto in società', `Da oggi sei ${EROLE[role].toLowerCase()} di ${c.name} (${TIERS[c.tier].name}).` + (e.board ? ` Obiettivo della stagione: ${e.board.label}.` : ''));
+  addMsg('Presidente — ' + c.name, 'Benvenuto in società', `Da oggi sei ${EROLE[role].toLowerCase()} di ${c.name} (${lgName(c)}).` + (e.board ? ` Obiettivo della stagione: ${e.board.label}.` : ''));
 }
 function areaOf(c) { for (const k in AREE) if (c.geo >= AREE[k].lo && c.geo < AREE[k].hi) return k; return 'C'; }
 function execResign() {
@@ -232,7 +232,7 @@ function promoteYouth(id) {
 function scoutWeek() {
   const e = E_(); if (R() > 0.3 + e.attrs.ret / 80) return;
   const a = AREE[e.task.area], liv = e.task.liv;
-  const pool = S.clubs.filter(c => c.geo >= a.lo && c.geo < a.hi && (liv === 'pro' ? TIERS[c.tier].pro : liv === 'dil' ? !TIERS[c.tier].pro : true));
+  const pool = itc().filter(c => c.geo >= a.lo && c.geo < a.hi && (liv === 'pro' ? TIERS[c.tier].pro : liv === 'dil' ? !TIERS[c.tier].pro : true));
   if (!pool.length) return;
   const c = pick(pool), eta = liv === 'giov' ? rint(13, 18) : rint(18, 26);
   const pa = clamp(liv === 'giov' ? 30 + 55 * Math.pow(R(), 1.6) : c.str + gauss() * 8 + (eta < 22 ? 4 : 0), 15, 95);
@@ -430,7 +430,7 @@ function execCourseTick() {
 function execSwitchOffer() {
   const co = S.coach, age = ageNow();
   if (!co || age < 45 || co.rep < 25 || R() > 0.35) return;
-  const cand = S.clubs.filter(c => Math.abs([85, 68, 52, 40, 30, 21, 14, 9, 5][c.tier] - co.rep) < 12);
+  const cand = itc().filter(c => Math.abs([85, 68, 52, 40, 30, 21, 14, 9, 5][c.tier] - co.rep) < 12);
   if (!cand.length) return;
   const c = pick(cand), role = coachHas('A') && c.tier <= 3 ? 'dt' : c.tier <= 2 ? 'dt' : 'ds';
   addMsg('Presidente — ' + c.name, `Ti vogliamo dietro la scrivania: ${EROLE[role].toLowerCase()} di ${c.name}`,

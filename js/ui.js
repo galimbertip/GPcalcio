@@ -251,7 +251,7 @@ function showClubChoice() {
    <p class="mute">${sc.kind === 'youth' ? 'Queste società vicino a ' + esc(p.citta) + ' hanno posto nel loro settore giovanile. Dove vuoi iniziare?' :
       'Senza un passato nelle giovanili, ecco le squadre disposte a darti una possibilità:'}</p>
    <table><tr><th></th><th>Società</th><th class="hide-m">Città</th><th>Categoria</th><th>Strutture</th></tr>
-   ${sc.list.map(c => `<tr><td>${crest(c)}</td><td><b>${esc(c.name)}</b></td><td class="hide-m">${esc(c.city)}</td><td>${TIERS[c.tier].name}</td><td>${starStr(TIERS[c.tier].fac * 5)}</td>
+   ${sc.list.map(c => `<tr><td>${crest(c)}</td><td><b>${esc(c.name)}</b></td><td class="hide-m">${esc(c.city)}</td><td>${lgName(c)}</td><td>${starStr(TIERS[c.tier].fac * 5)}</td>
      <td class="n"><button class="pri" data-c="${c.id}">Scegli</button></td></tr>`).join('')}</table>
    <p class="mute" style="font-size:.82rem">Le strutture contano: più sono buone, più cresci. Ma in una società grande rischi anche di giocare meno.</p>
    </div></div>${verTag()}`;
@@ -384,7 +384,7 @@ function eventBox(m) {
 function offerBox(m) {
   const c = club(m.offer.clubId), o = m.offer, er = o.kind === 'renew' ? null : expectedRole(c.id, o.kind === 'youth' ? 'youth' : 'senior');
   return `<div class="card" style="margin-top:14px;background:var(--panel2)"><div class="row">${crest(c, true)}<div><b><a class="lnk" data-lc="${c.id}">${esc(c.name)}</a></b><br>
-    <span class="mute">${TIERS[c.tier].name}${TIERS[c.tier].gironi > 1 ? ' · girone ' + GIRONI[c.girone] : ''} · ${esc(c.city)}</span></div></div>
+    <span class="mute">${lgName(c)}${!c.nat && TIERS[c.tier].gironi > 1 ? ' · girone ' + GIRONI[c.girone] : ''} · ${esc(c.city)}${c.nat ? ' · ' + esc(natOf(c).paese) : ''}</span></div></div>
     <div class="kv" style="margin-top:10px"><span>Strutture</span><span>${starStr(clamp(TIERS[c.tier].fac * 5 + (c.facB || 0) * 0.5, 0.5, 5))}</span>
     <span>Livello squadra</span><span>${starStr(stars(o.kind === 'youth' ? c.youth : c.str))}</span>
     ${er ? `<span>Ruolo previsto</span><span class="${er.k >= 2 ? 'ok-t' : er.k < 0 ? 'bad-t' : ''}">${er.t}</span>` : ''}
@@ -669,7 +669,7 @@ VIEWS.squadra = () => {
     ${clubTeamsCard(c)}
     ${rosaCards()}
     ${marketCard(c)}
-    ${S.friendAt && S.friendAt.clubId !== c.id && club(S.friendAt.clubId) ? `<div class="card"><h3>Amici in altre squadre</h3><p style="margin:0">🤝 <b>${esc(S.friendAt.name)}</b> gioca nel ${esc(club(S.friendAt.clubId).name)} (${esc(club(S.friendAt.clubId).city)}) · ${(youthCat(club(S.friendAt.clubId)) || { name: 'prima squadra' }).name}, società di ${TIERS[club(S.friendAt.clubId).tier].name}.</p></div>` : ''}
+    ${S.friendAt && S.friendAt.clubId !== c.id && club(S.friendAt.clubId) ? `<div class="card"><h3>Amici in altre squadre</h3><p style="margin:0">🤝 <b>${esc(S.friendAt.name)}</b> gioca nel ${esc(club(S.friendAt.clubId).name)} (${esc(club(S.friendAt.clubId).city)}) · ${(youthCat(club(S.friendAt.clubId)) || { name: 'prima squadra' }).name}, società di ${lgName(club(S.friendAt.clubId))}.</p></div>` : ''}
     <div class="card"><h3>Calendario e risultati</h3>${resTable(S.myRes.slice().reverse())}</div></div>`;
 };
 function rosaCards() {
@@ -707,9 +707,9 @@ function tableCard(comp, hl) {
   const t = sortedTable(comp), n = t.length;
   const tier = comp.tier, senior = comp.kind === 'senior';
   return `<div class="card"><h2>${esc(comp.name)}</h2><table><tr><th>#</th><th></th><th>Squadra</th><th class="n">G</th><th class="n hide-m">V</th><th class="n hide-m">N</th><th class="n hide-m">P</th><th class="n">DR</th><th class="n">Pt</th></tr>
-   ${t.map((r, i) => { const cl = S.clubs[r.id]; const z = senior && typeof tableZone === 'function' ? tableZone(tier, i, n) : '';
+   ${t.map((r, i) => { const cl = S.clubs[r.id]; const z = comp.nat && typeof fxZone === 'function' ? fxZone(comp, i, n) : senior && typeof tableZone === 'function' ? tableZone(tier, i, n) : '';
     return `<tr class="${r.id === hl ? 'me' : ''} ${z}"><td>${i + 1}</td><td>${crest(cl)}</td><td><a class="lnk" data-lc="${cl.id}">${esc(cl.name)}</a></td><td class="n">${r.g}</td><td class="n hide-m">${r.v}</td><td class="n hide-m">${r.n}</td><td class="n hide-m">${r.p}</td><td class="n">${r.gf - r.gs}</td><td class="n"><b>${r.pt}</b></td></tr>`; }).join('')}
-  </table>${senior ? zoneLegend(tier) : ''}</div>`;
+  </table>${comp.nat && typeof fxLegend === 'function' ? fxLegend(comp) : senior ? zoneLegend(tier) : ''}</div>`;
 }
 function zoneLegend(tier) {
   const it = (c, t) => `<span><i style="background:${c}"></i>${t}</span>`;
@@ -731,18 +731,23 @@ function cupsOverview() {
 }
 
 VIEWS.mondo = () => {
-  const ti = SEL.tier != null ? SEL.tier : (myClub() ? myClub().tier : 0);
+  const my = (S.mode === 'coach' && S.coach && S.coach.job) ? club(S.coach.job.clubId) : (S.mode === 'exec' && S.exec && S.exec.job) ? club(S.exec.job.clubId) : myClub();
+  if (SEL.tier == null && SEL.lg == null && my && my.nat) SEL.lg = my.lg;
+  const fx = SEL.lg && S.comps.find(c => c.lg === SEL.lg);
+  const ti = SEL.tier != null ? SEL.tier : (my && !my.nat ? my.tier : 0);
   const t = TIERS[ti];
-  const comps = S.comps.filter(c => c.tier === ti);
-  const g = SEL.gir != null ? SEL.gir : (myClub() && myClub().tier === ti ? myClub().girone : 0);
-  return `<div class="card"><div class="row"><select id="wTier" style="width:auto">${TIERS.map((x, i) => `<option value="${i}" ${i === ti ? 'selected' : ''}>${x.name}</option>`).join('')}</select>
-    ${t.gironi > 1 ? `<select id="wGir" style="width:auto">${comps.map((c, i) => `<option value="${i}" ${i === g ? 'selected' : ''}>Girone ${GIRONI[i]}</option>`).join('')}</select>` : ''}
-    <span class="mute">Italia · ${S.clubs.length} società · altri paesi in arrivo</span></div></div>
-    <div style="margin-top:14px">${tableCard(comps[Math.min(g, comps.length - 1)], S.player ? S.player.clubId : null)}</div>
+  const comps = fx ? [fx] : S.comps.filter(c => c.tier === ti && !c.nat);
+  const g = fx ? 0 : SEL.gir != null ? SEL.gir : (my && my.tier === ti && !my.nat ? my.girone : 0);
+  const fxl = typeof FX !== 'undefined' ? FX.filter(n => S.comps.some(c => c.nat === n.nat)) : [];
+  return `<div class="card"><div class="row"><select id="wTier" style="width:auto"><optgroup label="Italia">${TIERS.map((x, i) => `<option value="${i}" ${!fx && i === ti ? 'selected' : ''}>${x.name}</option>`).join('')}</optgroup>
+    ${fxl.map(n => `<optgroup label="${n.paese}">${n.lg.map(l => `<option value="${l.id}" ${fx && fx.lg === l.id ? 'selected' : ''}>${l.name}</option>`).join('')}</optgroup>`).join('')}</select>
+    ${!fx && t.gironi > 1 ? `<select id="wGir" style="width:auto">${comps.map((c, i) => `<option value="${i}" ${i === g ? 'selected' : ''}>Girone ${GIRONI[i]}</option>`).join('')}</select>` : ''}
+    <span class="mute">${fx ? FXL[fx.lg].paese + ' · ' + fx.teams.length + ' squadre' : 'Italia · ' + itc().length + ' società'}${fxl.length ? ' · ' + fxl.length + ' paesi esteri' : ''}</span></div></div>
+    <div style="margin-top:14px">${tableCard(comps[Math.min(g, comps.length - 1)], my ? my.id : null)}</div>
     <div class="card" style="margin-top:14px"><h3>Coppe della stagione</h3>${cupsOverview()}</div>`;
 };
 BIND.mondo = () => {
-  $('#wTier').onchange = e => { SEL.tier = +e.target.value; SEL.gir = 0; render(); };
+  $('#wTier').onchange = e => { const v = e.target.value; if (/^\d+$/.test(v)) { SEL.tier = +v; SEL.lg = null; } else { SEL.lg = v; SEL.tier = null; } SEL.gir = 0; render(); };
   if ($('#wGir')) $('#wGir').onchange = e => { SEL.gir = +e.target.value; render(); };
 };
 
@@ -756,7 +761,7 @@ VIEWS.carriera = () => {
     <tr><td colspan="4"><b>Totale</b></td><td class="n"><b>${tot.pres}</b></td><td class="n"><b>${tot.gol}</b></td><td class="n hide-m"><b>${tot.ass}</b></td><td colspan="2"></td></tr></table>` : '<p class="mute">La prima stagione si chiude a giugno.</p>'}</div>
    <div class="card"><h3>Trofei</h3>${S.player.trofei.length ? S.player.trofei.map(t => `<div>🏆 ${esc(t)}</div>`).join('') : '<p class="mute">Ancora nessuno</p>'}</div>
    <div class="card"><h3>Le tue maglie</h3>${idols.length ? `<table>${idols.map(([id, v]) => `<tr><td>${crest(S.clubs[id])}</td><td>${esc(S.clubs[id].name)}</td><td class="n">${v.pres} pres</td><td class="n">${v.gol} gol</td></tr>`).join('')}</table>` : '<p class="mute">—</p>'}
-    <p class="mute" style="font-size:.8rem">Dove diventi un idolo, un giorno potrebbero chiamarti come allenatore, dirigente… o presidente.</p></div></div>`;
+    <p class="mute" style="font-size:.8rem">Dove diventi un idolo, un giorno potrebbero chiamarti come allenatore, dirigente… o presidente.</p></div>${typeof nazHTML === 'function' ? nazHTML() : ''}</div>`;
 };
 
 VIEWS.salva = () => `<div class="grid"><div class="card"><h3>Salvataggio</h3>
@@ -892,7 +897,7 @@ function clubCard(id) {
    ${typeof palmaresHTML === 'function' && palmaresHTML(c) ? `<h3 style="margin-top:14px">Palmarès</h3><p>${palmaresHTML(c)}</p>` : ''}
    ${typeof cupsCard === 'function' && cupsCard(c.id) ? `<h3 style="margin-top:14px">Coppe in corso</h3>${cupsCard(c.id)}` : ''}
    <h3 style="margin-top:14px">Maglie</h3>${kitsCard(c)}
-   <h3 style="margin-top:14px">Ultime stagioni</h3>${hist.length ? `<table>${hist.map(h => `<tr><td>${seasonLabel(h.s)}</td><td>${TIERS[h.t].name}${TIERS[h.t].gironi > 1 ? ' ' + GIRONI[h.g] : ''}</td><td class="n">${h.p}°/${h.n}</td><td>${h.e === 'P' ? '<span class="ok-t">promossa</span>' : h.e === 'R' ? '<span class="bad-t">retrocessa</span>' : ''}</td></tr>`).join('')}</table>` : '<p class="mute">Nessuna stagione conclusa da quando giochi.</p>'}
+   <h3 style="margin-top:14px">Ultime stagioni</h3>${hist.length ? `<table>${hist.map(h => `<tr><td>${seasonLabel(h.s)}</td><td>${h.lg && typeof FXL !== 'undefined' && FXL[h.lg] ? FXL[h.lg].name : TIERS[h.t].name + (TIERS[h.t].gironi > 1 ? ' ' + GIRONI[h.g] : '')}</td><td class="n">${h.p}°/${h.n}</td><td>${h.e === 'P' ? '<span class="ok-t">promossa</span>' : h.e === 'R' ? '<span class="bad-t">retrocessa</span>' : ''}</td></tr>`).join('')}</table>` : '<p class="mute">Nessuna stagione conclusa da quando giochi.</p>'}
    ${rivals}
    ${dbw ? `<h3 style="margin-top:14px">Rosa della prima squadra</h3><table><tr><th>Giocatore</th><th>Ruolo</th><th class="n">Età</th><th>Livello</th><th class="n">Contratto</th></tr>
      ${rosterOf(c.id).slice().sort((a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo) || b.ovr - a.ovr).map(x => `<tr><td><a class="lnk" data-lq="${x.id}">${esc(x.nome + ' ' + x.cognome)}</a></td><td>${ROLES[x.ruolo].name}</td><td class="n">${plEta(x)}</td><td>${S.mode === 'exec' && typeof mkStars === 'function' ? mkStars(x) : starStr(stars(x.ovr))}</td><td class="n">${x.ln ? 'prestito' : x.ct + (x.ct > 1 ? ' anni' : ' anno')}</td></tr>`).join('')}</table>
@@ -936,7 +941,8 @@ function clubTeamsCard(c) {
   const rows = [`<tr><td><b>Prima squadra</b></td><td>${esc(sc.name)}</td><td class="n">${pos}°/${t.length}</td></tr>`];
   if (myY) { const yt = myY.base ? null : sortedTable(myY), yp = yt ? yt.findIndex(r => r.id === c.id) + 1 : 0;
     rows.push(`<tr class="me"><td><b>${esc(youthCat(c).name)}</b> (la tua)</td><td>${esc(ylvlName(c, youthCat(c)))}</td><td class="n">${yt ? yp + '°/' + yt.length : '—'}</td></tr>`); }
-  YCATS.filter(y => !y[3] && (!myY || youthCat(c).key !== y[0])).forEach(([k, n, u]) => { const name = k === 'ju' && TIERS[c.tier].pro ? 'Primavera' : n;
+  if (c.nat && typeof FX_YCAT !== 'undefined') (FX_YCAT[c.nat] || []).forEach(([mx, k, n, u]) => { if (!myY || youthCat(c).key !== 'x' + k) rows.push(`<tr><td>${esc(n)} (${u})</td><td>Campionato nazionale</td><td class="n mute">—</td></tr>`); });
+  else YCATS.filter(y => !y[3] && (!myY || youthCat(c).key !== y[0])).forEach(([k, n, u]) => { const name = k === 'ju' && TIERS[c.tier].pro ? 'Primavera' : n;
     rows.push(`<tr><td>${name}</td><td>${esc(ylvlName(c, { key: k, name, u, base: false, d: { gi: 14, al: 16, ju: 19 }[k] }))}</td><td class="n mute">—</td></tr>`); });
   return `<div class="card"><h3>Le formazioni del club</h3><table>${rows.join('')}</table>
     ${S.lastSummary && S.lastSummary.clubId === c.id ? `<p class="mute" style="font-size:.85rem;margin-top:10px;white-space:pre-line">Stagione ${seasonLabel(S.lastSummary.season)}:\n${esc(S.lastSummary.lines.join('\n'))}</p>` : '<p class="mute" style="font-size:.85rem;margin-top:10px">A fine stagione trovi qui (e in Posta) il riepilogo: piazzamenti, promozioni e retrocessioni e in che campionato gioca ogni formazione l\'anno dopo.</p>'}</div>`;
@@ -950,7 +956,7 @@ document.addEventListener('click', e => {
   else if (a.dataset.lq) { const x = DB && DB.pl[+a.dataset.lq]; if (x) modal(esc(x.nome + ' ' + x.cognome), playerCard(x.id), [['Chiudi']]); else modal('Giocatore', '<p class="mute">Si è ritirato e non è più nell\'anagrafe.</p>', [['Chiudi']]); }
   else if (a.dataset.lr) modal(esc(a.textContent), coachMateCard(a.dataset.lr), [['Chiudi']]).then(() => saveLocal());
   else if (a.dataset.lp) modal(esc(a.textContent), mateCard(a.dataset.lp), [['Chiudi']]);
-  else if (a.dataset.lf && S.friendAt) { const x = club(S.friendAt.clubId); modal(esc(S.friendAt.name), `<p>Il tuo amico gioca nel <a class="lnk" data-lc="${x.id}">${esc(x.name)}</a> (${esc(x.city)}, ${TIERS[x.tier].name}).</p>`, [['Chiudi']]); }
+  else if (a.dataset.lf && S.friendAt) { const x = club(S.friendAt.clubId); modal(esc(S.friendAt.name), `<p>Il tuo amico gioca nel <a class="lnk" data-lc="${x.id}">${esc(x.name)}</a> (${esc(x.city)}, ${lgName(x)}).</p>`, [['Chiudi']]); }
 }, true);
 
 /* ---------- schede giocatore e allenatore (anagrafe) ---------- */
@@ -966,7 +972,7 @@ function playerCard(id) {
   const pot = x.pa, est = [Math.max(x.ovr, pot - 6 + (age > 24 ? 5 : 0)), pot + (age > 24 ? 1 : 5)];
   const hist = x.h.slice().reverse();
   return `<div class="kv">
-    <span>Squadra</span><span>${c ? `<a class="lnk" data-lc="${c.id}">${esc(c.name)}</a> (${TIERS[c.tier].name})` : x.cl === -2 ? 'ritirato' + (x.rit ? ' nel ' + seasonLabel(x.rit) : '') : 'svincolato'}</span>
+    <span>Squadra</span><span>${c ? `<a class="lnk" data-lc="${c.id}">${esc(c.name)}</a> (${lgName(c)})` : x.cl === -2 ? 'ritirato' + (x.rit ? ' nel ' + seasonLabel(x.rit) : '') : 'svincolato'}</span>
     <span>Ruolo</span><span>${ROLES[x.ruolo].name}${x.ruolo !== 'P' ? ' · ' + LATI[x.ruolo][x.lato || 'c'].toLowerCase() : ''}</span>
     <span>Età</span><span>${age} anni</span>
     <span>Livello</span><span>${starStr(stars(x.ovr))}</span>
@@ -985,7 +991,7 @@ function dsPlayerCard(id) {
   const acts = x.cl === -2 ? '' : mine ? `<button data-mka="ren" data-id="${x.id}" ${n || x.ln ? 'disabled' : ''}>Rinnova</button> <button class="no" data-mka="resc" data-id="${x.id}" ${x.ln ? 'disabled' : ''}>Rescindi</button>` :
     `<button data-mka="sl" data-id="${x.id}">${m.short.includes(x.id) ? '★ Togli dagli obiettivi' : '☆ Lista obiettivi'}</button> <button data-mka="vis" data-id="${x.id}">Vai a vederlo</button> <button data-mka="oss" data-id="${x.id}" ${m.sc.some(z => z.pid === x.id) ? 'disabled' : ''}>Manda un osservatore</button> <button class="pri" data-mka="bid" data-id="${x.id}" ${n ? 'disabled' : ''}>${n ? 'Trattativa in corso' : 'Tratta'}</button>`;
   return `<div class="kv">
-    <span>Squadra</span><span>${c ? `<a class="lnk" data-lc="${c.id}">${esc(c.name)}</a> (${TIERS[c.tier].name}) · ${RANK_T[plRank(x)]}` : x.cl === -2 ? 'ritirato' : 'svincolato'}</span>
+    <span>Squadra</span><span>${c ? `<a class="lnk" data-lc="${c.id}">${esc(c.name)}</a> (${lgName(c)}) · ${RANK_T[plRank(x)]}` : x.cl === -2 ? 'ritirato' : 'svincolato'}</span>
     <span>Ruolo</span><span>${ROLES[x.ruolo].name}${x.ruolo !== 'P' ? ' · ' + LATI[x.ruolo][x.lato || 'c'].toLowerCase() : ''}</span><span>Età</span><span>${age} anni</span>
     <span>Livello</span><span>${mkStars(x)}</span><span>Potenziale (stima)</span><span>${rangeStars(...mkEstPot(x))}</span>
     <span>Quanto lo conosci</span><span>${kn}%${kn < 60 ? ' <span class="mute">(attributi approssimativi)</span>' : ''}</span>

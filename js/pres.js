@@ -40,7 +40,7 @@ function clubsForSale() {
   const e = S.exec; if (!e) return [];
   if (!e.forSale || e.forSale.s !== S.season || e.forSale.w + 13 < S.week) {
     const money = S.player.money, idol = typeof idolClub === 'function' ? idolClub() : null;
-    const pool = shuffle(S.clubs.filter(c => clubValue(c) * 0.6 <= money * 1.3 && c.id !== presCid()));
+    const pool = shuffle(itc().filter(c => clubValue(c) * 0.6 <= money * 1.3 && c.id !== presCid()));
     const l = pool.slice(0, 7).map(c => { const debt = Math.round(presR(c) * rnd(-0.05, 0.35) / 1000) * 1000; return { id: c.id, price: Math.max(1, Math.round(clubValue(c) * rnd(0.6, 1.15) / 1000) * 1000), debt }; });
     if (idol != null && !l.some(x => x.id === idol)) { const c = club(idol); l.unshift({ id: idol, price: Math.round(clubValue(c) * 0.8 / 1000) * 1000, debt: Math.round(presR(c) * 0.1 / 1000) * 1000, idol: 1 }); }
     e.forSale = { s: S.season, w: S.week, l };
@@ -73,7 +73,7 @@ function presStart(cid, price, cash, how) {
   e.cl.pres.fans = clamp(e.cl.pres.fans, 20, 90);
   e.board = { label: OBJ_L[e.cl.pres.obj], exp: null, conf: 60 };
   e.rep = clamp(e.rep + execPrestige(cid, 'ds') / 20, 0, 100);
-  addMsg('Segreteria — ' + c.name, 'Sei il nuovo presidente', `${how === 'acquisto' ? 'Hai rilevato le quote' : 'I soci ti hanno affidato la presidenza'} di ${c.name} (${TIERS[c.tier].name})${price ? ' per ' + eur(price) : ''}. ` +
+  addMsg('Segreteria — ' + c.name, 'Sei il nuovo presidente', `${how === 'acquisto' ? 'Hai rilevato le quote' : 'I soci ti hanno affidato la presidenza'} di ${c.name} (${lgName(c)})${price ? ' per ' + eur(price) : ''}. ` +
     `${cash < 0 ? 'In cassa ci sono debiti per ' + eur(-cash) + ': andranno coperti prima dell\'iscrizione al prossimo campionato.' : 'I conti sono in ordine: in cassa ' + eur(cash) + '.'}\n` +
     `L'allenatore è ${z.name}, il direttore sportivo ${e.cl.pres.ds.nome}. Decidi tu prezzi dei biglietti, budget di mercato, tetto ingaggi, investimenti nel vivaio e nello stadio, e chi guida la squadra.`);
 }
@@ -193,7 +193,7 @@ function presEvents(w) {
   }
   // un club più grande vuole il ragazzo migliore del vivaio
   if (w === 46 && R() < 0.35 && c.tier >= 2) {
-    const big = shuffle(S.clubs.filter(x => x.tier < c.tier && x.tier <= 2))[0];
+    const big = shuffle(itc().filter(x => x.tier < c.tier && x.tier <= 2))[0];
     if (big) { const fee = Math.round(RV * rnd(0.02, 0.06) / 100) * 100; const m = opts('Un talento del vivaio', `${big.name} vuole il ragazzo più promettente della nostra Juniores e offre ${eur(fee)}.`, [['Resta da noi', 'vivno'], ['Lo cedo', 'viv']]); m.data = { fee }; }
   }
 }
@@ -315,10 +315,10 @@ function presOffer() {
   const e = S.exec; if (!e || (e.job && e.job.role === 'pres')) return;
   const money = S.player.money; if (money < 50000 || e.rep < 15 || R() > 0.04) return;
   const idol = typeof idolClub === 'function' ? idolClub() : null;
-  const pool = S.clubs.filter(c => clubValue(c) * 0.35 <= money && c.tier >= 3);
+  const pool = itc().filter(c => clubValue(c) * 0.35 <= money && c.tier >= 3);
   const c = idol != null && R() < 0.5 ? club(idol) : pool.length ? pick(pool) : null; if (!c) return;
   const debt = Math.round(presR(c) * rnd(0.05, 0.3) / 1000) * 1000, price = Math.round(clubValue(c) * 0.3 / 1000) * 1000;
-  addMsg('Soci — ' + c.name, 'Ti offrono la presidenza di ' + c.name, `I soci di ${c.name} (${TIERS[c.tier].name}) cercano un presidente${idol === c.id ? ': qui sei ancora un idolo' : ''}. Rilevi le quote per ${eur(price)} e ti fai carico dei debiti (${eur(debt)}).`,
+  addMsg('Soci — ' + c.name, 'Ti offrono la presidenza di ' + c.name, `I soci di ${c.name} (${lgName(c)}) cercano un presidente${idol === c.id ? ': qui sei ancora un idolo' : ''}. Rilevi le quote per ${eur(price)} e ti fai carico dei debiti (${eur(debt)}).`,
     { type: 'pres', state: 'open', opts: [['Accetto', 'take'], ['No, grazie', 'no']], data: { cid: c.id, price, debt }, exp: Math.min(52, S.week + 3) });
 }
 function presTake(m) {

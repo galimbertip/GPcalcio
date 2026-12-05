@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.12.1', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.13.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -42,6 +42,7 @@ function birthYear() { return new Date(S.player.nascita).getFullYear(); }
 /* Categorie FIGC per anno di nascita (stagione 2026/27: Piccoli Amici nati 2020-22, ecc.) */
 function youthCat(club) {
   const d = S.season - birthYear();
+  if (club && club.nat && typeof fxYouthCat === 'function') return fxYouthCat(club, d);
   if (d <= 6) return { key: 'pa', name: 'Piccoli Amici', u: 'U6/U7', base: true, d };
   if (d <= 8) return { key: 'pc', name: 'Primi Calci', u: 'U8/U9', base: true, d };
   if (d <= 10) return { key: 'pu', name: 'Pulcini', u: 'U10/U11', base: true, d };
@@ -148,7 +149,7 @@ function fillWorld() {
   let added = 0;
   TIERS.forEach((t, ti) => {
     if (t.pro) return;
-    const need = t.gironi * t.size - S.clubs.filter(c => c.tier === ti).length;
+    const need = t.gironi * t.size - itc().filter(c => c.tier === ti).length;
     if (need <= 0) return;
     const pool = amaPool(ti, used);
     for (let k = 0; k < need; k++) { S.clubs.push(makeAmaClub(S.clubs.length, ti, used, pool[k])); added++; }
@@ -159,7 +160,7 @@ function fillWorld() {
 function assignGironi(all) {
   TIERS.forEach((t, ti) => {
     if (!all && (t.pro || ti === 3)) return;
-    const list = S.clubs.filter(c => c.tier === ti).sort((a, b) => a.geo - b.geo);
+    const list = itc().filter(c => c.tier === ti).sort((a, b) => a.geo - b.geo);
     list.forEach((c, i) => { c.girone = Math.min(t.gironi - 1, Math.floor(i / t.size)); });
   });
 }
@@ -188,13 +189,17 @@ function buildSeniorComps() {
   S.comps = [];
   TIERS.forEach((t, ti) => {
     for (let g = 0; g < t.gironi; g++) {
-      const teams = S.clubs.filter(c => c.tier === ti && c.girone === g).map(c => c.id);
+      const teams = itc().filter(c => c.tier === ti && c.girone === g).map(c => c.id);
       const nm = t.name + (t.gironi > 1 ? ' — Girone ' + GIRONI[g] : '');
       S.comps.push(makeComp('S' + ti + '-' + g, nm, teams, t.size >= 20 ? 2 : 4, t.size >= 20 ? 39 : 35, 'senior', { tier: ti, girone: g }));
     }
   });
+  if (typeof fxEnsure === 'function') { fxEnsure(); fxComps(); }   // campionati esteri
 }
-function compOfClub(cid) { const c = club(cid); return S.comps.find(x => x.tier === c.tier && x.girone === c.girone); }
+function compOfClub(cid) { const c = club(cid); return c.nat ? S.comps.find(x => x.lg === c.lg) : S.comps.find(x => x.tier === c.tier && x.girone === c.girone && !x.nat); }
+// i club della piramide italiana (i club esteri hanno c.nat)
+function itc() { return S.clubs.filter(c => !c.nat); }
+function lgName(c) { return c && c.nat && typeof FXL !== 'undefined' && FXL[c.lg] ? FXL[c.lg].name : TIERS[c.tier].name; }
 function compById(id) { return id === 'Y' ? S.youth : id === 'T' ? S.torneo : S.comps.find(c => c.id === id); }
 // nelle giovanili le squadre crescono durante la stagione insieme ai ragazzi
 function youthGrowth(comp) {
@@ -241,9 +246,10 @@ function youthPromoteRelegate() {
   return out;
 }
 function youthCompFor(c, cat) {
+  if (c.nat && typeof fxYouthComp === 'function') return fxYouthComp(c, cat);
   const pro = TIERS[c.tier].pro;
   const lv = cat.base ? null : ylvl(c, cat.key);
-  let pool = S.clubs.filter(x => x.id !== c.id && (pro ? TIERS[x.tier].pro : (!TIERS[x.tier].pro && (lv == null ? Math.abs(x.tier - c.tier) <= 2 : ylvl(x, cat.key) === lv))));
+  let pool = itc().filter(x => x.id !== c.id && (pro ? TIERS[x.tier].pro : (!TIERS[x.tier].pro && (lv == null ? Math.abs(x.tier - c.tier) <= 2 : ylvl(x, cat.key) === lv))));
   if (!(pro && cat.d >= 15)) pool.sort((a, b) => cityDist(a, c) - cityDist(b, c));
   else pool.sort((a, b) => cityDist(a, c) - cityDist(b, c) + (R() - 0.5) * 20);
   const n = cat.base ? 10 : (pro ? 16 : 12);
@@ -899,17 +905,17 @@ function genOffers(intensity) {
   // settore giovanile
   if (p.status === 'youth' && nextD <= 19 && age >= 6) {
     const cur = youthStrAt(c, age);
-    const cands = S.clubs.filter(x => x.id !== c.id && !has(x.id) && youthStrAt(x, age) > cur + 1.2 && youthStrAt(x, age) < o + 2.5 &&
+    const cands = itc().filter(x => x.id !== c.id && !has(x.id) && youthStrAt(x, age) > cur + 1.2 && youthStrAt(x, age) < o + 2.5 &&
       (age >= 13.5 ? true : cityDist(x, p) < 9));
     cands.sort((a, b) => b.youth - a.youth);
     // chi non gioca mai riceve proposte da società dove avrebbe spazio
     const ratio = S.ss.team ? S.ss.pres / S.ss.team : 1;
     if (age >= 12.5 && ratio < 0.4 && (S.ss.team >= 6 || S.week >= END_WEEK)) {
-      const more = shuffle(S.clubs.filter(x => x.id !== c.id && !has(x.id) && cityDist(x, p) < 10 &&
+      const more = shuffle(itc().filter(x => x.id !== c.id && !has(x.id) && cityDist(x, p) < 10 &&
         youthStrAt(x, age) <= o + 1 && youthStrAt(x, age) >= o - 7));
       if (more.length && R() < 0.3 * intensity) {
         const x = more[0];
-        addMsg('Settore giovanile — ' + x.name, 'Da noi giocheresti titolare', `${x.name} (${TIERS[x.tier].name}) sa che trovi poco spazio e ti propone di passare nel suo settore giovanile, dove giocheresti con continuità.`,
+        addMsg('Settore giovanile — ' + x.name, 'Da noi giocheresti titolare', `${x.name} (${lgName(x)}) sa che trovi poco spazio e ti propone di passare nel suo settore giovanile, dove giocheresti con continuità.`,
           { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'youth' }, exp: S.week + 4 });
       }
     }
@@ -917,7 +923,7 @@ function genOffers(intensity) {
       if (R() < 0.05 * intensity * pfac) {
         const pro = TIERS[x.tier].pro;
         addMsg('Osservatori — ' + x.name, (pro ? 'Provino superato: ' : 'Proposta da ') + x.name,
-          `Gli osservatori di ${x.name} (${TIERS[x.tier].name}) ti hanno seguito e vorrebbero inserirti nel loro settore giovanile.` +
+          `Gli osservatori di ${x.name} (${lgName(x)}) ti hanno seguito e vorrebbero inserirti nel loro settore giovanile.` +
           (age >= 14 && cityDist(x, p) > 15 ? ' Vivresti nel convitto della società, lontano da casa.' : ''),
           { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'youth' }, exp: S.week + 4 });
         break;
@@ -929,10 +935,10 @@ function genOffers(intensity) {
   if (canSenior) {
     const lo = o - (p.status === 'free' ? 11 : 7), hi = o + 2;
     const curTier = c && p.status === 'senior' ? c.tier : 9;
-    const cands = S.clubs.filter(x => (!c || x.id !== c.id) && !has(x.id) && x.str >= lo && x.str <= hi + underBonus(x.tier, age + 0.5) && x.tier <= curTier + 1)
+    const cands = itc().filter(x => (!c || x.id !== c.id) && !has(x.id) && x.str >= lo && x.str <= hi + underBonus(x.tier, age + 0.5) && x.tier <= curTier + 1)
       .sort((a, b) => b.str - a.str);
     // in Terza e Seconda Categoria c'è posto per tutti, vicino a casa
-    if (p.status !== 'senior' && cands.length < 2) cands.push(...shuffle(S.clubs.filter(x => x.tier >= 7 && cityDist(x, p) < 8 && !has(x.id))).slice(0, 3));
+    if (p.status !== 'senior' && cands.length < 2) cands.push(...shuffle(itc().filter(x => x.tier >= 7 && cityDist(x, p) < 8 && !has(x.id))).slice(0, 3));
     const repF = 1 + p.rep / 25;
     const chance = (p.status === 'free' ? 0.09 : 0.035) * intensity * pfac * repF;
     let made = 0;
@@ -944,12 +950,13 @@ function genOffers(intensity) {
         const sal = Math.round(salaryFor(x.tier, o) * rnd(0.85, 1.15) * (1 + agq * 0.004) / 100) * 100;
         if (typeof pOfferRoute === 'function' && pOfferRoute(x, years, sal)) continue;   // sei sotto contratto: l'offerta passa dalla tua società
         addMsg('Direttore sportivo — ' + x.name, 'Offerta di contratto: ' + x.name,
-          `${x.name} (${TIERS[x.tier].name}) ti offre un contratto di ${years} ${years > 1 ? 'anni' : 'anno'}` +
+          `${x.name} (${lgName(x)}) ti offre un contratto di ${years} ${years > 1 ? 'anni' : 'anno'}` +
           ` a ${eur(sal)} lordi a stagione${x.tier >= 4 ? ' (rimborso spese da dilettante)' : ''}.`,
           { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'senior', years, salary: sal, k: rnd(0.95, 1.1) }, exp: S.week + 3 });
       }
     }
   }
+  if (typeof fxOffers === 'function') fxOffers(intensity, has);   // dall'estero
 }
 function eur(n) { return n.toLocaleString('it-IT', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }); }
 
@@ -999,7 +1006,7 @@ function moveTo(cid, status, contract) {
   S.spell = { clubId: cid, from: seasonLabel(S.season) };
   p.morale = clamp(p.morale + 10, 0, 100);
   addMsg('Segreteria — ' + x.name, 'Benvenuto a ' + x.name,
-    (old ? 'Lasci ' + old.name + '. ' : '') + 'Da oggi sei un giocatore di ' + x.name + ' (' + TIERS[x.tier].name + ').' +
+    (old ? 'Lasci ' + old.name + '. ' : '') + 'Da oggi sei un giocatore di ' + x.name + ' (' + lgName(x) + ').' +
     (status === 'youth' ? ' Giocherai nel settore giovanile.' : ''));
   if (status === 'youth') buildYouthComp(); else S.youth = null;
   S.torneo = null;
@@ -1053,7 +1060,8 @@ function calendarEvents() {
   if (wk === END_WEEK && S.torneo) torneoEnd();
   provinoInvite();
   if (typeof playerEvents === 'function') playerEvents();
-  if (typeof lifeWeek === 'function') lifeWeek();             // vita di squadra: ritiro, tornei estivi, cena di Natale, feste
+  if (typeof lifeWeek === 'function') lifeWeek();
+  if (typeof fxWeek === 'function') { fxWeek(); nazWeek(); nazTournament(); }   // estero e nazionale             // vita di squadra: ritiro, tornei estivi, cena di Natale, feste
 }
 /* ---------- tornei di fine stagione e provini (bambini e ragazzi) ---------- */
 const TORNEI = ['Memorial', 'Trofeo', 'Torneo', 'Coppa'];
@@ -1061,8 +1069,8 @@ function buildTorneo() {
   S.torneo = null;
   const p = S.player, c = myClub(); if (p.status !== 'youth' || !c) return;
   const cat = youthCat(c); if (!cat || cat.d > 14) return;
-  const near = S.clubs.filter(x => x.id !== c.id && cityDist(x, c) < 8).sort((a, b) => cityDist(a, c) - cityDist(b, c));
-  const big = shuffle(S.clubs.filter(x => x.id !== c.id && x.youth > c.youth + 4 && cityDist(x, c) < (cat.d <= 12 ? 7 : 12))).slice(0, 2);
+  const near = itc().filter(x => x.id !== c.id && cityDist(x, c) < 8).sort((a, b) => cityDist(a, c) - cityDist(b, c));
+  const big = shuffle(itc().filter(x => x.id !== c.id && x.youth > c.youth + 4 && cityDist(x, c) < (cat.d <= 12 ? 7 : 12))).slice(0, 2);
   const teams = [c.id];
   for (const x of big.concat(shuffle(near.slice(0, 10)))) { if (teams.length >= 4) break; if (!teams.includes(x.id)) teams.push(x.id); }
   if (teams.length < 4) return;
@@ -1092,7 +1100,7 @@ function torneoEnd() {
     const x = t.teams.map(id => S.clubs[id]).filter(x => x.id !== c.id && x.youth > c.youth + 1).sort((a, b) => b.youth - a.youth)[0];
     if (x && R() < 0.25 + (vm - 6.5) * 0.4 && !S.msgs.some(m => m.state === 'open' && m.offer && m.offer.clubId === x.id))
       addMsg('Osservatori — ' + x.name, 'Ti abbiamo visto al torneo',
-        `Gli osservatori di ${x.name} (${TIERS[x.tier].name}) erano al torneo e ti hanno notato. Ti propongono di entrare nel loro settore giovanile dalla prossima stagione.`,
+        `Gli osservatori di ${x.name} (${lgName(x)}) erano al torneo e ti hanno notato. Ti propongono di entrare nel loro settore giovanile dalla prossima stagione.`,
         { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'youth' }, exp: S.week + 6 });
   }
 }
@@ -1108,11 +1116,11 @@ function provinoInvite() {
   const pr = (0.1 + Math.max(0, pf - 6.2) * 0.15 + (o > cur + 3 ? 0.08 : 0)) * (endSeason ? 1 : 0.2);
   if (R() > pr) return;
   // società un gradino sopra la tua, dove hai una possibilità vera
-  const x = shuffle(S.clubs.filter(x => x.id !== c.id && youthStrAt(x, af) > cur + 1 && youthStrAt(x, af) < o + 4 && (age >= 13 || cityDist(x, p) < 10)))[0];
+  const x = shuffle(itc().filter(x => x.id !== c.id && youthStrAt(x, af) > cur + 1 && youthStrAt(x, af) < o + 4 && (age >= 13 || cityDist(x, p) < 10)))[0];
   if (!x) return;
   S.provinoS = Math.max(S.provinoS || 0, S.season * 10) + 1;
   addMsg('Osservatori — ' + x.name, 'Invito a un provino: ' + x.name,
-    `${x.name} (${TIERS[x.tier].name}) organizza i provini per la prossima stagione e ti invita a partecipare. ` +
+    `${x.name} (${lgName(x)}) organizza i provini per la prossima stagione e ti invita a partecipare. ` +
     (age >= 14 && cityDist(x, p) > 15 ? 'È lontano: se ti prendono andresti in convitto. ' : '') + 'Una mattinata di esercizi e partitelle davanti ai loro tecnici.',
     { type: 'event', state: 'open', ev: 'provino', club: x.id, exp: Math.min(52, S.week + 2) });
 }
@@ -1138,7 +1146,7 @@ function checkCallUp() {
   if (p.status !== 'youth' || ageFloat() < 15.5 || p.callUp) return;
   if (ovr() >= c.str - 4) {
     p.callUp = true;
-    addMsg('Allenatore prima squadra', 'Aggregato alla prima squadra', `Il mister di ${c.name} ti ha aggregato alla prima squadra: potrai essere convocato in ${TIERS[c.tier].name} pur restando nel settore giovanile.`);
+    addMsg('Allenatore prima squadra', 'Aggregato alla prima squadra', `Il mister di ${c.name} ti ha aggregato alla prima squadra: potrai essere convocato in ${lgName(c)} pur restando nel settore giovanile.`);
   }
 }
 function renewalDecision() {
@@ -1157,20 +1165,20 @@ function youthConfirm() {
   const af = ageFloat() + 0.5, o = ovr(), gap = youthStrAt(c, af) - o;
   S.cut = null;
   if (gap < 6 || R() > clamp((gap - 5) * 0.2, 0, 0.85)) return;
-  const near = S.clubs.filter(x => x.id !== c.id && cityDist(x, p) < 10 && youthStrAt(x, af) <= o + 2).sort((a, b) => youthStrAt(b, af) - youthStrAt(a, af));
+  const near = itc().filter(x => x.id !== c.id && cityDist(x, p) < 10 && youthStrAt(x, af) <= o + 2).sort((a, b) => youthStrAt(b, af) - youthStrAt(a, af));
   const opts = near.slice(0, 2);
   S.cut = { clubId: c.id, to: opts.length ? opts[0].id : null };
   addMsg('Settore giovanile — ' + c.name, 'Non sei confermato',
     `Il responsabile del settore giovanile ti ha convocato con i tuoi genitori: per la prossima stagione ${c.name} non ti conferma. "Il livello qui è alto e rischieresti di non giocare mai: ti consigliamo una società dove puoi crescere giocando."` +
     (opts.length ? ` Ti hanno già cercato ${opts.map(x => x.name).join(' e ')}.` : ''));
-  opts.forEach(x => addMsg('Settore giovanile — ' + x.name, 'Vieni da noi', `${x.name} (${TIERS[x.tier].name}) ti offre un posto nel suo settore giovanile per la prossima stagione: da noi giocheresti con continuità.`,
+  opts.forEach(x => addMsg('Settore giovanile — ' + x.name, 'Vieni da noi', `${x.name} (${lgName(x)}) ti offre un posto nel suo settore giovanile per la prossima stagione: da noi giocheresti con continuità.`,
     { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'youth' }, exp: 52 }));
 }
 // se a inizio stagione non hai scelto, vai nella società che ti ha cercato
 function applyCut() {
   const p = S.player, k = S.cut; S.cut = null;
   if (!k || p.status !== 'youth' || p.clubId !== k.clubId) return;
-  const x = k.to != null ? club(k.to) : pick(S.clubs.filter(z => z.id !== k.clubId && z.tier >= 6 && cityDist(z, p) < 10));
+  const x = k.to != null ? club(k.to) : pick(itc().filter(z => z.id !== k.clubId && z.tier >= 6 && cityDist(z, p) < 10));
   if (x) moveTo(x.id, 'youth');
 }
 function firstTeamDecision() {
@@ -1182,12 +1190,12 @@ function firstTeamDecision() {
   } else {
     addMsg('Settore giovanile — ' + c.name, 'Fine del percorso giovanile', `Con questa stagione finisce il tuo percorso nel settore giovanile di ${c.name}. La società non ti confermerà in prima squadra: dovrai trovarti un'altra squadra.`);
     // da fuoriquota fa comodo a qualcuno: chi deve schierare gli under cerca ragazzi usciti dalle giovanili
-    const age = ageFloat() + 0.5, cands = shuffle(S.clubs.filter(x => x.id !== c.id && x.tier >= 3 && x.tier <= 6 && underBonus(x.tier, age) &&
+    const age = ageFloat() + 0.5, cands = shuffle(itc().filter(x => x.id !== c.id && x.tier >= 3 && x.tier <= 6 && underBonus(x.tier, age) &&
       x.str <= o + 2 + underBonus(x.tier, age) && x.str >= o - 6 && cityDist(x, p) < 14)).sort((a, b) => a.tier - b.tier);
     const x = cands[0];
     if (x) {
       const sal = Math.round(salaryFor(x.tier, o) * 0.7 / 100) * 100;
-      addMsg('Direttore sportivo — ' + x.name, 'Cerchiamo un under', `${x.name} (${TIERS[x.tier].name}) deve schierare dei giovani in campo e ti ha seguito in Juniores: ti offre un anno da under in prima squadra a ${eur(sal)}.`,
+      addMsg('Direttore sportivo — ' + x.name, 'Cerchiamo un under', `${x.name} (${lgName(x)}) deve schierare dei giovani in campo e ti ha seguito in Juniores: ti offre un anno da under in prima squadra a ${eur(sal)}.`,
         { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'senior', years: 1, salary: sal }, exp: 52 });
     }
   }
@@ -1226,7 +1234,7 @@ function clubSeasonSummary(c, notes) {
   const p = S.player, yp = youthPromoteRelegate(), lines = [];
   const h = c.hist && c.hist[c.hist.length - 1];
   const sc = S.comps.find(cm => cm.kind === 'senior' && cm.teams.includes(c.id));
-  if (h) lines.push(`Prima squadra: ${h.p}° posto su ${h.n} in ${sc ? sc.name : TIERS[h.t].name} (${h.pt} punti). ` + (notes[c.id] ? notes[c.id] + '! ' : 'Resta in ' + TIERS[c.tier].name + '. ') + `La prossima stagione gioca in ${TIERS[c.tier].name}.`);
+  if (h) lines.push(`Prima squadra: ${h.p}° posto su ${h.n} in ${sc ? sc.name : TIERS[h.t].name} (${h.pt} punti). ` + (notes[c.id] ? notes[c.id] + '! ' : 'Resta in ' + lgName(c) + '. ') + `La prossima stagione gioca in ${lgName(c)}.`);
   if (S.youth && S.youth.teams.includes(c.id)) {
     const y = S.youth;
     if (y.base) { const mine = S.myRes.filter(r => !r.senior); const v = mine.filter(r => r.gf > r.ga).length, n = mine.filter(r => r.gf === r.ga).length, pp = mine.filter(r => r.gf < r.ga).length;
@@ -1250,7 +1258,7 @@ function myLabel() {
   if (p.status === 'retired') return 'Ritirato';
   if (p.status === 'free') return 'Svincolato';
   if (p.status === 'youth') { const yc = youthCat(c); return (yc ? yc.name : 'Giovanili') + (S.ss.presPS ? ' + prima squadra' : ''); }
-  return c ? 'Prima squadra (' + TIERS[c.tier].name + ')' : '';
+  return c ? 'Prima squadra (' + lgName(c) + ')' : '';
 }
 
 // promoteRelegate (con playoff, playout, ripescaggi) è in cups.js
@@ -1292,7 +1300,7 @@ function newSeason() {
     addMsg('Settore giovanile — ' + myClub().name, 'Nuova stagione ' + seasonLabel(S.season), `Quest'anno giochi nei ${yc.name} (${yc.u}). Campionato: ${S.youth.name.split(' · ')[1]}.`);
   } else if (p.status === 'senior') {
     const c = myClub();
-    addMsg('Segreteria — ' + c.name, 'Nuova stagione ' + seasonLabel(S.season), `Si riparte: ${c.name} gioca in ${TIERS[c.tier].name}${TIERS[c.tier].gironi > 1 ? ' (girone ' + GIRONI[c.girone] + ')' : ''}.`);
+    addMsg('Segreteria — ' + c.name, 'Nuova stagione ' + seasonLabel(S.season), `Si riparte: ${c.name} gioca in ${lgName(c)}${TIERS[c.tier].gironi > 1 ? ' (girone ' + GIRONI[c.girone] + ')' : ''}.`);
   }
 }
 
@@ -1340,14 +1348,14 @@ function startingClubs() {
   const p = S.player, o = ovr(), age = ageFloat();
   if (yearsFromBirth() <= 19) {
     // squadre vicino a casa che accettano un bambino/ragazzo
-    const near = S.clubs.filter(c => !TIERS[c.tier].pro).sort((a, b) => cityDist(a, p) - cityDist(b, p));
+    const near = itc().filter(c => !TIERS[c.tier].pro).sort((a, b) => cityDist(a, p) - cityDist(b, p));
     const list = near.slice(0, 5);
-    const proNear = S.clubs.filter(c => TIERS[c.tier].pro && cityDist(c, p) < 6 && youthStrAt(c, age) < o + 1.5);
+    const proNear = itc().filter(c => TIERS[c.tier].pro && cityDist(c, p) < 6 && youthStrAt(c, age) < o + 1.5);
     if (proNear.length) list.unshift(pick(proNear));
     return { kind: 'youth', list };
   }
-  const list = S.clubs.filter(c => c.str <= o + 3 && c.str >= o - 12).sort((a, b) => cityDist(a, p) - cityDist(b, p)).slice(0, 4);
-  if (!list.length) list.push(...S.clubs.filter(c => c.tier === 8).sort((a, b) => cityDist(a, p) - cityDist(b, p)).slice(0, 3));
+  const list = itc().filter(c => c.str <= o + 3 && c.str >= o - 12).sort((a, b) => cityDist(a, p) - cityDist(b, p)).slice(0, 4);
+  if (!list.length) list.push(...itc().filter(c => c.tier === 8).sort((a, b) => cityDist(a, p) - cityDist(b, p)).slice(0, 3));
   return { kind: 'senior', list };
 }
 function joinStartingClub(cid, kind) {

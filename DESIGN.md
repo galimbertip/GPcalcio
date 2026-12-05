@@ -334,9 +334,22 @@ Regole della stagione 2026/27 (FIGC, Lega B, Lega Pro, LND, UEFA). Il nostro mon
   - In uscita: per ogni giocatore indichi al DS in vendita, da prestare o incedibile. A mercato aperto arrivano offerte in Posta (anche non richieste per i migliori: rifiutarle non piace alla società); metà dell'incasso torna nel budget; non si scende sotto il minimo di giocatori per ruolo.
   - I prestiti, in entrata e in uscita, finiscono a fine stagione. Elenco dei movimenti nella pagina.
 
+## V.0.13.0 — altri paesi e Nazionale (fatto)
+- **Sei paesi, dieci campionati** che si giocano ogni settimana insieme a quelli italiani: Inghilterra (Premier League 20, Championship 24), Spagna (LaLiga 20, Segunda División 22), Germania (Bundesliga 18, 2. Bundesliga 18), Francia (Ligue 1 18, Ligue 2 18), Portogallo (Liga Portugal 18), Olanda (Eredivisie 18). 194 club con nomi di fantasia come quelli italiani (i più famosi sono quelli già visti nelle coppe europee), forza diversa per campionato, stipendi diversi (la Premier paga più di tutti).
+- **Rose vere nell'anagrafe** con nomi del paese (inglesi, spagnoli, tedeschi, francesi, portoghesi, olandesi): sono giocatori come gli altri, con scheda, carriera e mercato. Anche i club italiani possono comprarli e venderli all'estero.
+- **Regole di fine stagione del paese:** in Inghilterra e Spagna tre retrocessioni, due promozioni dirette e playoff dalla 3ª alla 6ª (in Inghilterra finale secca in campo neutro); in Germania e Francia due retrocessioni dirette e lo spareggio andata e ritorno tra la terzultima e la terza della seconda divisione.
+- **Coppe europee coerenti:** Champions, Europa e Conference League prendono le squadre dai campionati esteri secondo la classifica dell'anno prima (Inghilterra, Spagna, Germania 4+2+1 posti, Francia 3+2+1, Portogallo e Olanda 2+1+1), più le squadre degli altri paesi.
+- **Campionati:** nuova scelta per paese con classifiche colorate secondo le regole del paese (Europa, promozione, playoff, spareggio, retrocessione).
+- **Il calciatore all'estero:**
+  - Offerte dall'estero se hai il livello di quel campionato e giochi bene (più spesso con una buona reputazione o se sei già all'estero); sotto contratto passano dalla tua società come le altre.
+  - Tra i 16 e i 17 anni si può andare solo in un paese dell'Unione Europea (regola FIFA sui minori: niente Inghilterra), nei settori giovanili dei club di prima divisione, con le categorie del paese: Cadete e Juvenil, B-Jugend e A-Jugend, U17 e U19 Nationaux, Juvenis e Juniores, Onder 17 e Onder 19.
+  - Ambientamento: lingua, città, compagni. All'inizio pesa sul morale; più veloce da giovani e se lo spogliatoio ti accoglie. Messaggi quando cominci a capire tutto e quando ti senti a casa.
+  - Da lì possono arrivare offerte per tornare in Italia o per un altro paese.
+- **Nazionale italiana:** dall'Under 15 all'Under 21 e la Nazionale maggiore. Nelle soste FIFA (settembre, ottobre, novembre, marzo, giugno) il commissario tecnico convoca i migliori italiani della tua età (conta il livello, la forma e quanto giochi; chi è già nel giro ha un piccolo vantaggio). Due partite per sosta, presenze e gol in azzurro, esordio, esclusioni. Europei (2028, 2032) e Mondiali (2030, 2034) d'estate per chi è nel giro della maggiore: girone ed eliminazione diretta, e il trofeo se l'Italia vince. Nuovo riquadro Nazionale in Carriera.
+
 ## Roadmap
 - **Vita di squadra, seconda parte:** conferenze stampa per DS e presidente; vita fuori dal campo (famiglia, scuola e lavoro nei dilettanti, fidanzata/o e figli, trasferimenti che pesano sulla famiglia); amicizie che ti seguono in altre squadre e ex compagni che ritrovi da allenatore o dirigente; rapporti con staff, dirigenti e giornalisti; saluti a fine carriera.
-- **V.0.13.0 — Altri paesi.** Leghe estere con le loro categorie giovanili (Spagna prebenjamín→juvenil, Inghilterra U-age…), trasferimenti all'estero, nazionali.
+- **Altri paesi, seconda parte:** panchine e scrivanie all'estero (allenatore, DS, presidente), allenare una nazionale, terze divisioni e giovanili estere a tutte le età, altri campionati (Belgio, Scozia, Turchia, Sudamerica), giocatori stranieri in Italia con la loro nazionalità.
 - **Dati:** completare Eccellenza (Liguria, Trentino-Alto Adige, Abruzzo, Molise, Basilicata, Sicilia A) e Promozione delle regioni mancanti; Prima, Seconda e Terza Categoria regione per regione.
 - Più avanti: anagrafe anche per le squadre allenate, finanze di tutte le società, gironi dilettanti regionali reali.
 

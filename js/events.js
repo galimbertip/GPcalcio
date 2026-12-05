@@ -44,10 +44,10 @@ function evAddMate(o) {
   r.list.push(x); return x;
 }
 const RUOLO = r => ROLES[r].name.toLowerCase();
-function nearPro(maxTier) { const p = S.player; return S.clubs.filter(x => x.tier <= (maxTier == null ? 2 : maxTier)).sort((a, b) => cityDist(a, p) - cityDist(b, p)); }
+function nearPro(maxTier) { const p = S.player; return itc().filter(x => x.tier <= (maxTier == null ? 2 : maxTier)).sort((a, b) => cityDist(a, p) - cityDist(b, p)); }
 function catNextSeason(x) { const s = S.season; if (S.week > END_WEEK) S.season = s + 1; const y = youthCat(x); S.season = s; return y; }
 function aCity(c) { return (/^[AEIOUÈ]/i.test(c) ? 'ad ' : 'a ') + c; }
-function clubTxt(x) { return `${x.name} (${TIERS[x.tier].name}, ${x.city})`; }
+function clubTxt(x) { return `${x.name} (${lgName(x)}, ${x.city})`; }
 const OUTW = { inj: 'sei infortunato', squal: 'sei squalificato', bench: 'il mister ti ha lasciato fuori' };
 
 /* Elenco delle situazioni.
@@ -139,7 +139,7 @@ const EVENTS = [
     o: [['Ci vado', { fid: 4, sp: 1, cond: -4, attr: { det: 0.2 } }, 'Eravate in sei, fango ovunque. Il mister non lo dimentica.'],
         ['Resto a casa', { fid: -2 }, 'Come metà squadra.']] },
   { k: 'stadio', once: 2, from: 'Papà', when: c => c.age >= 6 && c.age <= 16 && c.inSeason,
-    prep: () => { const h = nearPro(0)[0]; if (!h) return null; const a = pick(S.clubs.filter(x => x.tier === 0 && x.id !== h.id)); return { h: h.name, a: a.name, city: h.city }; },
+    prep: () => { const h = nearPro(0)[0]; if (!h) return null; const a = pick(itc().filter(x => x.tier === 0 && x.id !== h.id)); return { h: h.name, a: a.name, city: h.city }; },
     t: (c, d) => 'Allo stadio: ' + d.h + ' – ' + d.a,
     b: (c, d) => `Papà ha preso i biglietti per ${d.h} – ${d.a}, Serie A, ${aCity(d.city)}. Si parte domenica presto.`, def: 0,
     o: [['Che bello, andiamo!', { morale: 7, attr: { dec: 0.1 } }, 'Hai guardato come si muovono i campioni senza palla.'],
@@ -158,12 +158,12 @@ const EVENTS = [
   { k: 'amico', once: 2, from: c => 'Il tuo amico', when: c => c.age >= 9 && c.age <= 17 && c.hasClub && c.youth && c.summer,
     prep: c => { const p = S.player, me = myClub(), a = evMate(x => x.amico) || evMate(); if (!a) return null;
       const af = ageFloat(), cur = youthStrAt(me, af);
-      const x = shuffle(S.clubs.filter(z => z.id !== me.id && cityDist(z, p) < (c.age >= 14 ? 20 : 9) && youthStrAt(z, af) > cur - 2 && youthStrAt(z, af) < cur + 8))[0];
+      const x = shuffle(itc().filter(z => z.id !== me.id && cityDist(z, p) < (c.age >= 14 ? 20 : 9) && youthStrAt(z, af) > cur - 2 && youthStrAt(z, af) < cur + 8))[0];
       return x ? { id: a.id, name: mateName(a), club: x.id, cname: x.name } : null; },
     t: (c, d) => d.name + ' cambia squadra',
     b: (c, d) => { const x = club(d.club), y = catNextSeason(x), me = myClub(), cmp = youthStrAt(x, ageFloat()) - youthStrAt(me, ageFloat());
       return `${d.name}, il tuo compagno con cui vai più d'accordo, il prossimo anno giocherà nel ${x.name}, ${aCity(x.city)}: ` +
-        `${y ? y.name + ' (' + y.u + ')' : 'settore giovanile'}, società con la prima squadra in ${TIERS[x.tier].name}. ` +
+        `${y ? y.name + ' (' + y.u + ')' : 'settore giovanile'}, società con la prima squadra in ${lgName(x)}. ` +
         (cmp > 3 ? 'È un settore giovanile più forte del vostro. ' : cmp < -3 ? 'È un settore giovanile meno forte del vostro, ma lì giocherebbe sempre. ' : 'Più o meno del vostro livello. ') +
         'Ti chiede di andare con lui.'; }, def: 1,
     o: [['Chiedo se c\'è posto anche per me', (c, m) => { amicoLeaves(m.data); evLater(rint(1, 2), 'amicoEsito', m.data); if (R() < 0.6) evLater(1, 'societa', m.data); return { morale: 1 }; }, 'Il tuo amico parlerà con i suoi nuovi dirigenti.'],
@@ -253,7 +253,7 @@ const EVENTS = [
         const from = club(x.cl).name; S.evMove = 1; dbMove(x, me.id, 'acquisto'); S.evMove = 0; x.mate = 1; ensureRosters();
         return { id: x.id, name: mateName(x), from };
       }
-      const from = pick(S.clubs.filter(z => z.id !== p.clubId && Math.abs(z.tier - me.tier) <= 1));
+      const from = pick(itc().filter(z => z.id !== p.clubId && Math.abs(z.tier - me.tier) <= 1));
       const x = evAddMate({ ruolo: p.ruolo === 'P' ? 'P' : p.ruolo, ovr: Math.round((ovr() + rnd(-0.5, 2.5)) * 10) / 10, eta: rint(20, 30) });
       return x ? { id: x.id, name: mateName(x), from: from ? from.name : 'un\'altra squadra' } : null; },
     t: (c, d) => 'Arriva ' + d.name, b: (c, d) => `La società ha preso ${d.name} dal ${d.from}: gioca nel tuo stesso ruolo. Il posto da titolare adesso è in discussione.`, def: 0,

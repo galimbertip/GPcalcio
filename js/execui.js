@@ -36,7 +36,7 @@ XVIEWS.home = () => {
   if (j && j.role === 'pres') return presHome();
   return `<div class="grid">
    <div class="card hl"><div class="row">${crest(c, true)}<div><h2 style="margin:0">${esc(p.nome)} ${esc(p.cognome)}</h2>
-    <span class="mute">${ageNow()} anni · ${j ? esc(EROLE[j.role]) + ', ' + esc(c.name) + ' (' + TIERS[c.tier].name + ')' : 'senza incarico'}</span></div></div>
+    <span class="mute">${ageNow()} anni · ${j ? esc(EROLE[j.role]) + ', ' + esc(c.name) + ' (' + lgName(c) + ')' : 'senza incarico'}</span></div></div>
     <div class="kv" style="margin-top:12px"><span>Reputazione</span><span>${starStr(clamp(e.rep / 18, 0.5, 5))}</span>
     <span>Diploma DS</span><span>${e.dip ? `<span class="ok-t">✔ ${e.dip.via}, ${seasonLabel(e.dip.season)}</span>` : e.course ? '<span class="gold">' + esc(ECOURSES[e.course.k].n) + (e.course.state === 'domanda' ? ' — domanda inviata' : ' — in corso') + '</span>' : 'non ancora'}</span>
     <span>Risparmi</span><span>${eur(Math.round(p.money))}</span>
@@ -58,11 +58,11 @@ XBIND.home = () => bindMsgs();
 function execOfferBox(m) {
   const o = m.offer, c = club(o.clubId);
   if (m.type === 'sellofer') {
-    return `<div class="card" style="margin-top:14px;background:var(--panel2)"><div class="kv"><span>Acquirente</span><span>${esc(c.name)} (${TIERS[c.tier].name})</span><span>Offerta</span><span>${eur(o.fee)}</span></div>
+    return `<div class="card" style="margin-top:14px;background:var(--panel2)"><div class="kv"><span>Acquirente</span><span>${esc(c.name)} (${lgName(c)})</span><span>Offerta</span><span>${eur(o.fee)}</span></div>
     ${m.state === 'open' ? `<div class="row" style="margin-top:12px"><button class="ok" data-acc="${m.id}">Accetta la cessione</button><button class="no" data-dec="${m.id}">Rifiuta</button></div>` : ''}</div>`;
   }
   const rq = S.exec && m.type === 'execjob' ? execReq(o.clubId, o.role) : { ok: true, txt: '' };
-  return `<div class="card" style="margin-top:14px;background:var(--panel2)"><div class="row">${crest(c, true)}<div><b>${esc(c.name)}</b><br><span class="mute">${TIERS[c.tier].name} · ${esc(c.city)}</span></div></div>
+  return `<div class="card" style="margin-top:14px;background:var(--panel2)"><div class="row">${crest(c, true)}<div><b>${esc(c.name)}</b><br><span class="mute">${lgName(c)} · ${esc(c.city)}</span></div></div>
     <div class="kv" style="margin-top:10px"><span>Ruolo</span><span>${EROLE[o.role]}</span>${rq.txt ? `<span>Qualifica richiesta</span><span>${esc(rq.txt)} ${rq.ok ? '<span class="ok-t">✔</span>' : '<span class="bad-t">✖</span>'}</span>` : ''}
     <span>Durata</span><span>${o.years} ${o.years > 1 ? 'stagioni' : 'stagione'}</span>${o.salary ? `<span>Compenso</span><span>${eur(o.salary)} / stagione</span>` : ''}</div>
     ${m.state === 'open' ? `<div class="row" style="margin-top:12px"><button class="ok" data-acc="${m.id}" ${rq.ok ? '' : 'disabled'}>Accetta</button><button class="no" data-dec="${m.id}">Rifiuta</button></div>` : ''}</div>`;
@@ -75,12 +75,12 @@ XVIEWS.lavoro = () => {
   return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">
    <div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Tornare ad allenare?</h3><span class="mute">Puoi lasciare la scrivania e tornare in panchina: patentini, qualità e storico da allenatore restano tuoi${S.coach ? '' : ' (se non hai patentini, si parte dal corso propedeutico)'}.</span></div><button id="bToCoach">Torna in panchina…</button></div></div>
    ${presSaleCard()}
-   ${j ? `<div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Incarico attuale</h3>${esc(EROLE[j.role])} · <b>${esc(club(j.clubId).name)}</b> (${TIERS[club(j.clubId).tier].name})</div><button class="no" id="bRes">${j.role === 'pres' ? 'Vendi la società…' : 'Dimettiti…'}</button></div></div>` : ''}
+   ${j ? `<div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Incarico attuale</h3>${esc(EROLE[j.role])} · <b>${esc(club(j.clubId).name)}</b> (${lgName(club(j.clubId))})</div><button class="no" id="bRes">${j.role === 'pres' ? 'Vendi la società…' : 'Dimettiti…'}</button></div></div>` : ''}
    ${j && j.role === 'pres' ? '' : `<div class="card"><h3>Incarichi liberi</h3>
     <p class="mute" style="font-size:.85rem;margin-top:0">Osservatore e responsabile del settore giovanile non richiedono qualifiche. Il DS nei professionisti deve essere iscritto all'Elenco Speciale; il DT, nel gioco, deve avere un patentino alto da allenatore.</p>
     ${list.length ? `<table class="stack"><tr><th></th><th>Società</th><th>Ruolo</th><th>Qualifica</th><th>Prestigio</th><th class="n">Distanza</th><th></th></tr>
     ${list.map(v => { const c = club(v.clubId), rq = execReq(v.clubId, v.role);
-      return `<tr><td>${crest(c)}</td><td><b>${esc(c.name)}</b><br><span class="mute" style="font-size:.78rem">${TIERS[c.tier].name}</span></td><td>${EROLE[v.role]}</td>
+      return `<tr><td>${crest(c)}</td><td><b>${esc(c.name)}</b><br><span class="mute" style="font-size:.78rem">${lgName(c)}</span></td><td>${EROLE[v.role]}</td>
        <td>${esc(rq.txt)} ${rq.ok ? '<span class="ok-t">✔</span>' : '<span class="bad-t">✖</span>'}</td><td>${starStr(clamp(execPrestige(v.clubId, v.role) / 17, 0.5, 5))}</td>
        <td class="n">${Math.round(cityDist(c, p) * 11)} km</td><td class="n">${pend.has(v.id) ? '<span class="pill">candidato</span>' : `<button class="pri" data-ap="${v.id}" ${rq.ok ? '' : 'disabled'}>Candidati</button>`}</td></tr>`; }).join('')}</table>`
       : '<p class="mute">Nessun incarico libero al momento.</p>'}</div>`}</div>`;
@@ -128,7 +128,7 @@ XBIND.diploma = () => document.querySelectorAll('[data-en]').forEach(b => b.oncl
 const MK_ORDER = { P: 0, D: 1, C: 2, A: 3 };
 function mkHead() {
   const e = S.exec, c = club(e.job.clubId), b = e.cl.budget;
-  return `<div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><b>${esc(c.name)}</b> · ${TIERS[c.tier].name}<br><span style="font-size:.85rem">${mkSessTxt(c.tier)}</span></div>
+  return `<div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><b>${esc(c.name)}</b> · ${lgName(c)}<br><span style="font-size:.85rem">${mkSessTxt(c.tier)}</span></div>
     <div style="text-align:right;font-size:.85rem">Budget trasferimenti <b>${eur(Math.round(b.tr))}</b><br>Monte ingaggi <b class="${wageBill() > b.wg ? 'bad-t' : ''}">${eur(wageBill())}</b> / ${eur(b.wg)}</div></div></div>`;
 }
 const mkStars = x => { const [lo, hi] = mkEst(x); return hi - lo < 1.2 ? starStr(stars(x.ovr)) : rangeStars(lo, hi); };
@@ -211,7 +211,7 @@ async function mkBidUI(id) {
   const me = club(mkMine()), pz = x.cl >= 0 && x.ct <= 1 && S.week >= 18 && S.week <= END_WEEK;
   if (x.cl === -1 || x.cl === mkMine()) { const er = x.cl === -1 ? mkStart(id, 'buy', {}) : mkStart(id, 'ren', {}); toast(er || 'Contatti avviati: trovi la richiesta del procuratore in Trattative'); if (!er) { VIEW = 'trattative'; } saveLocal(); render(); return; }
   const v = mkValue(x);
-  const r = await modal(`Offerta per ${esc(mkNm(x))}`, `<div class="kv"><span>Squadra</span><span>${esc(club(x.cl).name)} (${TIERS[club(x.cl).tier].name})</span><span>Valore stimato</span><span>${eur(v)}</span><span>Contratto</span><span>ancora ${x.ct} ${x.ct > 1 ? 'stagioni' : 'stagione'}</span>${x.cr ? `<span>Clausola rescissoria</span><span>${eur(x.cr)}</span>` : ''}<span>Budget</span><span>${eur(Math.round(S.exec.cl.budget.tr))}</span></div>
+  const r = await modal(`Offerta per ${esc(mkNm(x))}`, `<div class="kv"><span>Squadra</span><span>${esc(club(x.cl).name)} (${lgName(club(x.cl))})</span><span>Valore stimato</span><span>${eur(v)}</span><span>Contratto</span><span>ancora ${x.ct} ${x.ct > 1 ? 'stagioni' : 'stagione'}</span>${x.cr ? `<span>Clausola rescissoria</span><span>${eur(x.cr)}</span>` : ''}<span>Budget</span><span>${eur(Math.round(S.exec.cl.budget.tr))}</span></div>
     <label>Formula</label><select id="mF">${[['def', 'Acquisto a titolo definitivo'], ['pre', 'Prestito secco (fino a fine stagione)'], ['dr', 'Prestito con diritto di riscatto'], ['ob', 'Prestito con obbligo di riscatto']].concat(pz ? [['pz', 'Precontratto a parametro zero (arriva a giugno)']] : []).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select>
     <label>Cifra alla società adesso (€) — per i prestiti è il costo del prestito</label><input id="mFee" type="number" min="0" step="500" value="${Math.round(v * 0.85 / 500) * 500}">
     <label>Riscatto a fine prestito (€)</label><input id="mRisc" type="number" min="0" step="500" value="${Math.round(v / 500) * 500}">
@@ -387,7 +387,7 @@ function presSaleCard() {
   if (!l.length) return '';
   return `<div class="card"><h3>Società in vendita</h3><p class="mute" style="font-size:.85rem;margin-top:0">Il tuo patrimonio: <b>${eur(Math.round(p.money))}</b>. Il prezzo è quello delle quote; i debiti (o i soldi in cassa) passano a te. L'elenco cambia ogni tre mesi.</p>
    <table class="stack"><tr><th></th><th>Società</th><th>Categoria</th><th>Prezzo</th><th>Debiti</th><th>Bacino</th><th></th></tr>
-   ${l.map(o => { const c = club(o.id); return `<tr><td>${crest(c)}</td><td><a class="lnk" data-lc="${c.id}">${esc(c.name)}</a>${o.idol ? ' <span class="pill gold">qui eri un idolo</span>' : ''}<br><span class="mute" style="font-size:.78rem">${esc(c.city)}</span></td><td>${TIERS[c.tier].name}</td>
+   ${l.map(o => { const c = club(o.id); return `<tr><td>${crest(c)}</td><td><a class="lnk" data-lc="${c.id}">${esc(c.name)}</a>${o.idol ? ' <span class="pill gold">qui eri un idolo</span>' : ''}<br><span class="mute" style="font-size:.78rem">${esc(c.city)}</span></td><td>${lgName(c)}</td>
      <td>${eur(o.price)}</td><td>${o.debt > 0 ? '<span class="bad-t">' + eur(o.debt) + '</span>' : 'in cassa ' + eur(-o.debt)}</td><td>${starStr(clamp(clubSize(c) * 2.5, 0.5, 5))}</td>
      <td class="n"><button class="pri" data-buy="${o.id}" ${p.money >= o.price ? '' : 'disabled'}>${p.money >= o.price ? 'Compra' : 'Troppo cara'}</button></td></tr>`; }).join('')}</table></div>`;
 }
@@ -403,7 +403,7 @@ function presHome() {
   const e = S.exec, p = P_(), c = club(presCid()), z = presCoach(), pos = posNow();
   const avg = p.att.length ? Math.round(p.att.reduce((a, b) => a + b, 0) / p.att.length) : 0;
   return `<div class="grid">
-   <div class="card hl"><div class="row">${crest(c, true)}<div><h2 style="margin:0">${esc(c.name)}</h2><span class="mute">Presidente ${esc(S.player.nome)} ${esc(S.player.cognome)} · dal ${seasonLabel(p.since)} · ${TIERS[c.tier].name}</span></div></div>
+   <div class="card hl"><div class="row">${crest(c, true)}<div><h2 style="margin:0">${esc(c.name)}</h2><span class="mute">Presidente ${esc(S.player.nome)} ${esc(S.player.cognome)} · dal ${seasonLabel(p.since)} · ${lgName(c)}</span></div></div>
     <div class="kv" style="margin-top:12px"><span>Classifica</span><span>${pos}° in ${esc(compOfClub(c.id).name)} (obiettivo: ${OBJ_L[p.obj].toLowerCase()}, ${presExpPos()}° o meglio)</span>
      <span>Cassa</span><span class="${p.cash < 0 ? 'bad-t' : ''}">${fmtK(p.cash)}${p.loan ? ' · prestito ' + eur(p.loan) : ''}</span><span>Risultato della stagione</span><span>${fmtK(Object.values(p.led).reduce((a, b) => a + b, 0))}</span>
      <span>Il tuo patrimonio</span><span>${eur(Math.round(S.player.money))}</span>
@@ -431,7 +431,7 @@ XVIEWS.bilancio = () => {
     <div class="row" style="margin-top:12px;flex-wrap:wrap;gap:6px"><button id="pRecap">Versa soldi tuoi in società…</button>${p.loan ? '<button id="pRepay">Restituisci il prestito…</button>' : ''}</div>
     <p class="mute" style="font-size:.8rem">Il DS compra e firma da solo, ma solo dentro il budget e il tetto ingaggi. Un obiettivo alto alza le attese dei tifosi: se i risultati non arrivano, l'umore cala. Prezzi alti incassano di più a partita ma portano meno gente.</p></div>
    <div class="card" style="grid-column:1/-1"><h3>Stagioni precedenti</h3>${p.hist.length ? `<table class="stack"><tr><th>Stagione</th><th>Categoria</th><th class="n">Pos.</th><th class="n">Spettatori</th><th class="n">Umore</th><th class="n">Risultato</th><th class="n">Cassa a fine anno</th></tr>
-    ${p.hist.map(h => `<tr><td>${h.s}</td><td>${TIERS[h.tier].name}</td><td class="n">${h.pos}°</td><td class="n">${h.att}</td><td class="n">${h.fans}</td><td class="n ${h.tot >= 0 ? 'ok-t' : 'bad-t'}">${fmtK(h.tot)}</td><td class="n">${fmtK(h.cash)}</td></tr>`).join('')}</table>` : '<p class="mute">Nessuna stagione chiusa da presidente.</p>'}</div></div>`;
+    ${p.hist.map(h => `<tr><td>${h.s}</td><td>${lgName(h)}</td><td class="n">${h.pos}°</td><td class="n">${h.att}</td><td class="n">${h.fans}</td><td class="n ${h.tot >= 0 ? 'ok-t' : 'bad-t'}">${fmtK(h.tot)}</td><td class="n">${fmtK(h.cash)}</td></tr>`).join('')}</table>` : '<p class="mute">Nessuna stagione chiusa da presidente.</p>'}</div></div>`;
 };
 XBIND.bilancio = () => {
   const on = (id, k) => { if ($('#' + id)) $('#' + id).onchange = ev => { presSet(k, ev.target.value); saveLocal(); render(); }; };

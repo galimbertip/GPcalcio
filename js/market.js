@@ -155,7 +155,7 @@ function mkScoutWeek() {
     const nm = k => ATTRS.find(a => a[0] === k)[1].toLowerCase();
     const me = club(mkMine()), est = mkEst(x), pot = mkEstPot(x), my = rosterOf(me.id).filter(y => y.ruolo === x.ruolo).sort((a, b) => b.ovr - a.ovr);
     const tit = my[XI_N[x.ruolo] - 1], verdict = !tit || est[2] > tit.ovr + 1.5 ? 'Da prendere: sarebbe titolare da noi.' : est[2] > (my[XI_N[x.ruolo] * 2 - 1] || tit).ovr ? 'Utile come alternativa, alza il livello della rosa.' : pot[1] > me.str + 4 && plEta(x) < 22 ? 'Oggi non basta, ma ha margini: da seguire o prendere in prestito.' : 'Non è all\'altezza della nostra rosa.';
-    const rep = `${mkNm(x)}, ${plEta(x)} anni, ${mkR(x)}${x.cl >= 0 ? ' del ' + club(x.cl).name + ' (' + TIERS[club(x.cl).tier].name + ', ' + RANK_T[plRank(x)] + ')' : ', svincolato'}.\n` +
+    const rep = `${mkNm(x)}, ${plEta(x)} anni, ${mkR(x)}${x.cl >= 0 ? ' del ' + club(x.cl).name + ' (' + lgName(club(x.cl)) + ', ' + RANK_T[plRank(x)] + ')' : ', svincolato'}.\n` +
       `Livello oggi: ${starStr(stars(est[0]))} – ${starStr(stars(est[1]))}. Potenziale: ${starStr(stars(pot[0]))} – ${starStr(stars(Math.min(99, pot[1])))}.\n` +
       `Punti forti: ${ks.slice(0, 3).map(nm).join(', ')}. Punti deboli: ${ks.slice(-2).map(nm).join(', ')}.\n` +
       (x.cl >= 0 ? `Contratto: ancora ${x.ct} ${x.ct > 1 ? 'stagioni' : 'stagione'}, circa ${eur(plWage(x))} l'anno. Valore stimato: ${eur(mkValue(x))}.${x.cr ? ' Ha una clausola rescissoria di ' + eur(x.cr) + '.' : ''}\n` : `Chiede circa ${eur(Math.round(salaryFor(me.tier, x.ovr) / 100) * 100)} l'anno.\n`) +
@@ -358,7 +358,7 @@ function mkSellWeek() {
     const ch = s === 'v' ? 0.3 : s === 'p' ? 0.35 : good ? 0.03 : 0.008;
     if (R() > ch) continue;
     const loan = s === 'p' || (!s && plEta(x) < 23 && rk !== 'tit' && R() < 0.5);
-    const pool = S.clubs.filter(b => b.id !== mine && Math.abs(b.tier - me.tier) <= 2 && (loan ? b.str <= x.ovr + 1.5 && b.str >= x.ovr - 6 : b.str >= x.ovr - 5 && b.str <= x.ovr + 3) && rosterOf(b.id).length < 28);
+    const pool = itc().filter(b => b.id !== mine && Math.abs(b.tier - me.tier) <= 2 && (loan ? b.str <= x.ovr + 1.5 && b.str >= x.ovr - 6 : b.str >= x.ovr - 5 && b.str <= x.ovr + 3) && rosterOf(b.id).length < 28);
     if (!pool.length) continue;
     const b = pick(pool), V = mkValue(x, Math.min(b.tier, me.tier)) * (rk === 'tit' ? 1.15 : 1);
     const f = loan ? (R() < 0.45 ? 'pre' : R() < 0.6 ? 'dr' : 'ob') : 'def';
@@ -367,7 +367,7 @@ function mkSellWeek() {
       buyer: b.id, seller: mine, st: 'club', rnd: 0, prnd: 0, pat: 2, k: s === 'v' ? rnd(0.9, 1.12) : rnd(1.0, 1.25), turn: 'me', due: mkNow(), log: [], max: 0 };
     n.max = Math.round((f === 'def' ? V : Math.max(n.fee, V * 0.12)) * n.k / 500) * 500;
     m.neg.push(n);
-    mkPost(n, (loan ? 'Richiesta di prestito per ' : 'Offerta per ') + mkNm(x), `${b.name} (${TIERS[b.tier].name}) propone: ${mkTermsTxt(n)}.` + (s ? '' : ' Il giocatore non era sul mercato.'), true);
+    mkPost(n, (loan ? 'Richiesta di prestito per ' : 'Offerta per ') + mkNm(x), `${b.name} (${lgName(b)}) propone: ${mkTermsTxt(n)}.` + (s ? '' : ' Il giocatore non era sul mercato.'), true);
   }
 }
 function mkSellResp(n, x) {        // la società che compra risponde alla tua richiesta
@@ -381,7 +381,7 @@ function mkSellAccept(n, x) {
   const mine = mkMine(), me = club(mine), b = club(n.buyer), loan = n.f !== 'def';
   // il giocatore deve essere d'accordo
   const down = b.tier - me.tier, rk = plRank(x);
-  if (!loan && down >= 2 && plEta(x) < 30 && rk !== 'esu' && R() < 0.6) { n.st = 'ko'; n.end = mkNow(); mkPost(n, mkNm(x) + ' rifiuta il trasferimento', `Accordo tra le società, ma ${mkNm(x)} non vuole scendere in ${TIERS[b.tier].name}.`, false); return 'Il giocatore rifiuta'; }
+  if (!loan && down >= 2 && plEta(x) < 30 && rk !== 'esu' && R() < 0.6) { n.st = 'ko'; n.end = mkNow(); mkPost(n, mkNm(x) + ' rifiuta il trasferimento', `Accordo tra le società, ma ${mkNm(x)} non vuole scendere in ${lgName(b)}.`, false); return 'Il giocatore rifiuta'; }
   const bud = mkBudget(), ct = x.ct; let txt = '';
   bud.tr += n.fee;
   if (!loan && x.so && x.so[0] !== n.buyer && x.so[0] >= 0) { const q = Math.round(n.fee * x.so[1] / 100); bud.tr -= q; txt = ` Al ${club(x.so[0]).name} va il ${x.so[1]}% (${eur(q)}) per la clausola sulla rivendita.`; }
@@ -523,11 +523,11 @@ function pTransferOffer(x, years, sal) {
   if (!ok) {
     if (mkNow() - (MK().rejW || -99) < 6) return;          // non più di un avviso ogni sei settimane
     MK().rejW = mkNow();
-    addMsg('Direttore sportivo — ' + c.name, 'Offerta respinta per te', `${x.name} (${TIERS[x.tier].name}) ha offerto ${eur(fee)} per il tuo cartellino, ma la società ha detto no.` + (p.req ? '' : ' Se vuoi andartene puoi chiedere la cessione (Giocatore → Mercato).'));
+    addMsg('Direttore sportivo — ' + c.name, 'Offerta respinta per te', `${x.name} (${lgName(x)}) ha offerto ${eur(fee)} per il tuo cartellino, ma la società ha detto no.` + (p.req ? '' : ' Se vuoi andartene puoi chiedere la cessione (Giocatore → Mercato).'));
     return;
   }
   addMsg('Direttore sportivo — ' + x.name, 'Accordo con la tua società: ' + x.name,
-    `${x.name} (${TIERS[x.tier].name}) e ${c.name} hanno trovato l'accordo per il tuo cartellino (${eur(fee)}). Ora tocca a te: ti offrono ${years} ${years > 1 ? 'anni' : 'anno'} a ${eur(sal)} a stagione. Puoi accettare, trattare o rifiutare.`,
+    `${x.name} (${lgName(x)}) e ${c.name} hanno trovato l'accordo per il tuo cartellino (${eur(fee)}). Ora tocca a te: ti offrono ${years} ${years > 1 ? 'anni' : 'anno'} a ${eur(sal)} a stagione. Puoi accettare, trattare o rifiutare.`,
     { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'senior', years, salary: sal, fee, from: c.id, k: rnd(0.95, 1.1) }, exp: S.week + 3 });
 }
 // offerte da calciatore: gestite qui quando c'è l'anagrafe (ritorna true se l'offerta è stata trattata)
@@ -537,7 +537,7 @@ function pOfferRoute(x, years, sal) {
   if (p.pre) return true;                                    // hai già firmato un precontratto
   if (pTied()) { if (!mkSess(x.tier).open) return true; pTransferOffer(x, years, sal); return true; }
   if (S.week >= 18 && S.week <= END_WEEK && p.contract.years === 1) {   // contratto in scadenza: precontratto a parametro zero
-    addMsg('Direttore sportivo — ' + x.name, 'Precontratto: ' + x.name, `Il tuo contratto scade a giugno: ${x.name} (${TIERS[x.tier].name}) ti offre ${years} ${years > 1 ? 'anni' : 'anno'} a ${eur(sal)} a stagione, a parametro zero dalla prossima stagione.`,
+    addMsg('Direttore sportivo — ' + x.name, 'Precontratto: ' + x.name, `Il tuo contratto scade a giugno: ${x.name} (${lgName(x)}) ti offre ${years} ${years > 1 ? 'anni' : 'anno'} a ${eur(sal)} a stagione, a parametro zero dalla prossima stagione.`,
       { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'senior', years, salary: sal, pz: 1, k: rnd(0.95, 1.1) }, exp: S.week + 3 });
     return true;
   }
@@ -552,10 +552,10 @@ function pLoanWeek() {
   const want = p.req === 'pres' || up ? 0.35 : young && ratio < 0.35 ? 0.08 : 0;
   if (R() > want * (1 + agentQ() / 30)) return;
   // in categoria superiore (per mettersi in vetrina) o più in basso (per giocare)
-  const o = ovr(), pool = S.clubs.filter(x => x.id !== c.id && (up ? x.tier < c.tier && x.tier >= c.tier - 1 && x.str <= o + 5 && x.str >= o - 2 : x.tier >= c.tier && x.tier <= c.tier + 2 && x.str <= o + 1 && x.str >= o - 5) && mkSess(x.tier).open);
+  const o = ovr(), pool = itc().filter(x => x.id !== c.id && (up ? x.tier < c.tier && x.tier >= c.tier - 1 && x.str <= o + 5 && x.str >= o - 2 : x.tier >= c.tier && x.tier <= c.tier + 2 && x.str <= o + 1 && x.str >= o - 5) && mkSess(x.tier).open);
   if (!pool.length) return;
   const x = pick(pool), dr = R() < 0.35;
-  addMsg('Direttore sportivo — ' + c.name, 'Prestito al ' + x.name, `${x.name} (${TIERS[x.tier].name}) ti chiede in prestito fino a fine stagione${dr ? ', con diritto di riscatto' : ''}: ${up ? 'è una categoria sopra la tua, la vetrina che cercavi' : 'lì giocheresti con continuità'}. Lo stipendio resta quello del tuo contratto. La società è d'accordo, decidi tu.`,
+  addMsg('Direttore sportivo — ' + c.name, 'Prestito al ' + x.name, `${x.name} (${lgName(x)}) ti chiede in prestito fino a fine stagione${dr ? ', con diritto di riscatto' : ''}: ${up ? 'è una categoria sopra la tua, la vetrina che cercavi' : 'lì giocheresti con continuità'}. Lo stipendio resta quello del tuo contratto. La società è d'accordo, decidi tu.`,
     { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'senior', loan: 1, up: up ? 1 : 0, dr: dr ? 1 : 0, years: p.contract.years, salary: p.contract.salary }, exp: S.week + 2 });
 }
 // a nuova stagione: rientro dal prestito o riscatto

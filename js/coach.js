@@ -143,7 +143,7 @@ function refreshVacancies(n) {
   while (n > 0 && tries++ < 400) {
     const near = R() < 0.55;
     let c = pick(S.clubs);
-    if (near) { const l = S.clubs.filter(x => cityDist(x, p) < 14); if (l.length) c = pick(l); }
+    if (near) { const l = itc().filter(x => cityDist(x, p) < 14); if (l.length) c = pick(l); }
     const team = pick(teams), role = pick(['capo', 'capo', 'vice', 'collab']);
     const pr = prestige(c.id, team, role);
     if (pr > co.rep + 14 + (near ? 0 : -6)) continue;            // fuori portata
@@ -212,7 +212,7 @@ function startJob(cid, team, role, years, salary) {
   co.vac = co.vac.filter(v => vacKey(v) !== vacKey(co.job));
   coachResetSS(); S.myRes = [];
   setupTeam();
-  addMsg('Segreteria — ' + c.name, 'Benvenuto, mister', `Da oggi sei ${RUOLI_T[role].toLowerCase()} della ${teamLabel(cid, team)} di ${c.name} (${TIERS[c.tier].name}).` +
+  addMsg('Segreteria — ' + c.name, 'Benvenuto, mister', `Da oggi sei ${RUOLI_T[role].toLowerCase()} della ${teamLabel(cid, team)} di ${c.name} (${lgName(c)}).` +
     (role !== 'capo' ? ` Lavorerai con il mister ${co.job.npc}.` : ` Obiettivo della società: ${co.board.label}.`));
 }
 function resignJob() {
@@ -757,7 +757,7 @@ function staffSeasonEnd() {
   const co = C_(), j = co.job; if (!j || j.role === 'capo') return;
   staffInit();
   if (co.mfid >= 72 && R() < 0.4) {
-    const cur = club(j.clubId), l = S.clubs.filter(z => z.tier < cur.tier && z.tier >= Math.max(0, cur.tier - 2) && z.id !== cur.id);
+    const cur = club(j.clubId), l = itc().filter(z => z.tier < cur.tier && z.tier >= Math.max(0, cur.tier - 2) && z.id !== cur.id);
     const z = l.length ? pick(l) : null;
     if (z) jobOffer(z.id, 'S', j.role === 'collab' && R() < 0.5 ? 'vice' : j.role, `Il mister ${j.npc} ha firmato con il ${z.name} e vuole portarti con sé nel suo staff.`);
   } else if (co.sfid >= 70 && j.role === 'vice' && qualified(j.clubId, j.team, 'capo') && R() < 0.35)
@@ -780,6 +780,6 @@ function backToCoach() {
 // da dirigente, ogni tanto qualcuno ti rivuole in panchina
 function coachReturnOffer() {
   const co = S.coach; if (!co || !co.lic || !hasLic('C') || R() > 0.012) return;
-  const l = S.clubs.filter(c => qualified(c.id, 'S', 'capo') && Math.abs([85, 68, 52, 40, 30, 21, 14, 9, 5][c.tier] - (co.rep + (S.exec ? S.exec.rep : 0) / 2)) < 14);
+  const l = itc().filter(c => qualified(c.id, 'S', 'capo') && Math.abs([85, 68, 52, 40, 30, 21, 14, 9, 5][c.tier] - (co.rep + (S.exec ? S.exec.rep : 0) / 2)) < 14);
   if (l.length) jobOffer(pick(l).id, 'S', 'capo', 'Ci serve un allenatore e abbiamo pensato a te: lasceresti la scrivania per tornare in panchina?');
 }
