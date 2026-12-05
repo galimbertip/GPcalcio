@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.15.3', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.16.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -675,7 +675,7 @@ function rosterLato(x) { if (!x.lato) x.lato = x.ruolo === 'P' ? 'c' : pick(x.ru
 function assignPositions(starters, f) {
   const rows = lineSlots(f); if (!rows) return;
   const slots = []; rows.forEach((row, ri) => row.c.forEach((code, ci) => slots.push({ code, r: row.r, ri, ci, n: row.c.length, x: null })));
-  // V.0.15.3: conta il lato ma soprattutto quanto il giocatore sa giocare in quella casella (posizione naturale prima di tutto)
+  // V.0.16.0: conta il lato ma soprattutto quanto il giocatore sa giocare in quella casella (posizione naturale prima di tutto)
   const fitOf = (x, s) => typeof posFit === 'function' ? (x.me ? (myPosMap()[SLOT_G[s.code]] || 1) : posFit(x, s.code)) : 10;
   const dist = (x, s) => Math.abs(SIDE_I[x.lato || 'c'] - SIDE_I[POSTI[s.code].s]) * 0.6 + (20 - fitOf(x, s)) / 4;
   const put = (x, list) => { let best = null; list.forEach(s => { if (!s.x && (!best || dist(x, s) < dist(x, best))) best = s; }); if (best) { best.x = x; x.pos = best.code; x.ri = best.ri; x.ci = best.ci; x.rn = best.n; } };
@@ -1380,12 +1380,14 @@ function advanceWeek() {
   S.week++;
   if (S.week > SEASON_WEEKS) newSeason();
   const pm = planPlayerMatch();
+  if (typeof flowMarkA === 'function') flowMarkA();
   for (const c of S.comps) simRound(c, S.week, pm);
   if (S.youth) simRound(S.youth, S.week, pm);
   if (S.torneo) simRound(S.torneo, S.week, pm);
   if (typeof cupWeek === 'function') cupWeek();             // coppe nazionali ed europee
   let rec = null;
   if (pm && pm.result) { rec = processPlayerMatch(pm); pm.rec = rec; if (typeof lmBuild === 'function') lmBuild(pm, rec); if (typeof scoutMeWeek === 'function') scoutMeWeek(); }
+  if (typeof flowMarkB === 'function') flowMarkB();
   weekly(pm);
   calendarEvents();
   return rec;

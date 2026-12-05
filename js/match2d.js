@@ -159,6 +159,7 @@ function lmPush(LM) {
   if (S.lmKey !== key) { S.lmKey = key; S.weekMatches = []; S.lmSel = 0; }
   if (S.lastMatch && S.weekMatches[S.lmSel] && S.lastMatch.week === S.week) S.weekMatches[S.lmSel] = S.lastMatch;
   S.weekMatches.push(LM); S.lmSel = S.weekMatches.length - 1; S.lastMatch = LM;
+  if (typeof lmArchive === 'function') lmArchive(LM);
 }
 function lmSelect(i) {
   if (!S.weekMatches || !S.weekMatches[i]) return;
@@ -290,7 +291,8 @@ function matchView() {
    <div class="card lm-main">
     <div class="lm-score"><span>${crest(ch)} <b>${esc(ch.name)}</b></span><span class="lm-res" id="lmRes">0 - 0</span><span><b>${esc(ca.name)}</b> ${crest(ca)}</span></div>
     <div class="mute" style="text-align:center;font-size:.85rem">${esc(LM.comp)} · <span id="lmMin">0'</span></div>
-    <canvas id="lmCv" width="1050" height="680" style="width:100%;border-radius:8px;margin-top:8px;background:#2e7d32"></canvas>
+    ${lmPreKick(LM) ? `<div class="lm-kick"><div><b>${esc(ch.name)} – ${esc(ca.name)}</b><br><span class="mute">${esc(LM.comp)}</span></div><button class="pri" id="lmKick">⚽ Via!</button></div>` : ''}
+    <canvas id="lmCv" width="1050" height="680" style="display:block;width:min(100%, calc(58vh * 1.544));margin:8px auto 0;border-radius:8px;background:#2e7d32"></canvas>
     <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">
       <button class="pri" id="lmPlay" title="In pausa puoi fare cambi e dare indicazioni">${LMV.play ? '⏸ Pausa' : '▶ Gioca'}</button>
       <select id="lmSpd" style="width:auto">${[['hl', 'Azioni salienti'], ['3', 'Lenta (quasi reale)'], ['12', 'Normale'], ['60', 'Veloce (1 minuto al secondo)'], ['600', 'Velocissima']].map(([k, n]) => `<option value="${k}" ${LMV.speed === k ? 'selected' : ''}>${n}</option>`).join('')}</select>
@@ -314,6 +316,7 @@ function matchView() {
        : LM.coach && LM.post ? '<p class="mute">Playoff e playout si giocano tutti insieme a fine stagione: qui li rivedi.</p>' : ''}
    </div></div>`;
 }
+function lmPreKick(LM) { const f = typeof flowCur === 'function' && flowCur(); return !!(f && f.match && !f.kick && !f.done && LM.week === S.week && LM.season === S.season); }
 function lmKey(LM) { return LM.season + ':' + LM.week + ':' + LM.M.seed + ':' + LM.M.ev.length + ':' + LM.subs.length + ':' + LM.ment + ':' + LM.press + ':' + LM.ritmo + ':' + LM.talk + ':' + LM.comp; }
 function bindMatch() {
   document.querySelectorAll('[data-lms]').forEach(b => b.onclick = () => { lmSelect(+b.dataset.lms); render(); });
@@ -327,7 +330,9 @@ function bindMatch() {
   $('#lmSpd').onchange = e => { LMV.speed = e.target.value; };
   $('#lmRestart').onclick = () => { LMV.ht = 0; LMV.t = 0; LMV.play = true; $('#lmPlay').textContent = '⏸ Pausa'; };
   $('#lmExit').onclick = () => lmExit();
-  $('#lmEnd').onclick = () => { LMV.t = LM.M.len * 60; LM.seen = LMV.t; };
+  if ($('#lmKick')) $('#lmKick').onclick = () => { S.flow.kick = true; LMV.play = true; LMV.t = 0; render(); };
+  if (lmPreKick(LM)) LMV.play = false;
+  $('#lmEnd').onclick = () => { LMV.t = LM.M.len * 60; LM.seen = LMV.t; if (typeof flowMatchDone === 'function' && LM.week === S.week) flowMatchDone(); };
   if ($('#lmMent')) $('#lmMent').onchange = e => { lmCoachChange(LM, { ment: e.target.value }); render(); };
   if ($('#lmPress')) $('#lmPress').onchange = e => { lmCoachChange(LM, { press: e.target.value }); render(); };
   if ($('#lmRitmo')) $('#lmRitmo').onchange = e => { lmCoachChange(LM, { ritmo: e.target.value }); render(); };
@@ -368,7 +373,7 @@ function bindMatch() {
     const k = Math.min(LM.M.len - 1, Math.floor(LMV.t / 60));
     if (k !== LMV.lastK || LMV.t >= END) {
       const was = LMV.lastK; LMV.lastK = k; lmPanel(LM, LMV.t >= END ? LM.M.len : k, LMV.t >= END);
-      if (LMV.t >= END && was !== -2) { LMV.lastK = -2; if ($('#lmSub')) render(); }   // a fine partita si chiude la panchina
+      if (LMV.t >= END && was !== -2) { LMV.lastK = -2; const f = typeof flowCur === 'function' && flowCur(); if (f && !f.done && LM.week === S.week) { flowMatchDone(); requestAnimationFrame(() => render()); return; } if ($('#lmSub')) render(); }   // a fine partita si chiude la panchina
     }
     LMV.raf = requestAnimationFrame(step);
   };
@@ -476,6 +481,7 @@ function lmCoachChange(LM, o) {
   lmNames(LM, k);
   lmCoachGoals(LM, 1, k);
   lmCommit(LM, old);
+  if (typeof lmArchive === 'function') lmArchive(LM);
 }
 // aggiorna classifica (o coppa), statistiche e morale se il risultato è cambiato
 function lmCommit(LM, old) {

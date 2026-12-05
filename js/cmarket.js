@@ -18,8 +18,9 @@ function cmState() {
   if (s.open && m.win !== wk) {
     // nuova sessione: la società fissa il budget (più alto se si fida di te e se il club è grande)
     const conf = co.board ? co.board.conf : 55, big = clamp(1 + (c.str - TIERS[c.tier].base) / 10, 0.5, 2.5), win = s.open.k === 'inv' ? 0.45 : 1;
-    const left = Math.max(0, m.budget - m.spent) * 0.4;
-    m.budget = Math.round((CM_BUDGET[c.tier] * big * (0.6 + conf / 100) * win + left) / 500) * 500; m.spent = 0;
+    const left = Math.max(0, m.budget - m.spent);   // quello che resta (anche gli incassi delle cessioni) rimane a disposizione
+    m.base = Math.round(CM_BUDGET[c.tier] * big * (0.6 + conf / 100) * win / 500) * 500; m.carry = Math.round(left / 500) * 500; m.inc = 0;
+    m.budget = m.base + m.carry; m.spent = 0;
     if (s.open.k === 'est' || !m.wage) { m.wage = Math.round(salaryFor(c.tier, TIERS[c.tier].base) * 2.2 * big * (0.7 + conf / 160) / 100) * 100; m.wused = 0; }
     m.win = wk; m.pw = -99;
     addMsg('DS — ' + c.name, s.open.n + ': il budget', `Mister, per la ${s.open.n.toLowerCase()} la società ci mette a disposizione ${eur(m.budget)} per i cartellini e ${eur(m.wage - m.wused)} di ingaggi annui in più. Dimmi chi ti serve: tratto io. (Pagina Mercato.)`);
@@ -142,7 +143,7 @@ function cmSell(d, yes) {
   t.roster = t.roster.filter(z => z !== x);
   if (t.xi) t.xi = t.xi.map(id => id === x.id ? null : id);
   if (cm) {
-    cm.budget += d.loan ? 0 : Math.round(d.fee * 0.5);
+    const q = Math.round((d.fee || 0) * CM_SHARE); cm.budget += q; cm.inc = (cm.inc || 0) + q;   // la quota dell'incasso che la società lascia al mercato
     cm.wused = Math.max(0, cm.wused - Math.round(salaryFor(club(co.job.clubId).tier, x.ovr) * (d.loan ? (d.ws != null ? d.ws : 100) / 100 : 1)));
     if (d.loan) { x.ln = { cl: d.bid, f: d.f || 'pre', ws: d.ws != null ? d.ws : 100, gm: !!d.gm, risc: d.risc || 0, p: 0, g: 0, v: [], o0: x.ovr }; cm.out.push(x); }
     else (cm.sold = cm.sold || []).push({ n: x.nome + ' ' + x.cognome, x: Object.assign({}, x), cl: d.bid, rb: d.rb || 0, rbv: d.rb || 0, so: d.so || 0, s: S.season, ovr: x.ovr, o0: x.ovr, eta: x.eta, pot: x.pot || x.ovr });
@@ -198,6 +199,7 @@ function cmWeek() {
     if (gone.length || r.lines.length) addMsg('DS — ' + c.name, 'Fine dei prestiti', (gone.length ? 'Tornano alle loro squadre: ' + gone.map(x => x.cognome).join(', ') + '.\n\n' : '') + (r.lines.length ? 'I nostri in prestito:\n' + r.lines.join('\n') : ''));
   }
 }
+const CM_SHARE = 0.7;   // quota delle cessioni che torna nel budget del mercato (il resto va nei conti della società)
 function cmView() {
   if (!cmOn()) return `<div class="card"><h2>Mercato</h2><p class="mute">Il mercato della prima squadra lo decide il direttore sportivo con il primo allenatore. Da ${S.coach.job ? 'questo incarico' : 'disoccupato'} puoi solo seguirlo dai giornali.</p></div>`;
   const co = S.coach, m = cmState(), c = club(co.job.clubId), left = cmLeft(m), ds = cmDS(c), F = SEL.cm || (SEL.cm = { r: '', a: 40, free: false, max: 0 });
@@ -214,11 +216,12 @@ function cmView() {
   return `<div class="grid">
    <div class="card hl"><h3>Mercato · ${esc(c.name)}</h3><p>${mkSessTxt(c.tier)}</p><div class="kv">
      <span>Direttore sportivo</span><span>${esc(ds)}</span>
-     <span>Budget cartellini</span><span><b>${eur(left.fee)}</b> <span class="mute">di ${eur(m.budget)}</span></span>
+     <span>Budget cartellini</span><span><b>${eur(left.fee)}</b> disponibili</span>
+     <span class="mute">come si arriva</span><span class="mute" style="font-size:.85rem">${m.base != null ? `dalla società ${eur(m.base)}${m.carry ? ' + avanzo delle sessioni prima ' + eur(m.carry) : ''}` : `budget ${eur(m.budget - (m.inc || 0))}`}${m.inc ? ' + <span class="ok-t">cessioni ' + eur(m.inc) + '</span>' : ''}${m.spent ? ' − <span class="bad-t">acquisti ' + eur(m.spent) + '</span>' : ''}</span>
      <span>Ingaggi in più</span><span><b>${eur(left.wage)}</b> l'anno <span class="mute">di ${eur(m.wage)}</span></span>
      <span>Osservatori</span><span>${(m.sc || []).length}/${cmScouts()} impegnati · <a class="lnk" onclick="VIEW='oss';render()">pagina Osservatori</a></span>
      <span>Richieste in corso</span><span>${m.req.length ? m.req.map(q => { const x = m.pool.find(z => z.id === q.id); return x ? esc(x.cognome) + (q.kind === 'prest' ? ' (prestito)' : '') : ''; }).join(', ') : 'nessuna'}</span></div>
-     <p class="mute" style="font-size:.85rem;margin:8px 0 0">Il livello è una stima: più sai leggere le partite, più è precisa. Quando vendi, metà dell'incasso torna nel budget. Le offerte per i tuoi giocatori arrivano in Posta a mercato aperto.</p></div>
+     <p class="mute" style="font-size:.85rem;margin:8px 0 0">Il livello è una stima: più sai leggere le partite, più è precisa. Quando vendi, il 70% dell'incasso torna nel budget (il resto va nei conti della società); quello che non spendi resta per la sessione dopo. Le offerte per i tuoi giocatori arrivano in Posta a mercato aperto.</p></div>
    <div class="card" style="grid-column:1/-1"><h3>Cerca giocatori</h3>
      <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px">
        <select id="cmR" style="width:auto"><option value="">tutte le posizioni</option>${['D', 'C', 'A'].map(r => `<option value="${r}" ${F.r === r ? 'selected' : ''}>${ROLES[r].name.toLowerCase()} (tutti)</option>`).join('')}${Object.keys(PG).map(k => `<option value="${k}" ${F.r === k ? 'selected' : ''}>${PG[k]}</option>`).join('')}</select>

@@ -270,11 +270,11 @@ function render() {
   if (S.mode === 'coach') return renderCoach();
   if (S.mode === 'exec') return renderExec();
   const p = S.player, c = myClub(), unread = S.msgs.filter(m => !m.read).length;
-  const d = curDate();
+  const d = flowDate();
   $('#top').innerHTML = `${logoHTML()}
     <div class="club">${crest(c)}<div><b>${esc(p.nome)} ${esc(p.cognome)}</b><br><span class="mute" style="font-size:.8rem">${c ? esc(c.name) + ' · ' + esc(myLabel()) : esc(myLabel())}</span></div></div>
     <div class="date">${fmtDate(d)}<br><small>Stagione ${seasonLabel(S.season)} · settimana ${S.week}</small></div>
-    <button id="cont" ${p.status === 'retired' ? 'disabled' : ''}>Continua ▶<span class="k">${nextLabel()}</span></button>`;
+    ${contHTML(p.status === 'retired')}`;
   $('#side').innerHTML = MENU.map(([k, n]) => `<button data-v="${k}" class="${VIEW === k ? 'on' : ''}">${n}${k === 'posta' && unread ? `<span class="badge">${unread}</span>` : ''}</button>`).join('');
   document.querySelectorAll('#side button').forEach(b => b.onclick = () => { VIEW = b.dataset.v; SEL = {}; render(); });
   $('#cont').onclick = cont;
@@ -296,24 +296,18 @@ function blockers() {
 // esci dalla partita in 2D senza far avanzare il calendario
 function lmExit() {
   const LM = S.lastMatch; if (LM) { LMV.t = LM.M.len * 60; LM.seen = LMV.t; LMV.ht = 0; }
+  if (typeof flowMatchDone === 'function') flowMatchDone();
   VIEW = 'home'; render();
 }
 function cont() {
-  const LM = S.lastMatch;
-  if (VIEW === 'partita' && LM && LM.week === S.week && LM.season === S.season && (LM.seen || 0) < LM.M.len * 60 - 1) { lmExit(); toast('Sei uscito dalla partita: risultato finale. Premi di nuovo Continua per andare avanti.'); return; }
-  const bl = blockers();
-  if (bl.length) { VIEW = 'posta'; SEL.msg = bl[0].id; render(); const d = bl.filter(m => m.state === 'open').length, r = bl.length - d;
-    toast(d ? `Prima devi decidere${d > 1 ? ' (' + d + ' decisioni)' : ''}${r ? ' e leggere ' + r + ' notizie' : ''}` : `Prima leggi ${r > 1 ? 'le ' + r + ' notizie importanti' : 'la notizia importante'}`); return; }
-  const evBefore = S.msgs.filter(m => m.type === 'event' && m.state === 'open').map(m => m.id);
+  if (flowCont()) return;          // prossima notizia, partita da guardare o decisione da prendere
+  flowBegin();
   const rec = advanceWeek();
-  saveLocal();
-  const live = typeof lmWatch === 'function' && lmWatch() && S.lastMatch && S.lastMatch.week === S.week && S.lastMatch.season === S.season;
-  if (live) { if (S.weekMatches && S.weekMatches.length) lmSelect(0); VIEW = 'partita'; LMV.t = 0; LMV.play = true; LMV.seenKey = ''; S.lastMatch.seen = 0; }
-  render();
-  if (live) { toast('⚽ Si gioca: ' + club(S.lastMatch.h).name + ' – ' + club(S.lastMatch.a).name); return; }
-  const evNew = S.mode !== 'coach' && S.mode !== 'exec' && S.msgs.find(m => m.type === 'event' && m.state === 'open' && !evBefore.includes(m.id));
-  if (evNew) setTimeout(() => toast('📨 ' + evNew.title + ' — decidi in Posta'), 1600);
-  if (rec && rec.coach) toast(`${rec.home ? 'vs' : '@'} ${rec.opp}: ${rec.gf}-${rec.ga}`);
+  flowSetup();
+  saveLocal(); render();
+  const f = flowCur();
+  if (f && f.match) toast('Settimana di partita: prima le notizie, poi la partita');
+  else if (rec && rec.coach) toast(`${rec.home ? 'vs' : '@'} ${rec.opp}: ${rec.gf}-${rec.ga}`);
   else if (rec) {
     if (rec.played) toast(`${rec.home ? 'vs' : '@'} ${rec.opp}: ${rec.gf}-${rec.ga} · voto ${rec.voto}${rec.g ? ' · ⚽×' + rec.g : ''}${rec.a ? ' · assist ' + rec.a : ''}`);
     else toast(`${rec.home ? 'vs' : '@'} ${rec.opp}: ${rec.gf}-${rec.ga} · ${rec.why}`);

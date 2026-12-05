@@ -256,11 +256,13 @@ function advanceExecWeek() {
   if (j && e.cl && e.cl.ds) updateClubStrength();
   let pm = null;
   if (j) { const comp = compOfClub(j.clubId); if (comp.weeks.includes(S.week)) pm = { compId: comp.id, clubId: j.clubId, boost: 0 }; }
+  if (typeof flowMarkA === 'function') flowMarkA();
   for (const c of S.comps) simRound(c, S.week, pm);
   if (typeof cupWeek === 'function') cupWeek();
   if (typeof amWeek === 'function') amWeek();
   let rec = null;
   if (pm && pm.result) { rec = execMatch(pm); if (typeof lmBuild === 'function') lmBuild(pm, null); if (j.role === 'pres' && typeof presMatch === 'function') { presMatch(pm.result); if (pm.result.spett) rec.why = pm.result.spett + ' spettatori'; } }
+  if (typeof flowMarkB === 'function') flowMarkB();
   execWeekly();
   execEvents();
   return rec;
@@ -380,6 +382,7 @@ function execNewSeason() {
     else e.board = execBoard();
   }
   refreshExecVac(10);
+  if (typeof calPublish === 'function') calPublish();
 }
 
 /* ---------- diploma di direttore sportivo ---------- */

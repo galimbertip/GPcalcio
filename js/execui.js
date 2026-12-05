@@ -8,7 +8,7 @@ function execMenu() {
   if (r === 'rsg' || r === 'dt') m.push(['vivaio', 'Vivaio']);
   if (r === 'oss') m.push(['osserva', 'Osservazione']);
   if (r === 'pres') { m.splice(m.findIndex(x => x[0] === 'diploma'), 1); m.push(['bilancio', 'Bilancio'], ['stadio', 'Stadio e tifosi'], ['pstaff', 'Allenatore e DS'], ['psquadra', 'Squadra']); }
-  return m.concat([['partita', 'Partita'], ['comp', 'Competizione'], ['mondo', 'Campionati'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']]);
+  return m.concat([['cal', 'Calendario'], ['partita', 'Partita'], ['comp', 'Competizione'], ['mondo', 'Campionati'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']]);
 }
 function renderExec() {
   const p = S.player, e = S.exec, j = e.job, c = j ? club(j.clubId) : null, unread = S.msgs.filter(m => !m.read).length;
@@ -16,8 +16,8 @@ function renderExec() {
   if (!menu.some(([k]) => k === VIEW)) VIEW = 'home';
   $('#top').innerHTML = `${logoHTML()}
     <div class="club">${crest(c)}<div><b>${esc(p.nome)} ${esc(p.cognome)}</b><br><span class="mute" style="font-size:.8rem">${j ? esc(EROLE[j.role]) + ' · ' + esc(c.name) : 'Dirigente senza incarico'}</span></div></div>
-    <div class="date">${fmtDate(curDate())}<br><small>Stagione ${seasonLabel(S.season)} · settimana ${S.week}${mkMine() != null && mkSess(club(mkMine()).tier).open ? ' · mercato aperto' : ''}</small></div>
-    <button id="cont">Continua ▶<span class="k">${nextLabel()}</span></button>`;
+    <div class="date">${fmtDate(flowDate())}<br><small>Stagione ${seasonLabel(S.season)} · settimana ${S.week}${mkMine() != null && mkSess(club(mkMine()).tier).open ? ' · mercato aperto' : ''}</small></div>
+    ${contHTML()}`;
   $('#side').innerHTML = menu.map(([k, n]) => `<button data-v="${k}" class="${VIEW === k ? 'on' : ''}">${n}${k === 'posta' && unread ? `<span class="badge">${unread}</span>` : ''}</button>`).join('');
   document.querySelectorAll('#side button').forEach(b => b.onclick = () => { VIEW = b.dataset.v; SEL = {}; render(); });
   $('#cont').onclick = cont;
@@ -347,6 +347,7 @@ XBIND.osserva = () => {
   document.querySelectorAll('[data-sca]').forEach(b => b.onclick = () => { reportAction(+b.dataset.sca, 'sca'); saveLocal(); render(); });
 };
 
+XVIEWS.cal = () => calView();
 XVIEWS.comp = () => {
   const j = S.exec.job; if (!j) return `<div class="card"><p class="mute">Senza incarico. Tutti i campionati sono in "Campionati".</p></div>`;
   return `<div class="grid">${tableCard(compOfClub(j.clubId), j.clubId)}${cupsBox(j.clubId)}<div class="card"><h3>Risultati</h3>${resTable(S.myRes.slice().reverse())}</div></div>`;

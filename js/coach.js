@@ -472,6 +472,7 @@ function licenceText(k) {
 }
 
 /* ---------- settimana dell'allenatore ---------- */
+const PRE_WEEK_C = 44;
 function advanceCoachWeek() {
   S.week++;
   if (S.week > SEASON_WEEKS) coachNewSeason();
@@ -481,13 +482,16 @@ function advanceCoachWeek() {
     const comp = jobComp();
     if (comp && comp.weeks.includes(S.week)) pm = { compId: comp.id, clubId: j.clubId, boost: (j.role === 'capo' ? coachTeamStr() - teamStr(comp, j.clubId) : staffBoost()) + (club(j.clubId).stadB || 0) * 0.3 };
   }
+  if (typeof flowMarkA === 'function') flowMarkA();
   for (const c of S.comps) simRound(c, S.week, pm);
   if (S.youth) simRound(S.youth, S.week, pm);
   if (typeof cupWeek === 'function') cupWeek();
   let rec = null;
   if (pm && pm.result) { rec = coachMatch(pm); if (j && j.role !== 'capo') staffAfterMatch(pm, rec); if (typeof lmBuild === 'function') lmBuild(pm, rec); }
+  if (typeof flowMarkB === 'function') flowMarkB();
   coachWeekly();
   coachEvents();
+  if (S.week === PRE_WEEK_C && typeof preSpawn === 'function') preSpawn();
   return rec;
 }
 function coachMatch(pm) {
@@ -598,8 +602,9 @@ function coachNewSeason() {
       const c = club(co.job.clubId);
       addMsg('GPverse', 'Contratto scaduto', `Il tuo contratto con ${c.name} è terminato. Cerca una nuova panchina in "Lavoro".`);
       co.job = null; co.team = null; co.board = null; S.youth = null;
-    } else carryTeam();
+    } else { carryTeam(); if (typeof preApply === 'function') preApply(); }
   }
+  if (typeof calPublish === 'function') calPublish();
   S.myRes = []; coachResetSS();
   refreshVacancies(10);
 }

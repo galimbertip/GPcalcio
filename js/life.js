@@ -216,12 +216,73 @@ EVENTS.push(
         ['Deciso: "Giochiamo per vincere"', () => sfx({ tmor: 4, boost: 0.2, _r: 'La squadra ha letto le tue parole: carica.' }), ''],
         ['Polemico con la Lega e gli arbitri', () => { if (R() < 0.3) { S.player.money = Math.max(0, S.player.money - 1500); cBoard(-3); return sfx({ tmor: 2, rep: 1, _r: 'Multa del giudice sportivo (1.500 €) e la società non gradisce.' }); } return sfx({ tmor: 3, rep: 1, _r: 'Fai quadrato attorno alla squadra.' }); }, ''],
         ['Scherzoso, per togliere pressione', () => sfx({ tmor: 3, intesa: 1, _r: 'Sala stampa divertita, squadra serena.' }), '']] },
-  { k: 'c_post', from: 'Ufficio stampa', when: () => false, t: (c, d) => d.win ? 'Conferenza stampa dopo la vittoria' : 'Conferenza stampa dopo la sconfitta',
-    b: (c, d) => d.win ? `Vittoria ${d.score}: i giornalisti ti chiedono se è la svolta.` : `Sconfitta ${d.score}: le domande sono tutte sulla tua panchina.`, def: 0,
-    o: [['Difendo i miei giocatori', (c, m) => sfx({ tmor: m.data.win ? 2 : 5, intesa: 2, _r: 'I giocatori apprezzano.' }), ''],
-        ['Critico la squadra in pubblico', (c, m) => { cBoard(m.data.win ? 0 : 2); return sfx({ tmor: -6, boost: 0.3, _r: 'Messaggio forte: qualcuno si offende, qualcuno si sveglia.' }); }, ''],
-        ['Mi prendo le responsabilità', (c, m) => { cBoard(m.data.win ? 1 : 3); return sfx({ tmor: 2, rep: 1, _r: 'Risposta da allenatore vero: la società apprezza.' }); }, ''],
-        ['Me la prendo con l\'arbitro', (c, m) => { if (R() < 0.35) { S.player.money = Math.max(0, S.player.money - 2000); return sfx({ tmor: 2, _r: 'Il giudice sportivo ti multa: 2.000 €.' }); } return sfx({ tmor: 3, _r: 'Alibi servito: la squadra ci si aggrappa.' }); }, '']] });
+  { k: 'c_post', from: (c, d) => 'Ufficio stampa' + (d.gio ? ' · domanda di ' + d.gio : ''), when: () => false,
+    t: (c, d) => (d.r === 'v' ? 'Conferenza stampa dopo la vittoria' : d.r === 'n' ? 'Conferenza stampa dopo il pareggio' : 'Conferenza stampa dopo la sconfitta') + (d.opp ? ' con ' + d.opp : ''),
+    b: (c, d) => d.q || `Partita finita ${d.score || ''}: le domande dei giornalisti.`, def: 0,
+    o: [0, 1, 2, 3].map(i => [(c, d) => (d.a || CPOST.sconf.a)[i][0], (c, m) => cPostFx(m.data, i), '']) });
+/* conferenza stampa dopo la partita: la domanda dipende da come è andata (vittoria larga o sofferta, impresa,
+   fine della crisi, pareggio, sconfitta pesante, crisi con voci di esonero) e le risposte hanno senso per quella domanda */
+const GIORN = ['la Gazzetta', 'il Corriere dello Sport', 'Tuttosport', 'la radio locale', 'la tv regionale', 'il quotidiano della città', 'un sito di tifosi', 'Sky'];
+const CPOST = {
+  svolta: { q: ['Dopo settimane difficili arriva la vittoria {s}. È la svolta?', 'Si respira, finalmente: {s} contro {o}. Cosa è cambiato?'], a: [
+    ['Un passo, non ancora la svolta: testa bassa e lavorare', { tmor: 2, intesa: 2, bd: 1, r: 'Messaggio equilibrato: la società apprezza la calma.' }],
+    ['Sì, da oggi si cambia marcia', { tmor: 5, bd: -1, r: 'La squadra si carica, ma ora tutti si aspettano continuità.' }],
+    ['Il merito è dei ragazzi: non hanno mai smesso di crederci', { tmor: 4, intesa: 3, r: 'Lo spogliatoio apprezza.' }],
+    ['Qualcuno ci aveva dato per morti: oggi ha avuto la risposta', { tmor: 4, rep: -1, bd: -1, r: 'Frase che fa titolo: la stampa non la prende bene.' }]] },
+  larga: { q: ['{s} a {o}: una vittoria larga. Siete i più forti?', 'Partita dominata, {s}. Dove può arrivare questa squadra?'], a: [
+    ['Restiamo umili: domenica si riparte da zero', { tmor: 1, intesa: 2, r: 'Nessun calo di tensione.' }],
+    ['Possiamo puntare in alto, non mi nascondo', { tmor: 5, bd: 2, rep: 1, exp: 1, r: 'Entusiasmo in città, ma ora l\'asticella si alza.' }],
+    ['Elogio chi ha giocato meno: oggi hanno dato tutto anche loro', { tmor: 3, intesa: 3, r: 'Le riserve si sentono parte del gruppo.' }],
+    ['Rispetto per {o}: oggi è girato tutto bene a noi', { rep: 1, tmor: 1, r: 'Signorilità apprezzata.' }]] },
+  impresa: { q: ['Battere {o}, sulla carta più forte: un\'impresa. Come ci siete riusciti?', 'Avete fatto lo sgambetto a {o}. Era preparata così?'], a: [
+    ['Abbiamo studiato bene la partita: è il lavoro della settimana', { rep: 2, bd: 1, r: 'Ti riconoscono la mano dell\'allenatore.' }],
+    ['È la vittoria dei tifosi: ci hanno spinto loro', { tmor: 3, bd: 2, r: 'La curva canta il tuo nome.' }],
+    ['Nessuna impresa: siamo forti anche noi', { tmor: 4, rep: 1, exp: 1, r: 'Squadra carica; le attese salgono.' }],
+    ['Un po\' di fortuna c\'è stata, inutile negarlo', { tmor: -1, rep: 1, r: 'Onestà apprezzata dai giornalisti, meno dai giocatori.' }]] },
+  corta: { q: ['Vittoria sofferta, {s}. È mancato qualcosa?', '{s} contro {o}, ma che fatica nel finale. Preoccupato?'], a: [
+    ['Contano i tre punti: queste partite si vincono così', { tmor: 2, r: 'Pragmatismo: la squadra è d\'accordo.' }],
+    ['Sì, nel finale ci siamo abbassati troppo: ci lavoreremo', { intesa: 3, tmor: -1, r: 'Autocritica costruttiva: in settimana si lavora su quello.' }],
+    ['Bravi i difensori e il portiere: oggi la partita l\'hanno vinta loro', { tmor: 3, r: 'La difesa ringrazia.' }],
+    ['Abbiamo sprecato troppo: potevamo chiuderla prima', { tmor: -2, boost: 0.15, r: 'Gli attaccanti incassano: in settimana più cattiveria sotto porta.' }]] },
+  pari: { q: ['{s} con {o}: punto guadagnato o occasione persa?', 'Un pareggio, {s}. Soddisfatto?'], a: [
+    ['Punto guadagnato: muove la classifica', { tmor: 2, r: 'Squadra serena.' }],
+    ['Occasione persa: dovevamo vincerla', { tmor: -2, boost: 0.15, r: 'Messaggio chiaro: si pretende di più.' }],
+    ['Bene la reazione, meno l\'approccio', { intesa: 2, r: 'Analisi giusta: si riparte dai primi minuti.' }],
+    ['L\'arbitro ci ha tolto qualcosa', { tmor: 2, ref: 1, r: '' }]] },
+  pesante: { q: ['{s}: una sconfitta pesante. Cosa è successo?', 'Travolti da {o}, {s}. Come si riparte?'], a: [
+    ['Mi prendo tutte le responsabilità: ho sbagliato io', { bd: 3, tmor: 2, rep: 1, r: 'La società apprezza; i giocatori ti sono grati.' }],
+    ['Così non si può: qualcuno non ha la testa giusta', { tmor: -6, boost: 0.3, bd: 1, r: 'Scossa forte: chi si offende, chi si sveglia.' }],
+    ['Da domani si lavora il doppio', { tmor: -1, forma: 2, intesa: 2, r: 'Settimana dura in arrivo.' }],
+    ['Merito di {o}: oggi erano più forti', { tmor: 1, rep: 1, bd: -1, r: 'Onesto, ma la società voleva più grinta.' }]] },
+  crisi: { q: ['Un\'altra sconfitta. Si parla già di esonero: si sente in discussione?', 'Il presidente era in tribuna, faccia scura. Teme per la panchina?'], a: [
+    ['Sono sereno: la società sa cosa stiamo costruendo', { bd: 1, tmor: 1, r: 'Calma ostentata.' }],
+    ['Ho fiducia totale nei ragazzi: ne usciamo insieme', { tmor: 5, intesa: 2, r: 'Lo spogliatoio si stringe attorno a te.' }],
+    ['Se il problema sono io, faccio un passo indietro', { bd: 4, tmor: -2, r: 'Il presidente ti rinnova la fiducia, per ora.' }],
+    ['Abbiamo troppi infortunati e una rosa corta', { bd: -3, tmor: 1, r: 'La società non gradisce le lamentele in pubblico.' }]] },
+  sconf: { q: ['Sconfitta {s} con {o}: cosa non ha funzionato?', '{s}: delusione. È mancata la cattiveria?'], a: [
+    ['Difendo i miei giocatori: hanno dato tutto', { tmor: 5, intesa: 2, r: 'I giocatori apprezzano.' }],
+    ['Critico la squadra: così non va', { tmor: -6, boost: 0.3, bd: 2, r: 'Messaggio forte: qualcuno si offende, qualcuno si sveglia.' }],
+    ['Mi prendo le responsabilità', { tmor: 2, rep: 1, bd: 3, r: 'Risposta da allenatore vero: la società apprezza.' }],
+    ['Me la prendo con l\'arbitro', { tmor: 3, ref: 1, r: '' }]] }
+};
+function cPostMake(lr) {
+  const co = C_(), r = lr.gf > lr.ga ? 'v' : lr.gf === lr.ga ? 'n' : 'p', mg = Math.abs(lr.gf - lr.ga);
+  const prev = S.myRes.filter(x => x.coach && x.season === S.season).slice(-4, -1), lostRun = prev.filter(x => x.gf < x.ga).length, winless = prev.length && prev.every(x => x.gf <= x.ga);
+  const oc = S.clubs.find(c => c.name === lr.opp), mine = club(co.job.clubId), stronger = oc && oc.str > mine.str + 3;
+  let tp = r === 'v' ? (winless && prev.length >= 2 ? 'svolta' : stronger ? 'impresa' : mg >= 3 ? 'larga' : mg === 1 ? 'corta' : pick(['corta', 'larga'])) : r === 'n' ? 'pari' : (lostRun >= 2 ? 'crisi' : mg >= 3 ? 'pesante' : 'sconf');
+  if (co.lastPost === tp && r === 'v' && tp !== 'svolta') tp = tp === 'corta' ? 'larga' : 'corta';   // non sempre la stessa domanda
+  co.lastPost = tp;
+  const T = CPOST[tp], sc = lr.gf + '-' + lr.ga, fill = x => x.replace(/\{s\}/g, sc).replace(/\{o\}/g, lr.opp);
+  return { r, tp, opp: lr.opp, gio: pick(GIORN), q: fill(pick(T.q)), a: T.a.map(([l, fx]) => [fill(l), fx]) };
+}
+function cPostFx(d, i) {
+  const o = (d.a || CPOST.sconf.a)[i]; if (!o) return '';
+  const f = Object.assign({}, o[1]);
+  if (f.bd) cBoard(f.bd);
+  if (f.exp && C_().board) C_().board.hype = (C_().board.hype || 0) + 1;
+  if (f.ref) { if (R() < 0.35) { S.player.money = Math.max(0, S.player.money - 2000); f.r = 'Il giudice sportivo ti multa: 2.000 €.'; } else f.r = 'Alibi servito: la squadra ci si aggrappa.'; }
+  return sfx({ tmor: f.tmor, intesa: f.intesa, forma: f.forma, boost: f.boost, rep: f.rep, _r: f.r });
+}
 const CINIZ = [
   { k: 'cena', n: 'Cena di squadra', d: 'Tutti insieme, staff compreso.', fx: { tmor: 6, intesa: 3 }, cost: 300 },
   { k: 'libero', n: 'Giornata libera', d: 'Un giorno di riposo in più: testa e gambe.', fx: { forma: 5, tmor: 3, intesa: -1 } },
@@ -254,7 +315,7 @@ function lifeCoachWeek() {
   if (S.msgs.some(m => m.type === 'event' && m.state === 'open' && /^c_/.test(m.ev || ''))) return;
   const ev = k => EVENTS.find(e => e.k === k), comp = jobComp();
   const lr = S.myRes[S.myRes.length - 1];
-  if (lr && lr.week === S.week && lr.coach && R() < 0.3) { spawnEvent(ev('c_post'), { win: lr.gf > lr.ga, score: lr.gf + '-' + lr.ga }); return; }
+  if (lr && lr.week === S.week && lr.coach && R() < 0.3) { spawnEvent(ev('c_post'), cPostMake(lr)); return; }
   if (comp && comp.weeks.includes(S.week + 1) && R() < 0.18) {
     const r = comp.rounds[comp.weeks.indexOf(S.week + 1)], m = r && r.find(x => x.includes(j.clubId));
     if (m) { const o = m[0] === j.clubId ? m[1] : m[0]; spawnEvent(ev('c_pre'), { opp: club(o).name, big: club(o).str > club(j.clubId).str + 3 }); }

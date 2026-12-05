@@ -177,7 +177,7 @@ function cmLoanEnd(m, c) {
   (m.out || []).forEach(x => {
     const l = x.ln || { p: 0, v: [], g: 0, f: 'pre', o0: x.ovr }, avg = l.v.length ? l.v.reduce((a, b) => a + b, 0) / l.v.length : null, gr = x.ovr - (l.o0 || x.ovr), b = club(l.cl);
     const st = `${x.cognome} (${b ? b.name : '?'}): ${l.p} presenze${l.g ? ', ' + l.g + ' gol' : ''}${avg ? ', media ' + avg.toFixed(2) : ''}${gr > 0.3 ? ', è cresciuto (+' + gr.toFixed(1) + ')' : ''}`;
-    if (l.f === 'ob' || (l.f === 'dr' && avg && avg >= 6.4 && R() < 0.6)) { m.budget += Math.round((l.risc || 0) * 0.5); m.log.unshift({ s: S.season, w: S.week, t: 'out', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: 'riscattato', c: b ? b.name : '', f: l.risc || 0 }); lines.push(st + ` → riscattato per ${eur(l.risc || 0)}.`); return; }
+    if (l.f === 'ob' || (l.f === 'dr' && avg && avg >= 6.4 && R() < 0.6)) { { const q = Math.round((l.risc || 0) * CM_SHARE); m.budget += q; m.inc = (m.inc || 0) + q; } m.log.unshift({ s: S.season, w: S.week, t: 'out', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: 'riscattato', c: b ? b.name : '', f: l.risc || 0 }); lines.push(st + ` → riscattato per ${eur(l.risc || 0)}.`); return; }
     delete x.ln; x.nuovo = 0; back.push(x); lines.push(st + ' → rientra.');
   });
   m.out = [];
@@ -191,8 +191,8 @@ function cmSoldWeek(m, c) {
     o.rbv = o.rb ? Math.round(o.rb * (1 + Math.max(0, o.ovr - o.o0) / 20) / 1000) * 1000 : 0;
     if (o.so && !o.resold && R() < (o.eta <= 24 ? 0.25 : 0.12)) {
       o.resold = 1; const fee = Math.round(playerValue(o.ovr, o.eta, c.tier) * rnd(0.8, 1.6) / 1000) * 1000, q = Math.round(fee * o.so / 100);
-      m.budget += Math.round(q * 0.5);
-      addMsg('DS — ' + c.name, 'Rivenduto ' + o.n + ': arriva la nostra percentuale', `${o.n}, che avevamo ceduto a ${club(o.cl).name}, è stato rivenduto per ${eur(fee)}. Il ${o.so}% è nostro: ${eur(q)} (metà torna nel tuo budget).`);
+      { const qq = Math.round(q * CM_SHARE); m.budget += qq; m.inc = (m.inc || 0) + qq; }
+      addMsg('DS — ' + c.name, 'Rivenduto ' + o.n + ': arriva la nostra percentuale', `${o.n}, che avevamo ceduto a ${club(o.cl).name}, è stato rivenduto per ${eur(fee)}. Il ${o.so}% è nostro: ${eur(q)} (il 70% torna nel tuo budget).`);
     }
   });
   m.sold = (m.sold || []).filter(o => S.season - o.s <= 4 && !(o.resold && !o.rb));

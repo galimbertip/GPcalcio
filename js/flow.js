@@ -1,0 +1,163 @@
+/* GP Calcio — la settimana a tappe (V.0.16.0)
+   Il mondo si simula ancora settimana per settimana, ma la settimana si vive giorno per giorno:
+   «Continua» diventa «Prossima notizia» finché ci sono notizie nuove, «Guarda la partita» il giorno della partita
+   (che comincia solo quando premi «Via!»), poi le notizie del dopo partita, e solo alla fine «Avanza».
+   Le notizie del dopo partita (risultati, interviste, giudice sportivo, coppe) restano nascoste finché non hai
+   visto la partita o non ne sei uscito. Una decisione obbligatoria ferma tutto. */
+
+const FLOW_POST_EV = ['c_post', 'intervista', 'stampaGol', 'virale', 'social', 'tifosi'];
+const FLOW_POST_RE = /dopo la partita|dopo la sconfitta|dopo il gol|dopo la vittoria|Contestazione|Giudice|Squalific|ammonizion|diffidat|Coppe ·|Playoff|Playout|Verdetti|risultat|GOL|Esonerat|post dopo/i;
+const DAYS = ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'];
+
+function flowOn() { return !!S && (S.mode !== 'player' || (S.player && S.player.status !== 'retired')); }
+// prima di simulare: da qui in poi i messaggi sono di questa settimana
+function flowBegin() { S.flow = { wk: S.season * 60 + S.week + 1, a: S.msgId, b0: null, b1: null, news: [], held: [], match: false, kick: false, done: false, day: 0, md: 6 }; }
+// chiamate dal motore attorno alla partita (vedi advanceWeek, advanceCoachWeek, advanceExecWeek)
+function flowMarkA() { if (S.flow) S.flow.b0 = S.msgId; }
+function flowMarkB() { if (S.flow) S.flow.b1 = S.msgId; }
+// dopo la simulazione: ogni notizia ha il suo giorno; quelle del dopo partita aspettano la partita
+function flowSetup() {
+  const f = S.flow; if (!f) return;
+  f.wk = S.season * 60 + S.week;
+  const mine = (S.weekMatches || []).filter(x => x.week === S.week && x.season === S.season);
+  f.match = mine.length > 0 && (typeof lmWatch !== 'function' || lmWatch());
+  f.md = mine.length && mine.every(x => x.cupRef || x.compId == null) ? 2 : 6;   // coppe a metà settimana, campionato la domenica
+  const nw = S.msgs.filter(m => m.id > f.a).reverse();
+  const isPost = m => (f.b0 != null && m.id > f.b0 && m.id <= (f.b1 != null ? f.b1 : f.b0)) || (m.ev && FLOW_POST_EV.includes(m.ev)) || FLOW_POST_RE.test(m.title || '');
+  const pre = nw.filter(m => !mine.length || !isPost(m)), post = mine.length ? nw.filter(isPost) : [];
+  pre.forEach((m, i) => { m.day = mine.length ? Math.min(f.md - 1, Math.floor(i * f.md / Math.max(1, pre.length))) : Math.min(6, Math.floor(i * 7 / Math.max(1, pre.length))); });
+  post.forEach((m, i) => { m.day = Math.min(6, f.md + Math.floor(i * (7 - f.md) / Math.max(1, post.length))); });
+  f.news = nw.map(m => m.id);
+  if (f.match) { f.held = post; S.msgs = S.msgs.filter(m => !post.includes(m)); }
+  else f.done = true;
+  f.day = 0;
+}
+// la partita è finita (vista fino in fondo, saltata al risultato o abbandonata): arrivano le notizie del dopo
+function flowMatchDone() {
+  const f = S.flow; if (!f || f.done) return;
+  f.done = true; f.kick = true; f.day = f.md;
+  if (f.held.length) { S.msgs = f.held.slice().reverse().concat(S.msgs).sort((a, b) => b.id - a.id); f.held = []; }
+  saveLocal();
+}
+function flowCur() { const f = S.flow; return f && f.wk === S.season * 60 + S.week ? f : null; }
+function flowDate() { const f = flowCur(), d = curDate(); if (f) d.setDate(d.getDate() + (f.day || 0)); return d; }
+// cosa fa il pulsante adesso
+function flowState() {
+  const f = flowCur();
+  const dec = S.msgs.find(m => m.state === 'open' && (m.type === 'career' || m.type === 'event' || (m.exp != null && m.exp <= S.week)));
+  if (dec) return { k: 'dec', m: dec, lab: '⚠ Decidi prima', sub: dec.title };
+  const must = S.msgs.filter(m => m.must && !m.read && m.season === S.season).reverse()[0];
+  const news = f ? S.msgs.filter(m => f.news.includes(m.id) && !m.read).sort((a, b) => (a.day || 0) - (b.day || 0) || a.id - b.id) : [];
+  const preNews = f && f.match && !f.done ? news.filter(m => (m.day || 0) < f.md) : news;
+  const nx = preNews[0] || (must && (!f || f.done || !f.match) ? must : null);
+  if (nx) return { k: 'news', m: nx, lab: '📨 Prossima notizia', sub: (nx.day != null && f ? DAYS[nx.day] + ' · ' : '') + nx.title };
+  if (f && f.match && !f.done) return { k: 'match', lab: '⚽ Guarda la partita', sub: DAYS[f.md] + ' · ' + (S.weekMatches || []).filter(x => x.week === S.week).map(x => lmClub(x.h).name + ' – ' + lmClub(x.a).name)[0] };
+  return { k: 'adv', lab: 'Avanza ▶', sub: nextLabel() };
+}
+function contHTML(dis) { const st = flowState(); return `<button id="cont" class="${st.k === 'adv' ? '' : 'flow-' + st.k}" ${dis ? 'disabled' : ''} title="${esc(st.sub || '')}">${st.lab}<span class="k">${esc((st.sub || '').slice(0, 46))}</span></button>`; }
+// il pulsante Continua
+function flowCont() {
+  const st = flowState();
+  if (st.k === 'dec') { VIEW = 'posta'; SEL.msg = st.m.id; render(); toast('Prima devi rispondere: ' + st.m.title); return true; }
+  if (st.k === 'news') { st.m.read = true; if (S.flow && st.m.day != null) S.flow.day = Math.max(S.flow.day || 0, st.m.day); VIEW = 'posta'; SEL.msg = st.m.id; saveLocal(); render(); return true; }
+  if (st.k === 'match') { const i = (S.weekMatches || []).findIndex(x => x.week === S.week && x.season === S.season); if (i >= 0) lmSelect(i); S.flow.day = S.flow.md;
+    VIEW = 'partita'; LMV.t = 0; LMV.play = false; LMV.seenKey = ''; LMV.ht = 0; if (S.lastMatch) S.lastMatch.seen = 0; render(); return true; }
+  return false;   // avanza
+}
+
+/* ---------- inizio stagione dell'allenatore: ritiro e giorni di allenamento (prima settimana di luglio) ---------- */
+const RIT = {
+  sede: { n: 'In sede, al nostro centro sportivo', fx: { forma: 6, intesa: 2, tmor: 0 } },
+  coll: { n: 'Ritiro di due settimane in collina, vicino a casa', fx: { forma: 9, intesa: 5, tmor: 2 } },
+  montB: { n: 'Una settimana in montagna', fx: { forma: 10, intesa: 6, tmor: 3 } },
+  mont: { n: 'Ritiro in montagna (tre settimane)', fx: { forma: 13, intesa: 7, tmor: 3 } },
+  est: { n: 'Tournée all\'estero con amichevoli di prestigio', fx: { forma: 9, intesa: 6, tmor: 6, rep: 1 } }
+};
+const ritLab = k => RIT[k].n;
+// le scelte cambiano con la categoria: sono nei dati del messaggio, così restano anche dopo un ricaricamento
+EVENTS.push({ k: 'c_rit', from: (c, d) => 'Segreteria — ' + d.club, when: () => false, t: 'La preparazione estiva: dove andiamo in ritiro?',
+  b: (c, d) => `Mister, la società deve prenotare il ritiro della prossima stagione. ${d.lv === 'pro' ? 'Possiamo stare fuori anche qualche settimana.' : 'Siamo dilettanti: i ragazzi lavorano, meglio non stare via troppo.'} Più si lavora insieme, più la squadra arriva in forma e unita.`, def: 0,
+  o: [0, 1, 2].map(i => [(c, d) => ritLab(d.keys[i]), (c, m) => preRit(m.data.keys[i]), '']) });
+EVENTS.push({ k: 'c_gio', from: (c, d) => 'Segreteria — ' + d.club, when: () => false, t: 'Quanti giorni di allenamento a settimana?',
+  b: (c, d) => `Per la prossima stagione dobbiamo fissare i giorni di allenamento (campi, staff, ${d.lv === 'pro' ? 'preparatori' : 'orari di lavoro dei ragazzi'}). Più sedute fanno crescere di più ma stancano e aumentano gli infortuni. Le singole sedute le personalizzi poi in Allenamento.`, def: 1,
+  o: [0, 1, 2].map(i => [(c, d) => `${d.days[i]} giorni${d.days[i] >= 6 ? ' (con doppie sedute)' : ''}`, (c, m) => { preDays(m.data.days[i]); return `Fissati ${m.data.days[i]} giorni di allenamento a settimana. Le sedute le cambi giorno per giorno in Allenamento.`; }, '']) });
+function preRit(k) { const o = RIT[k]; S.coach.pre = Object.assign({ k }, o.fx); return `Prenotato: ${o.n.toLowerCase()}. L'effetto si vede all'inizio della stagione (forma +${o.fx.forma}, intesa +${o.fx.intesa}${o.fx.tmor ? ', morale +' + o.fx.tmor : ''}).`; }
+function preSpawn() {
+  const co = S.coach, j = co && co.job; if (!j || j.role !== 'capo' || j.team !== 'S' || !co.team) return;
+  if ((co.preDone || 0) === S.season) return; co.preDone = S.season;
+  const c = club(j.clubId), lv = TIERS[c.tier].pro ? 'pro' : 'ama';
+  const keys = lv === 'ama' ? ['sede', 'coll', 'montB'] : c.tier <= 1 ? ['coll', 'mont', 'est'] : ['sede', 'coll', 'mont'];
+  const days = lv === 'pro' ? [4, 5, 6] : /Terza|Seconda|Prima/.test(TIERS[c.tier].name) ? [2, 3, 4] : [3, 4, 5];
+  spawnEvent(EVENTS.find(e => e.k === 'c_rit'), { club: c.name, lv, keys });
+  spawnEvent(EVENTS.find(e => e.k === 'c_gio'), { club: c.name, lv, days });
+}
+function preDays(n) {
+  const t = S.coach.team, cur = Object.values(t.plan.d).flat().filter(Boolean), base = ['fis', 'tec', 'tat', 'tir', 'dif', 'pos', 'rif', 'rec'];
+  const md = t.plan.md, dayIdx = { 2: [1, 3], 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 3, 4], 6: [0, 1, 2, 3, 4, 5] }[n].filter(x => x !== md);
+  const pool = cur.length ? cur.concat(base) : base, d = {}; let i = 0;
+  dayIdx.forEach((k, j) => { const two = n >= 5 || j % 2 === 0; d[k] = [pool[i++ % pool.length]].concat(two ? [pool[i++ % pool.length]] : []); if (n >= 6 && j < 3) d[k].push(pool[i++ % pool.length]); });
+  t.plan = { md, d }; t.days = n;
+}
+// all'inizio della stagione il ritiro fa il suo effetto (la rosa nuova riparte da forma e morale di base)
+function preApply() {
+  const co = S.coach, p = co && co.pre, t = co && co.team; if (!p || !t) return;
+  t.forma = clamp(t.forma + (p.forma || 0), 20, 100); t.intesa = clamp(t.intesa + (p.intesa || 0), 10, 100); t.morale = clamp(t.morale + (p.tmor || 0), 10, 100); if (p.rep) co.rep = clamp(co.rep + p.rep, 0, 100);
+  addMsg('Preparatore atletico', 'Il ritiro è finito', `${RIT[p.k] ? RIT[p.k].n : 'Il ritiro'}: la squadra arriva all'inizio della stagione con forma ${Math.round(t.forma)}, intesa ${Math.round(t.intesa)} e morale ${Math.round(t.morale)}.`);
+  delete co.pre;
+}
+
+/* ---------- archivio dei risultati (con i marcatori) ---------- */
+function lmArchive(LM) {
+  if (!LM || !LM.M) return;
+  S.arch = (S.arch || []).filter(a => a.s >= S.season - 1);
+  const key = LM.season + ':' + LM.week + ':' + LM.h + ':' + LM.a + ':' + LM.comp;
+  const sc = LM.M.ev.filter(e => e.t === 'gol').map(e => [e.s, lmPName(LM, e.s, e.p, e.k) || '?', lmMinLab(LM.M, e.k)]);
+  const rec = { key, s: LM.season, w: LM.week, comp: LM.comp, cup: LM.compId == null, h: LM.h, a: LM.a, gh: LM.M.gh, ga: LM.M.ga, sc };
+  const i = S.arch.findIndex(a => a.key === key); if (i >= 0) S.arch[i] = rec; else S.arch.push(rec);
+}
+
+/* ---------- calendario della squadra: tutte le partite, risultati e marcatori ---------- */
+function calClub() {
+  if (S.mode === 'coach') { const j = S.coach.job; return j ? { cid: j.clubId, comp: jobComp() } : null; }
+  if (S.mode === 'exec') { const j = S.exec.job; return j ? { cid: j.clubId, comp: compOfClub(j.clubId) } : null; }
+  return null;
+}
+function calRows() {
+  const cc = calClub(); if (!cc || !cc.comp) return [];
+  const { cid, comp } = cc, out = [], arch = (S.arch || []).filter(a => a.s === S.season && (a.h === cid || a.a === cid));
+  comp.weeks.forEach(w => {
+    const m = matchOfWeek(comp, cid, w); if (!m) return;
+    const a = arch.find(x => x.w === w && !x.cup);
+    out.push({ w, day: 6, comp: comp.name, h: m.home ? cid : m.opp, a: m.home ? m.opp : cid, played: w < S.week || (w === S.week && (!flowCur() || flowCur().done)), arc: a, gh: a ? a.gh : null, ga: a ? a.ga : null });
+  });
+  arch.filter(a => a.cup).forEach(a => out.push({ w: a.w, day: 2, comp: a.comp, h: a.h, a: a.a, played: a.w < S.week || !flowCur() || flowCur().done, arc: a, gh: a.gh, ga: a.ga }));
+  // turni di coppa ancora da giocare (se sei ancora dentro)
+  if (typeof cupOf === 'function') cupOf(cid).forEach(cp => {
+    if (cp.winner != null) return;
+    if (cp.lw) { (cp.lw || []).filter(w => w > S.week && !out.some(r => r.w === w && r.comp.startsWith(cp.name))).slice(0, 2).forEach(w => out.push({ w, day: 2, comp: cp.name, tbd: 'avversario dal sorteggio della fase campionato' })); return; }
+    const rd = cp.sched && cp.sched[cp.r]; if (!rd) return;
+    const inn = (cp.alive || []).includes(cid) || (rd.enter || []).includes(cid);
+    if (inn && rd.w[0] > S.week) out.push({ w: rd.w[0], day: 2, comp: cp.name + ' · ' + (rd.name || 'prossimo turno'), tbd: 'sorteggio prima del turno' });
+  });
+  return out.sort((x, y) => x.w - y.w || x.day - y.day);
+}
+function calView() {
+  const cc = calClub(); if (!cc) return `<div class="card"><h2>Calendario</h2><p class="mute">Senza squadra non c'è calendario.</p></div>`;
+  const cid = cc.cid, rows = calRows();
+  const dt = r => { const d = weekDate(S.season, r.w); d.setDate(d.getDate() + r.day); return d.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' }); };
+  const res = r => { if (r.tbd) return `<span class="mute">${esc(r.tbd)}</span>`; if (!r.played || r.gh == null) return '<span class="mute">—</span>';
+    const my = r.h === cid ? r.gh : r.ga, ot = r.h === cid ? r.ga : r.gh; return `<b class="${my > ot ? 'ok-t' : my < ot ? 'bad-t' : ''}">${r.gh} - ${r.ga}</b>`; };
+  const scorers = r => !r.played || !r.arc ? '' : r.arc.sc.map(([s, n, m]) => `<span class="${(s === 0 ? r.h : r.a) === cid ? '' : 'mute'}">${esc(n)} ${esc(m)}</span>`).join(', ');
+  const nm = id => id == null ? '' : `${crest(lmClub(id))} ${esc(lmClub(id).name)}`;
+  const body = rows.map(r => `<tr class="${r.w === S.week ? 'me' : ''}"><td class="mute" style="white-space:nowrap">${dt(r)}</td><td>${esc(r.comp)}</td><td>${r.tbd ? '' : nm(r.h) + ' – ' + nm(r.a)}</td><td class="n">${res(r)}</td><td style="font-size:.85rem">${scorers(r)}</td></tr>`).join('');
+  return `<div class="card"><h2>Calendario · ${esc(club(cid).name)} · ${seasonLabel(S.season)}</h2>
+    <p class="mute" style="margin-top:0">Le partite vere della stagione: campionato (la domenica) e coppe (a metà settimana). I turni di coppa si conoscono dopo il sorteggio.</p>
+    <table class="nosort"><tr><th>Data</th><th>Competizione</th><th>Partita</th><th class="n">Risultato</th><th>Marcatori</th></tr>${body || '<tr><td colspan="5" class="mute">Il calendario esce all\'inizio della stagione.</td></tr>'}</table></div>`;
+}
+// messaggio con il calendario appena pubblicato
+function calPublish() {
+  const cc = calClub(); if (!cc || !cc.comp) return;
+  const rows = calRows().filter(r => !r.tbd).slice(0, 5), cid = cc.cid;
+  addMsg('Lega — ' + cc.comp.name, 'È uscito il calendario della stagione', `Il calendario di ${cc.comp.name} è ufficiale. Le prime giornate:\n` +
+    rows.map(r => { const d = weekDate(S.season, r.w); d.setDate(d.getDate() + r.day); return `• ${d.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' })}: ${lmClub(r.h).name} – ${lmClub(r.a).name}`; }).join('\n') + '\n\nTutte le partite, con risultati e marcatori, nella pagina Calendario.', { must: 1 });
+}

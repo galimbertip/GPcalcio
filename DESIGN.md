@@ -402,7 +402,33 @@ Regole della stagione 2026/27 (FIGC, Lega B, Lega Pro, LND, UEFA). Il nostro mon
 - Il giocatore che l'affiliata manda in prestito risulta nei movimenti del Mercato e a fine stagione torna alla sua squadra.
 - Allenando una squadra giovanile, o da vice, la rosa si rinnova da sola come prima.
 
+## V.0.16.0 — la settimana a tappe, inizio stagione, calendario (fatto)
+- **Continua cambia nome secondo quello che c'è da fare**:
+  - «📨 Prossima notizia»: apre le notizie nuove una dopo l'altra, ognuna con il suo giorno della settimana (la data in alto avanza);
+  - «⚽ Guarda la partita»: il giorno della partita (domenica il campionato, mercoledì le coppe). La partita parte solo quando premi **«Via!»**;
+  - «⚠ Decidi prima»: con una decisione obbligatoria non si va avanti, il pulsante porta alla domanda;
+  - «Avanza ▶»: solo quando non c'è più niente, si passa alla settimana dopo.
+- Le notizie del dopo partita restano nascoste finché non hai visto la partita, o non ne sei uscito con «Risultato finale» o «Esci dalla partita»: risultati delle coppe, conferenze stampa, giudice sportivo.
+- Il mondo si simula ancora settimana per settimana; quello che cambia è come la settimana si vive.
+- **Inizio stagione dell'allenatore (prima settimana di luglio)**, due decisioni obbligatorie:
+  - il ritiro, con scelte diverse per dilettanti, professionisti e grandi club: in sede, in collina, in montagna, tournée all'estero. L'effetto su forma, intesa e morale arriva all'inizio della stagione;
+  - i giorni di allenamento a settimana (2-4 per i dilettanti, 4-6 con doppie sedute per i professionisti). Il programma si riorganizza e si personalizza poi in Allenamento.
+- **Calendario** (nuova pagina, allenatore e dirigente):
+  - tutte le partite vere della stagione, cioè campionato e coppe, con data, risultato e marcatori, presi dalle stesse partite che si guardano in 2D;
+  - i turni di coppa ancora da giocare, «da sorteggiare».
+  
+  A inizio stagione arriva il messaggio con le prime giornate.
+- **Budget del mercato (allenatore)**:
+  - si vede da dove arriva: dalla società, avanzo delle sessioni prima, più le cessioni, meno gli acquisti;
+  - il 70% di ogni cessione (e dei riscatti e delle percentuali sulla rivendita) torna nel budget;
+  - quello che non spendi resta per la sessione dopo.
+- **Conferenza stampa dopo la partita**:
+  - domande diverse secondo com'è andata: fine della crisi, vittoria larga, impresa contro una più forte, vittoria sofferta, pareggio, sconfitta pesante, crisi con voci di esonero, sconfitta normale;
+  - risposte che hanno senso per quella domanda, con effetti diversi. A fare la domanda è un giornalista sempre diverso.
+- **Partita 2D**: il campo è più piccolo e i comandi restano visibili senza scorrere.
+
 ## Roadmap
+- **Sorteggio a luglio:** oggi promozioni, retrocessioni e calendari si fanno al cambio di stagione (inizio settembre nel gioco); vanno anticipati a metà luglio, così il calendario esce prima del ritiro come nella realtà.
 - **Vita di squadra, seconda parte:** conferenze stampa per DS e presidente; vita fuori dal campo (famiglia, scuola e lavoro nei dilettanti, fidanzata/o e figli, trasferimenti che pesano sulla famiglia); amicizie che ti seguono in altre squadre e ex compagni che ritrovi da allenatore o dirigente; rapporti con staff, dirigenti e giornalisti; saluti a fine carriera.
 - **Altri paesi, seconda parte:** panchine e scrivanie all'estero (allenatore, DS, presidente), allenare una nazionale, terze divisioni e giovanili estere a tutte le età, altri campionati (Belgio, Scozia, Turchia, Sudamerica), giocatori stranieri in Italia con la loro nazionalità.
 - **Dati:** completare Eccellenza (Liguria, Trentino-Alto Adige, Abruzzo, Molise, Basilicata, Sicilia A) e Promozione delle regioni mancanti; Prima, Seconda e Terza Categoria regione per regione.

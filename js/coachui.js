@@ -2,15 +2,15 @@
 'use strict';
 
 const CMENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['lavoro', 'Lavoro'], ['societa', 'Richieste alla società'], ['patentini', 'Patentini'], ['squadra', 'Squadra'], ['tattica', 'Tattica'], ['cmerc', 'Mercato'], ['oss', 'Osservatori'], ['spog', 'Spogliatoio'],
-  ['allen', 'Allenamento'], ['partita', 'Partita'], ['comp', 'Competizione'], ['mondo', 'Campionati'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']];
+  ['allen', 'Allenamento'], ['cal', 'Calendario'], ['partita', 'Partita'], ['comp', 'Competizione'], ['mondo', 'Campionati'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']];
 const CVIEWS = {}, CBIND = {};
 
 function renderCoach() {
   const p = S.player, co = S.coach, j = co.job, c = j ? club(j.clubId) : null, unread = S.msgs.filter(m => !m.read).length;
   $('#top').innerHTML = `${logoHTML()}
     <div class="club">${crest(c)}<div><b>Mister ${esc(p.cognome)}</b><br><span class="mute" style="font-size:.8rem">${j ? esc(RUOLI_T[j.role]) + ' · ' + esc(teamLabel(j.clubId, j.team)) + ' · ' + esc(c.name) : 'Senza squadra'}</span></div></div>
-    <div class="date">${fmtDate(curDate())}<br><small>Stagione ${seasonLabel(S.season)} · settimana ${S.week}</small></div>
-    <button id="cont">Continua ▶<span class="k">${nextLabel()}</span></button>`;
+    <div class="date">${fmtDate(flowDate())}<br><small>Stagione ${seasonLabel(S.season)} · settimana ${S.week}</small></div>
+    ${contHTML()}`;
   $('#side').innerHTML = CMENU.map(([k, n]) => `<button data-v="${k}" class="${VIEW === k ? 'on' : ''}">${n}${k === 'posta' && unread ? `<span class="badge">${unread}</span>` : ''}</button>`).join('');
   document.querySelectorAll('#side button').forEach(b => b.onclick = () => { VIEW = b.dataset.v; SEL = {}; render(); });
   $('#cont').onclick = cont;
@@ -261,6 +261,7 @@ CBIND.squadra = () => { if (!(jobFormat().n === 11 && S.coach.job)) CBIND.squadr
 CVIEWS.tattica = () => tacticView();
 CBIND.tattica = () => tacBind();
 CVIEWS.oss = () => scoutsView();
+CVIEWS.cal = () => calView();
 CBIND.oss = () => scoutsBind();
 CVIEWS.cmerc = () => cmView();
 CBIND.cmerc = () => bindCm();

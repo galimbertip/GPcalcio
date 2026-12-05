@@ -1,7 +1,7 @@
 {
   "name": "GP Calcio · GPverse",
   "short_name": "GP Calcio",
-  "description": "Una vita intera nel calcio, dai Piccoli Amici alla Serie A. GPverse V.0.15.3",
+  "description": "Una vita intera nel calcio, dai Piccoli Amici alla Serie A. GPverse V.0.16.0",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
