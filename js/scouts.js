@@ -298,3 +298,47 @@ function scoutMeHTML() {
   return `<div class="card"><h3>Chi ti segue</h3>${a ? '' : '<p class="mute" style="font-size:.82rem;margin-top:0">Senza procuratore sono solo voci: con un procuratore sapresti esattamente chi e quanto.</p>'}
     <table>${l.map(o => `<tr><td>${crest(o.c)} <a class="lnk" data-lc="${o.c.id}">${esc(o.c.name)}</a> <span class="mute">${esc(lgName(o.c))}</span></td><td>${a ? confBar(o.e.i) : ''}</td><td class="mute">${lab(o.e.i)} · visto ${o.e.n} ${o.e.n > 1 ? 'volte' : 'volta'}</td></tr>`).join('')}</table></div>`;
 }
+
+/* ---------- il vivaio della tua società (Primavera / Juniores): promozioni e aggregazioni ---------- */
+function cmViv(m) {
+  const c = club(S.coach.job.clubId);
+  if (!m.viv || m.vivS !== S.season) {
+    const old = (m.viv || []).map(x => Object.assign(x, { eta: x.eta + (m.vivS != null && m.vivS !== S.season ? 1 : 0) })).filter(x => x.eta <= 19);
+    const n = Math.max(0, 9 - old.length), q = (c.youth || 50) / 50, base = c.str - 11 + (q - 1) * 4;
+    for (let i = 0; i < n; i++) {
+      const r = ['P', 'D', 'D', 'D', 'C', 'C', 'C', 'A', 'A'][i % 9], eta = rint(16, 19), ovr = Math.round((base + (eta - 17) * 1.5 + gauss() * 2.5) * 10) / 10;
+      old.push({ id: 'v' + (++S.npcId), nome: pick(NOMI), cognome: pick(COGNOMI), ruolo: r, lato: r === 'P' ? 'c' : pick(['s', 'c', 'c', 'd']), eta, ovr, pot: Math.round((ovr + rnd(4, 15) * q) * 10) / 10, inj: 0, pres: 0, gol: 0 });
+    }
+    m.viv = old; m.vivS = S.season;
+  }
+  return m.viv;
+}
+// i ragazzi crescono durante la stagione
+function cmVivWeek(m) { (m.viv || []).forEach(x => { if (x.pot > x.ovr) x.ovr = Math.round((x.ovr + (x.pot - x.ovr) * 0.012) * 100) / 100; }); }
+function cmPromote(id, temp) {
+  const m = cmState(), t = S.coach.team, x = cmViv(m).find(z => z.id === id), c = club(S.coach.job.clubId); if (!x) return '';
+  if (t.roster.length >= (temp ? 32 : 30)) return temp ? 'Rosa troppo piena anche per un aggregato' : 'Hai già 30 giocatori: prima libera un posto';
+  m.viv = m.viv.filter(z => z !== x);
+  const p = Object.assign({}, x, { nuovo: S.season, viv: 1 }); if (temp) p.agg = S.season * 60 + S.week + 1;
+  t.roster.push(p);
+  m.log.unshift({ s: S.season, w: S.week, t: 'in', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: temp ? 'aggregato dal vivaio' : 'promosso dal vivaio', c: c.name + ' (giovanili)', f: 0 });
+  if (!temp) m.wused += Math.round(salaryFor(c.tier, x.ovr) * 0.3 / 100) * 100;
+  return temp ? `${x.cognome} si allena con la prima squadra ed è convocabile per la prossima partita; poi torna nel vivaio.` : `${x.cognome} entra in prima squadra con il suo primo contratto da professionista.`;
+}
+// gli aggregati tornano nel vivaio dopo la partita
+function cmAggBack(m) {
+  const t = S.coach.team, now = S.season * 60 + S.week, back = t.roster.filter(x => x.agg && x.agg <= now);
+  if (!back.length) return;
+  t.roster = t.roster.filter(x => !back.includes(x)); if (t.xi) t.xi = t.xi.map(i => back.some(b => b.id === i) ? null : i);
+  back.forEach(x => { delete x.agg; m.viv.push(x); m.log.unshift({ s: S.season, w: S.week, t: 'out', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: 'torna nel vivaio', c: '—', f: 0 }); });
+}
+function cmVivHTML(m) {
+  const v = cmViv(m).slice().sort((a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo) || b.ovr - a.ovr), c = club(S.coach.job.clubId);
+  const agg = S.coach.team.roster.filter(x => x.agg);
+  return `<div class="card"><h3>Il nostro vivaio · ${esc(c.name)}</h3>
+    <p class="mute" style="font-size:.85rem;margin-top:0">I ragazzi delle giovanili (16-19 anni). «Promuovi» lo porta in prima squadra con un contratto; «Aggrega» lo convoca per una partita (per un'emergenza) e poi torna nel vivaio. Crescono durante la stagione; a 20 anni o li promuovi o lasciano il club.</p>
+    ${agg.length ? `<p>Aggregati adesso: ${agg.map(x => esc(x.cognome)).join(', ')} (tornano nel vivaio dopo la partita).</p>` : ''}
+    <table><tr><th>Ragazzo</th><th>Pos.</th><th class="n">Età</th><th class="n">Livello</th><th>Da noi oggi</th><th></th></tr>
+    ${v.map(x => `<tr><td><b>${esc(x.nome)} ${esc(x.cognome)}</b></td><td>${posLab(x)}</td><td class="n">${x.eta}</td><td class="n">${starStr(clamp((x.ovr - c.str) / 3.5 + 3, 0.5, 5))}${x.pot > x.ovr + 6 ? ' <span class="ok-t" title="Margini di crescita">↗</span>' : ''}</td><td>${starTxt(x.ovr, c)}</td>
+      <td class="n" style="white-space:nowrap"><button data-vag="${x.id}">Aggrega</button> <button data-vpr="${x.id}" class="pri">Promuovi</button></td></tr>`).join('')}</table></div>`;
+}

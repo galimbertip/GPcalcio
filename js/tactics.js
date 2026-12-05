@@ -216,7 +216,7 @@ function amBusy(cid, w) {
   return false;
 }
 // settimane libere per un'amichevole: precampionato (luglio-agosto), settimane senza partite (soste)
-function amFree(cid) { const out = []; for (let w = S.week + 1; w <= S.week + 10; w++) { const ww = ((w - 1) % 52) + 1; if (ww === END_WEEK) continue; if (ww > END_WEEK + 3 || !amBusy(cid, ww)) out.push(ww); } return out.slice(0, 6); }
+function amFree(cid) { const out = []; for (let w = S.week + 1; w <= S.week + 26; w++) { const ww = ((w - 1) % 52) + 1; if (ww === END_WEEK) continue; if (ww > END_WEEK + 3 || !amBusy(cid, ww)) out.push(ww); } return out.slice(0, 6); }
 function amOpps(cid) {
   const c = club(cid), pool = S.clubs.filter(x => x.id !== cid);
   const near = shuffle(itc().filter(x => x.id !== cid && Math.abs(x.tier - c.tier) <= 1 && cityDist(x, c) < 15)).slice(0, 3);
@@ -272,7 +272,7 @@ function amHTML() {
     <p class="mute" style="font-size:.85rem;margin-top:0">In precampionato e nelle settimane senza partite. Servono a fare minuti, forma e intesa (e, in casa, incasso). Le squadre molto più forti possono dire di no.</p>
     ${free.length ? `<div class="row" style="gap:6px;flex-wrap:wrap"><select id="amW" style="width:auto">${free.map(w => `<option value="${w}">settimana ${w} · ${shortDate(w)}</option>`).join('')}</select>
       <select id="amO" style="width:auto">${opps.map(x => `<option value="${x.id}">${esc(x.name)} (${esc(lgName(x))})</option>`).join('')}</select>
-      <select id="amH" style="width:auto"><option value="1">in casa</option><option value="0">in trasferta</option></select><button class="pri" id="amB">Organizza</button></div>` : '<p class="mute">Nessuna settimana libera nelle prossime 10.</p>'}
+      <select id="amH" style="width:auto"><option value="1">in casa</option><option value="0">in trasferta</option></select><button class="pri" id="amB">Organizza</button></div>` : '<p class="mute">Nessuna settimana libera nei prossimi sei mesi: le amichevoli si giocano in precampionato e nelle settimane senza partite (soste).</p>'}
     ${rows ? `<table style="margin-top:8px">${rows}</table>` : ''}</div>`;
 }
 function amBind() { if ($('#amB')) $('#amB').onclick = () => { toast(amBook(+$('#amO').value, +$('#amW').value, $('#amH').value === '1')); saveLocal(); render(); }; }

@@ -178,6 +178,8 @@ function mkTermsTxt(n) {
   if (n.risc) t.push('riscatto ' + eur(n.risc));
   if (n.so) t.push(n.so + '% sulla futura rivendita');
   if (n.rb) t.push('recompra ' + eur(n.rb));
+  if (n.rate > 1) t.push('in ' + n.rate + ' rate');
+  if (n.cp != null && DB.pl[n.cp]) t.push('più ' + mkNm(DB.pl[n.cp]) + ' come contropartita');
   if (n.ws != null) t.push(n.ws + '% dello stipendio a chi lo prende');
   if (n.gm) t.push('minutaggio garantito');
   return t.join(' · ');
@@ -204,10 +206,10 @@ function mkStart(pid, kind, t) {
     else if (t.f === 'pz') { if (x.ct > 1 || S.week < 18 || S.week > END_WEEK) return 'Il precontratto si firma solo con chi ha il contratto in scadenza a giugno, da gennaio'; }
     else if (!s.open) return 'Mercato chiuso: ' + mkSessTxt(me.tier).replace(/<[^>]+>/g, '');
     if (rosterOf(mine).length + m.neg.filter(n => n.kind === 'buy' && n.st === 'pl').length >= 30) return 'Rosa piena (massimo 30 giocatori)';
-    const up = (t.fee || 0);
+    const up = (t.fee || 0) / (t.rate || 1);
     if (up > mkBudget().tr) return 'Il budget per i trasferimenti non basta (' + eur(Math.round(mkBudget().tr)) + ')';
   }
-  const n = { id: m.nid++, pid, kind, f: t.f || (kind === 'ren' ? 'ren' : 'def'), fee: t.fee || 0, risc: t.risc || 0, so: t.so || 0,
+  const n = { rate: t.rate || 1, cp: t.cp != null ? t.cp : null, id: m.nid++, pid, kind, f: t.f || (kind === 'ren' ? 'ren' : 'def'), fee: t.fee || 0, risc: t.risc || 0, so: t.so || 0,
     buyer: kind === 'sell' ? t.buyer : mine, seller: x.cl, st: 'club', rnd: 0, prnd: 0, pat: 3, k: rnd(0.9, 1.12), k2: rnd(0.88, 1.0), due: mkNow() + 1, turn: 'them', log: [], ws: S.week, la: mkNow() };
   if (kind === 'ren' || n.f === 'sv' || n.f === 'pz') { n.st = 'pl'; n.want = mkWant(n); n.turn = 'me'; }
   m.neg.push(n);
@@ -258,7 +260,8 @@ function mkClubResp(n, x) {
   let V = mkValue(x) * (rk === 'tit' ? 1.3 : rk === 'rot' ? 1 : 0.75) * n.k;
   if (rk === 'tit' && me.tier >= s.tier && rosterOf(s.id).filter(y => y.ruolo === x.ruolo).sort((a, b) => b.ovr - a.ovr)[0] === x) V *= 1.35;   // il migliore: lo cedono solo a peso d'oro
   n.rnd++;
-  const val = (n.f === 'def' ? n.fee + n.so / 100 * V * 0.5 : n.f === 'pre' ? n.fee + V * 0.25 : n.f === 'dr' ? n.fee + n.risc * 0.6 : n.fee + n.risc * 0.95) * tf;
+  const cpX = n.cp != null && DB.pl[n.cp] && DB.pl[n.cp].cl === n.buyer ? DB.pl[n.cp] : null, cpV = cpX ? mkValue(cpX) * (cpX.ovr >= s.str - 2 ? 0.9 : 0.6) : 0;   // gli serve davvero?
+  const val = ((n.f === 'def' ? n.fee + n.so / 100 * V * 0.5 : n.f === 'pre' ? n.fee + V * 0.25 : n.f === 'dr' ? n.fee + n.risc * 0.6 : n.fee + n.risc * 0.95) * (1 - 0.04 * ((n.rate || 1) - 1)) + cpV) * tf;
   const loanNo = (n.f === 'pre' || n.f === 'dr') && rk === 'tit';
   if (n.f === 'def' && x.cr && n.fee >= x.cr) return mkClubOk(n, x, `${s.name} non può opporsi: hai pagato la clausola rescissoria.`);
   if (!loanNo && val >= V) return mkClubOk(n, x, `${s.name} accetta: ${mkTermsTxt(n)}.`);
@@ -300,9 +303,11 @@ function mkPlResp(n, x) {
 }
 function mkDone(n, x) {
   const e = S.exec, me = club(n.buyer), b = mkBudget(), c = n.offer, from = x.cl;
-  const cost = (n.f === 'ob' || n.f === 'dr' ? n.fee : n.fee) + (c.bf || 0) + (n.want.comm || 0);
+  const rt = n.rate || 1, first = Math.round(n.fee / rt), cost = first + (c.bf || 0) + (n.want.comm || 0);
   if (n.kind !== 'ren' && cost > b.tr) { n.st = 'ko'; n.end = mkNow(); return mkPost(n, 'Operazione bloccata: ' + mkNm(x), `L'amministrazione blocca tutto: servono ${eur(cost)} e nel budget ne restano ${eur(Math.round(b.tr))}.`, false); }
   b.tr -= cost; n.st = 'ok'; n.end = mkNow();
+  if (rt > 1) { const mm = MK(); mm.inst = mm.inst || []; for (let i = 1; i < rt; i++) mm.inst[i - 1] = (mm.inst[i - 1] || 0) + Math.round((n.fee - first) / (rt - 1)); }
+  if (n.cp != null && DB.pl[n.cp] && DB.pl[n.cp].cl === n.buyer && n.kind === 'buy') { const y = DB.pl[n.cp]; dbMove(y, n.seller, 'contropartita'); y.ct = Math.max(y.ct || 1, 2); n.cpDone = mkNm(y); }
   e.attrs.tra = clamp(e.attrs.tra + 0.08, 1, 20);
   if (n.kind === 'ren') {
     x.ct = (S.week > END_WEEK ? 0 : 1) + c.y; x.w = c.w; if (c.cr) x.cr = c.cr;
@@ -673,4 +678,24 @@ function mktMonthly() {
     return `${cat.toUpperCase()}\nArrivi (${inn.length}): ${inn.length ? inn.map(fi).join('; ') : 'nessuno'}.\nPartenze (${out.length}): ${out.length ? out.map(fo).join('; ') : 'nessuna'}.`;
   }).join('\n\n');
   addMsg('Mercato — ' + c.name, 'Movimenti di mercato · ' + mese, body);
+}
+
+// fattibilità di un acquisto per il DS: soldi, ruolo nella sua squadra, categoria, giocatore in vendita
+function mkFeas(x, val) {
+  const mine = mkMine(), me = club(mine), b = mkBudget(), why = [];
+  if (x.cl === mine) return { p: 0, lab: 'è già tuo', cls: 'mute', why: [] };
+  let p = 0.85 + ((S.exec.attrs.tra || 10) - 10) / 60;
+  if (x.cl >= 0 && val > b.tr * 1.05 && !x.ln) {   // fuori budget: resta possibile con le rate o una contropartita tecnica
+    const myBest = Math.max(0, ...rosterOf(mkMine()).filter(y => !y.ln).map(y => mkValue(y)));
+    if (val / 3 > b.tr && val - myBest * 0.8 > b.tr) return { p: 0, lab: 'fuori budget', cls: 'bad-t', why: ['vale ' + eur(val) + ', budget trasferimenti ' + eur(b.tr), 'neanche con 3 rate o una contropartita'] };
+    p *= 0.6; why.push('fuori budget: solo con le rate o una contropartita tecnica');
+  }
+  const rk = x.cl >= 0 ? plRank(x) : null, cc = x.cl >= 0 ? club(x.cl) : null;
+  if (rk === 'tit') { p *= 0.45; why.push('per la sua squadra è un titolare'); }
+  if (cc && cc.tier < me.tier) { p *= 0.55; why.push('dovrebbe scendere di categoria'); }
+  if (cc && x.ct <= 1) { p *= 1.15; why.push('contratto in scadenza'); }
+  if (x.cl < 0) { p = Math.min(0.95, p * 1.1); why.push('svincolato'); }
+  if (x.ln) { p *= 0.3; why.push('è in prestito altrove'); }
+  p = Math.min(0.97, p);
+  return { p, lab: p > 0.7 ? 'alta' : p > 0.45 ? 'media' : 'bassa', cls: p > 0.7 ? 'ok-t' : p > 0.45 ? 'warn-t' : 'bad-t', why };
 }

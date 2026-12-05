@@ -20,7 +20,7 @@ function cmState() {
     const conf = co.board ? co.board.conf : 55, big = clamp(1 + (c.str - TIERS[c.tier].base) / 10, 0.5, 2.5), win = s.open.k === 'inv' ? 0.45 : 1;
     const left = Math.max(0, m.budget - m.spent);   // quello che resta (anche gli incassi delle cessioni) rimane a disposizione
     m.base = Math.round(CM_BUDGET[c.tier] * big * (0.6 + conf / 100) * win / 500) * 500; m.carry = Math.round(left / 500) * 500; m.inc = 0;
-    m.budget = m.base + m.carry; m.spent = 0;
+    m.due = (m.inst || []).shift() || 0; m.budget = Math.max(0, m.base + m.carry - m.due); m.spent = 0;   // rate e riscatti degli acquisti passati
     if (s.open.k === 'est' || !m.wage) { m.wage = Math.round(salaryFor(c.tier, TIERS[c.tier].base) * 2.2 * big * (0.7 + conf / 160) / 100) * 100; m.wused = 0; }
     m.win = wk; m.pw = -99;
     addMsg('DS — ' + c.name, s.open.n + ': il budget', `Mister, per la ${s.open.n.toLowerCase()} la società ci mette a disposizione ${eur(m.budget)} per i cartellini e ${eur(m.wage - m.wused)} di ingaggi annui in più. Dimmi chi ti serve: tratto io. (Pagina Mercato.)`);
@@ -37,10 +37,18 @@ function cmMk(c, r, free, o) {
     const pool = zone && zone.length ? zone : itc().filter(x => x.tier === fromT && x.id !== c.id && (!o.zone || o.zone === 'all' || cmZone(x) === o.zone));
     const from = free ? -1 : (pick(pool.length ? pool : itc().filter(x => x.tier === fromT && x.id !== c.id)) || {}).id;
     const eta = o.amax ? rint(Math.min(18, o.amax), o.amax) : rint(18, 33), ovr = Math.round((str + gauss() * 3.5 + (up ? 4 : 0) + (free ? -2 : 0) + (eta > 30 ? -1 : 0) + (o.young && eta < 21 ? -2 : 0)) * 10) / 10;
-    const fee = free ? 0 : Math.round(playerValue(ovr, eta, fromT) * rnd(0.85, 1.2) / 500) * 500;
+    const fee = free ? 0 : Math.round(playerValue(ovr, eta, fromT) * rnd(0.85, 1.2) * (o.cheap ? 0.85 : 1) / 500) * 500;
     const wage = Math.round(salaryFor(c.tier, ovr) * rnd(0.85, 1.25) / 100) * 100;
-    return { id: 'cm' + (++S.npcId), nome: pick(NOMI), cognome: pick(COGNOMI), ruolo: r, eta, ovr, pot: eta < 23 ? ovr + rnd(1, 8) : ovr, from: from == null ? -1 : from, fromT, fee, wage,
+    const list = !free && R() < 0.35;   // la sua società lo ha messo sul mercato
+    return { list, id: 'cm' + (++S.npcId), nome: pick(NOMI), cognome: pick(COGNOMI), ruolo: r, eta, ovr, pot: eta < 23 ? ovr + rnd(1, 8) : ovr, from: from == null ? -1 : from, fromT, fee, wage,
       loan: !free && (eta <= 23 || fromT < c.tier) && R() < 0.7, est: Math.round(ovr + gauss() * err), err: Math.round(err), kn: from >= 0 && fromT === c.tier ? 25 : 0, lato: r === 'P' ? 'c' : pick(r === 'A' ? ['s', 'c', 'd'] : ['s', 'c', 'c', 'd']) };
+}
+function cmLow(c, r) {
+  const t = clamp(c.tier + rint(2, 4), 0, TIERS.length - 1), from = pick(itc().filter(x => x.tier === t)) || {}, eta = rint(17, 22);
+  const ovr = Math.round((c.str - rnd(4, 9)) * 10) / 10, let_ = S.coach.attrs.let || 10, err = 2 + (20 - let_) / 4;
+  return { list: R() < 0.5, low: 1, id: 'cm' + (++S.npcId), nome: pick(NOMI), cognome: pick(COGNOMI), ruolo: r, eta, ovr, pot: ovr + rnd(5, 14), from: from.id != null ? from.id : -1, fromT: t,
+    fee: Math.round(playerValue(ovr, eta, t) * rnd(0.8, 1.3) / 500) * 500, wage: Math.round(salaryFor(c.tier, ovr) * rnd(0.6, 0.9) / 100) * 100, loan: R() < 0.3,
+    est: Math.round(ovr + gauss() * err), err: Math.round(err), kn: 0, lato: r === 'P' ? 'c' : pick(['s', 'c', 'c', 'd']) };
 }
 function cmZone(x) { return x.nat ? 'est' : x.geo == null ? 'all' : x.geo > 44.3 ? 'nord' : x.geo > 41.6 ? 'centro' : 'sud'; }
 function cmPool(m, c) {
@@ -48,6 +56,8 @@ function cmPool(m, c) {
   const mk = (r, free) => cmMk(c, r, free);
   ['P', 'P', 'P', 'D', 'D', 'D', 'D', 'D', 'D', 'D', 'D', 'C', 'C', 'C', 'C', 'C', 'C', 'C', 'C', 'C', 'A', 'A', 'A', 'A', 'A', 'A', 'A'].forEach(r => L.push(mk(r, false)));
   ['P', 'D', 'D', 'C', 'C', 'C', 'A', 'A'].forEach(r => L.push(mk(r, true)));
+  // giovani delle serie inferiori: costano poco, oggi valgono meno ma possono crescere
+  if (c.tier < TIERS.length - 2) ['D', 'D', 'C', 'C', 'C', 'A', 'A', 'P'].forEach(r => L.push(cmLow(c, r)));
   // chi era già stato chiesto resta in lista
   m.pool = m.pool.filter(x => m.req.some(q => q.id === x.id) || (m.sc || []).some(q => q.id === x.id) || x.rpt).concat(L);   // restano i seguiti e quelli con la relazione
 }
@@ -88,14 +98,38 @@ EVENTS.push({ k: 'cm_op', from: (c, d) => 'DS — ' + d.club, when: () => false,
   b: (c, d) => d.txt + (d.loan ? ' (in prestito)' : '') + '\n\nProcedo con la trattativa?', def: 1,
   o: [['Sì, tratta', (c, m) => { const r = S.coach.cm && S.coach.cm.req.find(q => q.id === m.data.id); if (r) { r.st = 'go'; r.w = S.season * 60 + S.week; } return { _r: 'Il DS si mette al telefono: risposta la prossima settimana.' }; }, ''],
       ['No, lascia stare', (c, m) => { const cm = S.coach.cm; if (cm) cm.req = cm.req.filter(q => q.id !== m.data.id); return { _r: 'Richiesta ritirata.' }; }, '']] });
+// quanto è fattibile l'affare (stima del DS) e perché
+function cmFeas(x, m, kind) {
+  const c = club(S.coach.job.clubId), q = c.dsQ || 0.7, loan = kind === 'prest', why = [];
+  // a mercato chiuso il DS ragiona sul budget che si aspetta alla prossima finestra
+  const left = cmLeft(m), closed = !mkSess(c.tier).open;
+  if (closed) { left.fee = Math.max(left.fee, (m.base || CM_BUDGET[c.tier]) + Math.max(0, m.budget - m.spent)); left.wage = Math.max(left.wage, m.wage || salaryFor(c.tier, c.str) * 2); }
+  const fee = loan ? Math.round(x.fee * 0.12 / 500) * 500 : x.fee, wage = loan ? Math.round(x.wage * 0.6 / 100) * 100 : x.wage, fromC = x.from >= 0 ? club(x.from) : null;
+  let alt = 1;
+  if (fee > left.fee) {
+    const al = loan ? [] : cmAlts(m, x, fee, left.fee).filter(a => a.ok);
+    if (!al.length) return { p: 0, lab: 'fuori budget', cls: 'bad-t', why: ['costa ' + eur(fee) + ', a budget ' + eur(left.fee) + (closed ? ' (stima per la prossima finestra)' : ''), 'niente contropartite o rate possibili'] };
+    alt = 0.75; why.push('fuori budget: solo con ' + al.map(a => ({ cp: 'contropartita', rate: 'rate', ob: 'prestito con obbligo' })[a.k]).join(' o '));
+  }
+  if (wage > left.wage) return { p: 0, lab: 'ingaggio troppo alto', cls: 'bad-t', why: ['chiede ' + eur(wage) + ' l\'anno, nel tetto ' + eur(left.wage)] };
+  if (S.coach.team.roster.length >= 30) return { p: 0, lab: 'rosa piena', cls: 'bad-t', why: ['30 giocatori in rosa'] };
+  let p = 0.78 + q * 0.2;
+  if (fromC && !loan && x.ovr > fromC.str + 1.5 && !x.list) { p *= 0.4 + q * 0.3; why.push('per la sua squadra è un titolare'); }
+  if (fromC && loan) { p *= 0.55 + q * 0.35; why.push('i prestiti sono più incerti'); }
+  if (x.fromT < c.tier && !loan) { p *= 0.45 + q * 0.3; why.push('dovrebbe scendere di categoria'); }
+  if (x.list) { p = Math.min(0.97, p * 1.2); why.push('la sua società lo ha messo sul mercato'); }
+  if (!x.fee) why.push('svincolato: basta l\'accordo con lui');
+  p *= alt;
+  return { p, lab: p > 0.7 ? 'alta' : p > 0.45 ? 'media' : 'bassa', cls: p > 0.7 ? 'ok-t' : p > 0.45 ? 'warn-t' : 'bad-t', why };
+}
+// che ruolo avrebbe da noi
+function cmRole(x) { const c = club(S.coach.job.clubId), d = cmEst(x) - c.str; return d > 3 ? ['titolare fisso', 'tit'] : d > 0 ? ['titolare', 'tit'] : d > -3 ? ['rotazione', 'rot'] : ['riserva', 'ris']; }
 function cmLeft(m) { return { fee: Math.max(0, m.budget - m.spent), wage: Math.max(0, m.wage - m.wused) }; }
 function cmCanAsk(x, kind) {
   if (!cmOn()) return 'Solo da primo allenatore';
   const m = S.coach.cm, c = club(S.coach.job.clubId), s = mkSess(c.tier);
   if (m.req.some(q => q.id === x.id)) return 'Già chiesto';
   if (m.req.length >= 3) return 'Hai già 3 richieste in corso';
-  if (x.from >= 0 && !s.open) return 'Mercato chiuso';
-  if (x.from < 0 && !s.open && !s.free) return 'Tesseramenti chiusi';
   if (kind === 'prest' && !x.loan) return 'Non in prestito';
   return '';
 }
@@ -103,14 +137,20 @@ function cmAsk(id, kind) {
   const m = cmState(), x = m.pool.find(z => z.id === id); if (!x) return '';
   const why = cmCanAsk(x, kind); if (why) return why;
   m.req.push({ id, kind, w: S.season * 60 + S.week, st: (x.kn || 0) >= 60 ? 'op' : 'view' });
-  return (x.kn || 0) >= 60 ? `Il DS ti darà il suo parere su ${x.cognome} la prossima settimana.` : `Il DS non conosce bene ${x.cognome}: va a vederlo e poi ti dice cosa ne pensa (1-2 settimane).`;
+  const closed = !mkSess(club(S.coach.job.clubId).tier).open && x.from >= 0;
+  return (closed ? 'Mercato chiuso: il DS prepara l\'operazione e tratta all\'apertura. ' : '') + ((x.kn || 0) >= 60 ? `Il DS ti darà il suo parere su ${x.cognome} la prossima settimana.` : `Il DS non conosce bene ${x.cognome}: va a vederlo e poi ti dice cosa ne pensa (1-2 settimane).`);
 }
 function cmAnswer(m, q) {
   const co = S.coach, c = club(co.job.clubId), ds = cmDS(c), x = m.pool.find(z => z.id === q.id); if (!x) return;
   const loan = q.kind === 'prest', fee = loan ? Math.round(x.fee * 0.12 / 500) * 500 : x.fee, wage = loan ? Math.round(x.wage * 0.6 / 100) * 100 : x.wage, left = cmLeft(m);
   const fromC = x.from >= 0 ? club(x.from) : null, who = `${x.nome} ${x.cognome}`;
   const say = t => addMsg('DS — ' + c.name, (loan ? 'Prestito: ' : 'Mercato: ') + who, t);
-  if (fee > left.fee) {
+  if (fee > left.fee && !q.alt && !loan) {
+    const alts = cmAlts(m, x, fee, left.fee);
+    if (alts.some(a => a.ok)) { spawnEvent(EVENTS.find(e => e.k === 'cm_alt'), { id: x.id, name: who, club: c.name, fee, left: left.fee, alts, kind: q.kind }); return; }
+  }
+  if (q.alt) { const r = cmAltApply(m, x, q.alt, fee); if (typeof r === 'string') return say(r); q.payNow = r; }
+  if (fee > left.fee && q.payNow == null) {
     const alt = m.pool.filter(z => z.ruolo === x.ruolo && z.id !== x.id && z.fee <= left.fee && z.wage <= left.wage).sort((a, b) => b.est - a.est)[0];
     return say(`Mister, ${who} costa ${eur(fee)} e a noi restano ${eur(left.fee)}. Non ci arriviamo.` + (alt ? ` Ho però trovato ${alt.nome} ${alt.cognome} (${ROLES[alt.ruolo].name.toLowerCase()}, ${alt.eta} anni, ${alt.from >= 0 ? club(alt.from).name : 'svincolato'}, ${eur(alt.fee)}): se ti va, chiedimelo dalla pagina Mercato.` : ''));
   }
@@ -118,17 +158,17 @@ function cmAnswer(m, q) {
     return say(`Mister, il problema non è il giocatore: è lo stipendio. ${who} chiede ${eur(wage)} l'anno e nel tetto ingaggi che ci ha dato la società restano ${eur(left.wage)}. Per farlo entrare dobbiamo liberare ingaggi: per esempio cedendo, prestando o svincolando ${cand.map(o => o.z.cognome + ' (' + eur(o.w) + ', ' + o.z.pres + ' presenze)').join(' o ')}. Lo trovi in Mercato, «In uscita».`); }
   if (co.team.roster.length >= 30) return say(`Abbiamo già 30 giocatori in rosa: per prendere ${who} prima dobbiamo liberare un posto (cessione, prestito o svincolo, in Mercato → «In uscita»).`);
   const q_ = c.dsQ || 0.7;
-  if (fromC && !loan && x.ovr > fromC.str + 1.5 && R() > 0.4 + q_ * 0.3) return say(`Il ${fromC.name} non lo vende: per loro ${x.cognome} è un titolare. Ci ho provato, ma niente.`);
+  if (fromC && !loan && !x.list && x.ovr > fromC.str + 1.5 && R() > 0.4 + q_ * 0.3) return say(`Il ${fromC.name} non lo vende: per loro ${x.cognome} è un titolare. Ci ho provato, ma niente.`);
   if (fromC && loan && R() > 0.55 + q_ * 0.35) return say(`Il ${fromC.name} preferisce tenerlo o mandarlo altrove: prestito saltato.`);
   if (x.fromT < c.tier && !loan && R() > 0.45 + q_ * 0.3) return say(`${who} non vuole scendere di categoria: ha detto no.`);
-  if (R() > 0.78 + q_ * 0.2) return say(`All'ultimo ${who} ha scelto un'altra squadra. Peccato.`);
-  m.spent += fee; m.wused += wage;
+  if (R() > Math.min(0.99, (0.78 + q_ * 0.2) * (x.list ? 1.2 : 1))) return say(`All'ultimo ${who} ha scelto un'altra squadra. Peccato.`);
+  m.spent += q.payNow != null ? q.payNow : fee; m.wused += wage;
   // stesso id (e quindi stesse posizioni) che aveva nella lista del mercato
   const p = { id: x.id || 'n' + (++S.npcId), nome: x.nome, cognome: x.cognome, ruolo: x.ruolo, lato: x.lato, eta: x.eta, ovr: x.ovr, pot: x.pot, inj: 0, pres: 0, gol: 0, nuovo: S.season, loanIn: loan ? 1 : 0, from: x.from };
   co.team.roster.push(p);
   m.pool = m.pool.filter(z => z !== x);
   m.log.unshift({ s: S.season, w: S.week, t: 'in', n: who, r: x.ruolo, d: (loan ? 'prestito' : x.from >= 0 ? 'acquisto' : 'svincolato'), c: fromC ? fromC.name : '—', f: fee });
-  say(`Fatto! ${who} è un nostro giocatore${loan ? ' (in prestito fino al 30 giugno: poi torna alla sua squadra)' : ''}${fee ? ', per ' + eur(fee) : ''}. Ingaggio ${eur(wage)} l'anno. Il livello vero lo vedrai in allenamento: da noi è ${starTxt(x.ovr, c)}.`);
+  say(`Fatto! ${who} è un nostro giocatore${loan ? ' (in prestito fino al 30 giugno: poi torna alla sua squadra)' : ''}${q.alt ? (q.alt.k === 'cp' ? ', con la contropartita tecnica più ' + eur(q.payNow) : q.alt.k === 'rate' ? ', per ' + eur(fee) + ' in tre rate (' + eur(q.payNow) + ' adesso)' : ', in prestito con obbligo di riscatto: ' + eur(q.payNow) + ' adesso e ' + eur(fee - q.payNow) + ' alla prossima sessione') : fee ? ', per ' + eur(fee) : ''}. Ingaggio ${eur(wage)} l'anno. Il livello vero lo vedrai in allenamento: da noi è ${starTxt(x.ovr, c)}.`);
 }
 function starTxt(o, c) { const d = o - c.str; return d > 3 ? 'uno dei migliori della rosa' : d > 0 ? 'da titolare' : d > -3 ? 'da rotazione' : 'una riserva'; }
 const CM_MIN = { P: 2, D: 5, C: 5, A: 3 };
@@ -164,11 +204,14 @@ function cmWeek() {
     const x = m.pool.find(z => z.id === q.id); if (!x) { q.dead = 1; return; }
     if (q.st === 'view' && now - q.w >= 1 + (R() < 0.5 ? 1 : 0)) { x.kn = Math.max(x.kn || 0, 65); q.st = 'wait'; const o = cmOpinion(x); spawnEvent(ev, { id: x.id, name: x.nome + ' ' + x.cognome, club: c.name, txt: o.txt, loan: q.kind === 'prest' }); }
     else if (q.st === 'op' && now - q.w >= 1) { q.st = 'wait'; const o = cmOpinion(x); spawnEvent(ev, { id: x.id, name: x.nome + ' ' + x.cognome, club: c.name, txt: o.txt, loan: q.kind === 'prest' }); }
-    else if ((q.st === 'go' || !q.st) && now - q.w >= 1) { cmAnswer(m, q); q.dead = 1; }
+    else if ((q.st === 'go' || !q.st) && now - q.w >= 1) {
+      if ((x.from >= 0 && !s.open) || (x.from < 0 && !s.open && !s.free)) { if (!q.queued) { q.queued = 1; addMsg('DS — ' + c.name, 'Trattativa pronta: ' + x.nome + ' ' + x.cognome, `Mister, il mercato è chiuso: ho preparato tutto per ${x.cognome} e parto con la trattativa appena si apre la finestra. Se cambi idea, ritira la richiesta dal Mercato.`); } return; }
+      cmAnswer(m, q); q.dead = 1; }
   });
   m.req = m.req.filter(q => !q.dead);
   // relazioni degli osservatori, prestiti in corso, cessioni passate
   cmAudit(m, c);
+  cmAggBack(m); cmVivWeek(m);
   cmScoutWeek(m, c, now); cmLoanWeek(m); cmSoldWeek(m, c);
   // svincoli decisi da te
   Object.entries(m.marks).filter(([, v]) => v === 'svin').forEach(([id]) => { const t = co.team, x = t.roster.find(z => z.id === id); if (!x) return; if (!cmCanLeave(x)) { delete m.marks[id]; addMsg('DS — ' + c.name, 'Svincolo bloccato', `Non possiamo svincolare ${x.cognome}: resteremmo con troppo pochi giocatori nel suo ruolo.`); return; }
@@ -208,10 +251,14 @@ function cmView() {
   const co = S.coach, m = cmState(), c = club(co.job.clubId), left = cmLeft(m), ds = cmDS(c), F = SEL.cm || (SEL.cm = { r: '', a: 40, free: false, max: 0 });
   let L = m.pool.slice();
   if (F.r) L = L.filter(x => F.r.length === 1 && F.r !== 'P' ? x.ruolo === F.r : posList(x, 13).includes(F.r)); if (F.a) L = L.filter(x => x.eta <= F.a); if (F.free) L = L.filter(x => x.from < 0); if (F.max) L = L.filter(x => x.fee <= left.fee);
+  if (F.disp === 'vend') L = L.filter(x => x.list || x.from < 0); else if (F.disp === 'prest') L = L.filter(x => x.loan); else if (F.disp === 'low') L = L.filter(x => x.low);
+  if (F.ruo) L = L.filter(x => cmRole(x)[1] === F.ruo);
   L.sort((a, b) => b.est - a.est);
   const rows = L.map(x => { const w1 = cmCanAsk(x, 'acq'), w2 = cmCanAsk(x, 'prest'), pend = m.req.find(q => q.id === x.id);
     return `<tr><td><b>${esc(x.nome)} ${esc(x.cognome)}</b></td><td>${posLab(x)}</td><td class="n">${x.eta}</td><td>${x.from >= 0 ? esc(club(x.from).name) + ' <span class="mute">(' + TIERS[x.fromT].name + ')</span>' : '<span class="ok-t">svincolato</span>'}</td>
-      <td class="n">${cmRange(x)}${x.rpt ? ' <span class="ok-t" title="Relazione dell\'osservatore">📋</span>' : ''}</td><td class="n">${x.fee ? eur(x.fee) : '—'}</td><td class="n">${eur(x.wage)}</td>
+      <td class="n">${cmRange(x)}${x.rpt ? ' <span class="ok-t" title="Relazione dell\'osservatore">📋</span>' : ''}</td><td class="n">${x.fee ? eur(x.fee) : '—'}${x.list ? ' <span class="pill" title="Messo sul mercato dalla sua società">in vendita</span>' : ''}</td><td class="n">${eur(x.wage)}</td>
+      <td>${(r => `<span class="${r[1] === 'tit' ? 'ok-t' : r[1] === 'ris' ? 'mute' : ''}">${r[0]}</span>`)(cmRole(x))}</td>
+      <td>${(f => `<span class="${f.cls}" title="${esc(f.why.join(' · ') || 'nessun ostacolo')}" data-k="${Math.round(f.p * 100)}">${f.lab}${f.p > 0 ? ' · ' + Math.round(f.p * 100) + '%' : ''}</span>`)(cmFeas(x, m, 'acq'))}</td>
       <td class="n">${pend ? '<span class="mute">in attesa</span>' : `<button data-cms="${x.id}" ${x.kn >= 80 || (m.sc || []).some(s => s.id === x.id) ? 'disabled' : ''} title="Manda un osservatore">${(m.sc || []).some(s => s.id === x.id) ? 'osservato…' : 'Osserva'}</button> <button data-cma="${x.id}" ${w1 ? 'disabled title="' + esc(w1) + '"' : 'class="pri"'}>Chiedi al DS</button>${x.loan ? ` <button data-cmp="${x.id}" ${w2 ? 'disabled' : ''}>Prestito</button>` : ''}`}</td></tr>`; }).join('');
   const ros = co.team.roster.slice().sort((a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo) || b.ovr - a.ovr).map(x => `<tr><td>${esc(x.nome)} ${esc(x.cognome)}${x.loanIn ? ' <span class="pill">prestito</span>' : ''}${x.nuovo === S.season ? ' <span class="pill">nuovo</span>' : ''}</td><td>${posLab(x)}</td><td class="n">${x.eta}</td><td class="n">${Math.round(x.ovr)}</td>
     <td style="white-space:nowrap">${x.loanIn ? '' : `<button data-cmd="${x.id}" title="Cessione o prestito con le tue condizioni">Proponi</button>`}${m.dest && m.dest[x.id] ? ' <span class="pill gold" title="mandato al DS">' + esc(LOAN_F[m.dest[x.id].f].replace('Prestito ', 'prestito ')) + (m.dest[x.id].cl != null ? ' → ' + esc(club(m.dest[x.id].cl).name) : '') + '</span>' : ''}</td><td><select data-cmm="${x.id}" style="width:auto" ${x.loanIn ? 'disabled' : ''}>${[['', 'nessuna indicazione'], ['vendi', 'in vendita'], ['prest', 'da prestare'], ['inc', 'incedibile'], ['svin', 'da svincolare (buonuscita)']].map(([k, n]) => `<option value="${k}" ${(m.marks[x.id] || '') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></td></tr>`).join('');
@@ -221,6 +268,7 @@ function cmView() {
      <span>Direttore sportivo</span><span>${esc(ds)}</span>
      <span>Budget cartellini</span><span><b>${eur(left.fee)}</b> disponibili</span>
      <span class="mute">come si arriva</span><span class="mute" style="font-size:.85rem">${m.base != null ? `dalla società ${eur(m.base)}${m.carry ? ' + avanzo delle sessioni prima ' + eur(m.carry) : ''}` : `budget ${eur(m.budget - (m.inc || 0))}`}${m.inc ? ' + <span class="ok-t">cessioni ' + eur(m.inc) + '</span>' : ''}${m.spent ? ' − <span class="bad-t">acquisti ' + eur(m.spent) + '</span>' : ''}</span>
+     ${(m.inst || []).some(Boolean) || m.due ? `<span>Rate e riscatti</span><span class="warn-t">${m.due ? 'questa sessione ' + eur(m.due) + ' già tolti dal budget' : ''}${(m.inst || []).map((v, i) => v ? ` · ${i === 0 ? 'prossima sessione' : 'tra ' + (i + 1) + ' sessioni'} ${eur(v)}` : '').join('')}</span>` : ''}
      <span>Ingaggi in più</span><span><b>${eur(left.wage)}</b> l'anno <span class="mute">di ${eur(m.wage)}</span></span>
      <span>Osservatori</span><span>${(m.sc || []).length}/${cmScouts()} impegnati · <a class="lnk" onclick="VIEW='oss';render()">pagina Osservatori</a></span>
      <span>Richieste in corso</span><span>${m.req.length ? m.req.map(q => { const x = m.pool.find(z => z.id === q.id); return x ? esc(x.cognome) + (q.kind === 'prest' ? ' (prestito)' : '') : ''; }).join(', ') : 'nessuna'}</span></div>
@@ -230,18 +278,23 @@ function cmView() {
        <select id="cmR" style="width:auto"><option value="">tutte le posizioni</option>${['D', 'C', 'A'].map(r => `<option value="${r}" ${F.r === r ? 'selected' : ''}>${ROLES[r].name.toLowerCase()} (tutti)</option>`).join('')}${Object.keys(PG).map(k => `<option value="${k}" ${F.r === k ? 'selected' : ''}>${PG[k]}</option>`).join('')}</select>
        <select id="cmA" style="width:auto">${[40, 30, 26, 23, 21].map(a => `<option value="${a}" ${F.a === a ? 'selected' : ''}>${a === 40 ? 'ogni età' : 'fino a ' + a + ' anni'}</option>`).join('')}</select>
        <label style="width:auto;display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="cmF" style="width:auto" ${F.free ? 'checked' : ''}> solo svincolati</label>
-       <label style="width:auto;display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="cmM" style="width:auto" ${F.max ? 'checked' : ''}> nel budget</label></div>
-     <table class="sortable"><tr><th>Giocatore</th><th>Pos.</th><th class="n">Età</th><th>Squadra</th><th class="n" title="Più lo conosci (osservatori, stesso campionato), più la stima è precisa">Livello stimato</th><th class="n">Cartellino</th><th class="n">Ingaggio</th><th></th></tr>${rows || '<tr><td class="mute" colspan="8">Nessuno con questi filtri.</td></tr>'}</table></div>
+       <label style="width:auto;display:flex;gap:6px;align-items:center;margin:0"><input type="checkbox" id="cmM" style="width:auto" ${F.max ? 'checked' : ''}> nel budget</label>
+       <select id="cmD" style="width:auto">${[['', 'tutti'], ['vend', 'in vendita (o svincolati)'], ['prest', 'disponibili in prestito'], ['low', 'giovani delle serie inferiori']].map(([k, n]) => `<option value="${k}" ${(F.disp || '') === k ? 'selected' : ''}>${n}</option>`).join('')}</select>
+       <select id="cmRu" style="width:auto">${[['', 'qualsiasi ruolo da noi'], ['tit', 'da titolare'], ['rot', 'da rotazione'], ['ris', 'riserva']].map(([k, n]) => `<option value="${k}" ${(F.ruo || '') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+     <table class="sortable"><tr><th>Giocatore</th><th>Pos.</th><th class="n">Età</th><th>Squadra</th><th class="n" title="Più lo conosci (osservatori, stesso campionato), più la stima è precisa">Livello stimato</th><th class="n">Cartellino</th><th class="n">Ingaggio</th><th title="Che ruolo avrebbe da noi, secondo la stima">Da noi</th><th title="Probabilità che la trattativa vada in porto, secondo il DS">Fattibilità</th><th></th></tr>${rows || '<tr><td class="mute" colspan="10">Nessuno con questi filtri.</td></tr>'}</table></div>
    <div class="card"><h3>In uscita</h3><table><tr><th>Giocatore</th><th>Pos.</th><th class="n">Età</th><th class="n">Liv.</th><th>Mandato</th><th>Indicazione al DS</th></tr>${ros}</table></div>
+   ${typeof cmVivHTML === 'function' ? cmVivHTML(m) : ''}
    ${typeof cmOutHTML === 'function' ? cmOutHTML(m) : ''}
    ${log ? `<div class="card"><h3>Movimenti</h3><table>${log}</table></div>` : ''}</div>`;
 }
 function bindCm() {
   const F = SEL.cm || (SEL.cm = {});
-  if ($('#cmR')) { $('#cmR').onchange = e => { F.r = e.target.value; render(); }; $('#cmA').onchange = e => { F.a = +e.target.value; render(); }; $('#cmF').onchange = e => { F.free = e.target.checked; render(); }; $('#cmM').onchange = e => { F.max = e.target.checked ? 1 : 0; render(); }; }
+  if ($('#cmR')) { $('#cmR').onchange = e => { F.r = e.target.value; render(); }; $('#cmA').onchange = e => { F.a = +e.target.value; render(); }; $('#cmF').onchange = e => { F.free = e.target.checked; render(); }; $('#cmD').onchange = e => { F.disp = e.target.value; render(); }; $('#cmRu').onchange = e => { F.ruo = e.target.value; render(); }; $('#cmM').onchange = e => { F.max = e.target.checked ? 1 : 0; render(); }; }
   document.querySelectorAll('[data-cma]').forEach(b => b.onclick = () => { toast(cmAsk(b.dataset.cma, 'acq')); saveLocal(); render(); });
   document.querySelectorAll('[data-cms]').forEach(b => b.onclick = () => { toast(cmScout(b.dataset.cms)); saveLocal(); render(); });
   document.querySelectorAll('[data-cmd]').forEach(b => b.onclick = () => cmPropose(b.dataset.cmd));
+  document.querySelectorAll('[data-vpr]').forEach(b => b.onclick = () => { toast(cmPromote(b.dataset.vpr, false)); saveLocal(); render(); });
+  document.querySelectorAll('[data-vag]').forEach(b => b.onclick = () => { toast(cmPromote(b.dataset.vag, true)); saveLocal(); render(); });
   document.querySelectorAll('[data-rb]').forEach(b => b.onclick = () => { toast(cmBuyBack(+b.dataset.rb)); saveLocal(); render(); });
   document.querySelectorAll('[data-cmp]').forEach(b => b.onclick = () => { toast(cmAsk(b.dataset.cmp, 'prest')); saveLocal(); render(); });
   document.querySelectorAll('[data-cmm]').forEach(s => s.onchange = () => { const m = S.coach.cm; if (s.value) m.marks[s.dataset.cmm] = s.value; else delete m.marks[s.dataset.cmm]; saveLocal(); });
@@ -262,3 +315,47 @@ function cmAudit(m, c) {
   }
 }
 function cmSnap(m) { const t = S.coach.team; if (!t) return; m.snap = t.roster.map(x => [x.id, x.nome + ' ' + x.cognome, x.ruolo]); m.snapW = S.season * 60 + S.week; m.snapKey = t.key; }
+
+/* ---------- quando i soldi non bastano: contropartita tecnica, rate, prestito con obbligo ---------- */
+function cmAlts(m, x, fee, cash) {
+  const c = club(S.coach.job.clubId), t = S.coach.team, conf = (S.coach.board && S.coach.board.conf) || 50, out = [];
+  // contropartita: un nostro giocatore dello stesso livello della loro squadra, che non sia un titolare insostituibile
+  const fromStr = x.from >= 0 ? club(x.from).str : c.str;
+  const cands = t.roster.filter(y => !y.loanIn && !y.agg && cmCanLeave(y) && y.ovr > fromStr - 6).map(y => ({ y, v: Math.round(playerValue(y.ovr, y.eta, c.tier) * 0.85 / 500) * 500 }))
+    .filter(o => o.v >= fee * 0.25 && fee - o.v <= cash).sort((a, b) => a.y.ovr - b.y.ovr);
+  const cp = cands[0];
+  out.push(cp ? { k: 'cp', ok: true, pid: cp.y.id, lab: `Contropartita tecnica: ${cp.y.nome} ${cp.y.cognome} (valutato ${eur(cp.v)}) + ${eur(Math.max(0, fee - cp.v))}`, cash: Math.max(0, fee - cp.v) }
+    : { k: 'cp', ok: false, lab: 'Contropartita tecnica: nessuno dei nostri basta a coprire la differenza' });
+  // rate: un terzo adesso, il resto nelle due finestre estive successive (serve la fiducia della società)
+  const r3 = Math.round(fee / 3 / 500) * 500;
+  out.push(r3 <= cash && conf >= 45 ? { k: 'rate', ok: true, lab: `Pagamento in 3 rate: ${eur(r3)} adesso, il resto nelle prossime due sessioni`, cash: r3 }
+    : { k: 'rate', ok: false, lab: conf < 45 ? 'Pagamento a rate: la società non si fida abbastanza per indebitarsi' : `Pagamento a rate: anche la prima rata (${eur(r3)}) supera il budget` });
+  // prestito con obbligo di riscatto: quasi niente adesso, il cartellino si paga alla prossima finestra estiva
+  const now = Math.round(fee * 0.1 / 500) * 500;
+  out.push(x.from >= 0 && now <= cash ? { k: 'ob', ok: true, lab: `Prestito con obbligo di riscatto: ${eur(now)} adesso, ${eur(fee - now)} alla prossima sessione estiva`, cash: now }
+    : { k: 'ob', ok: false, lab: x.from < 0 ? 'Prestito con obbligo: è svincolato' : 'Prestito con obbligo: neanche la quota iniziale ci sta nel budget' });
+  return out;
+}
+// applica la formula scelta: ritorna quanto si paga adesso (o un messaggio se salta)
+function cmAltApply(m, x, a, fee) {
+  const c = club(S.coach.job.clubId), t = S.coach.team;
+  if (a.k === 'cp') {
+    const y = t.roster.find(z => z.id === a.pid); if (!y) return 'Il giocatore che avevamo offerto come contropartita non è più disponibile: operazione saltata.';
+    if (x.from >= 0 && R() < 0.3) return `Il ${club(x.from).name} non vuole ${y.cognome} come contropartita: vogliono solo soldi.`;
+    t.roster = t.roster.filter(z => z !== y); if (t.xi) t.xi = t.xi.map(i => i === y.id ? null : i);
+    m.wused = Math.max(0, m.wused - salaryFor(c.tier, y.ovr));
+    m.log.unshift({ s: S.season, w: S.week, t: 'out', n: y.nome + ' ' + y.cognome, r: y.ruolo, d: 'contropartita per ' + x.cognome, c: x.from >= 0 ? club(x.from).name : '—', f: 0 });
+    return a.cash;
+  }
+  m.inst = m.inst || [];
+  if (a.k === 'rate') { const rest = fee - a.cash; m.inst[0] = (m.inst[0] || 0) + Math.round(rest / 2); m.inst[1] = (m.inst[1] || 0) + Math.round(rest / 2); return a.cash; }
+  if (a.k === 'ob') { if (R() < 0.25) return `Il ${club(x.from).name} vuole i soldi subito: niente prestito con obbligo.`; m.inst[0] = (m.inst[0] || 0) + (fee - a.cash); return a.cash; }
+  return fee;
+}
+EVENTS.push({ k: 'cm_alt', from: (c, d) => 'DS — ' + d.club, when: () => false, t: (c, d) => 'Soldi che non bastano: ' + d.name,
+  b: (c, d) => `Mister, ${d.name} costa ${eur(d.fee)} e a budget abbiamo ${eur(d.left)}. Così com'è non si fa, ma possiamo provarci in un altro modo. Ricorda: ${d.alts.filter(a => a.ok).length ? 'rate e riscatti pesano sui budget delle prossime sessioni.' : ''}`, def: 3,
+  o: [0, 1, 2].map(i => [(c, d) => (d.alts[i].ok ? '' : '✗ ') + d.alts[i].lab, (c, m) => {
+      const a = m.data.alts[i]; if (!a.ok) return { _r: 'Non è possibile: ' + a.lab.split(': ').slice(1).join(': ') };
+      const cm = S.coach.cm; if (!cm) return { _r: '' };
+      cm.req.push({ id: m.data.id, kind: m.data.kind, w: S.season * 60 + S.week, st: 'go', alt: a });
+      return { _r: 'Il DS tratta con questa formula: risposta la prossima settimana.' }; }, '']).concat([['Lascia perdere', () => ({ _r: 'Lasciamo perdere.' }), '']]) });

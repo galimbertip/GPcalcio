@@ -383,6 +383,7 @@ function execNewSeason() {
   }
   refreshExecVac(10);
   if (typeof calPublish === 'function') calPublish();
+  if (dbOn() && typeof MK === 'function' && e.job && ['ds', 'dt'].includes(e.job.role)) { const mm = MK(), due = (mm.inst || []).shift(); if (due) { mkBudget().tr -= due; addMsg('Amministrazione', 'Rate dei trasferimenti', `Questa stagione paghiamo ${eur(due)} di rate per acquisti degli anni scorsi: già tolti dal budget trasferimenti.`); } }
 }
 
 /* ---------- diploma di direttore sportivo ---------- */

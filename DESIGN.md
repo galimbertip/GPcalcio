@@ -451,8 +451,22 @@ Regole della stagione 2026/27 (FIGC, Lega B, Lega Pro, LND, UEFA). Il nostro mon
 - **Controllo della rosa:** se un giocatore esce dalla rosa senza un movimento di mercato, ora compare nei movimenti come «uscito (motivo da verificare)» e arriva un messaggio con il contesto, da segnalare. Nelle simulazioni non succede; serve a trovare il caso dell'attaccante sparito.
 - **Metodo:** dopo ogni modifica, oltre ai test di sempre, gira un controllo di coerenza su più stagioni simulate (ogni entrata e uscita dalla rosa deve avere il suo movimento, niente valori rotti, niente doppioni).
 
+## V.0.17.0 — mercato vero, prima parte (fatto)
+- **Fattibilità dell'affare** in ogni riga del Mercato (allenatore) e della ricerca del DS: alta, media o bassa, con la percentuale e i motivi (titolare nella sua squadra, dovrebbe scendere di categoria, giocatore messo in vendita, svincolato, contratto in scadenza, fuori budget).
+- **Ruolo previsto da noi** (titolare fisso, titolare, rotazione, riserva) come colonna e come filtro.
+- **Filtri:** giocatori messi in vendita dalla loro società (più facili e un po' meno cari), disponibili in prestito, giovani delle serie inferiori (17-22 anni, costano poco e possono crescere).
+- **Mercato chiuso:** si possono chiedere pareri, mandare osservatori e preparare le operazioni: il DS tratta appena si apre la finestra (messaggio «Trattativa pronta»). A mercato chiuso la fattibilità ragiona sul budget atteso.
+- **Se i soldi non bastano** non è più un no secco. L'allenatore riceve dal DS fino a tre alternative:
+  - contropartita tecnica (un nostro giocatore valutato più un conguaglio);
+  - pagamento in 3 rate (serve la fiducia della società);
+  - prestito con obbligo di riscatto.
+  Il DS può offrire in 2 o 3 rate e aggiungere una contropartita tecnica all'offerta. Rate e riscatti si tolgono dai budget delle sessioni successive e si vedono nel Mercato.
+- **Vivaio della società** (allenatore): 9 ragazzi di 16-19 anni che crescono durante la stagione. «Promuovi» li porta in prima squadra; «Aggrega» li convoca per una partita, per le emergenze, e poi tornano. A 20 anni o li promuovi o lasciano il club.
+- **Amichevoli:** si cercano settimane libere nei sei mesi successivi (prima solo nelle dieci settimane dopo).
+- **Cognomi stranieri:** niente doppioni nella stessa squadra.
+
 ## Roadmap
-- **V.0.17 — mercato vero:** indicatore di fattibilità dell'affare; filtri per disponibili al prestito o alla cessione e per ruolo previsto da noi (titolare, riserva…); operazioni a mercato chiuso che partono all'apertura; giovanili del club come serbatoio (mercato ed emergenze); anagrafe completa anche da allenatore, con le serie inferiori, al posto dei giocatori generati.
+- **V.0.17.1 — anagrafe anche da allenatore:** i giocatori del mercato e delle altre squadre presi dall'anagrafe (tutte le categorie, giovanili comprese) invece che generati; il vivaio collegato alle giovanili vere del club.
 - **V.0.18 — campo e crescita:** affiatamento per posizione e per coppia di compagni; allenamenti individuali (anche in un nuovo ruolo); crescita legata a minuti e allenamento; in partita le formazioni delle due squadre con il voto in tempo reale; scelta dei numeri di maglia a inizio stagione (scelta, asta, dado, a caso).
 - **V.0.19 — mondo:** stagione dal 1/7 al 30/6 (sorteggi, rientri dai prestiti, fine attività); anagrafe di arbitri, guardalinee e giornalisti; classifiche secondarie (marcatori, Pallone d'Oro…); nazionali di tutti i paesi.
 - **Poi:** tutti i campionati del mondo, uno alla volta.

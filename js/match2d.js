@@ -75,7 +75,8 @@ function lmPool(cid, n) {
   if (n === 11 && typeof dbOn === 'function' && dbOn()) { const l = rosterOf(cid).slice().sort((a, b) => b.ovr - a.ovr); if (l.length >= 14) return l.map(x => ({ id: 'o' + x.id, n: x.cognome, r: x.ruolo })); }
   const rng = lmRng((typeof cid === 'string' ? 5000 + +cid.slice(1) : cid) * 977 + S.season * 13), out = [];
   // la nazionalità della squadra decide i cognomi (club stranieri delle coppe e dei campionati esteri)
-  const nat = typeof cid === 'string' ? FOREIGN[+cid.slice(1)][1] : (club(cid) || {}).nat, sur = () => (typeof natSurname === 'function' && natSurname(nat, rng)) || COGNOMI[Math.floor(rng() * COGNOMI.length)];
+  const nat = typeof cid === 'string' ? FOREIGN[+cid.slice(1)][1] : (club(cid) || {}).nat, used = new Set();
+  const sur = () => { for (let k = 0; k < 6; k++) { const n = (typeof natSurname === 'function' && natSurname(nat, rng)) || COGNOMI[Math.floor(rng() * COGNOMI.length)]; if (!used.has(n) || k === 5) { used.add(n); return n; } } };
   ['P', 'P', 'D', 'D', 'D', 'D', 'D', 'D', 'C', 'C', 'C', 'C', 'C', 'C', 'A', 'A', 'A', 'A', 'C', 'D'].forEach((r, i) => out.push({ id: 'g' + cid + '_' + i, n: sur(), r }));
   return out;
 }
