@@ -242,7 +242,7 @@ function cmWeek() {
     }
   }
   // fine stagione: tornano i prestiti (i tuoi rientrano, quelli presi in prestito ripartono)
-  if (S.week === END_WEEK + 1) {
+  if (S.week === JULY_W) {   // 30 giugno: finiscono i prestiti
     const t = co.team, gone = t.roster.filter(x => x.loanIn), r = cmLoanEnd(m, c);
     gone.forEach(x => { if (typeof coachDbOut === 'function') coachDbOut(x, x.from, 'rientro'); });
     gone.forEach(x => m.log.unshift({ s: S.season, w: S.week, t: 'out', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: 'fine prestito', c: x.from >= 0 && club(x.from) ? club(x.from).name : '—', f: 0 }));

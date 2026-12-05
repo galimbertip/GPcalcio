@@ -119,23 +119,25 @@ function lmArchive(LM) {
 
 /* ---------- calendario della squadra: tutte le partite, risultati e marcatori ---------- */
 function calClub() {
-  if (S.mode === 'coach') { const j = S.coach.job; return j ? { cid: j.clubId, comp: jobComp() } : null; }
-  if (S.mode === 'exec') { const j = S.exec.job; return j ? { cid: j.clubId, comp: compOfClub(j.clubId) } : null; }
-  return null;
+  const cid = S.mode === 'coach' ? (S.coach.job ? S.coach.job.clubId : null) : S.mode === 'exec' ? (S.exec.job ? S.exec.job.clubId : null) : null;
+  if (cid == null) return null;
+  // dopo il sorteggio di luglio il calendario è quello della stagione che sta per iniziare
+  if (S.nextComps && S.nextS === S.season + 1 && (S.mode !== 'coach' || S.coach.job.team === 'S')) { const c = club(cid), nc = c.nat ? S.nextComps.find(x => x.lg === c.lg) : S.nextComps.find(x => x.tier === c.tier && x.girone === c.girone && !x.nat); if (nc) return { cid, comp: nc, next: 1 }; }
+  return { cid, comp: S.mode === 'coach' ? jobComp() : compOfClub(cid) };
 }
 function calRows() {
   const cc = calClub(); if (!cc || !cc.comp) return [];
-  const { cid, comp } = cc, out = [], arch = (S.arch || []).filter(a => a.s === S.season && (a.h === cid || a.a === cid));
+  const { cid, comp } = cc, ss = cc.next ? S.season + 1 : S.season, out = [], arch = cc.next ? [] : (S.arch || []).filter(a => a.s === S.season && (a.h === cid || a.a === cid));
   comp.weeks.forEach(w => {
     const m = matchOfWeek(comp, cid, w); if (!m) return;
     const a = arch.find(x => x.w === w && !x.cup);
-    out.push({ w, day: 6, comp: comp.name, h: m.home ? cid : m.opp, a: m.home ? m.opp : cid, played: w < S.week || (w === S.week && (!flowCur() || flowCur().done)), arc: a, gh: a ? a.gh : null, ga: a ? a.ga : null });
+    out.push({ s: ss, w, day: 6, comp: comp.name, h: m.home ? cid : m.opp, a: m.home ? m.opp : cid, played: !cc.next && (w < S.week || (w === S.week && (!flowCur() || flowCur().done))), arc: a, gh: a ? a.gh : null, ga: a ? a.ga : null });
   });
   arch.filter(a => a.cup).forEach(a => out.push({ w: a.w, day: 2, comp: a.comp, h: a.h, a: a.a, played: a.w < S.week || !flowCur() || flowCur().done, arc: a, gh: a.gh, ga: a.ga }));
   // amichevoli organizzate e non ancora giocate
   if (typeof amList === 'function') amList().filter(a => a.cid === cid && !a.done && a.s === S.season).forEach(a => out.push({ w: a.w, day: 3, comp: 'Amichevole', h: a.home ? cid : a.opp, a: a.home ? a.opp : cid, played: false }));
   // turni di coppa ancora da giocare (se sei ancora dentro)
-  if (typeof cupOf === 'function') cupOf(cid).forEach(cp => {
+  if (typeof cupOf === 'function' && !cc.next) cupOf(cid).forEach(cp => {
     if (cp.winner != null) return;
     if (cp.lw) { (cp.lw || []).filter(w => w > S.week && !out.some(r => r.w === w && r.comp.startsWith(cp.name))).slice(0, 2).forEach(w => out.push({ w, day: 2, comp: cp.name, tbd: 'avversario dal sorteggio della fase campionato' })); return; }
     const rd = cp.sched && cp.sched[cp.r]; if (!rd) return;
@@ -147,19 +149,19 @@ function calRows() {
 function calView() {
   const cc = calClub(); if (!cc) return `<div class="card"><h2>Calendario</h2><p class="mute">Senza squadra non c'è calendario.</p></div>`;
   const cid = cc.cid, rows = calRows();
-  const dt = r => { const d = weekDate(S.season, r.w); d.setDate(d.getDate() + r.day); return d.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' }); };
+  const dt = r => { const d = weekDate(r.s || S.season, r.w); d.setDate(d.getDate() + r.day); return d.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' }); };
   const res = r => { if (r.tbd) return `<span class="mute">${esc(r.tbd)}</span>`; if (!r.played || r.gh == null) return '<span class="mute">—</span>';
     const my = r.h === cid ? r.gh : r.ga, ot = r.h === cid ? r.ga : r.gh; return `<b class="${my > ot ? 'ok-t' : my < ot ? 'bad-t' : ''}">${r.gh} - ${r.ga}</b>`; };
   const scorers = r => !r.played || !r.arc ? '' : r.arc.sc.map(([s, n, m]) => `<span class="${(s === 0 ? r.h : r.a) === cid ? '' : 'mute'}">${esc(n)} ${esc(m)}</span>`).join(', ');
   const nm = id => id == null ? '' : `${crest(lmClub(id))} ${esc(lmClub(id).name)}`;
   const body = rows.map(r => `<tr class="${r.w === S.week ? 'me' : ''}"><td class="mute" style="white-space:nowrap">${dt(r)}</td><td>${esc(r.comp)}</td><td>${r.tbd ? '' : nm(r.h) + ' – ' + nm(r.a)}</td><td class="n">${res(r)}</td><td style="font-size:.85rem">${scorers(r)}</td></tr>`).join('');
-  return `${typeof amHTML === 'function' ? amHTML() : ''}<div class="card"><h2>Calendario · ${esc(club(cid).name)} · ${seasonLabel(S.season)}</h2>
+  return `${typeof amHTML === 'function' ? amHTML() : ''}<div class="card"><h2>Calendario · ${esc(club(cid).name)} · ${seasonLabel(cc.next ? S.season + 1 : S.season)}</h2>${cc.next ? '<p class="ok-t" style="margin:0">Calendario della prossima stagione, sorteggiato a luglio.</p>' : ''}
     <p class="mute" style="margin-top:0">Le partite vere della stagione: campionato (la domenica), coppe (a metà settimana) e amichevoli. Le amichevoli le organizzi qui sopra. I turni di coppa si conoscono dopo il sorteggio.</p>
     <table class="nosort"><tr><th>Data</th><th>Competizione</th><th>Partita</th><th class="n">Risultato</th><th>Marcatori</th></tr>${body || '<tr><td colspan="5" class="mute">Il calendario esce all\'inizio della stagione.</td></tr>'}</table></div>`;
 }
 // messaggio con il calendario appena pubblicato
 function calPublish() {
-  const cc = calClub(); if (!cc || !cc.comp) return;
+  const cc = calClub(); if (!cc || !cc.comp || S.calPub === S.season) return;   // già annunciato al sorteggio di luglio
   const rows = calRows().filter(r => !r.tbd).slice(0, 5), cid = cc.cid;
   addMsg('Lega — ' + cc.comp.name, 'È uscito il calendario della stagione', `Il calendario di ${cc.comp.name} è ufficiale. Le prime giornate:\n` +
     rows.map(r => { const d = weekDate(S.season, r.w); d.setDate(d.getDate() + r.day); return `• ${d.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' })}: ${lmClub(r.h).name} – ${lmClub(r.a).name}`; }).join('\n') + '\n\nTutte le partite, con risultati e marcatori, nella pagina Calendario.', { must: 1 });
@@ -179,4 +181,13 @@ function clubLastXI(cid) {
   }
   const by = r => list.filter(x => x[1] === r).map(x => esc(x[0])).join(', ');
   return `<h3 style="margin-top:14px">${tit}</h3><div class="kv" style="font-size:.9rem">${['P', 'D', 'C', 'A'].map(r => `<span class="mute">${ROLES[r].name}</span><span>${by(r) || '—'}</span>`).join('')}</div>`;
+}
+
+// a metà luglio: il sorteggio dei calendari della prossima stagione
+function calPublishNext() {
+  const cc = calClub(); if (!cc || !cc.comp || !cc.next) return;
+  const rows = calRows().filter(r => !r.tbd).slice(0, 5);
+  S.calPub = S.season + 1;
+  addMsg('Lega — ' + cc.comp.name, 'Sorteggio dei calendari: la prossima stagione', `Sorteggiati i calendari di ${cc.comp.name} ${seasonLabel(S.season + 1)}. Le prime giornate:\n` +
+    rows.map(r => { const d = weekDate(r.s, r.w); d.setDate(d.getDate() + r.day); return `• ${d.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' })}: ${lmClub(r.h).name} – ${lmClub(r.a).name}`; }).join('\n') + '\n\nTutto il calendario nella pagina Calendario.', { must: 1 });
 }

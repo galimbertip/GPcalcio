@@ -9,7 +9,7 @@ function renderCoach() {
   const p = S.player, co = S.coach, j = co.job, c = j ? club(j.clubId) : null, unread = S.msgs.filter(m => !m.read).length;
   $('#top').innerHTML = `${logoHTML()}
     <div class="club">${crest(c)}<div><b>Mister ${esc(p.cognome)}</b><br><span class="mute" style="font-size:.8rem">${j ? esc(RUOLI_T[j.role]) + ' · ' + esc(teamLabel(j.clubId, j.team)) + ' · ' + esc(c.name) : 'Senza squadra'}</span></div></div>
-    <div class="date">${fmtDate(flowDate())}<br><small>Stagione ${seasonLabel(S.season)} · settimana ${S.week}</small></div>
+    <div class="date">${fmtDate(flowDate())}<br><small>${seasonTop()}</small></div>
     ${contHTML()}`;
   $('#side').innerHTML = CMENU.map(([k, n]) => `<button data-v="${k}" class="${VIEW === k ? 'on' : ''}">${n}${k === 'posta' && unread ? `<span class="badge">${unread}</span>` : ''}</button>`).join('');
   document.querySelectorAll('#side button').forEach(b => b.onclick = () => { VIEW = b.dataset.v; SEL = {}; render(); });
@@ -240,7 +240,7 @@ CVIEWS.allen = () => {
    <div class="card">${calendarHTML(coachWeekPlan)}</div></div>`;
 };
 CBIND.allen = () => {
-  const t = S.coach.team;
+  const t = S.coach.team; if (!S.coach.job || !t) return;
   document.querySelectorAll('[data-day]').forEach(s => s.onchange = () => {
     const d = +s.dataset.day, n = +s.dataset.n, cur = (t.plan.d[d] || []).slice();
     cur[n] = s.value || null; t.plan.d[d] = cur.filter(Boolean); if (!t.plan.d[d].length) delete t.plan.d[d];
@@ -256,8 +256,8 @@ CVIEWS.comp = () => {
   if (comp.kind === 'youth' && comp.base) return `<div class="card"><h2>${esc(comp.name)}</h2><p class="mute">Attività di base: niente classifiche.</p>${resTable(S.myRes.slice().reverse())}</div>`;
   return `<div class="grid">${tableCard(comp, j.clubId)}${j.team === 'S' ? cupsBox(j.clubId) : ''}<div class="card"><h3>Risultati</h3>${resTable(S.myRes.slice().reverse())}</div></div>`;
 };
-CVIEWS.squadra = () => jobFormat().n === 11 && S.coach.job ? rosterView() : CVIEWS.squadraOld();
-CBIND.squadra = () => { if (!(jobFormat().n === 11 && S.coach.job)) CBIND.squadraOld(); if (typeof restBind === 'function') restBind(() => S.coach.team.roster); if (typeof indBind === 'function') { indBind(() => S.coach.team.roster); numBind(S.coach.team); } };
+CVIEWS.squadra = () => !S.coach.job ? rosterView() : jobFormat().n === 11 ? rosterView() : CVIEWS.squadraOld();   // senza panchina: rosterView mostra «Nessuna squadra»
+CBIND.squadra = () => { if (!S.coach.job || !S.coach.team) return; if (jobFormat().n !== 11) CBIND.squadraOld(); if (typeof restBind === 'function') restBind(() => S.coach.team.roster); if (typeof indBind === 'function') { indBind(() => S.coach.team.roster); numBind(S.coach.team); } };
 CVIEWS.tattica = () => tacticView();
 CBIND.tattica = () => tacBind();
 CVIEWS.oss = () => scoutsView();

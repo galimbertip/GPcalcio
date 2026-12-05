@@ -524,9 +524,19 @@ Regole della stagione 2026/27 (FIGC, Lega B, Lega Pro, LND, UEFA). Il nostro mon
 - **DS, cifre leggibili:** sotto ogni cifra da digitare c'è l'importo scritto per esteso (si vedono gli zeri), con l'avviso se supera il budget. Nelle trattative c'è anche il valore di mercato del giocatore.
 - **DS, richieste più giuste:** la società che vende chiede il valore del giocatore, un po' di più per un titolare (+15%) o il migliore della rosa (+15%), un po' di più a un club più grande e un po' meno a uno più piccolo, mai oltre una volta e mezza il valore. Prima i rincari si sommavano fino a 2-3 volte.
 
+## V.0.19.0 — la stagione sportiva dal 1° luglio al 30 giugno; correzioni (fatto)
+- **Stagione sportiva 1/7 – 30/6:**
+  - fine campionato (inizio giugno): classifiche, playoff, playout, promozioni e retrocessioni;
+  - 1° luglio: scadono i contratti, finiscono i prestiti (si rientra o si riscatta), si ritira chi smette, crescono i giocatori dell'anagrafe, si sistemano le seconde squadre; arriva il budget del DS; l'intestazione passa alla nuova stagione («Stagione 2027/28 · precampionato»);
+  - metà luglio: sorteggio dei calendari della stagione successiva, con il messaggio delle prime giornate e il Calendario già della nuova stagione; a settembre si gioca esattamente quel calendario.
+  Il calendario delle partite e delle coppe resta quello di prima.
+- **DS e presidente in partita:** sotto le formazioni ci sono il modulo, l'allenatore e il suo stile per tutte e due le squadre (per l'allenatore: la tua disposizione con e senza palla). La partita non si apre più già finita quando c'è il «Via!».
+- **Relazione dell'osservatore del DS:** stelle scritte bene (★★★½☆) invece del codice; un giocatore non viene più confrontato con sé stesso; se è già tuo, lo dice.
+- **Dopo un esonero:** le pagine Squadra, Allenamento e Partita non vanno più in errore.
+
 ## Roadmap
 - **Vivaio vero:** il vivaio dell'allenatore collegato alle giovanili del club (Primavera, Under 17…) che si giocano nella carriera da calciatore.
-- **V.0.19 — mondo:** stagione dal 1/7 al 30/6 (sorteggi, rientri dai prestiti, fine attività); anagrafe di arbitri, guardalinee e giornalisti; classifiche secondarie (marcatori, Pallone d'Oro…); nazionali di tutti i paesi.
+- **V.0.19.1 — mondo:** anagrafe di arbitri, guardalinee e giornalisti; classifiche secondarie (marcatori, assist, Pallone d'Oro…); nazionali di tutti i paesi.
 - **Poi:** tutti i campionati del mondo, uno alla volta.
 - **Sorteggio a luglio:** oggi promozioni, retrocessioni e calendari si fanno al cambio di stagione (inizio settembre nel gioco); vanno anticipati a metà luglio, così il calendario esce prima del ritiro come nella realtà.
 - **Vita di squadra, seconda parte:** conferenze stampa per DS e presidente; vita fuori dal campo (famiglia, scuola e lavoro nei dilettanti, fidanzata/o e figli, trasferimenti che pesano sulla famiglia); amicizie che ti seguono in altre squadre e ex compagni che ritrovi da allenatore o dirigente; rapporti con staff, dirigenti e giornalisti; saluti a fine carriera.

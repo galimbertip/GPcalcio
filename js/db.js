@@ -196,6 +196,7 @@ function dbSeasonEnd() {
   // vivai: ragazzi che salgono in prima squadra (nella tua società i compagni della tua Juniores)
   const me = dbMe(), yr = me && S.rosters && S.rosters.Y && me && S.rosters.Y.clubId === me.id ? S.rosters.Y : null;
   S.clubs.forEach(c => {
+    if (ccid != null && c.id === ccid) return;   // la squadra dell'allenatore: il vivaio lo gestisce lui
     if (yr && c.id === me.id) {
       yr.list.filter(x => !x.gone && x.eta >= 18).sort((a, b) => b.ovr - a.ovr).slice(0, 3).forEach(x => {
         const n = dbNewPlayer({ ruolo: x.ruolo, ovr: x.ovr, age: x.eta + 0.3, cl: c.id, nome: x.nome, cognome: x.cognome, lato: x.lato, ct: 2 });

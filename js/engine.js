@@ -1,8 +1,9 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.18.0', saveKey: 'gpverse_gpcalcio_save' };
-const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.19.0', saveKey: 'gpverse_gpcalcio_save' };
+const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
+const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
 let S = null;                // stato di gioco
@@ -678,7 +679,7 @@ function rosterLato(x) { if (!x.lato) x.lato = x.ruolo === 'P' ? 'c' : pick(x.ru
 function assignPositions(starters, f) {
   const rows = lineSlots(f); if (!rows) return;
   const slots = []; rows.forEach((row, ri) => row.c.forEach((code, ci) => slots.push({ code, r: row.r, ri, ci, n: row.c.length, x: null })));
-  // V.0.18.0: conta il lato ma soprattutto quanto il giocatore sa giocare in quella casella (posizione naturale prima di tutto)
+  // V.0.19.0: conta il lato ma soprattutto quanto il giocatore sa giocare in quella casella (posizione naturale prima di tutto)
   const fitOf = (x, s) => typeof posFit === 'function' ? (x.me ? (myPosMap()[SLOT_G[s.code]] || 1) : posFit(x, s.code)) : 10;
   const dist = (x, s) => Math.abs(SIDE_I[x.lato || 'c'] - SIDE_I[POSTI[s.code].s]) * 0.6 + (20 - fitOf(x, s)) / 4;
   const put = (x, list) => { let best = null; list.forEach(s => { if (!s.x && (!best || dist(x, s) < dist(x, best))) best = s; }); if (best) { best.x = x; x.pos = best.code; x.ri = best.ri; x.ci = best.ci; x.rn = best.n; } };
@@ -1297,7 +1298,7 @@ function newSeason() {
   if (p.loan && p.loan.u < S.season && typeof pLoanEnd === 'function') pLoanEnd();   // fine del prestito: si torna (o ti riscattano)
   applyCut();
   if (typeof dbOn === 'function' && dbOn()) dbSyncStr();     // dopo il mercato estivo
-  buildSeniorComps();
+  useNextComps();
   buildYouthComp();
   S.ss = { pres: 0, presPS: 0, min: 0, gol: 0, ass: 0, voti: [], team: 0, gialli: 0, rossi: 0 };
   if (S.player) { S.player.diff = 0; S.player.hot = 0; }
@@ -1392,6 +1393,7 @@ function advanceWeek() {
   if (pm && pm.result) { rec = processPlayerMatch(pm); pm.rec = rec; if (typeof lmBuild === 'function') lmBuild(pm, rec); if (typeof scoutMeWeek === 'function') scoutMeWeek(); }
   if (typeof flowMarkB === 'function') flowMarkB();
   weekly(pm);
+  if (typeof julyWeek === 'function') julyWeek();
   calendarEvents();
   return rec;
 }
@@ -1458,7 +1460,7 @@ function dbAfterLoad() {
   DB = dbLoad();
   if (!DB && (S.mode === 'player' || !S.mode) && S.player && S.player.status !== 'retired') { dbInit(); dbSaveNow(); }
   // carriera da dirigente (V.0.7.0): anche il DS lavora sull'anagrafe
-  if (S.mode === 'coach' && !DB && typeof dbInit === 'function') { dbInit(); if (S.coach) S.coach.dbLinked = false; }   // allenatore (V.0.18.0): l'anagrafe serve anche qui
+  if (S.mode === 'coach' && !DB && typeof dbInit === 'function') { dbInit(); if (S.coach) S.coach.dbLinked = false; }   // allenatore (V.0.19.0): l'anagrafe serve anche qui
   if (S.mode === 'exec' && S.exec) {
     const e = S.exec;
     if (!DB) { dbInit(); }
@@ -1476,3 +1478,27 @@ function dbAfterLoad() {
 function hasLocal() { try { return !!localStorage.getItem(GAME.saveKey); } catch (e) { return false; } }
 
 if (typeof module !== 'undefined') module.exports = { get S() { return S; }, newGame, advanceWeek, startingClubs, joinStartingClub, ovr, ageNow, acceptOffer, declineOffer, retire, openOffers, sortedTable };
+
+/* ---------- la stagione sportiva va dal 1° luglio al 30 giugno (V.0.19.0) ----------
+   Il calendario delle partite resta quello di sempre (settimana 1 = inizio settembre). Cambiano i momenti:
+   - fine campionato (inizio giugno): classifiche, playoff, promozioni e retrocessioni;
+   - 1° luglio: contratti che scadono, prestiti che tornano, ritiri, crescita dei giocatori dell'anagrafe, seconde
+     squadre; l'intestazione passa alla nuova stagione;
+   - metà luglio: sorteggio dei calendari della stagione successiva (si vedono subito e poi vengono rispettati). */
+function seasonNow() { return S.week >= JULY_W ? S.season + 1 : S.season; }
+function seasonTop() { return 'Stagione ' + seasonLabel(seasonNow()) + (S.week >= JULY_W ? ' · precampionato' : ' · settimana ' + S.week); }
+function julyWeek() {
+  if (S.dbEndDue && S.week >= JULY_W) {
+    S.dbEndDue = false;
+    if (typeof dbOn === 'function' && dbOn()) { dbSeasonEnd(); if (typeof bSeasonMoves === 'function') bSeasonMoves(); if (typeof dbFill === 'function') dbFill(); if (typeof coachDbSync === 'function') coachDbSync(); }
+  }
+  if (S.week === JULY_W + 2 && S.nextS !== S.season + 1) {   // sorteggio dei calendari
+    const old = S.comps; buildSeniorComps(); S.nextComps = S.comps; S.comps = old; S.nextS = S.season + 1;
+    if (typeof calPublishNext === 'function') calPublishNext();
+  }
+}
+// a settembre si gioca con i calendari già sorteggiati a luglio
+function useNextComps() {
+  if (S.dbEndDue) { S.dbEndDue = false; if (typeof dbOn === 'function' && dbOn()) { dbSeasonEnd(); if (typeof bSeasonMoves === 'function') bSeasonMoves(); } }
+  if (S.nextComps && S.nextS === S.season) { S.comps = S.nextComps; delete S.nextComps; } else buildSeniorComps();
+}

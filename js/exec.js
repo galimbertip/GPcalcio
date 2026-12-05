@@ -266,6 +266,7 @@ function advanceExecWeek() {
   if (typeof condWeekClub === 'function') condWeekClub();   // stanchezza e stress della rosa del club
   execWeekly();
   execEvents();
+  if (typeof julyWeek === 'function') julyWeek();
   return rec;
 }
 function execMatch(pm) {
@@ -381,7 +382,7 @@ function execNewSeason() {
   S.season++; S.week = 1;
   const e = E_();
   if (dbOn()) dbSyncStr();          // dopo il mercato estivo
-  buildSeniorComps();
+  useNextComps();
   S.myRes = [];
   if (e.job) {
     const c = club(e.job.clubId);

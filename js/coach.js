@@ -497,6 +497,7 @@ function advanceCoachWeek() {
   if (typeof flowMarkB === 'function') flowMarkB();
   coachWeekly();
   coachEvents();
+  if (typeof julyWeek === 'function') julyWeek();
   if (S.week === PRE_WEEK_C && typeof preSpawn === 'function') preSpawn();
   if (S.week === 1 && typeof numSpawn === 'function') numSpawn();   // numeri di maglia della nuova stagione
   if (typeof cmOn === 'function') { if (cmOn()) cmSnap(cmState()); else if (co.cm) delete co.cm.snap; }
@@ -609,7 +610,7 @@ function coachSeasonEnd() {
 function coachNewSeason() {
   S.season++; S.week = 1;
   const co = C_();
-  buildSeniorComps();
+  useNextComps();
   if (co.job) {
     if (co.job.fresh) delete co.job.fresh; else co.job.years--;
     if (co.job.years <= 0) {

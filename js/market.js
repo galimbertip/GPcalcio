@@ -153,12 +153,12 @@ function mkScoutWeek() {
     m.kn[x.id] = clamp(Math.max(m.kn[x.id] || 0, 80 + e.attrs.val), 0, 100);
     const ks = AK.filter(k => x.ruolo === 'P' ? true : !['rif', 'pre'].includes(k)).sort((a, b) => x.at[b] - x.at[a]);
     const nm = k => ATTRS.find(a => a[0] === k)[1].toLowerCase();
-    const me = club(mkMine()), est = mkEst(x), pot = mkEstPot(x), my = rosterOf(me.id).filter(y => y.ruolo === x.ruolo).sort((a, b) => b.ovr - a.ovr);
+    const me = club(mkMine()), est = mkEst(x), pot = mkEstPot(x), my = rosterOf(me.id).filter(y => y.ruolo === x.ruolo && y !== x).sort((a, b) => b.ovr - a.ovr);   // senza confrontarlo con sé stesso
     const tit = my[XI_N[x.ruolo] - 1], verdict = !tit || est[2] > tit.ovr + 1.5 ? 'Da prendere: sarebbe titolare da noi.' : est[2] > (my[XI_N[x.ruolo] * 2 - 1] || tit).ovr ? 'Utile come alternativa, alza il livello della rosa.' : pot[1] > me.str + 4 && plEta(x) < 22 ? 'Oggi non basta, ma ha margini: da seguire o prendere in prestito.' : 'Non è all\'altezza della nostra rosa.';
     const rep = `${mkNm(x)}, ${plEta(x)} anni, ${mkR(x)}${x.cl >= 0 ? ' del ' + club(x.cl).name + ' (' + lgName(club(x.cl)) + ', ' + RANK_T[plRank(x)] + ')' : ', svincolato'}.\n` +
-      `Livello oggi: ${starStr(stars(est[0]))} – ${starStr(stars(est[1]))}. Potenziale: ${starStr(stars(pot[0]))} – ${starStr(stars(Math.min(99, pot[1])))}.\n` +
+      `Livello oggi: ${starTxt5(stars(est[0]))} – ${starTxt5(stars(est[1]))}. Potenziale: ${starTxt5(stars(pot[0]))} – ${starTxt5(stars(Math.min(99, pot[1])))}.\n` +
       `Punti forti: ${ks.slice(0, 3).map(nm).join(', ')}. Punti deboli: ${ks.slice(-2).map(nm).join(', ')}.\n` +
-      (typeof posList === 'function' ? `Posizioni: ${(posList(x, 13).length ? posList(x, 13) : [bestPos(x)]).map(k => PG[k].toLowerCase()).join(', ')}. ${(o => o ? 'Da noi in quella posizione oggi gioca ' + mkNm(o) + (o.ovr > x.ovr ? ', che è più forte.' : ', che è meno forte.') : 'Da noi in quella posizione non c\'è un titolare di ruolo.')(rosterOf(me.id).filter(y => bestPos(y) === bestPos(x)).sort((a, b) => b.ovr - a.ovr)[0])}\n` : '') +
+      (typeof posList === 'function' ? `Posizioni: ${(posList(x, 13).length ? posList(x, 13) : [bestPos(x)]).map(k => PG[k].toLowerCase()).join(', ')}. ${x.cl === mkMine() ? 'È già un nostro giocatore.' : (o => o ? 'Da noi in quella posizione oggi gioca ' + mkNm(o) + (o.ovr > x.ovr ? ', che è più forte.' : ', che è meno forte.') : 'Da noi in quella posizione non c\'è un titolare di ruolo.')(rosterOf(me.id).filter(y => y !== x && bestPos(y) === bestPos(x)).sort((a, b) => b.ovr - a.ovr)[0])}\n` : '') +
       (x.cl >= 0 ? `Contratto: ancora ${x.ct} ${x.ct > 1 ? 'stagioni' : 'stagione'}, circa ${eur(plWage(x))} l'anno. Valore stimato: ${eur(mkValue(x))}.${x.cr ? ' Ha una clausola rescissoria di ' + eur(x.cr) + '.' : ''}\n` : `Chiede circa ${eur(Math.round(salaryFor(me.tier, x.ovr) / 100) * 100)} l'anno.\n`) +
       `Giudizio: ${verdict}`;
     m.rep.unshift({ pid: x.id, w: now, t: rep }); if (m.rep.length > 25) m.rep.pop();
@@ -705,3 +705,6 @@ function mkFeas(x, val) {
   p = Math.min(0.97, p);
   return { p, lab: p > 0.7 ? 'alta' : p > 0.45 ? 'media' : 'bassa', cls: p > 0.7 ? 'ok-t' : p > 0.45 ? 'warn-t' : 'bad-t', why };
 }
+
+// stelle come testo (nei messaggi, dove l'HTML non si vede): ★★★½☆
+function starTxt5(n) { const f = Math.floor(n), h = n - f >= 0.5; return '★'.repeat(clamp(f, 0, 5)) + (h ? '½' : '') + '☆'.repeat(Math.max(0, 5 - f - (h ? 1 : 0))); }

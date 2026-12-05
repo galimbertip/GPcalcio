@@ -285,7 +285,7 @@ function lmFeed(LM, k) {
   LM.subs.filter(x => x.k <= k).forEach(x => out.push([x.k, `🔁 <b>${lmMinLab(LM.M, x.k)}</b> ${esc(lmClub(x.s === 0 ? LM.h : LM.a).name)}: ${x.inMe ? 'entri tu' : 'entra ' + esc(x.inN)}, ${x.outMe ? 'esci tu' : 'esce ' + esc(x.out || '')}`, 0]));
   return out.sort((a, b) => b[0] - a[0]).slice(0, 14).map(x => `<div class="${x[2] ? 'lm-g' : ''}">${x[1]}</div>`).join('');
 }
-function lmCanChange(LM) { return LM.coach && LM.seen < LM.M.len * 60 - 30 && LM.season === S.season && LM.week === S.week && !LM.post && (LM.compId != null || (LM.cupRef && !LM.cupRef.first)); }
+function lmCanChange(LM) { return LM.coach && !!(S.coach && S.coach.job) && LM.seen < LM.M.len * 60 - 30 && LM.season === S.season && LM.week === S.week && !LM.post && (LM.compId != null || (LM.cupRef && !LM.cupRef.first)); }
 function matchView() {
   const LM = S.lastMatch;
   if (!LM) return `<div class="card"><h2>Partita</h2><p class="mute">Qui guardi le partite della tua squadra in 2D. Gioca la prossima e torna qui.</p>
@@ -335,6 +335,7 @@ function bindMatch() {
   const key = lmKey(LM), sk = LM.season + ':' + LM.week + ':' + LM.comp + ':' + LM.h;
   if (LMV.kfKey !== key) { LM.M.poss = clamp(0.5 + (LM.M.lam[0] * LM.M.mod[0] - LM.M.lam[1] * LM.M.mod[1]) / 6, 0.32, 0.68); LMV.kf = lmBall(LM); LMV.kfKey = key; }
   if (LMV.seenKey !== sk) { LMV.t = LM.seen || 0; LMV.seenKey = sk; LMV.ht = 0; LMV.hold = 0; LMV.jump = 0; }
+  if (lmPreKick(LM)) { LMV.t = 0; LMV.play = false; LM.seen = 0; }   // prima del «Via!» la partita non è ancora cominciata
   $('#lmPlay').onclick = () => { if (LMV.ht) { LMV.ht = 0; LMV.t += 0.5; } LMV.play = !LMV.play; $('#lmPlay').textContent = LMV.play ? '⏸ Pausa' : '▶ Gioca'; };
   $('#lmSpd').onchange = e => { LMV.speed = e.target.value; };
   $('#lmRestart').onclick = () => { LMV.ht = 0; LMV.t = 0; LMV.play = true; $('#lmPlay').textContent = '⏸ Pausa'; };
@@ -415,9 +416,17 @@ function lmLiveVotes(LM, k) {
     return { n: o.me ? (S.player ? S.player.cognome : 'Tu') : o.n, num: q.num, r: q.r, me: !!o.me, v: Math.round(clamp(v, 3, 10) * 2) / 2, sub: !!from };
   }));
 }
+// come gioca una squadra: modulo, allenatore e stile
+function lmHowPlays(LM, s) {
+  const cid = s === 0 ? LM.h : LM.a;
+  if (S.mode === 'coach' && S.coach.job && cid === S.coach.job.clubId && S.coach.team && S.coach.team.tac) { const tc = S.coach.team.tac; return `${tc.att}${tc.def !== tc.att ? ' (senza palla ' + tc.def + ')' : ''} · la tua squadra`; }
+  const z = typeof cid === 'number' && typeof dbOn === 'function' && dbOn() && typeof coachOfClub === 'function' ? coachOfClub(cid, 'S') : null, c = lmClub(cid);
+  const st = { tec: 'gioco tecnico', fis: 'gioco fisico', tat: 'gioco tattico', att: 'offensivo', dif: 'difensivo' };
+  return `${(z && z.mod) || c.mod || '4-4-2'}${z ? ' · all. ' + z.name + (st[z.style] ? ', ' + st[z.style] : '') : c.coach ? ' · all. ' + c.coach : ''}`;
+}
 function lmLineHTML(LM, k) {
   const L = lmLiveVotes(LM, k), names = [lmClub(LM.h).name, lmClub(LM.a).name];
-  const col = (l, s) => `<div><b style="font-size:.85rem">${esc(names[s])}</b><table class="nosort">${l.map(p => `<tr${p.me ? ' class="me"' : ''}><td class="n mute">${p.num}</td><td>${esc(p.n)}${p.sub ? ' <span class="mute" title="Entrato dalla panchina">↑</span>' : ''}</td><td class="n"><span class="vchip ${p.v >= 7 ? 'ok' : p.v < 6 ? 'ko' : ''}">${p.v.toFixed(1)}</span></td></tr>`).join('')}</table></div>`;
+  const col = (l, s) => `<div><b style="font-size:.85rem">${esc(names[s])}</b><div class="mute" style="font-size:.75rem;margin-bottom:2px">${esc(lmHowPlays(LM, s))}</div><table class="nosort">${l.map(p => `<tr${p.me ? ' class="me"' : ''}><td class="n mute">${p.num}</td><td>${esc(p.n)}${p.sub ? ' <span class="mute" title="Entrato dalla panchina">↑</span>' : ''}</td><td class="n"><span class="vchip ${p.v >= 7 ? 'ok' : p.v < 6 ? 'ko' : ''}">${p.v.toFixed(1)}</span></td></tr>`).join('')}</table></div>`;
   return col(L[0], 0) + col(L[1], 1);
 }
 function lmPanel(LM, k, end) {

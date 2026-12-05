@@ -186,7 +186,7 @@ function cmLoanEnd(m, c) {
 }
 // cessioni passate: recompra e percentuale sulla rivendita
 function cmSoldWeek(m, c) {
-  if (S.week !== END_WEEK + 2) return;
+  if (S.week !== JULY_W + 1) return;
   (m.sold || []).forEach(o => {
     o.eta++; if (o.eta <= 24 && o.pot > o.ovr) o.ovr = Math.min(o.pot, o.ovr + rnd(0.5, 2.5)); else if (o.eta > 30) o.ovr -= rnd(0, 1.5);
     o.rbv = o.rb ? Math.round(o.rb * (1 + Math.max(0, o.ovr - o.o0) / 20) / 1000) * 1000 : 0;

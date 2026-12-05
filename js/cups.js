@@ -529,7 +529,7 @@ function promoteRelegate() {
   if (typeof bFixTiers === 'function') bFixTiers();   // le seconde squadre restano sotto la prima
   fillWorld();
   const dbw = typeof dbOn === 'function' && dbOn();
-  if (dbw) { dbSeasonEnd(); if (typeof bSeasonMoves === 'function') bSeasonMoves(); }
+  if (dbw) S.dbEndDue = true;   // contratti, prestiti, ritiri: il 1° luglio (julyWeek)
   if (typeof fxFixNames === 'function') fxFixNames();
   S.clubs.forEach(c => {
     if (c.nat) { c.youth = Math.round((c.youth + (c.str + 1 - c.youth) * 0.15 + gauss() * 1.5) * 10) / 10; return; }
