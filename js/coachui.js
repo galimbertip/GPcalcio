@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — interfaccia della carriera da allenatore (V.0.3.0) */
 'use strict';
 
-const CMENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['lavoro', 'Lavoro'], ['societa', 'Richieste alla società'], ['patentini', 'Patentini'], ['squadra', 'Squadra'], ['cmerc', 'Mercato'], ['spog', 'Spogliatoio'],
+const CMENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['lavoro', 'Lavoro'], ['societa', 'Richieste alla società'], ['patentini', 'Patentini'], ['squadra', 'Squadra'], ['tattica', 'Tattica'], ['cmerc', 'Mercato'], ['spog', 'Spogliatoio'],
   ['allen', 'Allenamento'], ['partita', 'Partita'], ['comp', 'Competizione'], ['mondo', 'Campionati'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']];
 const CVIEWS = {}, CBIND = {};
 
@@ -156,7 +156,7 @@ CVIEWS.patentini = () => {
 function shortDate(w) { const d = weekDate(S.season, w); return d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }); }
 CBIND.patentini = () => document.querySelectorAll('[data-en]').forEach(b => b.onclick = () => { const e = enrollCourse(b.dataset.en); toast(e || 'Iscrizione fatta'); saveLocal(); render(); });
 
-CVIEWS.squadra = () => {
+CVIEWS.squadraOld = () => {
   const co = S.coach, j = co.job;
   if (!j) return `<div class="card"><h2>Nessuna squadra</h2><p class="mute">Trova una panchina in <b>Lavoro</b>.</p></div>`;
   const t = co.team, f = jobFormat(), comp = jobComp(), base = comp.kind === 'youth' && comp.base, capo = j.role === 'capo';
@@ -197,7 +197,7 @@ function xiWarning(xi, f, t) {
   ['D', 'C', 'A'].forEach(r => { if (cnt[r] > sl[r]) w.push(`${cnt[r] - sl[r]} ${ROLES[r].name.toLowerCase()} fuori ruolo`); });
   return w.length ? `<div class="warn">⚠ ${w.join(' · ')}</div>` : '';
 }
-CBIND.squadra = () => {
+CBIND.squadraOld = () => {
   const t = S.coach.team; if (!t) return;
   if ($('#mod')) $('#mod').onchange = e => {      // cambiando modulo restano gli stessi titolari, risistemati per ruolo
     const keep = availableXI(false).slice().sort((a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo)).map(x => x.id);
@@ -256,6 +256,10 @@ CVIEWS.comp = () => {
   if (comp.kind === 'youth' && comp.base) return `<div class="card"><h2>${esc(comp.name)}</h2><p class="mute">Attività di base: niente classifiche.</p>${resTable(S.myRes.slice().reverse())}</div>`;
   return `<div class="grid">${tableCard(comp, j.clubId)}${j.team === 'S' ? cupsBox(j.clubId) : ''}<div class="card"><h3>Risultati</h3>${resTable(S.myRes.slice().reverse())}</div></div>`;
 };
+CVIEWS.squadra = () => jobFormat().n === 11 && S.coach.job ? rosterView() : CVIEWS.squadraOld();
+CBIND.squadra = () => { if (!(jobFormat().n === 11 && S.coach.job)) CBIND.squadraOld(); };
+CVIEWS.tattica = () => tacticView();
+CBIND.tattica = () => tacBind();
 CVIEWS.cmerc = () => cmView();
 CBIND.cmerc = () => bindCm();
 CVIEWS.spog = () => coachSpogHTML();

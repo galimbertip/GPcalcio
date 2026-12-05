@@ -55,7 +55,11 @@ function lmSlots(mod, n, gk) {
 function lmBase(q) { const pr = q.R > 1 ? q.ri / (q.R - 1) : 0.5; return { x: q.r === 'P' ? 4 : 14 + pr * 34, y: (q.ci + 1) / (q.rn + 1) * 68 }; }
 function lmTeam(list) {
   const nums = typeof shirtNumbers === 'function' ? shirtNumbers(list.map(x => ({ id: x.id, r: x.r, me: x.me }))) : {};
-  return list.map((x, i) => { const b = lmBase(x); return { id: x.id, n: x.n, r: x.r, me: !!x.me, num: nums[x.id] || i + 1, bx: b.x, by: b.y, hist: [] }; });
+  return list.map((x, i) => {
+    // dalle coordinate della tattica (0-100 su tutto il campo) a quelle del blocco squadra
+    if (x.ax != null) { const cx = v => x.r === 'P' ? 4 : 4 + (v - 4) * 0.62, cy = v => v / 100 * 68;
+      return { id: x.id, n: x.n, r: x.r, me: !!x.me, num: x.num || nums[x.id] || i + 1, bx: cx(x.ax), by: cy(x.ay), ax: cx(x.ax), ay: cy(x.ay), dx: cx(x.dx) - 3, dy: cy(x.dy), hist: [] }; }
+    const b = lmBase(x); return { id: x.id, n: x.n, r: x.r, me: !!x.me, num: nums[x.id] || i + 1, bx: b.x, by: b.y, hist: [] }; });
 }
 // chi occupa quel posto al minuto k (dopo i cambi)
 function slotAt(q, k) { let o = q; (q.hist || []).forEach(h => { if (h.k <= k) o = h; }); return o; }
@@ -80,6 +84,13 @@ function lmOppList(cid, fmt) {
 }
 function lmMyList(fmt) {
   if (S.mode === 'coach') {
+    if (!S.coach.job || !S.coach.team) return null;   // esonerato proprio in quella partita
+    const t = S.coach.team;
+    if (jobFormat().n === 11 && typeof tacSlots === 'function') {      // le tue due disposizioni, con le posizioni che hai scelto
+      const sl = tacSlots(t), xi = tacXI(t, false), bench = tacBench(t, xi);
+      return { list: sl.map((s, i) => xi[i] && { id: xi[i].id, n: xi[i].cognome, r: PG_R[SLOT_G[s.ca]] || xi[i].ruolo, ax: s.ax, ay: s.ay, dx: s.dx, dy: s.dy, num: xi[i].num }).filter(Boolean),
+        bench: bench.map(x => ({ id: x.id, n: x.cognome, r: x.ruolo, num: x.num })) };
+    }
     const xi = typeof availableXI === 'function' ? availableXI(false).filter(Boolean) : [], slots = lmSlots(jobFormat().mod, xi.length, true);
     return { list: xi.map((x, i) => Object.assign({}, slots[i] || { ri: 1, ci: i, rn: 11, R: 4 }, { id: x.id, n: x.cognome, r: x.ruolo })), bench: [] };
   }
@@ -231,6 +242,7 @@ function lmBall(LM) {
 }
 function lmPos(LM, s, i, bx, t, poss) {
   const q = LM.T[s][i]; let x = q.bx, y = q.by;
+  if (q.ax != null && poss != null) { if (poss === s) { x = q.ax; y = q.ay; } else { x = q.dx; y = q.dy; } }   // in possesso e non possesso
   if (s === 1) { x = 105 - x; y = 68 - y; }
   const gk = q.r === 'P', sh = (bx - 52.5) * (gk ? 0.08 : 0.42);
   x += sh + (poss == null ? 0 : (poss === s ? 1 : -1) * (s === 0 ? 1 : -1) * (gk ? 0 : 5));
@@ -265,7 +277,7 @@ function matchView() {
     <label style="display:flex;align-items:center;gap:6px;width:auto;margin:0"><input type="checkbox" id="lmAuto" style="width:auto" ${lmWatch() ? 'checked' : ''}> guarda la partita dal vivo dopo «Continua»</label></div>`;
   const ch = lmClub(LM.h), ca = lmClub(LM.a);
   const ctrl = lmCanChange(LM);
-  const bench = ctrl ? S.coach.team.roster.filter(x => x.inj === 0 && !LM.T[LM.mySide].some(q => slotAt(q, 999).id === x.id || q.id === x.id)) : [];
+  const bench = ctrl ? (typeof tacBench === 'function' && jobFormat().n === 11 ? tacBench(S.coach.team, tacXI(S.coach.team, false)) : S.coach.team.roster.filter(x => x.inj === 0)).filter(x => !LM.T[LM.mySide].some(q => slotAt(q, 999).id === x.id || q.id === x.id || (q.hist || []).some(h => h.id === x.id))) : [];
   const tabs = S.weekMatches && S.weekMatches.length > 1 && S.weekMatches.some(x => x.week === LM.week && x.season === LM.season) ? `<div class="row" style="gap:6px;margin-bottom:8px;flex-wrap:wrap">${S.weekMatches.map((x, i) => `<button data-lms="${i}" class="${i === S.lmSel ? 'pri' : ''}">${esc(x.comp)}: ${esc(lmClub(x.h).name)} – ${esc(lmClub(x.a).name)}</button>`).join('')}</div>` : '';
   const used = LM.subs.filter(x => x.coach).length;
   return `${tabs}<div class="grid lm-grid">

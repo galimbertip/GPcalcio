@@ -258,6 +258,7 @@ function advanceExecWeek() {
   if (j) { const comp = compOfClub(j.clubId); if (comp.weeks.includes(S.week)) pm = { compId: comp.id, clubId: j.clubId, boost: 0 }; }
   for (const c of S.comps) simRound(c, S.week, pm);
   if (typeof cupWeek === 'function') cupWeek();
+  if (typeof amWeek === 'function') amWeek();
   let rec = null;
   if (pm && pm.result) { rec = execMatch(pm); if (typeof lmBuild === 'function') lmBuild(pm, null); if (j.role === 'pres' && typeof presMatch === 'function') { presMatch(pm.result); if (pm.result.spett) rec.why = pm.result.spett + ' spettatori'; } }
   execWeekly();

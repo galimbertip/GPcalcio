@@ -418,11 +418,11 @@ VIEWS.gioc = () => {
      <span>Nato il</span><span>${new Date(p.nascita).toLocaleDateString('it-IT')} a ${esc(p.luogo)}</span><span>Età</span><span>${ageNow()} anni</span>
      <span>Nazionalità</span><span>${esc(p.naz)}</span><span>Vive a</span><span>${esc(p.citta)}</span>
      <span>Ruolo</span><span><select id="ruoloSel" style="width:auto">${Object.entries(ROLES).map(([k, r]) => `<option value="${k}" ${p.ruolo === k ? 'selected' : ''}>${r.name}</option>`).join('')}</select></span>
-     ${p.ruolo !== 'P' ? `<span>Posizione preferita</span><span><select id="latoSel" style="width:auto">${Object.entries(LATI[p.ruolo]).map(([k, n]) => `<option value="${k}" ${(p.lato || 'c') === k ? 'selected' : ''}>${n}</option>`).join('')}</select> <span class="mute" style="font-size:.8rem">dai Giovanissimi in su (calcio a 11)</span></span>` : ''}
+     ${p.ruolo !== 'P' ? `<span>Posizione preferita</span><span><select id="posSel" style="width:auto">${Object.keys(PG).filter(k => PG_R[k] === p.ruolo).map(k => `<option value="${k}" ${myNat() === k ? 'selected' : ''}>${PG[k]}</option>`).join('')}</select> <span class="mute" style="font-size:.8rem">dai Giovanissimi in su (calcio a 11)</span></span>` : ''}
      <span>Piede</span><span>${p.piede}</span><span>Maglia preferita</span><span>${p.numero}</span><span>Altezza da adulto</span><span>${p.altezza} cm</span>
      <span>Reputazione</span><span>${starStr(clamp(p.rep / 12, 0, 5))}</span><span>Risparmi</span><span>${eur(Math.round(p.money))}</span>
      ${p.contract ? `<span>Contratto</span><span>${p.contract.years} ${p.contract.years > 1 ? 'stagioni' : 'stagione'} · ${eur(p.contract.salary)}/anno</span>` : ''}
-   </div><p class="mute" style="font-size:.8rem">Cambiare ruolo è possibile, ma gli attributi restano quelli: un attaccante che fa il portiere parte da zero.</p>
+   </div>${typeof posGridHTML === 'function' && S.player.ruolo !== 'P' ? posGridHTML({ pp: myPosMap() }) : ''}<p class="mute" style="font-size:.8rem">Cambiare ruolo è possibile, ma gli attributi restano quelli: un attaccante che fa il portiere parte da zero.</p>
    <button id="bRit" class="no" style="margin-top:8px">Ritirati dal calcio giocato…</button></div>
    ${typeof pMarketCard === 'function' ? pMarketCard() : ''}
    <div class="card"><h3>Attributi</h3><div class="mute" style="font-size:.8rem;margin:-4px 0 8px">Le frecce indicano quanto sei cresciuto dall'inizio della stagione.</div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
@@ -461,7 +461,7 @@ BIND.gioc = () => {
   document.querySelectorAll('[data-prq]').forEach(b => b.onclick = () => { toast(rqPlayerAsk(b.dataset.prq)); saveLocal(); render(); });
   document.querySelectorAll('[data-ag]').forEach(b => b.onclick = () => { toast(hireAgent(+b.dataset.ag)); saveLocal(); render(); });
   if ($('#bFireAg')) $('#bFireAg').onclick = () => { toast(fireAgent()); saveLocal(); render(); };
-  if ($('#latoSel')) $('#latoSel').onchange = e => { S.player.lato = e.target.value; S.player.latoTrial = null; saveLocal(); render(); toast('Posizione preferita aggiornata'); };
+  if ($('#posSel')) $('#posSel').onchange = e => { const g = e.target.value, p = S.player; p.posN = g; p.lato = POSTI[{ DC: 'DC', MED: 'MED', CC: 'CC', MEZ: 'CC', TRQ: 'TRQ', PC: 'PC' }[g] || g] ? POSTI[{ DC: 'DC', MED: 'MED', CC: 'CC', MEZ: 'CC', TRQ: 'TRQ', PC: 'PC' }[g] || g].s : 'c'; p.latoTrial = null; p.ppK = null; saveLocal(); render(); toast('Posizione preferita: ' + PG[g].toLowerCase()); };
   $('#ruoloSel').onchange = e => { S.player.ruolo = e.target.value; S.player.trial = null; saveLocal(); render(); toast('Ruolo cambiato'); };
   $('#bRit').onclick = async () => {
     const r = await modal('Ritirarsi?', `Vuoi davvero chiudere qui la carriera da calciatore, a ${ageNow()} anni? Non si torna indietro.`, [['No, continuo'], ['Sì, mi ritiro', 'no']]);
@@ -683,8 +683,8 @@ function rosaCards() {
     const tag = x => (x.me ? ' <span class="gold">Tu</span>' + (p.captain ? ' · capitano' : p.vice ? ' · vice' : '') : '') + (x.amico ? ' <span title="Amico">🤝</span>' : '') + (x.nuovo === S.season && !x.me ? ' <span class="mute">nuovo</span>' : '');
     return `<div class="card"><h3>Rosa · ${k === 'Y' ? esc(youthCat(c).name) : 'Prima squadra'}</h3>
       <p class="mute" style="margin:0 0 8px">Mister <b><a class="lnk" ${m.id != null ? `data-lk="${m.id}"` : `data-lm="${k}"`}>${esc(m.name)}</a></b> · stile ${STILI[m.style].toLowerCase()} · ${f.n === 11 ? 'modulo ' + f.mod : f.n + ' contro ' + f.n + ', disposizione ' + f.mod} · in panchina dal ${seasonLabel(m.since)}</p>
-      <table><tr><th>Giocatore</th><th>Ruolo</th><th class="n">Età</th><th>Livello</th></tr>
-      ${list.map(x => `<tr class="${x.me ? 'me' : ''}"><td>${x.me ? esc(x.nome + ' ' + x.cognome) : `<a class="lnk" ${r.db ? 'data-lq' : 'data-lp'}="${x.id}">${esc(x.nome + ' ' + x.cognome)}</a>`}${tag(x)}</td><td>${ROLES[x.ruolo].name}</td><td class="n">${x.eta}</td><td>${starStr(stars(x.ovr))}</td></tr>`).join('')}</table></div>`;
+      <table><tr><th>Giocatore</th><th>Posizione</th><th class="n">Età</th><th>Livello</th></tr>
+      ${list.map(x => `<tr class="${x.me ? 'me' : ''}"><td>${x.me ? esc(x.nome + ' ' + x.cognome) : `<a class="lnk" ${r.db ? 'data-lq' : 'data-lp'}="${x.id}">${esc(x.nome + ' ' + x.cognome)}</a>`}${tag(x)}</td><td>${typeof posMap === 'function' && f.n === 11 ? (x.me ? PG[myNat()] : PG[bestPos(x)]) + (x.me ? '' : (l => l.length > 1 ? ' <span class="mute">· ' + l.slice(1, 3).map(k => PG_S[k]).join(' ') + '</span>' : '')(posList(x, 13))) : ROLES[x.ruolo].name}</td><td class="n">${x.eta}</td><td>${starStr(stars(x.ovr))}</td></tr>`).join('')}</table></div>`;
   }).join('');
 }
 
@@ -932,8 +932,9 @@ function coachMateCard(id) {
   return `<div class="kv"><span>Ruolo</span><span>${ROLES[x.ruolo].name}</span><span>Età</span><span>${x.eta} anni</span>
     <span>Livello</span><span>${starStr(stars(x.ovr))}</span>${pot ? `<span>Potenziale (stima)</span><span>${starStr(stars(Math.max(x.ovr, pot * 0.92)))} – ${starStr(stars(pot * 1.06))}</span>` : ''}
     <span>Stagione</span><span>${x.pres} presenze · ${x.gol} gol</span>${x.tp ? `<span>Con te in totale</span><span>${x.tp + x.pres} presenze · ${x.tg + x.gol} gol</span>` : ''}
-    ${x.inj ? `<span>Stato</span><span class="bad-t">infortunato, ${x.inj} sett.</span>` : ''}${x.nuovo === S.season ? '<span>In squadra</span><span>arrivato quest\'anno</span>' : ''}</div>
-    ${attrGrid(x.at, x.ruolo)}`;
+    ${x.inj ? `<span>Stato</span><span class="bad-t">infortunato, ${x.inj} sett.</span>` : ''}${x.nuovo === S.season ? '<span>In squadra</span><span>arrivato quest\'anno</span>' : ''}
+    ${typeof idxOf === 'function' ? (() => { const i = idxOf(x, t, teamStr(jobComp(), S.coach.job.clubId)); return `<span>Andamento</span><span>${i.form != null ? i.form.toFixed(1) + ' (ultime ' + x.vt.length + ')' : '—'}</span><span>Affiatamento</span><span>${i.aff}/100</span><span>Adatto al tuo sistema</span><span>${i.sys}/100</span><span>Nella sua posizione</span><span>${idxTxt(i)}</span>`; })() : ''}</div>
+    ${attrGrid(x.at, x.ruolo)}${typeof posGridHTML === 'function' ? posGridHTML(x) : ''}`;
 }
 function clubTeamsCard(c) {
   const p = S.player, sc = compOfClub(c.id), t = sortedTable(sc), pos = t.findIndex(r => r.id === c.id) + 1;

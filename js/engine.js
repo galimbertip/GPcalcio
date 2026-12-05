@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.13.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.14.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -675,7 +675,9 @@ function rosterLato(x) { if (!x.lato) x.lato = x.ruolo === 'P' ? 'c' : pick(x.ru
 function assignPositions(starters, f) {
   const rows = lineSlots(f); if (!rows) return;
   const slots = []; rows.forEach((row, ri) => row.c.forEach((code, ci) => slots.push({ code, r: row.r, ri, ci, n: row.c.length, x: null })));
-  const dist = (x, s) => Math.abs(SIDE_I[x.lato || 'c'] - SIDE_I[POSTI[s.code].s]);
+  // V.0.14.0: conta il lato ma soprattutto quanto il giocatore sa giocare in quella casella (posizione naturale prima di tutto)
+  const fitOf = (x, s) => typeof posFit === 'function' ? (x.me ? (myPosMap()[SLOT_G[s.code]] || 1) : posFit(x, s.code)) : 10;
+  const dist = (x, s) => Math.abs(SIDE_I[x.lato || 'c'] - SIDE_I[POSTI[s.code].s]) * 0.6 + (20 - fitOf(x, s)) / 4;
   const put = (x, list) => { let best = null; list.forEach(s => { if (!s.x && (!best || dist(x, s) < dist(x, best))) best = s; }); if (best) { best.x = x; x.pos = best.code; x.ri = best.ri; x.ci = best.ci; x.rn = best.n; } };
   const ord = starters.slice().sort((a, b) => (b._s || 0) - (a._s || 0));
   ord.forEach(x => put(x, slots.filter(s => s.r === x.ruolo)));     // prima nel proprio reparto
@@ -739,6 +741,7 @@ function planPlayerMatch() {
     if (mine) pos = mine.pos;
     else { const r = effRole(f), my = SIDE_I[myLato()], cand = lu.starters.filter(x => x.r === r && x.pos).sort((a, b) => Math.abs(SIDE_I[POSTI[a.pos].s] - my) - Math.abs(SIDE_I[POSTI[b.pos].s] - my)); pos = cand.length ? cand[0].pos : null; }
   }
+  if (played && pos && typeof myPosNotice === 'function') myPosNotice(pos, starter);   // il mister ti spiega se ti sposta
   return { compId: comp.id, clubId: c.id, senior, played, starter, mins, frac, boost, why, ts, base, pos };
 }
 function processPlayerMatch(pm) {
@@ -756,6 +759,7 @@ function processPlayerMatch(pm) {
     }
     let v = 6.1 + (o - pm.ts) / 12 + (r.gf - r.ga) * 0.2 + rec.g * 0.8 + rec.a * 0.4 + gauss() * 0.45;
     if (p.ruolo === 'P') v += r.ga === 0 ? 0.5 : -r.ga * 0.15;
+    if (typeof myPosPlayed === 'function' && pm.pos) v += (myPosPlayed(pm.pos, pm.mins) - 1) * 5;   // fuori posizione rendi meno (e la impari)
     if (!pm.starter) v = 6 + (v - 6) * 0.6;
     rec.voto = Math.round(clamp(v, 4.5, 10) * 2) / 2;
     const s = S.ss; s.pres++; s.min += pm.mins; s.gol += rec.g; s.ass += rec.a; s.voti.push(rec.voto);

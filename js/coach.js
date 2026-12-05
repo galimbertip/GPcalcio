@@ -236,7 +236,7 @@ function jobComp() { const j = C_().job; if (!j) return null; return j.team === 
 function jobFormat() {
   const j = C_().job, c = club(j.clubId);
   if (j.team !== 'S' && FORMATI[j.team]) return FORMATI[j.team];
-  return { n: 11, mod: (C_().team && C_().team.mod) || c.mod, gk: true, min: 90 };
+  const t = C_().team; return { n: 11, mod: (t && t.tac && t.tac.att) || (t && t.mod) || c.mod, gk: true, min: 90 };
 }
 function setupTeam() {
   const co = C_(), j = co.job, c = club(j.clubId);
@@ -302,6 +302,7 @@ function slotRoles(f) { const sl = slotsOf(f), o = []; ['P', 'D', 'C', 'A'].forE
 // la formazione: quella scelta da te (posto per posto); chi è infortunato viene sostituito dal migliore disponibile per quel posto
 function availableXI(auto) {
   const t = C_().team, f = jobFormat(), roles = slotRoles(f);
+  if (f.n === 11 && typeof tacXI === 'function') return tacXI(t, auto).filter(Boolean);   // V.0.14.0: caselle della tattica
   if (t.xi && !t.xs) { t.xi = t.xi.map(id => t.roster.find(x => x.id === id)).filter(Boolean).sort((a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo)).map(x => x.id); t.xs = 1; }   // formazioni di prima della V.0.6.3
   const fit = t.roster.filter(x => x.inj === 0), used = new Set(), xi = new Array(roles.length).fill(null);
   if (!auto && t.xi) t.xi.forEach((id, i) => { if (i >= roles.length || id == null) return; const x = fit.find(z => z.id === id); if (x && !used.has(x)) { xi[i] = x; used.add(x); } });
@@ -314,6 +315,7 @@ function availableXI(auto) {
 }
 function xiStrength(xi) {
   const f = jobFormat(), sl = slotsOf(f), cnt = { P: 0, D: 0, C: 0, A: 0 };
+  if (f.n === 11 && typeof tacStrength === 'function') return tacStrength(C_().team, tacXI(C_().team, false));
   let s = 0;
   xi.forEach(x => {
     cnt[x.ruolo]++;
@@ -492,6 +494,7 @@ function coachMatch(pm) {
   const comp = jobComp(), base = comp.kind === 'youth' && comp.base;
   const xi = j.role === 'capo' && !base ? availableXI(false) : t.roster.filter(x => x.inj === 0).sort((a, b) => b.ovr - a.ovr).slice(0, base ? 99 : jobFormat().n);
   xi.forEach(x => x.pres++);
+  if (typeof tacRate === 'function' && !base) tacRate(xi, r.gf, r.ga, null);
   if (!r.live) for (let g = 0; g < r.gf; g++) {   // con la partita in 2D i marcatori li decide la cronaca
     const w = xi.map(x => ({ A: 5, C: 2, D: 0.7, P: 0.02 }[x.ruolo] * x.ovr)), tot = w.reduce((a, b) => a + b, 0);
     let q = R() * tot; for (let i = 0; i < xi.length; i++) { q -= w[i]; if (q <= 0) { xi[i].gol++; break; } }
@@ -551,6 +554,7 @@ function coachEvents() {
   if (w === 38 && co.job) staffSeasonEnd();
   if (typeof lifeCoachWeek === 'function') lifeCoachWeek();   // conferenze stampa
   if (typeof cmWeek === 'function') cmWeek();                 // mercato: risposte del DS e offerte per i tuoi
+  if (typeof tacWeek === 'function') { tacWeek(); amWeek(); }  // intesa con il sistema, amichevoli
 }
 function renewalCoach() {
   const co = C_(), j = co.job, c = club(j.clubId);
