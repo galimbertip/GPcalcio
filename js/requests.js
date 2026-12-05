@@ -12,7 +12,7 @@ function RQ(o) { if (!o.rq) o.rq = { cd: {}, pend: [], log: [] }; return o.rq; }
 const REQS_C = [
   { k: 'stip', n: 'Aumento di stipendio', d: 'Se le cose vanno bene, si può chiedere di essere pagati di più.', roles: ['capo', 'vice', 'collab'], cd: 26, need: 62, when: j => j.salary > 0 },
   { k: 'rinn', n: 'Prolungamento del contratto', d: 'Una stagione in più (due se la fiducia è alta) e un piccolo aumento.', roles: ['capo', 'vice', 'collab'], cd: 26, need: 58 },
-  { k: 'rinf', n: 'Rinforzi per la rosa', d: 'Due giocatori nuovi nei reparti più deboli. Solo a mercato aperto.', roles: ['capo'], cd: 13, need: 48, when: (j, c) => mkSess(c.tier).open },
+  { k: 'rinf', n: 'Rinforzi per la rosa', d: 'Più budget e spazio negli ingaggi per due rinforzi, da scegliere nel Mercato. Solo a mercato aperto.', roles: ['capo'], cd: 13, need: 48, when: (j, c) => mkSess(c.tier).open },
   { k: 'strut', n: 'Migliorare le strutture di allenamento', d: 'Campi, palestra, centro medico: allenamenti più efficaci e meno infortuni. Lavori di 16 settimane.', roles: ['capo'], cd: 52, need: 66, when: (j, c) => (c.facB || 0) < 3, big: 1 },
   { k: 'giov', n: 'Investire nel settore giovanile', d: 'Più tecnici e osservatori per il vivaio: ragazzi migliori negli anni.', roles: ['capo'], cd: 52, need: 56, big: 1 },
   { k: 'staff', n: 'Un collaboratore in più nello staff', d: 'Un preparatore o un match analyst: allenamenti più efficaci.', roles: ['capo'], cd: 52, need: 56, when: () => !C_().team.staffPlus },
@@ -78,6 +78,10 @@ function rqCoachYes(k, c, co, j) {
     case 'stip': { const old = j.salary; j.salary = Math.round(j.salary * rnd(1.1, 1.25) / 100) * 100; return `D'accordo: lo stipendio passa da ${eur(old)} a ${eur(j.salary)} a stagione.`; }
     case 'rinn': { const y = rqConf() > 75 ? 2 : 1; j.years += y; j.salary = Math.round(j.salary * 1.08 / 100) * 100; return `Contratto prolungato di ${y} ${y > 1 ? 'stagioni' : 'stagione'} (ora ${j.years}), con un piccolo aumento: ${eur(j.salary)} a stagione.`; }
     case 'rinf': {
+      if (typeof cmOn === 'function' && cmOn()) {   // con il mercato attivo: soldi in più al DS, i giocatori li scegli tu
+        const m = cmState(), extra = Math.round(playerValue(c.str + 3, 26, c.tier) * 2 / 1000) * 1000; m.budget += extra; m.wage += Math.round(salaryFor(c.tier, c.str + 3) * 2 / 100) * 100;
+        return `La società mette ${eur(extra)} in più nel budget del mercato (e spazio per due ingaggi). Scegli tu chi prendere nella pagina Mercato.`;
+      }
       const fresh = genTeamRoster(), cnt = { P: 0, D: 0, C: 0, A: 0 }; t.roster.forEach(x => cnt[x.ruolo]++);
       const weak = ['D', 'C', 'A', 'P'].map(r => [r, t.roster.filter(x => x.ruolo === r).sort((a, b) => b.ovr - a.ovr).slice(0, 3).reduce((a, x) => a + x.ovr, 0) / 3]).sort((a, b) => a[1] - b[1]).slice(0, 2).map(x => x[0]);
       const add = weak.map(r => { const x = fresh.filter(y => y.ruolo === r).sort((a, b) => b.ovr - a.ovr)[0]; x.ovr = Math.round((x.ovr + 2 + R() * 2) * 10) / 10; x.nuovo = S.season; t.roster.push(x); return x; });
@@ -94,7 +98,9 @@ function rqCoachYes(k, c, co, j) {
       const pro = c.tier <= 2, pool = itc().filter(x => x.id !== c.id && (pro ? x.tier >= 3 && x.tier <= 5 : x.tier <= 2) && cityDist(x, c) < 25).sort((a, b) => cityDist(a, c) - cityDist(b, c));
       const a = pool[0]; if (!a) return 'Nessun club vicino disponibile: ci riproveremo.';
       c.affil = a.id; c.youth = clamp(c.youth + 1, 5, 95);
-      if (!pro) { const fresh = genTeamRoster(), x = fresh.sort((p, q) => q.ovr - p.ovr)[0]; x.eta = Math.min(x.eta, 21); x.nuovo = S.season; x.prestito = a.name; t.roster.push(x); return `Accordo con ${a.name}: ci manda in prestito ${x.nome} ${x.cognome} e ci aiuta con il vivaio.`; }
+      if (!pro) { const fresh = genTeamRoster(), x = fresh.sort((p, q) => q.ovr - p.ovr)[0]; x.eta = Math.min(x.eta, 21); x.nuovo = S.season; x.prestito = a.name; x.loanIn = 1; t.roster.push(x);
+        if (typeof cmOn === 'function' && cmOn()) cmState().log.unshift({ s: S.season, w: S.week, t: 'in', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: 'prestito dall\'affiliata', c: a.name, f: 0 });
+        return `Accordo con ${a.name}: ci manda in prestito ${x.nome} ${x.cognome} e ci aiuta con il vivaio.`; }
       return `Accordo con ${a.name}: i nostri giovani andranno a giocare da loro e il vivaio ne guadagna.`;
     }
     case 'obj': { const b = co.board, n = jobComp().teams.length; b.exp = Math.min(n, b.exp + 3); b.label = b.exp >= n - 3 ? 'Salvezza' : b.exp >= Math.ceil(n * 0.5) ? 'Centro classifica' : 'Parte alta della classifica'; b.conf = clamp(b.conf - 6, 0, 100); return `Va bene, l'obiettivo diventa: ${b.label.toLowerCase()}. Ma ci aspettavamo di più.`; }

@@ -395,6 +395,13 @@ Regole della stagione 2026/27 (FIGC, Lega B, Lega Pro, LND, UEFA). Il nostro mon
 ## V.0.15.2 — posizioni ordinate come in campo (fatto)
 - Ordinando la colonna delle posizioni (Squadra, mercato, rosa del DS, rosa da calciatore) l'ordine non è più alfabetico ma quello del campo: portiere, poi difesa, centrocampo e attacco, in ogni reparto da destra a sinistra (POR, TD, DC, TS, MED, ED, CC, MEZ, ES, TRQ, AD, PC, AS). Il secondo tocco inverte l'ordine.
 
+## V.0.15.3 — un solo mercato per l'allenatore (fatto)
+- Da primo allenatore della prima squadra la rosa cambia solo per il mercato (le tue indicazioni al DS) e per i ritiri. Prima, a fine stagione, giravano ancora le vecchie partenze casuali e i «nuovi arrivi» automatici, che non passavano dalla pagina Mercato: un giocatore appena comprato poteva risultare «in uscita» nella posta.
+- A fine stagione salgono dal vivaio dei ragazzi solo per completare il minimo per ruolo; ritiri e ragazzi del vivaio finiscono nei movimenti del Mercato.
+- «Rinforzi per la rosa» (richieste alla società): con il mercato attivo la società dà più budget e spazio negli ingaggi per due giocatori, che scegli tu, invece di farli comparire in rosa.
+- Il giocatore che l'affiliata manda in prestito risulta nei movimenti del Mercato e a fine stagione torna alla sua squadra.
+- Allenando una squadra giovanile, o da vice, la rosa si rinnova da sola come prima.
+
 ## Roadmap
 - **Vita di squadra, seconda parte:** conferenze stampa per DS e presidente; vita fuori dal campo (famiglia, scuola e lavoro nei dilettanti, fidanzata/o e figli, trasferimenti che pesano sulla famiglia); amicizie che ti seguono in altre squadre e ex compagni che ritrovi da allenatore o dirigente; rapporti con staff, dirigenti e giornalisti; saluti a fine carriera.
 - **Altri paesi, seconda parte:** panchine e scrivanie all'estero (allenatore, DS, presidente), allenare una nazionale, terze divisioni e giovanili estere a tutte le età, altri campionati (Belgio, Scozia, Turchia, Sudamerica), giocatori stranieri in Italia con la loro nazionalità.

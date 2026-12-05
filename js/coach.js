@@ -255,6 +255,8 @@ function carryTeam() {
   S.youth = j.team === 'S' ? null : youthCompFor(c, catByKey(j.team));
   const comp = jobComp(), lvl = levelOf(j.clubId, j.team), cat = j.team === 'S' ? null : catByKey(j.team);
   const str = teamStr(comp, j.clubId), out = [], up = [], rit = [];
+  // da primo allenatore della prima squadra il mercato passa dal DS (pagina Mercato): niente partenze né arrivi a sorpresa
+  const cm = !cat && j.role === 'capo' && typeof cmState === 'function', m = cm ? cmState() : null;
   old.roster.forEach(x => {
     x.eta++; x.tp = (x.tp || 0) + x.pres; x.tg = (x.tg || 0) + x.gol; x.pres = 0; x.gol = 0; x.inj = 0; delete x.nuovo;
     if (cat) { if (x.eta > cat.d - 1) { up.push(x); x.gone = 1; } return; }
@@ -262,24 +264,27 @@ function carryTeam() {
     const f = interp(AGE_CURVE, x.eta) / interp(AGE_CURVE, x.eta - 1);
     x.ovr = Math.round(Math.max(2, x.eta < 24 && x.pot > x.ovr ? x.ovr + (x.pot * interp(AGE_CURVE, x.eta) - x.ovr) * 0.6 : x.ovr * f) * 10) / 10 + Math.round(gauss() * 5) / 10;
     if (x.eta >= 36 || (x.eta >= 33 && R() < 0.25)) { rit.push(x); x.gone = 1; }
-    else if (R() < (x.ovr < str - 6 ? 0.45 : x.ovr > str + 4 ? 0.22 : 0.14)) { out.push(x); x.gone = 1; }
+    else if (!cm && R() < (x.ovr < str - 6 ? 0.45 : x.ovr > str + 4 ? 0.22 : 0.14)) { out.push(x); x.gone = 1; }
   });
   co.team.roster = old.roster.filter(x => !x.gone);
   // chi arriva: completa la rosa ruolo per ruolo
   const fresh = genTeamRoster(), cnt = { P: 0, D: 0, C: 0, A: 0 }, want = { P: 0, D: 0, C: 0, A: 0 };
   fresh.forEach(x => want[x.ruolo]++); co.team.roster.forEach(x => cnt[x.ruolo]++);
   const arr = [];
-  fresh.forEach(x => { if (cnt[x.ruolo] < want[x.ruolo]) { cnt[x.ruolo]++; x.nuovo = S.season; if (cat) { x.eta = cat.d - 2; x.ovr = Math.round(Math.max(2, x.ovr - 1.5) * 10) / 10; } co.team.roster.push(x); arr.push(x); } });
+  if (cm) Object.keys(want).forEach(r => want[r] = Math.min(want[r], CM_MIN[r]));   // si riempie solo il minimo, con i ragazzi del vivaio
+  fresh.forEach(x => { if (cnt[x.ruolo] < want[x.ruolo]) { if (cm) { x.eta = rint(18, 19); x.ovr = Math.round(Math.max(2, Math.min(x.ovr, str - 4) - rnd(0, 3)) * 10) / 10; x.pot = x.ovr + rnd(4, 12); x.viv = 1; } cnt[x.ruolo]++; x.nuovo = S.season; if (cat) { x.eta = cat.d - 2; x.ovr = Math.round(Math.max(2, x.ovr - 1.5) * 10) / 10; } co.team.roster.push(x); arr.push(x); } });
   // il programma resta; cambia solo se cambia il livello (es. dai dilettanti ai professionisti)
   if (old.lvl && old.lvl !== lvl) { const days = {}; Object.entries(PLANS[lvl].d).forEach(([k, v]) => days[k] = v.slice()); co.team.plan = { md: PLANS[lvl].md, d: days }; }
   co.team.season = S.season; co.team.lvl = lvl; if (co.team.xi) co.team.xi = co.team.xi.filter(id => co.team.roster.some(x => x.id === id));
   co.team.forma = 62; co.team.intesa = clamp(old.intesa * 0.7 + 15, 30, 80); co.team.morale = 60;
   co.board = boardObjective();
   const nm = l => l.map(x => x.nome + ' ' + x.cognome).join(', ');
+  if (cm) { rit.forEach(x => m.log.unshift({ s: S.season, w: S.week, t: 'out', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: 'ritiro', c: '—', f: 0 }));
+    arr.forEach(x => m.log.unshift({ s: S.season, w: S.week, t: 'in', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: 'dal vivaio', c: '—', f: 0 })); }
   addMsg('Segreteria — ' + c.name, 'La rosa della nuova stagione',
     `Restano ${co.team.roster.length - arr.length} giocatori della scorsa stagione.` +
     (up.length ? `\nSalgono di categoria (età): ${nm(up)}.` : '') + (out.length ? `\nLasciano la squadra: ${nm(out)}.` : '') + (rit.length ? `\nSi ritirano: ${nm(rit)}.` : '') +
-    (arr.length ? `\nNuovi arrivi: ${nm(arr)}.` : '') + (old.lvl && old.lvl !== lvl ? '\nCambia il livello della squadra: il programma di allenamento è stato adattato, controllalo in Allenamento.' : '\nIl tuo programma di allenamento resta quello della scorsa stagione.') +
+    (arr.length ? (cm ? `\nSalgono dal vivaio per completare i ruoli: ${nm(arr)}.` : `\nNuovi arrivi: ${nm(arr)}.`) : '') + (cm ? '\nGli altri movimenti li decidi tu con il DS, nella pagina Mercato.' : '') + (old.lvl && old.lvl !== lvl ? '\nCambia il livello della squadra: il programma di allenamento è stato adattato, controllalo in Allenamento.' : '\nIl tuo programma di allenamento resta quello della scorsa stagione.') +
     `\nObiettivo: ${co.board.label}.`);
 }
 function genTeamRoster() {
