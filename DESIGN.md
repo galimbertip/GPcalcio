@@ -585,6 +585,12 @@ Regole della stagione 2026/27 (FIGC, Lega B, Lega Pro, LND, UEFA). Il nostro mon
 - **Carriera più ricca per tutti:** nella scheda di ogni giocatore la stagione in corso e lo storico con presenze, gol, assist e media voto; i trasferimenti con le cifre; i trofei (campionati vinti, coppe nazionali ed europee, per chi ha giocato).
 - **Ex compagni e ex allenatori:** prima di una partita, se nella squadra avversaria c'è qualcuno con cui hai passato almeno due stagioni nello stesso club (da calciatore, allenatore o dirigente) arriva una notizia e nel prepartita è segnato «ex»; lo stesso per l'allenatore avversario. Se un ex compagno arriva nella tua squadra, te lo dicono.
 
+## V.0.20.3 — smartphone (fatto)
+- **Posta:** il messaggio aperto sta sopra, a tutta larghezza, e l'elenco sotto (prima erano affiancati e il testo andava a capo parola per parola); toccando un messaggio si torna in cima.
+- **Pulsante Continua sempre a portata di pollice:** fisso in basso, largo.
+- **Intestazione più compatta**, testo leggermente più piccolo, niente scritta della versione in basso.
+- **Tutte le pagine in una colonna**; le tabelle larghe scorrono di lato dentro la loro scheda; le finestre delle schede si scorrono.
+
 ## Roadmap
 - **Dalle prove da DS (5/12), in ordine di lavoro:**
   - ~~V.0.20.1 — il DS in stagione~~ (fatto): riunioni con l'allenatore (indicazioni, confronto, «fallo giocare in Coppa Italia per valutarlo»), rosa del DS con tutti i dati (stanchezza, stress, ultime 5 pagelle, media voto, statistiche, attributi), settore giovanile visibile, osservatori in giro per il mondo in qualsiasi momento, tabella del mercato per stagione (acquisti e cessioni) e storico del club; svincolati e acquisti meno facili (oggi si pescano troppi fenomeni); prima e seconda squadra: la prima pesca dalla seconda e le manda giocatori in prestito, un solo presidente per tutte e due; controllo del passare degli anni da DS (tra 67 e 68 anni sembrano passate 7-8 stagioni).

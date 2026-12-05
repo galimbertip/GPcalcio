@@ -371,10 +371,10 @@ function resTable(list) {
 VIEWS.posta = () => {
   const sel = S.msgs.find(m => m.id === SEL.msg) || S.msgs[0];
   if (sel) sel.read = true;
-  return `<div class="grid" style="grid-template-columns:minmax(260px,1fr) 2fr">
-   <div class="card" style="padding:0;max-height:75vh;overflow:auto">${S.msgs.map(m => `<div class="msg ${m.read ? '' : 'unread'}" data-m="${m.id}" ${sel && m.id === sel.id ? 'style="background:#2c2550"' : ''}>
+  return `<div class="grid posta-grid" style="grid-template-columns:minmax(260px,1fr) 2fr">
+   <div class="card posta-list" style="padding:0;max-height:75vh;overflow:auto">${S.msgs.map(m => `<div class="msg ${m.read ? '' : 'unread'}" data-m="${m.id}" ${sel && m.id === sel.id ? 'style="background:#2c2550"' : ''}>
      <div><div class="t">${esc(m.title)}</div><div class="f">${esc(m.from)} · ${seasonLabel(m.season)} sett. ${m.week}${m.state === 'open' ? ' · <span class="gold">da decidere</span>' : ''}</div></div></div>`).join('')}</div>
-   <div class="card">${sel ? `<h2>${linkify(sel.title)}</h2><div class="mute" style="margin-bottom:12px">${linkify(sel.from)}</div><div class="msgbody" style="white-space:pre-line">${linkify(sel.body)}</div>
+   <div class="card posta-det">${sel ? `<h2>${linkify(sel.title)}</h2><div class="mute" style="margin-bottom:12px">${linkify(sel.from)}</div><div class="msgbody" style="white-space:pre-line">${linkify(sel.body)}</div>
      ${sel.type === 'offer' && sel.offer ? offerBox(sel) : ''}${sel.type === 'joboffer' ? jobOfferBox(sel) : ''}${['execjob', 'sellofer', 'execswitch'].includes(sel.type) ? execOfferBox(sel) : ''}${sel.type === 'mkneg' && typeof mkNegBox === 'function' ? mkNegBox(mkNeg(sel.neg)) : ''}${sel.type === 'pres' && sel.state === 'open' ? `<div class="row" style="margin-top:14px;flex-wrap:wrap;gap:6px">${sel.opts.map(([t, k], i) => `<button class="${i === 0 ? 'pri' : ''}" data-pc="${sel.id}" data-k="${k}">${esc(t)}</button>`).join('')}</div>` : ''}${sel.type === 'mkrisc' && sel.state === 'open' ? `<div class="row" style="margin-top:14px"><button class="ok" data-acc="${sel.id}">Lo riscattiamo</button><button class="no" data-dec="${sel.id}">Torna alla sua società</button></div>` : ''}${sel.type === 'event' ? eventBox(sel) : ''}
      ${sel.type === 'career' && sel.state === 'open' ? `<div class="row" style="margin-top:16px"><button class="no" data-acc="${sel.id}">Mi ritiro</button><button class="ok" data-dec="${sel.id}">Ci provo comunque</button></div>` : ''}
      ${sel.state && sel.state !== 'open' && sel.type !== 'event' && sel.type !== 'mkneg' && sel.type !== 'pres' ? `<p class="mute" style="margin-top:14px">${{ accepted: '✔ Accettata', declined: '✖ Rifiutata', expired: '⌛ Scaduta', neg: '⏳ In trattativa: la risposta arriva la settimana prossima' }[sel.state] || ''}</p>` : ''}`
@@ -400,7 +400,7 @@ function offerBox(m) {
     ${m.state === 'open' ? `<p class="mute" style="font-size:.82rem;margin:10px 0 0">Tocca il nome della società per vedere rosa, concorrenti nel tuo ruolo, mister, storico e ambizioni.</p><div class="row" style="margin-top:10px"><button class="ok" data-acc="${m.id}">Accetta</button>${o.kind !== 'youth' && !o.loan && (o.nr || 0) < 2 && typeof pNegotiate === 'function' ? `<button data-neg="${m.id}">Tratta</button>` : ''}<button class="no" data-dec="${m.id}">Rifiuta</button></div>` : ''}</div>`;
 }
 BIND.posta = () => {
-  document.querySelectorAll('.msg').forEach(x => x.onclick = () => { SEL.msg = +x.dataset.m; render(); });
+  document.querySelectorAll('.msg').forEach(x => x.onclick = () => { SEL.msg = +x.dataset.m; render(); if (innerWidth <= 760) { window.scrollTo(0, 0); const v = $('#view'); if (v) v.scrollTop = 0; } });   // da smartphone il messaggio è sopra l'elenco
   document.querySelectorAll('[data-acc]').forEach(b => b.onclick = () => { acceptOffer(+b.dataset.acc); saveLocal(); render(); });
   document.querySelectorAll('[data-dec]').forEach(b => b.onclick = () => { declineOffer(+b.dataset.dec); saveLocal(); render(); });
   document.querySelectorAll('[data-neg]').forEach(b => b.onclick = async () => {
