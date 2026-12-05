@@ -194,6 +194,11 @@ function coachAcceptOffer(m) {
     return;
   }
   S.msgs.forEach(z => { if (z !== m && z.type === 'joboffer' && z.state === 'open') z.state = 'expired'; });
+  if (j && j.clubId === o.clubId && j.team === o.team && j.role === o.role && co.team) {   // conferma: cambia solo il contratto
+    j.years = Math.max(j.years, o.years); j.salary = o.salary; delete j.noRenew;
+    addMsg('Società — ' + club(o.clubId).name, 'Rinnovo firmato', `Contratto rinnovato: ${j.years} ${j.years > 1 ? 'stagioni' : 'stagione'} a ${eur(o.salary)} l'anno. La squadra, gli obiettivi e la stagione in corso restano quelli di adesso.`);
+    return;
+  }
   if (j && j.clubId === o.clubId && j.team === o.team && co.team) {      // stessa squadra, nuovo ruolo: niente da rifare
     closeJobSeason('Promosso a ' + RUOLI_T[o.role].toLowerCase());
     const was = j.role; j.role = o.role; j.years = Math.max(1, o.years); j.salary = o.salary; j.npc = o.role === 'capo' ? null : (j.npc || pick(NOMI) + ' ' + pick(COGNOMI));
@@ -375,7 +380,7 @@ function teamWeek() {
       const target = x.pot * interp(AGE_CURVE, x.eta + S.week / 52);
       if (target > x.ovr) x.ovr += (target - x.ovr) * 0.02 * (0.6 + tec * 0.08) * (0.7 + a.gio / 30) * tm;
     }
-    if (!off && R() < 0.0035 * (0.5 + load / 7) * (t.forma < 50 ? 1.6 : 1) * (rec >= 2 ? 0.75 : 1) * im) x.inj = rint(1, 6);
+    if (!off && R() < 0.0035 * (0.5 + load / 7) * (t.forma < 50 ? 1.6 : 1) * (rec >= 2 ? 0.75 : 1) * im * (1 + Math.max(0, (x.fat || 0) - 65) / 30)) x.inj = rint(1, 6);
   });
 }
 function coachWeekPlan(week) {
@@ -492,6 +497,7 @@ function advanceCoachWeek() {
   coachWeekly();
   coachEvents();
   if (S.week === PRE_WEEK_C && typeof preSpawn === 'function') preSpawn();
+  if (typeof cmOn === 'function') { if (cmOn()) cmSnap(cmState()); else if (co.cm) delete co.cm.snap; }
   return rec;
 }
 function coachMatch(pm) {
@@ -564,6 +570,7 @@ function coachEvents() {
   if (typeof lifeCoachWeek === 'function') lifeCoachWeek();   // conferenze stampa
   if (typeof cmWeek === 'function') cmWeek();                 // mercato: risposte del DS e offerte per i tuoi
   if (typeof tacWeek === 'function') { tacWeek(); amWeek(); }  // intesa con il sistema, amichevoli
+  if (typeof condWeek === 'function') condWeek();             // stanchezza e stress
 }
 function renewalCoach() {
   const co = C_(), j = co.job, c = club(j.clubId);

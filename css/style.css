@@ -204,3 +204,8 @@ table.fm tr.xr td.rl{color:var(--gold)}
 .stack{display:flex;flex-direction:column;gap:14px}
 .stack>.card{min-width:0;overflow-x:auto}
 .stack table{min-width:640px}
+
+/* stanchezza */
+.cbar{display:inline-block;width:42px;height:7px;border-radius:4px;background:rgba(127,127,127,.25);vertical-align:middle;overflow:hidden}
+.cbar i{display:block;height:100%}
+.warn-t{color:#f59e0b}

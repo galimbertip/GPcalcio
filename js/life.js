@@ -281,6 +281,7 @@ function cPostFx(d, i) {
   if (f.bd) cBoard(f.bd);
   if (f.exp && C_().board) C_().board.hype = (C_().board.hype || 0) + 1;
   if (f.ref) { if (R() < 0.35) { S.player.money = Math.max(0, S.player.money - 2000); f.r = 'Il giudice sportivo ti multa: 2.000 €.'; } else f.r = 'Alibi servito: la squadra ci si aggrappa.'; }
+  if (typeof condStress === 'function' && f.tmor) condStress(f.tmor < -3 ? 8 : f.tmor >= 4 ? -4 : 0);
   return sfx({ tmor: f.tmor, intesa: f.intesa, forma: f.forma, boost: f.boost, rep: f.rep, _r: f.r });
 }
 const CINIZ = [

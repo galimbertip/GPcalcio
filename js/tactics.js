@@ -142,7 +142,7 @@ function tacXI(t, auto) {
   // i posti liberi: il migliore per quella casella (livello × adattamento)
   sl.map(s => s).sort((a, b) => (a.ca === 'P' ? -1 : 0) - (b.ca === 'P' ? -1 : 0)).forEach(s => {
     if (xi[s.i]) return;
-    let best = null, bv = -1; fit.forEach(x => { if (used.has(x)) return; const v = x.ovr * fitMul(slotFit(x, s)); if (v > bv) { bv = v; best = x; } });
+    let best = null, bv = -1; fit.forEach(x => { if (used.has(x)) return; const v = (typeof condOvr === 'function' ? condOvr(x) : x.ovr) * fitMul(slotFit(x, s)); if (v > bv) { bv = v; best = x; } });
     if (best) { xi[s.i] = best; used.add(best); }
   });
   return xi;
@@ -155,7 +155,8 @@ function tacBench(t, xi) {
 }
 function tacStrength(t, xi) {
   const sl = tacSlots(t); let s = 0, n = 0;
-  sl.forEach((q, i) => { const x = xi[i]; if (!x) return; s += x.ovr * fitMul(slotFit(x, q)); n++; });
+  const lv = x => typeof condOvr === 'function' ? condOvr(x) : x.ovr;   // stanchezza e stress pesano
+  sl.forEach((q, i) => { const x = xi[i]; if (!x) return; s += lv(x) * fitMul(slotFit(x, q)); n++; });
   if (!xi[0] || posFit(xi[0], 'P') < 9) s *= 0.85;                    // senza un portiere vero!
   const prep = t.prep && t.prep.w === S.week ? t.prep.b : 0;   // relazione dell'osservatore sull'avversario
   return n ? s / 11 + (famOf(t) - 50) / 25 + spBonus(t, xi) + prep : 0;
@@ -293,12 +294,12 @@ function rosterView() {
     return `<tr><td class="n">${x.num}</td><td><a class="lnk" data-lr="${x.id}">${esc(x.nome[0])}. ${esc(x.cognome)}</a> ${st}${x.inj ? ` <span class="bad-t">✚${x.inj}</span>` : ''}${x.nuovo === S.season ? ' <span class="pill">nuovo</span>' : ''}</td><td class="n">${x.eta}</td>
       <td data-k="${posK(i.g)}" title="${pl.map(k => PG[k] + ' ' + Math.round(posMap(x)[k])).join(', ')}"><b>${PG_S[i.g]}</b>${pl.length > 1 ? ' <span class="mute">' + pl.slice(1, 3).map(k => PG_S[k]).join(' ') + '</span>' : ''}</td>
       <td class="n" data-v="${x.ovr}">${starStr(i.stars)}</td><td class="n">${i.form != null ? i.form.toFixed(1) : '—'}</td><td class="n">${i.aff}</td><td class="n">${i.sys}</td><td class="n" data-v="${i.rk}">${idxTxt(i)}</td>
-      <td class="n">${x.pres}</td><td class="n">${x.gol}</td>
+      <td class="n">${x.pres}</td><td class="n">${x.gol}</td>${typeof condCells === 'function' ? condCells(x) : '<td></td><td></td>'}
       ${Object.keys(AT_S).filter(k => (k !== 'rif' && k !== 'pre') || x.ruolo === 'P').length && Object.keys(AT_S).map(k => `<td class="n ${col(at[k])}">${(k === 'rif' || k === 'pre') && x.ruolo !== 'P' ? '' : at[k]}</td>`).join('')}</tr>`;
   }).join('');
   return `<div class="grid" style="grid-template-columns:minmax(0,1fr)"><div class="card"><h3>Rosa · ${esc(teamLabel(j.clubId, j.team))}</h3>
-    <p class="mute" style="font-size:.85rem;margin-top:0">Capacità: livello rispetto alla squadra. Andamento: media voto delle ultime 5. Affiatamento: da quanto è con voi e quanto è unito il gruppo (0-100). Sistema: quanto è adatto al tuo modo di allenare (${esc(STILI[coachStyleOf()] || '')}). Confronto: posto nella gerarchia della sua posizione. Tocca un'intestazione per ordinare, un nome per la scheda completa. Formazione, panchina e calci piazzati sono in <b>Tattica</b>.</p>
-    <div style="overflow-x:auto"><table><tr><th class="n">N°</th><th>Giocatore</th><th class="n">Età</th><th>Posizioni</th><th class="n">Capacità</th><th class="n">Andam.</th><th class="n">Affiat.</th><th class="n">Sistema</th><th class="n">Confronto</th><th class="n">Pres</th><th class="n">Gol</th>
+    <p class="mute" style="font-size:.85rem;margin-top:0">Capacità: livello rispetto alla squadra. Andamento: media voto delle ultime 5. Affiatamento: da quanto è con voi e quanto è unito il gruppo (0-100). Sistema: quanto è adatto al tuo modo di allenare (${esc(STILI[coachStyleOf()] || '')}). Confronto: posto nella gerarchia della sua posizione. Cond.: condizione fisica (cala giocando e con i carichi, torna con il riposo). Stress: sale con partite di fila, sconfitte e critiche. Tocca un'intestazione per ordinare, un nome per la scheda completa. Formazione, panchina e calci piazzati sono in <b>Tattica</b>.</p>
+    <div style="overflow-x:auto"><table><tr><th class="n">N°</th><th>Giocatore</th><th class="n">Età</th><th>Posizioni</th><th class="n">Capacità</th><th class="n">Andam.</th><th class="n">Affiat.</th><th class="n">Sistema</th><th class="n">Confronto</th><th class="n">Pres</th><th class="n">Gol</th><th class="n" title="Condizione fisica: 100% = fresco">Cond.</th><th title="Stress">Stress</th>
     ${Object.values(AT_S).map(n => `<th class="n">${n}</th>`).join('')}</tr>${rows}</table></div></div>
     ${f.n !== 11 ? '' : ''}</div>`;
 }
@@ -324,10 +325,10 @@ function tacticView() {
     return `<div class="tdot ${TACV.sel === s.i ? 'sel' : ''}" data-ts="${s.i}" style="left:${py}%;top:${100 - px}%"><b style="background:${kk.b};color:${lum(kk.b) > 0.55 ? '#111' : '#fff'};border-color:${fv >= 17 ? '#4ade80' : fv >= 13 ? '#a3e635' : fv >= 9 ? '#facc15' : '#f87171'}">${x ? x.num : '?'}</b><span>${x ? esc(x.cognome) : 'vuoto'}</span><i>${esc(code)}${x ? ' · ' + fl[0].toLowerCase() : ''}</i></div>`; };
   const fitCell = x => { if (!selS) return ''; const v = slotFit(x, selS), fl = fitLab(v); return `<td class="${fl[1]}" style="white-space:nowrap">${fl[0]} ${Math.round(v)}</td>`; };
   const row = (x, kind, k) => { const i = idxOf(x, t, str);
-    return `<tr class="${selS ? 'pickable' : ''}" data-tp="${x.id}"><td class="n">${x.num}</td><td><b>${esc(x.cognome)}</b> <span class="mute">${PG_S[i.g]}</span>${x.inj ? ' <span class="bad-t">✚' + x.inj + '</span>' : ''}</td><td>${starStr(i.stars)}</td><td class="n">${i.form != null ? i.form.toFixed(1) : '—'}</td>${fitCell(x)}
+    return `<tr class="${selS ? 'pickable' : ''}" data-tp="${x.id}"><td class="n">${x.num}</td><td><b>${esc(x.cognome)}</b> ${typeof condBar === 'function' ? condBar(x) : ''} <span class="mute">${PG_S[i.g]}</span>${x.inj ? ' <span class="bad-t">✚' + x.inj + '</span>' : ''}</td><td>${starStr(i.stars)}</td><td class="n">${i.form != null ? i.form.toFixed(1) : '—'}</td>${fitCell(x)}
       <td class="n" style="white-space:nowrap">${kind === 'b' ? `<button data-bu="${x.id}" title="Su">↑</button><button data-bd="${x.id}" title="Giù">↓</button><button data-bx="${x.id}" title="Togli dalla panchina">✕</button>` : kind === 'r' && !x.inj ? `<button data-ba="${x.id}">→ panchina</button>` : ''}</td></tr>`; };
   const xiRows = sl.map((s, i) => { const x = xi[i]; if (!x) return ''; const v = slotFit(x, s), fl = fitLab(v);
-    return `<tr class="${TACV.sel === i ? 'me' : ''}" data-ts="${i}" style="cursor:pointer"><td class="mute">${s.ca}${s.cd !== s.ca ? '/' + s.cd : ''}</td><td class="n">${x.num}</td><td><b>${esc(x.cognome)}</b></td><td class="${fl[1]}">${fl[0]} ${Math.round(v)}</td><td>${starStr(idxOf(x, t, str).stars)}</td></tr>`; }).join('');
+    return `<tr class="${TACV.sel === i ? 'me' : ''}" data-ts="${i}" style="cursor:pointer"><td class="mute">${s.ca}${s.cd !== s.ca ? '/' + s.cd : ''}</td><td class="n">${x.num}</td><td><b>${esc(x.cognome)}</b> ${typeof condBar === 'function' ? condBar(x) : ''}${typeof strOf === 'function' && strOf(x) >= 75 ? ' <span class="bad-t" title="Sotto pressione">⚡</span>' : ''}</td><td class="${fl[1]}">${fl[0]} ${Math.round(v)}</td><td>${starStr(idxOf(x, t, str).stars)}</td></tr>`; }).join('');
   const sp = tc.sp || (tc.sp = {}), xl = xi.filter(Boolean), best = (k) => xl.slice().sort((a, b) => k(cmAt(b), b) - k(cmAt(a), a))[0];
   const auto = { cap: best((a, x) => x.eta + (x.wk || 0) / 10 + a.det), rig: best(a => a.tir + a.det), pun: best(a => a.tir + a.tec), ang: best(a => a.pas + a.tec) };
   const spSel = (k, n) => `<span>${n}</span><span><select data-sp="${k}" style="width:auto"><option value="">automatico (${esc((auto[k] || {}).cognome || '—')})</option>${xl.map(x => `<option value="${x.id}" ${sp[k] === x.id ? 'selected' : ''}>${esc(x.cognome)}</option>`).join('')}</select></span>`;

@@ -168,6 +168,7 @@ function cmWeek() {
   });
   m.req = m.req.filter(q => !q.dead);
   // relazioni degli osservatori, prestiti in corso, cessioni passate
+  cmAudit(m, c);
   cmScoutWeek(m, c, now); cmLoanWeek(m); cmSoldWeek(m, c);
   // svincoli decisi da te
   Object.entries(m.marks).filter(([, v]) => v === 'svin').forEach(([id]) => { const t = co.team, x = t.roster.find(z => z.id === id); if (!x) return; if (!cmCanLeave(x)) { delete m.marks[id]; addMsg('DS — ' + c.name, 'Svincolo bloccato', `Non possiamo svincolare ${x.cognome}: resteremmo con troppo pochi giocatori nel suo ruolo.`); return; }
@@ -245,3 +246,19 @@ function bindCm() {
   document.querySelectorAll('[data-cmp]').forEach(b => b.onclick = () => { toast(cmAsk(b.dataset.cmp, 'prest')); saveLocal(); render(); });
   document.querySelectorAll('[data-cmm]').forEach(s => s.onchange = () => { const m = S.coach.cm; if (s.value) m.marks[s.dataset.cmm] = s.value; else delete m.marks[s.dataset.cmm]; saveLocal(); });
 }
+
+/* controllo di coerenza: chi è uscito dalla rosa senza un movimento registrato (non dovrebbe mai succedere) */
+function cmAudit(m, c) {
+  const t = S.coach.team; if (!t) return;
+  const now = new Set(t.roster.map(x => x.id));
+  if (m.snap && m.snapKey === t.key) {
+    const logged = m.log.filter(l => l.s * 60 + l.w >= (m.snapW || 0));
+    m.snap.filter(([id]) => !now.has(id)).forEach(([id, n, r]) => {
+      if (logged.some(l => l.t === 'out' && l.n === n)) return;
+      m.log.unshift({ s: S.season, w: S.week, t: 'out', n, r, d: 'uscito (motivo da verificare)', c: '—', f: 0 });
+      const ctxt = S.msgs.filter(x => x.season === S.season && x.week >= S.week - 1).slice(0, 8).map(x => '• sett. ' + x.week + ': ' + x.title).join('\n');
+      addMsg('Controllo rosa', 'Anomalia: ' + n + ' non è più in rosa', `${n} non risulta più nella rosa, ma non c'è un movimento di mercato che lo spieghi. È un errore del gioco: se puoi, segnalalo con questo messaggio.\n\nSettimana ${S.week}, stagione ${seasonLabel(S.season)}, versione ${GAME.version}.\nUltimi messaggi:\n${ctxt}`, { must: 1 });
+    });
+  }
+}
+function cmSnap(m) { const t = S.coach.team; if (!t) return; m.snap = t.roster.map(x => [x.id, x.nome + ' ' + x.cognome, x.ruolo]); m.snapW = S.season * 60 + S.week; m.snapKey = t.key; }

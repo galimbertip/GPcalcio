@@ -440,6 +440,17 @@ Regole della stagione 2026/27 (FIGC, Lega B, Lega Pro, LND, UEFA). Il nostro mon
 - **Scheda della società:** l'ultima formazione (con l'avversario e il risultato) o la formazione tipo.
 - **Campionati:** pulsanti per paese (Italia, Inghilterra, Spagna, Germania, Francia, Portogallo, Olanda) e i risultati dell'ultima giornata sotto la classifica.
 
+## V.0.16.2 — stanchezza e stress; un bug del rinnovo; controllo della rosa (fatto)
+- **Stanchezza e stress** per ogni giocatore della tua squadra (0-100):
+  - la stanchezza sale con i minuti giocati (di più con due partite nella stessa settimana, per i più anziani e per chi ha poca resistenza; il portiere si stanca poco) e con i carichi di allenamento, e scende con il riposo, le sedute di recupero e i giorni liberi;
+  - lo stress sale con le partite di fila, le sconfitte, le critiche in conferenza stampa e per un titolare lasciato fuori, e scende con le vittorie e un buon morale;
+  - in campo conta il livello di giornata: chi è stanco o teso rende meno; la stanchezza alta aumenta gli infortuni; troppi giocatori tesi abbassano il morale;
+  - in Squadra ci sono le colonne Cond. (barra della condizione) e Stress, ordinabili; in Tattica la barra è accanto a ogni nome (⚡ per chi è sotto pressione); la formazione automatica fa riposare i più stanchi;
+  - il preparatore atletico avvisa quando due o più titolari sono stanchi o tesi: è il momento del turnover.
+- **Rinnovo:** accettare la conferma per la stagione dopo cambia solo il contratto. Prima chiudeva la stagione in corso a metà (statistiche e obiettivo della società azzerati, una riga «Promosso» in carriera).
+- **Controllo della rosa:** se un giocatore esce dalla rosa senza un movimento di mercato, ora compare nei movimenti come «uscito (motivo da verificare)» e arriva un messaggio con il contesto, da segnalare. Nelle simulazioni non succede; serve a trovare il caso dell'attaccante sparito.
+- **Metodo:** dopo ogni modifica, oltre ai test di sempre, gira un controllo di coerenza su più stagioni simulate (ogni entrata e uscita dalla rosa deve avere il suo movimento, niente valori rotti, niente doppioni).
+
 ## Roadmap
 - **V.0.17 — mercato vero:** indicatore di fattibilità dell'affare; filtri per disponibili al prestito o alla cessione e per ruolo previsto da noi (titolare, riserva…); operazioni a mercato chiuso che partono all'apertura; giovanili del club come serbatoio (mercato ed emergenze); anagrafe completa anche da allenatore, con le serie inferiori, al posto dei giocatori generati.
 - **V.0.18 — campo e crescita:** affiatamento per posizione e per coppia di compagni; allenamenti individuali (anche in un nuovo ruolo); crescita legata a minuti e allenamento; in partita le formazioni delle due squadre con il voto in tempo reale; scelta dei numeri di maglia a inizio stagione (scelta, asta, dado, a caso).
