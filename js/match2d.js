@@ -113,6 +113,7 @@ function lmMake(o) {
   let my = S.mode === 'exec' ? null : lmMyList(fmt);
   if (!my || !my.list.length) { const x = lmOppList(o.mine, fmt); my = { list: x.list.map(z => Object.assign(z, { id: 'h' + z.id })), bench: x.bench.map(z => Object.assign(z, { id: 'h' + z.id })) }; }
   const op = lmOppList(o.opp, Object.assign({}, fmt, { n: my.list.length }));
+  if (typeof lmIni === 'function') { lmIni(my.list.concat(my.bench || [])); lmIni(op.list.concat(op.bench || [])); }   // omonimi: iniziale del nome
   const hid = o.home ? o.mine : o.opp, aid = o.home ? o.opp : o.mine, mySide = o.home ? 0 : 1;
   const T = o.home ? [lmTeam(my.list), lmTeam(op.list)] : [lmTeam(op.list), lmTeam(my.list)];
   const benches = o.home ? [my.bench, op.bench] : [op.bench, my.bench];
@@ -143,7 +144,8 @@ function lmMake(o) {
       if (!cand.length || !benches[s].length) return;
       const i = cand[Math.floor(rng() * cand.length)], q = T[s][i], b = benches[s].find(x => x.r === q.r) || benches[s][0];
       benches[s] = benches[s].filter(x => x !== b);
-      q.hist.push({ k, id: b.id, n: b.n, num: 14 + j + s * 5, r: q.r });
+      const usedN = new Set(T[s].flatMap(z => [z.num].concat((z.hist || []).map(h => h.num)))); let nn = b.num && !usedN.has(b.num) ? b.num : 12; while (usedN.has(nn)) nn++;   // numeri di maglia diversi da chi è già in campo
+      q.hist.push({ k, id: b.id, n: b.n, num: nn, r: q.r });
       LM.subs.push({ k, s, out: q.n, inN: b.n });
     });
   }
@@ -469,7 +471,7 @@ function lmPreHTML(LM) {
     const bn = (LM.bn && LM.bn[s]) || [];
     return `<div><div class="lm-pre-t">${crest(names[s])} <b>${esc(names[s].name)}</b></div>
       <div class="mute" style="font-size:.78rem;margin-bottom:4px">${esc(lmHowPlays(LM, s))}${typeof clubCondTxt === 'function' ? ' · ' + clubCondTxt(s === 0 ? LM.h : LM.a) : ''}</div>
-      <table class="nosort">${xi.map(({ q }) => `<tr${q.me ? ' class="me"' : ''}><td class="n mute">${q.num}</td><td>${esc(q.me ? (S.player ? S.player.cognome : 'Tu') + ' (tu)' : q.n)}</td><td class="mute">${LM_RN[q.r] || q.r}</td></tr>`).join('')}</table>
+      <table class="nosort">${xi.map(({ q }) => `<tr${q.me ? ' class="me"' : ''}><td class="n mute">${q.num}</td><td>${esc(q.me ? (S.player ? S.player.cognome : 'Tu') + ' (tu)' : q.n)}${typeof lmCapTag === 'function' ? lmCapTag(LM, s, q.id) : ''}</td><td class="mute">${LM_RN[q.r] || q.r}</td></tr>`).join('')}</table>
       ${bn.length ? `<div class="mute" style="font-size:.78rem;margin-top:4px"><b>Panchina:</b> ${bn.map(x => esc(x.n) + (x.num ? ' (' + x.num + ')' : '')).join(', ')}</div>` : ''}</div>`;
   };
   return `<div class="lm-pre" id="lmPre"><div class="lm-pre-h"><b>${esc(LM.comp)}</b>${f ? ' · ' + DAYS[f.md] : ''} · le formazioni ufficiali</div>
@@ -483,7 +485,7 @@ function lmPostHTML(LM) {
   const list = (s, pick, ico) => { const l = F[s].flat().filter(p => pick(p).length).map(p => `${esc(p.n)} ${pick(p).map(ml).join(', ')}`); return l.length ? `${ico} ${l.join(' · ')}` : ''; };
   const subs = s => LM.subs.filter(x => x.s === s).sort((a, b) => a.k - b.k).map(x => `<div>🔁 <b>${ml(x.k)}</b> ↑ ${x.inMe ? 'tu' : esc(x.inN)} ↓ ${x.outMe ? 'tu' : esc(x.out || '')}</div>`).join('');
   const ast = s => { const l = F[s].flat().filter(p => p.a).map(p => esc(p.n) + (p.a > 1 ? ' ×' + p.a : '')); return l.length ? '🅰 Assist: ' + l.join(', ') : ''; };
-  const row = p => `<tr class="${p.me ? 'me' : ''}${p.j ? ' lm-sub' : ''}"><td class="n mute">${p.num}</td><td>${p.j ? '↳ ' : ''}${esc(p.n)} <span class="mute">${LM_RN[p.r] || ''}</span>
+  const row = p => `<tr class="${p.me ? 'me' : ''}${p.j ? ' lm-sub' : ''}"><td class="n mute">${p.num}</td><td>${p.j ? '↳ ' : ''}${esc(p.n)}${!p.j && typeof lmCapTag === 'function' ? lmCapTag(LM, p.s, p.id) : ''} <span class="mute">${LM_RN[p.r] || ''}</span>
       ${'⚽'.repeat(p.g.length)}${p.a ? ' 🅰' + (p.a > 1 ? '×' + p.a : '') : ''}${p.y.length ? ' 🟨' : ''}${p.rd.length ? ' 🟥' : ''}${p.kin != null ? ` <span class="ok-t">↑${ml(p.kin)}</span>` : ''}${p.kout != null ? ` <span class="warn-t">↓${ml(p.kout)}</span>` : ''}${best && p === best ? ' ⭐' : ''}</td>
       <td class="n">${p.sv ? '<span class="mute">s.v.</span>' : `<span class="vchip ${p.v >= 7 ? 'ok' : p.v < 6 ? 'ko' : ''}">${p.v.toFixed(1)}</span>`}</td></tr>`;
   const col = s => `<div><div class="lm-pre-t">${crest(cl[s])} <b>${esc(cl[s].name)}</b></div><div class="mute" style="font-size:.78rem">${esc(lmHowPlays(LM, s))}</div>
@@ -509,7 +511,7 @@ function lmSyncVotes(LM) {
     else { x.vt = x.vt.concat(p.v).slice(-5); x.vs += p.v; x.vn++; x.vtW = key; }
   });
 }
-function lmSyncWeek() { (S.weekMatches || []).forEach(m => lmSyncVotes(m)); if (S.lastMatch) lmSyncVotes(S.lastMatch); }
+function lmSyncWeek() { const l = (S.weekMatches || []).concat(S.lastMatch ? [S.lastMatch] : []); l.forEach(m => { lmSyncVotes(m); if (typeof psFromLM === 'function' && m.season === S.season && m.week === S.week) psFromLM(m); }); }
 function lmPanel(LM, k, end) {
   if (LMV.pre) k = -1;   // prima del fischio d'inizio non è successo niente
   const st = lmStats(LM, k);

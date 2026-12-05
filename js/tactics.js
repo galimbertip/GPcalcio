@@ -263,7 +263,7 @@ function amWeek() {
       if (typeof presCid === 'function' && presCid() === cid) presBook(inc > 0 ? 'bi' : 'ge', inc);
       lines.push(inc > 0 ? `Incasso: ${eur(inc)}.` : `Trasferta: ${eur(-inc)} di spese.`);
     }
-    if (typeof lmMake === 'function') { const LM = lmMake({ M, mine: cid, opp: a.opp, home: a.home, comp: 'Amichevole', compId: null, rec: null }); LM.coach = false; lmPush(LM); }
+    if (typeof lmMake === 'function') { const LM = lmMake({ M, mine: cid, opp: a.opp, home: a.home, comp: 'Amichevole', compId: null, rec: null }); LM.coach = false; LM.psDone = 1; LM.ami = 1; lmPush(LM); }
     addMsg('Segreteria — ' + c.name, 'Amichevole: ' + club(h).name + ' – ' + club(aw).name + ' ' + M.gh + '-' + M.ga, `Amichevole ${a.home ? 'in casa' : 'in trasferta'} contro ${o.name} (${lgName(o)}): finisce ${M.gh}-${M.ga}. ${lines.join(' ')} La rivedi nella pagina Partita.`);
   });
   S.am = L.filter(a => !a.done || a.s === S.season && S.week - a.w < 6);

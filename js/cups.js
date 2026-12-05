@@ -102,6 +102,7 @@ function cupGame(h, a, o, leg) {
   else if (o.neutral) { const d = (sh - sa) / 9; g = [poisson(clamp(1.27 + 0.5 * d, 0.15, 6)), poisson(clamp(1.27 - 0.5 * d, 0.15, 6))]; }
   else g = simMatch(sh, sa);
   if (typeof clubPlayed === 'function') { clubPlayed(h, g[0], g[1]); clubPlayed(a, g[1], g[0]); }
+  if (!M && typeof psMatch === 'function') { psMatch(h, g[0], g[1]); psMatch(a, g[1], g[0]); }
   const rec = cupMine(o, h, a, g[0], g[1], leg);
   if (M) lmCupBuild(h, a, o, leg, M, rec);
   return g;

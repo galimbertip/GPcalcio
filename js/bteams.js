@@ -41,19 +41,47 @@ function bEligible(d, toB, b) {
   const over = rosterOf(b.id).filter(y => plEta(y) > 23).length;
   return over >= B_OVER ? `Nella seconda squadra ci sono già ${B_OVER} fuoriquota (sopra i 23 anni)` : '';
 }
-// fine stagione (squadre non tue): la prima richiama i migliori giovani della seconda e ci manda chi gioca poco
-function bSeasonMoves() {
+// fine stagione e mercato di gennaio: la prima richiama i migliori giovani della seconda e ci manda chi gioca poco.
+// Se la seconda è tua (DS, presidente o allenatore) decide comunque la prima: ti arriva la notizia. Se la prima è tua, decidi tu.
+function bSeasonMoves(mid) {
   if (typeof dbOn !== 'function' || !dbOn()) return;
   bLink();
   const lock = new Set([typeof coachCid === 'function' ? coachCid() : null, typeof dbLock === 'function' ? dbLock() : null].filter(v => v != null));
   S.clubs.filter(c => c.bteam != null).forEach(p => {
-    const b = club(p.bteam); if (!b || lock.has(p.id) || lock.has(b.id)) return;
-    const A = rosterOf(p.id), B = rosterOf(b.id), xi = new Set(dbBestXI(A).map(x => x.id));
-    const weakA = A.filter(x => !xi.has(x.id)).sort((a, c) => a.ovr - c.ovr);
-    B.filter(x => plEta(x) <= 23).sort((a, c) => c.ovr - a.ovr).slice(0, 2).forEach(x => { if (weakA.length && x.ovr > weakA[0].ovr + 1) { dbMove(x, p.id, 'dalla seconda squadra'); } });
-    A.filter(x => !xi.has(x.id) && plEta(x) <= 21 && !x.ln).sort((a, c) => a.ovr - c.ovr).slice(0, 2).forEach(x => dbMove(x, b.id, 'alla seconda squadra'));
+    const b = club(p.bteam); if (!b || lock.has(p.id)) return;
+    const mineB = lock.has(b.id);
+    const A = rosterOf(p.id), B = rosterOf(b.id).filter(x => !(x.ln && x.ln.o !== b.id)), xi = new Set(dbBestXI(A).map(x => x.id));
+    const ups = [], downs = [];
+    // su: i giovani della seconda che sarebbero meglio di chi in prima non gioca nel loro ruolo (a gennaio solo i più pronti)
+    B.filter(x => plEta(x) <= 23).sort((a, c) => c.ovr - a.ovr).slice(0, mid ? 1 : 3).forEach(x => {
+      const peers = A.filter(y => y.ruolo === x.ruolo).sort((a, c) => a.ovr - c.ovr), weakest = peers.find(y => !xi.has(y.id)) || peers[0];
+      if (!weakest || x.ovr > weakest.ovr + (mid ? 2 : 0.5)) { if (B.filter(y => y.ruolo === x.ruolo).length - ups.filter(y => y.ruolo === x.ruolo).length > (x.ruolo === 'P' ? 1 : 2)) ups.push(x); }
+    });
+    // giù: i giovani della prima che non giocano vanno a farsi le ossa
+    A.filter(x => !xi.has(x.id) && plEta(x) <= 21 && !x.ln && !ups.includes(x)).sort((a, c) => a.ovr - c.ovr).slice(0, mid ? 1 : 2).forEach(x => { if (!bEligible(x, true, b)) downs.push(x); });
+    ups.forEach(x => bMoveUp(x, p, b, mineB)); downs.forEach(x => bMoveDown(x, p, b, mineB));
+    // fuoriquota: al massimo B_OVER sopra i 23 anni. Le seconde squadre non tue lasciano andare i più anziani (i posti li coprono i giovani)
+    const over = rosterOf(b.id).filter(x => plEta(x) > 23 && !(x.ln && x.ln.o !== b.id)).sort((a, c) => plEta(c) - plEta(a) || a.ovr - c.ovr);
+    if (over.length > B_OVER) {
+      if (!mineB) over.slice(0, over.length - B_OVER).forEach(x => { delete x.ln; dbMove(x, -1, 'svincolato (fuoriquota)'); });
+      else addMsg('Lega Pro — ' + b.name, 'Troppi fuoriquota', `In una seconda squadra possono giocare al massimo ${B_OVER} giocatori sopra i 23 anni: noi ne abbiamo ${over.length} (${over.map(x => x.cognome + ' ' + plEta(x)).join(', ')}). Vanno ceduti, prestati o svincolati.`);
+    }
+    if (mineB && (ups.length || downs.length)) addMsg('Società — ' + p.name, mid ? 'Gennaio: movimenti con la prima squadra' : 'Fine stagione: movimenti con la prima squadra',
+      `La prima squadra decide i passaggi con la seconda.\n` + (ups.length ? `Salgono in prima squadra: ${ups.map(x => x.nome + ' ' + x.cognome + ' (' + x.ruolo + ', ' + plEta(x) + ' anni)').join(', ')}. Complimenti: è il lavoro della seconda squadra.\n` : '') +
+      (downs.length ? `Scendono a giocare da noi: ${downs.map(x => x.nome + ' ' + x.cognome + ' (' + x.ruolo + ', ' + plEta(x) + ' anni)').join(', ')}.\n` : '') + '\nNon ci sono costi: restano giocatori della società.');
   });
   DB._idx = null;
+}
+function bMoveUp(x, p, b, mineB) {
+  if (mineB && typeof coachCid === 'function' && coachCid() === b.id && S.coach.team) {   // alleni la seconda: esce dalla tua rosa
+    const t = S.coach.team, z = t.roster.find(y => y.db === x.id);
+    if (z) { t.roster = t.roster.filter(y => y !== z); if (t.xi) t.xi = t.xi.map(i => i === z.id ? null : i); coachDbOut(z, p.id, 'in prima squadra'); const m = cmState(); m.log.unshift({ s: S.season, w: S.week, t: 'out', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: 'richiamato in prima squadra', c: p.name, f: 0 }); }
+  }
+  dbMove(x, p.id, 'dalla seconda squadra');
+}
+function bMoveDown(x, p, b, mineB) {
+  dbMove(x, b.id, 'alla seconda squadra');
+  if (mineB && typeof coachCid === 'function' && coachCid() === b.id && S.coach.team) { const z = dbToCoach(x); z.nuovo = S.season; S.coach.team.roster.push(z); const m = cmState(); m.log.unshift({ s: S.season, w: S.week, t: 'in', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: 'dalla prima squadra', c: p.name, f: 0 }); }
 }
 // allenatore: porta su un giocatore della seconda squadra, o manda giù un tuo giovane
 function bCoachUp(dbId) {

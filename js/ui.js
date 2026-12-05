@@ -996,6 +996,7 @@ function playerCard(id) {
     ${c ? `<span>Contratto</span><span>ancora ${x.ct} ${x.ct > 1 ? 'stagioni' : 'stagione'} · ${TIERS[c.tier].pro ? eur(salaryFor(c.tier, x.ovr)) + ' / stagione' : 'rimborso spese ' + eur(salaryFor(c.tier, x.ovr))}</span>` : ''}
     ${x.mate ? '<span>Con te</span><span>compagno di squadra' + (x.amico ? ' · 🤝 amico' : '') + '</span>' : ''}</div>
     ${attrGrid(x.at, x.ruolo)}
+    ${typeof psHTML === 'function' ? psHTML(x) : ''}
     <h3 style="margin-top:14px">Carriera</h3>${hist.length ? `<table><tr><th>Stagione</th><th>Squadra</th><th>Categoria</th><th class="n">Pres.</th><th class="n">Gol</th></tr>${hist.map(h => { const z = club(h[1]); return `<tr><td>${seasonLabel(h[0])}</td><td><a class="lnk" data-lc="${z.id}">${esc(z.name)}</a></td><td>${z.hist && z.hist.find(e => e.s === h[0]) ? TIERS[z.hist.find(e => e.s === h[0]).t].short : ''}</td><td class="n">${h[2]}</td><td class="n">${h[3]}</td></tr>`; }).join('')}</table>` : '<p class="mute">Nessuna stagione conclusa da quando giochi.</p>'}`;
 }
 // la scheda vista dal direttore sportivo: quello che sai davvero, più le mosse di mercato
@@ -1016,6 +1017,7 @@ function dsPlayerCard(id) {
     ${acts ? `<div class="row" style="margin-top:10px;flex-wrap:wrap;gap:6px">${acts}</div>` : ''}
     <h3 style="margin-top:14px">Attributi</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">${Object.entries(groups).map(([g, l]) =>
       `<div><div class="mute" style="font-size:.8rem;margin-bottom:4px">${g}</div>${l.map(([k, nm]) => `<div class="row" style="justify-content:space-between;gap:6px"><span>${nm}</span><b>${mkAttrTxt(x, k)}</b></div>`).join('')}</div>`).join('')}</div>
+    ${typeof psHTML === 'function' ? psHTML(x) : ''}
     <h3 style="margin-top:14px">Carriera</h3>${hist.length ? `<table><tr><th>Stagione</th><th>Squadra</th><th class="n">Pres.</th><th class="n">Gol</th></tr>${hist.map(h => { const z = club(h[1]); return `<tr><td>${seasonLabel(h[0])}</td><td><a class="lnk" data-lc="${z.id}">${esc(z.name)}</a></td><td class="n">${h[2]}</td><td class="n">${h[3]}</td></tr>`; }).join('')}</table>` : '<p class="mute">Nessuna stagione registrata.</p>'}`;
 }
 function coachCard(id) {

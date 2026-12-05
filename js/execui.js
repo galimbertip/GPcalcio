@@ -138,14 +138,14 @@ XVIEWS.rosa = () => {
   const e = S.exec, cid = e.job.clubId, c = club(cid), m = MK();
   const xi = new Set(dbBestXI(rosterOf(cid)).map(x => x.id));
   const ros = rosterOf(cid).slice().sort((a, b) => MK_ORDER[a.ruolo] - MK_ORDER[b.ruolo] || b.ovr - a.ovr);
-  const away = Object.values(DB.pl).filter(x => x.ln && x.ln.o === cid);
+  const away = Object.values(DB.pl).filter(x => x.ln && x.ln.o === cid), caps = typeof clubCaps === 'function' ? clubCaps(cid) : null;
   const st = x => { const n = mkOpenFor(x.id); return (xi.has(x.id) ? ' <span class="pill">titolare</span>' : '') + (x.ln ? ` <span class="pill">in prestito dal ${esc(club(x.ln.o).name)}${x.ln.ob ? ', obbligo ' + eur(x.ln.dr) : x.ln.dr ? ', riscatto ' + eur(x.ln.dr) : ''}</span>` : '') +
     (m.sale[x.id] === 'v' ? ' <span class="pill gold">in vendita</span>' : m.sale[x.id] === 'p' ? ' <span class="pill gold">da prestare</span>' : '') + (n ? ' <span class="pill gold">trattativa</span>' : '') + (x.pre ? ' <span class="pill">ha firmato altrove</span>' : ''); };
   return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">${mkHead()}
    <div class="card"><h3>Rosa (${ros.length} giocatori)</h3>
-    <table class="stack"><tr><th>Pos.</th><th>Giocatore</th><th class="n">Età</th><th>Livello</th><th>Potenziale</th><th class="n">Ingaggio</th><th class="n">Contratto</th><th class="n">Valore</th><th class="n">Cond.</th><th>Stress</th><th>Mercato</th><th></th></tr>
-    ${ros.map(x => `<tr><td>${posLab(x)}</td><td>${mkPlLink(x)}${st(x)}</td><td class="n">${plEta(x)}</td><td>${starStr(stars(x.ovr))}</td><td>${rangeStars(...mkEstPot(x))}</td>
-      <td class="n">${eur(plWage(x))}</td><td class="n ${x.ct <= 1 && !x.ln ? 'bad-t' : ''}">${x.ln ? 'prestito' : x.ct + (x.ct > 1 ? ' stagioni' : ' stagione')}</td><td class="n">${eur(mkValue(x))}</td>${typeof condCells === 'function' ? condCells(x) : '<td></td><td></td>'}
+    <table class="stack"><tr><th>Pos.</th><th>Giocatore</th><th class="n">Età</th><th>Livello</th><th>Potenziale</th><th class="n">Ingaggio</th><th class="n">Contratto</th><th class="n">Valore</th><th class="n">Cond.</th><th>Stress</th>${typeof PS_TH !== 'undefined' ? PS_TH : ''}<th>Mercato</th><th></th></tr>
+    ${ros.map(x => `<tr><td>${posLab(x)}</td><td>${mkPlLink(x)}${typeof capTag === 'function' ? capTag(x, caps) : ''} ${typeof natTag === 'function' ? natTag(x) : ''}${st(x)}</td><td class="n">${plEta(x)}</td><td>${starStr(stars(x.ovr))}</td><td>${rangeStars(...mkEstPot(x))}</td>
+      <td class="n">${eur(plWage(x))}</td><td class="n ${x.ct <= 1 && !x.ln ? 'bad-t' : ''}">${x.ln ? 'prestito' : x.ct + (x.ct > 1 ? ' stagioni' : ' stagione')}</td><td class="n">${eur(mkValue(x))}</td>${typeof condCells === 'function' ? condCells(x) : '<td></td><td></td>'}${typeof psCells === 'function' ? psCells(x) : ''}
       <td>${x.ln ? '' : `<select data-sl="${x.id}" style="width:auto"><option value="">Non in vendita</option><option value="v" ${m.sale[x.id] === 'v' ? 'selected' : ''}>In vendita</option><option value="p" ${m.sale[x.id] === 'p' ? 'selected' : ''}>Da prestare</option></select>`}</td>
       <td class="n" style="white-space:nowrap">${x.ln ? '' : `<button data-prop="${x.id}" title="Cessione o prestito con le tue condizioni">Proponi</button> <button data-ren="${x.id}" ${mkOpenFor(x.id) ? 'disabled' : ''}>Rinnova</button> <button class="no" data-resc="${x.id}">Rescindi</button>`}</td></tr>`).join('')}</table>
     <p class="mute" style="font-size:.8rem">Chi è "in vendita" o "da prestare" riceve offerte durante la sessione di mercato; per i titolari bravi arrivano offerte anche se non sono sul mercato. I contratti in rosso scadono a fine stagione: se non rinnovi, il giocatore se ne va a parametro zero. La rescissione costa una parte degli ingaggi che restano (molto meno, nei dilettanti, nelle liste di svincolo di dicembre e di fine stagione).</p></div>
@@ -482,11 +482,11 @@ XBIND.pstaff = () => {
   document.querySelectorAll('[data-hd]').forEach(b => b.onclick = () => { toast(presHireDS(+b.dataset.hd)); saveLocal(); render(); });
 };
 XVIEWS.psquadra = () => {
-  const cid = presCid(), c = club(cid), ros = rosterOf(cid).slice().sort((a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo) || b.ovr - a.ovr), xi = new Set(dbBestXI(ros).map(x => x.id));
+  const cid = presCid(), caps = typeof clubCaps === 'function' ? clubCaps(cid) : null, c = club(cid), ros = rosterOf(cid).slice().sort((a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo) || b.ovr - a.ovr), xi = new Set(dbBestXI(ros).map(x => x.id));
   const news = (DB.news || []).filter(n => n[2] === cid || n[3] === cid).slice(-12).reverse();
   return `<div class="grid" style="grid-template-columns:minmax(0,1fr)"><div class="card"><h3>Rosa della prima squadra (${ros.length})</h3>
-   <table class="stack"><tr><th>Pos.</th><th>Giocatore</th><th class="n">Età</th><th>Livello</th><th class="n">Ingaggio</th><th class="n">Contratto</th><th class="n">Cond.</th><th>Stress</th></tr>
-   ${ros.map(x => `<tr><td>${posLab(x)}</td><td><a class="lnk" data-lq="${x.id}">${esc(x.nome)} ${esc(x.cognome)}</a>${xi.has(x.id) ? ' <span class="pill">titolare</span>' : ''}</td><td class="n">${plEta(x)}</td><td>${starStr(stars(x.ovr))}</td><td class="n">${eur(plWage(x))}</td><td class="n">${x.ln ? 'prestito' : x.ct + (x.ct > 1 ? ' stagioni' : ' stagione')}</td>${typeof condCells === 'function' ? condCells(x) : '<td></td><td></td>'}</tr>`).join('')}</table>
+   <table class="stack"><tr><th>Pos.</th><th>Giocatore</th><th class="n">Età</th><th>Livello</th><th class="n">Ingaggio</th><th class="n">Contratto</th><th class="n">Cond.</th><th>Stress</th>${typeof PS_TH !== 'undefined' ? PS_TH : ''}</tr>
+   ${ros.map(x => `<tr><td>${posLab(x)}</td><td><a class="lnk" data-lq="${x.id}">${esc(x.nome)} ${esc(x.cognome)}</a>${typeof capTag === 'function' ? capTag(x, caps) : ''} ${typeof natTag === 'function' ? natTag(x) : ''}${xi.has(x.id) ? ' <span class="pill">titolare</span>' : ''}</td><td class="n">${plEta(x)}</td><td>${starStr(stars(x.ovr))}</td><td class="n">${eur(plWage(x))}</td><td class="n">${x.ln ? 'prestito' : x.ct + (x.ct > 1 ? ' stagioni' : ' stagione')}</td>${typeof condCells === 'function' ? condCells(x) : '<td></td><td></td>'}${typeof psCells === 'function' ? psCells(x) : ''}</tr>`).join('')}</table>
    <p class="mute" style="font-size:.8rem">La rosa la costruisce il tuo direttore sportivo, dentro il budget e il tetto ingaggi che decidi in Bilancio. I movimenti arrivano ogni mese in Posta.</p></div></div>`;
 };
 // le scelte del presidente in Posta
