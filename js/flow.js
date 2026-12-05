@@ -29,13 +29,14 @@ function flowSetup() {
   post.forEach((m, i) => { m.day = Math.min(6, f.md + Math.floor(i * (7 - f.md) / Math.max(1, post.length))); });
   f.news = nw.map(m => m.id);
   if (f.match) { f.held = post; S.msgs = S.msgs.filter(m => !post.includes(m)); }
-  else f.done = true;
+  else { f.done = true; if (typeof lmSyncWeek === 'function') lmSyncWeek(); }
   f.day = 0;
 }
 // la partita è finita (vista fino in fondo, saltata al risultato o abbandonata): arrivano le notizie del dopo
 function flowMatchDone() {
   const f = S.flow; if (!f || f.done) return;
   f.done = true; f.kick = true; f.day = f.md;
+  if (typeof lmSyncWeek === 'function') lmSyncWeek();
   if (f.held.length) { S.msgs = f.held.slice().reverse().concat(S.msgs).sort((a, b) => b.id - a.id); f.held = []; }
   saveLocal();
 }

@@ -195,7 +195,7 @@ function tacRate(xi, gf, ga, LM) {
     if (LM) { const myS = LM.mySide; LM.M.ev.forEach(e => { if (e.t === 'gol' && e.s === myS) { const o = slotAt(LM.T[myS][e.p], e.k); if (o.id === x.id) v += 0.9; const a = e.as != null && slotAt(LM.T[myS][e.as], e.k); if (a && a.id === x.id) v += 0.4; } }); }
     if (x.ruolo === 'P') v += ga === 0 ? 0.6 : -ga * 0.2;
     const vv = Math.round(clamp(v, 4.5, 9.5) * 2) / 2;
-    x.vt = (x.vt || []).concat(vv).slice(-5);
+    x.vt = (x.vt || []).concat(vv).slice(-5); x.vtW = S.season * 60 + S.week;
     if (x.vsS !== S.season) { x.vsS = S.season; x.vs = 0; x.vn = 0; }   // media voto della stagione
     x.vs += vv; x.vn++;
   });

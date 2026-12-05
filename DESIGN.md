@@ -534,11 +534,16 @@ Regole della stagione 2026/27 (FIGC, Lega B, Lega Pro, LND, UEFA). Il nostro mon
 - **Relazione dell'osservatore del DS:** stelle scritte bene (★★★½☆) invece del codice; un giocatore non viene più confrontato con sé stesso; se è già tuo, lo dice.
 - **Dopo un esonero:** le pagine Squadra, Allenamento e Partita non vanno più in errore.
 
+## V.0.19.1 — prepartita e dopopartita (fatto)
+- **Prima della partita:** le due formazioni ufficiali una accanto all'altra (numero, nome, reparto), con modulo, allenatore, stile e condizione della squadra, e la panchina. Sul campo i giocatori sono schierati nella propria metà con il nome sotto. Si parte con il pulsante «📣 Fischio d'inizio». Prima del fischio non si vede niente della partita: cronaca vuota, statistiche a zero, niente voti né minuti in campo (prima il pannello «Tu» rivelava già quando saresti uscito).
+- **A fine partita, il riepilogo:** risultato, possesso, tiri, angoli e migliore in campo; per ogni squadra marcatori con i minuti, assist, ammoniti, espulsi e sostituzioni; le formazioni finali con chi è uscito (↓ minuto) e chi è entrato al suo posto (↳ ↑ minuto), con icone di gol, assist e cartellini e il voto di tutti (s.v. chi ha giocato meno di un quarto d'ora). In fondo «Continua ▶» (va avanti come il pulsante in alto) e «Rivedi la partita». Vale in tutte le modalità: calciatore, allenatore, DS e presidente, campionato e coppe.
+- **Voti coerenti:** da allenatore i voti del riepilogo sono quelli che finiscono nella rosa (ultime 5 e media stagionale), subentrati compresi; prima i voti della rosa erano calcolati a parte. Anche senza guardare la partita.
+- **Correzione:** da allenatore, a fine partita, risultava a volte un cambio «entri tu» con il tuo nome: il tabellino del calciatore veniva usato anche per l'allenatore.
+
 ## Roadmap
 - **Vivaio vero:** il vivaio dell'allenatore collegato alle giovanili del club (Primavera, Under 17…) che si giocano nella carriera da calciatore.
-- **V.0.19.1 — mondo:** anagrafe di arbitri, guardalinee e giornalisti; classifiche secondarie (marcatori, assist, Pallone d'Oro…); nazionali di tutti i paesi.
+- **V.0.19.2 — mondo:** anagrafe di arbitri (con l'arbitro nel prepartita), guardalinee e giornalisti; classifiche secondarie (marcatori, assist, Pallone d'Oro…); nazionali di tutti i paesi con le loro competizioni (qualificazioni, Mondiali, Europei, Coppa America, Coppa d'Africa, Nations League…) e le pause dei campionati nelle date FIFA e durante i tornei, dove e quando ci sono.
 - **Poi:** tutti i campionati del mondo, uno alla volta.
-- **Sorteggio a luglio:** oggi promozioni, retrocessioni e calendari si fanno al cambio di stagione (inizio settembre nel gioco); vanno anticipati a metà luglio, così il calendario esce prima del ritiro come nella realtà.
 - **Vita di squadra, seconda parte:** conferenze stampa per DS e presidente; vita fuori dal campo (famiglia, scuola e lavoro nei dilettanti, fidanzata/o e figli, trasferimenti che pesano sulla famiglia); amicizie che ti seguono in altre squadre e ex compagni che ritrovi da allenatore o dirigente; rapporti con staff, dirigenti e giornalisti; saluti a fine carriera.
 - **Altri paesi, seconda parte:** panchine e scrivanie all'estero (allenatore, DS, presidente), allenare una nazionale, terze divisioni e giovanili estere a tutte le età, altri campionati (Belgio, Scozia, Turchia, Sudamerica), giocatori stranieri in Italia con la loro nazionalità.
 - **Dati:** completare Eccellenza (Liguria, Trentino-Alto Adige, Abruzzo, Molise, Basilicata, Sicilia A) e Promozione delle regioni mancanti; Prima, Seconda e Terza Categoria regione per regione.
