@@ -217,6 +217,7 @@ function startJob(cid, team, role, years, salary) {
   co.vac = co.vac.filter(v => vacKey(v) !== vacKey(co.job));
   coachResetSS(); S.myRes = [];
   setupTeam();
+  if (typeof stGet === 'function') stGet();   // lo staff tecnico (con i fedelissimi che ti seguono)
   addMsg('Segreteria — ' + c.name, 'Benvenuto, mister', `Da oggi sei ${RUOLI_T[role].toLowerCase()} della ${teamLabel(cid, team)} di ${c.name} (${lgName(c)}).` +
     (role !== 'capo' ? ` Lavorerai con il mister ${co.job.npc}.` : ` Obiettivo della società: ${co.board.label}.`));
 }
@@ -225,7 +226,7 @@ function resignJob() {
   const c = club(co.job.clubId);
   closeJobSeason('Dimissioni');
   addMsg('GPverse', 'Dimissioni', `Hai lasciato ${c.name}.`);
-  co.job = null; co.team = null; co.board = null; S.youth = null;
+  if (typeof stLeave === 'function') stLeave(); co.job = null; co.team = null; co.board = null; S.youth = null;
   co.rep = clamp(co.rep - 1, 0, 100);
 }
 function closeJobSeason(note) {
@@ -339,7 +340,7 @@ function coachTeamStr() {
   const co = C_(), t = co.team, a = co.attrs, comp = jobComp(), base = comp.kind === 'youth' && comp.base;
   const xi = base ? t.roster.filter(x => x.inj === 0) : availableXI(false);
   const avg = base ? xi.reduce((s, x) => s + x.ovr, 0) / Math.max(1, xi.length) : xiStrength(xi);
-  return avg + (t.forma - 70) / 12 + (t.intesa - 50) / 14 + (t.morale - 50) / 25 + (a.let - 10) / 6 + (a.mot - 10) / 10;
+  return avg + (t.forma - 70) / 12 + (t.intesa - 50) / 14 + (t.morale - 50) / 25 + (a.let - 10) / 6 + (a.mot - 10) / 10 + (typeof stFx === 'function' ? stFx().str : 0);
 }
 function teamPosition() {
   const comp = jobComp(); if (!comp || (comp.kind === 'youth' && comp.base)) return null;
@@ -376,7 +377,7 @@ function teamWeek() {
   t.morale = clamp(t.morale + (60 - t.morale) * 0.05, 10, 100);
   const youth = co.job.team !== 'S';
   t.roster.forEach(x => {
-    if (x.inj > 0) { x.inj--; return; }
+    if (x.inj > 0) { x.inj--; if (x.inj > 0 && typeof stFx === 'function' && R() < stFx().heal) x.inj--; return; }   // medico e fisioterapisti accorciano i tempi
     if (youth) {
       const target = x.pot * interp(AGE_CURVE, x.eta + S.week / 52);
       if (target > x.ovr) x.ovr += (target - x.ovr) * 0.02 * (0.6 + tec * 0.08) * (0.7 + a.gio / 30) * tm;
@@ -532,7 +533,7 @@ function sacked() {
   closeJobSeason('Esonerato');
   addMsg('Presidente — ' + c.name, 'Esonerato', 'I risultati non arrivano: la società ha deciso di sollevarti dall\'incarico. Il contratto verrà rispettato fino alla scadenza.');
   co.rep = clamp(co.rep - 4, 0, 100);
-  co.job = null; co.team = null; co.board = null; S.youth = null;
+  if (typeof stLeave === 'function') stLeave(); co.job = null; co.team = null; co.board = null; S.youth = null;
   refreshVacancies(6);
 }
 function coachWeekly() {
@@ -544,7 +545,7 @@ function coachWeekly() {
     const keys = j.team === 'S' ? ['tat', 'let', 'mot', 'fis', 'tec'] : ['gio', 'tec', 'mot', 'tat'];
     const k = pick(keys); co.attrs[k] = clamp(co.attrs[k] + g * 3, 1, 20);
     co.rep = clamp(co.rep + 0.01 + prestige(j.clubId, j.team, j.role) / 4000, 0, 100);
-    if (j.role === 'capo') teamWeek();
+    if (j.role === 'capo') { teamWeek(); if (typeof stWeek === 'function') stWeek(); }
     else if (co.team) co.team.roster.forEach(x => { if (x.inj > 0) x.inj--; });
     if (j.role !== 'capo') staffWeek();
     if (typeof rqCoachWeek === 'function') rqCoachWeek();     // risposte alle richieste alla società
@@ -616,7 +617,7 @@ function coachNewSeason() {
     if (co.job.years <= 0) {
       const c = club(co.job.clubId);
       addMsg('GPverse', 'Contratto scaduto', `Il tuo contratto con ${c.name} è terminato. Cerca una nuova panchina in "Lavoro".`);
-      co.job = null; co.team = null; co.board = null; S.youth = null;
+      if (typeof stLeave === 'function') stLeave(); co.job = null; co.team = null; co.board = null; S.youth = null;
     } else { carryTeam(); if (typeof preApply === 'function') preApply(); }
     if (typeof coachDbSync === 'function' && dbOn()) { coachDbSync(); dbSyncStr(); }
   }
@@ -730,7 +731,7 @@ function staffDismiss(why) {
   closeJobSeason('Esonerato con lo staff');
   S.player.money += j.salary * 0.25;
   addMsg('Società — ' + c.name, 'Fuori dallo staff', why + ' La società ti liquida una parte del contratto.');
-  co.job = null; co.team = null; co.board = null; S.youth = null; co.mfid = 55; co.sfid = 50; co.sboost = 0;
+  if (typeof stLeave === 'function') stLeave(); co.job = null; co.team = null; co.board = null; S.youth = null; co.mfid = 55; co.sfid = 50; co.sboost = 0;
 }
 function staffWeek() {
   const co = C_(), j = co.job; staffInit();

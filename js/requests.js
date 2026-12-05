@@ -15,7 +15,7 @@ const REQS_C = [
   { k: 'rinf', n: 'Rinforzi per la rosa', d: 'Più budget e spazio negli ingaggi per due rinforzi, da scegliere nel Mercato. Solo a mercato aperto.', roles: ['capo'], cd: 13, need: 48, when: (j, c) => mkSess(c.tier).open },
   { k: 'strut', n: 'Migliorare le strutture di allenamento', d: 'Campi, palestra, centro medico: allenamenti più efficaci e meno infortuni. Lavori di 16 settimane.', roles: ['capo'], cd: 52, need: 66, when: (j, c) => (c.facB || 0) < 3, big: 1 },
   { k: 'giov', n: 'Investire nel settore giovanile', d: 'Più tecnici e osservatori per il vivaio: ragazzi migliori negli anni.', roles: ['capo'], cd: 52, need: 56, big: 1 },
-  { k: 'staff', n: 'Un collaboratore in più nello staff', d: 'Un preparatore o un match analyst: allenamenti più efficaci.', roles: ['capo'], cd: 52, need: 56, when: () => !C_().team.staffPlus },
+  { k: 'staff', n: 'Più budget per lo staff', d: 'Un quarto di budget in più per gli ingaggi dello staff e un posto in più per collaboratore tecnico e match analyst.', roles: ['capo'], cd: 52, need: 56, when: () => !C_().team.staffPlus },
   { k: 'stadio', n: 'Ampliare e rinnovare lo stadio', d: 'Più pubblico e più spinta in casa. Lavori lunghi (30 settimane) e costosi: la società dice sì di rado.', roles: ['capo'], cd: 104, need: 76, when: (j, c) => (c.stadB || 0) < 2, big: 2 },
   { k: 'ritiro', n: 'Ritiro precampionato in montagna', d: 'Due settimane di lavoro tutti insieme: forma, intesa e gruppo.', roles: ['capo'], cd: 40, need: 36, when: () => S.week > END_WEEK || S.week <= 2 },
   { k: 'amich', n: 'Amichevole o torneo di prestigio', d: 'Una sfida contro una squadra più forte: morale, intesa e visibilità.', roles: ['capo'], cd: 20, need: 40 },
@@ -90,7 +90,7 @@ function rqCoachYes(k, c, co, j) {
     }
     case 'strut': c.facW = rqNow() + 16; return 'Si parte con i lavori a campi, palestra e centro medico: pronti tra circa 16 settimane.';
     case 'giov': c.youth = clamp(c.youth + 2.5, 5, 95); return 'Più tecnici e osservatori per il vivaio: nei prossimi anni arriveranno ragazzi migliori.';
-    case 'staff': t.staffPlus = 1; return 'Arriva un collaboratore in più: allenamenti più curati e meno infortuni.';
+    case 'staff': t.staffPlus = 1; if (t.staff) t.staff.fxK = null; return 'La società aumenta il budget dello staff del 25% e ti dà un posto in più per un collaboratore e un match analyst: scegli tu chi prendere nella pagina Staff.';
     case 'stadio': c.stadW = rqNow() + 30; if (co.board) co.board.conf = clamp(co.board.conf + 2, 0, 100); return 'Il presidente ci crede: lavori allo stadio al via, circa 30 settimane.';
     case 'ritiro': t.forma = clamp(t.forma + 12, 30, 100); t.intesa = clamp(t.intesa + 6, 10, 100); t.morale = clamp(t.morale + 4, 10, 100); return 'Ritiro in montagna organizzato: due settimane di lavoro, la squadra torna più forte e più unita.';
     case 'amich': { const big = shuffle(itc().filter(x => x.tier < c.tier && x.tier >= Math.max(0, c.tier - 3)))[0]; t.morale = clamp(t.morale + 5, 10, 100); t.intesa = clamp(t.intesa + 3, 10, 100); co.rep = clamp(co.rep + 0.5, 0, 100); return `Amichevole organizzata contro ${big ? big.name + ' (' + lgName(big) + ')' : 'una squadra più forte'}: bella vetrina per tutti.`; }
@@ -110,8 +110,8 @@ function rqCoachYes(k, c, co, j) {
   return 'Richiesta accolta.';
 }
 // effetti sugli allenamenti (usati da teamWeek)
-function rqTrainMul() { const co = C_(), c = co.job ? club(co.job.clubId) : null; return 1 + (c && c.facB ? c.facB * 0.08 : 0) + (co.team && co.team.staffPlus ? 0.1 : 0); }
-function rqInjMul() { const co = C_(), c = co.job ? club(co.job.clubId) : null; return (c && c.facB ? 1 - c.facB * 0.06 : 1) * (co.team && co.team.staffPlus ? 0.88 : 1); }
+function rqTrainMul() { const co = C_(), c = co.job ? club(co.job.clubId) : null; return (1 + (c && c.facB ? c.facB * 0.08 : 0)) * (typeof stFx === 'function' ? stFx().train : 1); }
+function rqInjMul() { const co = C_(), c = co.job ? club(co.job.clubId) : null; return (c && c.facB ? 1 - c.facB * 0.06 : 1) * (typeof stFx === 'function' ? stFx().inj : 1); }
 
 /* ---------- calciatore ---------- */
 const REQS_P = [

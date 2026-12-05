@@ -31,7 +31,7 @@ function presWages() { const cid = presCid(); return rosterOf(cid).reduce((a, x)
 function presCoach() { return coachOfClub(presCid(), 'S'); }
 function presCoachSal(z) { return z ? Math.round(coachSalaryNPC(club(presCid()).tier, clamp(coachQ(z), 3, 20)) / 100) * 100 : 0; }
 function presDSsal(q) { return Math.round([700000, 180000, 60000, 22000, 9000, 4000, 1800, 800, 300][prT()] * (0.6 + q / 25) / 100) * 100; }
-function presStaff() { const p = P_(); return presCoachSal(presCoach()) + (p.ds ? p.ds.sal : 0); }
+function presStaff() { const p = P_(), st = S.exec.cl && S.exec.cl.staff; return presCoachSal(presCoach()) + (p.ds ? p.ds.sal : 0) + (st && st.list ? st.list.reduce((a, z) => a + z.sal, 0) : 0); }
 function homeGames() { const cm = compOfClub(presCid()); return Math.max(1, cm.teams.length - 1); }
 const fmtK = v => (v < 0 ? '−' : '') + eur(Math.abs(Math.round(v)));
 
@@ -121,7 +121,7 @@ function presWeek() {
   if (p.cash < 0) presBook('of', p.cash * 0.07 / 52);           // interessi sullo scoperto
   if (p.loan > 0) presBook('of', -p.loan * 0.05 / 52);
   // la forza: rosa e allenatore
-  const z = presCoach(); if (z && dbOn()) c.str = Math.round((clubStrDB(c.id) + (coachQ(z) - 10) / 4) * 10) / 10;
+  const z = presCoach(); if (z && dbOn()) c.str = Math.round((clubStrDB(c.id) + (coachQ(z) - 10) / 4 + (typeof stFx === 'function' ? stFx().str : 0)) * 10) / 10;
   // lavori allo stadio
   if (p.works && mkNow() >= p.works.end) { const k = p.works.k; if (k === 'amp') p.cap = Math.round(p.cap * 1.25 / 50) * 50; if (k === 'ris') p.comf = Math.min(5, p.comf + 1); if (k === 'cen') c.youth = clamp(c.youth + 3, 5, 95);
     addMsg('Segreteria — ' + c.name, 'Lavori finiti', { amp: `Lo stadio ora ha ${p.cap} posti.`, ris: 'Stadio rinnovato: più comodo, più gente e più incassi.', cen: 'Il nuovo centro sportivo è pronto: il settore giovanile ne guadagnerà.' }[k]); p.works = null; }

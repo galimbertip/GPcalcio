@@ -17,6 +17,7 @@ function condRate(x) {
   let r = 9 - Math.max(0, ageOf(x) - 30) * 0.35;
   const t = S.mode === 'coach' && C_() && C_().team;
   if (t && t.plan) { const s = Object.values(t.plan.d || {}).flat().filter(Boolean); r += s.filter(k => k === 'rec' || k === 'pis').length * 1.2 - Math.max(0, s.length - 8) * 0.4; }
+  if (typeof stFx === 'function') r += stFx().rate;   // preparatore atletico e nutrizionista
   return Math.max(4, r);
 }
 function fatAt(x, day) { if (!x.fat) return 0; return Math.max(0, x.fat - condRate(x) * Math.max(0, day - (x.fd != null ? x.fd : day))); }
@@ -70,7 +71,7 @@ function condTeam(list, cid, xiIds, res, morale) {
     if (m > 0.5) s += 4 + (games >= 2 ? 3 : 0) + (res < 0 ? 7 : res > 0 ? -2 : 0);
     else if (xiIds && !xiIds.has(x.id) && (x.pres || 0) >= 4 && S.week <= END_WEEK && !resting(x)) s += 2;   // titolare abituale lasciato fuori
     if (x.inj > 2) s += 2;
-    s -= 2.5 + (morale > 70 ? 2 : 0) + (S.week > END_WEEK ? 8 : 0) + (resting(x, dayNow()) ? 4 : 0);
+    s -= 2.5 + (typeof stFx === 'function' ? stFx().calm : 0) + (morale > 70 ? 2 : 0) + (S.week > END_WEEK ? 8 : 0) + (resting(x, dayNow()) ? 4 : 0);
     x.str = Math.round(clamp(s, 0, 100) * 10) / 10;
     if (xiIds && xiIds.has(x.id) && fatAt(x, md + 7) >= 40) tired.push(x);
     if (x.str >= 75) tense.push(x);

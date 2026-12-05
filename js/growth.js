@@ -37,7 +37,7 @@ function growthWeek() {
     const m = mins[String(x.id)] || 0, eta = x.eta || 25;
     // crescita e calo
     if (!off && !x.inj) {
-      if (eta <= 24 && (x.pot || x.ovr) > x.ovr) x.ovr = Math.round((x.ovr + ((x.pot || x.ovr) - x.ovr) * 0.0035 * (0.4 + Math.min(1.2, m)) * (0.7 + coachQ) * (x.ind && x.ind.startsWith('at:') ? 1.25 : 1)) * 100) / 100;
+      if (eta <= 24 && (x.pot || x.ovr) > x.ovr) x.ovr = Math.round((x.ovr + ((x.pot || x.ovr) - x.ovr) * 0.0035 * (0.4 + Math.min(1.2, m)) * (0.7 + coachQ) * (x.ind && x.ind.startsWith('at:') ? 1.25 : 1) * (x.ruolo === 'P' ? 1 + (typeof stFx === 'function' ? stFx().gk : 0) : typeof stFx === 'function' ? stFx().grow : 1)) * 100) / 100;
       else if (eta >= 31 && m < 0.3) x.ovr = Math.round((x.ovr - 0.01 * (eta - 30)) * 100) / 100;
     }
     // allenamento individuale

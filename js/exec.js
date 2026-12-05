@@ -145,6 +145,7 @@ function execStartJob(cid, role, years, salary) {
   if (role === 'rsg' || role === 'dt') e.cl.vivaio = genVivaio(c, 5);
   if (role === 'oss') e.task = e.task || { area: areaOf(c), liv: 'giov' };
   e.board = execBoard();
+  if ((role === 'ds' || role === 'dt') && typeof stGet === 'function') stGet();
   addMsg('Presidente — ' + c.name, 'Benvenuto in società', `Da oggi sei ${EROLE[role].toLowerCase()} di ${c.name} (${lgName(c)}).` + (e.board ? ` Obiettivo della stagione: ${e.board.label}.` : ''));
 }
 function areaOf(c) { for (const k in AREE) if (c.geo >= AREE[k].lo && c.geo < AREE[k].hi) return k; return 'C'; }
@@ -174,7 +175,7 @@ function mkPlayer(o, eta, ruolo, tier, clubId) {
 // la forza della squadra: i migliori undici della rosa (anagrafe) più l'allenatore
 function updateClubStrength() {
   const e = E_(), c = club(e.job.clubId);
-  c.str = Math.round((clubStrDB(c.id) + (e.cl.coach.q - 10) / 4) * 10) / 10;
+  c.str = Math.round((clubStrDB(c.id) + (e.cl.coach.q - 10) / 4 + (typeof stFx === 'function' ? stFx().str : 0)) * 10) / 10;
 }
 function wageBill() { const e = E_(), cid = e.job.clubId; return rosterOf(cid).reduce((a, x) => a + plWage(x), 0) + Object.values(DB.pl).filter(x => x.ln && x.ln.o === cid && x.ln.ws != null).reduce((a, x) => a + plWage(x) * (1 - x.ln.ws / 100), 0) + e.cl.coach.sal; }
 function execBoard() {
@@ -305,6 +306,7 @@ function execWeekly() {
     }
     if (e.cl && e.cl.ds && e.board && wageBill() > e.cl.budget.wg) e.board.conf = clamp(e.board.conf - 0.6, 0, 100);
   }
+  if (typeof stWeek === 'function') stWeek();   // staff tecnico del club (DS, direttore tecnico, presidente)
   const cr = e.course;
   if (cr) execCourseTick();
 }

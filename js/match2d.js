@@ -315,7 +315,7 @@ function matchView() {
      <h3 style="margin-top:12px">Statistiche</h3><div id="lmStats"></div>
      ${lmPreKick(LM) ? '' : `<h3 style="margin-top:12px">Formazioni e voti</h3><div id="lmLine" class="lm-line"></div>`}
      ${lmPreKick(LM) ? '' : LM.rec && LM.rec.played && LM.mode !== 'coach' ? `<h3 style="margin-top:12px">Tu</h3><div id="lmMe"></div>` : LM.rec && LM.mode !== 'coach' && LM.mode !== 'exec' ? `<p class="mute">Non hai giocato: ${esc(LM.rec.why || '')}.</p>` : ''}
-     ${ctrl && LMV.ht && Math.abs(LMV.t - LM.M.len * 30) < 1 ? `<div class="card hl" style="margin-top:12px"><h3>Intervallo</h3><p class="mute" style="margin-top:0">Partita ferma: fai i cambi, cambia indicazioni${LM.talk ? '' : ' e parla alla squadra'}, poi riprendi.</p>
+     ${ctrl && LMV.ht && Math.abs(LMV.t - LM.M.len * 30) < 1 ? `<div class="card hl" style="margin-top:12px"><h3>Intervallo</h3><p class="mute" style="margin-top:0">Partita ferma: fai i cambi, cambia indicazioni${LM.talk ? '' : ' e parla alla squadra'}, poi riprendi.</p>${typeof stViceTip === 'function' ? stViceTip(LM) : ''}
        ${LM.talk ? `<p>Discorso fatto: ${{ calma: 'calma e concentrazione', car: 'incoraggiamento', urla: 'sfuriata' }[LM.talk]}.</p>` : `<div class="row" style="gap:6px;flex-wrap:wrap"><button data-talk="calma">Calma, teniamo il risultato</button><button data-talk="car">Incoraggia: ci crediamo</button><button data-talk="urla">Sfuriata nello spogliatoio</button></div>`}
        <button class="pri" id="lmResume" style="margin-top:8px">▶ Inizia il secondo tempo</button></div>` : ''}
      ${ctrl ? `<h3 style="margin-top:12px">Dalla panchina</h3>
@@ -473,7 +473,7 @@ function lmPreHTML(LM) {
       ${bn.length ? `<div class="mute" style="font-size:.78rem;margin-top:4px"><b>Panchina:</b> ${bn.map(x => esc(x.n) + (x.num ? ' (' + x.num + ')' : '')).join(', ')}</div>` : ''}</div>`;
   };
   return `<div class="lm-pre" id="lmPre"><div class="lm-pre-h"><b>${esc(LM.comp)}</b>${f ? ' · ' + DAYS[f.md] : ''} · le formazioni ufficiali</div>
-    <div class="lm-pre-grid">${col(0)}${col(1)}</div>
+    <div class="lm-pre-grid">${col(0)}${col(1)}</div>${typeof stPreTip === 'function' ? stPreTip(LM) : ''}
     <div style="text-align:center;margin-top:10px"><button class="pri" id="lmKick">📣 Fischio d'inizio</button></div></div>`;
 }
 // il riepilogo a fine partita: marcatori, cartellini, cambi, formazioni finali con i voti

@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — interfaccia della carriera da allenatore (V.0.3.0) */
 'use strict';
 
-const CMENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['lavoro', 'Lavoro'], ['societa', 'Richieste alla società'], ['patentini', 'Patentini'], ['squadra', 'Squadra'], ['tattica', 'Tattica'], ['cmerc', 'Mercato'], ['oss', 'Osservatori'], ['spog', 'Spogliatoio'],
+const CMENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['lavoro', 'Lavoro'], ['societa', 'Richieste alla società'], ['patentini', 'Patentini'], ['squadra', 'Squadra'], ['tattica', 'Tattica'], ['cmerc', 'Mercato'], ['oss', 'Osservatori'], ['staff', 'Staff'], ['spog', 'Spogliatoio'],
   ['allen', 'Allenamento'], ['cal', 'Calendario'], ['partita', 'Partita'], ['comp', 'Competizione'], ['mondo', 'Campionati'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']];
 const CVIEWS = {}, CBIND = {};
 
@@ -113,7 +113,7 @@ CVIEWS.societa = () => {
     <span>Strutture</span><span>${starStr(clamp(TIERS[c.tier].fac * 5 + (c.facB || 0) * 0.5, 0.5, 5))}${c.facW ? ' <span class="gold">lavori in corso</span>' : ''}</span>
     <span>Settore giovanile</span><span>${starStr(stars(c.youth))}</span>
     <span>Stadio</span><span>${c.stadB ? 'rinnovato' + (c.stadB > 1 ? ' e ampliato' : '') : 'quello di sempre'}${c.stadW ? ' <span class="gold">lavori in corso</span>' : ''}</span>
-    <span>Staff</span><span>${co.team && co.team.staffPlus ? 'con un collaboratore in più' : 'standard'}</span>
+    <span>Staff</span><span>${typeof stGet === 'function' && stGet() ? stGet().list.length + ' persone' + (co.team && co.team.staffPlus ? ', budget aumentato' : '') + ' (pagina Staff)' : 'standard'}</span>
     <span>Affiliazione</span><span>${c.affil != null ? esc(club(c.affil).name) : 'nessuna'}</span>
     ${j.role === 'capo' && co.board ? `<span>Obiettivo</span><span>${esc(co.board.label)}</span>` : ''}</div>
     <h3 style="margin-top:14px">Le ultime risposte</h3>${q.log.length ? q.log.slice(0, 10).map(x => `<div style="margin-bottom:6px"><span class="${x.yes ? 'ok-t' : 'bad-t'}">${x.yes ? '✔' : '✖'}</span> <b>${esc((REQS_C.find(r => r.k === x.k) || {}).n || x.k)}</b> <span class="mute" style="font-size:.8rem">· ${seasonLabel(x.s)} sett. ${x.w}</span><br><span class="mute" style="font-size:.85rem">${esc(x.t)}</span></div>`).join('') : '<p class="mute">Nessuna richiesta finora.</p>'}</div></div>`;
@@ -261,6 +261,8 @@ CBIND.squadra = () => { if (!S.coach.job || !S.coach.team) return; if (jobFormat
 CVIEWS.tattica = () => tacticView();
 CBIND.tattica = () => tacBind();
 CVIEWS.oss = () => scoutsView();
+CVIEWS.staff = () => staffView();
+CBIND.staff = () => staffBind();
 CVIEWS.cal = () => calView();
 CBIND.cal = () => { if (typeof amBind === 'function') amBind(); };
 CBIND.oss = () => scoutsBind();

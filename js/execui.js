@@ -304,9 +304,10 @@ XVIEWS.staff = () => {
     <p class="mute" style="font-size:.82rem">Un allenatore migliore alza il rendimento della squadra. Esonerarlo costa metà del suo ingaggio.</p></div>
    <div class="card"><h3>Allenatori liberi</h3><table class="stack"><tr><th>Allenatore</th><th>Qualità</th><th>Patentino</th><th class="n">Ingaggio</th><th></th></tr>
     ${cands.map((x, i) => `<tr><td>${esc(x.nome)}</td><td>${starsOf(x.q * 5)}</td><td>${esc(x.lic)}</td><td class="n">${eur(x.sal)}</td><td class="n"><button class="pri" data-hire="${i}">Ingaggia</button></td></tr>`).join('')}</table>
-    <p class="mute" style="font-size:.8rem">La lista si aggiorna ogni settimana.</p></div></div>`;
+    <p class="mute" style="font-size:.8rem">La lista si aggiorna ogni settimana.</p></div></div>${typeof staffView === 'function' ? staffView() : ''}`;
 };
-XBIND.staff = () => document.querySelectorAll('[data-hire]').forEach(b => b.onclick = async () => {
+XBIND.staff = () => { if (typeof staffBind === 'function') staffBind(); XBIND.staffC(); };
+XBIND.staffC = () => document.querySelectorAll('[data-hire]').forEach(b => b.onclick = async () => {
   const r = await modal('Cambiare allenatore?', 'L\'attuale allenatore viene esonerato.', [['Annulla'], ['Conferma', 'pri']]);
   if (r.i === 1) { const er = hireCoach(+b.dataset.hire); toast(er || 'Nuovo allenatore ingaggiato'); saveLocal(); render(); }
 });
@@ -473,9 +474,10 @@ XVIEWS.pstaff = () => {
     <p class="mute" style="font-size:.8rem">Esonerare costa metà dell'ingaggio dell'allenatore (un quarto a stagione finita).</p></div>
    <div class="card"><h3>Direttore sportivo</h3><div class="kv"><span>Nome</span><span>${esc(p.ds.nome)}</span><span>Qualità</span><span>${starsOf(p.ds.q * 5)}</span><span>Ingaggio</span><span>${eur(p.ds.sal)}</span></div>
     <p class="mute" style="font-size:.8rem">Un DS bravo trova giocatori migliori con gli stessi soldi.</p>
-    <table class="stack"><tr><th>Candidato</th><th>Qualità</th><th class="n">Ingaggio</th><th></th></tr>${ds.map((d, i) => `<tr><td>${esc(d.nome)}</td><td>${starsOf(d.q * 5)}</td><td class="n">${eur(d.sal)}</td><td class="n"><button data-hd="${i}">Assumi</button></td></tr>`).join('')}</table></div></div>`;
+    <table class="stack"><tr><th>Candidato</th><th>Qualità</th><th class="n">Ingaggio</th><th></th></tr>${ds.map((d, i) => `<tr><td>${esc(d.nome)}</td><td>${starsOf(d.q * 5)}</td><td class="n">${eur(d.sal)}</td><td class="n"><button data-hd="${i}">Assumi</button></td></tr>`).join('')}</table></div></div>${typeof staffView === 'function' ? staffView() : ''}`;
 };
 XBIND.pstaff = () => {
+  if (typeof staffBind === 'function') staffBind();
   document.querySelectorAll('[data-hc]').forEach(b => b.onclick = async () => { const r = await modal('Cambiare allenatore?', 'Il nuovo allenatore arriva subito.', [['Annulla'], ['Confermo', 'pri']]); if (r.i === 1) { toast(presHireCoach(+b.dataset.hc) || 'Fatto'); saveLocal(); render(); } });
   document.querySelectorAll('[data-hd]').forEach(b => b.onclick = () => { toast(presHireDS(+b.dataset.hd)); saveLocal(); render(); });
 };
