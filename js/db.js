@@ -11,10 +11,10 @@ const XI_N = { P: 1, D: 4, C: 4, A: 2 };
 const AK = ATTRS.map(a => a[0]);
 const CAK = [['tat', 'Conoscenza tattica'], ['tec', 'Insegnamento tecnico'], ['fis', 'Preparazione fisica'], ['gio', 'Lavoro con i giovani'], ['mot', 'Motivazione'], ['let', 'Lettura della partita']];
 
-function dbOn() { return !!DB && S && (S.mode === 'player' || !S.mode || S.mode === 'exec'); }
-const dbMe = () => S.mode === 'exec' ? null : myClub();      // la squadra del calciatore (nella carriera da dirigente: nessuna)
+function dbOn() { return !!DB && S && (S.mode === 'player' || !S.mode || S.mode === 'exec' || S.mode === 'coach'); }   // V.0.17.2: anche l'allenatore
+const dbMe = () => S.mode === 'exec' || S.mode === 'coach' ? null : myClub();      // la squadra del calciatore (nella carriera da dirigente: nessuna)
 const dbMine = () => typeof mkMine === 'function' ? mkMine() : null;   // la squadra del DS
-const dbLock = () => { const m = dbMine(); return m != null ? m : typeof presCid === 'function' ? presCid() : null; };   // allenatore scelto da te (DS o presidente)
+const dbLock = () => { const m = dbMine(); if (m != null) return m; const cc = typeof coachCid === 'function' ? coachCid() : null; return cc != null ? cc : typeof presCid === 'function' ? presCid() : null; };   // allenatore scelto da te (DS o presidente)
 function ageAtNato(nato) { return S.season + 0.67 + Math.max(0, S.week - 1) / 52 - nato; }
 function plEta(x) { return Math.floor(ageAtNato(x.nato)); }
 function plOvr(x) { return Math.round(ovrOf(x.at, x.ruolo) * 10) / 10; }
@@ -109,6 +109,7 @@ function dbCalibrate() {
 function dbFill() {
   S.clubs.forEach(c => {
     const l = rosterOf(c.id), cnt = { P: 0, D: 0, C: 0, A: 0 }; l.forEach(x => cnt[x.ruolo]++);
+    if (typeof coachCid === 'function' && c.id === coachCid()) return;   // la squadra dell'allenatore: la rosa la decide lui
     const em = c.id === dbMine();         // la squadra del DS: solo in emergenza, con i ragazzi del vivaio
     for (const r in DB_TARGET) while (cnt[r] < (em ? XI_N[r] + 1 : Math.max(XI_N[r] + 1, DB_TARGET[r] - 2))) {
       if (em) { const n = dbNewPlayer({ ruolo: r, ovr: c.youth * interp(AGE_CURVE, 18.5), age: 18 + R(), cl: c.id, ct: 2 }); n.w = Math.round(salaryFor(c.tier, n.ovr) * 0.4 / 100) * 100; dbNews(n, -3, c.id, 'vivaio'); cnt[r]++;
@@ -165,9 +166,10 @@ function dbSeasonEnd() {
   });
   Object.values(DB.co).forEach(coachHist);
   // crescita e declino
-  const gone = [];
+  const gone = [], ccid = typeof coachCid === 'function' ? coachCid() : null;
   for (const id in DB.pl) {
     const x = DB.pl[id], a = ageAtNato(x.nato);
+    if (ccid != null && x.cl === ccid) continue;   // la squadra dell'allenatore cresce e invecchia con la sua rosa
     const exp = x.pa * interp(AGE_CURVE, a), r = x.ovr / Math.max(1, exp);
     const r2 = r + (1 - r) * 0.35 + gauss() * 0.03 + (x._apps >= 22 ? 0.008 : x._apps != null && x._apps < 8 ? -0.012 : 0);
     const target = x.pa * interp(AGE_CURVE, a + 1) * r2, f = target / Math.max(1, x.ovr);
@@ -182,7 +184,7 @@ function dbSeasonEnd() {
   if (typeof mkSeasonEnd === 'function') mkSeasonEnd();     // prestiti che finiscono, riscatti
   // contratti
   for (const id in DB.pl) {
-    const x = DB.pl[id]; if (x.cl < 0) continue;
+    const x = DB.pl[id]; if (x.cl < 0 || (ccid != null && x.cl === ccid)) continue;
     if (--x.ct > 0) continue;
     if (typeof mkExpiry === 'function' && mkExpiry(x)) continue;   // precontratti e squadra del DS
     const c = club(x.cl), a = ageAtNato(x.nato), q = x.ovr - c.str;
@@ -258,7 +260,7 @@ function dbMarketWeek() {
   const T = TIERS.map((t, i) => mkSess(i));
   if (!T.some(s => s.open || s.free)) return;
   dbIndex();
-  const mine = dbMine(), busy = new Set(S.mk && S.mk.neg ? S.mk.neg.filter(n => n.st !== 'ok' && n.st !== 'ko').map(n => n.pid) : []);   // chi è in trattativa con te resta fermo
+  const cc = typeof coachCid === 'function' ? coachCid() : null, mine = dbMine() != null ? dbMine() : cc, busy = new Set(S.mk && S.mk.neg ? S.mk.neg.filter(n => n.st !== 'ok' && n.st !== 'ko').map(n => n.pid) : []);   // chi è in trattativa con te resta fermo
   // candidati per ruolo, ordinati per livello (una volta a settimana)
   const byRole = { P: [], D: [], C: [], A: [] }, free = { P: [], D: [], C: [], A: [] };
   for (const id in DB.pl) { const x = DB.pl[id]; if (busy.has(x.id)) continue; if (x.cl === -1) { if (ageAtNato(x.nato) <= 34) free[x.ruolo].push(x); } else if (x.cl >= 0 && x.cl !== mine && !x.ln && !x.pre) byRole[x.ruolo].push(x); }

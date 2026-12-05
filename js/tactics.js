@@ -32,7 +32,7 @@ function hashStr(s) { let h = 2166136261; s = String(s); for (let i = 0; i < s.l
 // mappa posizione → valore 1-20 (si crea una volta per giocatore, sempre uguale)
 function posMap(x) {
   if (x.pp) return x.pp;
-  const rr = lmRng(hashStr((x.id != null ? x.id : '') + (x.cognome || '') + (x.nato || '')));
+  const rr = lmRng(hashStr((x.db != null ? x.db : x.id != null ? x.id : '') + (x.cognome || '') + (x.nato || '')));
   // chi non ha un lato (le rose generate) ne prende uno: servono terzini e ali veri, non solo centrali
   const lato = x.lato || (x.ruolo === 'P' ? 'c' : (l => l[Math.floor(rr() * l.length)])(x.ruolo === 'C' ? ['s', 'c', 'c', 'd'] : ['s', 'c', 'd']));
   const g = x.posN || natGroup(x.ruolo, lato, rr), m = {};

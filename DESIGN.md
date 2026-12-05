@@ -479,8 +479,25 @@ Regole della stagione 2026/27 (FIGC, Lega B, Lega Pro, LND, UEFA). Il nostro mon
 - **DS a mercato chiuso:** l'offerta si prepara e parte all'apertura della finestra.
 - **Correzione:** le tabelle del DS e del presidente si erano rovinate per un conflitto di stile introdotto con il nuovo Mercato; sistemate.
 
+## V.0.17.2 — l'anagrafe anche per l'allenatore (fatto)
+- **La tua prima squadra è fatta di giocatori veri dell'anagrafe**, gli stessi delle schede e delle altre carriere. Ogni giocatore della rosa è collegato al suo posto nell'anagrafe.
+- **Il mercato pesca dall'anagrafe**, al posto dei giocatori generati:
+  - le rose delle categorie vicine;
+  - gli svincolati;
+  - i giovani delle serie inferiori;
+  - l'estero, tramite gli osservatori.
+  Le ricerche degli osservatori segnalano giocatori reali. Se nel frattempo un giocatore firma con un'altra squadra, il DS te lo dice.
+- **Rosa e anagrafe restano allineate:**
+  - chi compri entra nel club anche nell'anagrafe;
+  - chi parte va dove l'hai mandato (cessione, prestito, contropartita, riscatto, fine prestito) o tra gli svincolati;
+  - chi si ritira esce;
+  - livello ed età coincidono.
+- **Le altre squadre fanno mercato tra loro ma non toccano la tua**, e non ti cambiano l'allenatore: crescita, contratti e ritiri della tua rosa li gestisce la tua carriera.
+- **Salvataggi di prima:** al primo caricamento viene creata l'anagrafe e la tua rosa ci entra così com'è, senza perdere nessuno.
+- **Controllo di coerenza:** ogni settimana verifica anche che rosa e anagrafe coincidano.
+
 ## Roadmap
-- **V.0.17.2 — anagrafe anche da allenatore:** i giocatori del mercato e delle altre squadre presi dall'anagrafe (tutte le categorie, giovanili comprese) invece che generati; il vivaio collegato alle giovanili vere del club.
+- **V.0.17.3 — seconde squadre:** il legame tra prima squadra e Under 23 (es. Bergamo Nerazzurra e Bergamo Nerazzurra Under 23) con il passaggio dei giocatori tra le due, le regole di età e di categoria; il vivaio collegato alle giovanili vere del club.
 - **V.0.18 — campo e crescita:** affiatamento per posizione e per coppia di compagni; allenamenti individuali (anche in un nuovo ruolo); crescita legata a minuti e allenamento; in partita le formazioni delle due squadre con il voto in tempo reale; scelta dei numeri di maglia a inizio stagione (scelta, asta, dado, a caso).
 - **V.0.19 — mondo:** stagione dal 1/7 al 30/6 (sorteggi, rientri dai prestiti, fine attività); anagrafe di arbitri, guardalinee e giornalisti; classifiche secondarie (marcatori, Pallone d'Oro…); nazionali di tutti i paesi.
 - **Poi:** tutti i campionati del mondo, uno alla volta.

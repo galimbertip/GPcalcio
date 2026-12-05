@@ -68,9 +68,10 @@ function cmScoutWeek(m, c, now) {
     }
     if (s.t === 'cerca') {
       const L = [], n = 3 + (o.q >= 12 ? 1 : 0) + (o.q >= 16 ? 1 : 0);
-      for (let i = 0; i < n; i++) { const x = cmMk(c, s.r || pick(['D', 'C', 'C', 'A', 'D']), R() < 0.15, { zone: s.zone, amax: s.amax, young: s.amax <= 21 }); x.kn = Math.min(92, 55 + o.q * 1.8); x.seg = o.n; if (s.amax <= 21) x.pot = Math.max(x.pot, x.ovr + rnd(3, 12)); L.push(x); }
+      const dbL = typeof dbOn === 'function' && dbOn() && typeof cmDbPick === 'function' ? cmDbPick(c, n, { r: s.r || null, zone: s.zone, amax: s.amax }) : null;   // dall'anagrafe
+      for (let i = 0; i < n; i++) { const x = dbL ? (dbL[i] ? cmFromDB(dbL[i], c) : null) : cmMk(c, s.r || pick(['D', 'C', 'C', 'A', 'D']), R() < 0.15, { zone: s.zone, amax: s.amax, young: s.amax <= 21 }); if (!x) continue; x.kn = Math.min(92, 55 + o.q * 1.8); x.seg = o.n; if (s.amax <= 21) x.pot = Math.max(x.pot, x.ovr + rnd(3, 12)); L.push(x); }
       m.pool = L.concat(m.pool);
-      addMsg('Osservatori — ' + c.name, 'Segnalazioni di ' + o.n, `${o.n} ti segnala ${n} giocatori (${s.r ? ROLES[s.r].name.toLowerCase() : 'vari ruoli'}, fino a ${s.amax} anni, ${ZONE_N[s.zone]}):\n` +
+      addMsg('Osservatori — ' + c.name, 'Segnalazioni di ' + o.n, `${o.n} ti segnala ${L.length} giocatori (${s.r ? ROLES[s.r].name.toLowerCase() : 'vari ruoli'}, fino a ${s.amax} anni, ${ZONE_N[s.zone]}):\n` +
         L.map(x => `• ${x.nome} ${x.cognome}, ${x.eta} anni, ${PG[bestPos(x)].toLowerCase()}, ${x.from >= 0 ? club(x.from).name : 'svincolato'} — livello ${cmRange(x)}${x.pot > x.ovr + 4 ? ', margini di crescita' : ''}`).join('\n') + '\n\nLi trovi in cima alla lista del Mercato.');
       return;
     }
@@ -177,7 +178,7 @@ function cmLoanEnd(m, c) {
   (m.out || []).forEach(x => {
     const l = x.ln || { p: 0, v: [], g: 0, f: 'pre', o0: x.ovr }, avg = l.v.length ? l.v.reduce((a, b) => a + b, 0) / l.v.length : null, gr = x.ovr - (l.o0 || x.ovr), b = club(l.cl);
     const st = `${x.cognome} (${b ? b.name : '?'}): ${l.p} presenze${l.g ? ', ' + l.g + ' gol' : ''}${avg ? ', media ' + avg.toFixed(2) : ''}${gr > 0.3 ? ', è cresciuto (+' + gr.toFixed(1) + ')' : ''}`;
-    if (l.f === 'ob' || (l.f === 'dr' && avg && avg >= 6.4 && R() < 0.6)) { { const q = Math.round((l.risc || 0) * CM_SHARE); m.budget += q; m.inc = (m.inc || 0) + q; } m.log.unshift({ s: S.season, w: S.week, t: 'out', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: 'riscattato', c: b ? b.name : '', f: l.risc || 0 }); lines.push(st + ` → riscattato per ${eur(l.risc || 0)}.`); return; }
+    if (l.f === 'ob' || (l.f === 'dr' && avg && avg >= 6.4 && R() < 0.6)) { if (typeof coachDbOut === 'function') coachDbOut(x, l.cl, 'riscatto'); { const q = Math.round((l.risc || 0) * CM_SHARE); m.budget += q; m.inc = (m.inc || 0) + q; } m.log.unshift({ s: S.season, w: S.week, t: 'out', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: 'riscattato', c: b ? b.name : '', f: l.risc || 0 }); lines.push(st + ` → riscattato per ${eur(l.risc || 0)}.`); return; }
     delete x.ln; x.nuovo = 0; back.push(x); lines.push(st + ' → rientra.');
   });
   m.out = [];
@@ -204,6 +205,7 @@ function cmBuyBack(i) {
   m.spent += o.rbv; const x = Object.assign({}, o.x, { ovr: o.ovr, eta: o.eta, inj: 0, pres: 0, gol: 0, nuovo: S.season, id: 'n' + (++S.npcId) });
   S.coach.team.roster.push(x); m.sold.splice(i, 1);
   m.log.unshift({ s: S.season, w: S.week, t: 'in', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: 'recompra', c: club(o.cl).name, f: o.rbv });
+  if (typeof coachDbSync === 'function') coachDbSync();
   return `${x.cognome} torna da noi: recompra esercitata per ${eur(o.rbv)}.`;
 }
 function cmOutHTML(m) {
@@ -323,6 +325,7 @@ function cmPromote(id, temp) {
   t.roster.push(p);
   m.log.unshift({ s: S.season, w: S.week, t: 'in', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: temp ? 'aggregato dal vivaio' : 'promosso dal vivaio', c: c.name + ' (giovanili)', f: 0 });
   if (!temp) m.wused += Math.round(salaryFor(c.tier, x.ovr) * 0.3 / 100) * 100;
+  if (!temp && typeof coachDbSync === 'function') coachDbSync();
   return temp ? `${x.cognome} si allena con la prima squadra ed è convocabile per la prossima partita; poi torna nel vivaio.` : `${x.cognome} entra in prima squadra con il suo primo contratto da professionista.`;
 }
 // gli aggregati tornano nel vivaio dopo la partita

@@ -52,6 +52,7 @@ function cmLow(c, r) {
 }
 function cmZone(x) { return x.nat ? 'est' : x.geo == null ? 'all' : x.geo > 44.3 ? 'nord' : x.geo > 41.6 ? 'centro' : 'sud'; }
 function cmPool(m, c) {
+  if (typeof dbOn === 'function' && dbOn() && typeof cmDbPool === 'function') return cmDbPool(m, c);   // dall'anagrafe
   m.pw = S.season * 60 + S.week; const L = [];
   const mk = (r, free) => cmMk(c, r, free);
   ['P', 'P', 'P', 'D', 'D', 'D', 'D', 'D', 'D', 'D', 'D', 'C', 'C', 'C', 'C', 'C', 'C', 'C', 'C', 'C', 'A', 'A', 'A', 'A', 'A', 'A', 'A'].forEach(r => L.push(mk(r, false)));
@@ -162,9 +163,10 @@ function cmAnswer(m, q) {
   if (fromC && loan && R() > 0.55 + q_ * 0.35) return say(`Il ${fromC.name} preferisce tenerlo o mandarlo altrove: prestito saltato.`);
   if (x.fromT < c.tier && !loan && R() > 0.45 + q_ * 0.3) return say(`${who} non vuole scendere di categoria: ha detto no.`);
   if (R() > Math.min(0.99, (0.78 + q_ * 0.2) * (x.list ? 1.2 : 1))) return say(`All'ultimo ${who} ha scelto un'altra squadra. Peccato.`);
+  if (x.db != null && typeof DB !== 'undefined' && DB) { const d = DB.pl[x.db]; if (!d || (x.from >= 0 && d.cl !== x.from) || (x.from < 0 && d.cl !== -1)) return say(`Troppo tardi: ${who} nel frattempo ha firmato per un'altra squadra.`); }
   m.spent += q.payNow != null ? q.payNow : fee; m.wused += wage;
   // stesso id (e quindi stesse posizioni) che aveva nella lista del mercato
-  const p = { id: x.id || 'n' + (++S.npcId), nome: x.nome, cognome: x.cognome, ruolo: x.ruolo, lato: x.lato, eta: x.eta, ovr: x.ovr, pot: x.pot, inj: 0, pres: 0, gol: 0, nuovo: S.season, loanIn: loan ? 1 : 0, from: x.from };
+  const p = { id: x.db != null ? 'd' + x.db : x.id || 'n' + (++S.npcId), db: x.db, nato: x.nato, at: x.at ? Object.assign({}, x.at) : undefined, atO: x.atO, nome: x.nome, cognome: x.cognome, ruolo: x.ruolo, lato: x.lato, eta: x.eta, ovr: x.ovr, pot: x.pot, inj: 0, pres: 0, gol: 0, nuovo: S.season, loanIn: loan ? 1 : 0, from: x.from };
   co.team.roster.push(p);
   m.pool = m.pool.filter(z => z !== x);
   m.log.unshift({ s: S.season, w: S.week, t: 'in', n: who, r: x.ruolo, d: (loan ? 'prestito' : x.from >= 0 ? 'acquisto' : 'svincolato'), c: fromC ? fromC.name : '—', f: fee });
@@ -183,6 +185,7 @@ function cmSell(d, yes) {
   if (!cmCanLeave(x)) return { _r: `Non possiamo: senza ${x.cognome} resteremmo con troppo pochi giocatori nel suo ruolo.` };
   t.roster = t.roster.filter(z => z !== x);
   if (t.xi) t.xi = t.xi.map(id => id === x.id ? null : id);
+  if (!d.loan && typeof coachDbOut === 'function') coachDbOut(x, d.bid != null ? d.bid : -1, 'cessione');
   if (cm) {
     const q = Math.round((d.fee || 0) * CM_SHARE); cm.budget += q; cm.inc = (cm.inc || 0) + q;   // la quota dell'incasso che la società lascia al mercato
     cm.wused = Math.max(0, cm.wused - Math.round(salaryFor(club(co.job.clubId).tier, x.ovr) * (d.loan ? (d.ws != null ? d.ws : 100) / 100 : 1)));
@@ -193,6 +196,7 @@ function cmSell(d, yes) {
     delete cm.marks[x.id];
   }
   t.morale = clamp(t.morale + (x.ovr > club(co.job.clubId).str + 2 ? -3 : 0), 10, 100);
+  if (typeof coachDbSync === 'function') coachDbSync();
   return { _r: d.loan ? `${x.cognome} va in prestito al ${d.buyer}: rientrerà a fine stagione.` : `${x.cognome} è ceduto al ${d.buyer}. Metà dell'incasso (${eur(Math.round(d.fee * 0.5))}) torna nel tuo budget.` };
 }
 function cmWeek() {
@@ -216,7 +220,7 @@ function cmWeek() {
   // svincoli decisi da te
   Object.entries(m.marks).filter(([, v]) => v === 'svin').forEach(([id]) => { const t = co.team, x = t.roster.find(z => z.id === id); if (!x) return; if (!cmCanLeave(x)) { delete m.marks[id]; addMsg('DS — ' + c.name, 'Svincolo bloccato', `Non possiamo svincolare ${x.cognome}: resteremmo con troppo pochi giocatori nel suo ruolo.`); return; }
     const cost = Math.round(salaryFor(c.tier, x.ovr) * 0.5 / 100) * 100; t.roster = t.roster.filter(z => z !== x); if (t.xi) t.xi = t.xi.map(i => i === id ? null : i); m.wused = Math.max(0, m.wused - salaryFor(c.tier, x.ovr)); delete m.marks[id];
-    m.log.unshift({ s: S.season, w: S.week, t: 'out', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: 'svincolato', c: '—', f: 0 });
+    m.log.unshift({ s: S.season, w: S.week, t: 'out', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: 'svincolato', c: '—', f: 0 }); if (typeof coachDbOut === 'function') coachDbOut(x, -1, 'svincolato');
     addMsg('DS — ' + c.name, 'Svincolato ' + x.cognome, `Abbiamo rescisso il contratto di ${x.nome} ${x.cognome}: buonuscita di ${eur(cost)}. Si libera un posto in rosa e spazio negli ingaggi.`); });
   // offerte per i tuoi giocatori
   if (s.open && !S.msgs.some(x => x.ev === 'cm_off' && x.state === 'open')) {
@@ -240,6 +244,7 @@ function cmWeek() {
   // fine stagione: tornano i prestiti (i tuoi rientrano, quelli presi in prestito ripartono)
   if (S.week === END_WEEK + 1) {
     const t = co.team, gone = t.roster.filter(x => x.loanIn), r = cmLoanEnd(m, c);
+    gone.forEach(x => { if (typeof coachDbOut === 'function') coachDbOut(x, x.from, 'rientro'); });
     gone.forEach(x => m.log.unshift({ s: S.season, w: S.week, t: 'out', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: 'fine prestito', c: x.from >= 0 && club(x.from) ? club(x.from).name : '—', f: 0 }));
     t.roster = t.roster.filter(x => !x.loanIn).concat(r.back);
     if (gone.length || r.lines.length) addMsg('DS — ' + c.name, 'Fine dei prestiti', (gone.length ? 'Tornano alle loro squadre: ' + gone.map(x => x.cognome).join(', ') + '.\n\n' : '') + (r.lines.length ? 'I nostri in prestito:\n' + r.lines.join('\n') : ''));
@@ -344,6 +349,7 @@ function cmAltApply(m, x, a, fee) {
     if (x.from >= 0 && R() < 0.3) return `Il ${club(x.from).name} non vuole ${y.cognome} come contropartita: vogliono solo soldi.`;
     t.roster = t.roster.filter(z => z !== y); if (t.xi) t.xi = t.xi.map(i => i === y.id ? null : i);
     m.wused = Math.max(0, m.wused - salaryFor(c.tier, y.ovr));
+    if (typeof coachDbOut === 'function') coachDbOut(y, x.from, 'contropartita');
     m.log.unshift({ s: S.season, w: S.week, t: 'out', n: y.nome + ' ' + y.cognome, r: y.ruolo, d: 'contropartita per ' + x.cognome, c: x.from >= 0 ? club(x.from).name : '—', f: 0 });
     return a.cash;
   }

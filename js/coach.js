@@ -249,7 +249,8 @@ function setupTeam() {
   const comp = jobComp(), lvl = levelOf(j.clubId, j.team);
   const days = {}; Object.entries(PLANS[lvl].d).forEach(([k, v]) => days[k] = v.slice());
   co.team = { season: S.season, mod: c.mod, plan: { md: PLANS[lvl].md, d: days }, lvl, key: j.clubId + ':' + j.team, forma: 70, intesa: 45, morale: 60, xi: null, roster: [] };
-  co.team.roster = genTeamRoster();
+  co.team.roster = j.team === 'S' && typeof dbOn === 'function' && dbOn() && typeof coachRosterFromDB === 'function' && rosterOf(j.clubId).length >= 16 ? coachRosterFromDB(j.clubId) : genTeamRoster();
+  if (j.team === 'S' && typeof dbOn === 'function' && dbOn()) co.dbLinked = co.team.roster.some(x => x.db != null);
   co.board = boardObjective();
 }
 // a nuova stagione la squadra non si rifà da zero: chi resta invecchia di un anno (e cresce o cala),
@@ -268,7 +269,7 @@ function carryTeam() {
     // prima squadra: crescita o declino, contratti e cessioni
     const f = interp(AGE_CURVE, x.eta) / interp(AGE_CURVE, x.eta - 1);
     x.ovr = Math.round(Math.max(2, x.eta < 24 && x.pot > x.ovr ? x.ovr + (x.pot * interp(AGE_CURVE, x.eta) - x.ovr) * 0.6 : x.ovr * f) * 10) / 10 + Math.round(gauss() * 5) / 10;
-    if (x.eta >= 36 || (x.eta >= 33 && R() < 0.25)) { rit.push(x); x.gone = 1; }
+    if (x.eta >= 36 || (x.eta >= 33 && R() < 0.25)) { rit.push(x); x.gone = 1; if (typeof coachDbOut === 'function') coachDbOut(x, -2, 'ritiro'); }
     else if (!cm && R() < (x.ovr < str - 6 ? 0.45 : x.ovr > str + 4 ? 0.22 : 0.14)) { out.push(x); x.gone = 1; }
   });
   co.team.roster = old.roster.filter(x => !x.gone);
@@ -571,6 +572,10 @@ function coachEvents() {
   if (typeof cmWeek === 'function') cmWeek();                 // mercato: risposte del DS e offerte per i tuoi
   if (typeof tacWeek === 'function') { tacWeek(); amWeek(); }  // intesa con il sistema, amichevoli
   if (typeof condWeek === 'function') condWeek();             // stanchezza e stress
+  if (typeof dbOn === 'function' && dbOn()) {                  // il mondo dell'anagrafe: mercato delle altre squadre, forza, la tua rosa allineata
+    dbMarketWeek(); if (S.week === 25) dbSyncStr();
+    if (typeof coachDbSync === 'function') coachDbSync();
+  }
 }
 function renewalCoach() {
   const co = C_(), j = co.job, c = club(j.clubId);
@@ -610,6 +615,7 @@ function coachNewSeason() {
       addMsg('GPverse', 'Contratto scaduto', `Il tuo contratto con ${c.name} è terminato. Cerca una nuova panchina in "Lavoro".`);
       co.job = null; co.team = null; co.board = null; S.youth = null;
     } else { carryTeam(); if (typeof preApply === 'function') preApply(); }
+    if (typeof coachDbSync === 'function' && dbOn()) { coachDbSync(); dbSyncStr(); }
   }
   if (typeof calPublish === 'function') calPublish();
   S.myRes = []; coachResetSS();
@@ -618,8 +624,7 @@ function coachNewSeason() {
 
 /* ---------- avvio da nuova partita ---------- */
 function newCoachGame(cfg) {
-  newGame(Object.assign({}, cfg, { destino: 'casuale' }));
-  if (typeof DB !== 'undefined') DB = null;
+  newGame(Object.assign({}, cfg, { destino: 'casuale' }));   // l'anagrafe creata con la partita resta: serve anche all'allenatore
   S.player.status = 'retired';
   S.player.retired = { age: ageNow(), season: seasonLabel(S.season), reason: 'allenatore' };
   S.player.studio = cfg.studio;
