@@ -746,16 +746,21 @@ VIEWS.mondo = () => {
   const comps = fx ? [fx] : S.comps.filter(c => c.tier === ti && !c.nat);
   const g = fx ? 0 : SEL.gir != null ? SEL.gir : (my && my.tier === ti && !my.nat ? my.girone : 0);
   const fxl = typeof FX !== 'undefined' ? FX.filter(n => S.comps.some(c => c.nat === n.nat)) : [];
-  return `<div class="card"><div class="row"><select id="wTier" style="width:auto"><optgroup label="Italia">${TIERS.map((x, i) => `<option value="${i}" ${!fx && i === ti ? 'selected' : ''}>${x.name}</option>`).join('')}</optgroup>
+  const cur = comps[Math.min(g, comps.length - 1)], lr = cur && cur.last;
+  const paesi = [['it', 'Italia']].concat(fxl.map(n => [n.lg[0].id, n.paese]));
+  return `<div class="card"><div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:8px">${paesi.map(([k, n]) => `<button class="${(k === 'it' ? !fx : fx && FXL[fx.lg].paese === n) ? 'pri' : ''}" data-paese="${k}">${n}</button>`).join('')}</div>
+    <div class="row"><select id="wTier" style="width:auto"><optgroup label="Italia">${TIERS.map((x, i) => `<option value="${i}" ${!fx && i === ti ? 'selected' : ''}>${x.name}</option>`).join('')}</optgroup>
     ${fxl.map(n => `<optgroup label="${n.paese}">${n.lg.map(l => `<option value="${l.id}" ${fx && fx.lg === l.id ? 'selected' : ''}>${l.name}</option>`).join('')}</optgroup>`).join('')}</select>
     ${!fx && t.gironi > 1 ? `<select id="wGir" style="width:auto">${comps.map((c, i) => `<option value="${i}" ${i === g ? 'selected' : ''}>Girone ${GIRONI[i]}</option>`).join('')}</select>` : ''}
     <span class="mute">${fx ? FXL[fx.lg].paese + ' · ' + fx.teams.length + ' squadre' : 'Italia · ' + itc().length + ' società'}${fxl.length ? ' · ' + fxl.length + ' paesi esteri' : ''}</span></div></div>
-    <div style="margin-top:14px">${tableCard(comps[Math.min(g, comps.length - 1)], my ? my.id : null)}</div>
+    <div style="margin-top:14px">${tableCard(cur, my ? my.id : null)}</div>
+    ${lr && lr.res.length ? `<div class="card" style="margin-top:14px"><h3>Risultati della ${lr.r}ª giornata</h3><table class="nosort">${lr.res.map(([h, a, gh, ga]) => `<tr${my && (h === my.id || a === my.id) ? ' class="me"' : ''}><td style="text-align:right">${esc(club(h).name)}</td><td class="n"><b>${gh} - ${ga}</b></td><td>${esc(club(a).name)}</td></tr>`).join('')}</table></div>` : ''}
     <div class="card" style="margin-top:14px"><h3>Coppe della stagione</h3>${cupsOverview()}</div>`;
 };
 BIND.mondo = () => {
   $('#wTier').onchange = e => { const v = e.target.value; if (/^\d+$/.test(v)) { SEL.tier = +v; SEL.lg = null; } else { SEL.lg = v; SEL.tier = null; } SEL.gir = 0; render(); };
   if ($('#wGir')) $('#wGir').onchange = e => { SEL.gir = +e.target.value; render(); };
+  document.querySelectorAll('[data-paese]').forEach(b => b.onclick = () => { const k = b.dataset.paese; if (k === 'it') { SEL.lg = null; SEL.tier = 0; } else { SEL.lg = k; SEL.tier = null; } SEL.gir = 0; render(); });
 };
 
 VIEWS.carriera = () => {
@@ -903,6 +908,7 @@ function clubCard(id) {
     ${S.clubStats[c.id] ? `<span>Tu con questa maglia</span><span>${S.clubStats[c.id].pres} presenze, ${S.clubStats[c.id].gol} gol</span>` : ''}</div>
    ${typeof palmaresHTML === 'function' && palmaresHTML(c) ? `<h3 style="margin-top:14px">Palmarès</h3><p>${palmaresHTML(c)}</p>` : ''}
    ${typeof cupsCard === 'function' && cupsCard(c.id) ? `<h3 style="margin-top:14px">Coppe in corso</h3>${cupsCard(c.id)}` : ''}
+   ${typeof clubLastXI === 'function' ? clubLastXI(c.id) : ''}
    <h3 style="margin-top:14px">Maglie</h3>${kitsCard(c)}
    <h3 style="margin-top:14px">Ultime stagioni</h3>${hist.length ? `<table>${hist.map(h => `<tr><td>${seasonLabel(h.s)}</td><td>${h.lg && typeof FXL !== 'undefined' && FXL[h.lg] ? FXL[h.lg].name : TIERS[h.t].name + (TIERS[h.t].gironi > 1 ? ' ' + GIRONI[h.g] : '')}</td><td class="n">${h.p}°/${h.n}</td><td>${h.e === 'P' ? '<span class="ok-t">promossa</span>' : h.e === 'R' ? '<span class="bad-t">retrocessa</span>' : ''}</td></tr>`).join('')}</table>` : '<p class="mute">Nessuna stagione conclusa da quando giochi.</p>'}
    ${rivals}

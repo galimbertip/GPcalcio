@@ -278,3 +278,45 @@ function fxLegend(comp) {
     : [it('var(--ok)', 'Promozione diretta'), it('#86efac', eng ? 'Playoff' : 'Spareggio con la terzultima')];
   return `<div class="zleg">${l.join('')}</div>`;
 }
+
+/* ---------- cognomi dei paesi che non hanno un campionato nel gioco (avversari delle coppe europee) ---------- */
+const NAT_COGN = {
+  NOR: ['Hansen', 'Johansen', 'Olsen', 'Larsen', 'Andersen', 'Pedersen', 'Nilsen', 'Kristiansen', 'Jensen', 'Karlsen', 'Berg', 'Haugen', 'Solberg', 'Bakke', 'Strand', 'Eriksen', 'Dahl', 'Moe'],
+  SWE: ['Andersson', 'Johansson', 'Karlsson', 'Nilsson', 'Eriksson', 'Larsson', 'Olsson', 'Persson', 'Svensson', 'Gustafsson', 'Lindberg', 'Lindqvist', 'Berglund', 'Holm', 'Sandberg', 'Ekström'],
+  DEN: ['Nielsen', 'Jensen', 'Hansen', 'Pedersen', 'Andersen', 'Christensen', 'Larsen', 'Sørensen', 'Rasmussen', 'Jørgensen', 'Madsen', 'Kristensen', 'Mortensen', 'Poulsen', 'Thomsen'],
+  FIN: ['Korhonen', 'Virtanen', 'Mäkinen', 'Nieminen', 'Mäkelä', 'Hämäläinen', 'Laine', 'Heikkinen', 'Koskinen', 'Järvinen', 'Lehtonen', 'Saarinen'],
+  ISL: ['Jónsson', 'Sigurðsson', 'Guðmundsson', 'Gunnarsson', 'Ólafsson', 'Einarsson', 'Kristjánsson', 'Magnússon', 'Stefánsson', 'Björnsson'],
+  BEL: ['Peeters', 'Janssens', 'Maes', 'Jacobs', 'Mertens', 'Willems', 'Claes', 'Goossens', 'Wouters', 'De Smet', 'Dubois', 'Lambert', 'Dupont', 'Vermeulen', 'Hermans', 'Lemaire'],
+  SCO: ['Smith', 'Brown', 'Wilson', 'Campbell', 'Stewart', 'Thomson', 'Robertson', 'Anderson', 'MacDonald', 'Scott', 'Reid', 'Murray', 'Taylor', 'Clark', 'Ross', 'McLean', 'Fraser', 'McKenzie'],
+  IRL: ['Murphy', 'Kelly', 'O\'Sullivan', 'Walsh', 'Byrne', 'Ryan', 'O\'Brien', 'Doyle', 'McCarthy', 'O\'Connor', 'Lynch', 'Doherty', 'Kennedy', 'Duffy'],
+  NIR: ['Wilson', 'Campbell', 'Kelly', 'Johnston', 'Moore', 'Thompson', 'Smyth', 'McCann', 'Robinson', 'Graham', 'Boyd', 'Hamilton'],
+  TUR: ['Yılmaz', 'Kaya', 'Demir', 'Şahin', 'Çelik', 'Yıldız', 'Yıldırım', 'Öztürk', 'Aydın', 'Özdemir', 'Arslan', 'Doğan', 'Kılıç', 'Aslan', 'Çetin', 'Kara', 'Koç', 'Kurt'],
+  GRE: ['Papadopoulos', 'Vlachos', 'Angelopoulos', 'Nikolaidis', 'Georgiou', 'Karagiannis', 'Oikonomou', 'Dimitriou', 'Pappas', 'Makris', 'Christodoulou', 'Ioannou', 'Konstantinou', 'Alexiou'],
+  CYP: ['Georgiou', 'Charalambous', 'Constantinou', 'Ioannou', 'Christodoulou', 'Andreou', 'Nicolaou', 'Panayiotou', 'Kyriakou', 'Michael', 'Savva', 'Demetriou'],
+  AUT: ['Gruber', 'Huber', 'Bauer', 'Wagner', 'Müller', 'Pichler', 'Steiner', 'Moser', 'Mayer', 'Hofer', 'Leitner', 'Berger', 'Fuchs', 'Eder', 'Fischer', 'Schmid'],
+  SUI: ['Müller', 'Meier', 'Schmid', 'Keller', 'Weber', 'Huber', 'Schneider', 'Meyer', 'Steiner', 'Fischer', 'Gerber', 'Brunner', 'Baumann', 'Frei', 'Zimmermann', 'Favre', 'Rochat'],
+  POL: ['Nowak', 'Kowalski', 'Wiśniewski', 'Wójcik', 'Kowalczyk', 'Kamiński', 'Lewandowski', 'Zieliński', 'Szymański', 'Woźniak', 'Dąbrowski', 'Kozłowski', 'Jankowski', 'Mazur', 'Krawczyk'],
+  CZE: ['Novák', 'Svoboda', 'Novotný', 'Dvořák', 'Černý', 'Procházka', 'Kučera', 'Veselý', 'Horák', 'Němec', 'Pokorný', 'Marek', 'Pospíšil', 'Hájek', 'Král'],
+  SVK: ['Horváth', 'Kováč', 'Varga', 'Tóth', 'Nagy', 'Baláž', 'Szabó', 'Molnár', 'Lukáč', 'Kollár', 'Hudák', 'Švec'],
+  HUN: ['Nagy', 'Kovács', 'Tóth', 'Szabó', 'Horváth', 'Varga', 'Kiss', 'Molnár', 'Németh', 'Farkas', 'Balogh', 'Papp', 'Takács', 'Juhász', 'Lakatos'],
+  ROU: ['Popescu', 'Ionescu', 'Popa', 'Pop', 'Radu', 'Dumitru', 'Stan', 'Stoica', 'Gheorghe', 'Matei', 'Ciobanu', 'Constantin', 'Munteanu', 'Rusu', 'Marin', 'Moldovan'],
+  BUL: ['Ivanov', 'Georgiev', 'Dimitrov', 'Petrov', 'Nikolov', 'Hristov', 'Stoyanov', 'Todorov', 'Iliev', 'Vasilev', 'Atanasov', 'Petkov', 'Angelov', 'Kolev'],
+  CRO: ['Horvat', 'Kovačević', 'Babić', 'Marić', 'Jurić', 'Novak', 'Kovačić', 'Knežević', 'Vuković', 'Marković', 'Petrović', 'Matić', 'Tomić', 'Pavlović', 'Božić', 'Perić'],
+  SRB: ['Jovanović', 'Petrović', 'Nikolić', 'Marković', 'Đorđević', 'Stojanović', 'Ilić', 'Stanković', 'Pavlović', 'Milošević', 'Popović', 'Kostić', 'Mitrović', 'Živković'],
+  SLO: ['Novak', 'Horvat', 'Kovačič', 'Krajnc', 'Zupančič', 'Potočnik', 'Kovač', 'Mlakar', 'Kos', 'Vidmar', 'Golob', 'Turk', 'Božič', 'Kralj'],
+  BIH: ['Hodžić', 'Hadžić', 'Begić', 'Delić', 'Kovačević', 'Mehmedović', 'Husić', 'Ibrahimović', 'Alić', 'Salihović', 'Šehić', 'Muratović'],
+  MKD: ['Stojanovski', 'Nikolovski', 'Trajkovski', 'Petrovski', 'Ristovski', 'Jovanovski', 'Dimovski', 'Angelovski', 'Kostovski', 'Pandev'],
+  UKR: ['Melnyk', 'Shevchenko', 'Boyko', 'Kovalenko', 'Bondarenko', 'Tkachenko', 'Kravchenko', 'Oliynyk', 'Shevchuk', 'Polishchuk', 'Lysenko', 'Marchenko', 'Rudenko', 'Savchenko'],
+  ARM: ['Grigoryan', 'Sargsyan', 'Harutyunyan', 'Hovhannisyan', 'Khachatryan', 'Petrosyan', 'Vardanyan', 'Avetisyan', 'Mkrtchyan', 'Ghazaryan'],
+  AZE: ['Mammadov', 'Aliyev', 'Hasanov', 'Huseynov', 'Guliyev', 'Ismayilov', 'Abdullayev', 'Rzayev', 'Babayev', 'Jafarov'],
+  KAZ: ['Akhmetov', 'Seitkali', 'Nurlanov', 'Ospanov', 'Zhakupov', 'Tuleuov', 'Bekov', 'Abenov', 'Ivanov', 'Kuznetsov', 'Sadykov'],
+  ISR: ['Cohen', 'Levi', 'Mizrahi', 'Peretz', 'Biton', 'Dahan', 'Avraham', 'Friedman', 'Malka', 'Azulay', 'Katz', 'Yosef', 'Ohana', 'Golan'],
+};
+// cognome di un paese (con qualche straniero, come nelle squadre vere)
+function natSurname(nat, rng) {
+  rng = rng || R;
+  const pool = nat && FXN[nat] ? FXN[nat].cogn : nat && NAT_COGN[nat] ? NAT_COGN[nat] : null;
+  if (!pool) return null;
+  if (rng() < 0.18) { const all = Object.values(NAT_COGN).concat(FX.map(n => n.cogn)); const l = all[Math.floor(rng() * all.length)]; return l[Math.floor(rng() * l.length)]; }
+  return pool[Math.floor(rng() * pool.length)];
+}

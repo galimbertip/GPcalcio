@@ -427,7 +427,24 @@ Regole della stagione 2026/27 (FIGC, Lega B, Lega Pro, LND, UEFA). Il nostro mon
   - risposte che hanno senso per quella domanda, con effetti diversi. A fare la domanda è un giornalista sempre diverso.
 - **Partita 2D**: il campo è più piccolo e i comandi restano visibili senza scorrere.
 
+## V.0.16.1 — correzioni dopo la prima prova da allenatore (fatto)
+- **Mercato e Osservatori leggibili:** le card sono una sotto l'altra, a tutta larghezza; le tabelle larghe scorrono.
+- **Tattica:** tocchi un titolare e poi un altro titolare (in campo o in elenco) e si scambiano il posto, senza passare dalla panchina.
+- **Bug del rinnovo:** se la società ti ha comunicato che non sarai confermato, la richiesta di prolungamento non è più disponibile e non viene concessa.
+- **Giocatori che spariscono:** i prestiti in entrata finiscono il 30 giugno e ora risultano nei movimenti del Mercato («fine prestito»); il messaggio d'acquisto lo dice chiaramente. Il giocatore comprato tiene le posizioni che aveva nella lista del mercato.
+- **Da calciatore sei nella cronaca:** tiri, parate, pali e tiri fuori sono anche tuoi, più spesso se sei un attaccante e se stai giocando bene.
+- **Coppe:** vigilia e conferenza stampa anche per le partite di coppa (Coppa Italia, coppe europee).
+- **Posizioni:** la maggior parte degli attaccanti sono punte; le sigle ora sono PUNTA, ALA D, ALA S.
+- **Cognomi coerenti:** gli avversari stranieri delle coppe (Norvegia, Svezia, Belgio, Turchia, Croazia… 30 paesi) hanno cognomi del loro paese, con qualche straniero.
+- **Amichevoli:** si organizzano anche dalla pagina Calendario, dove compaiono insieme alle partite ufficiali; il messaggio del ritiro lo ricorda.
+- **Scheda della società:** l'ultima formazione (con l'avversario e il risultato) o la formazione tipo.
+- **Campionati:** pulsanti per paese (Italia, Inghilterra, Spagna, Germania, Francia, Portogallo, Olanda) e i risultati dell'ultima giornata sotto la classifica.
+
 ## Roadmap
+- **V.0.17 — mercato vero:** indicatore di fattibilità dell'affare; filtri per disponibili al prestito o alla cessione e per ruolo previsto da noi (titolare, riserva…); operazioni a mercato chiuso che partono all'apertura; giovanili del club come serbatoio (mercato ed emergenze); anagrafe completa anche da allenatore, con le serie inferiori, al posto dei giocatori generati.
+- **V.0.18 — campo e crescita:** affiatamento per posizione e per coppia di compagni; allenamenti individuali (anche in un nuovo ruolo); crescita legata a minuti e allenamento; in partita le formazioni delle due squadre con il voto in tempo reale; scelta dei numeri di maglia a inizio stagione (scelta, asta, dado, a caso).
+- **V.0.19 — mondo:** stagione dal 1/7 al 30/6 (sorteggi, rientri dai prestiti, fine attività); anagrafe di arbitri, guardalinee e giornalisti; classifiche secondarie (marcatori, Pallone d'Oro…); nazionali di tutti i paesi.
+- **Poi:** tutti i campionati del mondo, uno alla volta.
 - **Sorteggio a luglio:** oggi promozioni, retrocessioni e calendari si fanno al cambio di stagione (inizio settembre nel gioco); vanno anticipati a metà luglio, così il calendario esce prima del ritiro come nella realtà.
 - **Vita di squadra, seconda parte:** conferenze stampa per DS e presidente; vita fuori dal campo (famiglia, scuola e lavoro nei dilettanti, fidanzata/o e figli, trasferimenti che pesano sulla famiglia); amicizie che ti seguono in altre squadre e ex compagni che ritrovi da allenatore o dirigente; rapporti con staff, dirigenti e giornalisti; saluti a fine carriera.
 - **Altri paesi, seconda parte:** panchine e scrivanie all'estero (allenatore, DS, presidente), allenare una nazionale, terze divisioni e giovanili estere a tutte le età, altri campionati (Belgio, Scozia, Turchia, Sudamerica), giocatori stranieri in Italia con la loro nazionalità.

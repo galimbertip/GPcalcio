@@ -199,3 +199,8 @@ table.fm tr.xr td.rl{color:var(--gold)}
 #cont.flow-dec{background:#dc2626;color:#fff}
 .lm-kick{display:flex;justify-content:space-between;align-items:center;gap:12px;background:rgba(22,163,74,.15);border:1px solid #16a34a;border-radius:8px;padding:10px 14px;margin-top:8px}
 .lm-kick button{font-size:1.15rem;padding:10px 26px}
+
+/* pagine con tabelle larghe: una card sotto l'altra, a tutta larghezza */
+.stack{display:flex;flex-direction:column;gap:14px}
+.stack>.card{min-width:0;overflow-x:auto}
+.stack table{min-width:640px}

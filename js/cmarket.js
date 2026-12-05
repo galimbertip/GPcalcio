@@ -123,11 +123,12 @@ function cmAnswer(m, q) {
   if (x.fromT < c.tier && !loan && R() > 0.45 + q_ * 0.3) return say(`${who} non vuole scendere di categoria: ha detto no.`);
   if (R() > 0.78 + q_ * 0.2) return say(`All'ultimo ${who} ha scelto un'altra squadra. Peccato.`);
   m.spent += fee; m.wused += wage;
-  const p = { id: 'n' + (++S.npcId), nome: x.nome, cognome: x.cognome, ruolo: x.ruolo, eta: x.eta, ovr: x.ovr, pot: x.pot, inj: 0, pres: 0, gol: 0, nuovo: S.season, loanIn: loan ? 1 : 0, from: x.from };
+  // stesso id (e quindi stesse posizioni) che aveva nella lista del mercato
+  const p = { id: x.id || 'n' + (++S.npcId), nome: x.nome, cognome: x.cognome, ruolo: x.ruolo, lato: x.lato, eta: x.eta, ovr: x.ovr, pot: x.pot, inj: 0, pres: 0, gol: 0, nuovo: S.season, loanIn: loan ? 1 : 0, from: x.from };
   co.team.roster.push(p);
   m.pool = m.pool.filter(z => z !== x);
   m.log.unshift({ s: S.season, w: S.week, t: 'in', n: who, r: x.ruolo, d: (loan ? 'prestito' : x.from >= 0 ? 'acquisto' : 'svincolato'), c: fromC ? fromC.name : '—', f: fee });
-  say(`Fatto! ${who} è un nostro giocatore${loan ? ' (in prestito fino a fine stagione)' : ''}${fee ? ', per ' + eur(fee) : ''}. Ingaggio ${eur(wage)} l'anno. Il livello vero lo vedrai in allenamento: da noi è ${starTxt(x.ovr, c)}.`);
+  say(`Fatto! ${who} è un nostro giocatore${loan ? ' (in prestito fino al 30 giugno: poi torna alla sua squadra)' : ''}${fee ? ', per ' + eur(fee) : ''}. Ingaggio ${eur(wage)} l'anno. Il livello vero lo vedrai in allenamento: da noi è ${starTxt(x.ovr, c)}.`);
 }
 function starTxt(o, c) { const d = o - c.str; return d > 3 ? 'uno dei migliori della rosa' : d > 0 ? 'da titolare' : d > -3 ? 'da rotazione' : 'una riserva'; }
 const CM_MIN = { P: 2, D: 5, C: 5, A: 3 };
@@ -195,6 +196,7 @@ function cmWeek() {
   // fine stagione: tornano i prestiti (i tuoi rientrano, quelli presi in prestito ripartono)
   if (S.week === END_WEEK + 1) {
     const t = co.team, gone = t.roster.filter(x => x.loanIn), r = cmLoanEnd(m, c);
+    gone.forEach(x => m.log.unshift({ s: S.season, w: S.week, t: 'out', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: 'fine prestito', c: x.from >= 0 && club(x.from) ? club(x.from).name : '—', f: 0 }));
     t.roster = t.roster.filter(x => !x.loanIn).concat(r.back);
     if (gone.length || r.lines.length) addMsg('DS — ' + c.name, 'Fine dei prestiti', (gone.length ? 'Tornano alle loro squadre: ' + gone.map(x => x.cognome).join(', ') + '.\n\n' : '') + (r.lines.length ? 'I nostri in prestito:\n' + r.lines.join('\n') : ''));
   }
@@ -213,7 +215,7 @@ function cmView() {
   const ros = co.team.roster.slice().sort((a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo) || b.ovr - a.ovr).map(x => `<tr><td>${esc(x.nome)} ${esc(x.cognome)}${x.loanIn ? ' <span class="pill">prestito</span>' : ''}${x.nuovo === S.season ? ' <span class="pill">nuovo</span>' : ''}</td><td>${posLab(x)}</td><td class="n">${x.eta}</td><td class="n">${Math.round(x.ovr)}</td>
     <td style="white-space:nowrap">${x.loanIn ? '' : `<button data-cmd="${x.id}" title="Cessione o prestito con le tue condizioni">Proponi</button>`}${m.dest && m.dest[x.id] ? ' <span class="pill gold" title="mandato al DS">' + esc(LOAN_F[m.dest[x.id].f].replace('Prestito ', 'prestito ')) + (m.dest[x.id].cl != null ? ' → ' + esc(club(m.dest[x.id].cl).name) : '') + '</span>' : ''}</td><td><select data-cmm="${x.id}" style="width:auto" ${x.loanIn ? 'disabled' : ''}>${[['', 'nessuna indicazione'], ['vendi', 'in vendita'], ['prest', 'da prestare'], ['inc', 'incedibile'], ['svin', 'da svincolare (buonuscita)']].map(([k, n]) => `<option value="${k}" ${(m.marks[x.id] || '') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></td></tr>`).join('');
   const log = m.log.slice(0, 15).map(x => `<tr><td class="mute">${seasonLabel(x.s)} · sett. ${x.w}</td><td>${x.t === 'in' ? '<span class="ok-t">arriva</span>' : '<span class="bad-t">parte</span>'}</td><td>${esc(x.n)} (${x.r})</td><td>${esc(x.d)}${x.c && x.c !== '—' ? ' · ' + esc(x.c) : ''}</td><td class="n">${x.f ? eur(x.f) : ''}</td></tr>`).join('');
-  return `<div class="grid">
+  return `<div class="stack">
    <div class="card hl"><h3>Mercato · ${esc(c.name)}</h3><p>${mkSessTxt(c.tier)}</p><div class="kv">
      <span>Direttore sportivo</span><span>${esc(ds)}</span>
      <span>Budget cartellini</span><span><b>${eur(left.fee)}</b> disponibili</span>

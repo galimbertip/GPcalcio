@@ -9,7 +9,7 @@
 /* ---------- posizioni ---------- */
 const PG = { P: 'Portiere', DC: 'Difensore centrale', TS: 'Terzino sinistro', TD: 'Terzino destro', MED: 'Mediano', CC: 'Centrocampista centrale', MEZ: 'Mezzala',
   TRQ: 'Trequartista', ES: 'Esterno sinistro', ED: 'Esterno destro', AS: 'Ala sinistra', AD: 'Ala destra', PC: 'Punta centrale' };
-const PG_S = { P: 'POR', DC: 'DC', TS: 'TS', TD: 'TD', MED: 'MED', CC: 'CC', MEZ: 'MEZ', TRQ: 'TRQ', ES: 'ES', ED: 'ED', AS: 'AS', AD: 'AD', PC: 'PC' };
+const PG_S = { P: 'POR', DC: 'DC', TS: 'TS', TD: 'TD', MED: 'MED', CC: 'CC', MEZ: 'MEZ', TRQ: 'TRQ', ES: 'ES', ED: 'ED', AS: 'ALA S', AD: 'ALA D', PC: 'PUNTA' };
 const PG_R = { P: 'P', DC: 'D', TS: 'D', TD: 'D', MED: 'C', CC: 'C', MEZ: 'C', TRQ: 'C', ES: 'C', ED: 'C', AS: 'A', AD: 'A', PC: 'A' };
 // le caselle dei moduli (DCS, MEZD...) corrispondono a una posizione
 const SLOT_G = { P: 'P', TS: 'TS', DCS: 'DC', DC: 'DC', DCD: 'DC', TD: 'TD', ES: 'ES', MEZS: 'MEZ', MED: 'MED', CC: 'CC', MEZD: 'MEZ', ED: 'ED', TRQ: 'TRQ', AS: 'AS', PC: 'PC', AD: 'AD', DIF: 'DC', CEN: 'CC', ATT: 'PC' };
@@ -23,7 +23,7 @@ function natGroup(ruolo, lato, rr) {
   rr = rr || R;
   if (ruolo === 'P') return 'P';
   if (ruolo === 'D') return lato === 's' ? 'TS' : lato === 'd' ? 'TD' : 'DC';
-  if (ruolo === 'A') return lato === 's' ? 'AS' : lato === 'd' ? 'AD' : 'PC';
+  if (ruolo === 'A') return lato && lato !== 'c' && rr() < 0.4 ? (lato === 's' ? 'AS' : 'AD') : 'PC';   // la maggior parte degli attaccanti sono punte
   if (lato === 's') return rr() < 0.55 ? 'ES' : 'MEZ';
   if (lato === 'd') return rr() < 0.55 ? 'ED' : 'MEZ';
   const q = rr(); return q < 0.4 ? 'CC' : q < 0.7 ? 'MED' : q < 0.85 ? 'MEZ' : 'TRQ';
@@ -337,12 +337,12 @@ function tacticView() {
      <div class="row" style="gap:6px"><button class="${ph === 'att' ? 'pri' : ''}" data-ph="att">In possesso</button><button class="${ph === 'def' ? 'pri' : ''}" data-ph="def">Non possesso</button></div>
      <div class="row" style="gap:6px"><select id="tAtt" style="width:auto" title="Disposizione in possesso" ${capo ? '' : 'disabled'}>${FORM_ORD.map(m => `<option ${tc.att === m ? 'selected' : ''}>${m}</option>`).join('')}</select>
      <select id="tDef" style="width:auto" title="Disposizione in non possesso" ${capo ? '' : 'disabled'}>${FORM_ORD.map(m => `<option ${tc.def === m ? 'selected' : ''}>${m}</option>`).join('')}</select></div></div>
-     <p class="mute" style="font-size:.82rem;margin:8px 0">${ph === 'att' ? 'Quando avete palla' : 'Quando la palla ce l\'hanno loro'}: ${esc(ph === 'att' ? tc.att : tc.def)}. ${capo ? 'Tocca un giocatore in campo e poi uno in elenco per cambiarlo; trascinalo per spostarne la posizione.' : 'La formazione la decide il mister ' + esc(j.npc) + '.'}</p>
+     <p class="mute" style="font-size:.82rem;margin:8px 0">${ph === 'att' ? 'Quando avete palla' : 'Quando la palla ce l\'hanno loro'}: ${esc(ph === 'att' ? tc.att : tc.def)}. ${capo ? 'Tocca un giocatore in campo e poi un altro titolare per scambiarli, o uno in elenco per cambiarlo; trascinalo per spostarne la posizione.' : 'La formazione la decide il mister ' + esc(j.npc) + '.'}</p>
      <div class="tpitch" id="tPitch"><div class="pl half"></div><div class="pl circle"></div><div class="pl box b1"></div><div class="pl box b2"></div>${sl.map((s, i) => dot(s, xi[i])).join('')}</div>
      <div class="kv" style="margin-top:10px"><span>Intesa con il sistema</span><span>${confBar(fam)} <span class="mute" style="font-size:.8rem">cresce allenandosi e giocando con le stesse disposizioni; cambiarle la fa ripartire</span></span></div>
      ${capo ? `<div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><button id="tAuto">Formazione automatica</button><button id="tReset">Posizioni del modulo (${ph === 'att' ? 'possesso' : 'non possesso'})</button></div>` : ''}</div>
    <div class="card"><h3>Titolari</h3><table>${xiRows}</table>
-     ${selS ? `<p class="mute" style="font-size:.82rem">Posto selezionato: <b>${PG[SLOT_G[selS.ca]]}</b>${selS.cd !== selS.ca ? ' (in non possesso ' + PG[SLOT_G[selS.cd]].toLowerCase() + ')' : ''}. Tocca un giocatore qui sotto per metterlo lì.</p>` : ''}
+     ${selS ? `<p class="mute" style="font-size:.82rem">Posto selezionato: <b>${PG[SLOT_G[selS.ca]]}</b>${selS.cd !== selS.ca ? ' (in non possesso ' + PG[SLOT_G[selS.cd]].toLowerCase() + ')' : ''}. Tocca un altro titolare (in campo o in elenco) per scambiarli, oppure uno dalla panchina o dalle riserve per metterlo lì.</p>` : ''}
      <h3 style="margin-top:12px">Panchina <span class="mute" style="font-size:.8rem">(${bench.length}/9, in ordine: i primi entrano per primi)</span></h3><table>${bench.map(x => row(x, 'b')).join('') || '<tr><td class="mute">vuota</td></tr>'}</table>
      <h3 style="margin-top:12px">Riserve e indisponibili</h3><table>${res.map(x => row(x, 'r')).join('') || '<tr><td class="mute">nessuno</td></tr>'}</table></div>
    <div class="card"><h3>Calci piazzati e fascia</h3><div class="kv">${spSel('cap', 'Capitano')}${spSel('rig', 'Rigori')}${spSel('pun', 'Punizioni')}${spSel('ang', 'Calci d\'angolo')}</div>
@@ -369,7 +369,9 @@ function tacBind() {
   document.querySelectorAll('[data-bx]').forEach(b => b.onclick = e => { e.stopPropagation(); tc.bench = benchIds().filter(id => id !== b.dataset.bx); save(); });
   document.querySelectorAll('[data-bu],[data-bd]').forEach(b => b.onclick = e => { e.stopPropagation(); const l = benchIds(), id = b.dataset.bu || b.dataset.bd, i = l.indexOf(id), j = i + (b.dataset.bu ? -1 : 1); if (j < 0 || j >= l.length) return; [l[i], l[j]] = [l[j], l[i]]; tc.bench = l; save(); });
   // scegliere un posto e poi un giocatore
-  document.querySelectorAll('tr[data-ts]').forEach(r => r.onclick = () => { TACV.sel = TACV.sel === +r.dataset.ts ? null : +r.dataset.ts; render(); });
+  // due titolari: tocchi il primo e poi il secondo e si scambiano il posto
+  const pickSlot = i => { if (TACV.sel != null && TACV.sel !== i) { const cur = curXI(), a = cur[TACV.sel]; cur[TACV.sel] = cur[i]; cur[i] = a; setXI(cur); TACV.sel = null; toast('Scambiati di posto'); save(); return; } TACV.sel = TACV.sel === i ? null : i; render(); };
+  document.querySelectorAll('tr[data-ts]').forEach(r => r.onclick = () => pickSlot(+r.dataset.ts));
   document.querySelectorAll('tr[data-tp]').forEach(r => r.onclick = () => {
     if (TACV.sel == null) return;
     const id = r.dataset.tp, x = t.roster.find(z => z.id === id); if (!x || x.inj) { toast('Infortunato'); return; }
@@ -387,7 +389,7 @@ function tacBind() {
         const px = clamp((e.clientX - r.left) / r.width * 100, 3, 97), py = clamp((e.clientY - r.top) / r.height * 100, 3, 97); d.style.left = px + '%'; d.style.top = py + '%'; };
       d.onpointerup = e => {
         d.onpointermove = null; d.onpointerup = null;
-        if (!moved) { TACV.sel = TACV.sel === i ? null : i; render(); return; }
+        if (!moved) { pickSlot(i); return; }
         const px = clamp((e.clientX - r.left) / r.width * 100, 3, 97), py = clamp((e.clientY - r.top) / r.height * 100, 3, 97);
         const sl = tacSlots(t), key = TACV.ph === 'att' ? 'pa' : 'pd';
         tc[key] = tc[key] || sl.map(s => TACV.ph === 'att' ? { x: s.ax, y: s.ay } : { x: s.dx, y: s.dy });

@@ -11,7 +11,7 @@ function RQ(o) { if (!o.rq) o.rq = { cd: {}, pend: [], log: [] }; return o.rq; }
 /* ---------- allenatore ---------- */
 const REQS_C = [
   { k: 'stip', n: 'Aumento di stipendio', d: 'Se le cose vanno bene, si può chiedere di essere pagati di più.', roles: ['capo', 'vice', 'collab'], cd: 26, need: 62, when: j => j.salary > 0 },
-  { k: 'rinn', n: 'Prolungamento del contratto', d: 'Una stagione in più (due se la fiducia è alta) e un piccolo aumento.', roles: ['capo', 'vice', 'collab'], cd: 26, need: 58 },
+  { k: 'rinn', n: 'Prolungamento del contratto', d: 'Una stagione in più (due se la fiducia è alta) e un piccolo aumento.', roles: ['capo', 'vice', 'collab'], cd: 26, need: 58, when: j => j.noRenew !== S.season },
   { k: 'rinf', n: 'Rinforzi per la rosa', d: 'Più budget e spazio negli ingaggi per due rinforzi, da scegliere nel Mercato. Solo a mercato aperto.', roles: ['capo'], cd: 13, need: 48, when: (j, c) => mkSess(c.tier).open },
   { k: 'strut', n: 'Migliorare le strutture di allenamento', d: 'Campi, palestra, centro medico: allenamenti più efficaci e meno infortuni. Lavori di 16 settimane.', roles: ['capo'], cd: 52, need: 66, when: (j, c) => (c.facB || 0) < 3, big: 1 },
   { k: 'giov', n: 'Investire nel settore giovanile', d: 'Più tecnici e osservatori per il vivaio: ragazzi migliori negli anni.', roles: ['capo'], cd: 52, need: 56, big: 1 },
@@ -76,7 +76,7 @@ function rqCoachYes(k, c, co, j) {
   const t = co.team;
   switch (k) {
     case 'stip': { const old = j.salary; j.salary = Math.round(j.salary * rnd(1.1, 1.25) / 100) * 100; return `D'accordo: lo stipendio passa da ${eur(old)} a ${eur(j.salary)} a stagione.`; }
-    case 'rinn': { const y = rqConf() > 75 ? 2 : 1; j.years += y; j.salary = Math.round(j.salary * 1.08 / 100) * 100; return `Contratto prolungato di ${y} ${y > 1 ? 'stagioni' : 'stagione'} (ora ${j.years}), con un piccolo aumento: ${eur(j.salary)} a stagione.`; }
+    case 'rinn': { if (j.noRenew === S.season) return 'La società ha già deciso di cambiare allenatore: niente prolungamento.'; const y = rqConf() > 75 ? 2 : 1; j.years += y; j.salary = Math.round(j.salary * 1.08 / 100) * 100; return `Contratto prolungato di ${y} ${y > 1 ? 'stagioni' : 'stagione'} (ora ${j.years}), con un piccolo aumento: ${eur(j.salary)} a stagione.`; }
     case 'rinf': {
       if (typeof cmOn === 'function' && cmOn()) {   // con il mercato attivo: soldi in più al DS, i giocatori li scegli tu
         const m = cmState(), extra = Math.round(playerValue(c.str + 3, 26, c.tier) * 2 / 1000) * 1000; m.budget += extra; m.wage += Math.round(salaryFor(c.tier, c.str + 3) * 2 / 100) * 100;

@@ -569,7 +569,7 @@ function renewalCoach() {
   const co = C_(), j = co.job, c = club(j.clubId);
   const ok = j.role !== 'capo' || !co.board || co.board.conf >= 40;
   if (ok && R() < 0.85) jobOffer(j.clubId, j.team, j.role, `${c.name} vuole confermarti anche per la prossima stagione.`);
-  else addMsg('Società — ' + c.name, 'Non confermato', 'A fine stagione la società cambierà guida tecnica: il tuo contratto non verrà rinnovato.');
+  else { j.noRenew = S.season; addMsg('Società — ' + c.name, 'Non confermato', 'A fine stagione la società cambierà guida tecnica: il tuo contratto non verrà rinnovato. La decisione è presa: non c\'è margine per un prolungamento.'); }
 }
 function coachSeasonEnd() {
   const co = C_(), j = co.job;

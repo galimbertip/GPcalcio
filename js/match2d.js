@@ -74,7 +74,9 @@ function lmPool(cid, n) {
   // giocatori dell'avversario: dall'anagrafe se c'è, altrimenti nomi inventati (sempre gli stessi per quella squadra e stagione)
   if (n === 11 && typeof dbOn === 'function' && dbOn()) { const l = rosterOf(cid).slice().sort((a, b) => b.ovr - a.ovr); if (l.length >= 14) return l.map(x => ({ id: 'o' + x.id, n: x.cognome, r: x.ruolo })); }
   const rng = lmRng((typeof cid === 'string' ? 5000 + +cid.slice(1) : cid) * 977 + S.season * 13), out = [];
-  ['P', 'P', 'D', 'D', 'D', 'D', 'D', 'D', 'C', 'C', 'C', 'C', 'C', 'C', 'A', 'A', 'A', 'A', 'C', 'D'].forEach((r, i) => out.push({ id: 'g' + cid + '_' + i, n: COGNOMI[Math.floor(rng() * COGNOMI.length)], r }));
+  // la nazionalità della squadra decide i cognomi (club stranieri delle coppe e dei campionati esteri)
+  const nat = typeof cid === 'string' ? FOREIGN[+cid.slice(1)][1] : (club(cid) || {}).nat, sur = () => (typeof natSurname === 'function' && natSurname(nat, rng)) || COGNOMI[Math.floor(rng() * COGNOMI.length)];
+  ['P', 'P', 'D', 'D', 'D', 'D', 'D', 'D', 'C', 'C', 'C', 'C', 'C', 'C', 'A', 'A', 'A', 'A', 'C', 'D'].forEach((r, i) => out.push({ id: 'g' + cid + '_' + i, n: sur(), r }));
   return out;
 }
 function lmOppList(cid, fmt) {
@@ -183,7 +185,12 @@ function lmNames(LM, from) {
       if (e.s === LM.mySide && myA > 0 && onPitch(e.k)) { e.as = mySlot; myA--; }
       else if (rng() < 0.7) { const a = pickW(e.s, { A: 2, C: 3, D: 1, P: 0.05 }, e.k); if (a !== e.p) e.as = a; }
     } else if (e.t === 'fallo' && e.c) e.p = pickW(e.s, { D: 3, C: 2, A: 1, P: 0.1 }, e.k);
-    else if (e.t !== 'ang') e.p = pickW(e.s, { A: 4, C: 2.5, D: 0.8, P: 0 }, e.k);
+    else if (e.t !== 'ang') {
+      e.p = pickW(e.s, { A: 4, C: 2.5, D: 0.8, P: 0 }, e.k);
+      // anche tu tiri, colpisci pali e ti fai parare i tiri: più spesso se sei un attaccante e se stai giocando bene
+      if (e.s === LM.mySide && onPitch(e.k) && e.t !== 'fallo') { const r = LM.T[LM.mySide][mySlot].r, v = rc && rc.voto ? rc.voto : 6;
+        if (rng() < ({ A: 0.24, C: 0.13, D: 0.05, P: 0 }[r] || 0.1) * (1 + (v - 6) * 0.35)) e.p = mySlot; }
+    }
   });
   // il tuo cartellino
   if (from === 0 && rc && (rc.yc || rc.rc) && mySlot >= 0 && rc.played) {

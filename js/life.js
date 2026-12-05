@@ -211,7 +211,7 @@ function lifeWeek() {
 function cBoard(d) { const co = C_(); if (co.board) co.board.conf = clamp(co.board.conf + d, 0, 100); }
 EVENTS.push(
   { k: 'c_pre', from: 'Ufficio stampa', when: () => false, t: (c, d) => 'Conferenza stampa: vigilia contro ' + d.opp,
-    b: (c, d) => `Domani ${d.opp}${d.big ? ', una delle squadre più forti' : ''}. I giornalisti chiedono come la affronterete.`, def: 0,
+    b: (c, d) => `Si gioca contro ${d.opp}${d.big ? ', una delle squadre più forti' : ''}. I giornalisti chiedono come la affronterete.`, def: 0,
     o: [['Calmo: rispetto per l\'avversario', () => sfx({ intesa: 1, rep: 0.5, _r: 'Nessun titolo, nessun problema.' }), ''],
         ['Deciso: "Giochiamo per vincere"', () => sfx({ tmor: 4, boost: 0.2, _r: 'La squadra ha letto le tue parole: carica.' }), ''],
         ['Polemico con la Lega e gli arbitri', () => { if (R() < 0.3) { S.player.money = Math.max(0, S.player.money - 1500); cBoard(-3); return sfx({ tmor: 2, rep: 1, _r: 'Multa del giudice sportivo (1.500 €) e la società non gradisce.' }); } return sfx({ tmor: 3, rep: 1, _r: 'Fai quadrato attorno alla squadra.' }); }, ''],
@@ -265,7 +265,7 @@ const CPOST = {
     ['Mi prendo le responsabilità', { tmor: 2, rep: 1, bd: 3, r: 'Risposta da allenatore vero: la società apprezza.' }],
     ['Me la prendo con l\'arbitro', { tmor: 3, ref: 1, r: '' }]] }
 };
-function cPostMake(lr) {
+function cPostMake(lr, cupName) {
   const co = C_(), r = lr.gf > lr.ga ? 'v' : lr.gf === lr.ga ? 'n' : 'p', mg = Math.abs(lr.gf - lr.ga);
   const prev = S.myRes.filter(x => x.coach && x.season === S.season).slice(-4, -1), lostRun = prev.filter(x => x.gf < x.ga).length, winless = prev.length && prev.every(x => x.gf <= x.ga);
   const oc = S.clubs.find(c => c.name === lr.opp), mine = club(co.job.clubId), stronger = oc && oc.str > mine.str + 3;
@@ -273,7 +273,7 @@ function cPostMake(lr) {
   if (co.lastPost === tp && r === 'v' && tp !== 'svolta') tp = tp === 'corta' ? 'larga' : 'corta';   // non sempre la stessa domanda
   co.lastPost = tp;
   const T = CPOST[tp], sc = lr.gf + '-' + lr.ga, fill = x => x.replace(/\{s\}/g, sc).replace(/\{o\}/g, lr.opp);
-  return { r, tp, opp: lr.opp, gio: pick(GIORN), q: fill(pick(T.q)), a: T.a.map(([l, fx]) => [fill(l), fx]) };
+  return { r, tp, opp: lr.opp + (cupName ? ' · ' + cupName.split(' · ')[0] : ''), gio: pick(GIORN), q: (cupName ? cupName.split(' · ')[0] + '. ' : '') + fill(pick(T.q)), a: T.a.map(([l, fx]) => [fill(l), fx]) };
 }
 function cPostFx(d, i) {
   const o = (d.a || CPOST.sconf.a)[i]; if (!o) return '';
@@ -315,6 +315,15 @@ function lifeCoachWeek() {
   if (S.msgs.some(m => m.type === 'event' && m.state === 'open' && /^c_/.test(m.ev || ''))) return;
   const ev = k => EVENTS.find(e => e.k === k), comp = jobComp();
   const lr = S.myRes[S.myRes.length - 1];
+  // coppe: la partita di questa settimana (vigilia prima, conferenza dopo: l'ordine lo tiene la settimana a tappe)
+  const cupLM = (S.weekMatches || []).find(x => x.week === S.week && x.season === S.season && x.compId == null && x.comp !== 'Amichevole' && (x.h === j.clubId || x.a === j.clubId));
+  if (cupLM && !(lr && lr.week === S.week && lr.coach)) {
+    const me = cupLM.h === j.clubId ? 0 : 1, oppId = me === 0 ? cupLM.a : cupLM.h, on = lmClub(oppId);
+    const gf = me === 0 ? cupLM.M.gh : cupLM.M.ga, ga = me === 0 ? cupLM.M.ga : cupLM.M.gh;
+    if (R() < 0.3) spawnEvent(ev('c_pre'), { opp: on.name + ' (' + cupLM.comp.split(' · ')[0] + ')', big: on.str > club(j.clubId).str + 3 });
+    if (R() < 0.4) { spawnEvent(ev('c_post'), cPostMake({ gf, ga, opp: on.name, week: S.week, coach: true }, cupLM.comp)); return; }
+    return;
+  }
   if (lr && lr.week === S.week && lr.coach && R() < 0.3) { spawnEvent(ev('c_post'), cPostMake(lr)); return; }
   if (comp && comp.weeks.includes(S.week + 1) && R() < 0.18) {
     const r = comp.rounds[comp.weeks.indexOf(S.week + 1)], m = r && r.find(x => x.includes(j.clubId));

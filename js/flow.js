@@ -76,7 +76,7 @@ const RIT = {
 const ritLab = k => RIT[k].n;
 // le scelte cambiano con la categoria: sono nei dati del messaggio, così restano anche dopo un ricaricamento
 EVENTS.push({ k: 'c_rit', from: (c, d) => 'Segreteria — ' + d.club, when: () => false, t: 'La preparazione estiva: dove andiamo in ritiro?',
-  b: (c, d) => `Mister, la società deve prenotare il ritiro della prossima stagione. ${d.lv === 'pro' ? 'Possiamo stare fuori anche qualche settimana.' : 'Siamo dilettanti: i ragazzi lavorano, meglio non stare via troppo.'} Più si lavora insieme, più la squadra arriva in forma e unita.`, def: 0,
+  b: (c, d) => `Mister, la società deve prenotare il ritiro della prossima stagione. ${d.lv === 'pro' ? 'Possiamo stare fuori anche qualche settimana.' : 'Siamo dilettanti: i ragazzi lavorano, meglio non stare via troppo.'} Più si lavora insieme, più la squadra arriva in forma e unita. Le amichevoli estive le organizzi nella pagina Calendario.`, def: 0,
   o: [0, 1, 2].map(i => [(c, d) => ritLab(d.keys[i]), (c, m) => preRit(m.data.keys[i]), '']) });
 EVENTS.push({ k: 'c_gio', from: (c, d) => 'Segreteria — ' + d.club, when: () => false, t: 'Quanti giorni di allenamento a settimana?',
   b: (c, d) => `Per la prossima stagione dobbiamo fissare i giorni di allenamento (campi, staff, ${d.lv === 'pro' ? 'preparatori' : 'orari di lavoro dei ragazzi'}). Più sedute fanno crescere di più ma stancano e aumentano gli infortuni. Le singole sedute le personalizzi poi in Allenamento.`, def: 1,
@@ -112,7 +112,8 @@ function lmArchive(LM) {
   S.arch = (S.arch || []).filter(a => a.s >= S.season - 1);
   const key = LM.season + ':' + LM.week + ':' + LM.h + ':' + LM.a + ':' + LM.comp;
   const sc = LM.M.ev.filter(e => e.t === 'gol').map(e => [e.s, lmPName(LM, e.s, e.p, e.k) || '?', lmMinLab(LM.M, e.k)]);
-  const rec = { key, s: LM.season, w: LM.week, comp: LM.comp, cup: LM.compId == null, h: LM.h, a: LM.a, gh: LM.M.gh, ga: LM.M.ga, sc };
+  const xi = s => LM.T[s].map(q => { const o = slotAt(q, 0); return [o.me ? (S.player ? S.player.cognome : 'Tu') : o.n, q.r, q.num]; });
+  const rec = { key, s: LM.season, w: LM.week, comp: LM.comp, cup: LM.compId == null, h: LM.h, a: LM.a, gh: LM.M.gh, ga: LM.M.ga, sc, xh: xi(0), xa: xi(1) };
   const i = S.arch.findIndex(a => a.key === key); if (i >= 0) S.arch[i] = rec; else S.arch.push(rec);
 }
 
@@ -131,6 +132,8 @@ function calRows() {
     out.push({ w, day: 6, comp: comp.name, h: m.home ? cid : m.opp, a: m.home ? m.opp : cid, played: w < S.week || (w === S.week && (!flowCur() || flowCur().done)), arc: a, gh: a ? a.gh : null, ga: a ? a.ga : null });
   });
   arch.filter(a => a.cup).forEach(a => out.push({ w: a.w, day: 2, comp: a.comp, h: a.h, a: a.a, played: a.w < S.week || !flowCur() || flowCur().done, arc: a, gh: a.gh, ga: a.ga }));
+  // amichevoli organizzate e non ancora giocate
+  if (typeof amList === 'function') amList().filter(a => a.cid === cid && !a.done && a.s === S.season).forEach(a => out.push({ w: a.w, day: 3, comp: 'Amichevole', h: a.home ? cid : a.opp, a: a.home ? a.opp : cid, played: false }));
   // turni di coppa ancora da giocare (se sei ancora dentro)
   if (typeof cupOf === 'function') cupOf(cid).forEach(cp => {
     if (cp.winner != null) return;
@@ -150,8 +153,8 @@ function calView() {
   const scorers = r => !r.played || !r.arc ? '' : r.arc.sc.map(([s, n, m]) => `<span class="${(s === 0 ? r.h : r.a) === cid ? '' : 'mute'}">${esc(n)} ${esc(m)}</span>`).join(', ');
   const nm = id => id == null ? '' : `${crest(lmClub(id))} ${esc(lmClub(id).name)}`;
   const body = rows.map(r => `<tr class="${r.w === S.week ? 'me' : ''}"><td class="mute" style="white-space:nowrap">${dt(r)}</td><td>${esc(r.comp)}</td><td>${r.tbd ? '' : nm(r.h) + ' – ' + nm(r.a)}</td><td class="n">${res(r)}</td><td style="font-size:.85rem">${scorers(r)}</td></tr>`).join('');
-  return `<div class="card"><h2>Calendario · ${esc(club(cid).name)} · ${seasonLabel(S.season)}</h2>
-    <p class="mute" style="margin-top:0">Le partite vere della stagione: campionato (la domenica) e coppe (a metà settimana). I turni di coppa si conoscono dopo il sorteggio.</p>
+  return `${typeof amHTML === 'function' ? amHTML() : ''}<div class="card"><h2>Calendario · ${esc(club(cid).name)} · ${seasonLabel(S.season)}</h2>
+    <p class="mute" style="margin-top:0">Le partite vere della stagione: campionato (la domenica), coppe (a metà settimana) e amichevoli. Le amichevoli le organizzi qui sopra. I turni di coppa si conoscono dopo il sorteggio.</p>
     <table class="nosort"><tr><th>Data</th><th>Competizione</th><th>Partita</th><th class="n">Risultato</th><th>Marcatori</th></tr>${body || '<tr><td colspan="5" class="mute">Il calendario esce all\'inizio della stagione.</td></tr>'}</table></div>`;
 }
 // messaggio con il calendario appena pubblicato
@@ -160,4 +163,18 @@ function calPublish() {
   const rows = calRows().filter(r => !r.tbd).slice(0, 5), cid = cc.cid;
   addMsg('Lega — ' + cc.comp.name, 'È uscito il calendario della stagione', `Il calendario di ${cc.comp.name} è ufficiale. Le prime giornate:\n` +
     rows.map(r => { const d = weekDate(S.season, r.w); d.setDate(d.getDate() + r.day); return `• ${d.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' })}: ${lmClub(r.h).name} – ${lmClub(r.a).name}`; }).join('\n') + '\n\nTutte le partite, con risultati e marcatori, nella pagina Calendario.', { must: 1 });
+}
+
+/* ---------- l'ultima formazione di una squadra (scheda della società) ---------- */
+function clubLastXI(cid) {
+  const a = (S.arch || []).filter(x => (x.h === cid || x.a === cid) && x.xh).sort((p, q) => (q.s * 60 + q.w) - (p.s * 60 + p.w))[0];
+  let list, tit;
+  if (a) { list = a.h === cid ? a.xh : a.xa; const o = lmClub(a.h === cid ? a.a : a.h); tit = `Ultima formazione · ${esc(a.comp)} contro ${esc(o.name)} (${a.gh}-${a.ga})`; }
+  else {
+    const c = club(cid); if (!c) return '';
+    const f = lmOppList(cid, { n: 11, mod: c.mod || '4-4-2', gk: true });
+    list = f.list.map((x, i) => [x.n, x.r, i + 1]); tit = `Formazione tipo · ${esc(c.mod || '4-4-2')}`;
+  }
+  const by = r => list.filter(x => x[1] === r).map(x => esc(x[0])).join(', ');
+  return `<h3 style="margin-top:14px">${tit}</h3><div class="kv" style="font-size:.9rem">${['P', 'D', 'C', 'A'].map(r => `<span class="mute">${ROLES[r].name}</span><span>${by(r) || '—'}</span>`).join('')}</div>`;
 }

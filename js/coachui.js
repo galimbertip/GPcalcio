@@ -262,6 +262,7 @@ CVIEWS.tattica = () => tacticView();
 CBIND.tattica = () => tacBind();
 CVIEWS.oss = () => scoutsView();
 CVIEWS.cal = () => calView();
+CBIND.cal = () => { if (typeof amBind === 'function') amBind(); };
 CBIND.oss = () => scoutsBind();
 CVIEWS.cmerc = () => cmView();
 CBIND.cmerc = () => bindCm();
