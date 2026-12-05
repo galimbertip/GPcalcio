@@ -595,11 +595,19 @@ Regole della stagione 2026/27 (FIGC, Lega B, Lega Pro, LND, UEFA). Il nostro mon
 - **DS senza incarico:** aprendo in Posta una vecchia trattativa dopo aver perso il posto, la pagina andava in errore (mancava il budget). Ora la trattativa risulta chiusa.
 - **Età del DS:** in una simulazione di quattro stagioni dalla Panoramica (67 → 71 anni) l'età avanza di un anno per stagione; non riprodotto.
 
+## V.0.21.0 — la partita 2D rifatta (fatto)
+Il racconto della partita (azioni, passaggi, tiri, gol, risultati) è lo stesso: cambia come si vede.
+- **Movimento fluido:** ogni giocatore corre verso il suo posto con una velocità massima, niente più scatti quando cambia il possesso. La squadra passa gradualmente dalla forma d'attacco a quella difensiva e scivola verso il lato della palla; chi riceve va incontro al pallone, l'avversario più vicino pressa; il portiere segue la palla.
+- **Niente salti tra un'azione e l'altra** nella velocità «Azioni salienti»: nei momenti senza occasioni la partita va avanti veloce (con la scritta ⏩), poi rallenta quando arriva l'azione.
+- **Il pallone** parte veloce e rallenta; i lanci lunghi, i cross e i tiri si alzano, con l'ombra a terra e la scia sui tiri; dopo un gol resta in rete e poi torna a centrocampo.
+- **Grafica:** erba tagliata a strisce con luce, tutte le linee (lunette, dischetti, bandierine), porte con la rete; maglie con il disegno vero della divisa (strisce, bande, metà, diagonale, fascia, maniche) e il numero leggibile; chi ha la palla ha il nome sopra; disegno nitido sugli schermi ad alta densità.
+- **Tabellone** con i colori delle due squadre, il risultato e il tempo; scritte per gol (con il marcatore e il colore della squadra), parate, pali, cartellini (con il nome) e calci d'angolo.
+
 ## Roadmap
 - **Dalle prove da DS (5/12), in ordine di lavoro:**
   - ~~V.0.20.1 — il DS in stagione~~ (fatto): riunioni con l'allenatore (indicazioni, confronto, «fallo giocare in Coppa Italia per valutarlo»), rosa del DS con tutti i dati (stanchezza, stress, ultime 5 pagelle, media voto, statistiche, attributi), settore giovanile visibile, osservatori in giro per il mondo in qualsiasi momento, tabella del mercato per stagione (acquisti e cessioni) e storico del club; svincolati e acquisti meno facili (oggi si pescano troppi fenomeni); prima e seconda squadra: la prima pesca dalla seconda e le manda giocatori in prestito, un solo presidente per tutte e due; controllo del passare degli anni da DS (tra 67 e 68 anni sembrano passate 7-8 stagioni).
   - ~~V.0.20.2 — giocatori più ricchi~~ (fatto): stile di gioco oltre alla posizione (difensore che marca o che imposta, regista, incursore, punta di peso…) in Cerca giocatori e in Tattica; prima e seconda nazionalità; iniziale del nome per gli omonimi in formazione e tabellino; capitano e vice nelle formazioni; storico di carriera più corposo per tutti; notizie quando ritrovi un ex compagno, allenatore o dirigente con cui hai passato tanto tempo.
-  - **V.0.21 — partita 2D rifatta:** movimento fluido e grafica più bella.
+  - ~~V.0.21 — partita 2D rifatta~~ (fatto).
   - **V.0.22 — più squadre:** avvicinarsi al numero reale di squadre per categoria.
 - **Vivaio vero:** il vivaio dell'allenatore collegato alle giovanili del club (Primavera, Under 17…) che si giocano nella carriera da calciatore.
 - **V.0.19.3 — mondo:** anagrafe di arbitri (con l'arbitro nel prepartita), guardalinee e giornalisti; classifiche secondarie (marcatori, assist, Pallone d'Oro…); nazionali di tutti i paesi con le loro competizioni (qualificazioni, Mondiali, Europei, Coppa America, Coppa d'Africa, Nations League…) e le pause dei campionati nelle date FIFA e durante i tornei, dove e quando ci sono.

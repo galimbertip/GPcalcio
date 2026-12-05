@@ -374,8 +374,8 @@ function bindMatch() {
         let sp = +LMV.speed;
         if (LMV.speed === 'hl') {                              // azioni salienti: velocità quasi reale, salto netto tra un'azione e l'altra
           const nx = LMV.kf.find(f => f.t > LMV.t && KEY.includes(f.f) && f.f !== 'ko'), gap = nx ? nx.t - LMV.t : 1e9;
-          if (gap > 22) { const HT = END / 2; LMV.t = nx ? (LMV.t < HT && nx.t - 16 > HT ? HT : nx.t - 16) : END; LMV.hold = nx ? 0.7 : 0; LMV.jump = 1.2; sp = 0; }
-          else sp = gap < 8 ? 1.6 : 4;
+          // V.0.21.0: niente più salti tra un'azione e l'altra, si accelera (le squadre si vedono correre)
+          sp = gap > 60 ? 24 : gap > 22 ? 14 : gap < 8 ? 1.6 : 4; LMV.ff = sp >= 14 ? 0.4 : Math.max(0, (LMV.ff || 0) - dt);
         }
         LMV.t = Math.min(END, LMV.t + dt * sp);
         const hit = LMV.kf.find(f => f.t > t0 && f.t <= LMV.t && ['tiro', 'gol'].includes(f.f));
@@ -391,7 +391,8 @@ function bindMatch() {
     }
     lmDraw(ctx, LM, LMV.t);
     lmClock(ctx, LM, LMV.t, END);
-    if (LMV.jump > 0) { LMV.jump -= dt; ctx.save(); ctx.globalAlpha = Math.min(1, LMV.jump * 1.5); ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, cv.width, 34); ctx.fillStyle = '#fff'; ctx.font = 'bold 16px system-ui'; ctx.textAlign = 'center'; ctx.fillText('⏩ ' + (Math.floor(LMV.t / 60) + 1) + "' — nuova azione", cv.width / 2, 23); ctx.restore(); }
+    if (LMV.ff > 0 && LMV.play && LMV.t < END) { ctx.save(); ctx.globalAlpha = Math.min(1, LMV.ff * 3); lmTag(ctx, '⏩ avanti veloce fino alla prossima azione', 525, 58); ctx.restore(); }
+    if (LMV.jump > 0) { LMV.jump -= dt; ctx.save(); ctx.globalAlpha = Math.min(1, LMV.jump * 1.5); ctx.fillStyle = 'rgba(10,12,18,.55)'; ctx.fillRect(0, 42, 1050, 30); ctx.fillStyle = '#fff'; ctx.font = 'bold 16px system-ui'; ctx.textAlign = 'center'; ctx.fillText('⏩ ' + (Math.floor(LMV.t / 60) + 1) + "' — nuova azione", 525, 58); ctx.restore(); }
     const k = Math.min(LM.M.len - 1, Math.floor(LMV.t / 60));
     if (k !== LMV.lastK || LMV.t >= END) {
       const was = LMV.lastK; LMV.lastK = k; lmPanel(LM, LMV.t >= END ? LM.M.len : k, LMV.t >= END);
