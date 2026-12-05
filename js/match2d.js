@@ -57,9 +57,11 @@ function lmTeam(list) {
   const nums = typeof shirtNumbers === 'function' ? shirtNumbers(list.map(x => ({ id: x.id, r: x.r, me: x.me }))) : {};
   return list.map((x, i) => {
     // dalle coordinate della tattica (0-100 su tutto il campo) a quelle del blocco squadra
-    if (x.ax != null) { const cx = v => x.r === 'P' ? 4 : 4 + (v - 4) * 0.62, cy = v => v / 100 * 68;
-      return { id: x.id, n: x.n, r: x.r, me: !!x.me, num: x.num || nums[x.id] || i + 1, bx: cx(x.ax), by: cy(x.ay), ax: cx(x.ax), ay: cy(x.ay), dx: cx(x.dx) - 3, dy: cy(x.dy), hist: [] }; }
-    const b = lmBase(x); return { id: x.id, n: x.n, r: x.r, me: !!x.me, num: nums[x.id] || i + 1, bx: b.x, by: b.y, hist: [] }; });
+    // ax/dx: profondità 0-100 nella propria metà di riferimento (0 = la tua porta), ay/dy: larghezza in metri
+    if (x.ax != null) { const cy = v => v / 100 * 68;
+      return { id: x.id, n: x.n, r: x.r, me: !!x.me, num: x.num || nums[x.id] || i + 1, ax: x.ax, ay: cy(x.ay), dx: x.dx, dy: cy(x.dy), hist: [] }; }
+    const b = lmBase(x), v = x.r === 'P' ? 4 : 15 + (b.x - 14) / 34 * 58;
+    return { id: x.id, n: x.n, r: x.r, me: !!x.me, num: nums[x.id] || i + 1, ax: v, ay: 34 + (b.y - 34) * 1.08, dx: v, dy: 34 + (b.y - 34) * 0.82, hist: [] }; });
 }
 // chi occupa quel posto al minuto k (dopo i cambi)
 function slotAt(q, k) { let o = q; (q.hist || []).forEach(h => { if (h.k <= k) o = h; }); return o; }
@@ -200,7 +202,7 @@ function lmBall(LM) {
   const M = LM.M, rng = lmRng(M.seed + 1), T = M.len * 60, H1 = (45 + M.st[0]) * 60;
   const kf = [], push = (t, x, y, s, h, f) => kf.push({ t, x, y, s, h, f });
   const evT = M.ev.filter(e => e.t !== 'fallo' || e.c).map(e => Object.assign({ at: e.k * 60 + 8 + Math.floor(rng() * 44) }, e));
-  const pos = (s, i, bx) => lmPos(LM, s, i, bx, 0);
+  const pos = (s, i, bx) => lmPos(LM, s, i, bx, 0, s);   // chi ha la palla gioca nella sua forma d'attacco
   let t = 0, s = 0, h = LM.T[0].length - 1, bx = 52.5, by = 34, ei = 0;
   push(0, 52.5, 34, 0, h);
   const passTo = (side, dt, i) => { const p = pos(side, i, bx); t += dt; h = i; bx = p.x; by = p.y; push(t, bx, by, side, h); };
@@ -241,17 +243,21 @@ function lmBall(LM) {
   function pickNear(side) { let b = 1, bd = 1e9; LM.T[side].forEach((q, i) => { if (q.r === 'P') return; const p = pos(side, i, bx), d = Math.hypot(p.x - bx, p.y - by); if (d < bd) { bd = d; b = i; } }); return b; }
 }
 function lmPos(LM, s, i, bx, t, poss) {
-  const q = LM.T[s][i]; let x = q.bx, y = q.by;
-  if (q.ax != null && poss != null) { if (poss === s) { x = q.ax; y = q.ay; } else { x = q.dx; y = q.dy; } }   // in possesso e non possesso
-  if (s === 1) { x = 105 - x; y = 68 - y; }
-  const gk = q.r === 'P', sh = (bx - 52.5) * (gk ? 0.08 : 0.42);
-  x += sh + (poss == null ? 0 : (poss === s ? 1 : -1) * (s === 0 ? 1 : -1) * (gk ? 0 : 5));
-  if (!gk) { x += Math.sin(t / 6 + i * 1.7 + s) * 1.3; y += Math.cos(t / 7.5 + i * 2.3 + s * 3) * 1.6; }
+  // tutto nel riferimento della squadra (0 = la sua porta, 105 = quella avversaria), poi si gira per la squadra di destra
+  const q = LM.T[s][i], own = s === 0 ? bx : 105 - bx, gk = q.r === 'P';
+  if (q.ax == null) { q.ax = q.dx = gk ? 4 : 15 + ((q.bx || 30) - 14) / 34 * 58; q.ay = 34 + ((q.by || 34) - 34) * 1.08; q.dy = 34 + ((q.by || 34) - 34) * 0.82; }   // partite salvate con la versione precedente
+  let d, y;
+  if (gk) { d = 4 + (own - 52.5) * 0.07; y = 34; }
+  else if (poss == null) { d = 6 + (q.ax + q.dx) / 2 * 0.72 + (own - 52.5) * 0.3; y = (q.ay + q.dy) / 2; }        // palla ferma: blocco a metà
+  else if (poss === s) { d = 18 + q.ax * 0.85 + (own - 50) * 0.4; y = 34 + (q.ay - 34) * 1.04; }               // con la palla: si sale e ci si allarga
+  else { d = 8 + q.dx * 0.6 + (own - 45) * 0.45; y = 34 + (q.dy - 34) * 0.86; }                                 // senza palla: corti, stretti e verso la palla
+  if (!gk) { d += Math.sin(t / 6 + i * 1.7 + s) * 1.3; y += Math.cos(t / 7.5 + i * 2.3 + s * 3) * 1.6; d = clamp(d, 8, 97); }
+  let x = d; if (s === 1) { x = 105 - x; y = 68 - y; }
   return { x: clamp(x, 1.5, 103.5), y: clamp(y, 1.5, 66.5) };
 }
 
 /* ---------- vista ---------- */
-const LMV = { play: true, speed: 'hl', t: 0, last: 0, raf: 0, kf: null, kfKey: '', seenKey: '' };
+const LMV = { play: true, speed: 'hl', hold: 0, jump: 0, t: 0, last: 0, raf: 0, kf: null, kfKey: '', seenKey: '' };
 function lmWatch() { return !S.opts || S.opts.watch !== false; }   // di default si guarda dal vivo
 function lmStats(LM, k) {
   const ev = LM.M.ev.filter(e => e.k <= k), st = [0, 1].map(() => ({ tiri: 0, porta: 0, ang: 0, falli: 0, y: 0, r: 0, g: 0 }));
@@ -286,24 +292,29 @@ function matchView() {
     <div class="mute" style="text-align:center;font-size:.85rem">${esc(LM.comp)} · <span id="lmMin">0'</span></div>
     <canvas id="lmCv" width="1050" height="680" style="width:100%;border-radius:8px;margin-top:8px;background:#2e7d32"></canvas>
     <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">
-      <button class="pri" id="lmPlay">${LMV.play ? '⏸ Pausa' : '▶ Gioca'}</button>
-      <select id="lmSpd" style="width:auto">${[['hl', 'Azioni salienti'], ['60', 'Normale (1 minuto al secondo)'], ['180', 'Veloce'], ['600', 'Velocissima']].map(([k, n]) => `<option value="${k}" ${LMV.speed === k ? 'selected' : ''}>${n}</option>`).join('')}</select>
-      <button id="lmRestart">⏮ Dall'inizio</button><button id="lmEnd">⏭ Risultato finale</button>
+      <button class="pri" id="lmPlay" title="In pausa puoi fare cambi e dare indicazioni">${LMV.play ? '⏸ Pausa' : '▶ Gioca'}</button>
+      <select id="lmSpd" style="width:auto">${[['hl', 'Azioni salienti'], ['3', 'Lenta (quasi reale)'], ['12', 'Normale'], ['60', 'Veloce (1 minuto al secondo)'], ['600', 'Velocissima']].map(([k, n]) => `<option value="${k}" ${LMV.speed === k ? 'selected' : ''}>${n}</option>`).join('')}</select>
+      <button id="lmRestart">⏮ Dall'inizio</button><button id="lmEnd">⏭ Risultato finale</button><button id="lmExit">✖ Esci dalla partita</button>
       <label style="display:flex;align-items:center;gap:6px;width:auto;margin:0"><input type="checkbox" id="lmAuto" style="width:auto" ${lmWatch() ? 'checked' : ''}> guarda dal vivo dopo «Continua»</label>
     </div>
    </div>
    <div class="card"><h3>Cronaca</h3><div id="lmFeed" class="lm-feed"></div>
      <h3 style="margin-top:12px">Statistiche</h3><div id="lmStats"></div>
      ${LM.rec && LM.rec.played && LM.mode !== 'coach' ? `<h3 style="margin-top:12px">Tu</h3><div id="lmMe"></div>` : LM.rec && LM.mode !== 'coach' && LM.mode !== 'exec' ? `<p class="mute">Non hai giocato: ${esc(LM.rec.why || '')}.</p>` : ''}
+     ${ctrl && LMV.ht && Math.abs(LMV.t - LM.M.len * 30) < 1 ? `<div class="card hl" style="margin-top:12px"><h3>Intervallo</h3><p class="mute" style="margin-top:0">Partita ferma: fai i cambi, cambia indicazioni${LM.talk ? '' : ' e parla alla squadra'}, poi riprendi.</p>
+       ${LM.talk ? `<p>Discorso fatto: ${{ calma: 'calma e concentrazione', car: 'incoraggiamento', urla: 'sfuriata' }[LM.talk]}.</p>` : `<div class="row" style="gap:6px;flex-wrap:wrap"><button data-talk="calma">Calma, teniamo il risultato</button><button data-talk="car">Incoraggia: ci crediamo</button><button data-talk="urla">Sfuriata nello spogliatoio</button></div>`}
+       <button class="pri" id="lmResume" style="margin-top:8px">▶ Inizia il secondo tempo</button></div>` : ''}
      ${ctrl ? `<h3 style="margin-top:12px">Dalla panchina</h3>
        <div class="kv"><span>Mentalità</span><span><select id="lmMent" style="width:auto">${[['dif', 'Difensiva'], ['eq', 'Equilibrata'], ['off', 'Offensiva'], ['all', 'Tutti in attacco']].map(([k, n]) => `<option value="${k}" ${LM.ment === k ? 'selected' : ''}>${n}</option>`).join('')}</select></span>
+       <span>Pressing</span><span><select id="lmPress" style="width:auto">${[['alto', 'Alto'], ['med', 'Medio'], ['basso', 'Basso, aspettiamoli']].map(([k, n]) => `<option value="${k}" ${(LM.press || 'med') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></span>
+       <span>Ritmo</span><span><select id="lmRitmo" style="width:auto">${[['lento', 'Lento, gestiamo palla'], ['norm', 'Normale'], ['veloce', 'Alto, verticalizziamo']].map(([k, n]) => `<option value="${k}" ${(LM.ritmo || 'norm') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></span>
        <span>Cambio</span><span><select id="lmOut" style="width:auto">${LM.T[LM.mySide].map((q, i) => { const o = slotAt(q, 999); return `<option value="${i}">esce ${esc(o.n)} (${q.r})</option>`; }).join('')}</select>
        <select id="lmIn" style="width:auto">${bench.map(x => `<option value="${x.id}">entra ${esc(x.cognome)} (${x.ruolo}, ${Math.round(x.ovr)})</option>`).join('')}</select> <button id="lmSub" ${bench.length && used < 5 ? '' : 'disabled'}>Cambia (${used}/5)</button></span></div>
        <p class="mute" style="font-size:.82rem;margin:6px 0 0">Le scelte valgono dal minuto in cui le fai: il resto della partita si rigioca${LM.cupRef ? ' (e può cambiare chi passa il turno)' : ''}.</p>`
        : LM.coach && LM.post ? '<p class="mute">Playoff e playout si giocano tutti insieme a fine stagione: qui li rivedi.</p>' : ''}
    </div></div>`;
 }
-function lmKey(LM) { return LM.season + ':' + LM.week + ':' + LM.M.seed + ':' + LM.M.ev.length + ':' + LM.subs.length + ':' + LM.ment + ':' + LM.comp; }
+function lmKey(LM) { return LM.season + ':' + LM.week + ':' + LM.M.seed + ':' + LM.M.ev.length + ':' + LM.subs.length + ':' + LM.ment + ':' + LM.press + ':' + LM.ritmo + ':' + LM.talk + ':' + LM.comp; }
 function bindMatch() {
   document.querySelectorAll('[data-lms]').forEach(b => b.onclick = () => { lmSelect(+b.dataset.lms); render(); });
   if ($('#lmAuto')) $('#lmAuto').onchange = e => { S.opts = S.opts || {}; S.opts.watch = e.target.checked; saveLocal(); };
@@ -311,12 +322,17 @@ function bindMatch() {
   const cv = $('#lmCv'); if (!cv) return;
   const key = lmKey(LM), sk = LM.season + ':' + LM.week + ':' + LM.comp + ':' + LM.h;
   if (LMV.kfKey !== key) { LM.M.poss = clamp(0.5 + (LM.M.lam[0] * LM.M.mod[0] - LM.M.lam[1] * LM.M.mod[1]) / 6, 0.32, 0.68); LMV.kf = lmBall(LM); LMV.kfKey = key; }
-  if (LMV.seenKey !== sk) { LMV.t = LM.seen || 0; LMV.seenKey = sk; }
-  $('#lmPlay').onclick = () => { LMV.play = !LMV.play; $('#lmPlay').textContent = LMV.play ? '⏸ Pausa' : '▶ Gioca'; };
+  if (LMV.seenKey !== sk) { LMV.t = LM.seen || 0; LMV.seenKey = sk; LMV.ht = 0; LMV.hold = 0; LMV.jump = 0; }
+  $('#lmPlay').onclick = () => { if (LMV.ht) { LMV.ht = 0; LMV.t += 0.5; } LMV.play = !LMV.play; $('#lmPlay').textContent = LMV.play ? '⏸ Pausa' : '▶ Gioca'; };
   $('#lmSpd').onchange = e => { LMV.speed = e.target.value; };
-  $('#lmRestart').onclick = () => { LMV.t = 0; LMV.play = true; $('#lmPlay').textContent = '⏸ Pausa'; };
+  $('#lmRestart').onclick = () => { LMV.ht = 0; LMV.t = 0; LMV.play = true; $('#lmPlay').textContent = '⏸ Pausa'; };
+  $('#lmExit').onclick = () => lmExit();
   $('#lmEnd').onclick = () => { LMV.t = LM.M.len * 60; LM.seen = LMV.t; };
   if ($('#lmMent')) $('#lmMent').onchange = e => { lmCoachChange(LM, { ment: e.target.value }); render(); };
+  if ($('#lmPress')) $('#lmPress').onchange = e => { lmCoachChange(LM, { press: e.target.value }); render(); };
+  if ($('#lmRitmo')) $('#lmRitmo').onchange = e => { lmCoachChange(LM, { ritmo: e.target.value }); render(); };
+  document.querySelectorAll('[data-talk]').forEach(b => b.onclick = () => { lmCoachChange(LM, { talk: b.dataset.talk }); toast({ calma: 'La squadra rientra concentrata.', car: 'La squadra rientra carica.', urla: LM.talkB[0] > 1 ? 'La sfuriata ha svegliato tutti.' : 'La sfuriata ha innervosito la squadra.' }[b.dataset.talk]); render(); });
+  if ($('#lmResume')) $('#lmResume').onclick = () => { LMV.ht = 0; LMV.play = true; LMV.t += 0.5; render(); };
   if ($('#lmSub')) $('#lmSub').onclick = () => { lmCoachChange(LM, { out: +$('#lmOut').value, inId: $('#lmIn').value }); render(); };
   cancelAnimationFrame(LMV.raf); LMV.last = performance.now(); LMV.lastK = -1;
   const ctx = cv.getContext('2d');
@@ -325,12 +341,30 @@ function bindMatch() {
     const dt = Math.min(0.1, (now - LMV.last) / 1000); LMV.last = now;
     const END = LM.M.len * 60;
     if (LMV.play && LMV.t < END) {
-      let sp = +LMV.speed;
-      if (LMV.speed === 'hl') { const nx = LMV.kf.find(f => f.t > LMV.t && ['tiro', 'ang', 'fallo', 'gol', 'ko'].includes(f.f)); sp = nx && nx.t - LMV.t < 14 ? 6 : nx && nx.t - LMV.t < 40 ? 30 : 400; if (nx && nx.f === 'ko' && nx.t - LMV.t < 25) sp = 400; }
-      LMV.t = Math.min(END, LMV.t + dt * sp);
+      const KEY = ['tiro', 'ang', 'fallo', 'gol', 'ko'], t0 = LMV.t;
+      if (LMV.hold > 0) LMV.hold -= dt;                       // pausa dopo un tiro o un gol, o dopo un salto
+      else {
+        let sp = +LMV.speed;
+        if (LMV.speed === 'hl') {                              // azioni salienti: velocità quasi reale, salto netto tra un'azione e l'altra
+          const nx = LMV.kf.find(f => f.t > LMV.t && KEY.includes(f.f) && f.f !== 'ko'), gap = nx ? nx.t - LMV.t : 1e9;
+          if (gap > 22) { const HT = END / 2; LMV.t = nx ? (LMV.t < HT && nx.t - 16 > HT ? HT : nx.t - 16) : END; LMV.hold = nx ? 0.7 : 0; LMV.jump = 1.2; sp = 0; }
+          else sp = gap < 8 ? 1.6 : 4;
+        }
+        LMV.t = Math.min(END, LMV.t + dt * sp);
+        const hit = LMV.kf.find(f => f.t > t0 && f.t <= LMV.t && ['tiro', 'gol'].includes(f.f));
+        if (hit && LMV.speed !== '600' && LMV.speed !== '180') LMV.hold = hit.f === 'gol' ? 2.2 : 0.9;
+        const HT = END / 2;
+        if (t0 < HT && LMV.t >= HT && LMV.speed !== '600') {     // intervallo: chi è in panchina si ferma, gli altri vedono il cartello
+          LMV.t = HT; LMV.ht = 1; LMV.jump = 0;
+          if (lmCanChange(LM)) { LMV.play = false; LM.seen = Math.max(LM.seen || 0, HT); requestAnimationFrame(() => render()); return; }
+          LMV.hold = 2.5;
+        }
+      }
       if (LMV.t > (LM.seen || 0)) LM.seen = LMV.t;
     }
     lmDraw(ctx, LM, LMV.t);
+    lmClock(ctx, LM, LMV.t, END);
+    if (LMV.jump > 0) { LMV.jump -= dt; ctx.save(); ctx.globalAlpha = Math.min(1, LMV.jump * 1.5); ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, cv.width, 34); ctx.fillStyle = '#fff'; ctx.font = 'bold 16px system-ui'; ctx.textAlign = 'center'; ctx.fillText('⏩ ' + (Math.floor(LMV.t / 60) + 1) + "' — nuova azione", cv.width / 2, 23); ctx.restore(); }
     const k = Math.min(LM.M.len - 1, Math.floor(LMV.t / 60));
     if (k !== LMV.lastK || LMV.t >= END) {
       const was = LMV.lastK; LMV.lastK = k; lmPanel(LM, LMV.t >= END ? LM.M.len : k, LMV.t >= END);
@@ -339,6 +373,17 @@ function bindMatch() {
     LMV.raf = requestAnimationFrame(step);
   };
   LMV.raf = requestAnimationFrame(step);
+}
+function lmClock(ctx, LM, t, END) {
+  const k = Math.min(LM.M.len - 1, Math.floor(t / 60)), st = lmStats(LM, t >= END ? LM.M.len : k), sc = 90 / LM.M.len;   // il tempo mostrato è sempre su 90'
+  const tt = t * sc, mm = Math.floor(tt / 60), ss = Math.floor(tt % 60), half = Math.abs(t - END / 2) < 0.5 && LMV.ht;
+  const lab = t >= END ? 'FINALE' : half ? 'INTERVALLO' : String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0');
+  ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.7)'; ctx.fillRect(14, 14, 250, 44);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 26px system-ui'; ctx.textAlign = 'left';
+  ctx.fillText(lab, 26, 46); ctx.textAlign = 'right'; ctx.fillText(st[0].g + ' - ' + st[1].g, 252, 46);
+  if (half || t >= END) { ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(0, 300, 1050, 80); ctx.fillStyle = '#fff'; ctx.font = 'bold 34px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText(t >= END ? 'Fine partita · ' + st[0].g + ' - ' + st[1].g : 'Intervallo · ' + st[0].g + ' - ' + st[1].g, 525, 352); }
+  ctx.restore();
 }
 function lmPanel(LM, k, end) {
   const st = lmStats(LM, k);
@@ -412,9 +457,12 @@ function lmCoachChange(LM, o) {
   const k = Math.min(LM.M.len - 1, Math.floor((LMV.t || LM.seen || 0) / 60) + 1);
   const old = [LM.M.gh, LM.M.ga], mySide = LM.mySide;
   lmCoachGoals(LM, -1, k);
-  if (o.ment) {
-    LM.ment = o.ment; const m = { dif: [0.75, 0.8], eq: [1, 1], off: [1.25, 1.2], all: [1.55, 1.5] }[o.ment];
-    LM.M.mod[mySide] = m[0] * (LM.subB || 1); LM.M.mod[1 - mySide] = m[1];
+  if (o.ment || o.press || o.ritmo || o.talk) {
+    if (o.ment) LM.ment = o.ment; if (o.press) LM.press = o.press; if (o.ritmo) LM.ritmo = o.ritmo;
+    if (o.talk && !LM.talk) { LM.talk = o.talk; const r = lmRng(LM.M.seed + 77)(); LM.talkB = { calma: [1, 0.94], car: [1.06, 1], urla: r < 0.6 ? [1.12, 1.02] : [0.94, 1] }[o.talk]; }
+    const m = { dif: [0.75, 0.8], eq: [1, 1], off: [1.25, 1.2], all: [1.55, 1.5] }[LM.ment || 'eq'],
+      p = { alto: [1.08, 0.97], med: [1, 1], basso: [0.92, 0.9] }[LM.press || 'med'], r = { lento: [0.88, 0.88], norm: [1, 1], veloce: [1.1, 1.08] }[LM.ritmo || 'norm'], tb = LM.talkB || [1, 1];
+    LM.M.mod[mySide] = m[0] * p[0] * r[0] * tb[0] * (LM.subB || 1); LM.M.mod[1 - mySide] = m[1] * p[1] * r[1] * tb[1];
   }
   if (o.inId != null) {
     const t = S.coach.team, x = t.roster.find(z => String(z.id) === String(o.inId)), q = LM.T[mySide][o.out]; if (!x || !q) return;

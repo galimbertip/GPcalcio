@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — interfaccia della carriera da allenatore (V.0.3.0) */
 'use strict';
 
-const CMENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['lavoro', 'Lavoro'], ['societa', 'Richieste alla società'], ['patentini', 'Patentini'], ['squadra', 'Squadra'], ['tattica', 'Tattica'], ['cmerc', 'Mercato'], ['spog', 'Spogliatoio'],
+const CMENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['lavoro', 'Lavoro'], ['societa', 'Richieste alla società'], ['patentini', 'Patentini'], ['squadra', 'Squadra'], ['tattica', 'Tattica'], ['cmerc', 'Mercato'], ['oss', 'Osservatori'], ['spog', 'Spogliatoio'],
   ['allen', 'Allenamento'], ['partita', 'Partita'], ['comp', 'Competizione'], ['mondo', 'Campionati'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']];
 const CVIEWS = {}, CBIND = {};
 
@@ -260,6 +260,8 @@ CVIEWS.squadra = () => jobFormat().n === 11 && S.coach.job ? rosterView() : CVIE
 CBIND.squadra = () => { if (!(jobFormat().n === 11 && S.coach.job)) CBIND.squadraOld(); };
 CVIEWS.tattica = () => tacticView();
 CBIND.tattica = () => tacBind();
+CVIEWS.oss = () => scoutsView();
+CBIND.oss = () => scoutsBind();
 CVIEWS.cmerc = () => cmView();
 CBIND.cmerc = () => bindCm();
 CVIEWS.spog = () => coachSpogHTML();

@@ -183,7 +183,7 @@ table.fm tr.xr td.rl{color:var(--gold)}
 
 /* tattica */
 .tac-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)} @media(max-width:900px){.tac-grid{grid-template-columns:1fr}}
-.tpitch{position:relative;aspect-ratio:68/80;background:repeating-linear-gradient(0deg,#2f7f34 0 10%,#2a7530 10% 20%);border-radius:10px;overflow:hidden;touch-action:none}
+.tpitch{position:relative;aspect-ratio:68/80;width:min(100%,calc(66vh * 0.85));margin:0 auto;background:repeating-linear-gradient(0deg,#2f7f34 0 10%,#2a7530 10% 20%);border-radius:10px;overflow:hidden;touch-action:none}
 .tpitch .pl{position:absolute;border:2px solid rgba(255,255,255,.55)} .tpitch .half{left:0;right:0;top:50%;border-width:2px 0 0} .tpitch .circle{left:38%;width:24%;top:43%;height:14%;border-radius:50%}
 .tpitch .box{left:22%;width:56%;height:16%} .tpitch .b1{top:-2px} .tpitch .b2{bottom:-2px}
 .tdot{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;cursor:grab;user-select:none;z-index:2}

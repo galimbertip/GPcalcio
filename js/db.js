@@ -157,7 +157,7 @@ function dbSeasonEnd() {
   idx.forEach((list, cid) => {
     const xi = new Set(dbBestXI(list).map(x => x.id)), c = club(cid);
     list.slice().sort((a, b) => b.ovr - a.ovr).forEach((x, i) => {
-      const apps = xi.has(x.id) ? rint(22, 34) : i < 16 ? rint(6, 22) : rint(0, 7);
+      const apps = xi.has(x.id) || x.gm ? rint(22, 34) : i < 16 ? rint(6, 22) : rint(0, 7);   // minutaggio garantito: gioca
       const gf = { P: 0, D: 0.035, C: 0.1, A: 0.32 }[x.ruolo] * apps * clamp(x.ovr / Math.max(c.str, 1), 0.6, 1.5) * rnd(0.6, 1.4);
       x.h.push([S.season, cid, apps, Math.round(gf)]); if (x.h.length > 25) x.h.shift();
       x._apps = apps;
@@ -241,6 +241,12 @@ function dbMove(x, to, t) {
     if (from >= 0 && DB._idx.has(from)) { const l = DB._idx.get(from), i = l.indexOf(x); if (i >= 0) l.splice(i, 1); }
     if (to >= 0) { if (!DB._idx.has(to)) DB._idx.set(to, []); DB._idx.get(to).push(x); }
   }
+  // percentuale sulla rivendita e recompra per la tua società (DS)
+  const myD = typeof mkMine === 'function' && S.mode === 'exec' ? mkMine() : null;
+  if (myD != null && from >= 0 && from !== myD && to >= 0 && to !== myD && (t === 'acquisto') && x.so && x.so[0] === myD && typeof mkBudget === 'function') {
+    const q = Math.round(mkValue(x) * x.so[1] / 100); mkBudget().tr += q; addMsg('Direttore sportivo — ' + club(myD).name, 'Percentuale sulla rivendita: ' + x.nome + ' ' + x.cognome, `${x.nome} ${x.cognome} è passato da ${club(from).name} a ${club(to).name}: il ${x.so[1]}% è nostro, ${eur(q)} nel budget trasferimenti.`); delete x.so;
+  }
+  if (x.rb && to !== x.rb.o && t !== 'prestito' && t !== 'rientro') delete x.rb;      // ceduto ad altri: la recompra decade
   x.cl = to; x.ct = rint(1, 3); x.js = S.week > END_WEEK ? S.season + 1 : S.season;
   if (typeof presOnMove === 'function') presOnMove(x, from, to, t);   // la cassa della tua società (presidente)
   dbNews(x, from, to, t); dbTouch();
@@ -299,7 +305,7 @@ function dbMarketWeek() {
 function atEnc(at, keys) { return keys.map(k => String.fromCharCode(40 + Math.round((at[k] || 1) * 4))).join(''); }
 function atDec(s, keys, q) { const o = {}; keys.forEach((k, i) => o[k] = (s.charCodeAt(i) - 40) / (q || 4)); return o; }
 // dati di mercato (V.0.7.0): ingaggio trattato, prestito, clausola rescissoria, percentuale sulla rivendita, precontratto
-function dbExt(x) { const o = {}; let n = 0; for (const k of ['w', 'ln', 'cr', 'so', 'pre', 'naz']) if (x[k]) { o[k] = x[k]; n++; } return n ? o : 0; }
+function dbExt(x) { const o = {}; let n = 0; for (const k of ['w', 'ln', 'cr', 'so', 'pre', 'naz', 'gm', 'rb']) if (x[k]) { o[k] = x[k]; n++; } return n ? o : 0; }
 function dbEncode() {
   const pl = Object.values(DB.pl).map(x => [x.id, x.nome, x.cognome, x.ruolo, x.lato, Math.round(x.nato * 100), Math.round(x.pa * 10), atEnc(x.at, AK), x.cl, x.ct, x.js, x.h.flat(), (x.amico ? 1 : 0) | (x.mate ? 2 : 0), x.rit || 0, dbExt(x)]);
   const co = Object.values(DB.co).map(z => [z.id, z.name, z.style, z.mod, Math.round(z.nato * 100), CAK.map(([k]) => String.fromCharCode(40 + z.a[k] * 4)).join(''), z.cl, z.job, z.since, z.h.flat()]);

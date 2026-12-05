@@ -176,7 +176,7 @@ function updateClubStrength() {
   const e = E_(), c = club(e.job.clubId);
   c.str = Math.round((clubStrDB(c.id) + (e.cl.coach.q - 10) / 4) * 10) / 10;
 }
-function wageBill() { const e = E_(); return rosterOf(e.job.clubId).reduce((a, x) => a + plWage(x), 0) + e.cl.coach.sal; }
+function wageBill() { const e = E_(), cid = e.job.clubId; return rosterOf(cid).reduce((a, x) => a + plWage(x), 0) + Object.values(DB.pl).filter(x => x.ln && x.ln.o === cid && x.ln.ws != null).reduce((a, x) => a + plWage(x) * (1 - x.ln.ws / 100), 0) + e.cl.coach.sal; }
 function execBoard() {
   const e = E_(), j = e.job, comp = compOfClub(j.clubId);
   const list = comp.teams.slice().sort((a, b) => S.clubs[b].str - S.clubs[a].str), n = list.length, r = list.indexOf(j.clubId) + 1, tier = club(j.clubId).tier;

@@ -289,9 +289,21 @@ function nextLabel() {
   if (w === 52) return 'nuova stagione';
   return 'prossima settimana';
 }
+// cosa ferma il calendario: decisioni aperte, offerte all'ultima settimana, notizie importanti non lette
+function blockers() {
+  return S.msgs.filter(m => (m.state === 'open' && (m.type === 'career' || m.type === 'event' || (m.exp != null && m.exp <= S.week))) || (m.must && !m.read && m.season === S.season)).reverse();
+}
+// esci dalla partita in 2D senza far avanzare il calendario
+function lmExit() {
+  const LM = S.lastMatch; if (LM) { LMV.t = LM.M.len * 60; LM.seen = LMV.t; LMV.ht = 0; }
+  VIEW = 'home'; render();
+}
 function cont() {
-  const pending = openOffers().filter(m => m.type === 'career');
-  if (pending.length) { VIEW = 'posta'; SEL.msg = pending[0].id; render(); toast('Devi prima prendere una decisione'); return; }
+  const LM = S.lastMatch;
+  if (VIEW === 'partita' && LM && LM.week === S.week && LM.season === S.season && (LM.seen || 0) < LM.M.len * 60 - 1) { lmExit(); toast('Sei uscito dalla partita: risultato finale. Premi di nuovo Continua per andare avanti.'); return; }
+  const bl = blockers();
+  if (bl.length) { VIEW = 'posta'; SEL.msg = bl[0].id; render(); const d = bl.filter(m => m.state === 'open').length, r = bl.length - d;
+    toast(d ? `Prima devi decidere${d > 1 ? ' (' + d + ' decisioni)' : ''}${r ? ' e leggere ' + r + ' notizie' : ''}` : `Prima leggi ${r > 1 ? 'le ' + r + ' notizie importanti' : 'la notizia importante'}`); return; }
   const evBefore = S.msgs.filter(m => m.type === 'event' && m.state === 'open').map(m => m.id);
   const rec = advanceWeek();
   saveLocal();
@@ -424,7 +436,7 @@ VIEWS.gioc = () => {
      ${p.contract ? `<span>Contratto</span><span>${p.contract.years} ${p.contract.years > 1 ? 'stagioni' : 'stagione'} · ${eur(p.contract.salary)}/anno</span>` : ''}
    </div>${typeof posGridHTML === 'function' && S.player.ruolo !== 'P' ? posGridHTML({ pp: myPosMap() }) : ''}<p class="mute" style="font-size:.8rem">Cambiare ruolo è possibile, ma gli attributi restano quelli: un attaccante che fa il portiere parte da zero.</p>
    <button id="bRit" class="no" style="margin-top:8px">Ritirati dal calcio giocato…</button></div>
-   ${typeof pMarketCard === 'function' ? pMarketCard() : ''}
+   ${typeof pMarketCard === 'function' ? pMarketCardFull() : ''}
    <div class="card"><h3>Attributi</h3><div class="mute" style="font-size:.8rem;margin:-4px 0 8px">Le frecce indicano quanto sei cresciuto dall'inizio della stagione.</div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">
     ${order.map(g => `<div><div class="mute" style="font-size:.75rem;margin-bottom:4px">${g.toUpperCase()}</div>${groups[g].map(([k, n]) => {
       const v = p.attrs[k], t = v < 9.95 ? v.toFixed(1) : Math.round(v), d0 = S.attrStart ? v - S.attrStart[k] : 0;
@@ -440,6 +452,7 @@ function pReqHTML() {
   return `<h3 style="margin-top:12px">Richieste alla società</h3><table class="stack">${l.map(r => `<tr><td><b>${esc(r.n)}</b><br><span class="mute" style="font-size:.8rem">${esc(r.d)}</span></td><td class="n" style="white-space:nowrap">${r.st === 'pend' ? '<span class="gold">in attesa</span>' : r.st === 'wait' ? `<span class="mute">tra ${r.wait} sett.</span>` : `<button data-prq="${r.k}">Chiedi</button>`}</td></tr>`).join('')}</table>`;
 }
 // mercato del calciatore: procuratore, richieste alla società, sessioni
+function pMarketCardFull() { return pMarketCard() + (typeof scoutMeHTML === 'function' ? scoutMeHTML() : ''); }
 function pMarketCard() {
   const p = S.player; if (!['senior', 'free'].includes(p.status) && !(p.status === 'youth' && ageNow() >= 14)) return '';
   const a = agentOf(), c = myClub(), rk = p.status === 'senior' && dbOn() ? pRank() : null;

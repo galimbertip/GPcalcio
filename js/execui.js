@@ -147,9 +147,10 @@ XVIEWS.rosa = () => {
     ${ros.map(x => `<tr><td>${ROLES[x.ruolo].name}</td><td>${mkPlLink(x)}${st(x)}</td><td class="n">${plEta(x)}</td><td>${starStr(stars(x.ovr))}</td><td>${rangeStars(...mkEstPot(x))}</td>
       <td class="n">${eur(plWage(x))}</td><td class="n ${x.ct <= 1 && !x.ln ? 'bad-t' : ''}">${x.ln ? 'prestito' : x.ct + (x.ct > 1 ? ' stagioni' : ' stagione')}</td><td class="n">${eur(mkValue(x))}</td>
       <td>${x.ln ? '' : `<select data-sl="${x.id}" style="width:auto"><option value="">Non in vendita</option><option value="v" ${m.sale[x.id] === 'v' ? 'selected' : ''}>In vendita</option><option value="p" ${m.sale[x.id] === 'p' ? 'selected' : ''}>Da prestare</option></select>`}</td>
-      <td class="n" style="white-space:nowrap">${x.ln ? '' : `<button data-ren="${x.id}" ${mkOpenFor(x.id) ? 'disabled' : ''}>Rinnova</button> <button class="no" data-resc="${x.id}">Rescindi</button>`}</td></tr>`).join('')}</table>
+      <td class="n" style="white-space:nowrap">${x.ln ? '' : `<button data-prop="${x.id}" title="Cessione o prestito con le tue condizioni">Proponi</button> <button data-ren="${x.id}" ${mkOpenFor(x.id) ? 'disabled' : ''}>Rinnova</button> <button class="no" data-resc="${x.id}">Rescindi</button>`}</td></tr>`).join('')}</table>
     <p class="mute" style="font-size:.8rem">Chi è "in vendita" o "da prestare" riceve offerte durante la sessione di mercato; per i titolari bravi arrivano offerte anche se non sono sul mercato. I contratti in rosso scadono a fine stagione: se non rinnovi, il giocatore se ne va a parametro zero. La rescissione costa una parte degli ingaggi che restano (molto meno, nei dilettanti, nelle liste di svincolo di dicembre e di fine stagione).</p></div>
-   ${away.length ? `<div class="card"><h3>In prestito altrove</h3><table class="stack"><tr><th>Giocatore</th><th>Ruolo</th><th class="n">Età</th><th>Squadra</th><th>Formula</th></tr>${away.map(x => `<tr><td>${mkPlLink(x)}</td><td>${ROLES[x.ruolo].name}</td><td class="n">${plEta(x)}</td><td>${mkClLink(x.cl)}</td><td>${x.ln.ob ? 'obbligo di riscatto ' + eur(x.ln.dr) : x.ln.dr ? 'diritto di riscatto ' + eur(x.ln.dr) : 'prestito secco'}</td></tr>`).join('')}</table></div>` : ''}</div>`;
+   ${away.length ? `<div class="card"><h3>In prestito altrove</h3><table class="stack"><tr><th>Giocatore</th><th>Ruolo</th><th class="n">Età</th><th>Squadra</th><th>Formula</th><th>Gioca?</th><th class="n">Stipendio a loro</th></tr>${away.map(x => `<tr><td>${mkPlLink(x)}</td><td>${ROLES[x.ruolo].name}</td><td class="n">${plEta(x)}</td><td>${mkClLink(x.cl)}</td><td>${x.ln.ob ? 'obbligo di riscatto ' + eur(x.ln.dr) : x.ln.dr ? 'diritto di riscatto ' + eur(x.ln.dr) : 'prestito secco'}</td><td>${x.gm ? '<span class="ok-t">minutaggio garantito</span>' : dbBestXI(rosterOf(x.cl)).includes(x) ? 'titolare' : '<span class="bad-t">poco</span>'}</td><td class="n">${x.ln.ws != null ? x.ln.ws + '%' : '100%'}</td></tr>`).join('')}</table></div>` : ''}
+   ${typeof mkOutHTML === 'function' ? mkOutHTML() : ''}</div>`;
 };
 async function mkRenewUI(id) {
   const x = DB.pl[id]; if (!x) return;
@@ -166,6 +167,9 @@ XBIND.rosa = () => {
   document.querySelectorAll('[data-sl]').forEach(b => b.onchange = () => { const v = b.value; if (v) MK().sale[b.dataset.sl] = v; else delete MK().sale[b.dataset.sl]; saveLocal(); render(); });
   document.querySelectorAll('[data-ren]').forEach(b => b.onclick = () => mkRenewUI(+b.dataset.ren));
   document.querySelectorAll('[data-resc]').forEach(b => b.onclick = () => mkRescUI(+b.dataset.resc));
+  document.querySelectorAll('[data-prop]').forEach(b => b.onclick = () => mkPropose(+b.dataset.prop));
+  document.querySelectorAll('[data-mrb]').forEach(b => b.onclick = () => { toast(mkBuyBack(+b.dataset.mrb)); saveLocal(); render(); });
+  if ($('#mkAff')) $('#mkAff').onclick = () => { toast(mkAffiliate()); saveLocal(); render(); };
 };
 
 // ricerca

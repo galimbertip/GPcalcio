@@ -149,7 +149,8 @@ function tacStrength(t, xi) {
   const sl = tacSlots(t); let s = 0, n = 0;
   sl.forEach((q, i) => { const x = xi[i]; if (!x) return; s += x.ovr * fitMul(slotFit(x, q)); n++; });
   if (!xi[0] || posFit(xi[0], 'P') < 9) s *= 0.85;                    // senza un portiere vero!
-  return n ? s / 11 + (famOf(t) - 50) / 25 + spBonus(t, xi) : 0;
+  const prep = t.prep && t.prep.w === S.week ? t.prep.b : 0;   // relazione dell'osservatore sull'avversario
+  return n ? s / 11 + (famOf(t) - 50) / 25 + spBonus(t, xi) + prep : 0;
 }
 // calci piazzati: chi li batte conta (un po')
 function spBonus(t, xi) {

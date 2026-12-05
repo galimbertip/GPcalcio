@@ -363,6 +363,31 @@ Regole della stagione 2026/27 (FIGC, Lega B, Lega Pro, LND, UEFA). Il nostro mon
   - Rifiuti spiegati: se mancano i soldi o lo spazio negli ingaggi il DS ti dice chi potresti cedere o svincolare per farlo entrare; con 30 giocatori in rosa bisogna prima liberare un posto. Nuova indicazione «da svincolare» (con buonuscita).
 - **Amichevoli** (primo allenatore, DS, presidente): in precampionato e nelle settimane senza partite scegli avversario (squadre più forti, vicine, piccole, estere per i professionisti), settimana e campo. Le squadre molto più forti possono dire di no. Danno forma, intesa e confidenza con il sistema (all'allenatore), incasso o spese (al presidente), qualche infortunio; si rivedono nella pagina Partita.
 
+## V.0.15.0 — Osservatori, mercato in uscita, partita 2D rivista (fatto)
+- **Osservatori (allenatore)**: staff vero (nome, bravura, zona) nella pagina «Osservatori». Tre incarichi: un giocatore (dal Mercato), il prossimo avversario (relazione con il modulo, i punti forti e deboli e un piccolo vantaggio in quella partita), una ricerca per ruolo, età e zona (Nord, Centro, Sud, estero), con 3-5 segnalati in cima al Mercato. Gli osservatori bravi sono più precisi e veloci; nella loro zona lavorano meglio.
+- **Chi ti segue (calciatore)**: gli osservatori degli altri club vengono a vederti. L'interesse sale con i voti e i gol e cala se non ti vedono; quando è alto, a mercato aperto arriva l'offerta (passa dal procuratore se ce l'hai). La card in Giocatore è precisa con il procuratore; senza, ci sono solo voci.
+- **Mercato in uscita (allenatore e DS)**: «Proponi» su ogni giocatore. Si sceglie:
+  - la formula: cessione, prestito secco, con diritto o con obbligo di riscatto;
+  - la destinazione: una squadra, l'affiliata o il miglior offerente;
+  - per i prestiti, la percentuale di stipendio pagata da chi lo prende e il minutaggio garantito;
+  - per le cessioni, la recompra e la percentuale sulla rivendita.
+- **Accettazione delle condizioni**: più le condizioni sono pesanti, più è facile un no (con un motivo chiaro) o un'offerta più bassa. Le affiliate accettano i prestiti con minutaggio garantito.
+- **Prestiti seguiti**: presenze, gol, media voto e crescita per gli under 23 (cresce di più se gioca). A fine stagione c'è il resoconto e, con il diritto, il riscatto se ha giocato bene. Il monte ingaggi conta solo la quota di stipendio rimasta a carico.
+- **Ceduti**: la recompra si esercita a mercato aperto, con un prezzo che sale se il giocatore è migliorato; la percentuale si incassa quando il giocatore viene rivenduto. Le affiliate sono visibili nel Mercato; il DS può cercarne una.
+- **Relazione degli osservatori del DS**: ora riporta le posizioni e il confronto con il titolare di quel ruolo.
+- **Partita 2D**:
+  - forma vera in possesso e non possesso, per tutte e due le squadre: con la palla si sale fino all'area avversaria, senza si sta corti;
+  - ritmo leggibile: le azioni salienti vanno a velocità quasi reale, con un salto netto tra un'azione e l'altra e una pausa su tiri e gol; nuove velocità: lenta, normale, veloce;
+  - orologio e risultato sul campo;
+  - intervallo: l'allenatore si ferma per fare i cambi, dare indicazioni (mentalità, pressing, ritmo) e fare il discorso (calma, incoraggiamento, sfuriata);
+  - pulsante «Esci dalla partita».
+- **Il calendario non va sempre avanti**: «Continua» si ferma se ci sono:
+  - decisioni aperte;
+  - offerte all'ultima settimana;
+  - notizie importanti non lette (esoneri, verdetti, bilanci, infortuni, squalifiche, rinnovi, interesse dei club).
+  Se stai guardando una partita, «Continua» prima ti fa uscire.
+- **Tattica**: il campo con gli 11 sta nello schermo.
+
 ## Roadmap
 - **Vita di squadra, seconda parte:** conferenze stampa per DS e presidente; vita fuori dal campo (famiglia, scuola e lavoro nei dilettanti, fidanzata/o e figli, trasferimenti che pesano sulla famiglia); amicizie che ti seguono in altre squadre e ex compagni che ritrovi da allenatore o dirigente; rapporti con staff, dirigenti e giornalisti; saluti a fine carriera.
 - **Altri paesi, seconda parte:** panchine e scrivanie all'estero (allenatore, DS, presidente), allenare una nazionale, terze divisioni e giovanili estere a tutte le età, altri campionati (Belgio, Scozia, Turchia, Sudamerica), giocatori stranieri in Italia con la loro nazionalità.

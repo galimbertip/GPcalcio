@@ -158,6 +158,7 @@ function mkScoutWeek() {
     const rep = `${mkNm(x)}, ${plEta(x)} anni, ${mkR(x)}${x.cl >= 0 ? ' del ' + club(x.cl).name + ' (' + lgName(club(x.cl)) + ', ' + RANK_T[plRank(x)] + ')' : ', svincolato'}.\n` +
       `Livello oggi: ${starStr(stars(est[0]))} – ${starStr(stars(est[1]))}. Potenziale: ${starStr(stars(pot[0]))} – ${starStr(stars(Math.min(99, pot[1])))}.\n` +
       `Punti forti: ${ks.slice(0, 3).map(nm).join(', ')}. Punti deboli: ${ks.slice(-2).map(nm).join(', ')}.\n` +
+      (typeof posList === 'function' ? `Posizioni: ${(posList(x, 13).length ? posList(x, 13) : [bestPos(x)]).map(k => PG[k].toLowerCase()).join(', ')}. ${(o => o ? 'Da noi in quella posizione oggi gioca ' + mkNm(o) + (o.ovr > x.ovr ? ', che è più forte.' : ', che è meno forte.') : 'Da noi in quella posizione non c\'è un titolare di ruolo.')(rosterOf(me.id).filter(y => bestPos(y) === bestPos(x)).sort((a, b) => b.ovr - a.ovr)[0])}\n` : '') +
       (x.cl >= 0 ? `Contratto: ancora ${x.ct} ${x.ct > 1 ? 'stagioni' : 'stagione'}, circa ${eur(plWage(x))} l'anno. Valore stimato: ${eur(mkValue(x))}.${x.cr ? ' Ha una clausola rescissoria di ' + eur(x.cr) + '.' : ''}\n` : `Chiede circa ${eur(Math.round(salaryFor(me.tier, x.ovr) / 100) * 100)} l'anno.\n`) +
       `Giudizio: ${verdict}`;
     m.rep.unshift({ pid: x.id, w: now, t: rep }); if (m.rep.length > 25) m.rep.pop();
@@ -176,6 +177,9 @@ function mkTermsTxt(n) {
   if (n.fee) t.push((n.f === 'def' ? 'cartellino ' : 'costo del prestito ') + eur(n.fee));
   if (n.risc) t.push('riscatto ' + eur(n.risc));
   if (n.so) t.push(n.so + '% sulla futura rivendita');
+  if (n.rb) t.push('recompra ' + eur(n.rb));
+  if (n.ws != null) t.push(n.ws + '% dello stipendio a chi lo prende');
+  if (n.gm) t.push('minutaggio garantito');
   return t.join(' · ');
 }
 function mkContrTxt(c) { return c ? `${eur(c.w)} l'anno per ${c.y} ${c.y > 1 ? 'stagioni' : 'stagione'}${c.bf ? ' · bonus alla firma ' + eur(c.bf) : ''}${c.cr ? ' · clausola rescissoria ' + eur(c.cr) : ''}` : ''; }
@@ -354,10 +358,25 @@ function mkSellWeek() {
   if (!mkSess(me.tier).open) return;
   for (const x of rosterOf(mine)) {
     if (x.ln || mkOpenFor(x.id)) continue;
-    const s = m.sale[x.id], rk = plRank(x), good = x.ovr > me.str + 2;
-    const ch = s === 'v' ? 0.3 : s === 'p' ? 0.35 : good ? 0.03 : 0.008;
+    const s = m.sale[x.id], rk = plRank(x), good = x.ovr > me.str + 2, d = m.dest && m.dest[x.id];
+    const ch = d ? 0.45 : s === 'v' ? 0.3 : s === 'p' ? 0.35 : good ? 0.03 : 0.008;
     if (R() > ch) continue;
-    const loan = s === 'p' || (!s && plEta(x) < 23 && rk !== 'tit' && R() < 0.5);
+    const loan = d ? d.f !== 'def' : s === 'p' || (!s && plEta(x) < 23 && rk !== 'tit' && R() < 0.5);
+    if (d) {   // mandato con condizioni (vedi scouts.js)
+      const aff = me.affil, pool = d.cl != null ? [club(d.cl)] : destClubs(me, x.ovr, loan);
+      const b = pick(pool); if (!b) continue;
+      const isA = b.id === aff, lv = x.ovr - b.str;
+      let why = loan && d.gm && !isA && lv < -3 ? 'non gli garantiscono il posto da titolare' : loan && !isA && d.ws >= 75 && lv < -3 ? `non vogliono pagargli il ${d.ws}% dello stipendio` : !loan && lv < -5 ? 'non è del loro livello' : (!isA && R() < (d.ws / 100) * 0.25 + (d.gm ? 0.15 : 0) + (d.rb ? 0.1 : 0) + d.so / 250) ? 'le condizioni sono troppo pesanti' : '';
+      if (why) { if (d.cl != null) { addMsg('Direttore sportivo — ' + me.name, 'No di ' + b.name + ' per ' + mkNm(x), `${b.name}: ${why}.`); delete m.dest[x.id]; } continue; }
+      const V = mkValue(x, Math.min(b.tier, me.tier)), f = d.f;
+      const n = { id: m.nid++, pid: x.id, kind: 'sell', f, fee: f === 'def' ? Math.round(V * rnd(0.75, 0.95) * (1 - d.so / 300) * (d.rb ? 0.92 : 1) / 500) * 500 : f === 'pre' ? 0 : Math.round(V * rnd(0.05, 0.12) / 500) * 500,
+        risc: f === 'dr' || f === 'ob' ? Math.round(V * rnd(0.8, 1.0) / 500) * 500 : 0, so: f === 'def' ? d.so : 0, rb: f === 'def' ? d.rb : 0, ws: loan ? d.ws : null, gm: loan && d.gm ? 1 : 0,
+        buyer: b.id, seller: mine, st: 'club', rnd: 0, prnd: 0, pat: 2, k: rnd(0.95, 1.15), turn: 'me', due: mkNow(), log: [], max: 0 };
+      n.max = Math.round((f === 'def' ? V : Math.max(n.fee, V * 0.12)) * n.k / 500) * 500;
+      m.neg.push(n);
+      mkPost(n, (loan ? 'Prestito: ' : 'Offerta per ') + mkNm(x), `${b.name} (${lgName(b)}) risponde al tuo mandato: ${mkTermsTxt(n)}.`, true);
+      continue;
+    }
     const pool = itc().filter(b => b.id !== mine && Math.abs(b.tier - me.tier) <= 2 && (loan ? b.str <= x.ovr + 1.5 && b.str >= x.ovr - 6 : b.str >= x.ovr - 5 && b.str <= x.ovr + 3) && rosterOf(b.id).length < 28);
     if (!pool.length) continue;
     const b = pick(pool), V = mkValue(x, Math.min(b.tier, me.tier)) * (rk === 'tit' ? 1.15 : 1);
@@ -386,9 +405,9 @@ function mkSellAccept(n, x) {
   bud.tr += n.fee;
   if (!loan && x.so && x.so[0] !== n.buyer && x.so[0] >= 0) { const q = Math.round(n.fee * x.so[1] / 100); bud.tr -= q; txt = ` Al ${club(x.so[0]).name} va il ${x.so[1]}% (${eur(q)}) per la clausola sulla rivendita.`; }
   dbMove(x, n.buyer, loan ? 'prestito' : 'cessione');
-  if (loan) { x.ct = ct; x.ln = { o: mine, u: S.week > END_WEEK ? S.season + 1 : S.season, dr: n.risc, ob: n.f === 'ob' ? 1 : 0 }; }
-  else { delete x.so; delete x.cr; if (n.so) x.so = [mine, n.so]; }
-  delete MK().sale[x.id];
+  if (loan) { x.ct = ct; x.ln = { o: mine, u: S.week > END_WEEK ? S.season + 1 : S.season, dr: n.risc, ob: n.f === 'ob' ? 1 : 0, ws: n.ws != null ? n.ws : 100 }; if (n.gm) x.gm = 1; }
+  else { delete x.so; delete x.cr; if (n.so) x.so = [mine, n.so]; if (n.rb) x.rb = { o: mine, v: n.rb }; }
+  delete MK().sale[x.id]; if (MK().dest) delete MK().dest[x.id];
   n.st = 'ok'; n.end = mkNow(); S.exec.attrs.tra = clamp(S.exec.attrs.tra + 0.05, 1, 20);
   mkPost(n, (loan ? 'Ceduto in prestito: ' : 'Cessione: ') + mkNm(x), `${mkNm(x)} passa al ${b.name}: ${mkTermsTxt(n)}.` + (n.fee ? ` L'incasso (${eur(n.fee)}) va nel budget per i trasferimenti.` : '') + txt, false);
   updateClubStrength();
@@ -436,7 +455,7 @@ function mkSeasonEnd() {        // chiamata da dbSeasonEnd prima dei contratti
       x.ct = rint(2, 3) + 1; delete x.ln; dbNews(x, own, b, 'riscatto');
     } else {
       const ct = x.ct; if (b === mine) out.push(`${mkNm(x)}: torna al ${club(own).name}`); if (own === mine) out.push(`${mkNm(x)}: rientra dal prestito al ${club(b).name}`);
-      delete x.ln; dbMove(x, own, 'rientro'); x.ct = ct; if (x.w && own !== mine) delete x.w;
+      delete x.ln; delete x.gm; dbMove(x, own, 'rientro'); x.ct = ct; if (x.w && own !== mine) delete x.w;
     }
   }
   if (mine != null && out.length) addMsg('Segreteria — ' + club(mine).name, 'Prestiti: fine stagione', out.join('\n'));
