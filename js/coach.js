@@ -490,6 +490,8 @@ function advanceCoachWeek() {
     if (comp && comp.weeks.includes(S.week)) pm = { compId: comp.id, clubId: j.clubId, boost: (j.role === 'capo' ? coachTeamStr() - teamStr(comp, j.clubId) : staffBoost()) + (club(j.clubId).stadB || 0) * 0.3 };
   }
   if (typeof flowMarkA === 'function') flowMarkA();
+  midPass(mids => { const comp = j && jobComp(); return comp && mids.includes(comp) ? { compId: comp.id, clubId: j.clubId, boost: (j.role === 'capo' ? coachTeamStr() - teamStr(comp, j.clubId) : staffBoost()) + (club(j.clubId).stadB || 0) * 0.3 } : null; },
+    pm2 => { const r2 = coachMatch(pm2); if (j.role !== 'capo') staffAfterMatch(pm2, r2); if (typeof lmBuild === 'function') lmBuild(pm2, r2); });
   for (const c of S.comps) simRound(c, S.week, pm);
   if (S.youth) simRound(S.youth, S.week, pm);
   if (typeof cupWeek === 'function') cupWeek();

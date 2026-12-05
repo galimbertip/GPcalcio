@@ -124,7 +124,7 @@ function lmMake(o) {
   const rc = S.mode === 'coach' || S.mode === 'exec' ? null : o.rec;   // da allenatore o dirigente non sei tu in campo
   const LM = { season: S.season, week: S.week, comp: o.comp, compId: o.compId, h: hid, a: aid, mySide, M: o.M, T, kits: [kh, ka], seen: 0, mode: S.mode || 'player',
     rec: rc ? { voto: rc.voto, g: rc.g || 0, a: rc.a || 0, mins: rc.mins || 0, played: !!rc.played, starter: !!o.starter, yc: !!rc.yc, rc: !!rc.rc, why: rc.why || '' } : null,
-    coach: S.mode === 'coach' && S.coach.job && S.coach.job.role === 'capo' && S.coach.job.team === 'S' && !o.post, cupRef: o.cupRef || null, post: !!o.post, subs: [], ment: 'eq', base: !!o.base, bn };
+    coach: S.mode === 'coach' && S.coach.job && S.coach.job.role === 'capo' && S.coach.job.team === 'S' && !o.post, cupRef: o.cupRef || null, post: !!o.post, subs: [], ment: 'eq', base: !!o.base, bn, mid: S._mid ? 1 : 0 };
   if (LM.mode === 'coach' && !(S.coach.job && S.coach.job.role === 'capo') && o.compId) LM.coach = false;
   LM.ex = exIds;
   // tu che entri dalla panchina
@@ -301,7 +301,7 @@ function matchView() {
   const ch = lmClub(LM.h), ca = lmClub(LM.a);
   const ctrl = lmCanChange(LM);
   const bench = ctrl ? (typeof tacBench === 'function' && jobFormat().n === 11 ? tacBench(S.coach.team, tacXI(S.coach.team, false)) : S.coach.team.roster.filter(x => x.inj === 0)).filter(x => !LM.T[LM.mySide].some(q => slotAt(q, 999).id === x.id || q.id === x.id || (q.hist || []).some(h => h.id === x.id))) : [];
-  const tabs = S.weekMatches && S.weekMatches.length > 1 && S.weekMatches.some(x => x.week === LM.week && x.season === LM.season) ? `<div class="row" style="gap:6px;margin-bottom:8px;flex-wrap:wrap">${S.weekMatches.map((x, i) => `<button data-lms="${i}" class="${i === S.lmSel ? 'pri' : ''}">${esc(x.comp)}: ${esc(lmClub(x.h).name)} – ${esc(lmClub(x.a).name)}</button>`).join('')}</div>` : '';
+  const tabs = S.weekMatches && S.weekMatches.length > 1 && S.weekMatches.some(x => x.week === LM.week && x.season === LM.season) ? `<div class="row" style="gap:6px;margin-bottom:8px;flex-wrap:wrap">${S.weekMatches.map((x, i) => `<button data-lms="${i}" class="${i === S.lmSel ? 'pri' : ''}">${esc(x.comp)}${x.mid ? ' (mercoledì)' : ''}: ${esc(lmClub(x.h).name)} – ${esc(lmClub(x.a).name)}</button>`).join('')}</div>` : '';
   const used = LM.subs.filter(x => x.coach).length;
   return `${tabs}<div class="grid lm-grid">
    <div class="card lm-main">
@@ -483,8 +483,8 @@ function lmPreHTML(LM) {
       <table class="nosort">${xi.map(({ q }) => `<tr${q.me ? ' class="me"' : ''}><td class="n mute">${q.num}</td><td>${esc(q.me ? (S.player ? S.player.cognome : 'Tu') + ' (tu)' : q.n)}${typeof lmCapTag === 'function' ? lmCapTag(LM, s, q.id) : ''}${(LM.ex || []).length && (LM.ex || []).includes((typeof psDbOf === 'function' && psDbOf(q.id) || {}).id) ? ' <span class="pill gold" title="Avete giocato insieme per almeno due stagioni">ex</span>' : ''}</td><td class="mute">${LM_RN[q.r] || q.r}</td></tr>`).join('')}</table>
       ${bn.length ? `<div class="mute" style="font-size:.78rem;margin-top:4px"><b>Panchina:</b> ${bn.map(x => esc(x.n) + (x.num ? ' (' + x.num + ')' : '')).join(', ')}</div>` : ''}</div>`;
   };
-  return `<div class="lm-pre" id="lmPre"><div class="lm-pre-h"><b>${esc(LM.comp)}</b>${f ? ' · ' + DAYS[f.md] : ''} · le formazioni ufficiali</div>
-    <div class="lm-pre-grid">${col(0)}${col(1)}</div>${typeof stPreTip === 'function' ? stPreTip(LM) : ''}
+  return `<div class="lm-pre" id="lmPre"><div class="lm-pre-h"><b>${esc(LM.comp)}</b>${LM.mid ? ' · mercoledì, turno infrasettimanale' : f ? ' · ' + DAYS[f.md] : ''} · le formazioni ufficiali</div>
+    <div class="lm-pre-grid">${col(0)}${col(1)}</div>${typeof refLine === 'function' ? refLine(LM) : ''}${typeof stPreTip === 'function' ? stPreTip(LM) : ''}
     <div style="text-align:center;margin-top:10px"><button class="pri" id="lmKick">📣 Fischio d'inizio</button></div></div>`;
 }
 // il riepilogo a fine partita: marcatori, cartellini, cambi, formazioni finali con i voti
@@ -505,7 +505,7 @@ function lmPostHTML(LM) {
   return `<div class="lm-post" id="lmPost"><div class="lm-pre-h">Fine partita · <b>${esc(LM.comp)}</b></div>
     <div class="lm-post-score">${crest(cl[0])} <span>${esc(cl[0].name)}</span> <b>${st[0].g} - ${st[1].g}</b> <span>${esc(cl[1].name)}</span> ${crest(cl[1])}</div>
     <div class="mute" style="text-align:center;font-size:.85rem">Possesso ${poss}% - ${100 - poss}% · tiri ${st[0].tiri} - ${st[1].tiri} (in porta ${st[0].porta} - ${st[1].porta}) · angoli ${st[0].ang} - ${st[1].ang}${best ? ` · migliore in campo: ⭐ <b>${esc(best.n)}</b> (${esc(cl[best.s].name)}, ${best.v.toFixed(1)})` : ''}</div>
-    <div class="lm-pre-grid" style="margin-top:8px">${col(0)}${col(1)}</div>
+    <div class="lm-pre-grid" style="margin-top:8px">${col(0)}${col(1)}</div>${typeof refLine === 'function' ? refLine(LM) : ''}
     <div style="text-align:center;margin-top:10px">${cur ? '<button class="pri" id="lmPostCont">Continua ▶</button> ' : ''}<button id="lmReplay">⏮ Rivedi la partita</button></div></div>`;
 }
 // da allenatore i voti della partita finiscono nella rosa (ultime 5 e media): quelli del riepilogo, compresi i subentrati
@@ -520,7 +520,7 @@ function lmSyncVotes(LM) {
     else { x.vt = x.vt.concat(p.v).slice(-5); x.vs += p.v; x.vn++; x.vtW = key; }
   });
 }
-function lmSyncWeek() { const l = (S.weekMatches || []).concat(S.lastMatch ? [S.lastMatch] : []); l.forEach(m => { lmSyncVotes(m); if (typeof psFromLM === 'function' && m.season === S.season && m.week === S.week) { psFromLM(m); if (typeof dsAfterMatch === 'function') dsAfterMatch(m); } }); }
+function lmSyncWeek() { const l = (S.weekMatches || []).concat(S.lastMatch ? [S.lastMatch] : []); l.forEach(m => { lmSyncVotes(m); if (typeof psFromLM === 'function' && m.season === S.season && m.week === S.week) { psFromLM(m); if (typeof dsAfterMatch === 'function') dsAfterMatch(m); if (typeof refCount === 'function' && !m.ami) refCount(m); } }); }
 function lmPanel(LM, k, end) {
   if (LMV.pre) k = -1;   // prima del fischio d'inizio non è successo niente
   const st = lmStats(LM, k);
@@ -630,7 +630,7 @@ function lmCommit(LM, old) {
   const res = (g1, g2, row, sign) => { row.gf += sign * g1; row.gs += sign * g2; if (g1 > g2) { row.v += sign; row.pt += 3 * sign; } else if (g1 < g2) row.p += sign; else { row.n += sign; row.pt += sign; } };
   res(old[0], old[1], th, -1); res(old[1], old[0], ta, -1); res(nw[0], nw[1], th, 1); res(nw[1], nw[0], ta, 1);
   const ss = co.ss; ss[cls(gfO, gaO)]--; ss[cls(gfN, gaN)]++; ss.gf += gfN - gfO; ss.gs += gaN - gaO;
-  const rec = S.myRes.slice().reverse().find(r => r.week === LM.week && r.season === LM.season && r.coach && !r.cup); if (rec) { rec.gf = gfN; rec.ga = gaN; }
+  const recs = S.myRes.filter(r => r.week === LM.week && r.season === LM.season && r.coach && !r.cup), rec = LM.mid ? recs[0] : recs[recs.length - 1]; if (rec) { rec.gf = gfN; rec.ga = gaN; }   // con il turno infrasettimanale ci sono due partite nella settimana
   if (co.team) co.team.morale = clamp(co.team.morale - mv[cls(gfO, gaO)] + mv[cls(gfN, gaN)], 10, 100);
   if (co.board) co.board.conf = clamp(co.board.conf + ({ v: 2.5, n: 0, p: -2.8 }[cls(gfN, gaN)] - { v: 2.5, n: 0, p: -2.8 }[cls(gfO, gaO)]), 0, 100);
 }

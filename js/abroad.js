@@ -84,7 +84,7 @@ function fxFixNames() {
 function fxComps() {
   FX.forEach(n => n.lg.forEach(l => {
     const teams = S.clubs.filter(c => c.lg === l.id).map(c => c.id); if (teams.length < 4) return;
-    S.comps.push(makeComp(l.id, l.name, teams, 2, l.size >= 20 ? 39 : 37, 'senior', { tier: l.eq, girone: 100 + Object.keys(FXL).indexOf(l.id), nat: n.nat, lg: l.id }));
+    S.comps.push(makeComp(l.id, l.name, teams, 2, l.size >= 20 ? 40 : 38, 'senior', { tier: l.eq, girone: 100 + Object.keys(FXL).indexOf(l.id), nat: n.nat, lg: l.id, skip: n.nat === 'GER' ? FIFA_W.concat(XMAS_W) : n.nat === 'ENG' && l.eq > 0 ? [] : FIFA_W }));
   }));
 }
 // fine stagione all'estero: promozioni e retrocessioni con le regole del paese

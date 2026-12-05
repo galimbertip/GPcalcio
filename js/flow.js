@@ -111,10 +111,10 @@ function preApply() {
 function lmArchive(LM) {
   if (!LM || !LM.M) return;
   S.arch = (S.arch || []).filter(a => a.s >= S.season - 1);
-  const key = LM.season + ':' + LM.week + ':' + LM.h + ':' + LM.a + ':' + LM.comp;
+  const key = LM.season + ':' + LM.week + (LM.mid ? 'm' : '') + ':' + LM.h + ':' + LM.a + ':' + LM.comp;
   const sc = LM.M.ev.filter(e => e.t === 'gol').map(e => [e.s, lmPName(LM, e.s, e.p, e.k) || '?', lmMinLab(LM.M, e.k)]);
   const xi = s => LM.T[s].map(q => { const o = slotAt(q, 0); return [o.me ? (S.player ? S.player.cognome : 'Tu') : o.n, q.r, q.num]; });
-  const rec = { key, s: LM.season, w: LM.week, comp: LM.comp, cup: LM.compId == null, h: LM.h, a: LM.a, gh: LM.M.gh, ga: LM.M.ga, sc, xh: xi(0), xa: xi(1) };
+  const rec = { key, s: LM.season, w: LM.mid ? LM.week - 0.5 : LM.week, comp: LM.comp, cup: LM.compId == null, h: LM.h, a: LM.a, gh: LM.M.gh, ga: LM.M.ga, sc, xh: xi(0), xa: xi(1) };
   const i = S.arch.findIndex(a => a.key === key); if (i >= 0) S.arch[i] = rec; else S.arch.push(rec);
 }
 
@@ -132,7 +132,7 @@ function calRows() {
   comp.weeks.forEach(w => {
     const m = matchOfWeek(comp, cid, w); if (!m) return;
     const a = arch.find(x => x.w === w && !x.cup);
-    out.push({ s: ss, w, day: 6, comp: comp.name, h: m.home ? cid : m.opp, a: m.home ? m.opp : cid, played: !cc.next && (w < S.week || (w === S.week && (!flowCur() || flowCur().done))), arc: a, gh: a ? a.gh : null, ga: a ? a.ga : null });
+    out.push({ s: ss, w: Math.ceil(w), day: w % 1 ? 2 : 6, comp: comp.name + (w % 1 ? ' (turno infrasettimanale)' : ''), h: m.home ? cid : m.opp, a: m.home ? m.opp : cid, played: !cc.next && (w < S.week || (w === S.week && (!flowCur() || flowCur().done))), arc: a, gh: a ? a.gh : null, ga: a ? a.ga : null });
   });
   arch.filter(a => a.cup).forEach(a => out.push({ w: a.w, day: 2, comp: a.comp, h: a.h, a: a.a, played: a.w < S.week || !flowCur() || flowCur().done, arc: a, gh: a.gh, ga: a.ga }));
   // amichevoli organizzate e non ancora giocate

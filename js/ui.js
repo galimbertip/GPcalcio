@@ -756,7 +756,8 @@ VIEWS.mondo = () => {
     <span class="mute">${fx ? FXL[fx.lg].paese + ' · ' + fx.teams.length + ' squadre' : 'Italia · ' + itc().length + ' società'}${fxl.length ? ' · ' + fxl.length + ' paesi esteri' : ''}</span></div></div>
     <div style="margin-top:14px">${tableCard(cur, my ? my.id : null)}</div>
     ${lr && lr.res.length ? `<div class="card" style="margin-top:14px"><h3>Risultati della ${lr.r}ª giornata</h3><table class="nosort">${lr.res.map(([h, a, gh, ga]) => `<tr${my && (h === my.id || a === my.id) ? ' class="me"' : ''}><td style="text-align:right">${esc(club(h).name)}</td><td class="n"><b>${gh} - ${ga}</b></td><td>${esc(club(a).name)}</td></tr>`).join('')}</table></div>` : ''}
-    <div class="card" style="margin-top:14px"><h3>Coppe della stagione</h3>${cupsOverview()}</div>`;
+    ${typeof rankHTML === 'function' ? rankHTML(cur) : ''}
+    <div class="card" style="margin-top:14px"><h3>Coppe della stagione</h3>${cupsOverview()}</div>${typeof awardsHTML === 'function' ? awardsHTML() : ''}`;
 };
 BIND.mondo = () => {
   $('#wTier').onchange = e => { const v = e.target.value; if (/^\d+$/.test(v)) { SEL.tier = +v; SEL.lg = null; } else { SEL.lg = v; SEL.tier = null; } SEL.gir = 0; render(); };

@@ -214,7 +214,7 @@ function tacWeek() {
 function amCid() { if (S.mode === 'coach') { const j = S.coach.job; return j && j.team === 'S' && j.role === 'capo' ? j.clubId : null; } if (S.mode === 'exec') { const j = S.exec.job; return j && (j.role === 'pres' || j.role === 'ds' || j.role === 'dt') ? j.clubId : null; } return null; }
 function amBusy(cid, w) {
   const c = club(cid), comp = compOfClub(cid);
-  if (comp && comp.weeks.includes(w)) return true;
+  if (comp && (comp.weeks.includes(w) || comp.weeks.includes(w - 0.5))) return true;
   if (S.cups && S.cups.list) { if (S.cups.list.some(cu => cu.sched && cu.sched.some(r => r.w.includes(w)) && (cu.alive.includes(cid) || cu.sched.some(r => r.enter && r.enter.includes(cid))))) return true; }
   if (S.cups && S.cups.euro) if (S.cups.euro.some(e => e.teams.includes(cid) && (e.lw.includes(w) || e.ko.some(k => k.includes(w))))) return true;
   return false;

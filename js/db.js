@@ -156,6 +156,7 @@ function dbSeasonEnd() {
   if (!dbOn()) return;
   const idx = dbIndex();
   if (typeof pcLeagueTrophies === 'function') pcLeagueTrophies();   // i campionati vinti, nei trofei dei giocatori
+  if (typeof seasonAwards === 'function') seasonAwards();             // Pallone d'Oro, Golden Boy, capocannonieri
   // presenze e gol (stima) per chi non sei tu, e storico
   idx.forEach((list, cid) => {
     const xi = new Set(dbBestXI(list).map(x => x.id)), c = club(cid);

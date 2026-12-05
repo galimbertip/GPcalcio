@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.22.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.23.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -184,7 +184,23 @@ function roundRobin(ids) {
 function makeComp(id, name, teams, startW, endW, kind, extra) {
   const rounds = roundRobin(shuffle(teams.slice()));
   const table = {}; teams.forEach(t => table[t] = { g: 0, v: 0, n: 0, p: 0, gf: 0, gs: 0, pt: 0 });
-  return Object.assign({ id, name, teams, rounds, weeks: spread(startW, endW, rounds.length), table, kind }, extra || {});
+  return Object.assign({ id, name, teams, rounds, weeks: extra && extra.skip ? schedWeeks(rounds.length, startW, endW, extra.skip) : spread(startW, endW, rounds.length), table, kind }, extra || {});
+}
+/* V.0.23.0: il calendario vero di un campionato. Si gioca la domenica nelle settimane libere (niente soste per le nazionali,
+   niente sosta natalizia per chi la fa); se le domeniche non bastano si aggiungono i turni infrasettimanali (settimana − 0,5:
+   il mercoledì). Prima le giornate in più finivano nella stessa settimana e non si giocavano (Serie D, Championship, Segunda). */
+const FIFA_W = [1, 6, 11, 30];          // soste per le nazionali: inizio settembre, ottobre, novembre, fine marzo (giugno: a campionato finito)
+const XMAS_W = [17, 18];                // sosta natalizia dei dilettanti (e della Bundesliga)
+function schedWeeks(n, a, b, skip) {
+  const sk = new Set(skip || []), wk = []; for (let w = a; w <= b; w++) if (!sk.has(w)) wk.push(w);
+  if (n <= wk.length) return spread(0, wk.length - 1, n).map(i => wk[i]);
+  const extra = n - wk.length, mid = new Set();
+  // turni infrasettimanali distribuiti nella stagione, mai la prima settimana né prima di una sosta
+  const cand = wk.filter((w, i) => i > 0 && !sk.has(w - 1));
+  for (let k = 0; k < extra && k < cand.length; k++) mid.add(cand[Math.round((k + 0.5) * cand.length / extra) % cand.length]);
+  const out = []; wk.forEach(w => { if (mid.has(w)) out.push(w - 0.5); out.push(w); });
+  while (out.length < n) out.push(out[out.length - 1] + 0.5);   // (non succede)
+  return out.slice(0, n);
 }
 function buildSeniorComps() {
   S.comps = [];
@@ -192,7 +208,7 @@ function buildSeniorComps() {
     for (let g = 0; g < t.gironi; g++) {
       const teams = itc().filter(c => c.tier === ti && c.girone === g).map(c => c.id);
       const nm = t.name + (t.gironi > 1 ? ' — Girone ' + GIRONI[g] : '');
-      S.comps.push(makeComp('S' + ti + '-' + g, nm, teams, t.size >= 20 ? 2 : 4, t.size >= 20 ? 39 : 35, 'senior', { tier: ti, girone: g }));
+      S.comps.push(makeComp('S' + ti + '-' + g, nm, teams, t.size >= 20 ? 2 : 4, t.size >= 20 ? 40 : 35, 'senior', { tier: ti, girone: g, skip: ti <= 1 ? FIFA_W : ti >= 3 ? XMAS_W : [] }));
     }
   });
   if (typeof fxEnsure === 'function') { fxEnsure(); fxComps(); }   // campionati esteri
@@ -269,6 +285,16 @@ function simMatch(sh, sa) {
   const d = (sh - sa) / 9;
   const lh = clamp(1.4 + 0.5 * d, 0.15, 6), la = clamp(1.15 - 0.5 * d, 0.12, 6);
   return [poisson(lh), poisson(la)];
+}
+// il turno infrasettimanale della settimana (V.0.23.0): per un momento il mercoledì diventa «la» giornata della settimana,
+// così la tua partita passa da tutta la solita strada (formazione, voti, 2D, conferenze); poi tutto torna com'era
+function midPass(mk, proc) {
+  const W = S.week, mids = S.comps.filter(c => c.weeks.includes(W - 0.5)); if (!mids.length) return null;
+  const sw = mids.map(c => { const i = c.weeks.indexOf(W - 0.5), j = c.weeks.indexOf(W); c.weeks[i] = W; if (j >= 0) c.weeks[j] = -W; return [c, i, j]; });
+  let pm = null; S._mid = 1;
+  try { pm = mk(mids); for (const c of mids) simRound(c, W, pm); if (pm && pm.result) proc(pm); }
+  finally { S._mid = 0; sw.forEach(([c, i, j]) => { c.weeks[i] = W - 0.5; if (j >= 0) c.weeks[j] = W; }); }
+  return pm;
 }
 function simRound(comp, wk, pm) {
   const r = comp.weeks.indexOf(wk); if (r < 0) return;
@@ -680,7 +706,7 @@ function rosterLato(x) { if (!x.lato) x.lato = x.ruolo === 'P' ? 'c' : pick(x.ru
 function assignPositions(starters, f) {
   const rows = lineSlots(f); if (!rows) return;
   const slots = []; rows.forEach((row, ri) => row.c.forEach((code, ci) => slots.push({ code, r: row.r, ri, ci, n: row.c.length, x: null })));
-  // V.0.22.0: conta il lato ma soprattutto quanto il giocatore sa giocare in quella casella (posizione naturale prima di tutto)
+  // V.0.23.0: conta il lato ma soprattutto quanto il giocatore sa giocare in quella casella (posizione naturale prima di tutto)
   const fitOf = (x, s) => typeof posFit === 'function' ? (x.me ? (myPosMap()[SLOT_G[s.code]] || 1) : posFit(x, s.code)) : 10;
   const dist = (x, s) => Math.abs(SIDE_I[x.lato || 'c'] - SIDE_I[POSTI[s.code].s]) * 0.6 + (20 - fitOf(x, s)) / 4;
   const put = (x, list) => { let best = null; list.forEach(s => { if (!s.x && (!best || dist(x, s) < dist(x, best))) best = s; }); if (best) { best.x = x; x.pos = best.code; x.ri = best.ri; x.ci = best.ci; x.rn = best.n; } };
@@ -1384,8 +1410,10 @@ function advanceWeek() {
   if (!S || S.player.status === 'retired') return null;
   S.week++;
   if (S.week > SEASON_WEEKS) newSeason();
-  const pm = planPlayerMatch();
   if (typeof flowMarkA === 'function') flowMarkA();
+  midPass(mids => { const c = myClub(), p = S.player; return c && p.status === 'senior' && mids.includes(compOfClub(c.id)) ? planPlayerMatch() : null; },
+    pm => { const rec = processPlayerMatch(pm); pm.rec = rec; if (typeof lmBuild === 'function') lmBuild(pm, rec); });
+  const pm = planPlayerMatch();
   for (const c of S.comps) simRound(c, S.week, pm);
   if (S.youth) simRound(S.youth, S.week, pm);
   if (S.torneo) simRound(S.torneo, S.week, pm);
@@ -1461,7 +1489,7 @@ function dbAfterLoad() {
   DB = dbLoad();
   if (!DB && (S.mode === 'player' || !S.mode) && S.player && S.player.status !== 'retired') { dbInit(); dbSaveNow(); }
   // carriera da dirigente (V.0.7.0): anche il DS lavora sull'anagrafe
-  if (S.mode === 'coach' && !DB && typeof dbInit === 'function') { dbInit(); if (S.coach) S.coach.dbLinked = false; }   // allenatore (V.0.22.0): l'anagrafe serve anche qui
+  if (S.mode === 'coach' && !DB && typeof dbInit === 'function') { dbInit(); if (S.coach) S.coach.dbLinked = false; }   // allenatore (V.0.23.0): l'anagrafe serve anche qui
   if (S.mode === 'exec' && S.exec) {
     const e = S.exec;
     if (!DB) { dbInit(); }
@@ -1480,7 +1508,7 @@ function hasLocal() { try { return !!localStorage.getItem(GAME.saveKey); } catch
 
 if (typeof module !== 'undefined') module.exports = { get S() { return S; }, newGame, advanceWeek, startingClubs, joinStartingClub, ovr, ageNow, acceptOffer, declineOffer, retire, openOffers, sortedTable };
 
-/* ---------- la stagione sportiva va dal 1° luglio al 30 giugno (V.0.22.0) ----------
+/* ---------- la stagione sportiva va dal 1° luglio al 30 giugno (V.0.23.0) ----------
    Il calendario delle partite resta quello di sempre (settimana 1 = inizio settembre). Cambiano i momenti:
    - fine campionato (inizio giugno): classifiche, playoff, promozioni e retrocessioni;
    - 1° luglio: contratti che scadono, prestiti che tornano, ritiri, crescita dei giocatori dell'anagrafe, seconde

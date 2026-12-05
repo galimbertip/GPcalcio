@@ -258,6 +258,8 @@ function advanceExecWeek() {
   let pm = null;
   if (j) { const comp = compOfClub(j.clubId); if (comp.weeks.includes(S.week)) pm = { compId: comp.id, clubId: j.clubId, boost: 0 }; }
   if (typeof flowMarkA === 'function') flowMarkA();
+  midPass(mids => { const comp = j && compOfClub(j.clubId); return comp && mids.includes(comp) ? { compId: comp.id, clubId: j.clubId, boost: 0 } : null; },
+    pm2 => { const r2 = execMatch(pm2); if (typeof lmBuild === 'function') lmBuild(pm2, null); if (j.role === 'pres' && typeof presMatch === 'function') presMatch(pm2.result); });
   for (const c of S.comps) simRound(c, S.week, pm);
   if (typeof cupWeek === 'function') cupWeek();
   if (typeof amWeek === 'function') amWeek();
