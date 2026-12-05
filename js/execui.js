@@ -206,7 +206,7 @@ XVIEWS.mercato = () => {
 XBIND.mercato = () => {
   document.querySelectorAll('[data-f]').forEach(el => el.onchange = () => {
     const f = mkFilt(), k = el.dataset.f, v = el.value;
-    f[k] = ['r', 'only', 'lato'].includes(k) ? v : +v || 0;
+    f[k] = ['r', 'only', 'lato', 'pos'].includes(k) ? v : +v || 0;
     if (k === 'amin' || k === 'amax') f[k] = clamp(+v || (k === 'amin' ? 16 : 40), 15, 45);
     render();
   });

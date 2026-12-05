@@ -509,6 +509,9 @@ Regole della stagione 2026/27 (FIGC, Lega B, Lega Pro, LND, UEFA). Il nostro mon
   - attributi mostrati come numeri interi.
 - **Scheda della società:** l'ultima formazione viene dalla rosa vera. Se la partita archiviata è di prima che la rosa fosse quella dell'anagrafe, compare la formazione tipo presa dalla rosa.
 
+## V.0.17.4 — filtro Posizione del DS (fatto)
+- In «Cerca giocatori» (DS) il filtro Posizione si azzerava subito dopo la scelta (il valore veniva letto come un numero): ora resta e filtra i giocatori naturali o adatti in quella posizione. Il filtro del Mercato dell'allenatore era già a posto.
+
 ## Roadmap
 - **Vivaio vero:** il vivaio dell'allenatore collegato alle giovanili del club (Primavera, Under 17…) che si giocano nella carriera da calciatore.
 - **V.0.18 — campo e crescita:** affiatamento per posizione e per coppia di compagni; allenamenti individuali (anche in un nuovo ruolo); crescita legata a minuti e allenamento; in partita le formazioni delle due squadre con il voto in tempo reale; scelta dei numeri di maglia a inizio stagione (scelta, asta, dado, a caso).
