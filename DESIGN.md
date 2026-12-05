@@ -496,8 +496,21 @@ Regole della stagione 2026/27 (FIGC, Lega B, Lega Pro, LND, UEFA). Il nostro mon
 - **Salvataggi di prima:** al primo caricamento viene creata l'anagrafe e la tua rosa ci entra così com'è, senza perdere nessuno.
 - **Controllo di coerenza:** ogni settimana verifica anche che rosa e anagrafe coincidano.
 
+## V.0.17.3 — prime e seconde squadre; pagelle in Squadra (fatto)
+- **Seconde squadre collegate alla prima:** Bergamo Nerazzurra, Milano Nerazzurra e Torino Bianconera con le loro Under 23 (Serie C), e Milano Rossonera con Milan Futuro (Serie D).
+  - La seconda squadra non può giocare nella stessa categoria della prima né sopra: se sale troppo resta sotto e cede il posto alla migliore di quella categoria. Se la prima retrocede al suo livello, scende. Un messaggio spiega ogni caso.
+  - I giocatori passano da una squadra all'altra senza trasferimento. Nella seconda squadra giocano i giovani fino a 23 anni, con al massimo 4 fuoriquota.
+  - Da allenatore si gestisce nel Mercato e da DS in Rosa e contratti: «Porta in prima squadra» e «Manda giù a giocare». I passaggi finiscono nei movimenti.
+  - A fine stagione le altre società richiamano dalla seconda squadra i giovani migliori e ci mandano chi gioca poco.
+  - La scheda della società indica la sua seconda squadra o la sua prima squadra.
+- **Squadra (allenatore):**
+  - colonna con le ultime 5 pagelle di ogni giocatore, colorate (verde da 7, rosso sotto il 6);
+  - media voto della stagione, con il numero di partite;
+  - attributi mostrati come numeri interi.
+- **Scheda della società:** l'ultima formazione viene dalla rosa vera. Se la partita archiviata è di prima che la rosa fosse quella dell'anagrafe, compare la formazione tipo presa dalla rosa.
+
 ## Roadmap
-- **V.0.17.3 — seconde squadre:** il legame tra prima squadra e Under 23 (es. Bergamo Nerazzurra e Bergamo Nerazzurra Under 23) con il passaggio dei giocatori tra le due, le regole di età e di categoria; il vivaio collegato alle giovanili vere del club.
+- **Vivaio vero:** il vivaio dell'allenatore collegato alle giovanili del club (Primavera, Under 17…) che si giocano nella carriera da calciatore.
 - **V.0.18 — campo e crescita:** affiatamento per posizione e per coppia di compagni; allenamenti individuali (anche in un nuovo ruolo); crescita legata a minuti e allenamento; in partita le formazioni delle due squadre con il voto in tempo reale; scelta dei numeri di maglia a inizio stagione (scelta, asta, dado, a caso).
 - **V.0.19 — mondo:** stagione dal 1/7 al 30/6 (sorteggi, rientri dai prestiti, fine attività); anagrafe di arbitri, guardalinee e giornalisti; classifiche secondarie (marcatori, Pallone d'Oro…); nazionali di tutti i paesi.
 - **Poi:** tutti i campionati del mondo, uno alla volta.

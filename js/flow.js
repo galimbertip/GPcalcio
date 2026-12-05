@@ -167,13 +167,15 @@ function calPublish() {
 
 /* ---------- l'ultima formazione di una squadra (scheda della società) ---------- */
 function clubLastXI(cid) {
-  const a = (S.arch || []).filter(x => (x.h === cid || x.a === cid) && x.xh).sort((p, q) => (q.s * 60 + q.w) - (p.s * 60 + p.w))[0];
+  let a = (S.arch || []).filter(x => (x.h === cid || x.a === cid) && x.xh).sort((p, q) => (q.s * 60 + q.w) - (p.s * 60 + p.w))[0];
   let list, tit;
+  const dbR = typeof dbOn === 'function' && dbOn() && typeof cid === 'number' ? rosterOf(cid) : null;
+  if (a && dbR && dbR.length) { const names = new Set(dbR.map(d => d.cognome)), l = a.h === cid ? a.xh : a.xa; if (l.filter(x => names.has(x[0])).length < 7) a = null; }   // partita archiviata prima che la rosa fosse quella vera
   if (a) { list = a.h === cid ? a.xh : a.xa; const o = lmClub(a.h === cid ? a.a : a.h); tit = `Ultima formazione · ${esc(a.comp)} contro ${esc(o.name)} (${a.gh}-${a.ga})`; }
   else {
     const c = club(cid); if (!c) return '';
-    const f = lmOppList(cid, { n: 11, mod: c.mod || '4-4-2', gk: true });
-    list = f.list.map((x, i) => [x.n, x.r, i + 1]); tit = `Formazione tipo · ${esc(c.mod || '4-4-2')}`;
+    if (dbR && dbR.length >= 11) list = dbBestXI(dbR).map((d, i) => [d.cognome, d.ruolo, i + 1]);
+    else { const f = lmOppList(cid, { n: 11, mod: c.mod || '4-4-2', gk: true }); list = f.list.map((x, i) => [x.n, x.r, i + 1]); } tit = `Formazione tipo · ${esc(c.mod || '4-4-2')}`;
   }
   const by = r => list.filter(x => x[1] === r).map(x => esc(x[0])).join(', ');
   return `<h3 style="margin-top:14px">${tit}</h3><div class="kv" style="font-size:.9rem">${['P', 'D', 'C', 'A'].map(r => `<span class="mute">${ROLES[r].name}</span><span>${by(r) || '—'}</span>`).join('')}</div>`;

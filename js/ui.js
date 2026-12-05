@@ -908,6 +908,7 @@ function clubCard(id) {
     ${S.clubStats[c.id] ? `<span>Tu con questa maglia</span><span>${S.clubStats[c.id].pres} presenze, ${S.clubStats[c.id].gol} gol</span>` : ''}</div>
    ${typeof palmaresHTML === 'function' && palmaresHTML(c) ? `<h3 style="margin-top:14px">Palmarès</h3><p>${palmaresHTML(c)}</p>` : ''}
    ${typeof cupsCard === 'function' && cupsCard(c.id) ? `<h3 style="margin-top:14px">Coppe in corso</h3>${cupsCard(c.id)}` : ''}
+   ${typeof bLink === 'function' && (bLink(), c.bteam != null || c.parent != null) ? `<p style="margin:10px 0 0">${c.bteam != null ? 'Seconda squadra: <a class="lnk" data-lc="' + c.bteam + '">' + esc(club(c.bteam).name) + '</a> (' + esc(lgName(club(c.bteam))) + ')' : 'È la seconda squadra di <a class="lnk" data-lc="' + c.parent + '">' + esc(club(c.parent).name) + '</a>: non può salire nella stessa categoria; i giocatori passano da una squadra all\'altra senza trasferimento.'}</p>` : ''}
    ${typeof clubCondTxt === 'function' && c.tier != null ? `<p class="mute" style="margin:10px 0 0">In questo momento: ${clubCondTxt(c.id)}.</p>` : ''}
    ${typeof clubLastXI === 'function' ? clubLastXI(c.id) : ''}
    <h3 style="margin-top:14px">Maglie</h3>${kitsCard(c)}

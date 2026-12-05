@@ -193,7 +193,10 @@ function tacRate(xi, gf, ga, LM) {
     let v = 6.1 + (gf - ga) * 0.25 + gauss() * 0.55;
     if (LM) { const myS = LM.mySide; LM.M.ev.forEach(e => { if (e.t === 'gol' && e.s === myS) { const o = slotAt(LM.T[myS][e.p], e.k); if (o.id === x.id) v += 0.9; const a = e.as != null && slotAt(LM.T[myS][e.as], e.k); if (a && a.id === x.id) v += 0.4; } }); }
     if (x.ruolo === 'P') v += ga === 0 ? 0.6 : -ga * 0.2;
-    x.vt = (x.vt || []).concat(Math.round(clamp(v, 4.5, 9.5) * 2) / 2).slice(-5);
+    const vv = Math.round(clamp(v, 4.5, 9.5) * 2) / 2;
+    x.vt = (x.vt || []).concat(vv).slice(-5);
+    if (x.vsS !== S.season) { x.vsS = S.season; x.vs = 0; x.vn = 0; }   // media voto della stagione
+    x.vs += vv; x.vn++;
   });
 }
 // ogni settimana: affiatamento (settimane in rosa) e intesa con il sistema di gioco
@@ -293,13 +296,13 @@ function rosterView() {
     const st = inXI.has(x.id) ? '<span class="pill" style="background:var(--ok);color:#000">titolare</span>' : bench.has(x.id) ? '<span class="pill">panchina</span>' : '';
     return `<tr><td class="n">${x.num}</td><td><a class="lnk" data-lr="${x.id}">${esc(x.nome[0])}. ${esc(x.cognome)}</a> ${st}${x.inj ? ` <span class="bad-t">✚${x.inj}</span>` : ''}${x.nuovo === S.season ? ' <span class="pill">nuovo</span>' : ''}</td><td class="n">${x.eta}</td>
       <td data-k="${posK(i.g)}" title="${pl.map(k => PG[k] + ' ' + Math.round(posMap(x)[k])).join(', ')}"><b>${PG_S[i.g]}</b>${pl.length > 1 ? ' <span class="mute">' + pl.slice(1, 3).map(k => PG_S[k]).join(' ') + '</span>' : ''}</td>
-      <td class="n" data-v="${x.ovr}">${starStr(i.stars)}</td><td class="n">${i.form != null ? i.form.toFixed(1) : '—'}</td><td class="n">${i.aff}</td><td class="n">${i.sys}</td><td class="n" data-v="${i.rk}">${idxTxt(i)}</td>
+      <td class="n" data-v="${x.ovr}">${starStr(i.stars)}</td><td style="white-space:nowrap">${(x.vt || []).map(v => `<span class="vchip ${v >= 7 ? 'ok' : v < 6 ? 'ko' : ''}">${v}</span>`).join('') || '<span class="mute">—</span>'}</td><td class="n" data-k="${x.vsS === S.season && x.vn ? (x.vs / x.vn).toFixed(2) : 0}">${x.vsS === S.season && x.vn ? '<b>' + (x.vs / x.vn).toFixed(2) + '</b> <span class="mute">(' + x.vn + ')</span>' : '—'}</td><td class="n">${i.aff}</td><td class="n">${i.sys}</td><td class="n" data-v="${i.rk}">${idxTxt(i)}</td>
       <td class="n">${x.pres}</td><td class="n">${x.gol}</td>${typeof condCells === 'function' ? condCells(x) + '<td>' + restSel(x) + '</td>' : '<td></td><td></td><td></td>'}
-      ${Object.keys(AT_S).filter(k => (k !== 'rif' && k !== 'pre') || x.ruolo === 'P').length && Object.keys(AT_S).map(k => `<td class="n ${col(at[k])}">${(k === 'rif' || k === 'pre') && x.ruolo !== 'P' ? '' : at[k]}</td>`).join('')}</tr>`;
+      ${Object.keys(AT_S).filter(k => (k !== 'rif' && k !== 'pre') || x.ruolo === 'P').length && Object.keys(AT_S).map(k => `<td class="n ${col(at[k])}">${(k === 'rif' || k === 'pre') && x.ruolo !== 'P' ? '' : Math.round(at[k])}</td>`).join('')}</tr>`;
   }).join('');
   return `<div class="grid" style="grid-template-columns:minmax(0,1fr)"><div class="card"><h3>Rosa · ${esc(teamLabel(j.clubId, j.team))}</h3>
-    <p class="mute" style="font-size:.85rem;margin-top:0">Capacità: livello rispetto alla squadra. Andamento: media voto delle ultime 5. Affiatamento: da quanto è con voi e quanto è unito il gruppo (0-100). Sistema: quanto è adatto al tuo modo di allenare (${esc(STILI[coachStyleOf()] || '')}). Confronto: posto nella gerarchia della sua posizione. Cond.: condizione fisica (cala giocando e con i carichi, torna con il riposo). Stress: sale con partite di fila, sconfitte e critiche. Tocca un'intestazione per ordinare, un nome per la scheda completa. Formazione, panchina e calci piazzati sono in <b>Tattica</b>.</p>
-    <div style="overflow-x:auto"><table><tr><th class="n">N°</th><th>Giocatore</th><th class="n">Età</th><th>Posizioni</th><th class="n">Capacità</th><th class="n">Andam.</th><th class="n">Affiat.</th><th class="n">Sistema</th><th class="n">Confronto</th><th class="n">Pres</th><th class="n">Gol</th><th class="n" title="Condizione fisica: 100% = fresco">Cond.</th><th title="Stress">Stress</th><th title="Mettilo a riposo">Riposo</th>
+    <p class="mute" style="font-size:.85rem;margin-top:0">Capacità: livello rispetto alla squadra. Ultime 5: le ultime pagelle. Media: media voto della stagione (tra parentesi le partite con voto). Affiatamento: da quanto è con voi e quanto è unito il gruppo (0-100). Sistema: quanto è adatto al tuo modo di allenare (${esc(STILI[coachStyleOf()] || '')}). Confronto: posto nella gerarchia della sua posizione. Cond.: condizione fisica (cala giocando e con i carichi, torna con il riposo). Stress: sale con partite di fila, sconfitte e critiche. Tocca un'intestazione per ordinare, un nome per la scheda completa. Formazione, panchina e calci piazzati sono in <b>Tattica</b>.</p>
+    <div style="overflow-x:auto"><table><tr><th class="n">N°</th><th>Giocatore</th><th class="n">Età</th><th>Posizioni</th><th class="n">Capacità</th><th title="Le ultime 5 pagelle (la più recente a destra)">Ultime 5</th><th class="n" title="Media voto della stagione">Media</th><th class="n">Affiat.</th><th class="n">Sistema</th><th class="n">Confronto</th><th class="n">Pres</th><th class="n">Gol</th><th class="n" title="Condizione fisica: 100% = fresco">Cond.</th><th title="Stress">Stress</th><th title="Mettilo a riposo">Riposo</th>
     ${Object.values(AT_S).map(n => `<th class="n">${n}</th>`).join('')}</tr>${rows}</table></div></div>
     ${f.n !== 11 ? '' : ''}</div>`;
 }

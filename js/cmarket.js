@@ -288,6 +288,7 @@ function cmView() {
        <select id="cmRu" style="width:auto">${[['', 'qualsiasi ruolo da noi'], ['tit', 'da titolare'], ['rot', 'da rotazione'], ['ris', 'riserva']].map(([k, n]) => `<option value="${k}" ${(F.ruo || '') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
      <table class="sortable"><tr><th>Giocatore</th><th>Pos.</th><th class="n">Età</th><th>Squadra</th><th class="n" title="Più lo conosci (osservatori, stesso campionato), più la stima è precisa">Livello stimato</th><th class="n">Cartellino</th><th class="n">Ingaggio</th><th title="Che ruolo avrebbe da noi, secondo la stima">Da noi</th><th title="Probabilità che la trattativa vada in porto, secondo il DS">Fattibilità</th><th></th></tr>${rows || '<tr><td class="mute" colspan="10">Nessuno con questi filtri.</td></tr>'}</table></div>
    <div class="card"><h3>In uscita</h3><table><tr><th>Giocatore</th><th>Pos.</th><th class="n">Età</th><th class="n">Liv.</th><th>Mandato</th><th>Indicazione al DS</th></tr>${ros}</table></div>
+   ${typeof bCoachHTML === 'function' ? bCoachHTML() : ''}
    ${typeof cmVivHTML === 'function' ? cmVivHTML(m) : ''}
    ${typeof cmOutHTML === 'function' ? cmOutHTML(m) : ''}
    ${log ? `<div class="card"><h3>Movimenti</h3><table>${log}</table></div>` : ''}</div>`;
@@ -298,6 +299,7 @@ function bindCm() {
   document.querySelectorAll('[data-cma]').forEach(b => b.onclick = () => { toast(cmAsk(b.dataset.cma, 'acq')); saveLocal(); render(); });
   document.querySelectorAll('[data-cms]').forEach(b => b.onclick = () => { toast(cmScout(b.dataset.cms)); saveLocal(); render(); });
   document.querySelectorAll('[data-cmd]').forEach(b => b.onclick = () => cmPropose(b.dataset.cmd));
+  if (typeof bCoachBind === 'function') bCoachBind();
   document.querySelectorAll('[data-vpr]').forEach(b => b.onclick = () => { toast(cmPromote(b.dataset.vpr, false)); saveLocal(); render(); });
   document.querySelectorAll('[data-vag]').forEach(b => b.onclick = () => { toast(cmPromote(b.dataset.vag, true)); saveLocal(); render(); });
   document.querySelectorAll('[data-rb]').forEach(b => b.onclick = () => { toast(cmBuyBack(+b.dataset.rb)); saveLocal(); render(); });
