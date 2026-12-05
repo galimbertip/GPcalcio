@@ -908,6 +908,7 @@ function clubCard(id) {
     ${S.clubStats[c.id] ? `<span>Tu con questa maglia</span><span>${S.clubStats[c.id].pres} presenze, ${S.clubStats[c.id].gol} gol</span>` : ''}</div>
    ${typeof palmaresHTML === 'function' && palmaresHTML(c) ? `<h3 style="margin-top:14px">Palmarès</h3><p>${palmaresHTML(c)}</p>` : ''}
    ${typeof cupsCard === 'function' && cupsCard(c.id) ? `<h3 style="margin-top:14px">Coppe in corso</h3>${cupsCard(c.id)}` : ''}
+   ${typeof clubCondTxt === 'function' && c.tier != null ? `<p class="mute" style="margin:10px 0 0">In questo momento: ${clubCondTxt(c.id)}.</p>` : ''}
    ${typeof clubLastXI === 'function' ? clubLastXI(c.id) : ''}
    <h3 style="margin-top:14px">Maglie</h3>${kitsCard(c)}
    <h3 style="margin-top:14px">Ultime stagioni</h3>${hist.length ? `<table>${hist.map(h => `<tr><td>${seasonLabel(h.s)}</td><td>${h.lg && typeof FXL !== 'undefined' && FXL[h.lg] ? FXL[h.lg].name : TIERS[h.t].name + (TIERS[h.t].gironi > 1 ? ' ' + GIRONI[h.g] : '')}</td><td class="n">${h.p}°/${h.n}</td><td>${h.e === 'P' ? '<span class="ok-t">promossa</span>' : h.e === 'R' ? '<span class="bad-t">retrocessa</span>' : ''}</td></tr>`).join('')}</table>` : '<p class="mute">Nessuna stagione conclusa da quando giochi.</p>'}

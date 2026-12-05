@@ -204,12 +204,12 @@ function mkStart(pid, kind, t) {
     if (x.ln) return 'È in prestito: se ne riparla a fine prestito';
     if (x.cl === -1) { if (!s.free) return 'Fino al 1° luglio non si possono tesserare svincolati'; t.f = 'sv'; }
     else if (t.f === 'pz') { if (x.ct > 1 || S.week < 18 || S.week > END_WEEK) return 'Il precontratto si firma solo con chi ha il contratto in scadenza a giugno, da gennaio'; }
-    else if (!s.open) return 'Mercato chiuso: ' + mkSessTxt(me.tier).replace(/<[^>]+>/g, '');
+    else if (!s.open) t.wait = 1;   // a mercato chiuso l'offerta si prepara e parte all'apertura della finestra
     if (rosterOf(mine).length + m.neg.filter(n => n.kind === 'buy' && n.st === 'pl').length >= 30) return 'Rosa piena (massimo 30 giocatori)';
     const up = (t.fee || 0) / (t.rate || 1);
     if (up > mkBudget().tr) return 'Il budget per i trasferimenti non basta (' + eur(Math.round(mkBudget().tr)) + ')';
   }
-  const n = { rate: t.rate || 1, cp: t.cp != null ? t.cp : null, id: m.nid++, pid, kind, f: t.f || (kind === 'ren' ? 'ren' : 'def'), fee: t.fee || 0, risc: t.risc || 0, so: t.so || 0,
+  const n = { wait: t.wait || 0, rate: t.rate || 1, cp: t.cp != null ? t.cp : null, id: m.nid++, pid, kind, f: t.f || (kind === 'ren' ? 'ren' : 'def'), fee: t.fee || 0, risc: t.risc || 0, so: t.so || 0,
     buyer: kind === 'sell' ? t.buyer : mine, seller: x.cl, st: 'club', rnd: 0, prnd: 0, pat: 3, k: rnd(0.9, 1.12), k2: rnd(0.88, 1.0), due: mkNow() + 1, turn: 'them', log: [], ws: S.week, la: mkNow() };
   if (kind === 'ren' || n.f === 'sv' || n.f === 'pz') { n.st = 'pl'; n.want = mkWant(n); n.turn = 'me'; }
   m.neg.push(n);
@@ -244,6 +244,8 @@ function mkTick() {
     if (['ok', 'ko'].includes(n.st)) continue;
     const x = DB.pl[n.pid];
     if (!x || (n.kind !== 'ren' && n.f !== 'pz' && n.kind !== 'sell' && x.cl !== n.seller) || (n.kind === 'sell' && x.cl !== mine)) { n.st = 'ko'; mkPost(n, 'Trattativa saltata: ' + mkWho(n), 'Il giocatore non è più disponibile.', false); continue; }
+    // offerte preparate a mercato chiuso: partono quando si apre la finestra
+    if (n.wait) { if (!mkSess(club(n.buyer).tier).open) continue; n.wait = 0; n.due = now; n.la = now; mkPost(n, 'Offerta partita: ' + mkWho(n), 'Si è aperto il mercato: l\'offerta preparata è stata inviata. Risposta la prossima settimana.', false); continue; }
     // a mercato chiuso le operazioni non depositate saltano
     const tierW = n.kind === 'sell' ? club(mine).tier : club(n.buyer).tier;
     if (n.kind !== 'ren' && n.f !== 'sv' && n.f !== 'pz' && !mkSess(tierW).open && mkNow() - (n.la || 0) > 1) { n.st = 'ko';   // (una settimana di tolleranza per le risposte all'ultimo giorno)

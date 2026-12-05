@@ -257,7 +257,7 @@ CVIEWS.comp = () => {
   return `<div class="grid">${tableCard(comp, j.clubId)}${j.team === 'S' ? cupsBox(j.clubId) : ''}<div class="card"><h3>Risultati</h3>${resTable(S.myRes.slice().reverse())}</div></div>`;
 };
 CVIEWS.squadra = () => jobFormat().n === 11 && S.coach.job ? rosterView() : CVIEWS.squadraOld();
-CBIND.squadra = () => { if (!(jobFormat().n === 11 && S.coach.job)) CBIND.squadraOld(); };
+CBIND.squadra = () => { if (!(jobFormat().n === 11 && S.coach.job)) CBIND.squadraOld(); if (typeof restBind === 'function') restBind(() => S.coach.team.roster); };
 CVIEWS.tattica = () => tacticView();
 CBIND.tattica = () => tacBind();
 CVIEWS.oss = () => scoutsView();

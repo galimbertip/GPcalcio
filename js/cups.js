@@ -39,7 +39,7 @@ const isF = id => typeof id === 'string';
 function cupStr(id) {
   if (isF(id)) return FOREIGN[+id.slice(1)][2];
   if (S.mode === 'coach' && S.coach && S.coach.job && S.coach.job.clubId === id && S.coach.job.team === 'S' && S.coach.job.role === 'capo' && typeof coachTeamStr === 'function') return coachTeamStr();
-  return S.clubs[id].str + (S.clubs[id].stadB || 0) * 0.3;
+  return S.clubs[id].str + (S.clubs[id].stadB || 0) * 0.3 + (typeof clubCondMod === 'function' ? clubCondMod(id) : 0);
 }
 function cupName(id) { return isF(id) ? FOREIGN[+id.slice(1)][0] + ' (' + FOREIGN[+id.slice(1)][1] + ')' : S.clubs[id].name + (S.clubs[id].nat ? ' (' + S.clubs[id].nat + ')' : ''); }
 function cupSeed(id) { if (isF(id) || (S.clubs[id] && S.clubs[id].nat)) return 2000 + cupStr(id); const c = S.clubs[id]; return (TIERS.length - c.tier) * 100 + c.str; }
@@ -101,6 +101,7 @@ function cupGame(h, a, o, leg) {
   if (me != null && (h === me || a === me) && typeof lmCupGame === 'function') { const x = lmCupGame(h, a, o, leg, sh, sa); g = x.g; M = x.M; }   // la tua partita: minuto per minuto, da guardare in 2D
   else if (o.neutral) { const d = (sh - sa) / 9; g = [poisson(clamp(1.27 + 0.5 * d, 0.15, 6)), poisson(clamp(1.27 - 0.5 * d, 0.15, 6))]; }
   else g = simMatch(sh, sa);
+  if (typeof clubPlayed === 'function') { clubPlayed(h, g[0], g[1]); clubPlayed(a, g[1], g[0]); }
   const rec = cupMine(o, h, a, g[0], g[1], leg);
   if (M) lmCupBuild(h, a, o, leg, M, rec);
   return g;

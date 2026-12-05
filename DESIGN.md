@@ -465,8 +465,22 @@ Regole della stagione 2026/27 (FIGC, Lega B, Lega Pro, LND, UEFA). Il nostro mon
 - **Amichevoli:** si cercano settimane libere nei sei mesi successivi (prima solo nelle dieci settimane dopo).
 - **Cognomi stranieri:** niente doppioni nella stessa squadra.
 
+## V.0.17.1 — recupero a giorni, riposo, avversari stanchi, salvataggi sicuri (fatto)
+- **Recupero a giorni, non a clic:** la stanchezza sale il giorno della partita e cala ogni giorno (più in fretta con le sedute di recupero, più piano per i più anziani e con carichi pesanti); si vede risalire la condizione mentre scorri la settimana, e alla partita conta quanto è rimasto. Due partite ravvicinate pesano.
+- **Riposo deciso da te** (Squadra → colonna Riposo): 2 giorni (salta gli allenamenti ma gioca), 1 o 2 settimane (salta anche le partite); «richiama» lo rimette a disposizione. Chi è a riposo non entra in formazione né in panchina.
+- **Stanchezza e stress per tutti:**
+  - le altre squadre hanno stanchezza e stress di squadra: salgono con le partite, comprese le coppe, e con le sconfitte, e pesano sulla loro forza in ogni partita, in tutte le modalità;
+  - si vedono nella scheda della società e prima del calcio d'inizio;
+  - da dirigente e da presidente ci sono condizione e stress di ogni giocatore della rosa.
+- **Salvataggi sicuri:**
+  - se la partita è aperta in due schede, quella rimasta indietro smette di salvare e chiede di ricaricare (prima l'ultima che salvava riportava indietro rosa e impostazioni);
+  - se un salvataggio non riesce, un avviso lo dice.
+- **Vice capitano** in Tattica, accanto a capitano e tiratori.
+- **DS a mercato chiuso:** l'offerta si prepara e parte all'apertura della finestra.
+- **Correzione:** le tabelle del DS e del presidente si erano rovinate per un conflitto di stile introdotto con il nuovo Mercato; sistemate.
+
 ## Roadmap
-- **V.0.17.1 — anagrafe anche da allenatore:** i giocatori del mercato e delle altre squadre presi dall'anagrafe (tutte le categorie, giovanili comprese) invece che generati; il vivaio collegato alle giovanili vere del club.
+- **V.0.17.2 — anagrafe anche da allenatore:** i giocatori del mercato e delle altre squadre presi dall'anagrafe (tutte le categorie, giovanili comprese) invece che generati; il vivaio collegato alle giovanili vere del club.
 - **V.0.18 — campo e crescita:** affiatamento per posizione e per coppia di compagni; allenamenti individuali (anche in un nuovo ruolo); crescita legata a minuti e allenamento; in partita le formazioni delle due squadre con il voto in tempo reale; scelta dei numeri di maglia a inizio stagione (scelta, asta, dado, a caso).
 - **V.0.19 — mondo:** stagione dal 1/7 al 30/6 (sorteggi, rientri dai prestiti, fine attività); anagrafe di arbitri, guardalinee e giornalisti; classifiche secondarie (marcatori, Pallone d'Oro…); nazionali di tutti i paesi.
 - **Poi:** tutti i campionati del mondo, uno alla volta.

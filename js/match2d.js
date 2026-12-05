@@ -299,7 +299,7 @@ function matchView() {
    <div class="card lm-main">
     <div class="lm-score"><span>${crest(ch)} <b>${esc(ch.name)}</b></span><span class="lm-res" id="lmRes">0 - 0</span><span><b>${esc(ca.name)}</b> ${crest(ca)}</span></div>
     <div class="mute" style="text-align:center;font-size:.85rem">${esc(LM.comp)} · <span id="lmMin">0'</span></div>
-    ${lmPreKick(LM) ? `<div class="lm-kick"><div><b>${esc(ch.name)} – ${esc(ca.name)}</b><br><span class="mute">${esc(LM.comp)}</span></div><button class="pri" id="lmKick">⚽ Via!</button></div>` : ''}
+    ${lmPreKick(LM) ? `<div class="lm-kick"><div><b>${esc(ch.name)} – ${esc(ca.name)}</b><br><span class="mute">${esc(LM.comp)}${typeof clubCondTxt === 'function' ? ' · ' + esc(ch.name) + ': ' + clubCondTxt(LM.h) + ' · ' + esc(ca.name) + ': ' + clubCondTxt(LM.a) : ''}</span></div><button class="pri" id="lmKick">⚽ Via!</button></div>` : ''}
     <canvas id="lmCv" width="1050" height="680" style="display:block;width:min(100%, calc(58vh * 1.544));margin:8px auto 0;border-radius:8px;background:#2e7d32"></canvas>
     <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">
       <button class="pri" id="lmPlay" title="In pausa puoi fare cambi e dare indicazioni">${LMV.play ? '⏸ Pausa' : '▶ Gioca'}</button>

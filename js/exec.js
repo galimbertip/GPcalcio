@@ -263,6 +263,7 @@ function advanceExecWeek() {
   let rec = null;
   if (pm && pm.result) { rec = execMatch(pm); if (typeof lmBuild === 'function') lmBuild(pm, null); if (j.role === 'pres' && typeof presMatch === 'function') { presMatch(pm.result); if (pm.result.spett) rec.why = pm.result.spett + ' spettatori'; } }
   if (typeof flowMarkB === 'function') flowMarkB();
+  if (typeof condWeekClub === 'function') condWeekClub();   // stanchezza e stress della rosa del club
   execWeekly();
   execEvents();
   return rec;

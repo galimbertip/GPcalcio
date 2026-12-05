@@ -314,7 +314,7 @@ function availableXI(auto) {
   const t = C_().team, f = jobFormat(), roles = slotRoles(f);
   if (f.n === 11 && typeof tacXI === 'function') return tacXI(t, auto).filter(Boolean);   // V.0.14.0: caselle della tattica
   if (t.xi && !t.xs) { t.xi = t.xi.map(id => t.roster.find(x => x.id === id)).filter(Boolean).sort((a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo)).map(x => x.id); t.xs = 1; }   // formazioni di prima della V.0.6.3
-  const fit = t.roster.filter(x => x.inj === 0), used = new Set(), xi = new Array(roles.length).fill(null);
+  const fit = t.roster.filter(x => x.inj === 0 && !(typeof resting === 'function' && resting(x))), used = new Set(), xi = new Array(roles.length).fill(null);
   if (!auto && t.xi) t.xi.forEach((id, i) => { if (i >= roles.length || id == null) return; const x = fit.find(z => z.id === id); if (x && !used.has(x)) { xi[i] = x; used.add(x); } });
   roles.forEach((r, i) => {
     if (xi[i]) return;
@@ -380,7 +380,7 @@ function teamWeek() {
       const target = x.pot * interp(AGE_CURVE, x.eta + S.week / 52);
       if (target > x.ovr) x.ovr += (target - x.ovr) * 0.02 * (0.6 + tec * 0.08) * (0.7 + a.gio / 30) * tm;
     }
-    if (!off && R() < 0.0035 * (0.5 + load / 7) * (t.forma < 50 ? 1.6 : 1) * (rec >= 2 ? 0.75 : 1) * im * (1 + Math.max(0, (x.fat || 0) - 65) / 30)) x.inj = rint(1, 6);
+    if (!off && R() < 0.0035 * (0.5 + load / 7) * (t.forma < 50 ? 1.6 : 1) * (rec >= 2 ? 0.75 : 1) * im * (1 + Math.max(0, (typeof fatOf === 'function' ? fatOf(x) : 0) - 65) / 30)) x.inj = rint(1, 6);
   });
 }
 function coachWeekPlan(week) {

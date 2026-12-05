@@ -88,7 +88,7 @@ function scoutsView() {
   const rows = st.map(o => `<tr><td><b>${esc(o.n)}</b></td><td>${starStr(clamp(o.q / 4, 0.5, 5))}</td><td>${ZONE_N[o.z]}</td><td>${task(o)}</td>
     <td class="n" style="white-space:nowrap">${cmBusy(m, o.id) ? '' : `<button data-oo="${o.id}" ${nx ? '' : 'disabled'}>Avversario</button> <button data-oc="${o.id}" class="pri">Cerca</button>`}</td></tr>`).join('');
   const seg = m.pool.filter(x => x.seg || x.rpt).slice(0, 12).map(x => `<tr><td><b>${esc(x.nome)} ${esc(x.cognome)}</b> <span class="mute">${esc(x.seg || 'relazione')}</span></td><td>${PG_S[bestPos(x)]}</td><td class="n">${x.eta}</td><td>${x.from >= 0 ? esc(club(x.from).name) : 'svincolato'}</td><td class="n">${cmRange(x)}</td><td class="n">${x.fee ? eur(x.fee) : '—'}</td></tr>`).join('');
-  return `<div class="stack">
+  return `<div class="vstack">
    <div class="card hl"><h3>Osservatori · ${esc(club(S.coach.job.clubId).name)}</h3>
     <p class="mute" style="font-size:.85rem;margin-top:0">Più un osservatore è bravo, più le sue relazioni sono precise e veloci; nella sua zona lavora meglio. Per andare a vedere un giocatore preciso usa «Osserva» nel Mercato.</p>
     <table><tr><th>Osservatore</th><th>Bravura</th><th>Zona</th><th>Incarico</th><th></th></tr>${rows}</table>

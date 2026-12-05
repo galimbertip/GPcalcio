@@ -201,11 +201,14 @@ table.fm tr.xr td.rl{color:var(--gold)}
 .lm-kick button{font-size:1.15rem;padding:10px 26px}
 
 /* pagine con tabelle larghe: una card sotto l'altra, a tutta larghezza */
-.stack{display:flex;flex-direction:column;gap:14px}
-.stack>.card{min-width:0;overflow-x:auto}
-.stack table{min-width:640px}
+.vstack{display:flex;flex-direction:column;gap:14px}
+.vstack>.card{min-width:0;overflow-x:auto}
+.vstack table{min-width:640px}
 
 /* stanchezza */
 .cbar{display:inline-block;width:42px;height:7px;border-radius:4px;background:rgba(127,127,127,.25);vertical-align:middle;overflow:hidden}
 .cbar i{display:block;height:100%}
 .warn-t{color:#f59e0b}
+
+.stale-bar{position:fixed;left:0;right:0;bottom:0;z-index:999;background:#b45309;color:#fff;padding:10px 16px;font-weight:600;display:flex;gap:12px;align-items:center;justify-content:center}
+.stale-bar button{background:#fff;color:#111}

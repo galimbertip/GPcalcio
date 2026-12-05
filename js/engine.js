@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.17.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.17.1', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -207,7 +207,7 @@ function youthGrowth(comp) {
   const a = comp.age0 + Math.min(Math.max((comp.w0 || 1) - 1, 0), 39) / 52, w = Math.min(Math.max(S.week - (comp.w0 || 1), 0), 39 - Math.min((comp.w0 || 1) - 1, 39)) / 52;
   return interp(AGE_CURVE, a + w) / interp(AGE_CURVE, a);
 }
-function teamStr(comp, id) { return comp.kind === 'senior' ? S.clubs[id].str : comp.str[id] * youthGrowth(comp); }
+function teamStr(comp, id) { return comp.kind === 'senior' ? S.clubs[id].str + (typeof clubCondMod === 'function' ? clubCondMod(id) : 0) : comp.str[id] * youthGrowth(comp); }   // stanchezza e stress di squadra
 function sortedTable(comp) {
   return Object.entries(comp.table).map(([id, r]) => Object.assign({ id: +id }, r))
     .sort((a, b) => b.pt - a.pt || (b.gf - b.gs) - (a.gf - a.gs) || b.gf - a.gf || a.id - b.id);
@@ -279,6 +279,7 @@ function simRound(comp, wk, pm) {
     const live = mine && typeof liveMatch === 'function' ? liveMatch(sh, sa) : null;   // la mia partita si gioca minuto per minuto
     const [gh, ga] = live ? [live.gh, live.ga] : simMatch(sh, sa);
     comp.last.res.push([h, a, gh, ga]);
+    if (comp.kind === 'senior' && typeof clubPlayed === 'function') { clubPlayed(h, gh, ga); clubPlayed(a, ga, gh); }
     const th = comp.table[h], ta = comp.table[a];
     th.g++; ta.g++; th.gf += gh; th.gs += ga; ta.gf += ga; ta.gs += gh;
     if (gh > ga) { th.v++; ta.p++; th.pt += 3; } else if (gh < ga) { ta.v++; th.p++; ta.pt += 3; } else { th.n++; ta.n++; th.pt++; ta.pt++; }
@@ -677,7 +678,7 @@ function rosterLato(x) { if (!x.lato) x.lato = x.ruolo === 'P' ? 'c' : pick(x.ru
 function assignPositions(starters, f) {
   const rows = lineSlots(f); if (!rows) return;
   const slots = []; rows.forEach((row, ri) => row.c.forEach((code, ci) => slots.push({ code, r: row.r, ri, ci, n: row.c.length, x: null })));
-  // V.0.17.0: conta il lato ma soprattutto quanto il giocatore sa giocare in quella casella (posizione naturale prima di tutto)
+  // V.0.17.1: conta il lato ma soprattutto quanto il giocatore sa giocare in quella casella (posizione naturale prima di tutto)
   const fitOf = (x, s) => typeof posFit === 'function' ? (x.me ? (myPosMap()[SLOT_G[s.code]] || 1) : posFit(x, s.code)) : 10;
   const dist = (x, s) => Math.abs(SIDE_I[x.lato || 'c'] - SIDE_I[POSTI[s.code].s]) * 0.6 + (20 - fitOf(x, s)) / 4;
   const put = (x, list) => { let best = null; list.forEach(s => { if (!s.x && (!best || dist(x, s) < dist(x, best))) best = s; }); if (best) { best.x = x; x.pos = best.code; x.ri = best.ri; x.ci = best.ci; x.rn = best.n; } };
@@ -1437,7 +1438,19 @@ function migrate() {
   });
   S.v = GAME.version;
 }
-function saveLocal() { try { localStorage.setItem(GAME.saveKey, JSON.stringify(S)); } catch (e) { } if (typeof dbSaveSoon === 'function') dbSaveSoon(); }
+// la partita aperta in un'altra scheda ha salvato dopo di noi: non sovrascrivere i suoi progressi
+let SAVE_STALE = false, SAVE_WARNED = 0;
+if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('storage', e => {
+  if (e.key !== GAME.saveKey || SAVE_STALE) return;
+  SAVE_STALE = true;
+  if (typeof document !== 'undefined') { const b = document.createElement('div'); b.className = 'stale-bar'; b.innerHTML = 'Questa partita è stata salvata da un\'altra scheda o finestra. Qui non salvo più, per non cancellare i progressi fatti là. <button onclick="location.reload()">Ricarica la partita</button>'; document.body.appendChild(b); }
+});
+function saveLocal() {
+  if (SAVE_STALE) return;
+  try { S.savedAt = Date.now(); localStorage.setItem(GAME.saveKey, JSON.stringify(S)); }
+  catch (e) { if (Date.now() - SAVE_WARNED > 60000 && typeof toast === 'function') { SAVE_WARNED = Date.now(); toast('⚠ Salvataggio non riuscito: lo spazio del browser è pieno. Esporta la partita da Salvataggi.'); } }
+  if (typeof dbSaveSoon === 'function') dbSaveSoon();
+}
 function loadLocal() { try { const t = localStorage.getItem(GAME.saveKey); if (t) { S = JSON.parse(t); migrate(); dbAfterLoad(); return true; } } catch (e) { } return false; }
 // l'anagrafe va con la partita: se manca (salvataggio di prima della V.0.6.2) si crea adesso
 function dbAfterLoad() {
