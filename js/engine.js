@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.17.4', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.18.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
 
@@ -678,7 +678,7 @@ function rosterLato(x) { if (!x.lato) x.lato = x.ruolo === 'P' ? 'c' : pick(x.ru
 function assignPositions(starters, f) {
   const rows = lineSlots(f); if (!rows) return;
   const slots = []; rows.forEach((row, ri) => row.c.forEach((code, ci) => slots.push({ code, r: row.r, ri, ci, n: row.c.length, x: null })));
-  // V.0.17.4: conta il lato ma soprattutto quanto il giocatore sa giocare in quella casella (posizione naturale prima di tutto)
+  // V.0.18.0: conta il lato ma soprattutto quanto il giocatore sa giocare in quella casella (posizione naturale prima di tutto)
   const fitOf = (x, s) => typeof posFit === 'function' ? (x.me ? (myPosMap()[SLOT_G[s.code]] || 1) : posFit(x, s.code)) : 10;
   const dist = (x, s) => Math.abs(SIDE_I[x.lato || 'c'] - SIDE_I[POSTI[s.code].s]) * 0.6 + (20 - fitOf(x, s)) / 4;
   const put = (x, list) => { let best = null; list.forEach(s => { if (!s.x && (!best || dist(x, s) < dist(x, best))) best = s; }); if (best) { best.x = x; x.pos = best.code; x.ri = best.ri; x.ci = best.ci; x.rn = best.n; } };
@@ -1458,7 +1458,7 @@ function dbAfterLoad() {
   DB = dbLoad();
   if (!DB && (S.mode === 'player' || !S.mode) && S.player && S.player.status !== 'retired') { dbInit(); dbSaveNow(); }
   // carriera da dirigente (V.0.7.0): anche il DS lavora sull'anagrafe
-  if (S.mode === 'coach' && !DB && typeof dbInit === 'function') { dbInit(); if (S.coach) S.coach.dbLinked = false; }   // allenatore (V.0.17.4): l'anagrafe serve anche qui
+  if (S.mode === 'coach' && !DB && typeof dbInit === 'function') { dbInit(); if (S.coach) S.coach.dbLinked = false; }   // allenatore (V.0.18.0): l'anagrafe serve anche qui
   if (S.mode === 'exec' && S.exec) {
     const e = S.exec;
     if (!DB) { dbInit(); }

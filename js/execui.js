@@ -219,8 +219,8 @@ async function mkBidUI(id) {
   const v = mkValue(x);
   const r = await modal(`Offerta per ${esc(mkNm(x))}`, `<div class="kv"><span>Squadra</span><span>${esc(club(x.cl).name)} (${lgName(club(x.cl))})</span><span>Valore stimato</span><span>${eur(v)}</span><span>Contratto</span><span>ancora ${x.ct} ${x.ct > 1 ? 'stagioni' : 'stagione'}</span>${x.cr ? `<span>Clausola rescissoria</span><span>${eur(x.cr)}</span>` : ''}<span>Budget</span><span>${eur(Math.round(S.exec.cl.budget.tr))}</span></div>
     <label>Formula</label><select id="mF">${[['def', 'Acquisto a titolo definitivo'], ['pre', 'Prestito secco (fino a fine stagione)'], ['dr', 'Prestito con diritto di riscatto'], ['ob', 'Prestito con obbligo di riscatto']].concat(pz ? [['pz', 'Precontratto a parametro zero (arriva a giugno)']] : []).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select>
-    <label>Cifra alla società adesso (€) — per i prestiti è il costo del prestito</label><input id="mFee" type="number" min="0" step="500" value="${Math.round(v * 0.85 / 500) * 500}">
-    <label>Riscatto a fine prestito (€)</label><input id="mRisc" type="number" min="0" step="500" value="${Math.round(v / 500) * 500}">
+    <label>Cifra alla società adesso (€) — per i prestiti è il costo del prestito</label><input id="mFee" type="number" min="0" step="500" value="${Math.round(v * 0.85 / 500) * 500}" oninput="moneyHint(this)"><span class="money-hint"></span>
+    <label>Riscatto a fine prestito (€)</label><input id="mRisc" type="number" min="0" step="500" value="${Math.round(v / 500) * 500}" oninput="moneyHint(this)"><span class="money-hint"></span>
     <label>Pagamento della cifra</label><select id="mRate"><option value="1">tutto subito</option><option value="2">in 2 rate (metà adesso, metà alla prossima estate)</option><option value="3">in 3 rate (un terzo l'anno)</option></select>
     <label>Contropartita tecnica (un tuo giocatore che va a loro)</label><select id="mCp"><option value="">nessuna</option>${rosterOf(mkMine()).filter(y => !y.ln && y.id !== x.id).sort((a, b) => mkValue(b) - mkValue(a)).slice(0, 25).map(y => `<option value="${y.id}">${esc(mkNm(y))} · ${PG_S[bestPos(y)]} · ${eur(mkValue(y))}</option>`).join('')}</select>
     <label>Percentuale sulla futura rivendita a loro (solo definitivo)</label><select id="mSo">${[0, 10, 15, 20, 30].map(n => `<option value="${n}">${n ? n + '%' : 'nessuna'}</option>`).join('')}</select>
@@ -233,10 +233,10 @@ async function mkBidUI(id) {
 async function mkContractUI(n) {
   const x = DB.pl[n.pid], w = n.want, pro = club(n.buyer).tier <= 2;
   const r = await modal(`Contratto per ${esc(mkNm(x))}`, `<p>Il procuratore chiede <b>${eur(w.w)}</b> l'anno per <b>${w.y}</b> ${w.y > 1 ? 'stagioni' : 'stagione'}${w.comm ? ` (più ${eur(w.comm)} di commissione)` : ''}.</p>
-    <label>Ingaggio annuo (€)</label><input id="cW" type="number" min="0" step="100" value="${Math.round(w.w * 0.93 / 100) * 100}">
+    <label>Ingaggio annuo (€)</label><input id="cW" type="number" min="0" step="100" value="${Math.round(w.w * 0.93 / 100) * 100}" oninput="moneyHint(this)"><span class="money-hint"></span>
     <label>Durata${n.kind === 'ren' ? ' (dalla prossima stagione)' : ''}</label><select id="cY">${[1, 2, 3, 4, 5].map(k => `<option ${k === w.y ? 'selected' : ''}>${k}</option>`).join('')}</select>
-    <label>Bonus alla firma (€, dal budget trasferimenti)</label><input id="cB" type="number" min="0" step="500" value="0">
-    ${pro ? '<label>Clausola rescissoria (€, 0 = nessuna)</label><input id="cR" type="number" min="0" step="10000" value="0">' : ''}
+    <label>Bonus alla firma (€, dal budget trasferimenti)</label><input id="cB" type="number" min="0" step="500" value="0" oninput="moneyHint(this)"><span class="money-hint"></span>
+    ${pro ? '<label>Clausola rescissoria (€, 0 = nessuna)</label><input id="cR" type="number" min="0" step="10000" value="0" oninput="moneyHint(this)"><span class="money-hint"></span>' : ''}
     <p class="mute" style="font-size:.8rem">Il bonus alla firma conta come ingaggio spalmato sugli anni. Una clausola bassa piace al giocatore (può liberarsi più facilmente), una molto alta no.</p>`,
     [['Annulla'], ['Proponi', 'pri']], () => ({ w: +$('#cW').value || 0, y: +$('#cY').value || 1, bf: +$('#cB').value || 0, cr: $('#cR') ? +$('#cR').value || 0 : 0 }));
   if (r.i !== 1) return;
@@ -244,14 +244,14 @@ async function mkContractUI(n) {
 }
 async function mkRelUI(n) {
   if (n.kind === 'sell') {
-    const r = await modal('Controproposta', `<label>Quanto chiedi (€)</label><input id="sF" type="number" min="0" step="500" value="${Math.round(n.fee * 1.25 / 500) * 500}">`, [['Annulla'], ['Invia', 'pri']], () => ({ fee: +$('#sF').value || 0 }));
+    const r = await modal('Controproposta', `<label>Quanto chiedi (€)</label><input id="sF" type="number" min="0" step="500" value="${Math.round(n.fee * 1.25 / 500) * 500}" oninput="moneyHint(this)"><span class="money-hint"></span>`, [['Annulla'], ['Invia', 'pri']], () => ({ fee: +$('#sF').value || 0 }));
     if (r.i === 1) { toast(mkAct(n.id, 'rel', r.data)); saveLocal(); render(); }
     return;
   }
   if (n.st === 'pl') return mkContractUI(n);
   const r = await modal('Nuova offerta', `<label>Formula</label><select id="mF">${['def', 'pre', 'dr', 'ob'].map(k => `<option value="${k}" ${n.f === k ? 'selected' : ''}>${FORM[k]}</option>`).join('')}</select>
-    <label>Cifra adesso (€)</label><input id="mFee" type="number" min="0" step="500" value="${(n.ask && n.ask.fee) || Math.round(n.fee * 1.15 / 500) * 500}">
-    <label>Riscatto (€)</label><input id="mRisc" type="number" min="0" step="500" value="${(n.ask && n.ask.risc) || n.risc}">
+    <label>Cifra adesso (€)</label><input id="mFee" type="number" min="0" step="500" value="${(n.ask && n.ask.fee) || Math.round(n.fee * 1.15 / 500) * 500}" oninput="moneyHint(this)"><span class="money-hint"></span>
+    <label>Riscatto (€)</label><input id="mRisc" type="number" min="0" step="500" value="${(n.ask && n.ask.risc) || n.risc}" oninput="moneyHint(this)"><span class="money-hint"></span>
     <label>Percentuale sulla rivendita</label><select id="mSo">${[0, 10, 15, 20, 30].map(k => `<option value="${k}" ${n.so === k ? 'selected' : ''}>${k ? k + '%' : 'nessuna'}</option>`).join('')}</select>`,
     [['Annulla'], ['Invia', 'pri']], () => ({ f: $('#mF').value, fee: +$('#mFee').value || 0, risc: +$('#mRisc').value || 0, so: +$('#mSo').value || 0 }));
   if (r.i !== 1) return;
@@ -274,6 +274,7 @@ function mkNegBox(n) {
     <span>Giocatore</span><span>${x ? mkPlLink(x) + ` (${mkR(x)}, ${plEta(x)} anni)` : '—'}</span>
     <span>${n.kind === 'sell' ? 'Acquirente' : 'Società'}</span><span>${n.kind === 'sell' ? mkClLink(n.buyer) : n.seller >= 0 && n.kind !== 'ren' ? mkClLink(n.seller) : n.kind === 'ren' ? 'la tua' : 'svincolato'}</span>
     <span>Fase</span><span>${phase}</span><span>Formula</span><span>${esc(mkTermsTxt(n))}</span>
+    ${x && x.cl >= 0 && n.kind !== 'ren' ? `<span>Valore di mercato</span><span>${eur(mkValue(x))} <span class="mute">· budget trasferimenti ${eur(Math.round(mkBudget().tr))}</span></span>` : ''}
     ${n.ask && n.st === 'club' && n.kind !== 'sell' ? `<span>Loro chiedono</span><span>${esc(mkTermsTxt(Object.assign({}, n, n.ask)))}</span>` : ''}
     ${n.want && n.st === 'pl' ? `<span>Il giocatore chiede</span><span>${eur(n.want.w)} l'anno · ${n.want.y} ${n.want.y > 1 ? 'stagioni' : 'stagione'}${n.want.comm ? ' · commissione ' + eur(n.want.comm) : ''}</span>` : ''}
     ${n.offer ? `<span>Tua ultima proposta</span><span>${esc(mkContrTxt(n.offer))}</span>` : ''}

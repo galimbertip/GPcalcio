@@ -159,7 +159,8 @@ function tacStrength(t, xi) {
   sl.forEach((q, i) => { const x = xi[i]; if (!x) return; s += lv(x) * fitMul(slotFit(x, q)); n++; });
   if (!xi[0] || posFit(xi[0], 'P') < 9) s *= 0.85;                    // senza un portiere vero!
   const prep = t.prep && t.prep.w === S.week ? t.prep.b : 0;   // relazione dell'osservatore sull'avversario
-  return n ? s / 11 + (famOf(t) - 50) / 25 + spBonus(t, xi) + prep : 0;
+  const chem = typeof chemBonus === 'function' ? chemBonus(t, xi) : 0;   // affiatamento tra compagni vicini
+  return n ? s / 11 + (famOf(t) - 50) / 25 + spBonus(t, xi) + prep + chem : 0;
 }
 // calci piazzati: chi li batte conta (un po')
 function spBonus(t, xi) {
@@ -286,7 +287,7 @@ const AT_S = { tec: 'Tec', pas: 'Pas', tir: 'Tir', dri: 'Dri', mar: 'Mar', con: 
 function rosterView() {
   const co = S.coach, j = co.job, t = co.team;
   if (!j || !t) return `<div class="card"><h2>Nessuna squadra</h2><p class="mute">Trova una panchina in <b>Lavoro</b>.</p></div>`;
-  const comp = jobComp(), str = teamStr(comp, j.clubId), xi = availableXI(false), inXI = new Set(xi.map(x => x.id)), f = jobFormat();
+  const comp = jobComp(), str = teamStr(comp, j.clubId), xi = availableXI(false), inXI = new Set(xi.map(x => x.id)), f = jobFormat(), capo = j.role === 'capo';
   const bench = f.n === 11 ? new Set(tacBench(t, tacXI(t, false)).map(x => x.id)) : new Set();
   tacNums(t);
   const ros = t.roster.slice().sort((a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo) || b.ovr - a.ovr);
@@ -294,15 +295,15 @@ function rosterView() {
   const rows = ros.map(x => {
     const i = idxOf(x, t, str), at = cmAt(x), pl = posList(x, 13);
     const st = inXI.has(x.id) ? '<span class="pill" style="background:var(--ok);color:#000">titolare</span>' : bench.has(x.id) ? '<span class="pill">panchina</span>' : '';
-    return `<tr><td class="n">${x.num}</td><td><a class="lnk" data-lr="${x.id}">${esc(x.nome[0])}. ${esc(x.cognome)}</a> ${st}${x.inj ? ` <span class="bad-t">✚${x.inj}</span>` : ''}${x.nuovo === S.season ? ' <span class="pill">nuovo</span>' : ''}</td><td class="n">${x.eta}</td>
+    return `<tr>${capo && typeof numCell === 'function' ? numCell(x) : `<td class="n">${x.num}</td>`}<td><a class="lnk" data-lr="${x.id}">${esc(x.nome[0])}. ${esc(x.cognome)}</a> ${st}${x.inj ? ` <span class="bad-t">✚${x.inj}</span>` : ''}${x.nuovo === S.season ? ' <span class="pill">nuovo</span>' : ''}</td><td class="n">${x.eta}</td>
       <td data-k="${posK(i.g)}" title="${pl.map(k => PG[k] + ' ' + Math.round(posMap(x)[k])).join(', ')}"><b>${PG_S[i.g]}</b>${pl.length > 1 ? ' <span class="mute">' + pl.slice(1, 3).map(k => PG_S[k]).join(' ') + '</span>' : ''}</td>
       <td class="n" data-v="${x.ovr}">${starStr(i.stars)}</td><td style="white-space:nowrap">${(x.vt || []).map(v => `<span class="vchip ${v >= 7 ? 'ok' : v < 6 ? 'ko' : ''}">${v}</span>`).join('') || '<span class="mute">—</span>'}</td><td class="n" data-k="${x.vsS === S.season && x.vn ? (x.vs / x.vn).toFixed(2) : 0}">${x.vsS === S.season && x.vn ? '<b>' + (x.vs / x.vn).toFixed(2) + '</b> <span class="mute">(' + x.vn + ')</span>' : '—'}</td><td class="n">${i.aff}</td><td class="n">${i.sys}</td><td class="n" data-v="${i.rk}">${idxTxt(i)}</td>
-      <td class="n">${x.pres}</td><td class="n">${x.gol}</td>${typeof condCells === 'function' ? condCells(x) + '<td>' + restSel(x) + '</td>' : '<td></td><td></td><td></td>'}
+      <td class="n">${x.pres}</td><td class="n">${x.gol}</td>${typeof condCells === 'function' ? condCells(x) + '<td>' + restSel(x) + '</td><td>' + (typeof indSel === 'function' ? indSel(x) : '') + '</td>' : '<td></td><td></td><td></td>'}
       ${Object.keys(AT_S).filter(k => (k !== 'rif' && k !== 'pre') || x.ruolo === 'P').length && Object.keys(AT_S).map(k => `<td class="n ${col(at[k])}">${(k === 'rif' || k === 'pre') && x.ruolo !== 'P' ? '' : Math.round(at[k])}</td>`).join('')}</tr>`;
   }).join('');
   return `<div class="grid" style="grid-template-columns:minmax(0,1fr)"><div class="card"><h3>Rosa · ${esc(teamLabel(j.clubId, j.team))}</h3>
     <p class="mute" style="font-size:.85rem;margin-top:0">Capacità: livello rispetto alla squadra. Ultime 5: le ultime pagelle. Media: media voto della stagione (tra parentesi le partite con voto). Affiatamento: da quanto è con voi e quanto è unito il gruppo (0-100). Sistema: quanto è adatto al tuo modo di allenare (${esc(STILI[coachStyleOf()] || '')}). Confronto: posto nella gerarchia della sua posizione. Cond.: condizione fisica (cala giocando e con i carichi, torna con il riposo). Stress: sale con partite di fila, sconfitte e critiche. Tocca un'intestazione per ordinare, un nome per la scheda completa. Formazione, panchina e calci piazzati sono in <b>Tattica</b>.</p>
-    <div style="overflow-x:auto"><table><tr><th class="n">N°</th><th>Giocatore</th><th class="n">Età</th><th>Posizioni</th><th class="n">Capacità</th><th title="Le ultime 5 pagelle (la più recente a destra)">Ultime 5</th><th class="n" title="Media voto della stagione">Media</th><th class="n">Affiat.</th><th class="n">Sistema</th><th class="n">Confronto</th><th class="n">Pres</th><th class="n">Gol</th><th class="n" title="Condizione fisica: 100% = fresco">Cond.</th><th title="Stress">Stress</th><th title="Mettilo a riposo">Riposo</th>
+    <div style="overflow-x:auto"><table><tr><th class="n">N°</th><th>Giocatore</th><th class="n">Età</th><th>Posizioni</th><th class="n">Capacità</th><th title="Le ultime 5 pagelle (la più recente a destra)">Ultime 5</th><th class="n" title="Media voto della stagione">Media</th><th class="n">Affiat.</th><th class="n">Sistema</th><th class="n">Confronto</th><th class="n">Pres</th><th class="n">Gol</th><th class="n" title="Condizione fisica: 100% = fresco">Cond.</th><th title="Stress">Stress</th><th title="Mettilo a riposo">Riposo</th><th title="Allenamento individuale">Individuale</th>
     ${Object.values(AT_S).map(n => `<th class="n">${n}</th>`).join('')}</tr>${rows}</table></div></div>
     ${f.n !== 11 ? '' : ''}</div>`;
 }
@@ -352,6 +353,7 @@ function tacticView() {
      <h3 style="margin-top:12px">Riserve e indisponibili</h3><table>${res.map(x => row(x, 'r')).join('') || '<tr><td class="mute">nessuno</td></tr>'}</table></div>
    <div class="card"><h3>Calci piazzati e fascia</h3><div class="kv">${spSel('cap', 'Capitano')}${spSel('vic', 'Vice capitano')}${spSel('rig', 'Rigori')}${spSel('pun', 'Punizioni')}${spSel('ang', 'Calci d\'angolo')}</div>
      <p class="mute" style="font-size:.82rem">Un buon rigorista e un buon tiratore di punizioni valgono qualche gol a stagione.</p></div>
+   ${typeof chemHTML === 'function' ? chemHTML(t) : ''}
    ${typeof amHTML === 'function' ? amHTML() : ''}</div>`;
 }
 function tacBind() {

@@ -259,8 +259,12 @@ function mkTick() {
 // la società che vende valuta la tua offerta
 function mkClubResp(n, x) {
   const s = club(n.seller), me = club(n.buyer), rk = plRank(x), tf = 1 + (S.exec.attrs.tra - 10) * 0.012;
-  let V = mkValue(x) * (rk === 'tit' ? 1.3 : rk === 'rot' ? 1 : 0.75) * n.k;
-  if (rk === 'tit' && me.tier >= s.tier && rosterOf(s.id).filter(y => y.ruolo === x.ruolo).sort((a, b) => b.ovr - a.ovr)[0] === x) V *= 1.35;   // il migliore: lo cedono solo a peso d'oro
+  // quanto chiedono: il valore, un po' di più per un titolare o il migliore, pesato sulle categorie di chi vende e di chi compra
+  const base = mkValue(x);
+  let V = base * (rk === 'tit' ? 1.15 : rk === 'rot' ? 1 : 0.8) * clamp(n.k, 0.92, 1.08);
+  if (rk === 'tit' && rosterOf(s.id).filter(y => y.ruolo === x.ruolo).sort((a, b) => b.ovr - a.ovr)[0] === x) V *= 1.15;   // il migliore della rosa
+  if (!s.nat && !me.nat) V *= me.tier < s.tier ? 1.1 : me.tier > s.tier ? 0.9 : 1;   // a un club più grande chiedono un po' di più, a uno più piccolo un po' meno
+  V = Math.min(V, base * 1.5);   // mai più di una volta e mezza il valore
   n.rnd++;
   const cpX = n.cp != null && DB.pl[n.cp] && DB.pl[n.cp].cl === n.buyer ? DB.pl[n.cp] : null, cpV = cpX ? mkValue(cpX) * (cpX.ovr >= s.str - 2 ? 0.9 : 0.6) : 0;   // gli serve davvero?
   const val = ((n.f === 'def' ? n.fee + n.so / 100 * V * 0.5 : n.f === 'pre' ? n.fee + V * 0.25 : n.f === 'dr' ? n.fee + n.risc * 0.6 : n.fee + n.risc * 0.95) * (1 - 0.04 * ((n.rate || 1) - 1)) + cpV) * tf;

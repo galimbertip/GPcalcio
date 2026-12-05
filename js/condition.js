@@ -46,7 +46,7 @@ function restSel(x) {
   const r = resting(x, dayNow()), opts = [[0, r ? 'richiama' : '—'], [2, '2 giorni'], [7, '1 settimana'], [14, '2 settimane']];
   return `<select data-rest="${x.id}" style="width:auto;padding:2px 4px;font-size:.8rem" title="Mettilo a riposo">${opts.map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select>`;
 }
-function restBind(list) { document.querySelectorAll('[data-rest]').forEach(s => s.onchange = () => { const x = list().find(z => String(z.id) === s.dataset.rest); if (x) { toast(condRest(x, +s.value)); saveLocal(); render(); } }); }
+function restBind(list) { document.querySelectorAll('[data-rest]').forEach(s => s.onchange = () => { const x = list().find(z => String(z.id) === s.dataset.rest); if (x) { toast(condRest(x, +s.value)); saveLocal(); setTimeout(render, 0); } }); }
 // minuti giocati questa settimana dalla squadra cid (campionato, coppe, amichevoli), in partite intere
 function condPlayed(cid) {
   const mins = {};

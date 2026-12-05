@@ -498,6 +498,7 @@ function advanceCoachWeek() {
   coachWeekly();
   coachEvents();
   if (S.week === PRE_WEEK_C && typeof preSpawn === 'function') preSpawn();
+  if (S.week === 1 && typeof numSpawn === 'function') numSpawn();   // numeri di maglia della nuova stagione
   if (typeof cmOn === 'function') { if (cmOn()) cmSnap(cmState()); else if (co.cm) delete co.cm.snap; }
   return rec;
 }
@@ -572,6 +573,7 @@ function coachEvents() {
   if (typeof cmWeek === 'function') cmWeek();                 // mercato: risposte del DS e offerte per i tuoi
   if (typeof tacWeek === 'function') { tacWeek(); amWeek(); }  // intesa con il sistema, amichevoli
   if (typeof condWeek === 'function') condWeek();             // stanchezza e stress
+  if (typeof growthWeek === 'function') growthWeek();         // crescita, allenamento individuale, affiatamento
   if (typeof dbOn === 'function' && dbOn()) {                  // il mondo dell'anagrafe: mercato delle altre squadre, forza, la tua rosa allineata
     dbMarketWeek(); if (S.week === 25) dbSyncStr();
     if (typeof coachDbSync === 'function') coachDbSync();

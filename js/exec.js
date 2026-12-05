@@ -315,6 +315,7 @@ function execEvents() {
   e.vac = e.vac.filter(v => v.exp >= nowAbs());
   const target = w >= 36 || w <= 4 ? 16 : 8;
   if (e.vac.length < target) refreshExecVac(Math.min(3, target - e.vac.length));
+  execSummerBudget();
   if (dbOn()) {                       // il mondo va avanti: mercato delle altre squadre, esoneri, forza
     dbMarketWeek();
     if (w === 25) dbSyncStr();
@@ -363,6 +364,19 @@ function execSeasonEnd() {
   }
   promoteRelegate();
 }
+// il budget della nuova stagione arriva quando si apre il mercato estivo (1° luglio), non a settembre
+function execNewBudget(e, c) {
+  e.cl.budget = { tr: Math.max(e.cl.budget.tr * 0.3, 0) + BUDGET[c.tier][0], wg: Math.max(BUDGET[c.tier][1], Math.round(wageBill() * 1.03 / 1000) * 1000) };
+  e.cl.budS = S.week > END_WEEK ? S.season + 1 : S.season;
+}
+function execSummerBudget() {
+  const e = E_(); if (!e.job || !e.cl || !e.cl.ds || !['ds', 'dt'].includes(e.job.role)) return;
+  const c = club(e.job.clubId), s = mkSess(c.tier);
+  if (S.week > END_WEEK && s.open && s.open.k === 'est' && e.cl.budS !== S.season + 1) {
+    execNewBudget(e, c);
+    addMsg('Presidente — ' + c.name, 'Il budget per il mercato estivo', `Si apre il mercato: per la prossima stagione hai ${eur(e.cl.budget.tr)} per i trasferimenti e un tetto ingaggi di ${eur(e.cl.budget.wg)}.`, { must: 1 });
+  }
+}
 function execNewSeason() {
   S.season++; S.week = 1;
   const e = E_();
@@ -373,7 +387,7 @@ function execNewSeason() {
     const c = club(e.job.clubId);
     e.ss = { v: 0, n: 0, p: 0 };
     if (e.cl && e.cl.ds) {         // crescita, età e contratti li gestisce l'anagrafe (dbSeasonEnd)
-      e.cl.budget = { tr: Math.max(e.cl.budget.tr * 0.3, 0) + BUDGET[c.tier][0], wg: Math.max(BUDGET[c.tier][1], Math.round(wageBill() * 1.03 / 1000) * 1000) };
+      if (e.cl.budS !== S.season) execNewBudget(e, c);   // di solito è già arrivato all'apertura del mercato estivo
       updateClubStrength();
     }
     if (e.cl && e.cl.vivaio) { e.cl.vivaio.forEach(x => x.eta++); e.cl.vivaio = e.cl.vivaio.filter(x => x.eta <= 19); if (e.cl.vivaio.length < 4) e.cl.vivaio.push(...genVivaio(c, 2)); }

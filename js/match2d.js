@@ -310,6 +310,7 @@ function matchView() {
    </div>
    <div class="card"><h3>Cronaca</h3><div id="lmFeed" class="lm-feed"></div>
      <h3 style="margin-top:12px">Statistiche</h3><div id="lmStats"></div>
+     <h3 style="margin-top:12px">Formazioni e voti</h3><div id="lmLine" class="lm-line"></div>
      ${LM.rec && LM.rec.played && LM.mode !== 'coach' ? `<h3 style="margin-top:12px">Tu</h3><div id="lmMe"></div>` : LM.rec && LM.mode !== 'coach' && LM.mode !== 'exec' ? `<p class="mute">Non hai giocato: ${esc(LM.rec.why || '')}.</p>` : ''}
      ${ctrl && LMV.ht && Math.abs(LMV.t - LM.M.len * 30) < 1 ? `<div class="card hl" style="margin-top:12px"><h3>Intervallo</h3><p class="mute" style="margin-top:0">Partita ferma: fai i cambi, cambia indicazioni${LM.talk ? '' : ' e parla alla squadra'}, poi riprendi.</p>
        ${LM.talk ? `<p>Discorso fatto: ${{ calma: 'calma e concentrazione', car: 'incoraggiamento', urla: 'sfuriata' }[LM.talk]}.</p>` : `<div class="row" style="gap:6px;flex-wrap:wrap"><button data-talk="calma">Calma, teniamo il risultato</button><button data-talk="car">Incoraggia: ci crediamo</button><button data-talk="urla">Sfuriata nello spogliatoio</button></div>`}
@@ -398,12 +399,34 @@ function lmClock(ctx, LM, t, END) {
     ctx.fillText(t >= END ? 'Fine partita · ' + st[0].g + ' - ' + st[1].g : 'Intervallo · ' + st[0].g + ' - ' + st[1].g, 525, 352); }
   ctx.restore();
 }
+// voto in tempo reale di chi è in campo: gol, assist, tiri, parate, cartellini e andamento della partita
+function lmLiveVotes(LM, k) {
+  const ev = LM.M.ev.filter(e => e.k <= k), st = lmStats(LM, k);
+  return [0, 1].map(s => LM.T[s].map((q, i) => {
+    const o = slotAt(q, k), from = (q.hist || []).filter(h => h.k <= k).slice(-1)[0], kin = from ? from.k : 0;
+    const played = Math.min(1, (k - kin + 1) / 60), form = (lmRng(LM.M.seed + s * 31 + i * 7)() - 0.5) * 1.1;   // come sta giocando, al di là degli episodi
+    let v = 6 + (st[s].g - st[1 - s].g) * 0.12 * Math.min(1, (k - kin + 1) / 45) + form * played;
+    ev.forEach(e => {
+      if (e.k < kin) return;
+      if (e.s === s && e.p === i) { if (e.t === 'gol') v += 1; else if (e.t === 'parata' || e.t === 'palo') v += 0.15; else if (e.t === 'fuori') v -= 0.05; if (e.t === 'fallo' && e.c) v -= e.c === 'r' ? 1.5 : 0.4; }
+      if (e.s === s && e.as === i && e.t === 'gol') v += 0.6;
+      if (q.r === 'P' && e.s !== s) { if (e.t === 'gol') v -= 0.35; if (e.t === 'parata') v += 0.3; }
+    });
+    return { n: o.me ? (S.player ? S.player.cognome : 'Tu') : o.n, num: q.num, r: q.r, me: !!o.me, v: Math.round(clamp(v, 3, 10) * 2) / 2, sub: !!from };
+  }));
+}
+function lmLineHTML(LM, k) {
+  const L = lmLiveVotes(LM, k), names = [lmClub(LM.h).name, lmClub(LM.a).name];
+  const col = (l, s) => `<div><b style="font-size:.85rem">${esc(names[s])}</b><table class="nosort">${l.map(p => `<tr${p.me ? ' class="me"' : ''}><td class="n mute">${p.num}</td><td>${esc(p.n)}${p.sub ? ' <span class="mute" title="Entrato dalla panchina">↑</span>' : ''}</td><td class="n"><span class="vchip ${p.v >= 7 ? 'ok' : p.v < 6 ? 'ko' : ''}">${p.v.toFixed(1)}</span></td></tr>`).join('')}</table></div>`;
+  return col(L[0], 0) + col(L[1], 1);
+}
 function lmPanel(LM, k, end) {
   const st = lmStats(LM, k);
   if (!$('#lmRes')) return;
   $('#lmRes').textContent = st[0].g + ' - ' + st[1].g;
   $('#lmMin').textContent = end ? 'Finale' : lmMinLab(LM.M, k);
   $('#lmFeed').innerHTML = lmFeed(LM, k) || '<span class="mute">Calcio d\'inizio.</span>';
+  if ($('#lmLine')) $('#lmLine').innerHTML = lmLineHTML(LM, end ? LM.M.len : k);
   const poss = Math.round((LM.M.poss || 0.5) * 100), row = (n, a, b) => `<tr><td class="n">${a}</td><td style="text-align:center" class="mute">${n}</td><td>${b}</td></tr>`;
   $('#lmStats').innerHTML = `<table>${row('Possesso', poss + '%', (100 - poss) + '%')}${row('Tiri', st[0].tiri, st[1].tiri)}${row('In porta', st[0].porta, st[1].porta)}${row('Angoli', st[0].ang, st[1].ang)}${row('Falli', st[0].falli, st[1].falli)}${row('Ammoniti', st[0].y, st[1].y)}${st[0].r + st[1].r ? row('Espulsi', st[0].r, st[1].r) : ''}</table>`;
   if ($('#lmMe') && LM.rec) {

@@ -512,9 +512,20 @@ Regole della stagione 2026/27 (FIGC, Lega B, Lega Pro, LND, UEFA). Il nostro mon
 ## V.0.17.4 — filtro Posizione del DS (fatto)
 - In «Cerca giocatori» (DS) il filtro Posizione si azzerava subito dopo la scelta (il valore veniva letto come un numero): ora resta e filtra i giocatori naturali o adatti in quella posizione. Il filtro del Mercato dell'allenatore era già a posto.
 
+## V.0.18.0 — campo e crescita; il DS e le cifre (fatto)
+- **In partita, le formazioni delle due squadre con il voto in tempo reale.** Il voto si muove con gol, assist, tiri, parate (per i portieri), cartellini, l'andamento del risultato e la prestazione; chi entra dalla panchina è segnato.
+- **Allenamento individuale** (Squadra → Individuale):
+  - una posizione da imparare: l'adattamento sale settimana dopo settimana, più in fretta per i giovani e con un allenatore bravo;
+  - oppure un aspetto da migliorare: tecnica e passaggio, tiro, difesa, fisico, testa, portiere.
+- **Crescita legata a minuti e allenamento:** i giovani fino a 24 anni crescono verso il loro potenziale più in fretta se giocano, se l'allenatore è bravo con i giovani e con l'allenamento individuale; dai 31 anni chi non gioca cala un po'. Giocare in una posizione la insegna.
+- **Intesa in campo** (Tattica): le coppie di compagni vicini nella tua disposizione si intendono sempre meglio giocando insieme. Le vedi con una barra (affiatati, si conoscono, da rodare, quasi sconosciuti) e contano nella forza della squadra.
+- **Numeri di maglia:** a inizio stagione si decide come assegnarli: chi è da più tempo sceglie per primo, asta con il ricavato in beneficenza, sorteggio o decidi tu. Ognuno ha il suo numero preferito; in Squadra il numero si cambia (se è già preso, i due si scambiano); il portiere titolare ha l'1.
+- **DS, il budget al momento giusto:** il budget della nuova stagione arriva all'apertura del mercato estivo (1° luglio) e non più a settembre. Prima a luglio restava solo l'avanzo e le offerte non andavano in porto.
+- **DS, cifre leggibili:** sotto ogni cifra da digitare c'è l'importo scritto per esteso (si vedono gli zeri), con l'avviso se supera il budget. Nelle trattative c'è anche il valore di mercato del giocatore.
+- **DS, richieste più giuste:** la società che vende chiede il valore del giocatore, un po' di più per un titolare (+15%) o il migliore della rosa (+15%), un po' di più a un club più grande e un po' meno a uno più piccolo, mai oltre una volta e mezza il valore. Prima i rincari si sommavano fino a 2-3 volte.
+
 ## Roadmap
 - **Vivaio vero:** il vivaio dell'allenatore collegato alle giovanili del club (Primavera, Under 17…) che si giocano nella carriera da calciatore.
-- **V.0.18 — campo e crescita:** affiatamento per posizione e per coppia di compagni; allenamenti individuali (anche in un nuovo ruolo); crescita legata a minuti e allenamento; in partita le formazioni delle due squadre con il voto in tempo reale; scelta dei numeri di maglia a inizio stagione (scelta, asta, dado, a caso).
 - **V.0.19 — mondo:** stagione dal 1/7 al 30/6 (sorteggi, rientri dai prestiti, fine attività); anagrafe di arbitri, guardalinee e giornalisti; classifiche secondarie (marcatori, Pallone d'Oro…); nazionali di tutti i paesi.
 - **Poi:** tutti i campionati del mondo, uno alla volta.
 - **Sorteggio a luglio:** oggi promozioni, retrocessioni e calendari si fanno al cambio di stagione (inizio settembre nel gioco); vanno anticipati a metà luglio, così il calendario esce prima del ritiro come nella realtà.

@@ -1095,3 +1095,11 @@ function lifeCareerCard(title) {
     ${rows.map(r => `<tr><td>${r.s}</td><td>${r.clubId != null && S.clubs[r.clubId] ? `<a class="lnk" data-lc="${r.clubId}">${esc(r.club)}</a>` : esc(r.club)}</td><td>${esc(r.sq)}</td><td>${esc(r.ruolo)}</td><td>${r.st}</td><td class="hide-m mute">${esc(r.note)}</td></tr>`).join('')}</table>`
     : '<p class="mute">La prima stagione si chiude a giugno.</p>'}</div>`;
 }
+
+// sotto le cifre da digitare: l'importo scritto per bene (così si vedono gli zeri) e se supera il budget
+function moneyHint(inp) {
+  const sp = inp.nextElementSibling; if (!sp || !sp.classList.contains('money-hint')) return;
+  const v = +inp.value || 0, b = S && S.mode === 'exec' && S.exec && S.exec.cl && S.exec.cl.budget ? S.exec.cl.budget.tr : null;
+  sp.innerHTML = '= <b>' + eur(v) + '</b>' + (b != null && /mFee|cB/.test(inp.id) && v > b ? ' <span class="bad-t">oltre il budget trasferimenti (' + eur(Math.round(b)) + ')</span>' : '');
+}
+if (typeof document !== 'undefined') new MutationObserver(() => document.querySelectorAll('input[oninput="moneyHint(this)"]').forEach(i => { if (!i.dataset.mh) { i.dataset.mh = 1; moneyHint(i); } })).observe(document.documentElement, { childList: true, subtree: true });
