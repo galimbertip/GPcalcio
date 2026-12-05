@@ -101,4 +101,3 @@ function psHTML(x) {
 function psCells(x) { const s = psSeason(x), av = psAvg(x);
   return `<td style="white-space:nowrap">${vchips(x.vt)}</td><td class="n" data-k="${av || 0}">${av != null ? '<b>' + av.toFixed(2) + '</b>' : '—'}</td><td class="n">${s ? s[1] : 0}</td><td class="n">${s ? s[2] : 0}</td><td class="n">${s ? s[3] : 0}</td>`; }
 const PS_TH = '<th>Ultime 5</th><th class="n">Media</th><th class="n">Pres.</th><th class="n">Gol</th><th class="n">Ass.</th>';
-function natTag(x) { const n = x.naz || 'ITA', n2 = x.naz2; return `<span class="mute" style="font-size:.78rem" title="Nazionalità">${n}${n2 ? '/' + n2 : ''}</span>`; }

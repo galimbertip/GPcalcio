@@ -121,6 +121,7 @@ function mkSearch(f) {
     else if (f.only !== 'sv' && f.only !== 'sh' && f.tmax < 8 && f.nosv) continue;
     const est = mkEst(x);
     if (est[2] < f.lmin) continue;
+    if (f.sty && typeof styleOf === 'function' && (styleOf(x) || {}).k !== f.sty) continue;   // stile di gioco
     const val = x.cl >= 0 ? mkValue(x) : x.ext ? x.ext.fee : 0;
     if (f.pmax && val > f.pmax) continue;
     out.push({ x, est, val, age });

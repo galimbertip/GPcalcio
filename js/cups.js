@@ -180,6 +180,7 @@ function cupWeekOne(cup) {
 }
 function cupWon(cup, final) {
   cup.winner = cup.alive[0]; cup.runner = final ? final.l : null;
+  if (typeof pcTrophy === 'function') pcTrophy(cup.winner, cup.name, 2);
   const w = cup.winner;
   if (!isF(w)) {
     const c = S.clubs[w]; (c.pal = c.pal || []).push({ s: S.season, t: cup.name }); if (c.pal.length > 12) c.pal.shift();
@@ -281,6 +282,7 @@ function euroWeek(e) {
 }
 function cupWonEuro(e, fin) {
   e.winner = fin.w; e.runner = fin.l;
+  if (typeof pcTrophy === 'function') pcTrophy(e.winner, e.name, 3);
   if (!isF(fin.w)) { const c = S.clubs[fin.w]; (c.pal = c.pal || []).push({ s: S.season, t: e.name }); }
   const me = cupMyClub();
   if (me != null && me === fin.w) {

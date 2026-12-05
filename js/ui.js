@@ -934,7 +934,7 @@ function mateCard(id) {
   if (typeof x.id === 'number' && DB && DB.pl[x.id]) return playerCard(x.id);
   if (!x.at) { x.at = makeAttrs(x.ovr, x.ruolo); for (const k in x.at) x.at[k] = Math.round(x.at[k]); }
   const f11 = formatOfTeam(myKind()).n === 11;
-  return `<div class="kv"><span>Ruolo</span><span>${ROLES[x.ruolo].name}${f11 && x.lato && x.ruolo !== 'P' ? ' · ' + LATI[x.ruolo][x.lato].toLowerCase() : ''}</span><span>Età</span><span>${x.eta}</span>
+  return `<div class="kv"><span>Nazionalità</span><span>${typeof natTag === 'function' ? natTag(x) : ''}</span>${typeof styleOf === 'function' && styleOf(x) ? '<span>Stile di gioco</span><span>' + esc(styleOf(x).n) + '</span>' : ''}<span>Ruolo</span><span>${ROLES[x.ruolo].name}${f11 && x.lato && x.ruolo !== 'P' ? ' · ' + LATI[x.ruolo][x.lato].toLowerCase() : ''}</span><span>Età</span><span>${x.eta}</span>
     <span>Livello</span><span>${starStr(stars(x.ovr))}</span>${x.amico ? '<span>Rapporto</span><span>🤝 amico</span>' : ''}${x.nuovo === S.season ? '<span>In squadra</span><span>arrivato quest\'anno</span>' : ''}${x.gone ? '<span>Stato</span><span>ha lasciato la squadra</span>' : ''}</div>
     ${attrGrid(x.at, x.ruolo)}`;
 }
@@ -945,7 +945,7 @@ function coachMateCard(id) {
   if (!x.at) { x.at = makeAttrs(x.ovr, x.ruolo); for (const k in x.at) x.at[k] = Math.round(x.at[k]); x.atO = x.ovr; }
   else if (x.atO != null && Math.abs(x.ovr - x.atO) >= 0.5) { const f = x.ovr / Math.max(1, x.atO); for (const k in x.at) x.at[k] = Math.round(clamp(x.at[k] * f, 1, 20)); x.atO = x.ovr; }
   const youth = S.coach.job.team !== 'S', pot = youth ? x.pot : null;
-  return `<div class="kv"><span>Ruolo</span><span>${ROLES[x.ruolo].name}</span><span>Età</span><span>${x.eta} anni</span>
+  return `<div class="kv"><span>Nazionalità</span><span>${typeof natTag === 'function' ? natTag(x) : ''}</span>${typeof styleOf === 'function' && styleOf(x) ? '<span>Stile di gioco</span><span>' + esc(styleOf(x).n) + '</span>' : ''}<span>Ruolo</span><span>${ROLES[x.ruolo].name}</span><span>Età</span><span>${x.eta} anni</span>
     <span>Livello</span><span>${starStr(stars(x.ovr))}</span>${pot ? `<span>Potenziale (stima)</span><span>${starStr(stars(Math.max(x.ovr, pot * 0.92)))} – ${starStr(stars(pot * 1.06))}</span>` : ''}
     <span>Stagione</span><span>${x.pres} presenze · ${x.gol} gol</span>${x.tp ? `<span>Con te in totale</span><span>${x.tp + x.pres} presenze · ${x.tg + x.gol} gol</span>` : ''}
     ${x.inj ? `<span>Stato</span><span class="bad-t">infortunato, ${x.inj} sett.</span>` : ''}${x.nuovo === S.season ? '<span>In squadra</span><span>arrivato quest\'anno</span>' : ''}
@@ -990,7 +990,7 @@ function playerCard(id) {
   const hist = x.h.slice().reverse();
   return `<div class="kv">
     <span>Squadra</span><span>${c ? `<a class="lnk" data-lc="${c.id}">${esc(c.name)}</a> (${lgName(c)})` : x.cl === -2 ? 'ritirato' + (x.rit ? ' nel ' + seasonLabel(x.rit) : '') : 'svincolato'}</span>
-    <span>Ruolo</span><span>${ROLES[x.ruolo].name}${x.ruolo !== 'P' ? ' · ' + LATI[x.ruolo][x.lato || 'c'].toLowerCase() : ''}</span>
+    <span>Nazionalità</span><span>${typeof natTag === 'function' ? natTag(x) : ''}</span>${typeof styleOf === 'function' && styleOf(x) ? '<span>Stile di gioco</span><span>' + esc(styleOf(x).n) + '</span>' : ''}<span>Ruolo</span><span>${ROLES[x.ruolo].name}${x.ruolo !== 'P' ? ' · ' + LATI[x.ruolo][x.lato || 'c'].toLowerCase() : ''}</span>
     <span>Età</span><span>${age} anni</span>
     <span>Livello</span><span>${starStr(stars(x.ovr))}</span>
     <span>Potenziale (stima)</span><span>${starStr(stars(est[0]))} – ${starStr(stars(Math.min(99, est[1])))}</span>
@@ -998,7 +998,7 @@ function playerCard(id) {
     ${x.mate ? '<span>Con te</span><span>compagno di squadra' + (x.amico ? ' · 🤝 amico' : '') + '</span>' : ''}</div>
     ${attrGrid(x.at, x.ruolo)}
     ${typeof psHTML === 'function' ? psHTML(x) : ''}
-    <h3 style="margin-top:14px">Carriera</h3>${hist.length ? `<table><tr><th>Stagione</th><th>Squadra</th><th>Categoria</th><th class="n">Pres.</th><th class="n">Gol</th></tr>${hist.map(h => { const z = club(h[1]); return `<tr><td>${seasonLabel(h[0])}</td><td><a class="lnk" data-lc="${z.id}">${esc(z.name)}</a></td><td>${z.hist && z.hist.find(e => e.s === h[0]) ? TIERS[z.hist.find(e => e.s === h[0]).t].short : ''}</td><td class="n">${h[2]}</td><td class="n">${h[3]}</td></tr>`; }).join('')}</table>` : '<p class="mute">Nessuna stagione conclusa da quando giochi.</p>'}`;
+    ${typeof pcCareerHTML === 'function' ? pcCareerHTML(x) : ''}`;
 }
 // la scheda vista dal direttore sportivo: quello che sai davvero, più le mosse di mercato
 function dsPlayerCard(id) {
@@ -1010,7 +1010,7 @@ function dsPlayerCard(id) {
     `<button data-mka="sl" data-id="${x.id}">${m.short.includes(x.id) ? '★ Togli dagli obiettivi' : '☆ Lista obiettivi'}</button> <button data-mka="vis" data-id="${x.id}">Vai a vederlo</button> <button data-mka="oss" data-id="${x.id}" ${m.sc.some(z => z.pid === x.id) ? 'disabled' : ''}>Manda un osservatore</button> <button class="pri" data-mka="bid" data-id="${x.id}" ${n ? 'disabled' : ''}>${n ? 'Trattativa in corso' : 'Tratta'}</button>`;
   return `<div class="kv">
     <span>Squadra</span><span>${c ? `<a class="lnk" data-lc="${c.id}">${esc(c.name)}</a> (${lgName(c)}) · ${RANK_T[plRank(x)]}` : x.cl === -2 ? 'ritirato' : 'svincolato'}</span>
-    <span>Ruolo</span><span>${ROLES[x.ruolo].name}${x.ruolo !== 'P' ? ' · ' + LATI[x.ruolo][x.lato || 'c'].toLowerCase() : ''}</span><span>Età</span><span>${age} anni</span>
+    <span>Nazionalità</span><span>${typeof natTag === 'function' ? natTag(x) : ''}</span>${typeof styleOf === 'function' && styleOf(x) ? '<span>Stile di gioco</span><span>' + esc(styleOf(x).n) + '</span>' : ''}<span>Ruolo</span><span>${ROLES[x.ruolo].name}${x.ruolo !== 'P' ? ' · ' + LATI[x.ruolo][x.lato || 'c'].toLowerCase() : ''}</span><span>Età</span><span>${age} anni</span>
     <span>Livello</span><span>${mkStars(x)}</span><span>Potenziale (stima)</span><span>${rangeStars(...mkEstPot(x))}</span>
     <span>Quanto lo conosci</span><span>${kn}%${kn < 60 ? ' <span class="mute">(attributi approssimativi)</span>' : ''}</span>
     ${c ? `<span>Contratto</span><span>${x.ln ? 'in prestito dal ' + esc(club(x.ln.o).name) + ' fino a fine stagione' : 'ancora ' + x.ct + ' ' + (x.ct > 1 ? 'stagioni' : 'stagione')} · ${eur(plWage(x))} l'anno${x.cr ? ' · clausola ' + eur(x.cr) : ''}</span>
@@ -1019,7 +1019,7 @@ function dsPlayerCard(id) {
     <h3 style="margin-top:14px">Attributi</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">${Object.entries(groups).map(([g, l]) =>
       `<div><div class="mute" style="font-size:.8rem;margin-bottom:4px">${g}</div>${l.map(([k, nm]) => `<div class="row" style="justify-content:space-between;gap:6px"><span>${nm}</span><b>${mkAttrTxt(x, k)}</b></div>`).join('')}</div>`).join('')}</div>
     ${typeof psHTML === 'function' ? psHTML(x) : ''}
-    <h3 style="margin-top:14px">Carriera</h3>${hist.length ? `<table><tr><th>Stagione</th><th>Squadra</th><th class="n">Pres.</th><th class="n">Gol</th></tr>${hist.map(h => { const z = club(h[1]); return `<tr><td>${seasonLabel(h[0])}</td><td><a class="lnk" data-lc="${z.id}">${esc(z.name)}</a></td><td class="n">${h[2]}</td><td class="n">${h[3]}</td></tr>`; }).join('')}</table>` : '<p class="mute">Nessuna stagione registrata.</p>'}`;
+    ${typeof pcCareerHTML === 'function' ? pcCareerHTML(x) : ''}`;
 }
 function coachCard(id) {
   const z = coachById(id); if (!z) return '<p class="mute">Allenatore non trovato.</p>';

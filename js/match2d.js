@@ -114,6 +114,7 @@ function lmMake(o) {
   if (!my || !my.list.length) { const x = lmOppList(o.mine, fmt); my = { list: x.list.map(z => Object.assign(z, { id: 'h' + z.id })), bench: x.bench.map(z => Object.assign(z, { id: 'h' + z.id })) }; }
   if (S.mode === 'exec' && typeof dsLineup === 'function') dsLineup(my, !o.compId);   // le richieste e le indicazioni del DS al mister
   const op = lmOppList(o.opp, Object.assign({}, fmt, { n: my.list.length }));
+  const exIds = typeof exMatch === 'function' && !o.base ? exMatch(o.opp, op.list.concat(op.bench || []).map(z => z.id)) : [];   // ex compagni nella squadra avversaria
   if (typeof lmIni === 'function') { lmIni(my.list.concat(my.bench || [])); lmIni(op.list.concat(op.bench || [])); }   // omonimi: iniziale del nome
   const hid = o.home ? o.mine : o.opp, aid = o.home ? o.opp : o.mine, mySide = o.home ? 0 : 1;
   const T = o.home ? [lmTeam(my.list), lmTeam(op.list)] : [lmTeam(op.list), lmTeam(my.list)];
@@ -125,6 +126,7 @@ function lmMake(o) {
     rec: rc ? { voto: rc.voto, g: rc.g || 0, a: rc.a || 0, mins: rc.mins || 0, played: !!rc.played, starter: !!o.starter, yc: !!rc.yc, rc: !!rc.rc, why: rc.why || '' } : null,
     coach: S.mode === 'coach' && S.coach.job && S.coach.job.role === 'capo' && S.coach.job.team === 'S' && !o.post, cupRef: o.cupRef || null, post: !!o.post, subs: [], ment: 'eq', base: !!o.base, bn };
   if (LM.mode === 'coach' && !(S.coach.job && S.coach.job.role === 'capo') && o.compId) LM.coach = false;
+  LM.ex = exIds;
   // tu che entri dalla panchina
   const me = T[mySide].findIndex(x => x.me);
   if (LM.rec && LM.rec.played && me < 0 && !LM.base) {
@@ -472,7 +474,7 @@ function lmPreHTML(LM) {
     const bn = (LM.bn && LM.bn[s]) || [];
     return `<div><div class="lm-pre-t">${crest(names[s])} <b>${esc(names[s].name)}</b></div>
       <div class="mute" style="font-size:.78rem;margin-bottom:4px">${esc(lmHowPlays(LM, s))}${typeof clubCondTxt === 'function' ? ' · ' + clubCondTxt(s === 0 ? LM.h : LM.a) : ''}</div>
-      <table class="nosort">${xi.map(({ q }) => `<tr${q.me ? ' class="me"' : ''}><td class="n mute">${q.num}</td><td>${esc(q.me ? (S.player ? S.player.cognome : 'Tu') + ' (tu)' : q.n)}${typeof lmCapTag === 'function' ? lmCapTag(LM, s, q.id) : ''}</td><td class="mute">${LM_RN[q.r] || q.r}</td></tr>`).join('')}</table>
+      <table class="nosort">${xi.map(({ q }) => `<tr${q.me ? ' class="me"' : ''}><td class="n mute">${q.num}</td><td>${esc(q.me ? (S.player ? S.player.cognome : 'Tu') + ' (tu)' : q.n)}${typeof lmCapTag === 'function' ? lmCapTag(LM, s, q.id) : ''}${(LM.ex || []).length && (LM.ex || []).includes((typeof psDbOf === 'function' && psDbOf(q.id) || {}).id) ? ' <span class="pill gold" title="Avete giocato insieme per almeno due stagioni">ex</span>' : ''}</td><td class="mute">${LM_RN[q.r] || q.r}</td></tr>`).join('')}</table>
       ${bn.length ? `<div class="mute" style="font-size:.78rem;margin-top:4px"><b>Panchina:</b> ${bn.map(x => esc(x.n) + (x.num ? ' (' + x.num + ')' : '')).join(', ')}</div>` : ''}</div>`;
   };
   return `<div class="lm-pre" id="lmPre"><div class="lm-pre-h"><b>${esc(LM.comp)}</b>${f ? ' · ' + DAYS[f.md] : ''} · le formazioni ufficiali</div>

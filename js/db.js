@@ -47,7 +47,8 @@ function dbNewCoach(o) {
 function dbGenRoster(c) {
   for (const r of ['P', 'D', 'C', 'A']) for (let i = 0; i < DB_TARGET[r]; i++) {
     const lvl = i < XI_N[r] ? c.str + 1 + gauss() * 1.5 : i < XI_N[r] * 2 ? c.str - 2.5 + gauss() * 2 : c.str - 6 + gauss() * 2.5;
-    dbNewPlayer({ ruolo: r, ovr: Math.max(4, lvl), age: seniorAge(), cl: c.id, js: S.season - rint(0, 4) });   // in rosa già da qualche stagione
+    const n = dbNewPlayer({ ruolo: r, ovr: Math.max(4, lvl), age: seniorAge(), cl: c.id, js: S.season - rint(0, 4) });   // in rosa già da qualche stagione
+    if (typeof dbForeignize === 'function') dbForeignize(n, c);
   }
 }
 // da una partita nuova o da un salvataggio di prima della V.0.6.0
@@ -114,7 +115,7 @@ function dbFill() {
     for (const r in DB_TARGET) while (cnt[r] < (em ? XI_N[r] + 1 : Math.max(XI_N[r] + 1, DB_TARGET[r] - 2))) {
       if (em) { const n = dbNewPlayer({ ruolo: r, ovr: c.youth * interp(AGE_CURVE, 18.5), age: 18 + R(), cl: c.id, ct: 2 }); n.w = Math.round(salaryFor(c.tier, n.ovr) * 0.4 / 100) * 100; dbNews(n, -3, c.id, 'vivaio'); cnt[r]++;
         addMsg('Segreteria — ' + c.name, 'Rosa corta: sale un ragazzo', `Mancavano giocatori nel ruolo di ${ROLES[r].name.toLowerCase()}: ${n.nome} ${n.cognome} sale dal vivaio in prima squadra.`); continue; }
-      { const n = dbNewPlayer({ ruolo: r, ovr: (c.nat && typeof fxBase === 'function' ? fxBase(c) : TIERS[c.tier].base) - 3 + gauss() * 2.5, age: c.parent != null ? 18 + R() * 4.5 : seniorAge(), cl: c.id }); if (c.nat && typeof fxName === 'function') fxName(n, FXN[c.nat]); dbNews(n, -1, c.id, 'firma'); } cnt[r]++;
+      { const n = dbNewPlayer({ ruolo: r, ovr: (c.nat && typeof fxBase === 'function' ? fxBase(c) : TIERS[c.tier].base) - 3 + gauss() * 2.5, age: c.parent != null ? 18 + R() * 4.5 : seniorAge(), cl: c.id }); if (!c.nat && typeof dbForeignize === 'function') dbForeignize(n, c); if (c.nat && typeof fxName === 'function') fxName(n, FXN[c.nat]); dbNews(n, -1, c.id, 'firma'); } cnt[r]++;
     }
   });
   DB._idx = null;
@@ -154,10 +155,12 @@ function coachHist(z) {
 function dbSeasonEnd() {
   if (!dbOn()) return;
   const idx = dbIndex();
+  if (typeof pcLeagueTrophies === 'function') pcLeagueTrophies();   // i campionati vinti, nei trofei dei giocatori
   // presenze e gol (stima) per chi non sei tu, e storico
   idx.forEach((list, cid) => {
     const xi = new Set(dbBestXI(list).map(x => x.id)), c = club(cid);
     list.slice().sort((a, b) => b.ovr - a.ovr).forEach((x, i) => {
+      if (typeof pcSeasonSave === 'function') pcSeasonSave(x);   // assist, media e titolarità nello storico
       const ps = x.ss && x.ss[0] === S.season && x.ss[1] > 0 ? x.ss : null;          // V.0.20.0: i numeri veri della stagione
       const apps = ps ? ps[1] : xi.has(x.id) || x.gm ? rint(22, 34) : i < 16 ? rint(6, 22) : rint(0, 7);   // minutaggio garantito: gioca
       const gf = ps ? ps[2] : { P: 0, D: 0.035, C: 0.1, A: 0.32 }[x.ruolo] * apps * clamp(x.ovr / Math.max(c.str, 1), 0.6, 1.5) * rnd(0.6, 1.4);
@@ -270,6 +273,7 @@ function dbMove(x, to, t, fee) {
   if (typeof presOnMove === 'function') presOnMove(x, from, to, t);   // la cassa della tua società (presidente)
   dbNews(x, from, to, t); dbTouch();
   if (typeof mktLog === 'function') mktLog(x, from, to, t);       // per il riepilogo mensile della tua società
+  if (typeof exArrive === 'function') exArrive(x, to);             // un ex compagno arriva da noi
 }
 // le altre squadre comprano e firmano svincolati nelle sessioni vere della loro categoria (market.js)
 function dbMarketWeek() {
@@ -332,7 +336,7 @@ function dbMarketWeek() {
 function atEnc(at, keys) { return keys.map(k => String.fromCharCode(40 + Math.round((at[k] || 1) * 4))).join(''); }
 function atDec(s, keys, q) { const o = {}; keys.forEach((k, i) => o[k] = (s.charCodeAt(i) - 40) / (q || 4)); return o; }
 // dati di mercato (V.0.7.0): ingaggio trattato, prestito, clausola rescissoria, percentuale sulla rivendita, precontratto
-function dbExt(x) { const o = {}; let n = 0; for (const k of ['w', 'ln', 'cr', 'so', 'pre', 'naz', 'gm', 'rb', 'fat', 'fd', 'str', 'ss', 'vt', 'naz2', 'sty']) if (x[k]) { o[k] = x[k]; n++; } return n ? o : 0; }
+function dbExt(x) { const o = {}; let n = 0; for (const k of ['w', 'ln', 'cr', 'so', 'pre', 'naz', 'gm', 'rb', 'fat', 'fd', 'str', 'ss', 'vt', 'naz2', 'sty', 'hx', 'tro', 'ext']) if (x[k]) { o[k] = x[k]; n++; } return n ? o : 0; }
 function dbEncode() {
   const pl = Object.values(DB.pl).map(x => [x.id, x.nome, x.cognome, x.ruolo, x.lato, Math.round(x.nato * 100), Math.round(x.pa * 10), atEnc(x.at, AK), x.cl, x.ct, x.js, x.h.flat(), (x.amico ? 1 : 0) | (x.mate ? 2 : 0), x.rit || 0, dbExt(x)]);
   const co = Object.values(DB.co).map(z => [z.id, z.name, z.style, z.mod, Math.round(z.nato * 100), CAK.map(([k]) => String.fromCharCode(40 + z.a[k] * 4)).join(''), z.cl, z.job, z.since, z.h.flat()]);

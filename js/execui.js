@@ -189,6 +189,7 @@ XVIEWS.mercato = () => {
    <div class="card"><h3>Cerca giocatori</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">
     <label>Ruolo<select data-f="r">${opt('', f.r, 'Tutti')}${Object.entries(ROLES).map(([k, r]) => opt(k, f.r, r.name)).join('')}</select></label>
     <label>Posizione<select data-f="pos">${opt('', f.pos, 'Qualsiasi')}${Object.keys(PG).map(k => opt(k, f.pos, PG[k])).join('')}</select></label>
+    ${typeof styOptions === 'function' ? `<label>Stile di gioco<select data-f="sty"><option value="">Qualsiasi</option>${styOptions(f.sty)}</select></label>` : ''}
     <label>Età da<input type="number" data-f="amin" value="${f.amin}" min="16" max="40"></label><label>Età fino a<input type="number" data-f="amax" value="${f.amax}" min="16" max="40"></label>
     <label>Categoria da<select data-f="tmin">${tierOpts(f.tmin)}</select></label><label>Categoria fino a<select data-f="tmax">${tierOpts(f.tmax)}</select></label>
     <label>Livello minimo (stima)<select data-f="lmin">${[0, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5].map(v => opt(v * 20 - (v ? 5 : 0), f.lmin, v ? '≈ ' + v + ' ★' : 'Qualsiasi')).join('')}${opt(f.lmin, f.lmin, '≈ ' + (stars(f.lmin)) + ' ★ (la tua squadra)')}</select></label>
@@ -206,7 +207,7 @@ XVIEWS.mercato = () => {
 XBIND.mercato = () => {
   document.querySelectorAll('[data-f]').forEach(el => el.onchange = () => {
     const f = mkFilt(), k = el.dataset.f, v = el.value;
-    f[k] = ['r', 'only', 'lato', 'pos'].includes(k) ? v : +v || 0;
+    f[k] = ['r', 'only', 'lato', 'pos', 'sty'].includes(k) ? v : +v || 0;
     if (k === 'amin' || k === 'amax') f[k] = clamp(+v || (k === 'amin' ? 16 : 40), 15, 45);
     render();
   });
