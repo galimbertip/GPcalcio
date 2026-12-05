@@ -697,7 +697,7 @@ function rosaCards() {
     return `<div class="card"><h3>Rosa · ${k === 'Y' ? esc(youthCat(c).name) : 'Prima squadra'}</h3>
       <p class="mute" style="margin:0 0 8px">Mister <b><a class="lnk" ${m.id != null ? `data-lk="${m.id}"` : `data-lm="${k}"`}>${esc(m.name)}</a></b> · stile ${STILI[m.style].toLowerCase()} · ${f.n === 11 ? 'modulo ' + f.mod : f.n + ' contro ' + f.n + ', disposizione ' + f.mod} · in panchina dal ${seasonLabel(m.since)}</p>
       <table><tr><th>Giocatore</th><th>Posizione</th><th class="n">Età</th><th>Livello</th></tr>
-      ${list.map(x => `<tr class="${x.me ? 'me' : ''}"><td>${x.me ? esc(x.nome + ' ' + x.cognome) : `<a class="lnk" ${r.db ? 'data-lq' : 'data-lp'}="${x.id}">${esc(x.nome + ' ' + x.cognome)}</a>`}${tag(x)}</td><td>${typeof posMap === 'function' && f.n === 11 ? (x.me ? PG[myNat()] : PG[bestPos(x)]) + (x.me ? '' : (l => l.length > 1 ? ' <span class="mute">· ' + l.slice(1, 3).map(k => PG_S[k]).join(' ') + '</span>' : '')(posList(x, 13))) : ROLES[x.ruolo].name}</td><td class="n">${x.eta}</td><td>${starStr(stars(x.ovr))}</td></tr>`).join('')}</table></div>`;
+      ${list.map(x => `<tr class="${x.me ? 'me' : ''}"><td>${x.me ? esc(x.nome + ' ' + x.cognome) : `<a class="lnk" ${r.db ? 'data-lq' : 'data-lp'}="${x.id}">${esc(x.nome + ' ' + x.cognome)}</a>`}${tag(x)}</td><td data-k="${typeof posK === 'function' && f.n === 11 ? posK(x.me ? myNat() : bestPos(x)) : 100 - 'PDCA'.indexOf(x.ruolo) * 3}">${typeof posMap === 'function' && f.n === 11 ? (x.me ? PG[myNat()] : PG[bestPos(x)]) + (x.me ? '' : (l => l.length > 1 ? ' <span class="mute">· ' + l.slice(1, 3).map(k => PG_S[k]).join(' ') + '</span>' : '')(posList(x, 13))) : ROLES[x.ruolo].name}</td><td class="n">${x.eta}</td><td>${starStr(stars(x.ovr))}</td></tr>`).join('')}</table></div>`;
   }).join('');
 }
 
@@ -1049,6 +1049,7 @@ function marketCard(c) {
 
 /* ---------- tabelle ordinabili: tocca l'intestazione di una colonna (crescente / decrescente) ---------- */
 function cellKey(td) {
+  const kk = td.dataset.k != null ? td : td.querySelector('[data-k]'); if (kk) return +kk.dataset.k;   // chiave di ordinamento esplicita (es. posizioni in ordine di campo)
   const st = td.querySelector('.stars');
   if (st) { const t = st.textContent.length, e = st.querySelectorAll('.empty').length, h = st.querySelectorAll('.half').length; return t - e - h * 0.5; }
   const s = td.textContent.trim(); const m = s.replace(/(\d)\.(\d{3})/g, '$1$2').match(/-?\d+(?:[.,]\d+)?/);

@@ -392,6 +392,9 @@ Regole della stagione 2026/27 (FIGC, Lega B, Lega Pro, LND, UEFA). Il nostro mon
 - In tutte le tabelle del mercato (allenatore e DS: ricerca, rosa, obiettivi, relazioni, prestiti) al posto di «difensore, centrocampista…» c'è la posizione naturale (es. **TD**) seguita da quelle in cui il giocatore è adatto (es. DC, MED); passando sopra si legge per esteso.
 - Filtri per posizione esatta: nel Mercato dell'allenatore (o per reparto intero) e nella ricerca del DS (al posto del lato). Valgono i giocatori naturali o adatti in quella posizione.
 
+## V.0.15.2 — posizioni ordinate come in campo (fatto)
+- Ordinando la colonna delle posizioni (Squadra, mercato, rosa del DS, rosa da calciatore) l'ordine non è più alfabetico ma quello del campo: portiere, poi difesa, centrocampo e attacco, in ogni reparto da destra a sinistra (POR, TD, DC, TS, MED, ED, CC, MEZ, ES, TRQ, AD, PC, AS). Il secondo tocco inverte l'ordine.
+
 ## Roadmap
 - **Vita di squadra, seconda parte:** conferenze stampa per DS e presidente; vita fuori dal campo (famiglia, scuola e lavoro nei dilettanti, fidanzata/o e figli, trasferimenti che pesano sulla famiglia); amicizie che ti seguono in altre squadre e ex compagni che ritrovi da allenatore o dirigente; rapporti con staff, dirigenti e giornalisti; saluti a fine carriera.
 - **Altri paesi, seconda parte:** panchine e scrivanie all'estero (allenatore, DS, presidente), allenare una nazionale, terze divisioni e giovanili estere a tutte le età, altri campionati (Belgio, Scozia, Turchia, Sudamerica), giocatori stranieri in Italia con la loro nazionalità.

@@ -50,9 +50,12 @@ function fitLab(v) { return v >= 17 ? ['Naturale', 'ok-t'] : v >= 13 ? ['Adatto'
 function fitMul(v) { return 0.78 + 0.22 * clamp(v / 18, 0, 1); }
 function bestPos(x) { const m = posMap(x); return Object.keys(m).sort((a, b) => m[b] - m[a])[0]; }
 // posizione per le tabelle: la naturale in grassetto più quelle in cui è adatto (es. «TD · TS, DC»)
+// ordine di campo: dal portiere all'attacco, in ogni reparto da destra a sinistra
+const POS_ORD = ['P', 'TD', 'DC', 'TS', 'MED', 'ED', 'CC', 'MEZ', 'ES', 'TRQ', 'AD', 'PC', 'AS'];
+function posK(g) { const i = POS_ORD.indexOf(g); return 100 - (i < 0 ? 50 : i); }   // decrescente = dal portiere in giù
 function posLab(x) {
   if (!x) return ''; const b = bestPos(x), o = posList(x, 13).filter(k => k !== b).slice(0, 2);
-  return `<span title="${esc(PG[b])}${o.length ? ' · adatto anche: ' + o.map(k => PG[k].toLowerCase()).join(', ') : ''}"><b>${PG_S[b]}</b>${o.length ? ' <span class="mute">' + o.map(k => PG_S[k]).join(', ') + '</span>' : ''}</span>`;
+  return `<span data-k="${posK(b)}" title="${esc(PG[b])}${o.length ? ' · adatto anche: ' + o.map(k => PG[k].toLowerCase()).join(', ') : ''}"><b>${PG_S[b]}</b>${o.length ? ' <span class="mute">' + o.map(k => PG_S[k]).join(', ') + '</span>' : ''}</span>`;
 }
 function posList(x, min) { const m = posMap(x); return Object.keys(m).filter(k => m[k] >= (min || 13)).sort((a, b) => m[b] - m[a]); }
 
@@ -288,7 +291,7 @@ function rosterView() {
     const i = idxOf(x, t, str), at = cmAt(x), pl = posList(x, 13);
     const st = inXI.has(x.id) ? '<span class="pill" style="background:var(--ok);color:#000">titolare</span>' : bench.has(x.id) ? '<span class="pill">panchina</span>' : '';
     return `<tr><td class="n">${x.num}</td><td><a class="lnk" data-lr="${x.id}">${esc(x.nome[0])}. ${esc(x.cognome)}</a> ${st}${x.inj ? ` <span class="bad-t">✚${x.inj}</span>` : ''}${x.nuovo === S.season ? ' <span class="pill">nuovo</span>' : ''}</td><td class="n">${x.eta}</td>
-      <td title="${pl.map(k => PG[k] + ' ' + Math.round(posMap(x)[k])).join(', ')}"><b>${PG_S[i.g]}</b>${pl.length > 1 ? ' <span class="mute">' + pl.slice(1, 3).map(k => PG_S[k]).join(' ') + '</span>' : ''}</td>
+      <td data-k="${posK(i.g)}" title="${pl.map(k => PG[k] + ' ' + Math.round(posMap(x)[k])).join(', ')}"><b>${PG_S[i.g]}</b>${pl.length > 1 ? ' <span class="mute">' + pl.slice(1, 3).map(k => PG_S[k]).join(' ') + '</span>' : ''}</td>
       <td class="n" data-v="${x.ovr}">${starStr(i.stars)}</td><td class="n">${i.form != null ? i.form.toFixed(1) : '—'}</td><td class="n">${i.aff}</td><td class="n">${i.sys}</td><td class="n" data-v="${i.rk}">${idxTxt(i)}</td>
       <td class="n">${x.pres}</td><td class="n">${x.gol}</td>
       ${Object.keys(AT_S).filter(k => (k !== 'rif' && k !== 'pre') || x.ruolo === 'P').length && Object.keys(AT_S).map(k => `<td class="n ${col(at[k])}">${(k === 'rif' || k === 'pre') && x.ruolo !== 'P' ? '' : at[k]}</td>`).join('')}</tr>`;
