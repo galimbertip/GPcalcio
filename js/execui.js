@@ -261,6 +261,7 @@ async function mkRelUI(n) {
 }
 // i pulsanti di una trattativa (in Posta, in Trattative)
 function mkNegBox(n) {
+  if (!n || typeof mkMine !== 'function' || mkMine() == null) return '<p class="mute" style="margin-top:10px">Trattativa chiusa: non sei più il direttore sportivo di questa società.</p>';
   if (!n) return '';
   const x = DB.pl[n.pid], me = n.turn === 'me' && !['ok', 'ko'].includes(n.st);
   const stTxt = n.st === 'ok' ? '<span class="ok-t">✔ Conclusa</span>' : n.st === 'ko' ? '<span class="bad-t">✖ Saltata</span>' : me ? '<span class="gold">Tocca a te</span>' : '⏳ Aspetti la risposta (la settimana prossima)';

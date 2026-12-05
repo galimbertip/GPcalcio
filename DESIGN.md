@@ -591,6 +591,10 @@ Regole della stagione 2026/27 (FIGC, Lega B, Lega Pro, LND, UEFA). Il nostro mon
 - **Intestazione più compatta**, testo leggermente più piccolo, niente scritta della versione in basso.
 - **Tutte le pagine in una colonna**; le tabelle larghe scorrono di lato dentro la loro scheda; le finestre delle schede si scorrono.
 
+## V.0.20.4 — correzione (fatto)
+- **DS senza incarico:** aprendo in Posta una vecchia trattativa dopo aver perso il posto, la pagina andava in errore (mancava il budget). Ora la trattativa risulta chiusa.
+- **Età del DS:** in una simulazione di quattro stagioni dalla Panoramica (67 → 71 anni) l'età avanza di un anno per stagione; non riprodotto.
+
 ## Roadmap
 - **Dalle prove da DS (5/12), in ordine di lavoro:**
   - ~~V.0.20.1 — il DS in stagione~~ (fatto): riunioni con l'allenatore (indicazioni, confronto, «fallo giocare in Coppa Italia per valutarlo»), rosa del DS con tutti i dati (stanchezza, stress, ultime 5 pagelle, media voto, statistiche, attributi), settore giovanile visibile, osservatori in giro per il mondo in qualsiasi momento, tabella del mercato per stagione (acquisti e cessioni) e storico del club; svincolati e acquisti meno facili (oggi si pescano troppi fenomeni); prima e seconda squadra: la prima pesca dalla seconda e le manda giocatori in prestito, un solo presidente per tutte e due; controllo del passare degli anni da DS (tra 67 e 68 anni sembrano passate 7-8 stagioni).

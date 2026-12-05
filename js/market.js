@@ -196,7 +196,7 @@ function mkPost(n, title, body, open) {
   if (open === null) return;               // le tue mosse restano nel registro della trattativa, non in Posta
   addMsg(from, title, body, { type: 'mkneg', neg: n.id, state: open ? 'open' : 'closed' });
 }
-function mkBudget() { return S.exec.cl.budget; }
+function mkBudget() { return S.exec && S.exec.cl && S.exec.cl.budget ? S.exec.cl.budget : { tr: 0, wg: 0 }; }   // senza incarico: niente budget (e niente errori aprendo le vecchie trattative)
 // la tua proposta (acquisto, svincolato, precontratto o rinnovo)
 function mkStart(pid, kind, t) {
   const m = MK(), x = DB.pl[pid], mine = mkMine(), me = club(mine); if (!x) return 'Giocatore non trovato';
