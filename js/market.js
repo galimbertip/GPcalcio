@@ -113,7 +113,7 @@ function mkSearch(f) {
     if (f.only === 'sv' && x.cl !== -1) continue;
     if (f.only === 'sc' && !(x.cl >= 0 && x.ct <= 1)) continue;
     if (f.r && x.ruolo !== f.r) continue;
-    if (f.lato && x.lato !== f.lato) continue;
+    if (f.pos && !posList(x, 13).includes(f.pos)) continue;   // naturale o adatto in quella posizione
     const age = plEta(x); if (age < f.amin || age > f.amax) continue;
     if (x.cl >= 0) { const t = club(x.cl).tier; if (t < f.tmin || t > f.tmax) continue; }
     else if (f.only !== 'sv' && f.only !== 'sh' && f.tmax < 8 && f.nosv) continue;

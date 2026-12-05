@@ -78,7 +78,7 @@ XVIEWS.lavoro = () => {
    ${j ? `<div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Incarico attuale</h3>${esc(EROLE[j.role])} · <b>${esc(club(j.clubId).name)}</b> (${lgName(club(j.clubId))})</div><button class="no" id="bRes">${j.role === 'pres' ? 'Vendi la società…' : 'Dimettiti…'}</button></div></div>` : ''}
    ${j && j.role === 'pres' ? '' : `<div class="card"><h3>Incarichi liberi</h3>
     <p class="mute" style="font-size:.85rem;margin-top:0">Osservatore e responsabile del settore giovanile non richiedono qualifiche. Il DS nei professionisti deve essere iscritto all'Elenco Speciale; il DT, nel gioco, deve avere un patentino alto da allenatore.</p>
-    ${list.length ? `<table class="stack"><tr><th></th><th>Società</th><th>Ruolo</th><th>Qualifica</th><th>Prestigio</th><th class="n">Distanza</th><th></th></tr>
+    ${list.length ? `<table class="stack"><tr><th></th><th>Società</th><th>Pos.</th><th>Qualifica</th><th>Prestigio</th><th class="n">Distanza</th><th></th></tr>
     ${list.map(v => { const c = club(v.clubId), rq = execReq(v.clubId, v.role);
       return `<tr><td>${crest(c)}</td><td><b>${esc(c.name)}</b><br><span class="mute" style="font-size:.78rem">${lgName(c)}</span></td><td>${EROLE[v.role]}</td>
        <td>${esc(rq.txt)} ${rq.ok ? '<span class="ok-t">✔</span>' : '<span class="bad-t">✖</span>'}</td><td>${starStr(clamp(execPrestige(v.clubId, v.role) / 17, 0.5, 5))}</td>
@@ -143,13 +143,13 @@ XVIEWS.rosa = () => {
     (m.sale[x.id] === 'v' ? ' <span class="pill gold">in vendita</span>' : m.sale[x.id] === 'p' ? ' <span class="pill gold">da prestare</span>' : '') + (n ? ' <span class="pill gold">trattativa</span>' : '') + (x.pre ? ' <span class="pill">ha firmato altrove</span>' : ''); };
   return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">${mkHead()}
    <div class="card"><h3>Rosa (${ros.length} giocatori)</h3>
-    <table class="stack"><tr><th>Ruolo</th><th>Giocatore</th><th class="n">Età</th><th>Livello</th><th>Potenziale</th><th class="n">Ingaggio</th><th class="n">Contratto</th><th class="n">Valore</th><th>Mercato</th><th></th></tr>
-    ${ros.map(x => `<tr><td>${ROLES[x.ruolo].name}</td><td>${mkPlLink(x)}${st(x)}</td><td class="n">${plEta(x)}</td><td>${starStr(stars(x.ovr))}</td><td>${rangeStars(...mkEstPot(x))}</td>
+    <table class="stack"><tr><th>Pos.</th><th>Giocatore</th><th class="n">Età</th><th>Livello</th><th>Potenziale</th><th class="n">Ingaggio</th><th class="n">Contratto</th><th class="n">Valore</th><th>Mercato</th><th></th></tr>
+    ${ros.map(x => `<tr><td>${posLab(x)}</td><td>${mkPlLink(x)}${st(x)}</td><td class="n">${plEta(x)}</td><td>${starStr(stars(x.ovr))}</td><td>${rangeStars(...mkEstPot(x))}</td>
       <td class="n">${eur(plWage(x))}</td><td class="n ${x.ct <= 1 && !x.ln ? 'bad-t' : ''}">${x.ln ? 'prestito' : x.ct + (x.ct > 1 ? ' stagioni' : ' stagione')}</td><td class="n">${eur(mkValue(x))}</td>
       <td>${x.ln ? '' : `<select data-sl="${x.id}" style="width:auto"><option value="">Non in vendita</option><option value="v" ${m.sale[x.id] === 'v' ? 'selected' : ''}>In vendita</option><option value="p" ${m.sale[x.id] === 'p' ? 'selected' : ''}>Da prestare</option></select>`}</td>
       <td class="n" style="white-space:nowrap">${x.ln ? '' : `<button data-prop="${x.id}" title="Cessione o prestito con le tue condizioni">Proponi</button> <button data-ren="${x.id}" ${mkOpenFor(x.id) ? 'disabled' : ''}>Rinnova</button> <button class="no" data-resc="${x.id}">Rescindi</button>`}</td></tr>`).join('')}</table>
     <p class="mute" style="font-size:.8rem">Chi è "in vendita" o "da prestare" riceve offerte durante la sessione di mercato; per i titolari bravi arrivano offerte anche se non sono sul mercato. I contratti in rosso scadono a fine stagione: se non rinnovi, il giocatore se ne va a parametro zero. La rescissione costa una parte degli ingaggi che restano (molto meno, nei dilettanti, nelle liste di svincolo di dicembre e di fine stagione).</p></div>
-   ${away.length ? `<div class="card"><h3>In prestito altrove</h3><table class="stack"><tr><th>Giocatore</th><th>Ruolo</th><th class="n">Età</th><th>Squadra</th><th>Formula</th><th>Gioca?</th><th class="n">Stipendio a loro</th></tr>${away.map(x => `<tr><td>${mkPlLink(x)}</td><td>${ROLES[x.ruolo].name}</td><td class="n">${plEta(x)}</td><td>${mkClLink(x.cl)}</td><td>${x.ln.ob ? 'obbligo di riscatto ' + eur(x.ln.dr) : x.ln.dr ? 'diritto di riscatto ' + eur(x.ln.dr) : 'prestito secco'}</td><td>${x.gm ? '<span class="ok-t">minutaggio garantito</span>' : dbBestXI(rosterOf(x.cl)).includes(x) ? 'titolare' : '<span class="bad-t">poco</span>'}</td><td class="n">${x.ln.ws != null ? x.ln.ws + '%' : '100%'}</td></tr>`).join('')}</table></div>` : ''}
+   ${away.length ? `<div class="card"><h3>In prestito altrove</h3><table class="stack"><tr><th>Giocatore</th><th>Pos.</th><th class="n">Età</th><th>Squadra</th><th>Formula</th><th>Gioca?</th><th class="n">Stipendio a loro</th></tr>${away.map(x => `<tr><td>${mkPlLink(x)}</td><td>${posLab(x)}</td><td class="n">${plEta(x)}</td><td>${mkClLink(x.cl)}</td><td>${x.ln.ob ? 'obbligo di riscatto ' + eur(x.ln.dr) : x.ln.dr ? 'diritto di riscatto ' + eur(x.ln.dr) : 'prestito secco'}</td><td>${x.gm ? '<span class="ok-t">minutaggio garantito</span>' : dbBestXI(rosterOf(x.cl)).includes(x) ? 'titolare' : '<span class="bad-t">poco</span>'}</td><td class="n">${x.ln.ws != null ? x.ln.ws + '%' : '100%'}</td></tr>`).join('')}</table></div>` : ''}
    ${typeof mkOutHTML === 'function' ? mkOutHTML() : ''}</div>`;
 };
 async function mkRenewUI(id) {
@@ -186,7 +186,7 @@ XVIEWS.mercato = () => {
   return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">${mkHead()}
    <div class="card"><h3>Cerca giocatori</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">
     <label>Ruolo<select data-f="r">${opt('', f.r, 'Tutti')}${Object.entries(ROLES).map(([k, r]) => opt(k, f.r, r.name)).join('')}</select></label>
-    <label>Lato<select data-f="lato">${opt('', f.lato, 'Qualsiasi')}${opt('s', f.lato, 'Sinistra')}${opt('c', f.lato, 'Centro')}${opt('d', f.lato, 'Destra')}</select></label>
+    <label>Posizione<select data-f="pos">${opt('', f.pos, 'Qualsiasi')}${Object.keys(PG).map(k => opt(k, f.pos, PG[k])).join('')}</select></label>
     <label>Età da<input type="number" data-f="amin" value="${f.amin}" min="16" max="40"></label><label>Età fino a<input type="number" data-f="amax" value="${f.amax}" min="16" max="40"></label>
     <label>Categoria da<select data-f="tmin">${tierOpts(f.tmin)}</select></label><label>Categoria fino a<select data-f="tmax">${tierOpts(f.tmax)}</select></label>
     <label>Livello minimo (stima)<select data-f="lmin">${[0, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5].map(v => opt(v * 20 - (v ? 5 : 0), f.lmin, v ? '≈ ' + v + ' ★' : 'Qualsiasi')).join('')}${opt(f.lmin, f.lmin, '≈ ' + (stars(f.lmin)) + ' ★ (la tua squadra)')}</select></label>
@@ -194,9 +194,9 @@ XVIEWS.mercato = () => {
     <label>Mostra<select data-f="only">${opt('', f.only, 'Tutti')}${opt('sv', f.only, 'Solo svincolati')}${opt('sc', f.only, 'Contratto in scadenza')}${opt('sh', f.only, 'Lista obiettivi')}</select></label></div>
     <p class="mute" style="font-size:.8rem;margin-bottom:0">Livello e potenziale sono stime: quanto sono precise dipende da quanto conosci il giocatore (colonna "Conosci") e dalla tua capacità di valutare il talento. Vederlo giocare (3 a settimana) o mandare un osservatore le rende precise.</p></div>
    <div class="card"><h3>Risultati (${res.length}${res.length >= 120 ? ', i primi 120' : ''})</h3>
-    <table class="stack"><tr><th>Giocatore</th><th>Ruolo</th><th class="n">Età</th><th>Squadra</th><th>Livello (stima)</th><th>Potenziale</th><th class="n">Contratto</th><th class="n">Valore</th><th class="n">Conosci</th><th></th></tr>
+    <table class="stack"><tr><th>Giocatore</th><th>Pos.</th><th class="n">Età</th><th>Squadra</th><th>Livello (stima)</th><th>Potenziale</th><th class="n">Contratto</th><th class="n">Valore</th><th class="n">Conosci</th><th></th></tr>
     ${res.map(({ x, val, age }) => { const cc = x.cl >= 0 ? club(x.cl) : null;
-      return `<tr><td>${sh.has(x.id) ? '★ ' : ''}${mkPlLink(x)}${mkOpenFor(x.id) ? ' <span class="pill gold">trattativa</span>' : ''}</td><td>${ROLES[x.ruolo].name}${x.ruolo !== 'P' ? ' ' + (x.lato || 'c').toUpperCase() : ''}</td><td class="n">${age}</td>
+      return `<tr><td>${sh.has(x.id) ? '★ ' : ''}${mkPlLink(x)}${mkOpenFor(x.id) ? ' <span class="pill gold">trattativa</span>' : ''}</td><td>${posLab(x)}</td><td class="n">${age}</td>
        <td>${mkClLink(x.cl)}${cc ? '<br><span class="mute" style="font-size:.75rem">' + TIERS[cc.tier].short + ' · ' + RANK_T[plRank(x)] + '</span>' : ''}</td><td>${mkStars(x)}</td><td>${rangeStars(...mkEstPot(x))}</td>
        <td class="n">${cc ? (x.ln ? 'in prestito' : x.ct + (x.ct > 1 ? ' st.' : ' st.')) : '—'}</td><td class="n">${cc ? eur(val) : '—'}</td><td class="n">${mkKn(x)}%</td>
        <td class="n" style="white-space:nowrap"><button data-mka="sl" data-id="${x.id}" title="Lista obiettivi">${sh.has(x.id) ? '★' : '☆'}</button> <button data-mka="vis" data-id="${x.id}">Visiona</button> <button data-mka="oss" data-id="${x.id}" ${scouting.has(x.id) ? 'disabled' : ''}>Osservatore</button> <button class="pri" data-mka="bid" data-id="${x.id}">Tratta</button></td></tr>`; }).join('') || '<tr><td colspan="10" class="mute">Nessun giocatore con questi filtri.</td></tr>'}</table></div></div>`;
@@ -289,7 +289,7 @@ XVIEWS.osservatori = () => {
   return `<div class="grid">
    <div class="card"><h3>Osservatori (${m.sc.length}/${mkScouts()} impegnati)</h3>${m.sc.length ? `<table class="stack"><tr><th>Giocatore</th><th>Squadra</th><th>Relazione</th></tr>${m.sc.map(z => { const x = DB.pl[z.pid]; return x ? `<tr><td>${mkPlLink(x)}</td><td>${mkClLink(x.cl)}</td><td>tra ${z.due - mkNow()} ${z.due - mkNow() === 1 ? 'settimana' : 'settimane'}</td></tr>` : ''; }).join('')}</table>` : '<p class="mute">Nessun osservatore al lavoro. Mandali dalla ricerca o dalla scheda di un giocatore.</p>'}
     <p class="mute" style="font-size:.8rem">Quanti osservatori hai dipende dalla categoria della società. Una relazione arriva in 2 settimane (3 se il giocatore è lontano) e ti fa conoscere il giocatore quasi del tutto. In più puoi andare a vedere tu tre giocatori a settimana (${Math.max(0, 3 - (m.seen.w === mkNow() ? m.seen.n : 0))} rimasti).</p></div>
-   <div class="card"><h3>Lista obiettivi (${sh.length})</h3>${sh.length ? `<table class="stack"><tr><th>Giocatore</th><th>Ruolo</th><th class="n">Età</th><th>Squadra</th><th>Livello</th><th class="n">Conosci</th><th></th></tr>${sh.map(x => `<tr><td>${mkPlLink(x)}</td><td>${ROLES[x.ruolo].name}</td><td class="n">${plEta(x)}</td><td>${mkClLink(x.cl)}</td><td>${mkStars(x)}</td><td class="n">${mkKn(x)}%</td><td class="n"><button data-mka="sl" data-id="${x.id}">Togli</button> <button class="pri" data-mka="bid" data-id="${x.id}">Tratta</button></td></tr>`).join('')}</table>` : '<p class="mute">Vuota. Aggiungi giocatori con ☆ dalla ricerca o dalla scheda.</p>'}</div>
+   <div class="card"><h3>Lista obiettivi (${sh.length})</h3>${sh.length ? `<table class="stack"><tr><th>Giocatore</th><th>Pos.</th><th class="n">Età</th><th>Squadra</th><th>Livello</th><th class="n">Conosci</th><th></th></tr>${sh.map(x => `<tr><td>${mkPlLink(x)}</td><td>${posLab(x)}</td><td class="n">${plEta(x)}</td><td>${mkClLink(x.cl)}</td><td>${mkStars(x)}</td><td class="n">${mkKn(x)}%</td><td class="n"><button data-mka="sl" data-id="${x.id}">Togli</button> <button class="pri" data-mka="bid" data-id="${x.id}">Tratta</button></td></tr>`).join('')}</table>` : '<p class="mute">Vuota. Aggiungi giocatori con ☆ dalla ricerca o dalla scheda.</p>'}</div>
    <div class="card" style="grid-column:1/-1"><h3>Ultime relazioni</h3>${m.rep.length ? m.rep.slice(0, 8).map(r => { const x = DB.pl[r.pid]; return `<div style="margin-bottom:10px"><b>${x ? mkPlLink(x) : '—'}</b><div class="mute" style="white-space:pre-line;font-size:.85rem">${esc(r.t)}</div></div>`; }).join('') : '<p class="mute">Nessuna relazione ancora.</p>'}</div></div>`;
 };
 XVIEWS.staff = () => {
@@ -313,9 +313,9 @@ XVIEWS.vivaio = () => {
     <div class="kv"><span>Livello del vivaio</span><span>${starStr(stars(c.youth))}</span><span>Inizio stagione</span><span>${starStr(stars(e.cl.startYouth))}</span></div>
     ${sel('str', 'Strutture e campi')}${sel('tec', 'Tecnici e istruttori')}${sel('sco', 'Osservatori sul territorio')}
     <p class="mute" style="font-size:.8rem">Le tre voci si dividono il 100% del budget del vivaio. Strutture e tecnici fanno crescere il livello del settore giovanile; gli osservatori portano nuovi ragazzi di talento.</p></div>
-   <div class="card"><h3>I ragazzi più promettenti</h3><table class="stack"><tr><th>Ruolo</th><th>Giocatore</th><th class="n">Età</th><th>Oggi</th><th>Potenziale (stima)</th><th></th></tr>
+   <div class="card"><h3>I ragazzi più promettenti</h3><table class="stack"><tr><th>Pos.</th><th>Giocatore</th><th class="n">Età</th><th>Oggi</th><th>Potenziale (stima)</th><th></th></tr>
     ${e.cl.vivaio.slice().sort((a, b) => order[a.ruolo] - order[b.ruolo] || b.pot - a.pot).map(x => { const err = clamp((21 - e.attrs.val) / 2.5, 1, 8), m = x.pot + x.err * err * 0.7;
-      return `<tr><td>${ROLES[x.ruolo].name}</td><td>${esc(x.nome)} ${esc(x.cognome)}</td><td class="n">${x.eta}</td><td>${starStr(stars(x.ovr))}</td><td>${rangeStars(m - err, m + err)}</td>
+      return `<tr><td>${posLab(x)}</td><td>${esc(x.nome)} ${esc(x.cognome)}</td><td class="n">${x.eta}</td><td>${starStr(stars(x.ovr))}</td><td>${rangeStars(m - err, m + err)}</td>
        <td class="n">${x.eta >= 16 ? `<button class="pri" data-pro="${x.id}">Promuovi in prima squadra</button>` : ''}</td></tr>`; }).join('') || '<tr><td colspan="6" class="mute">Nessun ragazzo segnalato</td></tr>'}</table></div></div>`;
 };
 XBIND.vivaio = () => {
@@ -336,8 +336,8 @@ XVIEWS.osserva = () => {
     <label>Zona da battere</label><select id="tA">${Object.entries(AREE).map(([k, v]) => `<option value="${k}" ${t.area === k ? 'selected' : ''}>${v.n}</option>`).join('')}</select>
     <label>Livello</label><select id="tL">${Object.entries(LIVELLI).map(([k, v]) => `<option value="${k}" ${t.liv === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
     <p class="mute" style="font-size:.82rem;margin-top:10px">Ogni settimana giri i campi della zona. A fine stagione la società giudica le tue segnalazioni: un vero talento ti fa crescere di reputazione, un abbaglio no. E se scarti un ragazzo che poi esplode, si viene a sapere.</p></div>
-   <div class="card"><h3>Relazioni</h3>${reps.length ? `<table class="stack"><tr><th>Giocatore</th><th class="n">Età</th><th>Ruolo</th><th>Squadra</th><th>Il tuo giudizio sul potenziale</th><th></th></tr>
-    ${reps.map(x => `<tr><td>${esc(x.nome)} ${esc(x.cognome)}</td><td class="n">${x.eta}</td><td>${ROLES[x.ruolo].name}</td><td>${esc(club(x.clubId).name)}</td><td>${starStr(stars(x.est))}</td>
+   <div class="card"><h3>Relazioni</h3>${reps.length ? `<table class="stack"><tr><th>Giocatore</th><th class="n">Età</th><th>Pos.</th><th>Squadra</th><th>Il tuo giudizio sul potenziale</th><th></th></tr>
+    ${reps.map(x => `<tr><td>${esc(x.nome)} ${esc(x.cognome)}</td><td class="n">${x.eta}</td><td>${posLab(x)}</td><td>${esc(club(x.clubId).name)}</td><td>${starStr(stars(x.est))}</td>
       <td class="n">${x.state === 'new' ? `<button class="ok" data-sig="${x.rid}">Segnala</button> <button data-sca="${x.rid}">Scarta</button>` : x.state === 'sig' ? '<span class="pill gold">segnalato</span>' : '<span class="pill">scartato</span>'}</td></tr>`).join('')}</table>` : '<p class="mute">Ancora nessuna relazione: continua a girare i campi.</p>'}</div></div>`;
 };
 XBIND.osserva = () => {
@@ -476,8 +476,8 @@ XVIEWS.psquadra = () => {
   const cid = presCid(), c = club(cid), ros = rosterOf(cid).slice().sort((a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo) || b.ovr - a.ovr), xi = new Set(dbBestXI(ros).map(x => x.id));
   const news = (DB.news || []).filter(n => n[2] === cid || n[3] === cid).slice(-12).reverse();
   return `<div class="grid" style="grid-template-columns:minmax(0,1fr)"><div class="card"><h3>Rosa della prima squadra (${ros.length})</h3>
-   <table class="stack"><tr><th>Ruolo</th><th>Giocatore</th><th class="n">Età</th><th>Livello</th><th class="n">Ingaggio</th><th class="n">Contratto</th></tr>
-   ${ros.map(x => `<tr><td>${ROLES[x.ruolo].name}</td><td><a class="lnk" data-lq="${x.id}">${esc(x.nome)} ${esc(x.cognome)}</a>${xi.has(x.id) ? ' <span class="pill">titolare</span>' : ''}</td><td class="n">${plEta(x)}</td><td>${starStr(stars(x.ovr))}</td><td class="n">${eur(plWage(x))}</td><td class="n">${x.ln ? 'prestito' : x.ct + (x.ct > 1 ? ' stagioni' : ' stagione')}</td></tr>`).join('')}</table>
+   <table class="stack"><tr><th>Pos.</th><th>Giocatore</th><th class="n">Età</th><th>Livello</th><th class="n">Ingaggio</th><th class="n">Contratto</th></tr>
+   ${ros.map(x => `<tr><td>${posLab(x)}</td><td><a class="lnk" data-lq="${x.id}">${esc(x.nome)} ${esc(x.cognome)}</a>${xi.has(x.id) ? ' <span class="pill">titolare</span>' : ''}</td><td class="n">${plEta(x)}</td><td>${starStr(stars(x.ovr))}</td><td class="n">${eur(plWage(x))}</td><td class="n">${x.ln ? 'prestito' : x.ct + (x.ct > 1 ? ' stagioni' : ' stagione')}</td></tr>`).join('')}</table>
    <p class="mute" style="font-size:.8rem">La rosa la costruisce il tuo direttore sportivo, dentro il budget e il tetto ingaggi che decidi in Bilancio. I movimenti arrivano ogni mese in Posta.</p></div></div>`;
 };
 // le scelte del presidente in Posta

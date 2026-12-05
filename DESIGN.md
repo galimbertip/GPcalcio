@@ -388,6 +388,10 @@ Regole della stagione 2026/27 (FIGC, Lega B, Lega Pro, LND, UEFA). Il nostro mon
   Se stai guardando una partita, «Continua» prima ti fa uscire.
 - **Tattica**: il campo con gli 11 sta nello schermo.
 
+## V.0.15.1 — mercato per posizione (fatto)
+- In tutte le tabelle del mercato (allenatore e DS: ricerca, rosa, obiettivi, relazioni, prestiti) al posto di «difensore, centrocampista…» c'è la posizione naturale (es. **TD**) seguita da quelle in cui il giocatore è adatto (es. DC, MED); passando sopra si legge per esteso.
+- Filtri per posizione esatta: nel Mercato dell'allenatore (o per reparto intero) e nella ricerca del DS (al posto del lato). Valgono i giocatori naturali o adatti in quella posizione.
+
 ## Roadmap
 - **Vita di squadra, seconda parte:** conferenze stampa per DS e presidente; vita fuori dal campo (famiglia, scuola e lavoro nei dilettanti, fidanzata/o e figli, trasferimenti che pesano sulla famiglia); amicizie che ti seguono in altre squadre e ex compagni che ritrovi da allenatore o dirigente; rapporti con staff, dirigenti e giornalisti; saluti a fine carriera.
 - **Altri paesi, seconda parte:** panchine e scrivanie all'estero (allenatore, DS, presidente), allenare una nazionale, terze divisioni e giovanili estere a tutte le età, altri campionati (Belgio, Scozia, Turchia, Sudamerica), giocatori stranieri in Italia con la loro nazionalità.
