@@ -60,7 +60,7 @@ function cmPool(m, c) {
   // giovani delle serie inferiori: costano poco, oggi valgono meno ma possono crescere
   if (c.tier < TIERS.length - 2) ['D', 'D', 'C', 'C', 'C', 'A', 'A', 'P'].forEach(r => L.push(cmLow(c, r)));
   // chi era già stato chiesto resta in lista
-  m.pool = m.pool.filter(x => m.req.some(q => q.id === x.id) || (m.sc || []).some(q => q.id === x.id) || x.rpt).concat(L);   // restano i seguiti e quelli con la relazione
+  m.pool = m.pool.filter(x => m.req.some(q => q.id === x.id) || (m.sc || []).some(q => q.id === x.id) || x.rpt || x.seg).concat(L);   // restano i seguiti e quelli con la relazione
 }
 // quello che sai di un giocatore: più lo conosci, più la stima del livello è stretta
 function cmErr(x) { return Math.max(1, Math.round(x.err * (1 - (x.kn || 0) / 110))); }

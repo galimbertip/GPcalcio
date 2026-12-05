@@ -215,7 +215,7 @@ function dsMissionWeek() {
     m.found = (m.found || []).concat(found.map(x => x.id)).slice(-60);
     found.forEach(x => { m.kn[x.id] = Math.round(clamp(Math.max(m.kn[x.id] || 0, 55 + val * 1.5), 0, 95)); });
     const line = x => { const p = mkEstPot(x); return `• ${mkNm(x)}, ${plEta(x)} anni, ${mkR(x)} — ${x.cl >= 0 ? club(x.cl).name + ' (' + lgName(club(x.cl)) + ')' : x.ext.n + ' (' + x.ext.paese + '), cartellino ' + eur(x.ext.fee)} · livello ${Math.round(mkEst(x)[2])}, potenziale ${Math.round(p[0])}-${Math.round(p[1])}`; };
-    addMsg('Osservatori — ' + me.name, 'Missione in ' + Z.n + ': ' + found.length + ' segnalati', `Il nostro osservatore è tornato da ${Z.n}${s.r ? ' (cercava: ' + ROLES[s.r].name.toLowerCase() + ')' : ''}, giocatori fino a ${s.amax} anni.\n\n${found.map(line).join('\n')}\n\nLi trovi in Cerca giocatori (mostra «Talenti all'estero» per chi gioca fuori dai campionati del gioco) e nella pagina Osservatori.${Z.ext ? ' Per quelli all\'estero si paga il cartellino al loro club quando firmano con noi.' : ''}`);
+    addMsg('Osservatori — ' + me.name, 'Missione in ' + Z.n + ': ' + found.length + ' segnalati', `Il nostro osservatore è tornato da ${Z.n}${s.r ? ' (cercava: ' + ROLES[s.r].name.toLowerCase() + ')' : ''}, giocatori fino a ${s.amax} anni.\n\n${found.map(line).join('\n')}\n\nLi trovi in Cerca giocatori (mostra «Talenti all'estero» per chi gioca fuori dai campionati del gioco) e nella pagina Osservatori.${Z.ext ? ' Per quelli all\'estero si paga il cartellino al loro club quando firmano con noi.' : ''}`, { pl: found.map(x => x.id), plk: 'ds' });
     return false;
   });
   // i talenti stranieri non presi tornano nell'ombra
@@ -298,3 +298,24 @@ function clubMarketHTML(cid, compact) {
    <p class="mute" style="font-size:.78rem">Le cifre dei trasferimenti tra le altre società sono stime del valore. Si tengono le ultime due stagioni di tutte le società e tutto lo storico di quelle in cui sei stato.</p></div>`;
 }
 if (typeof document !== 'undefined') document.addEventListener('click', ev => { const b = ev.target.closest('[data-mvs]'); if (!b) return; MV.s = +b.dataset.mvs; const md = b.closest('.modal'); if (md && typeof clubCard === 'function') { const box = b.closest('[data-cm]'); if (box) { box.innerHTML = clubMarketHTML(+box.dataset.cm, true); return; } } render(); });
+
+/* ---------- in Posta: i giocatori segnalati dagli osservatori, con i pulsanti (V.0.22.0) ---------- */
+function plMsgBox(m) {
+  if (!m || !m.pl || !m.pl.length) return '';
+  const box = rows => rows ? `<div class="card" style="margin-top:12px;background:var(--panel2)"><h3 style="margin-top:0">I giocatori della relazione</h3><div style="overflow-x:auto"><table>${rows}</table></div></div>` : '';
+  if (m.plk === 'ds' && typeof mkMine === 'function' && mkMine() != null && DB) {
+    const mm = MK();
+    return box(m.pl.map(id => DB.pl[id]).filter(Boolean).map(x => `<tr><td>${mkPlLink(x)}</td><td>${posLab(x)}</td><td class="n">${plEta(x)}</td><td>${mkClLink(x.cl, x)}</td><td class="n" style="white-space:nowrap">
+      <button data-mka="sl" data-id="${x.id}">${mm.short.includes(x.id) ? '★' : '☆'} Obiettivi</button> <button class="pri" data-mka="bid" data-id="${x.id}" ${x.cl === mkMine() ? 'disabled title="È già nostro"' : ''}>Tratta</button></td></tr>`).join(''));
+  }
+  if (m.plk === 'cm' && S.mode === 'coach' && typeof cmOn === 'function' && cmOn()) {
+    const cm = cmState(), pend = new Set((cm.req || []).map(r => r.id));
+    return box(m.pl.map(id => cm.pool.find(z => z.id === id)).filter(Boolean).map(x => `<tr><td><b>${esc(x.nome)} ${esc(x.cognome)}</b></td><td>${posLab(x)}</td><td class="n">${x.eta}</td><td>${x.from >= 0 ? esc(club(x.from).name) : 'svincolato'}</td><td class="n" style="white-space:nowrap">
+      <button class="pri" data-cma="${x.id}" ${pend.has(x.id) ? 'disabled' : ''}>Chiedi al DS</button>${x.from >= 0 ? ` <button data-cmp="${x.id}">In prestito</button>` : ''}</td></tr>`).join(''));
+  }
+  return '';
+}
+function plMsgBind() {
+  document.querySelectorAll('.card [data-cma]').forEach(b => b.onclick = () => { toast(cmAsk(b.dataset.cma, 'acq')); saveLocal(); render(); });
+  document.querySelectorAll('.card [data-cmp]').forEach(b => b.onclick = () => { toast(cmAsk(b.dataset.cmp, 'prest')); saveLocal(); render(); });
+}

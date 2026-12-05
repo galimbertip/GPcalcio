@@ -379,10 +379,30 @@ function lzwUnpack(t) {
   while (p < t.length) { const k = next(); const e = k < dict.length ? dict[k] : w + w[0]; out.push(e); dict.push(w + e[0]); w = e; }
   return out.join('');
 }
-function dbSaveNow() { if (!DB) return; try { localStorage.setItem(DB_KEY, lzwPack(dbEncode())); DB.dirty = false; } catch (e) { } }
+/* V.0.22.0: l'anagrafe (con tante più squadre) si salva in IndexedDB, che non ha il limite di 5 MB di localStorage.
+   All'apertura della pagina si legge in anticipo (DB_READY); se IndexedDB non c'è si usa localStorage come prima. */
+const IDB = { db: null, ready: null, cache: undefined, ok: typeof indexedDB !== 'undefined' };
+function idbOpen() {
+  if (IDB.ready) return IDB.ready;
+  IDB.ready = new Promise(res => { try { const r = indexedDB.open('gpverse_gpcalcio', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => { IDB.db = r.result; res(IDB.db); }; r.onerror = () => { IDB.ok = false; res(null); }; } catch (e) { IDB.ok = false; res(null); } });
+  return IDB.ready;
+}
+function idbGet(k) { return idbOpen().then(db => db ? new Promise(res => { try { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(undefined); } catch (e) { res(undefined); } }) : undefined); }
+function idbPut(k, v) { return idbOpen().then(db => db ? new Promise(res => { try { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = () => res(true); tx.onerror = () => res(false); tx.onabort = () => res(false); } catch (e) { res(false); } }) : false); }
+const DB_READY = IDB.ok ? idbGet(DB_KEY).then(v => { IDB.cache = typeof v === 'string' ? v : null; }).catch(() => { IDB.cache = null; }) : Promise.resolve();
+function dbSaveNow() {
+  if (!DB) return;
+  let j; try { j = dbEncode(); } catch (e) { return; }
+  DB.dirty = false;
+  // in localStorage serve compresso (lento con tante squadre); in IndexedDB va così com'è
+  const ls = () => { try { const t = lzwPack(j); localStorage.setItem(DB_KEY, t); IDB.cache = t; } catch (e) { if (typeof toast === 'function') toast('⚠ Spazio del browser pieno: esporta la partita da Salvataggi.'); } };
+  if (!IDB.ok) return ls();
+  IDB.cache = j;
+  idbPut(DB_KEY, j).then(ok => { if (ok) { try { localStorage.removeItem(DB_KEY); } catch (e) { } } else { IDB.ok = false; ls(); } });
+}
 function dbSaveSoon() { if (!DB || !DB.dirty) return; clearTimeout(dbSaveSoon.t); dbSaveSoon.t = setTimeout(dbSaveNow, 60); }
 function dbLoad() {
-  try { const t = localStorage.getItem(DB_KEY); if (!t) return null; const D = dbDecode(lzwUnpack(t)); return D.gid === S.gameId ? D : null; } catch (e) { return null; }
+  try { const t = IDB.cache != null ? IDB.cache : localStorage.getItem(DB_KEY); if (!t) return null; const D = dbDecode(t[0] === '{' ? t : lzwUnpack(t)); return D.gid === S.gameId ? D : null; } catch (e) { return null; }
 }
 function dbExport() { return DB ? lzwPack(dbEncode()) : null; }
 function dbImport(t) { DB = t ? dbDecode(lzwUnpack(t)) : null; if (DB) { DB.gid = S.gameId; DB.dirty = true; } }

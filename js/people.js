@@ -39,14 +39,14 @@ function flagOf(c) { const i = ISO2[c]; return i ? String.fromCodePoint(...[...i
 function hashId(x) { const s = String(x.db != null ? x.db : x.id) + (x.cognome || ''); let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 // la seconda nazionalità: oriundi e figli di famiglie arrivate da fuori (sempre la stessa per lo stesso giocatore)
 const NAZ2 = { ITA: ['ARG', 'BRA', 'URU', 'FRA', 'GER', 'SUI', 'MAR', 'SEN', 'ALB', 'NGA', 'ROU', 'BEL', 'USA'], FRA: ['SEN', 'CIV', 'MAR', 'ALG', 'CMR', 'MLI', 'POR'], ENG: ['IRL', 'JAM', 'NGA', 'GHA'], ESP: ['ARG', 'MAR', 'COL'], GER: ['TUR', 'POL', 'GHA', 'CRO'], NED: ['SUR', 'MAR', 'CPV'], POR: ['BRA', 'CPV'], BRA: ['ITA', 'POR', 'ESP'], ARG: ['ITA', 'ESP'], URU: ['ITA', 'ESP'], BEL: ['MAR', 'CMR'], SUI: ['ITA', 'SRB', 'ALB'] };
-function natOf(x) {
+function plNat(x) {
   const d = x && x.db != null && typeof DB !== 'undefined' && DB && DB.pl[x.db] ? DB.pl[x.db] : x;
   const n1 = d.naz && ISO2[d.naz] ? d.naz : d.naz && typeof d.naz === 'string' && d.naz.length === 3 ? d.naz : 'ITA';
   let n2 = d.naz2 || null;
   if (n2 == null) { const h = hashId(d), l = NAZ2[n1]; if (l && h % 100 < (n1 === 'ITA' ? 6 : 10)) n2 = l[(h >> 8) % l.length]; if (n2 === n1) n2 = null; }
   return [n1, n2];
 }
-function natTag(x) { const [a, b] = natOf(x); return `<span class="mute" style="font-size:.78rem;white-space:nowrap" title="${esc(nazName(a))}${b ? ' e ' + esc(nazName(b)) : ''}">${flagOf(a)} ${a}${b ? ' · ' + flagOf(b) + ' ' + b : ''}</span>`; }
+function natTag(x) { const [a, b] = plNat(x); return `<span class="mute" style="font-size:.78rem;white-space:nowrap" title="${esc(nazName(a))}${b ? ' e ' + esc(nazName(b)) : ''}">${flagOf(a)} ${a}${b ? ' · ' + flagOf(b) + ' ' + b : ''}</span>`; }
 // stranieri nelle squadre italiane (nuovi giocatori dell'anagrafe): più nelle categorie alte
 const FOR_P = [0.55, 0.32, 0.12, 0.06, 0.03, 0.02, 0.015, 0.01, 0.01];
 const FOR_NAT = ['FRA', 'BRA', 'ARG', 'ESP', 'POR', 'NED', 'SRB', 'CRO', 'NGA', 'SEN', 'DEN', 'POL', 'BEL', 'GER', 'SUI', 'URU', 'COL', 'MAR', 'CIV', 'GHA', 'ALB', 'ROU', 'SWE', 'NOR', 'ENG', 'AUT', 'SVK', 'SLO', 'GRE', 'TUR'];

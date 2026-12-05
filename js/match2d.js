@@ -294,6 +294,7 @@ function lmFeed(LM, k) {
 }
 function lmCanChange(LM) { return LM.coach && !!(S.coach && S.coach.job) && LM.seen < LM.M.len * 60 - 30 && LM.season === S.season && LM.week === S.week && !LM.post && (LM.compId != null || (LM.cupRef && !LM.cupRef.first)); }
 function matchView() {
+  if (!LMV.spInit) { LMV.spInit = 1; try { LMV.spA = localStorage.getItem('gpc_spA') || '1'; LMV.spB = localStorage.getItem('gpc_spB') || '18'; } catch (x) { } }   // le velocità scelte restano
   const LM = S.lastMatch;
   if (!LM) return `<div class="card"><h2>Partita</h2><p class="mute">Qui guardi le partite della tua squadra in 2D. Gioca la prossima e torna qui.</p>
     <label style="display:flex;align-items:center;gap:6px;width:auto;margin:0"><input type="checkbox" id="lmAuto" style="width:auto" ${lmWatch() ? 'checked' : ''}> guarda la partita dal vivo dopo «Continua»</label></div>`;
@@ -310,7 +311,9 @@ function matchView() {
     <canvas id="lmCv" width="1050" height="680" style="display:block;width:min(100%, calc(58vh * 1.544));margin:8px auto 0;border-radius:8px;background:#2e7d32"></canvas>
     <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">
       <button class="pri" id="lmPlay" title="In pausa puoi fare cambi e dare indicazioni">${LMV.play ? '⏸ Pausa' : '▶ Gioca'}</button>
-      <select id="lmSpd" style="width:auto">${[['hl', 'Azioni salienti'], ['3', 'Lenta (quasi reale)'], ['12', 'Normale'], ['60', 'Veloce (1 minuto al secondo)'], ['600', 'Velocissima']].map(([k, n]) => `<option value="${k}" ${LMV.speed === k ? 'selected' : ''}>${n}</option>`).join('')}</select>
+      <label class="mute" style="width:auto;margin:0;display:flex;align-items:center;gap:4px">Azioni <select id="lmSpA" style="width:auto">${[['0.5', 'lente'], ['1', 'normali'], ['1.6', 'veloci'], ['3', 'velocissime']].map(([k, n]) => `<option value="${k}" ${(LMV.spA || '1') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+      <label class="mute" style="width:auto;margin:0;display:flex;align-items:center;gap:4px">Tra un'azione e l'altra <select id="lmSpB" style="width:auto">${[['skip', 'salta'], ['40', 'velocissimo'], ['18', 'veloce'], ['8', 'normale'], ['same', 'come le azioni (tutta la partita)']].map(([k, n]) => `<option value="${k}" ${(LMV.spB || '18') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+      <select id="lmSpd" style="display:none">${[['hl', 'Azioni salienti'], ['3', 'Lenta (quasi reale)'], ['12', 'Normale'], ['60', 'Veloce (1 minuto al secondo)'], ['600', 'Velocissima']].map(([k, n]) => `<option value="${k}" ${LMV.speed === k ? 'selected' : ''}>${n}</option>`).join('')}</select>
       <button id="lmRestart">⏮ Dall'inizio</button><button id="lmEnd">⏭ Risultato finale</button><button id="lmExit">✖ Esci dalla partita</button>
       <label style="display:flex;align-items:center;gap:6px;width:auto;margin:0"><input type="checkbox" id="lmAuto" style="width:auto" ${lmWatch() ? 'checked' : ''}> guarda dal vivo dopo «Continua»</label>
     </div>
@@ -345,7 +348,8 @@ function bindMatch() {
   if (LMV.seenKey !== sk) { LMV.t = LM.seen || 0; LMV.seenKey = sk; LMV.ht = 0; LMV.hold = 0; LMV.jump = 0; }
   if (lmPreKick(LM)) { LMV.t = 0; LMV.play = false; LM.seen = 0; }   // prima del «Via!» la partita non è ancora cominciata
   $('#lmPlay').onclick = () => { if (LMV.ht) { LMV.ht = 0; LMV.t += 0.5; } LMV.play = !LMV.play; $('#lmPlay').textContent = LMV.play ? '⏸ Pausa' : '▶ Gioca'; };
-  $('#lmSpd').onchange = e => { LMV.speed = e.target.value; };
+  $('#lmSpA').onchange = e => { LMV.spA = e.target.value; try { localStorage.setItem('gpc_spA', LMV.spA); } catch (x) { } };
+  $('#lmSpB').onchange = e => { LMV.spB = e.target.value; try { localStorage.setItem('gpc_spB', LMV.spB); } catch (x) { } };
   $('#lmRestart').onclick = () => { LMV.ht = 0; LMV.t = 0; LMV.play = true; $('#lmPlay').textContent = '⏸ Pausa'; };
   $('#lmExit').onclick = () => lmExit();
   if ($('#lmKick')) $('#lmKick').onclick = () => { S.flow.kick = true; LMV.play = true; LMV.t = 0; render(); };
@@ -371,17 +375,18 @@ function bindMatch() {
       const KEY = ['tiro', 'ang', 'fallo', 'gol', 'ko'], t0 = LMV.t;
       if (LMV.hold > 0) LMV.hold -= dt;                       // pausa dopo un tiro o un gol, o dopo un salto
       else {
-        let sp = +LMV.speed;
-        if (LMV.speed === 'hl') {                              // azioni salienti: velocità quasi reale, salto netto tra un'azione e l'altra
-          const nx = LMV.kf.find(f => f.t > LMV.t && KEY.includes(f.f) && f.f !== 'ko'), gap = nx ? nx.t - LMV.t : 1e9;
-          // V.0.21.0: niente più salti tra un'azione e l'altra, si accelera (le squadre si vedono correre)
-          sp = gap > 60 ? 24 : gap > 22 ? 14 : gap < 8 ? 1.6 : 4; LMV.ff = sp >= 14 ? 0.4 : Math.max(0, (LMV.ff || 0) - dt);
-        }
+        // V.0.22.0, come in FM: una velocità per le azioni e una per i momenti tra un'azione e l'altra
+        const nx = LMV.kf.find(f => f.t > LMV.t && KEY.includes(f.f) && f.f !== 'ko'), gap = nx ? nx.t - LMV.t : 1e9;
+        const sa = +(LMV.spA || 1), sb = LMV.spB || '18';
+        let sp;
+        if (gap > 22 && sb === 'skip') { const HT = END / 2; LMV.t = nx ? (LMV.t < HT && nx.t - 16 > HT ? HT : nx.t - 16) : END; LMV.hold = nx ? 0.5 : 0; LMV.jump = 1; sp = 0; LMV.ff = 0; }
+        else if (gap > 22) { sp = sb === 'same' ? 4 * sa : +sb * (gap > 60 ? 1.6 : 1); LMV.ff = sb === 'same' ? 0 : 0.4; }
+        else { sp = (gap < 8 ? 1.6 : 4) * sa; LMV.ff = Math.max(0, (LMV.ff || 0) - dt); }
         LMV.t = Math.min(END, LMV.t + dt * sp);
         const hit = LMV.kf.find(f => f.t > t0 && f.t <= LMV.t && ['tiro', 'gol'].includes(f.f));
-        if (hit && LMV.speed !== '600' && LMV.speed !== '180') LMV.hold = hit.f === 'gol' ? 2.2 : 0.9;
+        if (hit && sa < 3) LMV.hold = (hit.f === 'gol' ? 2.2 : 0.9) / Math.max(1, sa);
         const HT = END / 2;
-        if (t0 < HT && LMV.t >= HT && LMV.speed !== '600') {     // intervallo: chi è in panchina si ferma, gli altri vedono il cartello
+        if (t0 < HT && LMV.t >= HT) {     // intervallo: chi è in panchina si ferma, gli altri vedono il cartello
           LMV.t = HT; LMV.ht = 1; LMV.jump = 0;
           if (lmCanChange(LM)) { LMV.play = false; LM.seen = Math.max(LM.seen || 0, HT); requestAnimationFrame(() => render()); return; }
           LMV.hold = 2.5;

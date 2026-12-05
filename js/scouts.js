@@ -69,15 +69,15 @@ function cmScoutWeek(m, c, now) {
     if (s.t === 'cerca') {
       const L = [], n = 3 + (o.q >= 12 ? 1 : 0) + (o.q >= 16 ? 1 : 0);
       const dbL = typeof dbOn === 'function' && dbOn() && typeof cmDbPick === 'function' ? cmDbPick(c, n, { r: s.r || null, zone: s.zone, amax: s.amax }) : null;   // dall'anagrafe
-      for (let i = 0; i < n; i++) { const x = dbL ? (dbL[i] ? cmFromDB(dbL[i], c) : null) : cmMk(c, s.r || pick(['D', 'C', 'C', 'A', 'D']), R() < 0.15, { zone: s.zone, amax: s.amax, young: s.amax <= 21 }); if (!x) continue; x.kn = Math.min(92, 55 + o.q * 1.8); x.seg = o.n; if (s.amax <= 21) x.pot = Math.max(x.pot, x.ovr + rnd(3, 12)); L.push(x); }
+      for (let i = 0; i < n; i++) { const x = dbL ? (dbL[i] ? cmFromDB(dbL[i], c) : null) : cmMk(c, s.r || pick(['D', 'C', 'C', 'A', 'D']), R() < 0.15, { zone: s.zone, amax: s.amax, young: s.amax <= 21 }); if (!x) continue; x.kn = Math.min(92, 55 + o.q * 1.8); x.seg = 1; x.seg = o.n; if (s.amax <= 21) x.pot = Math.max(x.pot, x.ovr + rnd(3, 12)); L.push(x); }
       m.pool = L.concat(m.pool);
       addMsg('Osservatori — ' + c.name, 'Segnalazioni di ' + o.n, `${o.n} ti segnala ${L.length} giocatori (${s.r ? ROLES[s.r].name.toLowerCase() : 'vari ruoli'}, fino a ${s.amax} anni, ${ZONE_N[s.zone]}):\n` +
-        L.map(x => `• ${x.nome} ${x.cognome}, ${x.eta} anni, ${PG[bestPos(x)].toLowerCase()}, ${x.from >= 0 ? club(x.from).name : 'svincolato'} — livello ${cmRange(x)}${x.pot > x.ovr + 4 ? ', margini di crescita' : ''}`).join('\n') + '\n\nLi trovi in cima alla lista del Mercato.');
+        L.map(x => `• ${x.nome} ${x.cognome}, ${x.eta} anni, ${PG[bestPos(x)].toLowerCase()}, ${x.from >= 0 ? club(x.from).name : 'svincolato'} — livello ${cmRange(x)}${x.pot > x.ovr + 4 ? ', margini di crescita' : ''}`).join('\n') + '\n\nLi trovi in cima alla lista del Mercato.', { pl: L.map(x => x.id), plk: 'cm' });
       return;
     }
     const x = m.pool.find(z => z.id === s.id); if (!x) return;
     x.kn = Math.min(95, 60 + o.q * 1.8);
-    addMsg('Osservatori — ' + c.name, 'Relazione su ' + x.nome + ' ' + x.cognome, cmReport(x, o.n + ' (' + (o.q >= 14 ? 'osservatore esperto' : o.q >= 9 ? 'osservatore' : 'osservatore alle prime armi') + ')'));
+    addMsg('Osservatori — ' + c.name, 'Relazione su ' + x.nome + ' ' + x.cognome, cmReport(x, o.n + ' (' + (o.q >= 14 ? 'osservatore esperto' : o.q >= 9 ? 'osservatore' : 'osservatore alle prime armi') + ')'), { pl: [x.id], plk: 'cm' });
   });
   m.sc = (m.sc || []).filter(s => now < s.due);
 }

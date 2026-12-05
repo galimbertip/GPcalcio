@@ -62,13 +62,13 @@ const TIERS = [
  {name:'Serie B',            short:'B',   gironi:1, size:20, base:65, pro:true,  fac:0.85},
  {name:'Serie C',            short:'C',   gironi:3, size:20, base:56, pro:true,  fac:0.70},
  {name:'Serie D',            short:'D',   gironi:9, size:18, base:49, pro:false, fac:0.55},
- {name:'Eccellenza',         short:'Ecc', gironi:12, size:16, base:43, pro:false, fac:0.45},
- {name:'Promozione',         short:'Pro', gironi:8, size:16, base:38, pro:false, fac:0.36},
- {name:'Prima Categoria',    short:'1ª',  gironi:4, size:16, base:33, pro:false, fac:0.28},
- {name:'Seconda Categoria',  short:'2ª',  gironi:4, size:16, base:29, pro:false, fac:0.22},
- {name:'Terza Categoria',    short:'3ª',  gironi:4, size:16, base:25, pro:false, fac:0.16},
+ {name:'Eccellenza',         short:'Ecc', gironi:28, size:16, base:43, pro:false, fac:0.45},
+ {name:'Promozione',         short:'Pro', gironi:20, size:16, base:38, pro:false, fac:0.36},
+ {name:'Prima Categoria',    short:'1ª',  gironi:16, size:16, base:33, pro:false, fac:0.28},
+ {name:'Seconda Categoria',  short:'2ª',  gironi:12, size:16, base:29, pro:false, fac:0.22},
+ {name:'Terza Categoria',    short:'3ª',  gironi:8, size:16, base:25, pro:false, fac:0.16},
 ];
-const GIRONI = 'ABCDEFGHIJKLMNOPQRST';
+const GIRONI = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].concat([...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(l => l + '2'));   // V.0.22.0: fino a 52 gironi
 
 // Attributi (scala 1-20 come in FM)
 const ATTRS = [

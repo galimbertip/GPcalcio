@@ -165,7 +165,7 @@ function mkScoutWeek() {
       (x.cl >= 0 ? `Contratto: ancora ${x.ct} ${x.ct > 1 ? 'stagioni' : 'stagione'}, circa ${eur(plWage(x))} l'anno. Valore stimato: ${eur(mkValue(x))}.${x.cr ? ' Ha una clausola rescissoria di ' + eur(x.cr) + '.' : ''}\n` : `Chiede circa ${eur(Math.round(salaryFor(me.tier, x.ovr) / 100) * 100)} l'anno.\n`) +
       `Giudizio: ${verdict}`;
     m.rep.unshift({ pid: x.id, w: now, t: rep }); if (m.rep.length > 25) m.rep.pop();
-    addMsg('Osservatore — ' + me.name, 'Relazione su ' + mkNm(x), rep);
+    addMsg('Osservatore — ' + me.name, 'Relazione su ' + mkNm(x), rep, { pl: [x.id], plk: 'ds' });
     return false;
   });
 }
