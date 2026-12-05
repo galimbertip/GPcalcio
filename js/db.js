@@ -166,6 +166,7 @@ function dbSeasonEnd() {
     });
   });
   Object.values(DB.co).forEach(coachHist);
+  dbTrPrune();
   // crescita e declino
   const gone = [], ccid = typeof coachCid === 'function' ? coachCid() : null;
   for (const id in DB.pl) {
@@ -236,11 +237,25 @@ function dbMidSeason() {
 }
 
 /* ---------- calciomercato (estate: settimane 41-52; gennaio: 21-24) ---------- */
+// il mercato di ogni società, stagione per stagione (V.0.20.1): [stagione sportiva, settimana, id, nome, ruolo, età, da, a, tipo, cifra]
+function dbTr(x, from, to, t, fee) {
+  if (!DB || from === to) return;
+  (DB.tr = DB.tr || []).push([S.week > END_WEEK ? S.season + 1 : S.season, S.week, x.id, x.nome + ' ' + x.cognome, x.ruolo, x.nato != null ? plEta(x) : 0, from, to, t, Math.round(fee || 0)]);
+}
+// a fine stagione si tengono le ultime due stagioni di tutti e tutto lo storico delle società in cui sei stato
+function dbTrPrune() {
+  if (!DB || !DB.tr) return;
+  const keep = new Set((S.trKeep = S.trKeep || []).concat([typeof dbLock === 'function' ? dbLock() : null, S.mode !== 'exec' && S.mode !== 'coach' && S.player && S.player.clubId != null ? S.player.clubId : null].filter(v => v != null)));
+  S.trKeep = [...keep];
+  DB.tr = DB.tr.filter(r => r[0] >= S.season || keep.has(r[6]) || keep.has(r[7]));
+}
 function dbNews(x, from, to, t) {
   DB.news.push([S.season, S.week, x.id, from, to, t]); if (DB.news.length > 400) DB.news.shift();
 }
-function dbMove(x, to, t) {
+function dbMove(x, to, t, fee) {
   const from = x.cl;
+  if (fee == null) fee = from >= 0 && to >= 0 && (t === 'acquisto' || t === 'cessione') && typeof mkValue === 'function' ? mkValue(x) : 0;   // stima, se l'operazione non dice la cifra
+  dbTr(x, from, to, t, fee);
   if (DB._idx) {                                   // indice aggiornato al volo (niente ricalcoli su 20.000 giocatori)
     if (from >= 0 && DB._idx.has(from)) { const l = DB._idx.get(from), i = l.indexOf(x); if (i >= 0) l.splice(i, 1); }
     if (to >= 0) { if (!DB._idx.has(to)) DB._idx.set(to, []); DB._idx.get(to).push(x); }
@@ -266,7 +281,7 @@ function dbMarketWeek() {
   const cc = typeof coachCid === 'function' ? coachCid() : null, mine = dbMine() != null ? dbMine() : cc, busy = new Set(S.mk && S.mk.neg ? S.mk.neg.filter(n => n.st !== 'ok' && n.st !== 'ko').map(n => n.pid) : []);   // chi è in trattativa con te resta fermo
   // candidati per ruolo, ordinati per livello (una volta a settimana)
   const byRole = { P: [], D: [], C: [], A: [] }, free = { P: [], D: [], C: [], A: [] };
-  for (const id in DB.pl) { const x = DB.pl[id]; if (busy.has(x.id)) continue; if (x.cl === -1) { if (ageAtNato(x.nato) <= 34) free[x.ruolo].push(x); } else if (x.cl >= 0 && x.cl !== mine && !x.ln && !x.pre) byRole[x.ruolo].push(x); }
+  for (const id in DB.pl) { const x = DB.pl[id]; if (busy.has(x.id)) continue; if (x.cl === -1) { if (ageAtNato(x.nato) <= 34 && !x.ext) free[x.ruolo].push(x); } else if (x.cl >= 0 && x.cl !== mine && !x.ln && !x.pre) byRole[x.ruolo].push(x); }
   for (const r in byRole) { byRole[r].sort((a, b) => a.ovr - b.ovr); free[r].sort((a, b) => b.ovr - a.ovr); }
   const lowIdx = (arr, v) => { let lo = 0, hi = arr.length; while (lo < hi) { const m = (lo + hi) >> 1; if (arr[m].ovr < v) lo = m + 1; else hi = m; } return lo; };
   const touched = new Set();
@@ -303,6 +318,13 @@ function dbMarketWeek() {
     }
   }
   // a stagione in corso la forza delle squadre segue la rosa
+  // gli svincolati forti non restano a spasso: le società del loro livello se li contendono (V.0.20.1)
+  const fx = []; for (const r in free) free[r].forEach(x => { if (x.cl === -1 && !busy.has(x.id)) fx.push(x); });
+  fx.sort((a, b) => b.ovr - a.ovr).slice(0, 25).forEach(x => {
+    if (R() > 0.35) return;
+    const opts = S.clubs.filter(c => !c.nat && c.id !== mine && c.parent == null && (T[c.tier].open || T[c.tier].free) && c.str >= x.ovr - 4 && c.str <= x.ovr + 3 && rosterOf(c.id).length < 28);
+    if (!opts.length) return; const c = pick(opts); dbMove(x, c.id, 'firma'); delete x.w; delete x.cr; touched.add(c.id);
+  });
   if (S.week <= END_WEEK) touched.forEach(id => { if (id !== mine) club(id).str = Math.round(clubStrDB(id) * 10) / 10; });
 }
 // i movimenti della tua squadra, in un unico messaggio a settimana
@@ -314,10 +336,10 @@ function dbExt(x) { const o = {}; let n = 0; for (const k of ['w', 'ln', 'cr', '
 function dbEncode() {
   const pl = Object.values(DB.pl).map(x => [x.id, x.nome, x.cognome, x.ruolo, x.lato, Math.round(x.nato * 100), Math.round(x.pa * 10), atEnc(x.at, AK), x.cl, x.ct, x.js, x.h.flat(), (x.amico ? 1 : 0) | (x.mate ? 2 : 0), x.rit || 0, dbExt(x)]);
   const co = Object.values(DB.co).map(z => [z.id, z.name, z.style, z.mod, Math.round(z.nato * 100), CAK.map(([k]) => String.fromCharCode(40 + z.a[k] * 4)).join(''), z.cl, z.job, z.since, z.h.flat()]);
-  return JSON.stringify({ g: DB.gid, n: DB.next, v: DB.v, tm: DB.tierMean, pl, co, nw: DB.news });
+  return JSON.stringify({ g: DB.gid, n: DB.next, v: DB.v, tm: DB.tierMean, pl, co, nw: DB.news, tr: DB.tr || [] });
 }
 function dbDecode(json) {
-  const o = JSON.parse(json), D = { gid: o.g, next: o.n, v: o.v || 1, tierMean: o.tm, pl: {}, co: {}, news: o.nw || [] };
+  const o = JSON.parse(json), D = { gid: o.g, next: o.n, v: o.v || 1, tierMean: o.tm, pl: {}, co: {}, news: o.nw || [], tr: o.tr || [] };
   o.pl.forEach(a => { const h = []; for (let i = 0; i < a[11].length; i += 4) h.push(a[11].slice(i, i + 4));
     const x = { id: a[0], nome: a[1], cognome: a[2], ruolo: a[3], lato: a[4], nato: a[5] / 100, pa: a[6] / 10, at: atDec(a[7], AK), cl: a[8], ct: a[9], js: a[10], h };
     if (a[12] & 1) x.amico = 1; if (a[12] & 2) x.mate = 1; if (a[13]) x.rit = a[13];

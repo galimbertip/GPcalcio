@@ -4,10 +4,10 @@
 const XVIEWS = {}, XBIND = {};
 function execMenu() {
   const j = S.exec.job, r = j ? j.role : null, m = [['home', 'Panoramica'], ['posta', 'Posta'], ['lavoro', 'Lavoro'], ['diploma', 'Diploma DS']];
-  if (r === 'ds' || r === 'dt') m.push(['rosa', 'Rosa e contratti'], ['mercato', 'Cerca giocatori'], ['trattative', 'Trattative'], ['osservatori', 'Osservatori'], ['staff', 'Staff tecnico']);
-  if (r === 'rsg' || r === 'dt') m.push(['vivaio', 'Vivaio']);
+  if (r === 'ds' || r === 'dt') m.push(['rosa', 'Rosa e contratti'], ['mercato', 'Cerca giocatori'], ['trattative', 'Trattative'], ['osservatori', 'Osservatori'], ['mister', 'Il mister'], ['staff', 'Staff tecnico'], ['mstor', 'Mercato della società']);
+  if (r === 'rsg' || r === 'dt' || r === 'ds') m.push(['vivaio', 'Vivaio']);
   if (r === 'oss') m.push(['osserva', 'Osservazione']);
-  if (r === 'pres') { m.splice(m.findIndex(x => x[0] === 'diploma'), 1); m.push(['bilancio', 'Bilancio'], ['stadio', 'Stadio e tifosi'], ['pstaff', 'Allenatore e DS'], ['psquadra', 'Squadra']); }
+  if (r === 'pres') { m.splice(m.findIndex(x => x[0] === 'diploma'), 1); m.push(['bilancio', 'Bilancio'], ['stadio', 'Stadio e tifosi'], ['pstaff', 'Allenatore e DS'], ['psquadra', 'Squadra'], ['mstor', 'Mercato della società']); }
   return m.concat([['cal', 'Calendario'], ['partita', 'Partita'], ['comp', 'Competizione'], ['mondo', 'Campionati'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']]);
 }
 function renderExec() {
@@ -133,7 +133,7 @@ function mkHead() {
 }
 const mkStars = x => { const [lo, hi] = mkEst(x); return hi - lo < 1.2 ? starStr(stars(x.ovr)) : rangeStars(lo, hi); };
 const mkPlLink = x => `<a class="lnk" data-lq="${x.id}">${esc(x.nome)} ${esc(x.cognome)}</a>`;
-const mkClLink = cid => cid >= 0 ? `<a class="lnk" data-lc="${cid}">${esc(club(cid).name)}</a>` : '<i>svincolato</i>';
+const mkClLink = (cid, x) => cid >= 0 ? `<a class="lnk" data-lc="${cid}">${esc(club(cid).name)}</a>` : x && x.ext ? `<span title="Cartellino: ${eur(x.ext.fee)}">🌍 ${esc(x.ext.n)} <span class="mute">(${esc(x.ext.paese)})</span></span>` : '<i>svincolato</i>';
 XVIEWS.rosa = () => {
   const e = S.exec, cid = e.job.clubId, c = club(cid), m = MK();
   const xi = new Set(dbBestXI(rosterOf(cid)).map(x => x.id));
@@ -149,7 +149,7 @@ XVIEWS.rosa = () => {
       <td>${x.ln ? '' : `<select data-sl="${x.id}" style="width:auto"><option value="">Non in vendita</option><option value="v" ${m.sale[x.id] === 'v' ? 'selected' : ''}>In vendita</option><option value="p" ${m.sale[x.id] === 'p' ? 'selected' : ''}>Da prestare</option></select>`}</td>
       <td class="n" style="white-space:nowrap">${x.ln ? '' : `<button data-prop="${x.id}" title="Cessione o prestito con le tue condizioni">Proponi</button> <button data-ren="${x.id}" ${mkOpenFor(x.id) ? 'disabled' : ''}>Rinnova</button> <button class="no" data-resc="${x.id}">Rescindi</button>`}</td></tr>`).join('')}</table>
     <p class="mute" style="font-size:.8rem">Chi è "in vendita" o "da prestare" riceve offerte durante la sessione di mercato; per i titolari bravi arrivano offerte anche se non sono sul mercato. I contratti in rosso scadono a fine stagione: se non rinnovi, il giocatore se ne va a parametro zero. La rescissione costa una parte degli ingaggi che restano (molto meno, nei dilettanti, nelle liste di svincolo di dicembre e di fine stagione).</p></div>
-   ${away.length ? `<div class="card"><h3>In prestito altrove</h3><table class="stack"><tr><th>Giocatore</th><th>Pos.</th><th class="n">Età</th><th>Squadra</th><th>Formula</th><th>Gioca?</th><th class="n">Stipendio a loro</th></tr>${away.map(x => `<tr><td>${mkPlLink(x)}</td><td>${posLab(x)}</td><td class="n">${plEta(x)}</td><td>${mkClLink(x.cl)}</td><td>${x.ln.ob ? 'obbligo di riscatto ' + eur(x.ln.dr) : x.ln.dr ? 'diritto di riscatto ' + eur(x.ln.dr) : 'prestito secco'}</td><td>${x.gm ? '<span class="ok-t">minutaggio garantito</span>' : dbBestXI(rosterOf(x.cl)).includes(x) ? 'titolare' : '<span class="bad-t">poco</span>'}</td><td class="n">${x.ln.ws != null ? x.ln.ws + '%' : '100%'}</td></tr>`).join('')}</table></div>` : ''}
+   ${away.length ? `<div class="card"><h3>In prestito altrove</h3><table class="stack"><tr><th>Giocatore</th><th>Pos.</th><th class="n">Età</th><th>Squadra</th><th>Formula</th><th>Gioca?</th><th class="n">Stipendio a loro</th></tr>${away.map(x => `<tr><td>${mkPlLink(x)}</td><td>${posLab(x)}</td><td class="n">${plEta(x)}</td><td>${mkClLink(x.cl, x)}</td><td>${x.ln.ob ? 'obbligo di riscatto ' + eur(x.ln.dr) : x.ln.dr ? 'diritto di riscatto ' + eur(x.ln.dr) : 'prestito secco'}</td><td>${x.gm ? '<span class="ok-t">minutaggio garantito</span>' : dbBestXI(rosterOf(x.cl)).includes(x) ? 'titolare' : '<span class="bad-t">poco</span>'}</td><td class="n">${x.ln.ws != null ? x.ln.ws + '%' : '100%'}</td></tr>`).join('')}</table></div>` : ''}
    ${typeof bDsHTML === 'function' ? bDsHTML() : ''}
    ${typeof mkOutHTML === 'function' ? mkOutHTML() : ''}</div>`;
 };
@@ -193,14 +193,14 @@ XVIEWS.mercato = () => {
     <label>Categoria da<select data-f="tmin">${tierOpts(f.tmin)}</select></label><label>Categoria fino a<select data-f="tmax">${tierOpts(f.tmax)}</select></label>
     <label>Livello minimo (stima)<select data-f="lmin">${[0, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5].map(v => opt(v * 20 - (v ? 5 : 0), f.lmin, v ? '≈ ' + v + ' ★' : 'Qualsiasi')).join('')}${opt(f.lmin, f.lmin, '≈ ' + (stars(f.lmin)) + ' ★ (la tua squadra)')}</select></label>
     <label>Valore massimo (€)<input type="number" data-f="pmax" value="${f.pmax || ''}" placeholder="nessun limite" step="1000"></label>
-    <label>Mostra<select data-f="only">${opt('', f.only, 'Tutti')}${opt('sv', f.only, 'Solo svincolati')}${opt('sc', f.only, 'Contratto in scadenza')}${opt('sh', f.only, 'Lista obiettivi')}</select></label></div>
+    <label>Mostra<select data-f="only">${opt('', f.only, 'Tutti')}${opt('sv', f.only, 'Solo svincolati')}${opt('sc', f.only, 'Contratto in scadenza')}${opt('sh', f.only, 'Lista obiettivi')}${opt('ext', f.only, 'Talenti all\'estero (osservatori)')}</select></label></div>
     <p class="mute" style="font-size:.8rem;margin-bottom:0">Livello e potenziale sono stime: quanto sono precise dipende da quanto conosci il giocatore (colonna "Conosci") e dalla tua capacità di valutare il talento. Vederlo giocare (3 a settimana) o mandare un osservatore le rende precise.</p></div>
    <div class="card"><h3>Risultati (${res.length}${res.length >= 120 ? ', i primi 120' : ''})</h3>
     <table class="stack"><tr><th>Giocatore</th><th>Pos.</th><th class="n">Età</th><th>Squadra</th><th>Livello (stima)</th><th>Potenziale</th><th class="n">Contratto</th><th class="n">Valore</th><th class="n">Conosci</th><th title="Probabilità che la trattativa vada in porto, secondo te">Fattibilità</th><th></th></tr>
     ${res.map(({ x, val, age }) => { const cc = x.cl >= 0 ? club(x.cl) : null;
       return `<tr><td>${sh.has(x.id) ? '★ ' : ''}${mkPlLink(x)}${mkOpenFor(x.id) ? ' <span class="pill gold">trattativa</span>' : ''}</td><td>${posLab(x)}</td><td class="n">${age}</td>
-       <td>${mkClLink(x.cl)}${cc ? '<br><span class="mute" style="font-size:.75rem">' + TIERS[cc.tier].short + ' · ' + RANK_T[plRank(x)] + '</span>' : ''}</td><td>${mkStars(x)}</td><td>${rangeStars(...mkEstPot(x))}</td>
-       <td class="n">${cc ? (x.ln ? 'in prestito' : x.ct + (x.ct > 1 ? ' st.' : ' st.')) : '—'}</td><td class="n">${cc ? eur(val) : '—'}</td><td class="n">${mkKn(x)}%</td><td>${(f => `<span class="${f.cls}" title="${esc(f.why.join(' · '))}" data-k="${Math.round(f.p * 100)}">${f.lab}${f.p > 0 ? ' · ' + Math.round(f.p * 100) + '%' : ''}</span>`)(mkFeas(x, val))}</td>
+       <td>${mkClLink(x.cl, x)}${cc ? '<br><span class="mute" style="font-size:.75rem">' + TIERS[cc.tier].short + ' · ' + RANK_T[plRank(x)] + '</span>' : ''}</td><td>${mkStars(x)}</td><td>${rangeStars(...mkEstPot(x))}</td>
+       <td class="n">${cc ? (x.ln ? 'in prestito' : x.ct + (x.ct > 1 ? ' st.' : ' st.')) : '—'}</td><td class="n">${cc || x.ext ? eur(val) : '—'}</td><td class="n">${mkKn(x)}%</td><td>${(f => `<span class="${f.cls}" title="${esc(f.why.join(' · '))}" data-k="${Math.round(f.p * 100)}">${f.lab}${f.p > 0 ? ' · ' + Math.round(f.p * 100) + '%' : ''}</span>`)(mkFeas(x, val))}</td>
        <td class="n" style="white-space:nowrap"><button data-mka="sl" data-id="${x.id}" title="Lista obiettivi">${sh.has(x.id) ? '★' : '☆'}</button> <button data-mka="vis" data-id="${x.id}">Visiona</button> <button data-mka="oss" data-id="${x.id}" ${scouting.has(x.id) ? 'disabled' : ''}>Osservatore</button> <button class="pri" data-mka="bid" data-id="${x.id}">Tratta</button></td></tr>`; }).join('') || '<tr><td colspan="10" class="mute">Nessun giocatore con questi filtri.</td></tr>'}</table></div></div>`;
 };
 XBIND.mercato = () => {
@@ -292,11 +292,16 @@ XVIEWS.trattative = () => {
 XVIEWS.osservatori = () => {
   const m = MK(), e = S.exec, sh = m.short.map(id => DB.pl[id]).filter(Boolean);
   return `<div class="grid">
-   <div class="card"><h3>Osservatori (${m.sc.length}/${mkScouts()} impegnati)</h3>${m.sc.length ? `<table class="stack"><tr><th>Giocatore</th><th>Squadra</th><th>Relazione</th></tr>${m.sc.map(z => { const x = DB.pl[z.pid]; return x ? `<tr><td>${mkPlLink(x)}</td><td>${mkClLink(x.cl)}</td><td>tra ${z.due - mkNow()} ${z.due - mkNow() === 1 ? 'settimana' : 'settimane'}</td></tr>` : ''; }).join('')}</table>` : '<p class="mute">Nessun osservatore al lavoro. Mandali dalla ricerca o dalla scheda di un giocatore.</p>'}
+   <div class="card"><h3>Osservatori (${m.sc.length}/${mkScouts()} impegnati)</h3>${m.sc.length ? `<table class="stack"><tr><th>Giocatore</th><th>Squadra</th><th>Relazione</th></tr>${m.sc.map(z => { const x = DB.pl[z.pid]; return x ? `<tr><td>${mkPlLink(x)}</td><td>${mkClLink(x.cl, x)}</td><td>tra ${z.due - mkNow()} ${z.due - mkNow() === 1 ? 'settimana' : 'settimane'}</td></tr>` : ''; }).join('')}</table>` : '<p class="mute">Nessun osservatore al lavoro. Mandali dalla ricerca o dalla scheda di un giocatore.</p>'}
     <p class="mute" style="font-size:.8rem">Quanti osservatori hai dipende dalla categoria della società. Una relazione arriva in 2 settimane (3 se il giocatore è lontano) e ti fa conoscere il giocatore quasi del tutto. In più puoi andare a vedere tu tre giocatori a settimana (${Math.max(0, 3 - (m.seen.w === mkNow() ? m.seen.n : 0))} rimasti).</p></div>
-   <div class="card"><h3>Lista obiettivi (${sh.length})</h3>${sh.length ? `<table class="stack"><tr><th>Giocatore</th><th>Pos.</th><th class="n">Età</th><th>Squadra</th><th>Livello</th><th class="n">Conosci</th><th></th></tr>${sh.map(x => `<tr><td>${mkPlLink(x)}</td><td>${posLab(x)}</td><td class="n">${plEta(x)}</td><td>${mkClLink(x.cl)}</td><td>${mkStars(x)}</td><td class="n">${mkKn(x)}%</td><td class="n"><button data-mka="sl" data-id="${x.id}">Togli</button> <button class="pri" data-mka="bid" data-id="${x.id}">Tratta</button></td></tr>`).join('')}</table>` : '<p class="mute">Vuota. Aggiungi giocatori con ☆ dalla ricerca o dalla scheda.</p>'}</div>
+   <div class="card"><h3>Lista obiettivi (${sh.length})</h3>${sh.length ? `<table class="stack"><tr><th>Giocatore</th><th>Pos.</th><th class="n">Età</th><th>Squadra</th><th>Livello</th><th class="n">Conosci</th><th></th></tr>${sh.map(x => `<tr><td>${mkPlLink(x)}</td><td>${posLab(x)}</td><td class="n">${plEta(x)}</td><td>${mkClLink(x.cl, x)}</td><td>${mkStars(x)}</td><td class="n">${mkKn(x)}%</td><td class="n"><button data-mka="sl" data-id="${x.id}">Togli</button> <button class="pri" data-mka="bid" data-id="${x.id}">Tratta</button></td></tr>`).join('')}</table>` : '<p class="mute">Vuota. Aggiungi giocatori con ☆ dalla ricerca o dalla scheda.</p>'}</div>
+   ${typeof dsMisHTML === 'function' ? dsMisHTML() : ''}
    <div class="card" style="grid-column:1/-1"><h3>Ultime relazioni</h3>${m.rep.length ? m.rep.slice(0, 8).map(r => { const x = DB.pl[r.pid]; return `<div style="margin-bottom:10px"><b>${x ? mkPlLink(x) : '—'}</b><div class="mute" style="white-space:pre-line;font-size:.85rem">${esc(r.t)}</div></div>`; }).join('') : '<p class="mute">Nessuna relazione ancora.</p>'}</div></div>`;
 };
+XBIND.osservatori = () => { if (typeof dsMisBind === 'function') dsMisBind(); };
+XVIEWS.mister = () => dsMisterView();
+XBIND.mister = () => dsMisterBind();
+XVIEWS.mstor = () => `<div class="grid" style="grid-template-columns:minmax(0,1fr)">${clubMarketHTML(S.exec.job.clubId)}</div>`;
 XVIEWS.staff = () => {
   const e = S.exec, c = club(e.job.clubId), k = e.cl.coach, cands = coachCandidates();
   return `<div class="grid"><div class="card"><h3>Allenatore della prima squadra</h3><div class="kv">
@@ -314,6 +319,7 @@ XBIND.staffC = () => document.querySelectorAll('[data-hire]').forEach(b => b.onc
 
 XVIEWS.vivaio = () => {
   const e = S.exec, c = club(e.job.clubId), inv = e.cl.youthInv, order = { P: 0, D: 1, C: 2, A: 3 };
+  if (!e.cl.vivaio || !e.cl.vivaio.length) e.cl.vivaio = genVivaio(c, 5);   // salvataggi di prima: anche il DS vede il vivaio
   const sel = (k, n) => `<label>${n}: <b>${inv[k]}%</b></label><input type="range" min="0" max="100" value="${inv[k]}" data-inv="${k}">`;
   return `<div class="grid"><div class="card"><h3>Investimenti nel settore giovanile</h3>
     <div class="kv"><span>Livello del vivaio</span><span>${starStr(stars(c.youth))}</span><span>Inizio stagione</span><span>${starStr(stars(e.cl.startYouth))}</span></div>

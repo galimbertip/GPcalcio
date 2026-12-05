@@ -142,7 +142,7 @@ function execStartJob(cid, role, years, salary) {
     S.mk = null; MK();
     updateClubStrength();
   }
-  if (role === 'rsg' || role === 'dt') e.cl.vivaio = genVivaio(c, 5);
+  if (role === 'rsg' || role === 'dt' || role === 'ds') e.cl.vivaio = genVivaio(c, 5);
   if (role === 'oss') e.task = e.task || { area: areaOf(c), liv: 'giov' };
   e.board = execBoard();
   if ((role === 'ds' || role === 'dt') && typeof stGet === 'function') stGet();
@@ -299,13 +299,14 @@ function execWeekly() {
     e.attrs[k] = clamp(e.attrs[k] + 0.05, 1, 20);
     const c = club(j.clubId);
     if (j.role === 'oss') scoutWeek();
-    if (j.role === 'rsg' || j.role === 'dt') {
+    if (j.role === 'rsg' || j.role === 'dt' || (j.role === 'ds' && e.cl.vivaio && e.cl.vivaio.length)) {
       const inv = e.cl.youthInv, q = 0.5 + e.attrs.lea / 40;
       c.youth = clamp(c.youth + (inv.str + inv.tec - 60) / 2000 * q + 0.004 * q, 5, 95);
       if (R() < inv.sco / 900 && e.cl.vivaio.length < 10) { e.cl.vivaio.push(...genVivaio(c, 1)); }
     }
     if (e.cl && e.cl.ds && e.board && wageBill() > e.cl.budget.wg) e.board.conf = clamp(e.board.conf - 0.6, 0, 100);
   }
+  if (typeof dsWeek === 'function') dsWeek();   // il DS in stagione: mister, missioni degli osservatori, richieste
   if (typeof stWeek === 'function') stWeek();   // staff tecnico del club (DS, direttore tecnico, presidente)
   const cr = e.course;
   if (cr) execCourseTick();

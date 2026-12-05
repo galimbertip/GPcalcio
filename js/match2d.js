@@ -112,6 +112,7 @@ function lmMake(o) {
   const fmt = lmFmtOf(), rng = lmRng(o.M.seed);
   let my = S.mode === 'exec' ? null : lmMyList(fmt);
   if (!my || !my.list.length) { const x = lmOppList(o.mine, fmt); my = { list: x.list.map(z => Object.assign(z, { id: 'h' + z.id })), bench: x.bench.map(z => Object.assign(z, { id: 'h' + z.id })) }; }
+  if (S.mode === 'exec' && typeof dsLineup === 'function') dsLineup(my, !o.compId);   // le richieste e le indicazioni del DS al mister
   const op = lmOppList(o.opp, Object.assign({}, fmt, { n: my.list.length }));
   if (typeof lmIni === 'function') { lmIni(my.list.concat(my.bench || [])); lmIni(op.list.concat(op.bench || [])); }   // omonimi: iniziale del nome
   const hid = o.home ? o.mine : o.opp, aid = o.home ? o.opp : o.mine, mySide = o.home ? 0 : 1;
@@ -511,7 +512,7 @@ function lmSyncVotes(LM) {
     else { x.vt = x.vt.concat(p.v).slice(-5); x.vs += p.v; x.vn++; x.vtW = key; }
   });
 }
-function lmSyncWeek() { const l = (S.weekMatches || []).concat(S.lastMatch ? [S.lastMatch] : []); l.forEach(m => { lmSyncVotes(m); if (typeof psFromLM === 'function' && m.season === S.season && m.week === S.week) psFromLM(m); }); }
+function lmSyncWeek() { const l = (S.weekMatches || []).concat(S.lastMatch ? [S.lastMatch] : []); l.forEach(m => { lmSyncVotes(m); if (typeof psFromLM === 'function' && m.season === S.season && m.week === S.week) { psFromLM(m); if (typeof dsAfterMatch === 'function') dsAfterMatch(m); } }); }
 function lmPanel(LM, k, end) {
   if (LMV.pre) k = -1;   // prima del fischio d'inizio non è successo niente
   const st = lmStats(LM, k);

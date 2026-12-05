@@ -291,7 +291,7 @@ function cmView() {
    ${typeof bCoachHTML === 'function' ? bCoachHTML() : ''}
    ${typeof cmVivHTML === 'function' ? cmVivHTML(m) : ''}
    ${typeof cmOutHTML === 'function' ? cmOutHTML(m) : ''}
-   ${log ? `<div class="card"><h3>Movimenti</h3><table>${log}</table></div>` : ''}</div>`;
+   ${log ? `<div class="card"><h3>Movimenti</h3><table>${log}</table></div>` : ''}${typeof clubMarketHTML === 'function' ? clubMarketHTML(co.job.clubId) : ''}</div>`;
 }
 function bindCm() {
   const F = SEL.cm || (SEL.cm = {});

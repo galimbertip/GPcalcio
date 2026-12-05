@@ -109,8 +109,10 @@ function mkSearch(f) {
   for (const id in DB.pl) {
     const x = DB.pl[id];
     if (x.cl === -2 || x.cl === mine) continue;
+    if (x.ext && !(m.found || []).includes(x.id)) continue;   // i talenti all'estero li trovano solo i tuoi osservatori
+    if (f.only === 'ext' && !x.ext) continue;
     if (f.only === 'sh' && !sh.has(x.id)) continue;
-    if (f.only === 'sv' && x.cl !== -1) continue;
+    if (f.only === 'sv' && (x.cl !== -1 || x.ext)) continue;
     if (f.only === 'sc' && !(x.cl >= 0 && x.ct <= 1)) continue;
     if (f.r && x.ruolo !== f.r) continue;
     if (f.pos && !posList(x, 13).includes(f.pos)) continue;   // naturale o adatto in quella posizione
@@ -119,7 +121,7 @@ function mkSearch(f) {
     else if (f.only !== 'sv' && f.only !== 'sh' && f.tmax < 8 && f.nosv) continue;
     const est = mkEst(x);
     if (est[2] < f.lmin) continue;
-    const val = x.cl >= 0 ? mkValue(x) : 0;
+    const val = x.cl >= 0 ? mkValue(x) : x.ext ? x.ext.fee : 0;
     if (f.pmax && val > f.pmax) continue;
     out.push({ x, est, val, age });
     if (out.length > 4000) break;
@@ -140,7 +142,7 @@ function mkVisiona(id) {
 function mkSendScout(id) {
   const m = MK(), x = DB.pl[id]; if (!x) return '';
   if (m.sc.some(s => s.pid === id)) return 'Un osservatore lo sta già seguendo';
-  if (m.sc.length >= mkScouts()) return `Tutti i tuoi osservatori (${mkScouts()}) sono già impegnati`;
+  if (m.sc.length + (m.mis || []).length >= mkScouts()) return `Tutti i tuoi osservatori (${mkScouts()}) sono già impegnati`;
   const far = x.cl >= 0 && Math.abs(club(x.cl).geo - club(mkMine()).geo) > 30;
   m.sc.push({ pid: id, due: mkNow() + (far ? 3 : 2), from: mkNow() });
   return `Osservatore mandato: la relazione arriva tra ${far ? 3 : 2} settimane`;
@@ -219,7 +221,7 @@ function mkStart(pid, kind, t) {
 }
 // cosa chiede il giocatore (tramite il procuratore)
 function mkWant(n) {
-  const x = DB.pl[n.pid], b = club(n.buyer), age = plEta(x), cur = x.cl >= 0 ? club(x.cl).tier : 8;
+  const x = DB.pl[n.pid], b = club(n.buyer), age = plEta(x), lvT = TIERS.findIndex(t => x.ovr >= t.base - 3), cur = x.cl >= 0 ? club(x.cl).tier : (lvT < 0 ? 8 : lvT);   // svincolato: conta il suo livello, non la Terza Categoria
   let f = 1;
   const down = b.tier - cur; if (n.kind !== 'ren' && down > 0) f *= 1 + down * 0.15;
   const my = rosterOf(b.id).filter(y => y.ruolo === x.ruolo && y !== x).sort((a, c) => c.ovr - a.ovr), tit = my[XI_N[x.ruolo] - 1];
@@ -228,7 +230,7 @@ function mkWant(n) {
   let w = Math.max(salaryFor(b.tier, x.ovr) * f, x.cl >= 0 ? plWage(x) * (n.kind === 'ren' ? 1.05 : 1.08) : 0);
   if (n.kind === 'ren' && plRank(x) === 'esu') w = Math.min(w, plWage(x));
   const y = n.f === 'pre' || n.f === 'dr' || n.f === 'ob' ? 1 : age < 23 ? 4 : age < 27 ? 3 : age < 31 ? 2 : 1;
-  const refuse = n.kind === 'buy' && n.f !== 'sv' && down >= 2 && age < 29 && n.k > 1.0 && !['pre', 'dr', 'ob'].includes(n.f);
+  const refuse = (n.kind === 'buy' && n.f !== 'sv' && down >= 2 && age < 29 && n.k > 1.0 && !['pre', 'dr', 'ob'].includes(n.f)) || (n.f === 'sv' && !x.ext && down >= 3 && age < 31);   // uno svincolato forte non scende di tre categorie
   return { w: Math.round(w / 100) * 100, y, refuse, comm: b.tier <= 2 && n.kind !== 'ren' ? Math.round(w * 0.06 / 100) * 100 : 0 };
 }
 function mkWantTxt(n) {
@@ -264,7 +266,10 @@ function mkClubResp(n, x) {
   let V = base * (rk === 'tit' ? 1.15 : rk === 'rot' ? 1 : 0.8) * clamp(n.k, 0.92, 1.08);
   if (rk === 'tit' && rosterOf(s.id).filter(y => y.ruolo === x.ruolo).sort((a, b) => b.ovr - a.ovr)[0] === x) V *= 1.15;   // il migliore della rosa
   if (!s.nat && !me.nat) V *= me.tier < s.tier ? 1.1 : me.tier > s.tier ? 0.9 : 1;   // a un club più grande chiedono un po' di più, a uno più piccolo un po' meno
-  V = Math.min(V, base * 1.5);   // mai più di una volta e mezza il valore
+  const gem = plEta(x) <= 21 && x.pa >= s.str + 6 && !s.nat;   // il gioiello del vivaio: lo vendono caro, a volte non lo vendono
+  if (gem) V *= 1.4;
+  V = Math.min(V, base * (gem ? 2 : 1.5));   // mai più di una volta e mezza il valore (due volte per un gioiello)
+  if (gem && x.pa >= s.str + 12 && n.rnd === 0 && mkNoise(x, 7) > 0) { n.rnd++; n.st = 'ko'; n.end = mkNow(); return mkPost(n, 'Incedibile: ' + mkNm(x), `${s.name}: "${x.cognome} è il gioiello del nostro vivaio, non è in vendita. Ripassate tra qualche anno."`, false); }
   n.rnd++;
   const cpX = n.cp != null && DB.pl[n.cp] && DB.pl[n.cp].cl === n.buyer ? DB.pl[n.cp] : null, cpV = cpX ? mkValue(cpX) * (cpX.ovr >= s.str - 2 ? 0.9 : 0.6) : 0;   // gli serve davvero?
   const val = ((n.f === 'def' ? n.fee + n.so / 100 * V * 0.5 : n.f === 'pre' ? n.fee + V * 0.25 : n.f === 'dr' ? n.fee + n.risc * 0.6 : n.fee + n.risc * 0.95) * (1 - 0.04 * ((n.rate || 1) - 1)) + cpV) * tf;
@@ -309,7 +314,7 @@ function mkPlResp(n, x) {
 }
 function mkDone(n, x) {
   const e = S.exec, me = club(n.buyer), b = mkBudget(), c = n.offer, from = x.cl;
-  const rt = n.rate || 1, first = Math.round(n.fee / rt), cost = first + (c.bf || 0) + (n.want.comm || 0);
+  const rt = n.rate || 1, first = Math.round(n.fee / rt), extFee = n.f === 'sv' && x.ext ? x.ext.fee : 0, cost = first + (c.bf || 0) + (n.want.comm || 0) + extFee;   // dall'estero: il cartellino al club straniero
   if (n.kind !== 'ren' && cost > b.tr) { n.st = 'ko'; n.end = mkNow(); return mkPost(n, 'Operazione bloccata: ' + mkNm(x), `L'amministrazione blocca tutto: servono ${eur(cost)} e nel budget ne restano ${eur(Math.round(b.tr))}.`, false); }
   b.tr -= cost; n.st = 'ok'; n.end = mkNow();
   if (rt > 1) { const mm = MK(); mm.inst = mm.inst || []; for (let i = 1; i < rt; i++) mm.inst[i - 1] = (mm.inst[i - 1] || 0) + Math.round((n.fee - first) / (rt - 1)); }
@@ -325,7 +330,8 @@ function mkDone(n, x) {
     return mkPost(n, 'Precontratto firmato: ' + mkNm(x), `${mkNm(x)} ha firmato con ${me.name}: arriverà a parametro zero a fine stagione, quando scade il contratto con ${club(from).name}. ${mkContrTxt(c)}.`, false);
   }
   const loan = ['pre', 'dr', 'ob'].includes(n.f), ct = x.ct;
-  dbMove(x, n.buyer, loan ? 'prestito' : n.f === 'sv' ? 'firma' : 'acquisto');
+  const extN = x.ext ? x.ext.n + ' (' + x.ext.paese + ')' : null; delete x.ext;
+  dbMove(x, n.buyer, loan ? 'prestito' : extN ? 'acquisto dall\'estero: ' + extN : n.f === 'sv' ? 'firma' : 'acquisto', extN ? extFee : n.fee || 0);
   if (loan) { x.ct = ct; x.ln = { o: from, u: S.week > END_WEEK ? S.season + 1 : S.season, dr: n.risc || 0, ob: n.f === 'ob' ? 1 : 0, w0: x.w || 0 }; }
   else { x.ct = c.y; if (c.cr) x.cr = c.cr; else delete x.cr; if (n.so && from >= 0) x.so = [from, n.so]; }
   x.w = c.w; MK().kn[x.id] = 100; MK().short = MK().short.filter(i => i !== x.id);
@@ -415,7 +421,7 @@ function mkSellAccept(n, x) {
   const bud = mkBudget(), ct = x.ct; let txt = '';
   bud.tr += n.fee;
   if (!loan && x.so && x.so[0] !== n.buyer && x.so[0] >= 0) { const q = Math.round(n.fee * x.so[1] / 100); bud.tr -= q; txt = ` Al ${club(x.so[0]).name} va il ${x.so[1]}% (${eur(q)}) per la clausola sulla rivendita.`; }
-  dbMove(x, n.buyer, loan ? 'prestito' : 'cessione');
+  dbMove(x, n.buyer, loan ? 'prestito' : 'cessione', n.fee || 0);
   if (loan) { x.ct = ct; x.ln = { o: mine, u: S.week > END_WEEK ? S.season + 1 : S.season, dr: n.risc, ob: n.f === 'ob' ? 1 : 0, ws: n.ws != null ? n.ws : 100 }; if (n.gm) x.gm = 1; }
   else { delete x.so; delete x.cr; if (n.so) x.so = [mine, n.so]; if (n.rb) x.rb = { o: mine, v: n.rb }; }
   delete MK().sale[x.id]; if (MK().dest) delete MK().dest[x.id];
