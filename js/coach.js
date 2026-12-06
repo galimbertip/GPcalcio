@@ -491,12 +491,13 @@ function advanceCoachWeek() {
   }
   if (typeof flowMarkA === 'function') flowMarkA();
   midPass(mids => { const comp = j && jobComp(); return comp && mids.includes(comp) ? { compId: comp.id, clubId: j.clubId, boost: (j.role === 'capo' ? coachTeamStr() - teamStr(comp, j.clubId) : staffBoost()) + (club(j.clubId).stadB || 0) * 0.3 } : null; },
-    pm2 => { const r2 = coachMatch(pm2); if (j.role !== 'capo') staffAfterMatch(pm2, r2); if (typeof lmBuild === 'function') lmBuild(pm2, r2); });
+    pm2 => { if (!C_().job || !C_().team) return; const r2 = coachMatch(pm2); if (j.role !== 'capo') staffAfterMatch(pm2, r2); if (typeof lmBuild === 'function') lmBuild(pm2, r2); });
   for (const c of S.comps) simRound(c, S.week, pm);
   if (S.youth) simRound(S.youth, S.week, pm);
   if (typeof cupWeek === 'function') cupWeek();
   let rec = null;
-  if (pm && pm.result) { rec = coachMatch(pm); if (j && j.role !== 'capo') staffAfterMatch(pm, rec); if (typeof lmBuild === 'function') lmBuild(pm, rec); }
+  if (pm && pm.result && C_().job && C_().team) { rec = coachMatch(pm);   // (se a metà settimana è arrivato l'esonero, la partita del weekend non è più tua)
+    if (j && j.role !== 'capo') staffAfterMatch(pm, rec); if (typeof lmBuild === 'function') lmBuild(pm, rec); }
   if (typeof flowMarkB === 'function') flowMarkB();
   coachWeekly();
   coachEvents();

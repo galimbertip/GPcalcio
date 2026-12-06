@@ -208,7 +208,7 @@ function euroBuild(q) {
   const rest = FOREIGN.map((f, i) => i).filter(i => !modeled.has(FOREIGN[i][1]));     // gli altri paesi (Belgio, Scozia, Turchia...)
   let ri = 0;
   EURO.forEach(E => {
-    const ita = (q[E.id] || []).filter(id => S.clubs[id]).concat(fx[E.id]);
+    const ita = (q[E.id] || []).filter(id => S.clubs[id]).concat(fx[E.id]).slice(0, 36);   // V.0.24.0: con tanti paesi, oltre 36 restano fuori i più deboli
     const need = 36 - ita.length, take = [];
     if (modeled.size) { for (const i of rest) { if (take.length >= need) break; if (!used.has(i)) take.push(i); } }
     else {

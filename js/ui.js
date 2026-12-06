@@ -157,16 +157,20 @@ function showTitle() {
 }
 
 /* ================= campionati da caricare (V.0.23.2, come in FM) ================= */
-const LG_LBL = { play: 'Giocato', view: 'Solo risultati', off: 'Ignorato' };
-function lgDefault() { const o = { ITA: {} }; TIERS.forEach((t, i) => o.ITA[i] = 'play'); FX.forEach(n => o[n.nat] = 'play'); return o; }
+const LG_LBL = { play: 'Giocato', top2: 'Prime due giocate', top: 'Prima divisione giocata', view: 'Solo risultati', off: 'Ignorato' };
+const LG_DEF = { ENG: 'top2', ESP: 'top2', GER: 'top2', FRA: 'top2', POR: 'top2', NED: 'top2', BEL: 'top', SCO: 'top', TUR: 'top', SUI: 'top', AUT: 'top', GRE: 'top' };
+function lgDefault() { const o = { ITA: {} }; TIERS.forEach((t, i) => o.ITA[i] = 'play'); FX.forEach(n => o[n.nat] = LG_DEF[n.nat] || 'view'); return o; }
+function lgCount(n, m) { const lv = fxLevels(n); return lv.reduce((a, ls, i) => a + ((m === 'play' || (m === 'top2' && i <= 1) || (m === 'top' && i === 0)) ? ls.reduce((b, l) => b + l.size, 0) : 0), 0); }
 function lgPickHTML(c) {
   const L = c.lg || (c.lg = lgDefault()), sel = (id, v, opts) => `<select data-lg="${id}" style="width:auto">${opts.map(k => `<option value="${k}" ${v === k ? 'selected' : ''}>${LG_LBL[k]}</option>`).join('')}</select>`;
   const it = TIERS.map((t, i) => `<tr><td>${esc(t.name)}</td><td class="n mute">${t.gironi * t.size}</td><td>${i <= 2 ? '<span class="mute">Giocato (sempre)</span>' : sel('ITA:' + i, L.ITA[i], ['play', 'view'])}</td></tr>`).join('');
-  const fx = FX.map(n => `<tr><td>${typeof flagOf === 'function' ? flagOf(n.nat) + ' ' : ''}${esc(n.paese)} <span class="mute">(${n.lg.map(l => esc(l.name)).join(', ')})</span></td><td class="n mute">${n.lg.reduce((a, l) => a + l.size, 0)}</td><td>${sel(n.nat, L[n.nat], ['play', 'view', 'off'])}</td></tr>`).join('');
+  const fx = FX.map(n => { const lv = fxLevels(n), opts = lv.length > 2 ? ['play', 'top2', 'top', 'view', 'off'] : lv.length > 1 ? ['play', 'top', 'view', 'off'] : ['play', 'view', 'off'];
+    if (!opts.includes(L[n.nat])) L[n.nat] = L[n.nat] === 'top2' ? 'play' : 'view';
+    return `<tr><td>${typeof flagOf === 'function' ? flagOf(n.nat) + ' ' : ''}<b>${esc(n.paese)}</b><div class="mute" style="font-size:.75rem">${lv.map(ls => esc(ls[0].lvName) + (ls.length > 1 ? ' (' + ls.length + ' gironi)' : '')).join(' · ')}</div></td><td class="n mute">${lgCount(n, 'play')}</td><td>${sel(n.nat, L[n.nat], opts)}</td></tr>`; }).join('');
   return `<div class="card" style="margin-top:14px"><h3>4 · Campionati</h3>
-   <div class="mute" style="font-size:.82rem;margin-bottom:8px">Come in FM: un campionato <b>giocato</b> ha le rose complete, i giocatori con le statistiche, il mercato; <b>solo risultati</b> si gioca con la forza dei club (classifiche, promozioni, coppe) senza giocatori; <b>ignorato</b> non c'è (le sue squadre in Europa diventano squadre generiche). Meno campionati giocati = partita più leggera e salvataggi più veloci. Se tu o la tua squadra arrivate in un campionato «solo risultati», la vostra rosa nasce in quel momento.</div>
-   <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:8px"><button data-lgp="all">Tutto giocato</button><button data-lgp="mid">Equilibrato</button><button data-lgp="light">Leggero</button><span class="mute" id="lgEst" style="align-self:center"></span></div>
-   <div class="f2"><div><table class="nosort"><tr><th>Italia</th><th class="n">Club</th><th></th></tr>${it}</table></div><div><table class="nosort"><tr><th>Estero</th><th class="n">Club</th><th></th></tr>${fx}</table></div></div></div>`;
+   <div class="mute" style="font-size:.82rem;margin-bottom:8px">Come in FM: un campionato <b>giocato</b> ha le rose complete, i giocatori con le statistiche, il mercato; <b>solo risultati</b> si gioca con la forza dei club (classifiche, promozioni, coppe) senza giocatori; <b>ignorato</b> non c'è (le sue squadre in Europa diventano squadre generiche). Meno campionati giocati = partita più leggera e salvataggi più veloci. Se tu o la tua squadra arrivate in un campionato «solo risultati», la rosa del vostro girone nasce in quel momento. Club veri; nei campionati professionistici con il nome modificato.</div>
+   <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:8px"><button data-lgp="all">Tutto giocato</button><button data-lgp="def">Consigliato</button><button data-lgp="mid">Equilibrato</button><button data-lgp="light">Leggero</button><span class="mute" id="lgEst" style="align-self:center"></span></div>
+   <div class="f2"><div><table class="nosort"><tr><th>Italia</th><th class="n">Club</th><th></th></tr>${it}</table></div><div style="max-height:420px;overflow-y:auto"><table class="nosort"><tr><th>Estero</th><th class="n">Club</th><th></th></tr>${fx}</table></div></div></div>`;
 }
 function lgPickRead(c) {
   const L = c.lg || lgDefault();
@@ -174,14 +178,15 @@ function lgPickRead(c) {
   c.lg = L; return JSON.parse(JSON.stringify(L));
 }
 function lgPickBind(c) {
-  const est = () => { const L = lgPickRead(c); let n = 0; TIERS.forEach((t, i) => { if (L.ITA[i] === 'play') n += t.gironi * t.size; }); FX.forEach(f => { if (L[f.nat] === 'play') n += f.lg.reduce((a, l) => a + l.size, 0); });
+  const est = () => { const L = lgPickRead(c); let n = 0; TIERS.forEach((t, i) => { if (L.ITA[i] === 'play') n += t.gironi * t.size; }); FX.forEach(f => { n += lgCount(f, L[f.nat]); });
     if ($('#lgEst')) $('#lgEst').textContent = `≈ ${n} club con la rosa, circa ${Math.round(n * 27 / 1000)}.000 giocatori`; };
   document.querySelectorAll('[data-lg]').forEach(s => s.onchange = est);
   document.querySelectorAll('[data-lgp]').forEach(b => b.onclick = () => {
     const L = lgDefault(), k = b.dataset.lgp;
+    if (k === 'all') FX.forEach(n => L[n.nat] = 'play');
     if (k === 'mid') { [6, 7, 8].forEach(i => L.ITA[i] = 'view'); }
-    if (k === 'light') { [5, 6, 7, 8].forEach(i => L.ITA[i] = 'view'); FX.forEach(n => L[n.nat] = n.nat === 'ENG' || n.nat === 'ESP' ? 'play' : 'view'); }
-    c.lg = L; document.querySelectorAll('[data-lg]').forEach(s => { const [a, x] = s.dataset.lg.split(':'); s.value = x != null ? L.ITA[x] : L[a]; }); est(); });
+    if (k === 'light') { [5, 6, 7, 8].forEach(i => L.ITA[i] = 'view'); FX.forEach(n => L[n.nat] = ['ENG', 'ESP', 'GER', 'FRA'].includes(n.nat) ? 'top' : 'view'); }
+    c.lg = L; document.querySelectorAll('[data-lg]').forEach(s => { const [a, x] = s.dataset.lg.split(':'); const v = x != null ? L.ITA[x] : L[a]; s.value = [...s.options].some(o => o.value === v) ? v : (v === 'top2' ? 'play' : 'view'); }); est(); });
   est();
 }
 

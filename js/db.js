@@ -49,7 +49,12 @@ function dbNewCoach(o) {
    Nei campionati «solo risultati» i club non hanno rosa nell'anagrafe: si giocano le partite e le classifiche con la forza del club.
    Se una squadra sale in un campionato giocato, o ci arrivi tu, la rosa si crea in quel momento. */
 let LG_NEW = null;
-function lgMode(c) { const L = S && S.lg; if (!L || !c) return 'play'; return c.nat ? (L[c.nat] || 'play') : ((L.ITA || {})[c.tier] || 'play'); }
+function lgMode(c) {
+  const L = S && S.lg; if (!L || !c) return 'play';
+  if (!c.nat) return (L.ITA || {})[c.tier] || 'play';
+  const m = L[c.nat] || 'play', lv = typeof FXL !== 'undefined' && FXL[c.lg] ? FXL[c.lg].lv : 0;
+  return m === 'top' ? (lv === 0 ? 'play' : 'view') : m === 'top2' ? (lv <= 1 ? 'play' : 'view') : m === 'off' ? 'view' : m;
+}
 function lgLive(c) { return lgMode(c) === 'play' || (!!DB && rosterOf(c.id).length > 0); }
 function lgWake(cid, alone) {
   const c = cid != null && club(cid); if (!c || !DB) return false;

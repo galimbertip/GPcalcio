@@ -9,7 +9,7 @@
    - Nazionale italiana: dall'Under 15 alla Nazionale maggiore, convocazioni nelle soste FIFA, presenze e gol,
      Europei e Mondiali d'estate. */
 
-const FX = [
+const FX_OLD = [
   { nat: 'ENG', paese: 'Inghilterra', lingua: 'inglese', ue: false, lg: [{ id: 'ENG1', name: 'Premier League', size: 20, base: 81, eq: 0, sal: 2.2 }, { id: 'ENG2', name: 'Championship', size: 24, base: 69, eq: 1, sal: 1.1 }],
     city: ['Londra', 'Manchester', 'Liverpool', 'Birmingham', 'Leeds', 'Newcastle', 'Sheffield', 'Bristol', 'Nottingham', 'Leicester', 'Southampton', 'Brighton', 'Norwich', 'Ipswich', 'Derby', 'Stoke', 'Hull', 'Coventry', 'Sunderland', 'Middlesbrough', 'Preston', 'Blackburn', 'Burnley', 'Reading', 'Watford', 'Swansea', 'Cardiff', 'Plymouth', 'Portsmouth', 'Wolverhampton', 'Bournemouth', 'Luton'],
     suf: ['Rovers', 'Town', 'City', 'Athletic', 'Wanderers', 'Albion', 'County', 'Rangers', 'Argyle', 'Villa'],
@@ -40,7 +40,19 @@ const FX = [
     suf: ['FC', 'Vitesse', 'Sparta', 'Go Ahead', 'NAC', 'Willem', 'Fortuna', 'Excelsior'],
     nomi: ['Daan', 'Sem', 'Lucas', 'Milan', 'Levi', 'Luuk', 'Bram', 'Jesse', 'Thijs', 'Frenkie', 'Virgil', 'Matthijs', 'Denzel', 'Cody', 'Xavi', 'Ryan'],
     cogn: ['de Jong', 'Jansen', 'de Vries', 'van den Berg', 'van Dijk', 'Bakker', 'Visser', 'Smit', 'Meijer', 'de Boer', 'Mulder', 'de Groot', 'Bos', 'Vos', 'Peters', 'Hendriks', 'van Leeuwen', 'Dekker'] }];
-const FXL = {}; FX.forEach(n => n.lg.forEach((l, i) => { FXL[l.id] = Object.assign({ nat: n.nat, lv: i, paese: n.paese }, l); }));
+/* V.0.24.0 — i campionati esteri dai dati veri (js/wdata.js): tutte le categorie raccolte, con i gironi.
+   Ogni girone è un campionato a sé (id: paese + livello + lettera, es. ESP3A); lv = livello (0 = prima divisione). */
+const FX_EQ = b => { let k = 0; TIERS.forEach((t, i) => { if (Math.abs(t.base - b) < Math.abs(TIERS[k].base - b)) k = i; }); return k; };
+const FX_GRP = (g, t, L) => { const n = (g || '').trim(); if (!n || n === t) return 'Girone ' + L; return n.replace(/^Group\s*/i, 'Gruppo ').replace(/^Grupo\s*/i, 'Gruppo ').replace(/^Zone\s*/i, 'Zona '); };
+const FX = (typeof WD !== 'undefined' ? WD : []).map(w => {
+  const o = FX_OLD.find(n => n.nat === w.nat), nm = typeof WN !== 'undefined' ? WN[w.nat] : null, lg = [];
+  w.t.forEach((t, ti) => t.g.forEach((g, gi) => { const many = t.g.length > 1, L = String.fromCharCode(65 + gi);
+    lg.push({ id: w.nat + (ti + 1) + (many ? L : ''), name: t.n + (many ? ' — ' + FX_GRP(g[0], t.n, L) : ''), lvName: t.n, size: g[1].length, base: t.b, eq: FX_EQ(t.b), sal: t.s, lv: ti, grp: gi, ng: t.g.length, rule: t.r, pro: t.pro, clubs: g[1] }); }));
+  return { nat: w.nat, paese: w.paese, lingua: w.lingua, ue: w.ue, eu: w.eu, lg, city: o ? o.city : lg.flatMap(l => l.clubs.map(c => c[1])).filter(Boolean),
+    suf: o ? o.suf : ['FC'], nomi: o ? o.nomi : nm ? nm[0] : ['Alex'], cogn: o ? o.cogn : nm ? nm[1] : ['Smith'] };
+}).filter(n => n.lg.length);
+const FXL = {}; FX.forEach(n => n.lg.forEach(l => { FXL[l.id] = Object.assign({ nat: n.nat, paese: n.paese }, l); }));
+const fxLevels = n => { const L = []; n.lg.forEach(l => (L[l.lv] = L[l.lv] || []).push(l)); return L; };
 const FXN = {}; FX.forEach(n => FXN[n.nat] = n);
 function fxBase(c) { return c.nat && FXL[c.lg] ? FXL[c.lg].base : TIERS[c.tier].base; }
 function fxSal(c) { return c && c.nat && FXL[c.lg] ? FXL[c.lg].sal : 1; }
@@ -49,24 +61,18 @@ function natOf(c) { return c && c.nat ? FXN[c.nat] : null; }
 /* ---------- i club esteri: creati una volta, poi vivono come gli altri ---------- */
 function fxEnsure() {
   if (S.clubs.some(c => c.nat)) return false;
-  const usedF = new Set();
-  FX.forEach(n => n.lg.forEach((l, li) => {
+  const names = new Set(S.clubs.map(c => c.name));
+  FX.forEach(n => {
     if (S.lg && S.lg[n.nat] === 'off') return;   // campionato ignorato
-    // in prima divisione prima i nomi già noti delle coppe europee, poi nomi inventati del paese
-    const known = li === 0 && typeof FOREIGN !== 'undefined' ? FOREIGN.map((f, i) => ({ f, i })).filter(o => o.f[1] === n.nat) : [];
-    const cities = shuffle(n.city.slice()), out = [];
-    for (let k = 0; k < l.size; k++) {
-      let name, str;
-      if (known[k]) { name = known[k].f[0]; str = known[k].f[2] - 2; usedF.add(known[k].i); }
-      else { const ct = cities.pop() || pick(n.city), s = pick(n.suf); name = R() < 0.5 ? s + ' ' + ct : ct + ' ' + s; str = l.base + gauss() * 2.6 - (k > l.size * 0.6 ? 1.5 : 0); }
-      if (out.includes(name) || S.clubs.some(c => c.name === name)) name += ' ' + (1900 + rint(1, 99));
-      out.push(name);
-      const c = { id: S.clubs.length, name, city: name.split(' ')[0], tier: l.eq, girone: 100 + Object.keys(FXL).indexOf(l.id), nat: n.nat, lg: l.id,
-        str: Math.round(str * 10) / 10, youth: Math.round((str + 1 + gauss() * 3) * 10) / 10, col: pick(COLORI), founded: rint(1870, 1960), trophies: [], fx: 1 };
+    n.lg.forEach(l => l.clubs.forEach(([nm, city, dz, col]) => {
+      let name = nm; if (names.has(name)) name += ' (' + n.paese + ')'; names.add(name);
+      const str = l.base + (dz || 0) * 0.85 + gauss() * 1.2;
+      const c = { id: S.clubs.length, name, city: city || name.split(' ')[0], tier: l.eq, girone: 100 + Object.keys(FXL).indexOf(l.id), nat: n.nat, lg: l.id,
+        str: Math.round(str * 10) / 10, youth: Math.round((str + 1 + gauss() * 3) * 10) / 10, col: col || pick(COLORI), founded: rint(1870, 1960), trophies: [], fx: 1 };
       S.clubs.push(c);
       if (typeof DB !== 'undefined' && DB && typeof dbGenRoster === 'function') fxRoster(c);
-    }
-  }));
+    }));
+  });
   return true;
 }
 function fxRoster(c) {
@@ -85,45 +91,63 @@ function fxFixNames() {
 function fxComps() {
   FX.forEach(n => n.lg.forEach(l => {
     const teams = S.clubs.filter(c => c.lg === l.id).map(c => c.id); if (teams.length < 4) return;
-    S.comps.push(makeComp(l.id, l.name, teams, 2, l.size >= 20 ? 40 : 38, 'senior', { tier: l.eq, girone: 100 + Object.keys(FXL).indexOf(l.id), nat: n.nat, lg: l.id, skip: n.nat === 'GER' ? FIFA_W.concat(XMAS_W) : n.nat === 'ENG' && l.eq > 0 ? [] : FIFA_W }));
+    const gi = 100 + Object.keys(FXL).indexOf(l.id); teams.forEach(id => S.clubs[id].girone = gi);
+    S.comps.push(makeComp(l.id, l.name, teams, 2, teams.length >= 20 ? 40 : 38, 'senior', { tier: l.eq, girone: gi, nat: n.nat, lg: l.id, legs: teams.length <= 10 ? 4 : 2,
+      skip: n.nat === 'GER' && l.lv === 0 ? FIFA_W.concat(XMAS_W) : n.nat === 'ENG' && l.lv > 0 ? [] : l.lv >= 2 ? [] : FIFA_W }));
   }));
 }
 // fine stagione all'estero: promozioni e retrocessioni con le regole del paese
 function fxPromote(tabs, notes) {
+  const tie = (a, b, legs, nm) => koTie(a, b, { comp: nm, round: 'finale', legs, tie: 'pens', post: 1 });
   FX.forEach(n => {
-    if (n.lg.length < 2) return;
-    const t1 = tabs[n.lg[0].id], t2 = tabs[n.lg[1].id]; if (!t1 || !t2 || !t1.length || !t2.length) return;
-    const L1 = n.lg[0].name, L2 = n.lg[1].name, down = [], up = [];
-    const tie = (a, b, legs, nm) => koTie(a, b, { comp: nm, round: 'finale', legs, tie: 'pens', post: 1 });
-    if (n.nat === 'ENG' || n.nat === 'ESP') {
-      down.push(...t1.slice(-3).map(r => r.id)); up.push(t2[0].id, t2[1].id);
-      // playoff 3ª-6ª: semifinali andata e ritorno, finale secca (a Wembley in Inghilterra)
-      const s1 = tie(t2[2].id, t2[5].id, 2, 'Playoff ' + L2), s2 = tie(t2[3].id, t2[4].id, 2, 'Playoff ' + L2);
-      const f = koTie(s1.w, s2.w, { comp: 'Playoff ' + L2, round: 'finale', legs: 1, neutral: n.nat === 'ENG', tie: n.nat === 'ESP' ? 'better' : 'pens', post: 1 });
-      up.push(f.w); notes[f.w] = 'Promossa in ' + L1 + ' vincendo i playoff';
-    } else {
-      // Germania e Francia: due retrocessioni dirette e lo spareggio tra la terzultima e la terza della seconda divisione
-      down.push(...t1.slice(-2).map(r => r.id)); up.push(t2[0].id, t2[1].id);
-      const a = t1[t1.length - 3].id, b = t2[2].id, s = tie(a, b, 2, 'Spareggio ' + L1 + '/' + L2);
-      if (s.w === b) { down.push(a); up.push(b); notes[b] = 'Promossa in ' + L1 + ' vincendo lo spareggio'; notes[a] = 'Retrocessa in ' + L2 + ' dopo lo spareggio'; }
-      else notes[a] = 'Salva allo spareggio';
+    const lv = fxLevels(n), moves = [];
+    for (let L = 0; L < lv.length - 1; L++) {
+      const up = lv[L], dn = lv[L + 1], rule = up[0].rule; if (!rule || !rule[0]) continue;
+      const T = up.map(l => tabs[l.id]), B = dn.map(l => tabs[l.id]).filter(t => t && t.length);
+      if (T.some(t => !t || !t.length) || !B.length) continue;           // salvataggi di prima: la categoria sotto non c'è
+      const per = rule[0], kind = rule[1], Ln = up[0].lvName || up[0].name, Dn = dn[0].lvName || dn[0].name;
+      const down = T.flatMap(t => t.slice(-per).map(r => r.id)), need = down.length;
+      const rank = []; B.forEach(t => t.forEach((r, i) => rank.push({ id: r.id, pos: i, ppg: r.pt / Math.max(1, r.g), dr: r.gf - r.gs })));
+      rank.sort((a, b) => a.pos - b.pos || b.ppg - a.ppg || b.dr - a.dr);
+      let ups = rank.slice(0, need).map(x => x.id);
+      if (kind === 'ko4' && B.length === 1 && B[0].length >= need + 3 && need >= 2) {
+        // playoff: le quattro dopo le promosse dirette, semifinali andata e ritorno e finale secca
+        const t = B[0], c = t.slice(need - 1, need + 3).map(r => r.id); ups = t.slice(0, need - 1).map(r => r.id);
+        const s1 = tie(c[0], c[3], 2, 'Playoff ' + Dn), s2 = tie(c[1], c[2], 2, 'Playoff ' + Dn);
+        const f = koTie(s1.w, s2.w, { comp: 'Playoff ' + Dn, round: 'finale', legs: 1, neutral: n.nat === 'ENG', tie: n.nat === 'ESP' ? 'better' : 'pens', post: 1 });
+        ups.push(f.w); notes[f.w] = 'Promossa in ' + Ln + ' vincendo i playoff';
+      }
+      if (kind === 'bar' && B.length === 1 && T.length === 1 && T[0].length > per + 1 && B[0].length > per) {
+        // spareggio andata e ritorno tra la prima delle salve e la prima delle non promosse
+        const a = T[0][T[0].length - per - 1].id, b = B[0][need].id, s = tie(a, b, 2, 'Spareggio ' + Ln + '/' + Dn);
+        if (s.w === b) { down.push(a); ups.push(b); notes[b] = 'Promossa in ' + Ln + ' vincendo lo spareggio'; notes[a] = 'Retrocessa in ' + Dn + ' dopo lo spareggio'; }
+        else notes[a] = 'Salva allo spareggio';
+      }
+      down.forEach(id => { moves.push([id, L + 1]); notes[id] = notes[id] || 'Retrocessa in ' + Dn; });
+      ups.forEach(id => { moves.push([id, L]); notes[id] = notes[id] || 'Promossa in ' + Ln; });
     }
-    down.forEach(id => { const c = S.clubs[id]; c.tier = n.lg[1].eq; c.lg = n.lg[1].id; c.girone = 100 + Object.keys(FXL).indexOf(c.lg); notes[id] = notes[id] || 'Retrocessa in ' + L2; const h = c.hist && c.hist[c.hist.length - 1]; if (h) h.e = 'R'; });
-    up.forEach(id => { const c = S.clubs[id]; c.tier = n.lg[0].eq; c.lg = n.lg[0].id; c.girone = 100 + Object.keys(FXL).indexOf(c.lg); notes[id] = notes[id] || 'Promossa in ' + L1; const h = c.hist && c.hist[c.hist.length - 1]; if (h) h.e = 'P'; });
+    // i club che cambiano categoria vanno nei gironi rimasti scoperti (le dimensioni dei gironi restano quelle)
+    const moving = new Set(moves.map(m => m[0]));
+    moves.forEach(([id, L]) => {
+      const c = S.clubs[id], ls = lv[L], cnt = l => S.clubs.filter(z => z.lg === l.id && !moving.has(z.id)).length;
+      const l = ls.slice().sort((a, b) => (cnt(a) - a.size) - (cnt(b) - b.size))[0];
+      const wasUp = (FXL[c.lg] || {}).lv > L; c.lg = l.id; c.tier = l.eq; c.girone = 100 + Object.keys(FXL).indexOf(l.id); moving.delete(id);
+      const h = c.hist && c.hist[c.hist.length - 1]; if (h) h.e = wasUp ? 'P' : 'R';
+    });
   });
-  FX.forEach(n => { const t = tabs[n.lg[0].id]; if (t && t.length) notes[t[0].id] = 'Campione di ' + n.paese; });
-  // forza dei club esteri senza anagrafe: tornano piano verso il livello del loro campionato
-  S.clubs.forEach(c => { if (!c.nat || (typeof dbOn === 'function' && dbOn())) return; c.str = Math.round((c.str + (fxBase(c) - c.str) * 0.25 + gauss() * 1.4) * 10) / 10; });
+  FX.forEach(n => { const t = tabs[n.lg[0].id]; if (t && t.length && n.lg[0].ng === 1) notes[t[0].id] = 'Campione di ' + n.paese; });
+  // forza dei club esteri senza rosa: tornano piano verso il livello del loro campionato
+  S.clubs.forEach(c => { if (!c.nat || (typeof dbOn === 'function' && dbOn() && (typeof lgLive !== 'function' || lgLive(c)))) return; c.str = Math.round((c.str + (fxBase(c) - c.str) * 0.25 + gauss() * 1.4) * 10) / 10; });
 }
 // quanti posti nelle coppe europee per paese (Champions, Europa League, Conference)
-const FX_EU = { ENG: [4, 2, 1], ESP: [4, 2, 1], GER: [4, 2, 1], FRA: [3, 2, 1], POR: [2, 1, 1], NED: [2, 1, 1] };
 function fxEuroTeams() {
   const out = { UCL: [], UEL: [], UECL: [] };
   FX.forEach(n => {
     const l = n.lg[0], cl = S.clubs.filter(c => c.lg === l.id);
     if (!cl.length) return;
     const rk = c => { const h = (c.hist || []).find(x => x.s === S.season - 1 && x.lg === l.id); return h ? h.p : 50 - c.str / 10; };
-    const ord = cl.slice().sort((a, b) => rk(a) - rk(b)).map(c => c.id), q = FX_EU[n.nat];
+    const q = n.eu; if (!q) return;
+    const ord = cl.slice().sort((a, b) => rk(a) - rk(b)).map(c => c.id);
     out.UCL.push(...ord.slice(0, q[0])); out.UEL.push(...ord.slice(q[0], q[0] + q[1])); out.UECL.push(...ord.slice(q[0] + q[1], q[0] + q[1] + q[2]));
   });
   return out;
@@ -155,7 +179,7 @@ function fxOffers(intensity, has) {
   // settori giovanili europei: solo dai 16 anni, solo Unione Europea, solo i ragazzi molto forti
   if (p.status === 'youth' && age >= 16 && age < 18.5) {
     const cur = youthStrAt(c, age);
-    const l = S.clubs.filter(x => x.nat && FXN[x.nat].ue && x.tier === 0 && !has(x.id) && youthStrAt(x, age) > cur + 1 && youthStrAt(x, age) < o + 1.5);
+    const l = S.clubs.filter(x => x.nat && FXN[x.nat].ue && FX_YCAT[x.nat] && FXL[x.lg] && FXL[x.lg].lv === 0 && !has(x.id) && youthStrAt(x, age) > cur + 1 && youthStrAt(x, age) < o + 1.5);
     if (l.length && R() < 0.012 * intensity * clamp(1 + (pf - 6.5), 0.5, 2.5)) {
       const x = pick(l), n = natOf(x);
       addMsg('Osservatori — ' + x.name, 'Dall\'estero: ' + x.name, `Gli osservatori di ${x.name} (${lgName(x)}, ${n.paese}) ti seguono da mesi e ti vorrebbero nel loro settore giovanile. A 16-17 anni si può andare solo in un paese dell'Unione Europea: vivresti nella loro residenza per i ragazzi, a scuola in ${n.lingua}.`,
@@ -259,26 +283,37 @@ function nazHTML() {
 }
 
 /* ---------- classifiche estere: zone ---------- */
-function fxZone(comp, i, n) {
-  const L = FXL[comp.lg], nat = comp.nat, pos = i + 1, q = FX_EU[nat] || [0, 0, 0], two = FXN[nat].lg.length > 1;
-  if (L.lv === 0) {
-    if (pos === 1) return 'zone-up';
-    if (pos <= q[0]) return 'zone-cl';
-    if (pos <= q[0] + q[1] + q[2]) return 'zone-eu';
-    if (two && (nat === 'ENG' || nat === 'ESP') && pos > n - 3) return 'zone-dn';
-    if (two && pos > n - 2) return 'zone-dn';
-    if (two && pos === n - 2) return 'zone-pl';
-    return '';
+// zone della classifica secondo le regole del paese (V.0.24.0: per tutte le categorie e i gironi)
+function fxZoneInfo(comp) {
+  const L = FXL[comp.lg], n = FXN[comp.nat], lv = fxLevels(n), up = L.lv > 0 ? lv[L.lv - 1] : null, below = lv[L.lv + 1], own = L.rule;
+  const live = l => S.clubs.some(c => c.lg === l.id);
+  const o = { eu: L.lv === 0 && L.ng === 1 ? (n.eu || [0, 0, 0]) : [0, 0, 0], dn: 0, bar: false, upd: 0, po: 0, poBar: false };
+  if (own && own[0] && below && below.some(live)) { o.dn = own[0]; o.bar = own[1] === 'bar'; }
+  if (up && up[0].rule && up[0].rule[0] && up.every(live)) {
+    const need = up[0].rule[0] * up.length, k = up[0].rule[1];
+    if (k === 'ko4' && L.ng === 1) { o.upd = need - 1; o.po = 4; } else { o.upd = Math.ceil(need / L.ng); if (k === 'bar' && L.ng === 1) o.poBar = true; }
   }
-  if (pos <= 2) return 'zone-up';
-  if ((nat === 'ENG' || nat === 'ESP') && pos <= 6) return 'zone-po';
-  if (pos === 3) return 'zone-po';
+  return o;
+}
+function fxZone(comp, i, n) {
+  const z = fxZoneInfo(comp), pos = i + 1, q = z.eu;
+  if (FXL[comp.lg].lv === 0 && pos === 1) return 'zone-up';
+  if (pos <= q[0]) return 'zone-cl';
+  if (pos <= q[0] + q[1] + q[2]) return 'zone-eu';
+  if (pos <= z.upd) return 'zone-up';
+  if (z.po && pos <= z.upd + z.po) return 'zone-po';
+  if (z.poBar && pos === z.upd + 1) return 'zone-po';
+  if (z.dn && pos > n - z.dn) return 'zone-dn';
+  if (z.bar && pos === n - z.dn) return 'zone-pl';
   return '';
 }
 function fxLegend(comp) {
-  const L = FXL[comp.lg], it = (c, t) => `<span><i style="background:${c}"></i>${t}</span>`, two = FXN[comp.nat].lg.length > 1, eng = comp.nat === 'ENG' || comp.nat === 'ESP';
-  const l = L.lv === 0 ? [it('var(--ok)', 'Campione'), it('#3b82f6', 'Champions League'), it('#f59e0b', 'Europa e Conference League')].concat(two ? (eng ? [it('var(--bad)', 'Retrocessione')] : [it('#fca5a5', 'Spareggio'), it('var(--bad)', 'Retrocessione')]) : [])
-    : [it('var(--ok)', 'Promozione diretta'), it('#86efac', eng ? 'Playoff' : 'Spareggio con la terzultima')];
+  const z = fxZoneInfo(comp), top = FXL[comp.lg].lv === 0, it = (c, t) => `<span><i style="background:${c}"></i>${t}</span>`, l = [];
+  if (top) l.push(it('var(--ok)', 'Campione'));
+  if (z.eu[0]) l.push(it('#3b82f6', 'Champions League'), it('#f59e0b', 'Europa e Conference League'));
+  if (z.upd) l.push(it('var(--ok)', 'Promozione'));
+  if (z.po) l.push(it('#86efac', 'Playoff promozione')); if (z.poBar) l.push(it('#86efac', 'Spareggio promozione'));
+  if (z.bar) l.push(it('#fca5a5', 'Spareggio salvezza')); if (z.dn) l.push(it('var(--bad)', 'Retrocessione'));
   return `<div class="zleg">${l.join('')}</div>`;
 }
 
