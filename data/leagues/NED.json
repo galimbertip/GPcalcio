@@ -1,0 +1,508 @@
+{
+ "code": "NED",
+ "country": "Paesi Bassi",
+ "season": "2026/27",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026–27_Eredivisie",
+  "https://en.wikipedia.org/wiki/2026–27_Eerste_Divisie"
+ ],
+ "transferWindows": {
+  "summer": "2026-07-01..2026-09-01",
+  "winter": "2027-01-01..2027-02-01"
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "Eredivisie",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "ADO Den Haag",
+       "city": "The Hague",
+       "colors": [
+        "green",
+        "yellow"
+       ],
+       "stadium": "Bingoal Stadion",
+       "capacity": 15000,
+       "bTeam": false
+      },
+      {
+       "name": "Ajax",
+       "city": "Amsterdam",
+       "colors": [
+        "white",
+        "red"
+       ],
+       "stadium": "Johan Cruyff Arena",
+       "capacity": 55865,
+       "bTeam": false
+      },
+      {
+       "name": "AZ",
+       "city": "Alkmaar",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "AFAS Stadion",
+       "capacity": 19478,
+       "bTeam": false
+      },
+      {
+       "name": "SC Cambuur",
+       "city": "Leeuwarden",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": "Kooi Stadion",
+       "capacity": 15000,
+       "bTeam": false
+      },
+      {
+       "name": "Excelsior",
+       "city": "Rotterdam",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Van Donge & De Roo Stadion",
+       "capacity": 4500,
+       "bTeam": false
+      },
+      {
+       "name": "Feyenoord",
+       "city": "Rotterdam",
+       "colors": [
+        "red",
+        "white",
+        "black"
+       ],
+       "stadium": "De Kuip",
+       "capacity": 47500,
+       "bTeam": false
+      },
+      {
+       "name": "Fortuna Sittard",
+       "city": "Sittard",
+       "colors": [
+        "yellow",
+        "green"
+       ],
+       "stadium": "Fortuna Sittard Stadion",
+       "capacity": 12000,
+       "bTeam": false
+      },
+      {
+       "name": "Go Ahead Eagles",
+       "city": "Deventer",
+       "colors": [
+        "red",
+        "yellow"
+       ],
+       "stadium": "De Adelaarshorst",
+       "capacity": 10000,
+       "bTeam": false
+      },
+      {
+       "name": "FC Groningen",
+       "city": "Groningen",
+       "colors": [
+        "white",
+        "green"
+       ],
+       "stadium": "Euroborg",
+       "capacity": 22550,
+       "bTeam": false
+      },
+      {
+       "name": "SC Heerenveen",
+       "city": "Heerenveen",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Abe Lenstra Stadion",
+       "capacity": 26100,
+       "bTeam": false
+      },
+      {
+       "name": "NEC",
+       "city": "Nijmegen",
+       "colors": [
+        "red",
+        "green",
+        "black"
+       ],
+       "stadium": "Goffertstadion",
+       "capacity": 12650,
+       "bTeam": false
+      },
+      {
+       "name": "PEC Zwolle",
+       "city": "Zwolle",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "MAC³PARK stadion",
+       "capacity": 14000,
+       "bTeam": false
+      },
+      {
+       "name": "PSV Eindhoven",
+       "city": "Eindhoven",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Philips Stadion",
+       "capacity": 35000,
+       "bTeam": false
+      },
+      {
+       "name": "Sparta Rotterdam",
+       "city": "Rotterdam",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Sparta Stadion Het Kasteel",
+       "capacity": 11026,
+       "bTeam": false
+      },
+      {
+       "name": "Telstar",
+       "city": "Velsen",
+       "colors": [
+        "white",
+        "blue"
+       ],
+       "stadium": "BUKO Stadion",
+       "capacity": 5338,
+       "bTeam": false
+      },
+      {
+       "name": "FC Twente",
+       "city": "Enschede",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "De Grolsch Veste",
+       "capacity": 30205,
+       "bTeam": false
+      },
+      {
+       "name": "FC Utrecht",
+       "city": "Utrecht",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Stadion Galgenwaard",
+       "capacity": 23750,
+       "bTeam": false
+      },
+      {
+       "name": "Willem II",
+       "city": "Tilburg",
+       "colors": [
+        "red",
+        "white",
+        "blue"
+       ],
+       "stadium": "Koning Willem II Stadion",
+       "capacity": 15220,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 18,
+   "rounds": 34,
+   "promotion": null,
+   "relegation": "17th-18th relegated directly; 16th enters promotion/relegation play-offs",
+   "playoffs": "16th joins Eerste Divisie play-offs (two-leg ties); 5th-8th play European play-offs for a UECL qualifying spot",
+   "europe": "1 UCL league phase, 2 UCL 3rd qualifying round, 3 UEL 2nd qualifying round, KNVB Cup winner UEL, play-off winner UECL qualifying",
+   "foreignerRules": "Non-EU players must earn a minimum salary threshold (higher for older players); no fixed quota",
+   "bTeamsAllowed": false
+  },
+  {
+   "level": 2,
+   "name": "Eerste Divisie (Keuken Kampioen Divisie)",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "Almere City",
+       "city": "Almere",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Yanmar Stadion",
+       "capacity": 4501,
+       "bTeam": false
+      },
+      {
+       "name": "De Graafschap",
+       "city": "Doetinchem",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Stadion De Vijverberg",
+       "capacity": 12600,
+       "bTeam": false
+      },
+      {
+       "name": "FC Den Bosch",
+       "city": "'s-Hertogenbosch",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Stadion De Vliert",
+       "capacity": 8713,
+       "bTeam": false
+      },
+      {
+       "name": "FC Dordrecht",
+       "city": "Dordrecht",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "M-Scores Stadion",
+       "capacity": 4235,
+       "bTeam": false
+      },
+      {
+       "name": "FC Eindhoven",
+       "city": "Eindhoven",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Jan Louwers Stadion",
+       "capacity": 4600,
+       "bTeam": false
+      },
+      {
+       "name": "FC Emmen",
+       "city": "Emmen",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "De Oude Meerdijk",
+       "capacity": 8600,
+       "bTeam": false
+      },
+      {
+       "name": "Helmond Sport",
+       "city": "Helmond",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "GS Staalwerken Stadion",
+       "capacity": 3600,
+       "bTeam": false
+      },
+      {
+       "name": "Heracles Almelo",
+       "city": "Almelo",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Asito Stadion",
+       "capacity": 12080,
+       "bTeam": false
+      },
+      {
+       "name": "Jong Ajax",
+       "city": "Amsterdam",
+       "colors": [
+        "white",
+        "red"
+       ],
+       "stadium": "Sportpark De Toekomst",
+       "capacity": 2250,
+       "bTeam": true
+      },
+      {
+       "name": "Jong AZ",
+       "city": "Alkmaar",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "AFAS Trainingscomplex",
+       "capacity": 1000,
+       "bTeam": true
+      },
+      {
+       "name": "Jong PSV",
+       "city": "Eindhoven",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "PSV Campus De Herdgang",
+       "capacity": 2500,
+       "bTeam": true
+      },
+      {
+       "name": "Jong FC Utrecht",
+       "city": "Utrecht",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Sportcomplex Zoudenbalch",
+       "capacity": 450,
+       "bTeam": true
+      },
+      {
+       "name": "MVV Maastricht",
+       "city": "Maastricht",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Stadion De Geusselt",
+       "capacity": 9500,
+       "bTeam": false
+      },
+      {
+       "name": "NAC Breda",
+       "city": "Breda",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Rat Verlegh Stadion",
+       "capacity": 19000,
+       "bTeam": false
+      },
+      {
+       "name": "RKC Waalwijk",
+       "city": "Waalwijk",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": "Mandemakers Stadion",
+       "capacity": 7508,
+       "bTeam": false
+      },
+      {
+       "name": "Roda JC Kerkrade",
+       "city": "Kerkrade",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Parkstad Limburg Stadion",
+       "capacity": 19979,
+       "bTeam": false
+      },
+      {
+       "name": "TOP Oss",
+       "city": "Oss",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Frans Heesenstadion",
+       "capacity": 4560,
+       "bTeam": false
+      },
+      {
+       "name": "Vitesse",
+       "city": "Arnhem",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "GelreDome",
+       "capacity": 21248,
+       "bTeam": false
+      },
+      {
+       "name": "FC Volendam",
+       "city": "Volendam",
+       "colors": [
+        "orange",
+        "white"
+       ],
+       "stadium": "Kras Stadion",
+       "capacity": 7384,
+       "bTeam": false
+      },
+      {
+       "name": "VVV-Venlo",
+       "city": "Venlo",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Covebo Stadion - De Koel",
+       "capacity": 8000,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 20,
+   "rounds": 38,
+   "promotion": "Top 2 promoted directly (excluding Jong teams)",
+   "relegation": "Relegation to Tweede Divisie is limited/licence-based (Tweede Divisie champion may be promoted if licensed, replacing the bottom club); Jong teams are ineligible for promotion",
+   "playoffs": "3rd-8th (non-Jong) plus Eredivisie 16th play two-leg play-off rounds for one Eredivisie place. Jong teams cannot be promoted.",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 3,
+   "name": "Tweede Divisie",
+   "groups": 1,
+   "teamsPerGroup": 18
+  },
+  {
+   "level": 4,
+   "name": "Derde Divisie (Saturday/Sunday)",
+   "groups": 2,
+   "teamsPerGroup": 18
+  },
+  {
+   "level": 5,
+   "name": "Vierde Divisie",
+   "groups": 4,
+   "teamsPerGroup": 16
+  }
+ ],
+ "cups": [
+  {
+   "name": "KNVB Beker",
+   "format": "Single-leg knockout, amateurs from preliminary rounds, pro clubs from 1st round (Oct/Nov); final at De Kuip (April)",
+   "entrants": "Eredivisie, Eerste Divisie (no Jong teams), top amateur clubs"
+  },
+  {
+   "name": "Johan Cruyff Shield",
+   "format": "Single match in August",
+   "entrants": "Champion vs KNVB Cup winner"
+  }
+ ],
+ "youth": "O21 Divisie, O19/O18 and O17 Eredivisie (youth leagues); Jong teams of Ajax, AZ, PSV, Utrecht play in the Eerste Divisie.",
+ "notes": "Winter break approx. 2-3 weeks around Christmas/New Year. Since 2023/24 there is promotion/relegation between Eerste and Tweede Divisie only on a limited basis (license-based). Jong (reserve) teams play in the Eerste Divisie and are excluded from promotion. Winter window dates indicative."
+}

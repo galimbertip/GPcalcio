@@ -1,0 +1,217 @@
+{
+ "code": "UKR",
+ "country": "Ucraina",
+ "season": "2026/27",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026–27_Ukrainian_Premier_League"
+ ],
+ "transferWindows": {
+  "summer": null,
+  "winter": null
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "Ukrainian Premier League",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "Shakhtar Donetsk",
+       "city": "Lviv (displaced from Donetsk)",
+       "colors": [
+        "orange",
+        "black"
+       ],
+       "stadium": "Arena Lviv",
+       "capacity": 34725,
+       "bTeam": false
+      },
+      {
+       "name": "Polissya Zhytomyr",
+       "city": "Zhytomyr",
+       "colors": [
+        "yellow",
+        "green"
+       ],
+       "stadium": "Tsentralnyi Stadion",
+       "capacity": 5928,
+       "bTeam": false
+      },
+      {
+       "name": "Dynamo Kyiv",
+       "city": "Kyiv",
+       "colors": [
+        "white",
+        "blue"
+       ],
+       "stadium": "Dynamo Lobanovskyi Stadium",
+       "capacity": 16873,
+       "bTeam": false
+      },
+      {
+       "name": "FC Kharkiv",
+       "city": "Zolochiv community (displaced)",
+       "colors": null,
+       "stadium": "Arena Livyi Bereh",
+       "capacity": 4700,
+       "bTeam": false
+      },
+      {
+       "name": "Karpaty Lviv",
+       "city": "Lviv",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Stadion Ukraina",
+       "capacity": 28051,
+       "bTeam": false
+      },
+      {
+       "name": "LNZ Cherkasy",
+       "city": "Cherkasy",
+       "colors": null,
+       "stadium": "Cherkasy Arena",
+       "capacity": 10321,
+       "bTeam": false
+      },
+      {
+       "name": "Zorya Luhansk",
+       "city": "Kyiv (displaced from Luhansk)",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Dynamo Lobanovskyi Stadium",
+       "capacity": 16873,
+       "bTeam": false
+      },
+      {
+       "name": "Kolos Kovalivka",
+       "city": "Kovalivka",
+       "colors": [
+        "yellow",
+        "green"
+       ],
+       "stadium": "Stadion Kolos",
+       "capacity": 5050,
+       "bTeam": false
+      },
+      {
+       "name": "Epitsentr Kamianets-Podilskyi",
+       "city": "Kamianets-Podilskyi",
+       "colors": null,
+       "stadium": "Stadion imeni Tonkocheyeva",
+       "capacity": 2587,
+       "bTeam": false
+      },
+      {
+       "name": "Bukovyna Chernivtsi",
+       "city": "Chernivtsi (plays in Lviv)",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Stadion Ukraina",
+       "capacity": 28051,
+       "bTeam": false
+      },
+      {
+       "name": "Chornomorets Odesa",
+       "city": "Odesa",
+       "colors": [
+        "black",
+        "blue"
+       ],
+       "stadium": "Stadion Chornomorets",
+       "capacity": 34164,
+       "bTeam": false
+      },
+      {
+       "name": "Livyi Bereh Kyiv",
+       "city": "Kyiv",
+       "colors": null,
+       "stadium": "Arena Livyi Bereh",
+       "capacity": 4700,
+       "bTeam": false
+      },
+      {
+       "name": "Veres Rivne",
+       "city": "Rivne",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Stadion Avanhard",
+       "capacity": 7122,
+       "bTeam": false
+      },
+      {
+       "name": "Obolon Kyiv",
+       "city": "Kyiv",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Obolon Arena",
+       "capacity": 5103,
+       "bTeam": false
+      },
+      {
+       "name": "FC Kudrivka",
+       "city": "Kudrivka (plays in Rivne)",
+       "colors": null,
+       "stadium": "Stadion Avanhard",
+       "capacity": 7122,
+       "bTeam": false
+      },
+      {
+       "name": "Kryvbas Kryvyi Rih",
+       "city": "Kryvyi Rih",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Stadion Hirnyk",
+       "capacity": 3219,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 16,
+   "rounds": 30,
+   "promotion": null,
+   "relegation": "15th-16th relegated to First League; 13th-14th play two-leg relegation play-offs vs First League 3rd-4th",
+   "playoffs": "13th-14th vs First League clubs, two legs",
+   "europe": "1st UCL 2nd qualifying round, 2nd-3rd UECL 2nd qualifying round, Ukrainian Cup winner UEL qualifying",
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 2,
+   "name": "Ukrainian First League",
+   "groups": 1,
+   "teamsPerGroup": 16
+  },
+  {
+   "level": 3,
+   "name": "Ukrainian Second League",
+   "groups": 2,
+   "teamsPerGroup": 10
+  }
+ ],
+ "cups": [
+  {
+   "name": "Ukrainian Cup",
+   "format": "Single-leg knockout",
+   "entrants": "Premier, First and Second League clubs + amateur qualifiers"
+  }
+ ],
+ "youth": "U19 Premier League youth championship.",
+ "notes": "Wartime conditions: several clubs displaced (Shakhtar in Lviv, Zorya in Kyiv, Kharkiv near Kyiv); matches often behind closed doors. Long winter break (mid December - late February)."
+}

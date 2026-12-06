@@ -1,0 +1,6 @@
+{"done":["ENG","ESP","FRA","POR","NED","BEL","SCO","TUR","SUI","AUT","GRE","BRA","ARG","USA"],
+ "partial":["GER: tiers 1-3 complete; Regionalliga (5 groups) club lists not retrieved, structure only",
+  "DEN: top tier only (lower tiers structure only)","SWE: top tier only (2026 season)","NOR: top tier only (2026 season)","POL: top tier only",
+  "CZE: top tier only","CRO: top tier only","SRB: top tier only","UKR: top tier only","ROU: top tier only","MEX: top tier only","JPN: top tier only","KSA: top tier only"],
+ "skipped":[],
+ "caveats":["Colors are from general knowledge (Wikipedia season pages do not list colors); null when unsure","Winter windows for ENG/ESP/GER/FRA/POR/NED/BEL/SCO are indicative; most other windows null","BRA/ARG/USA/SWE/NOR use the 2026 calendar-year season","FRA 3rd tier is Ligue 3 (renamed from National) from 2026/27; BEL Pro League is 18 clubs with no play-offs from 2026/27"]}

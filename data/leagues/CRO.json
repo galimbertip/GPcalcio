@@ -1,0 +1,166 @@
+{
+ "code": "CRO",
+ "country": "Croazia",
+ "season": "2026/27",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026–27_Croatian_Football_League"
+ ],
+ "transferWindows": {
+  "summer": null,
+  "winter": null
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "SuperSport HNL",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "GNK Dinamo Zagreb",
+       "city": "Zagreb",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Stadion Maksimir",
+       "capacity": 24851,
+       "bTeam": false
+      },
+      {
+       "name": "HNK Gorica",
+       "city": "Velika Gorica",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "ŠRC Velika Gorica",
+       "capacity": 4536,
+       "bTeam": false
+      },
+      {
+       "name": "HNK Hajduk Split",
+       "city": "Split",
+       "colors": [
+        "white",
+        "blue"
+       ],
+       "stadium": "Stadion Poljud",
+       "capacity": 33987,
+       "bTeam": false
+      },
+      {
+       "name": "NK Istra 1961",
+       "city": "Pula",
+       "colors": [
+        "yellow",
+        "green"
+       ],
+       "stadium": "Stadion Aldo Drosina",
+       "capacity": 9921,
+       "bTeam": false
+      },
+      {
+       "name": "NK Lokomotiva",
+       "city": "Zagreb",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Stadion Maksimir",
+       "capacity": 24851,
+       "bTeam": false
+      },
+      {
+       "name": "NK Osijek",
+       "city": "Osijek",
+       "colors": [
+        "white",
+        "blue"
+       ],
+       "stadium": "Gradski vrt (Opus Arena)",
+       "capacity": 18856,
+       "bTeam": false
+      },
+      {
+       "name": "HNK Rijeka",
+       "city": "Rijeka",
+       "colors": [
+        "white",
+        "blue"
+       ],
+       "stadium": "Stadion Rujevica",
+       "capacity": 8191,
+       "bTeam": false
+      },
+      {
+       "name": "NK Rudeš",
+       "city": "Zagreb",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "ŠRC Velika Gorica",
+       "capacity": 4536,
+       "bTeam": false
+      },
+      {
+       "name": "NK Slaven Belupo",
+       "city": "Koprivnica",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Stadion Ivan Kušek-Apaš",
+       "capacity": 3054,
+       "bTeam": false
+      },
+      {
+       "name": "NK Varaždin",
+       "city": "Varaždin",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Stadion Varteks",
+       "capacity": 8818,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 10,
+   "rounds": 36,
+   "promotion": null,
+   "relegation": "10th relegated to Prva NL (First Football League)",
+   "playoffs": "None (4x round robin)",
+   "europe": "1st UCL 2nd qualifying round, 2nd-3rd UECL 2nd qualifying round, Croatian Cup winner UEL 1st qualifying round",
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 2,
+   "name": "Prva NL (First Football League)",
+   "groups": 1,
+   "teamsPerGroup": 12
+  },
+  {
+   "level": 3,
+   "name": "Druga NL",
+   "groups": 1,
+   "teamsPerGroup": 16
+  }
+ ],
+ "cups": [
+  {
+   "name": "Croatian Cup",
+   "format": "Single-leg knockout; final in May",
+   "entrants": "HNL, Prva NL and county qualifiers"
+  }
+ ],
+ "youth": "Prva HNL Juniori (U19) and Kadeti (U17).",
+ "notes": "Season 31 Jul 2026 - 22 May 2027; winter break mid December - late January."
+}

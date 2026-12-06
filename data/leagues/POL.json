@@ -1,0 +1,269 @@
+{
+ "code": "POL",
+ "country": "Polonia",
+ "season": "2026/27",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026–27_Ekstraklasa"
+ ],
+ "transferWindows": {
+  "summer": null,
+  "winter": null
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "Ekstraklasa",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "Cracovia",
+       "city": "Kraków",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Marshal Józef Piłsudski Stadium",
+       "capacity": 15016,
+       "bTeam": false
+      },
+      {
+       "name": "GKS Katowice",
+       "city": "Katowice",
+       "colors": [
+        "yellow",
+        "green",
+        "black"
+       ],
+       "stadium": "Arena Katowice",
+       "capacity": 15048,
+       "bTeam": false
+      },
+      {
+       "name": "Górnik Zabrze",
+       "city": "Zabrze",
+       "colors": [
+        "blue",
+        "white",
+        "red"
+       ],
+       "stadium": "Ernest Pohl Stadium",
+       "capacity": 28236,
+       "bTeam": false
+      },
+      {
+       "name": "Jagiellonia Białystok",
+       "city": "Białystok",
+       "colors": [
+        "yellow",
+        "red"
+       ],
+       "stadium": "Chorten Arena",
+       "capacity": 22432,
+       "bTeam": false
+      },
+      {
+       "name": "Korona Kielce",
+       "city": "Kielce",
+       "colors": [
+        "yellow",
+        "red"
+       ],
+       "stadium": "Exbud Arena",
+       "capacity": 15122,
+       "bTeam": false
+      },
+      {
+       "name": "Lech Poznań",
+       "city": "Poznań",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Enea Stadium",
+       "capacity": 42837,
+       "bTeam": false
+      },
+      {
+       "name": "Legia Warsaw",
+       "city": "Warsaw",
+       "colors": [
+        "white",
+        "green",
+        "red"
+       ],
+       "stadium": "Polish Army Stadium",
+       "capacity": 31103,
+       "bTeam": false
+      },
+      {
+       "name": "Motor Lublin",
+       "city": "Lublin",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": "Motor Lublin Arena",
+       "capacity": 15247,
+       "bTeam": false
+      },
+      {
+       "name": "Piast Gliwice",
+       "city": "Gliwice",
+       "colors": [
+        "blue",
+        "red"
+       ],
+       "stadium": "Piotr Wieczorek Stadium",
+       "capacity": 10037,
+       "bTeam": false
+      },
+      {
+       "name": "Pogoń Szczecin",
+       "city": "Szczecin",
+       "colors": [
+        "navy",
+        "claret"
+       ],
+       "stadium": "Florian Krygier Stadium",
+       "capacity": 21163,
+       "bTeam": false
+      },
+      {
+       "name": "Radomiak Radom",
+       "city": "Radom",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Czachor Brothers Stadium",
+       "capacity": 14440,
+       "bTeam": false
+      },
+      {
+       "name": "Raków Częstochowa",
+       "city": "Częstochowa",
+       "colors": [
+        "red",
+        "blue"
+       ],
+       "stadium": "Miejski Stadion Piłkarski Raków",
+       "capacity": 5500,
+       "bTeam": false
+      },
+      {
+       "name": "Śląsk Wrocław",
+       "city": "Wrocław",
+       "colors": [
+        "green",
+        "white",
+        "red"
+       ],
+       "stadium": "Tarczyński Arena Wrocław",
+       "capacity": 42771,
+       "bTeam": false
+      },
+      {
+       "name": "Widzew Łódź",
+       "city": "Łódź",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Widzew Łódź Stadium",
+       "capacity": 18018,
+       "bTeam": false
+      },
+      {
+       "name": "Wieczysta Kraków",
+       "city": "Kraków",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Henryk Reyman Synerise Arena",
+       "capacity": 33326,
+       "bTeam": false
+      },
+      {
+       "name": "Wisła Kraków",
+       "city": "Kraków",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Henryk Reyman Synerise Arena",
+       "capacity": 33326,
+       "bTeam": false
+      },
+      {
+       "name": "Wisła Płock",
+       "city": "Płock",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Kazimierz Górski Orlen Stadium",
+       "capacity": 15004,
+       "bTeam": false
+      },
+      {
+       "name": "Zagłębie Lubin",
+       "city": "Lubin",
+       "colors": [
+        "orange",
+        "green"
+       ],
+       "stadium": "KGHM Zagłębie Arena",
+       "capacity": 16068,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 18,
+   "rounds": 34,
+   "promotion": null,
+   "relegation": "Bottom 3 (16th-18th) relegated to I liga (as in recent seasons; not explicitly verified)",
+   "playoffs": null,
+   "europe": "1st UCL play-off round (champions path), 2nd UCL 2nd qualifying round, 3rd UEL 2nd qualifying round, 4th UECL 2nd qualifying round; Polish Cup winner UEL qualifying",
+   "foreignerRules": "Non-EU players: limited number on the match sheet (not verified for 2026/27)",
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 2,
+   "name": "I liga",
+   "groups": 1,
+   "teamsPerGroup": 18
+  },
+  {
+   "level": 3,
+   "name": "II liga",
+   "groups": 1,
+   "teamsPerGroup": 18
+  },
+  {
+   "level": 4,
+   "name": "III liga",
+   "groups": 4,
+   "teamsPerGroup": 18
+  }
+ ],
+ "cups": [
+  {
+   "name": "Polish Cup (Puchar Polski)",
+   "format": "Single-leg knockout; final at PGE Narodowy, Warsaw (May)",
+   "entrants": "Ekstraklasa, I and II liga and regional cup winners"
+  },
+  {
+   "name": "Polish Super Cup",
+   "format": "Single match (July)",
+   "entrants": "Champion vs cup winner"
+  }
+ ],
+ "youth": "Centralna Liga Juniorów (CLJ U19, U17); reserve teams play in III liga / IV liga.",
+ "notes": "Winter break mid-December to late January/February. Youth rule: each team must field a Polish U22 player (rule has varied by season)."
+}

@@ -1,0 +1,475 @@
+{
+ "code": "TUR",
+ "country": "Turchia",
+ "season": "2026/27",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026–27_Süper_Lig",
+  "https://en.wikipedia.org/wiki/2026–27_TFF_1._Lig"
+ ],
+ "transferWindows": {
+  "summer": null,
+  "winter": null
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "Süper Lig",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "Alanyaspor",
+       "city": "Alanya",
+       "colors": [
+        "orange",
+        "green"
+       ],
+       "stadium": "Alanya Oba Stadium",
+       "capacity": 9789,
+       "bTeam": false
+      },
+      {
+       "name": "Amedspor",
+       "city": "Diyarbakır",
+       "colors": [
+        "green",
+        "red"
+       ],
+       "stadium": "Diyarbakır Stadium",
+       "capacity": 33000,
+       "bTeam": false
+      },
+      {
+       "name": "İstanbul Başakşehir",
+       "city": "Istanbul",
+       "colors": [
+        "orange",
+        "navy"
+       ],
+       "stadium": "Başakşehir Fatih Terim Stadium",
+       "capacity": 17067,
+       "bTeam": false
+      },
+      {
+       "name": "Beşiktaş",
+       "city": "Istanbul",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Tüpraş Stadium",
+       "capacity": 42445,
+       "bTeam": false
+      },
+      {
+       "name": "Çorum FK",
+       "city": "Çorum",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Çorum City Stadium",
+       "capacity": 15000,
+       "bTeam": false
+      },
+      {
+       "name": "Erzurumspor FK",
+       "city": "Erzurum",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Kazım Karabekir Stadium",
+       "capacity": 21374,
+       "bTeam": false
+      },
+      {
+       "name": "Eyüpspor",
+       "city": "Istanbul",
+       "colors": [
+        "purple",
+        "yellow"
+       ],
+       "stadium": "Recep Tayyip Erdoğan Stadium",
+       "capacity": 13797,
+       "bTeam": false
+      },
+      {
+       "name": "Fenerbahçe",
+       "city": "Istanbul",
+       "colors": [
+        "yellow",
+        "navy"
+       ],
+       "stadium": "Chobani Stadium (Şükrü Saracoğlu)",
+       "capacity": 47430,
+       "bTeam": false
+      },
+      {
+       "name": "Galatasaray",
+       "city": "Istanbul",
+       "colors": [
+        "red",
+        "yellow"
+       ],
+       "stadium": "Rams Park",
+       "capacity": 53978,
+       "bTeam": false
+      },
+      {
+       "name": "Gaziantep FK",
+       "city": "Gaziantep",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Gaziantep Stadium",
+       "capacity": 30320,
+       "bTeam": false
+      },
+      {
+       "name": "Gençlerbirliği",
+       "city": "Ankara",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Eryaman Stadium",
+       "capacity": 20000,
+       "bTeam": false
+      },
+      {
+       "name": "Göztepe",
+       "city": "İzmir",
+       "colors": [
+        "yellow",
+        "red"
+       ],
+       "stadium": "Gürsel Aksel Stadium",
+       "capacity": 20756,
+       "bTeam": false
+      },
+      {
+       "name": "Kasımpaşa",
+       "city": "Istanbul",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Recep Tayyip Erdoğan Stadium",
+       "capacity": 13797,
+       "bTeam": false
+      },
+      {
+       "name": "Kocaelispor",
+       "city": "İzmit",
+       "colors": [
+        "green",
+        "black"
+       ],
+       "stadium": "Kocaeli Stadium",
+       "capacity": 34829,
+       "bTeam": false
+      },
+      {
+       "name": "Konyaspor",
+       "city": "Konya",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Konya Metropolitan Municipality Stadium",
+       "capacity": 41600,
+       "bTeam": false
+      },
+      {
+       "name": "Çaykur Rizespor",
+       "city": "Rize",
+       "colors": [
+        "green",
+        "blue"
+       ],
+       "stadium": "Rize City Stadium",
+       "capacity": 14850,
+       "bTeam": false
+      },
+      {
+       "name": "Samsunspor",
+       "city": "Samsun",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Samsun 19 Mayıs Stadium",
+       "capacity": 33303,
+       "bTeam": false
+      },
+      {
+       "name": "Trabzonspor",
+       "city": "Trabzon",
+       "colors": [
+        "claret",
+        "blue"
+       ],
+       "stadium": "Papara Park",
+       "capacity": 40980,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 18,
+   "rounds": 34,
+   "promotion": null,
+   "relegation": "Bottom 3 relegated to TFF 1. Lig (16th-18th)",
+   "playoffs": null,
+   "europe": "1 UCL league phase, 2 UCL 3rd qualifying round, 3 UEL 2nd qualifying round, 4 UECL 2nd qualifying round; Turkish Cup winner UEL",
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  },
+  {
+   "level": 2,
+   "name": "TFF 1. Lig",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "Antalyaspor",
+       "city": "Antalya",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Antalya Stadium",
+       "capacity": 29307,
+       "bTeam": false
+      },
+      {
+       "name": "Bandırmaspor",
+       "city": "Bandırma",
+       "colors": null,
+       "stadium": "17 Eylül Stadium",
+       "capacity": 12725,
+       "bTeam": false
+      },
+      {
+       "name": "Batman Petrolspor",
+       "city": "Batman",
+       "colors": null,
+       "stadium": "Batman Stadium",
+       "capacity": 15000,
+       "bTeam": false
+      },
+      {
+       "name": "Bodrum FK",
+       "city": "Bodrum",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Bodrum District Stadium",
+       "capacity": 3925,
+       "bTeam": false
+      },
+      {
+       "name": "Boluspor",
+       "city": "Bolu",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Bolu Atatürk Stadium",
+       "capacity": 8456,
+       "bTeam": false
+      },
+      {
+       "name": "Bursaspor",
+       "city": "Bursa",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Bursa Metropolitan Stadium",
+       "capacity": 43361,
+       "bTeam": false
+      },
+      {
+       "name": "Esenler Erokspor",
+       "city": "Istanbul",
+       "colors": null,
+       "stadium": "Esenler Stadium",
+       "capacity": 5296,
+       "bTeam": false
+      },
+      {
+       "name": "Fatih Karagümrük",
+       "city": "Istanbul",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Atatürk Olympic Stadium",
+       "capacity": 77563,
+       "bTeam": false
+      },
+      {
+       "name": "Iğdır FK",
+       "city": "Iğdır",
+       "colors": null,
+       "stadium": "Iğdır City Stadium",
+       "capacity": 2700,
+       "bTeam": false
+      },
+      {
+       "name": "İstanbulspor",
+       "city": "Istanbul",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Esenyurt Necmi Kadıoğlu Stadium",
+       "capacity": 7500,
+       "bTeam": false
+      },
+      {
+       "name": "Kayserispor",
+       "city": "Kayseri",
+       "colors": [
+        "yellow",
+        "red"
+       ],
+       "stadium": "Kadir Has Stadium",
+       "capacity": 32856,
+       "bTeam": false
+      },
+      {
+       "name": "Ankara Keçiörengücü",
+       "city": "Ankara",
+       "colors": [
+        "purple",
+        "white"
+       ],
+       "stadium": "Ankara Aktepe Stadium",
+       "capacity": 4883,
+       "bTeam": false
+      },
+      {
+       "name": "Manisa FK",
+       "city": "Manisa",
+       "colors": null,
+       "stadium": "Manisa 19 Mayıs Stadium",
+       "capacity": 16066,
+       "bTeam": false
+      },
+      {
+       "name": "Mardin 1969",
+       "city": "Mardin",
+       "colors": null,
+       "stadium": "21 Kasım Stadium",
+       "capacity": 5700,
+       "bTeam": false
+      },
+      {
+       "name": "Muğlaspor",
+       "city": "Muğla",
+       "colors": null,
+       "stadium": "Muğla Atatürk Stadium",
+       "capacity": 7755,
+       "bTeam": false
+      },
+      {
+       "name": "Pendikspor",
+       "city": "Istanbul",
+       "colors": null,
+       "stadium": "Pendik Stadium",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Sarıyer",
+       "city": "Istanbul",
+       "colors": null,
+       "stadium": "Yusuf Ziya Öniş Stadium",
+       "capacity": 4100,
+       "bTeam": false
+      },
+      {
+       "name": "Sivasspor",
+       "city": "Sivas",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "New Sivas 4 Eylül Stadium",
+       "capacity": 27734,
+       "bTeam": false
+      },
+      {
+       "name": "Ümraniyespor",
+       "city": "Istanbul",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Ümraniye Municipality City Stadium",
+       "capacity": 3513,
+       "bTeam": false
+      },
+      {
+       "name": "Vanspor FK",
+       "city": "Van",
+       "colors": null,
+       "stadium": "Van Atatürk Stadium",
+       "capacity": 5885,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 20,
+   "rounds": 38,
+   "promotion": "Top 2 promoted directly; third place via play-offs (3 promoted total)",
+   "relegation": "Bottom 4 relegated to TFF 2. Lig (17th-20th)",
+   "playoffs": "Play-offs for the 3rd promotion place: 3rd seeded directly into the final, lower-placed teams (from 4th) play quarter/semi-finals; single-leg at neutral venues",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 3,
+   "name": "TFF 2. Lig (White/Red groups)",
+   "groups": 2,
+   "teamsPerGroup": 19
+  },
+  {
+   "level": 4,
+   "name": "TFF 3. Lig",
+   "groups": 4,
+   "teamsPerGroup": 17
+  },
+  {
+   "level": 5,
+   "name": "Bölgesel Amatör Lig (Regional Amateur League)",
+   "groups": null,
+   "teamsPerGroup": null
+  }
+ ],
+ "cups": [
+  {
+   "name": "Turkish Cup (Ziraat Türkiye Kupası)",
+   "format": "Early knockout rounds, then a group stage, then knockout; final at neutral venue (May)",
+   "entrants": "Süper Lig, TFF 1. Lig, 2. Lig and 3. Lig clubs plus amateur qualifiers"
+  },
+  {
+   "name": "Turkish Super Cup",
+   "format": "Final-four / single match (format varies)",
+   "entrants": "Champion, cup winner (and recent seasons runners-up)"
+  }
+ ],
+ "youth": "U19 Elit A/B Ligi, U17 and U16 Elit leagues (TFF Gelişim Ligleri).",
+ "notes": "Süper Lig 18 clubs. Winter break approx. 3 weeks (late Dec - mid Jan). Several Istanbul clubs. Foreign player quota exists and changes frequently (not verified for 2026/27; null). Transfer window dates not verified. TFF 1. Lig play-off format partly inferred."
+}

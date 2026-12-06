@@ -1,0 +1,238 @@
+{
+ "code": "NOR",
+ "country": "Norvegia",
+ "season": "2026",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026_Eliteserien"
+ ],
+ "transferWindows": {
+  "summer": null,
+  "winter": null
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "Eliteserien",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "Aalesunds FK",
+       "city": "Ålesund",
+       "colors": [
+        "orange",
+        "blue"
+       ],
+       "stadium": "Color Line Stadion",
+       "capacity": 10778,
+       "bTeam": false
+      },
+      {
+       "name": "FK Bodø/Glimt",
+       "city": "Bodø",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Aspmyra Stadion",
+       "capacity": 8200,
+       "bTeam": false
+      },
+      {
+       "name": "SK Brann",
+       "city": "Bergen",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Brann Stadion",
+       "capacity": 17500,
+       "bTeam": false
+      },
+      {
+       "name": "Fredrikstad FK",
+       "city": "Fredrikstad",
+       "colors": [
+        "white",
+        "red"
+       ],
+       "stadium": "Fredrikstad Stadion",
+       "capacity": 12560,
+       "bTeam": false
+      },
+      {
+       "name": "HamKam",
+       "city": "Hamar",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Briskeby Stadion",
+       "capacity": 8068,
+       "bTeam": false
+      },
+      {
+       "name": "KFUM Oslo",
+       "city": "Oslo",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "KFUM Arena",
+       "capacity": 3300,
+       "bTeam": false
+      },
+      {
+       "name": "Kristiansund BK",
+       "city": "Kristiansund",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Nordmøre Stadion",
+       "capacity": 4364,
+       "bTeam": false
+      },
+      {
+       "name": "Lillestrøm SK",
+       "city": "Lillestrøm",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Åråsen Stadion",
+       "capacity": 10540,
+       "bTeam": false
+      },
+      {
+       "name": "Molde FK",
+       "city": "Molde",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Aker Stadion",
+       "capacity": 11249,
+       "bTeam": false
+      },
+      {
+       "name": "Rosenborg BK",
+       "city": "Trondheim",
+       "colors": [
+        "white",
+        "black"
+       ],
+       "stadium": "Lerkendal Stadion",
+       "capacity": 21423,
+       "bTeam": false
+      },
+      {
+       "name": "Sandefjord Fotball",
+       "city": "Sandefjord",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Jotun Arena",
+       "capacity": 6582,
+       "bTeam": false
+      },
+      {
+       "name": "Sarpsborg 08",
+       "city": "Sarpsborg",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Sarpsborg Stadion",
+       "capacity": 8022,
+       "bTeam": false
+      },
+      {
+       "name": "IK Start",
+       "city": "Kristiansand",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Sparebanken Norge Arena Kristiansand",
+       "capacity": 14448,
+       "bTeam": false
+      },
+      {
+       "name": "Tromsø IL",
+       "city": "Tromsø",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Romssa Arena",
+       "capacity": 6691,
+       "bTeam": false
+      },
+      {
+       "name": "Viking FK",
+       "city": "Stavanger",
+       "colors": [
+        "navy",
+        "white"
+       ],
+       "stadium": "Lyse Arena",
+       "capacity": 15900,
+       "bTeam": false
+      },
+      {
+       "name": "Vålerenga",
+       "city": "Oslo",
+       "colors": [
+        "blue",
+        "red"
+       ],
+       "stadium": "Intility Arena",
+       "capacity": 16556,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 16,
+   "rounds": 30,
+   "promotion": null,
+   "relegation": "15th-16th relegated to 1. divisjon; 14th plays two-leg play-off vs winner of 1. divisjon promotion play-offs",
+   "playoffs": "14th vs 1. divisjon play-off winner, two legs",
+   "europe": "1st UCL play-off/qualifying, 2nd UCL 2nd qualifying round, 3rd UECL 2nd qualifying round, Norwegian Cup winner UEL qualifying",
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 2,
+   "name": "1. divisjon (OBOS-ligaen)",
+   "groups": 1,
+   "teamsPerGroup": 16
+  },
+  {
+   "level": 3,
+   "name": "2. divisjon",
+   "groups": 2,
+   "teamsPerGroup": 14
+  },
+  {
+   "level": 4,
+   "name": "3. divisjon",
+   "groups": 6,
+   "teamsPerGroup": 14
+  }
+ ],
+ "cups": [
+  {
+   "name": "Norwegian Football Cup (NM Cup)",
+   "format": "Single-leg knockout; final in early December at Ullevaal",
+   "entrants": "Eliteserien, 1./2. divisjon and lower qualifiers"
+  }
+ ],
+ "youth": "Eliteserien clubs' reserve teams play in 2./3. divisjon; national U19 (G19) league.",
+ "notes": "Calendar-year season (March/April to November/December) due to climate; reserve teams play in the lower pyramid. Data for the 2026 season."
+}

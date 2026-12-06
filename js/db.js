@@ -44,6 +44,22 @@ function dbNewCoach(o) {
     a, cl: o.cl == null ? -1 : o.cl, job: o.job || null, since: o.since || S.season, h: [] };
   DB.co[id] = x; return x;
 }
+/* V.0.23.2 — campionati giocati, solo visualizzati o ignorati (scelti all'avvio, come in FM)
+   S.lg = { ITA: { tier: 'play'|'view' }, ENG: 'play'|'view'|'off', ... }; senza S.lg (salvataggi di prima) si gioca tutto.
+   Nei campionati «solo risultati» i club non hanno rosa nell'anagrafe: si giocano le partite e le classifiche con la forza del club.
+   Se una squadra sale in un campionato giocato, o ci arrivi tu, la rosa si crea in quel momento. */
+let LG_NEW = null;
+function lgMode(c) { const L = S && S.lg; if (!L || !c) return 'play'; return c.nat ? (L[c.nat] || 'play') : ((L.ITA || {})[c.tier] || 'play'); }
+function lgLive(c) { return lgMode(c) === 'play' || (!!DB && rosterOf(c.id).length > 0); }
+function lgWake(cid, alone) {
+  const c = cid != null && club(cid); if (!c || !DB) return false;
+  // la tua squadra in un campionato «solo risultati»: nasce la rosa di tutto il girone (avversari veri e un mercato da cui pescare)
+  if (!alone && lgMode(c) !== 'play' && typeof compOfClub === 'function') { const cp = compOfClub(c.id); let n = 0; if (cp) cp.teams.forEach(t => { if (typeof t === 'number' && lgWake(t, 1)) n++; }); if (n) DB._idx = null; }
+  if (rosterOf(c.id).length) return false;
+  dbGenRoster(c); if (c.nat && typeof fxName === 'function' && typeof FXN !== 'undefined' && FXN[c.nat]) rosterOf(c.id).forEach(x => fxName(x, FXN[c.nat]));
+  DB._idx = null; if (!coachOfClub(c.id, 'S')) { const co = dbNewCoach({ level: coachLevel(c.tier), cl: c.id, job: 'S' }); c.coach = co.name; }
+  return true;
+}
 function dbGenRoster(c) {
   for (const r of ['P', 'D', 'C', 'A']) for (let i = 0; i < DB_TARGET[r]; i++) {
     const lvl = i < XI_N[r] ? c.str + 1 + gauss() * 1.5 : i < XI_N[r] * 2 ? c.str - 2.5 + gauss() * 2 : c.str - 6 + gauss() * 2.5;
@@ -57,7 +73,7 @@ function dbInit() {
   S.clubs.forEach(c => {
     const mine = S.rosters && S.rosters.S && S.rosters.S.clubId === c.id && S.rosters.S.list && S.rosters.S.list.length;
     if (mine) S.rosters.S.list.filter(x => !x.gone).forEach(x => dbNewPlayer({ ruolo: x.ruolo, ovr: x.ovr, age: x.eta || seniorAge(), cl: c.id, nome: x.nome, cognome: x.cognome, lato: x.lato }));
-    else dbGenRoster(c);
+    else if (lgLive(c)) dbGenRoster(c);
     const co = dbNewCoach({ level: coachLevel(c.tier), name: c.coach, style: c.style, mod: c.mod, cl: c.id, job: 'S', since: S.season - rint(0, 2) });
     c.coach = co.name; c.style = co.style; c.mod = co.mod;
   });
@@ -75,7 +91,7 @@ function dbInit() {
   }
   if (typeof fxNameAll === 'function') fxNameAll();   // nei club esteri nomi del paese
   dbSyncStr(true);
-  DB.tierMean = TIERS.map((t, ti) => { const cl = itc().filter(c => c.tier === ti); return cl.reduce((a, c) => a + c.str, 0) / cl.length; });
+  DB.tierMean = TIERS.map((t, ti) => { const cl = itc().filter(c => c.tier === ti && lgLive(c)); return cl.length ? cl.reduce((a, c) => a + c.str, 0) / cl.length : t.base; });
   if (S.rosters) delete S.rosters.S;
 }
 
@@ -101,7 +117,7 @@ function clubStrDB(cid) { const xi = dbBestXI(rosterOf(cid)); return xi.length ?
 function dbCalibrate() {
   if (!DB.tierMean) return;
   TIERS.forEach((t, ti) => {
-    const cl = itc().filter(c => c.tier === ti); if (!cl.length) return;
+    const cl = itc().filter(c => c.tier === ti && lgLive(c)); if (!cl.length) return;
     const m = cl.reduce((a, c) => a + clubStrDB(c.id), 0) / cl.length, want = DB.tierMean[ti];
     const k = 1 + (want / m - 1) * 0.7; if (Math.abs(k - 1) < 0.002) return;
     cl.forEach(c => rosterOf(c.id).forEach(x => { AK.forEach(a => { x.at[a] = Math.round(clamp(x.at[a] * k, 1, 20) * 4) / 4; }); x.ovr = plOvr(x); }));
@@ -109,6 +125,7 @@ function dbCalibrate() {
 }
 function dbFill() {
   S.clubs.forEach(c => {
+    if (!lgLive(c)) return;   // campionato solo visualizzato: niente rosa
     const l = rosterOf(c.id), cnt = { P: 0, D: 0, C: 0, A: 0 }; l.forEach(x => cnt[x.ruolo]++);
     if (typeof coachCid === 'function' && c.id === coachCid()) return;   // la squadra dell'allenatore: la rosa la decide lui
     const em = c.id === dbMine();         // la squadra del DS: solo in emergenza, con i ragazzi del vivaio
@@ -123,6 +140,7 @@ function dbFill() {
 function dbSyncStr(first) {
   if (!first) { dbFill(); dbCalibrate(); }
   S.clubs.forEach(c => {
+    if (!lgLive(c)) return;   // la forza resta quella del club
     const s = clubStrDB(c.id);
     c.str = Math.round((first ? s : s) * 10) / 10;
   });
@@ -203,6 +221,7 @@ function dbSeasonEnd() {
   const me = dbMe(), yr = me && S.rosters && S.rosters.Y && me && S.rosters.Y.clubId === me.id ? S.rosters.Y : null;
   S.clubs.forEach(c => {
     if (ccid != null && c.id === ccid) return;   // la squadra dell'allenatore: il vivaio lo gestisce lui
+    if (!lgLive(c)) return;
     if (yr && c.id === me.id) {
       yr.list.filter(x => !x.gone && x.eta >= 18).sort((a, b) => b.ovr - a.ovr).slice(0, 3).forEach(x => {
         const n = dbNewPlayer({ ruolo: x.ruolo, ovr: x.ovr, age: x.eta + 0.3, cl: c.id, nome: x.nome, cognome: x.cognome, lato: x.lato, ct: 2 });
@@ -290,7 +309,7 @@ function dbMarketWeek() {
   for (const r in byRole) { byRole[r].sort((a, b) => a.ovr - b.ovr); free[r].sort((a, b) => b.ovr - a.ovr); }
   const lowIdx = (arr, v) => { let lo = 0, hi = arr.length; while (lo < hi) { const m = (lo + hi) >> 1; if (arr[m].ovr < v) lo = m + 1; else hi = m; } return lo; };
   const touched = new Set();
-  let clubs = shuffle(S.clubs.filter(c => c.id !== mine && (T[c.tier].open || T[c.tier].free)));
+  let clubs = shuffle(S.clubs.filter(c => c.id !== mine && (T[c.tier].open || T[c.tier].free) && lgLive(c)));
   const big = clubs.filter(c => T[c.tier].open && T[c.tier].open.k === 'est').length;
   if (!big) clubs = clubs.slice(0, 150);
   for (const c of clubs) {
@@ -327,7 +346,7 @@ function dbMarketWeek() {
   const fx = []; for (const r in free) free[r].forEach(x => { if (x.cl === -1 && !busy.has(x.id)) fx.push(x); });
   fx.sort((a, b) => b.ovr - a.ovr).slice(0, 25).forEach(x => {
     if (R() > 0.35) return;
-    const opts = S.clubs.filter(c => !c.nat && c.id !== mine && c.parent == null && (T[c.tier].open || T[c.tier].free) && c.str >= x.ovr - 4 && c.str <= x.ovr + 3 && rosterOf(c.id).length < 28);
+    const opts = S.clubs.filter(c => !c.nat && c.id !== mine && c.parent == null && lgLive(c) && (T[c.tier].open || T[c.tier].free) && c.str >= x.ovr - 4 && c.str <= x.ovr + 3 && rosterOf(c.id).length < 28);
     if (!opts.length) return; const c = pick(opts); dbMove(x, c.id, 'firma'); delete x.w; delete x.cr; touched.add(c.id);
   });
   if (S.week <= END_WEEK) touched.forEach(id => { if (id !== mine) club(id).str = Math.round(clubStrDB(id) * 10) / 10; });

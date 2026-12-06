@@ -1,0 +1,229 @@
+{
+ "code": "CZE",
+ "country": "Repubblica Ceca",
+ "season": "2026/27",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026–27_Czech_First_League"
+ ],
+ "transferWindows": {
+  "summer": null,
+  "winter": null
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "Czech First League (Chance Liga)",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "SK Artis Brno",
+       "city": "Brno",
+       "colors": null,
+       "stadium": "Městský fotbalový stadion Srbská",
+       "capacity": 10785,
+       "bTeam": false
+      },
+      {
+       "name": "Bohemians 1905",
+       "city": "Prague",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Ďolíček",
+       "capacity": 6300,
+       "bTeam": false
+      },
+      {
+       "name": "FC Hradec Králové",
+       "city": "Hradec Králové",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Malšovická aréna",
+       "capacity": 9300,
+       "bTeam": false
+      },
+      {
+       "name": "FK Jablonec",
+       "city": "Jablonec nad Nisou",
+       "colors": [
+        "green",
+        "black"
+       ],
+       "stadium": "Stadion Střelnice",
+       "capacity": 5690,
+       "bTeam": false
+      },
+      {
+       "name": "FC Slovan Liberec",
+       "city": "Liberec",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Stadion u Nisy",
+       "capacity": 9900,
+       "bTeam": false
+      },
+      {
+       "name": "FK Mladá Boleslav",
+       "city": "Mladá Boleslav",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Lokotrans Aréna",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "SK Sigma Olomouc",
+       "city": "Olomouc",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Andrův stadion",
+       "capacity": 12474,
+       "bTeam": false
+      },
+      {
+       "name": "FC Baník Ostrava",
+       "city": "Ostrava",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Městský stadion Ostrava",
+       "capacity": 15081,
+       "bTeam": false
+      },
+      {
+       "name": "FK Pardubice",
+       "city": "Pardubice",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "CFIG Arena",
+       "capacity": 4620,
+       "bTeam": false
+      },
+      {
+       "name": "FC Viktoria Plzeň",
+       "city": "Plzeň",
+       "colors": [
+        "red",
+        "blue"
+       ],
+       "stadium": "Doosan Arena",
+       "capacity": 11597,
+       "bTeam": false
+      },
+      {
+       "name": "SK Slavia Prague",
+       "city": "Prague",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Fortuna Arena",
+       "capacity": 19370,
+       "bTeam": false
+      },
+      {
+       "name": "1. FC Slovácko",
+       "city": "Uherské Hradiště",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Městský fotbalový stadion Miroslava Valenty",
+       "capacity": 8000,
+       "bTeam": false
+      },
+      {
+       "name": "AC Sparta Prague",
+       "city": "Prague",
+       "colors": [
+        "claret",
+        "blue"
+       ],
+       "stadium": "epet ARENA",
+       "capacity": 18349,
+       "bTeam": false
+      },
+      {
+       "name": "FK Teplice",
+       "city": "Teplice",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": "Na Stínadlech",
+       "capacity": 17078,
+       "bTeam": false
+      },
+      {
+       "name": "FC Zbrojovka Brno",
+       "city": "Brno",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Městský fotbalový stadion Srbská",
+       "capacity": 10785,
+       "bTeam": false
+      },
+      {
+       "name": "FC Zlín",
+       "city": "Zlín",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": "Letná Stadion",
+       "capacity": 5898,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 16,
+   "rounds": 35,
+   "promotion": null,
+   "relegation": "16th relegated directly; 14th-15th play two-leg play-out vs 2nd/3rd of the second league",
+   "playoffs": "30 rounds, then split: 1st-6th Championship group (5 more rounds), 7th-10th middle group (play-off for a European place), 11th-16th relegation group (5 more rounds)",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 2,
+   "name": "Czech National Football League (FNL)",
+   "groups": 1,
+   "teamsPerGroup": 16
+  },
+  {
+   "level": 3,
+   "name": "ČFL / MSFL (Bohemian / Moravian-Silesian)",
+   "groups": 2,
+   "teamsPerGroup": 18
+  }
+ ],
+ "cups": [
+  {
+   "name": "Czech Cup (MOL Cup)",
+   "format": "Single-leg knockout; final in May",
+   "entrants": "First League, FNL and lower clubs"
+  }
+ ],
+ "youth": "U19 Czech youth league; reserve (B) teams play in third tier.",
+ "notes": "Long winter break (mid December - early February). European allocation not stated on source page."
+}

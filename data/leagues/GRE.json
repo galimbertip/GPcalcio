@@ -1,0 +1,373 @@
+{
+ "code": "GRE",
+ "country": "Grecia",
+ "season": "2026/27",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026–27_Super_League_Greece",
+  "https://en.wikipedia.org/wiki/2026–27_Super_League_Greece_2"
+ ],
+ "transferWindows": {
+  "summer": null,
+  "winter": null
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "Super League Greece (Stoiximan Super League)",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "AEK Athens",
+       "city": "Athens",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "OPAP Arena (Agia Sophia Stadium)",
+       "capacity": 32500,
+       "bTeam": false
+      },
+      {
+       "name": "AE Kifisia",
+       "city": "Athens",
+       "colors": null,
+       "stadium": "Leoforos Alexandras Stadium",
+       "capacity": 16003,
+       "bTeam": false
+      },
+      {
+       "name": "Aris Thessaloniki",
+       "city": "Thessaloniki",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Kleanthis Vikelidis Stadium",
+       "capacity": 22800,
+       "bTeam": false
+      },
+      {
+       "name": "Asteras Tripolis",
+       "city": "Tripoli",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Theodoros Kolokotronis Stadium",
+       "capacity": 7423,
+       "bTeam": false
+      },
+      {
+       "name": "Atromitos",
+       "city": "Peristeri",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Peristeri Stadium",
+       "capacity": 9050,
+       "bTeam": false
+      },
+      {
+       "name": "Iraklis",
+       "city": "Thessaloniki",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Kaftanzoglio Stadium",
+       "capacity": 27560,
+       "bTeam": false
+      },
+      {
+       "name": "Kalamata",
+       "city": "Kalamata",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Kalamata Municipal Stadium",
+       "capacity": 4496,
+       "bTeam": false
+      },
+      {
+       "name": "Levadiakos",
+       "city": "Livadeia",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Levadia Municipal Stadium",
+       "capacity": 5915,
+       "bTeam": false
+      },
+      {
+       "name": "OFI",
+       "city": "Heraklion",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Pankritio Stadium",
+       "capacity": 26240,
+       "bTeam": false
+      },
+      {
+       "name": "Olympiacos",
+       "city": "Piraeus",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Karaiskakis Stadium",
+       "capacity": 33334,
+       "bTeam": false
+      },
+      {
+       "name": "Panathinaikos",
+       "city": "Athens",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Athens Olympic Stadium",
+       "capacity": 69618,
+       "bTeam": false
+      },
+      {
+       "name": "Panetolikos",
+       "city": "Agrinio",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": "Panetolikos Stadium",
+       "capacity": 7321,
+       "bTeam": false
+      },
+      {
+       "name": "PAOK",
+       "city": "Thessaloniki",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Toumba Stadium",
+       "capacity": 28703,
+       "bTeam": false
+      },
+      {
+       "name": "Volos NFC",
+       "city": "Volos",
+       "colors": [
+        "blue",
+        "red"
+       ],
+       "stadium": "Panthessaliko Stadium",
+       "capacity": 22700,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 14,
+   "rounds": null,
+   "promotion": null,
+   "relegation": "Bottom clubs of the relegation play-out (9th-14th) relegated (number not verified; 2 in recent seasons)",
+   "playoffs": "26-round regular season, then: Championship play-off (1st-4th, double round robin), Europe play-off (5th-8th) for a UECL qualifying spot, relegation play-out (9th-14th)",
+   "europe": "Champion UCL; 2nd UCL qualifying; cup winner UEL; others UECL qualifying (not fully verified)",
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  },
+  {
+   "level": 2,
+   "name": "Super League 2",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "AEL",
+       "city": "Larissa",
+       "colors": [
+        "claret",
+        "white"
+       ],
+       "stadium": "AEL FC Arena",
+       "capacity": 16118,
+       "bTeam": false
+      },
+      {
+       "name": "Anagennisi Karditsa",
+       "city": "Karditsa",
+       "colors": null,
+       "stadium": "Karditsa Municipal Stadium",
+       "capacity": 3500,
+       "bTeam": false
+      },
+      {
+       "name": "Apollon Kalamarias",
+       "city": "Kalamaria",
+       "colors": null,
+       "stadium": "Kalamaria Stadium",
+       "capacity": 6500,
+       "bTeam": false
+      },
+      {
+       "name": "Asteras Tripolis B",
+       "city": "Tripoli",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Theodoros Kolokotronis Stadium",
+       "capacity": 7423,
+       "bTeam": true
+      },
+      {
+       "name": "Athens Kallithea",
+       "city": "Kallithea",
+       "colors": null,
+       "stadium": "Grigoris Lamprakis Stadium",
+       "capacity": 6300,
+       "bTeam": false
+      },
+      {
+       "name": "Hellas Syros",
+       "city": "Ermoupoli",
+       "colors": null,
+       "stadium": "Ermoupoli Municipal Stadium",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Marko",
+       "city": "Markopoulo",
+       "colors": null,
+       "stadium": "Municipal Stadium of Markopoulo",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Nestos Chrysoupoli",
+       "city": "Chrysoupoli",
+       "colors": null,
+       "stadium": "Chrysoupoli Municipal Stadium",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Niki Volos",
+       "city": "Volos",
+       "colors": null,
+       "stadium": "Pantelis Magoulas Stadium",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Olympiacos B",
+       "city": "Piraeus",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Rentis Training Centre",
+       "capacity": 3000,
+       "bTeam": true
+      },
+      {
+       "name": "Panionios",
+       "city": "Nea Smyrni",
+       "colors": [
+        "red",
+        "blue"
+       ],
+       "stadium": "Nea Smyrni Stadium",
+       "capacity": 11700,
+       "bTeam": false
+      },
+      {
+       "name": "Panserraikos",
+       "city": "Serres",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Serres Municipal Stadium",
+       "capacity": 9500,
+       "bTeam": false
+      },
+      {
+       "name": "Panthrakikos",
+       "city": "Komotini",
+       "colors": null,
+       "stadium": "Komotini Municipal Stadium",
+       "capacity": 6198,
+       "bTeam": false
+      },
+      {
+       "name": "PAOK B",
+       "city": "Kalamaria",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Kalamaria Stadium",
+       "capacity": 6500,
+       "bTeam": true
+      },
+      {
+       "name": "PAS Pyrgos",
+       "city": "Pyrgos",
+       "colors": null,
+       "stadium": "Pyrgos Municipal Stadium",
+       "capacity": 6750,
+       "bTeam": false
+      },
+      {
+       "name": "Zakynthos",
+       "city": "Zakynthos",
+       "colors": null,
+       "stadium": "Zakynthos Municipal Stadium",
+       "capacity": 5000,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 16,
+   "rounds": 30,
+   "promotion": "Top 2 promoted (B teams not eligible)",
+   "relegation": "Bottom 4 relegated to Gamma Ethniki",
+   "playoffs": "None in 2026/27 (single group of 16)",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 3,
+   "name": "Gamma Ethniki",
+   "groups": null,
+   "teamsPerGroup": null
+  },
+  {
+   "level": 4,
+   "name": "Regional FA (EPS) leagues",
+   "groups": null,
+   "teamsPerGroup": null
+  }
+ ],
+ "cups": [
+  {
+   "name": "Greek Football Cup",
+   "format": "Knockout with league-phase rounds in recent seasons; final in May",
+   "entrants": "Super League, Super League 2 and Gamma Ethniki clubs"
+  }
+ ],
+ "youth": "Super League K19 and K17 (academy leagues). B teams of Olympiacos, PAOK and Asteras Tripolis play in Super League 2.",
+ "notes": "Super League has 14 clubs; total rounds after play-offs vary (26 + 6 for top 4, 26 + 6 for 5-8, 26 + 10 for 9-14). Winter break short (around New Year). Transfer window dates and European allocations not verified."
+}

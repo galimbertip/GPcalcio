@@ -1,0 +1,238 @@
+{
+ "code": "SWE",
+ "country": "Svezia",
+ "season": "2026",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026_Allsvenskan"
+ ],
+ "transferWindows": {
+  "summer": null,
+  "winter": null
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "Allsvenskan",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "AIK",
+       "city": "Solna",
+       "colors": [
+        "black",
+        "yellow"
+       ],
+       "stadium": "Strawberry Arena (Nationalarenan)",
+       "capacity": 50000,
+       "bTeam": false
+      },
+      {
+       "name": "BK Häcken",
+       "city": "Gothenburg",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Nordic Wellness Arena (Bravida Arena)",
+       "capacity": 6316,
+       "bTeam": false
+      },
+      {
+       "name": "Degerfors IF",
+       "city": "Degerfors",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Stora Valla",
+       "capacity": 5880,
+       "bTeam": false
+      },
+      {
+       "name": "Djurgårdens IF",
+       "city": "Stockholm",
+       "colors": [
+        "sky blue",
+        "navy"
+       ],
+       "stadium": "3Arena",
+       "capacity": 30000,
+       "bTeam": false
+      },
+      {
+       "name": "GAIS",
+       "city": "Gothenburg",
+       "colors": [
+        "green",
+        "black"
+       ],
+       "stadium": "Gamla Ullevi",
+       "capacity": 18454,
+       "bTeam": false
+      },
+      {
+       "name": "Halmstads BK",
+       "city": "Halmstad",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Örjans Vall",
+       "capacity": 10873,
+       "bTeam": false
+      },
+      {
+       "name": "Hammarby IF",
+       "city": "Stockholm",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "3Arena",
+       "capacity": 30000,
+       "bTeam": false
+      },
+      {
+       "name": "IF Brommapojkarna",
+       "city": "Stockholm",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Grimsta IP",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "IF Elfsborg",
+       "city": "Borås",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Borås Arena",
+       "capacity": 16200,
+       "bTeam": false
+      },
+      {
+       "name": "IFK Göteborg",
+       "city": "Gothenburg",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Gamla Ullevi",
+       "capacity": 18454,
+       "bTeam": false
+      },
+      {
+       "name": "IK Sirius",
+       "city": "Uppsala",
+       "colors": [
+        "blue",
+        "black"
+       ],
+       "stadium": "Studenternas IP",
+       "capacity": 10522,
+       "bTeam": false
+      },
+      {
+       "name": "Kalmar FF",
+       "city": "Kalmar",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Guldfågeln Arena",
+       "capacity": 12150,
+       "bTeam": false
+      },
+      {
+       "name": "Malmö FF",
+       "city": "Malmö",
+       "colors": [
+        "sky blue",
+        "white"
+       ],
+       "stadium": "Eleda Stadion",
+       "capacity": 22500,
+       "bTeam": false
+      },
+      {
+       "name": "Mjällby AIF",
+       "city": "Hällevik",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Strandvallen",
+       "capacity": 7500,
+       "bTeam": false
+      },
+      {
+       "name": "Örgryte IS",
+       "city": "Gothenburg",
+       "colors": [
+        "red",
+        "blue"
+       ],
+       "stadium": "Gamla Ullevi",
+       "capacity": 18454,
+       "bTeam": false
+      },
+      {
+       "name": "Västerås SK",
+       "city": "Västerås",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Hitachi Energy Arena",
+       "capacity": 8900,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 16,
+   "rounds": 30,
+   "promotion": null,
+   "relegation": "15th-16th relegated to Superettan; 14th plays two-leg play-off vs Superettan 3rd",
+   "playoffs": "14th vs Superettan 3rd, two legs",
+   "europe": "1st UCL 2nd qualifying round, 2nd-3rd UECL 2nd qualifying round, Svenska Cupen winner UEL 1st qualifying round",
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 2,
+   "name": "Superettan",
+   "groups": 1,
+   "teamsPerGroup": 16
+  },
+  {
+   "level": 3,
+   "name": "Ettan (North/South)",
+   "groups": 2,
+   "teamsPerGroup": 16
+  },
+  {
+   "level": 4,
+   "name": "Division 2",
+   "groups": 6,
+   "teamsPerGroup": 14
+  }
+ ],
+ "cups": [
+  {
+   "name": "Svenska Cupen",
+   "format": "Early knockout rounds in summer/autumn, group stage (8 groups of 4) in Feb-Mar, then knockout; final in spring",
+   "entrants": "Allsvenskan, Superettan and qualified lower clubs"
+  }
+ ],
+ "youth": "U21 Allsvenskan / U19 Allsvenskan and P17 national leagues.",
+ "notes": "Calendar-year season (April to November), long winter break Dec-March. Data for the 2026 season."
+}

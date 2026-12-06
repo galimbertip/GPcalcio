@@ -1,0 +1,721 @@
+{
+ "code": "GER",
+ "country": "Germania",
+ "season": "2026/27",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026–27_Bundesliga",
+  "https://en.wikipedia.org/wiki/2026–27_2._Bundesliga",
+  "https://en.wikipedia.org/wiki/2026–27_3._Liga",
+  "https://en.wikipedia.org/wiki/Regionalliga_Nord",
+  "https://www.footballtransfers.com/en/transfer-news/uk-premier-league/2026/05/summer-transfer-window-2026-date-times-open-close-premier-league-la-liga-serie-a-bundesliga-ligue-1-saudi-arabia"
+ ],
+ "transferWindows": {
+  "summer": "2026-07-01..2026-09-01",
+  "winter": "2027-01-01..2027-02-01"
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "Bundesliga",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "FC Augsburg",
+       "city": "Augsburg",
+       "colors": [
+        "red",
+        "green",
+        "white"
+       ],
+       "stadium": "WWK Arena",
+       "capacity": 30660,
+       "bTeam": false
+      },
+      {
+       "name": "1. FC Union Berlin",
+       "city": "Berlin",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Stadion An der Alten Försterei",
+       "capacity": 22012,
+       "bTeam": false
+      },
+      {
+       "name": "Werder Bremen",
+       "city": "Bremen",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Weserstadion",
+       "capacity": 42100,
+       "bTeam": false
+      },
+      {
+       "name": "Borussia Dortmund",
+       "city": "Dortmund",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Signal Iduna Park",
+       "capacity": 81365,
+       "bTeam": false
+      },
+      {
+       "name": "SV Elversberg",
+       "city": "Spiesen-Elversberg",
+       "colors": [
+        "white",
+        "black"
+       ],
+       "stadium": "Waldstadion an der Kaiserlinde",
+       "capacity": 10000,
+       "bTeam": false
+      },
+      {
+       "name": "Eintracht Frankfurt",
+       "city": "Frankfurt",
+       "colors": [
+        "black",
+        "red",
+        "white"
+       ],
+       "stadium": "Deutsche Bank Park",
+       "capacity": 59500,
+       "bTeam": false
+      },
+      {
+       "name": "SC Freiburg",
+       "city": "Freiburg im Breisgau",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Europa-Park Stadion",
+       "capacity": 34700,
+       "bTeam": false
+      },
+      {
+       "name": "Hamburger SV",
+       "city": "Hamburg",
+       "colors": [
+        "white",
+        "blue",
+        "red"
+       ],
+       "stadium": "Volksparkstadion",
+       "capacity": 57000,
+       "bTeam": false
+      },
+      {
+       "name": "TSG Hoffenheim",
+       "city": "Sinsheim",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "PreZero Arena",
+       "capacity": 30150,
+       "bTeam": false
+      },
+      {
+       "name": "1. FC Köln",
+       "city": "Cologne",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "RheinEnergieStadion",
+       "capacity": 49698,
+       "bTeam": false
+      },
+      {
+       "name": "RB Leipzig",
+       "city": "Leipzig",
+       "colors": [
+        "white",
+        "red"
+       ],
+       "stadium": "Red Bull Arena",
+       "capacity": 47800,
+       "bTeam": false
+      },
+      {
+       "name": "Bayer Leverkusen",
+       "city": "Leverkusen",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "BayArena",
+       "capacity": 30210,
+       "bTeam": false
+      },
+      {
+       "name": "1. FSV Mainz 05",
+       "city": "Mainz",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "MEWA Arena",
+       "capacity": 33305,
+       "bTeam": false
+      },
+      {
+       "name": "Borussia Mönchengladbach",
+       "city": "Mönchengladbach",
+       "colors": [
+        "white",
+        "black",
+        "green"
+       ],
+       "stadium": "Borussia-Park",
+       "capacity": 54057,
+       "bTeam": false
+      },
+      {
+       "name": "Bayern Munich",
+       "city": "Munich",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Allianz Arena",
+       "capacity": 75000,
+       "bTeam": false
+      },
+      {
+       "name": "SC Paderborn 07",
+       "city": "Paderborn",
+       "colors": [
+        "blue",
+        "black"
+       ],
+       "stadium": "Home Deluxe Arena",
+       "capacity": 15000,
+       "bTeam": false
+      },
+      {
+       "name": "Schalke 04",
+       "city": "Gelsenkirchen",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Veltins-Arena",
+       "capacity": 62271,
+       "bTeam": false
+      },
+      {
+       "name": "VfB Stuttgart",
+       "city": "Stuttgart",
+       "colors": [
+        "white",
+        "red"
+       ],
+       "stadium": "MHPArena",
+       "capacity": 60058,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 18,
+   "rounds": 34,
+   "promotion": null,
+   "relegation": "17th-18th relegated directly; 16th plays two-leg relegation play-off vs 3rd of 2. Bundesliga",
+   "playoffs": "16th vs 2. Bundesliga 3rd, two legs (Relegation)",
+   "europe": "1-4 UCL (5th too with European Performance Spot), 5 UEL, DFB-Pokal winner UEL, 6 UECL play-off",
+   "foreignerRules": "No limit on EU/non-EU players in the squad; Local-player rule: at least 12 German nationals under contract and 8 home-grown players (4 trained at the club) in the 25-man UEFA-style squad. Non-EU players need a work permit.",
+   "bTeamsAllowed": false
+  },
+  {
+   "level": 2,
+   "name": "2. Bundesliga",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "Hertha BSC",
+       "city": "Berlin",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Olympiastadion",
+       "capacity": 74649,
+       "bTeam": false
+      },
+      {
+       "name": "Arminia Bielefeld",
+       "city": "Bielefeld",
+       "colors": [
+        "black",
+        "white",
+        "blue"
+       ],
+       "stadium": "Schüco-Arena",
+       "capacity": 27332,
+       "bTeam": false
+      },
+      {
+       "name": "VfL Bochum",
+       "city": "Bochum",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Vonovia Ruhrstadion",
+       "capacity": 26000,
+       "bTeam": false
+      },
+      {
+       "name": "Eintracht Braunschweig",
+       "city": "Braunschweig",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": "Eintracht-Stadion",
+       "capacity": 23325,
+       "bTeam": false
+      },
+      {
+       "name": "Energie Cottbus",
+       "city": "Cottbus",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "LEAG Energie Stadion",
+       "capacity": 22528,
+       "bTeam": false
+      },
+      {
+       "name": "SV Darmstadt 98",
+       "city": "Darmstadt",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Merck-Stadion am Böllenfalltor",
+       "capacity": 17650,
+       "bTeam": false
+      },
+      {
+       "name": "Dynamo Dresden",
+       "city": "Dresden",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Rudolf-Harbig-Stadion",
+       "capacity": 32249,
+       "bTeam": false
+      },
+      {
+       "name": "SpVgg Greuther Fürth",
+       "city": "Fürth",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Sportpark Ronhof Thomas Sommer",
+       "capacity": 16626,
+       "bTeam": false
+      },
+      {
+       "name": "Hannover 96",
+       "city": "Hanover",
+       "colors": [
+        "red",
+        "black",
+        "green"
+       ],
+       "stadium": "Heinz von Heiden Arena",
+       "capacity": 49000,
+       "bTeam": false
+      },
+      {
+       "name": "1. FC Heidenheim",
+       "city": "Heidenheim",
+       "colors": [
+        "red",
+        "blue"
+       ],
+       "stadium": "Voith-Arena",
+       "capacity": 15000,
+       "bTeam": false
+      },
+      {
+       "name": "1. FC Kaiserslautern",
+       "city": "Kaiserslautern",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Fritz-Walter-Stadion",
+       "capacity": 49327,
+       "bTeam": false
+      },
+      {
+       "name": "Karlsruher SC",
+       "city": "Karlsruhe",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "BBBank Wildpark",
+       "capacity": 34302,
+       "bTeam": false
+      },
+      {
+       "name": "Holstein Kiel",
+       "city": "Kiel",
+       "colors": [
+        "blue",
+        "white",
+        "red"
+       ],
+       "stadium": "Holstein-Stadion",
+       "capacity": 15034,
+       "bTeam": false
+      },
+      {
+       "name": "1. FC Magdeburg",
+       "city": "Magdeburg",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Avnet Arena",
+       "capacity": 30098,
+       "bTeam": false
+      },
+      {
+       "name": "1. FC Nürnberg",
+       "city": "Nuremberg",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Max-Morlock-Stadion",
+       "capacity": 49923,
+       "bTeam": false
+      },
+      {
+       "name": "VfL Osnabrück",
+       "city": "Osnabrück",
+       "colors": [
+        "purple",
+        "white"
+       ],
+       "stadium": "Stadion an der Bremer Brücke",
+       "capacity": 15741,
+       "bTeam": false
+      },
+      {
+       "name": "FC St. Pauli",
+       "city": "Hamburg",
+       "colors": [
+        "brown",
+        "white"
+       ],
+       "stadium": "Millerntor-Stadion",
+       "capacity": 29546,
+       "bTeam": false
+      },
+      {
+       "name": "VfL Wolfsburg",
+       "city": "Wolfsburg",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Volkswagen Arena",
+       "capacity": 30000,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 18,
+   "rounds": 34,
+   "promotion": "Top 2 promoted directly; 3rd plays Bundesliga 16th",
+   "relegation": "17th-18th relegated directly; 16th plays two-leg play-off vs 3rd of 3. Liga",
+   "playoffs": "Two two-leg relegation play-offs (vs Bundesliga 16th and vs 3. Liga 3rd)",
+   "europe": null,
+   "foreignerRules": "No limit on EU/non-EU players in the squad; Local-player rule: at least 12 German nationals under contract and 8 home-grown players (4 trained at the club) in the 25-man UEFA-style squad. Non-EU players need a work permit.",
+   "bTeamsAllowed": false
+  },
+  {
+   "level": 3,
+   "name": "3. Liga",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "Alemannia Aachen",
+       "city": "Aachen",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Tivoli",
+       "capacity": 32960,
+       "bTeam": false
+      },
+      {
+       "name": "MSV Duisburg",
+       "city": "Duisburg",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Schauinsland-Reisen-Arena",
+       "capacity": 31514,
+       "bTeam": false
+      },
+      {
+       "name": "Fortuna Düsseldorf",
+       "city": "Düsseldorf",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Merkur Spiel-Arena",
+       "capacity": 54600,
+       "bTeam": false
+      },
+      {
+       "name": "Rot-Weiss Essen",
+       "city": "Essen",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Stadion an der Hafenstraße",
+       "capacity": 19962,
+       "bTeam": false
+      },
+      {
+       "name": "SG Sonnenhof Großaspach",
+       "city": "Aspach",
+       "colors": null,
+       "stadium": "WIRmachenDRUCK Arena",
+       "capacity": 10001,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Havelse",
+       "city": "Garbsen",
+       "colors": null,
+       "stadium": "Eilenriedestadion",
+       "capacity": 5001,
+       "bTeam": false
+      },
+      {
+       "name": "TSG Hoffenheim II",
+       "city": "Sinsheim",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Dietmar-Hopp-Stadion",
+       "capacity": 6350,
+       "bTeam": true
+      },
+      {
+       "name": "FC Ingolstadt 04",
+       "city": "Ingolstadt",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Audi Sportpark",
+       "capacity": 15200,
+       "bTeam": false
+      },
+      {
+       "name": "SC Fortuna Köln",
+       "city": "Cologne",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Südstadion",
+       "capacity": 11748,
+       "bTeam": false
+      },
+      {
+       "name": "Viktoria Köln",
+       "city": "Cologne",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Sportpark Höhenberg",
+       "capacity": 8343,
+       "bTeam": false
+      },
+      {
+       "name": "SV Waldhof Mannheim",
+       "city": "Mannheim",
+       "colors": [
+        "blue",
+        "black"
+       ],
+       "stadium": "Carl-Benz-Stadion",
+       "capacity": 24302,
+       "bTeam": false
+      },
+      {
+       "name": "SV Meppen",
+       "city": "Meppen",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Hänsch-Arena",
+       "capacity": 13241,
+       "bTeam": false
+      },
+      {
+       "name": "Preußen Münster",
+       "city": "Münster",
+       "colors": [
+        "green",
+        "white",
+        "black"
+       ],
+       "stadium": "LVM-Preußenstadion",
+       "capacity": 14300,
+       "bTeam": false
+      },
+      {
+       "name": "Jahn Regensburg",
+       "city": "Regensburg",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Jahnstadion Regensburg",
+       "capacity": 15210,
+       "bTeam": false
+      },
+      {
+       "name": "Hansa Rostock",
+       "city": "Rostock",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Ostseestadion",
+       "capacity": 29000,
+       "bTeam": false
+      },
+      {
+       "name": "1. FC Saarbrücken",
+       "city": "Saarbrücken",
+       "colors": [
+        "blue",
+        "black"
+       ],
+       "stadium": "Ludwigsparkstadion",
+       "capacity": 16003,
+       "bTeam": false
+      },
+      {
+       "name": "VfB Stuttgart II",
+       "city": "Aspach",
+       "colors": [
+        "white",
+        "red"
+       ],
+       "stadium": "WIRmachenDRUCK Arena",
+       "capacity": 10001,
+       "bTeam": true
+      },
+      {
+       "name": "SC Verl",
+       "city": "Verl",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Sportclub Arena",
+       "capacity": 5207,
+       "bTeam": false
+      },
+      {
+       "name": "SV Wehen Wiesbaden",
+       "city": "Wiesbaden",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "BRITA-Arena",
+       "capacity": 15295,
+       "bTeam": false
+      },
+      {
+       "name": "Würzburger Kickers",
+       "city": "Würzburg",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Akon Arena",
+       "capacity": 13090,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 20,
+   "rounds": 38,
+   "promotion": "Top 2 promoted directly; 3rd plays 2. Bundesliga 16th (two legs)",
+   "relegation": "17th-20th relegated to Regionalliga",
+   "playoffs": "3rd vs 2. Bundesliga 16th, two legs. Reserve teams may play here but cannot be promoted to 2. Bundesliga.",
+   "europe": null,
+   "foreignerRules": "No limit on EU/non-EU players in the squad; Local-player rule: at least 12 German nationals under contract and 8 home-grown players (4 trained at the club) in the 25-man UEFA-style squad. Non-EU players need a work permit.",
+   "bTeamsAllowed": true
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 4,
+   "name": "Regionalliga (Nord, Nordost, West, Südwest, Bayern)",
+   "groups": 5,
+   "teamsPerGroup": 18
+  },
+  {
+   "level": 5,
+   "name": "Oberliga (14 regional divisions)",
+   "groups": 14,
+   "teamsPerGroup": 18
+  }
+ ],
+ "cups": [
+  {
+   "name": "DFB-Pokal",
+   "format": "64-team single-leg knockout, amateur/lower club hosts in round 1; final in Berlin Olympiastadion (May)",
+   "entrants": "36 Bundesliga + 2. Bundesliga clubs, top 4 of 3. Liga, 21 regional cup winners + 3 extra regional berths (reserve teams excluded)"
+  },
+  {
+   "name": "DFL-Supercup",
+   "format": "Single match in August",
+   "entrants": "Bundesliga champion vs DFB-Pokal winner"
+  }
+ ],
+ "youth": "U19 DFB-Nachwuchsliga (U19, preliminary groups then league A/B phase, since 2024/25), U17 DFB-Nachwuchsliga, DFB-Pokal der Junioren. Reserve (II/U23) teams play in 3. Liga, Regionalliga and Oberliga.",
+ "notes": "Winter break of roughly 3 weeks (late Dec - mid Jan). 50+1 rule on club ownership. Regionalliga promotion: West and Südwest champions promoted directly; a third direct place rotates among Nord, Nordost and Bayern; the other two champions play a two-leg play-off for the 4th place. Regionalliga club lists for 2026/27 not retrieved (structure only). Reserve teams cannot reach the 2. Bundesliga. Winter window dates indicative."
+}

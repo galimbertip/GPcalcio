@@ -1,0 +1,194 @@
+{
+ "code": "DEN",
+ "country": "Danimarca",
+ "season": "2026/27",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026–27_Danish_Superliga"
+ ],
+ "transferWindows": {
+  "summer": null,
+  "winter": null
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "Danish Superliga",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "AGF",
+       "city": "Aarhus",
+       "colors": [
+        "white",
+        "blue"
+       ],
+       "stadium": "Ceres Park Vejlby",
+       "capacity": 12000,
+       "bTeam": false
+      },
+      {
+       "name": "Brøndby IF",
+       "city": "Brøndby",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": "Brøndby Stadium",
+       "capacity": 28000,
+       "bTeam": false
+      },
+      {
+       "name": "FC Copenhagen",
+       "city": "Copenhagen",
+       "colors": [
+        "white",
+        "blue"
+       ],
+       "stadium": "Parken",
+       "capacity": 38009,
+       "bTeam": false
+      },
+      {
+       "name": "AC Horsens",
+       "city": "Horsens",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "CASA Arena Horsens",
+       "capacity": 10400,
+       "bTeam": false
+      },
+      {
+       "name": "Lyngby BK",
+       "city": "Kongens Lyngby",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Lyngby Stadium",
+       "capacity": 10100,
+       "bTeam": false
+      },
+      {
+       "name": "FC Midtjylland",
+       "city": "Herning",
+       "colors": [
+        "black",
+        "red"
+       ],
+       "stadium": "MCH Arena",
+       "capacity": 11809,
+       "bTeam": false
+      },
+      {
+       "name": "FC Nordsjælland",
+       "city": "Farum",
+       "colors": [
+        "red",
+        "yellow"
+       ],
+       "stadium": "Right to Dream Park",
+       "capacity": 9900,
+       "bTeam": false
+      },
+      {
+       "name": "OB",
+       "city": "Odense",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Nature Energy Park",
+       "capacity": 15633,
+       "bTeam": false
+      },
+      {
+       "name": "Randers FC",
+       "city": "Randers",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Cepheus Park Randers",
+       "capacity": 11801,
+       "bTeam": false
+      },
+      {
+       "name": "Silkeborg IF",
+       "city": "Silkeborg",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "JYSK Park",
+       "capacity": 10000,
+       "bTeam": false
+      },
+      {
+       "name": "Sønderjyske",
+       "city": "Haderslev",
+       "colors": [
+        "sky blue",
+        "white"
+       ],
+       "stadium": "Sydbank Park",
+       "capacity": 10100,
+       "bTeam": false
+      },
+      {
+       "name": "Viborg FF",
+       "city": "Viborg",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Energi Viborg Arena",
+       "capacity": 10000,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 12,
+   "rounds": 32,
+   "promotion": null,
+   "relegation": "11th-12th (bottom two of the relegation round) relegated to 1st Division",
+   "playoffs": "22 rounds (double round robin), then top 6 Championship round and bottom 6 Relegation round (10 more rounds, points carried over); 4th-placed team plays a European play-off match",
+   "europe": "1st UCL qualifying, 2nd-3rd UECL/UEL qualifying, 4th European play-off; Danish Cup winner UEL qualifying (allocation depends on coefficient)",
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 2,
+   "name": "1st Division (NordicBet Liga)",
+   "groups": 1,
+   "teamsPerGroup": 12
+  },
+  {
+   "level": 3,
+   "name": "2nd Division",
+   "groups": 1,
+   "teamsPerGroup": 12
+  },
+  {
+   "level": 4,
+   "name": "3rd Division",
+   "groups": 1,
+   "teamsPerGroup": 12
+  }
+ ],
+ "cups": [
+  {
+   "name": "Danish Cup (Landspokalturneringen)",
+   "format": "Single-leg knockout, semi-finals two legs; final on Ascension Day",
+   "entrants": "Superliga, 1st/2nd Division and amateur clubs"
+  }
+ ],
+ "youth": "U19 and U17 Ligaen (academy leagues).",
+ "notes": "Autumn-spring season with a long winter break (early December to mid February). Second-tier club list not collected."
+}

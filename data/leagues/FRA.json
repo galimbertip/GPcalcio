@@ -1,0 +1,680 @@
+{
+ "code": "FRA",
+ "country": "Francia",
+ "season": "2026/27",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026–27_Ligue_1",
+  "https://en.wikipedia.org/wiki/2026–27_Ligue_2",
+  "https://en.wikipedia.org/wiki/2026–27_Ligue_3",
+  "https://www.footballtransfers.com/en/transfer-news/uk-premier-league/2026/05/summer-transfer-window-2026-date-times-open-close-premier-league-la-liga-serie-a-bundesliga-ligue-1-saudi-arabia"
+ ],
+ "transferWindows": {
+  "summer": "2026-07-01..2026-09-01",
+  "winter": "2027-01-01..2027-02-01"
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "Ligue 1",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "Angers SCO",
+       "city": "Angers",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Stade Raymond Kopa",
+       "capacity": 19800,
+       "bTeam": false
+      },
+      {
+       "name": "AJ Auxerre",
+       "city": "Auxerre",
+       "colors": [
+        "white",
+        "blue"
+       ],
+       "stadium": "Stade Abbé Deschamps",
+       "capacity": 17897,
+       "bTeam": false
+      },
+      {
+       "name": "Stade Brestois 29",
+       "city": "Brest",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Stade Francis-Le Blé",
+       "capacity": 15220,
+       "bTeam": false
+      },
+      {
+       "name": "Le Havre AC",
+       "city": "Le Havre",
+       "colors": [
+        "sky blue",
+        "navy"
+       ],
+       "stadium": "Stade Océane",
+       "capacity": 25181,
+       "bTeam": false
+      },
+      {
+       "name": "Le Mans FC",
+       "city": "Le Mans",
+       "colors": [
+        "red",
+        "yellow"
+       ],
+       "stadium": "Stade Marie-Marvingt",
+       "capacity": 25064,
+       "bTeam": false
+      },
+      {
+       "name": "RC Lens",
+       "city": "Lens",
+       "colors": [
+        "red",
+        "yellow"
+       ],
+       "stadium": "Stade Bollaert-Delelis",
+       "capacity": 38223,
+       "bTeam": false
+      },
+      {
+       "name": "Lille OSC",
+       "city": "Villeneuve-d'Ascq",
+       "colors": [
+        "red",
+        "navy"
+       ],
+       "stadium": "Stade Pierre-Mauroy",
+       "capacity": 50186,
+       "bTeam": false
+      },
+      {
+       "name": "FC Lorient",
+       "city": "Lorient",
+       "colors": [
+        "orange",
+        "black"
+       ],
+       "stadium": "Stade du Moustoir",
+       "capacity": 18110,
+       "bTeam": false
+      },
+      {
+       "name": "Olympique Lyonnais",
+       "city": "Décines-Charpieu",
+       "colors": [
+        "white",
+        "blue",
+        "red"
+       ],
+       "stadium": "Groupama Stadium",
+       "capacity": 59186,
+       "bTeam": false
+      },
+      {
+       "name": "Olympique de Marseille",
+       "city": "Marseille",
+       "colors": [
+        "white",
+        "sky blue"
+       ],
+       "stadium": "Stade Vélodrome",
+       "capacity": 67394,
+       "bTeam": false
+      },
+      {
+       "name": "AS Monaco",
+       "city": "Monaco",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Stade Louis II",
+       "capacity": 16360,
+       "bTeam": false
+      },
+      {
+       "name": "OGC Nice",
+       "city": "Nice",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Allianz Riviera",
+       "capacity": 36178,
+       "bTeam": false
+      },
+      {
+       "name": "Paris FC",
+       "city": "Paris",
+       "colors": [
+        "navy",
+        "white"
+       ],
+       "stadium": "Stade Jean-Bouin",
+       "capacity": 20000,
+       "bTeam": false
+      },
+      {
+       "name": "Paris Saint-Germain",
+       "city": "Paris",
+       "colors": [
+        "navy",
+        "red",
+        "white"
+       ],
+       "stadium": "Parc des Princes",
+       "capacity": 47926,
+       "bTeam": false
+      },
+      {
+       "name": "Stade Rennais",
+       "city": "Rennes",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Roazhon Park",
+       "capacity": 29778,
+       "bTeam": false
+      },
+      {
+       "name": "RC Strasbourg",
+       "city": "Strasbourg",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Stade de la Meinau",
+       "capacity": 32000,
+       "bTeam": false
+      },
+      {
+       "name": "Toulouse FC",
+       "city": "Toulouse",
+       "colors": [
+        "purple",
+        "white"
+       ],
+       "stadium": "Stadium de Toulouse",
+       "capacity": 33150,
+       "bTeam": false
+      },
+      {
+       "name": "ES Troyes AC",
+       "city": "Troyes",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Stade de l'Aube",
+       "capacity": 21877,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 18,
+   "rounds": 34,
+   "promotion": null,
+   "relegation": "17th-18th relegated directly; 16th plays two-leg barrage vs Ligue 2 play-off winner",
+   "playoffs": "16th vs winner of Ligue 2 play-offs (two legs)",
+   "europe": "1-3 UCL league phase, 4 UCL 3rd qualifying round, 5 UEL, Coupe de France winner UEL, 6 UECL play-off",
+   "foreignerRules": "Max 4 non-EU players per squad in Ligue 1/Ligue 2 (players from Cotonou/association countries count as EU). Max 3 non-EU on the match sheet in lower tiers.",
+   "bTeamsAllowed": false
+  },
+  {
+   "level": 2,
+   "name": "Ligue 2",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "FC Annecy",
+       "city": "Annecy",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Parc des Sports",
+       "capacity": 15660,
+       "bTeam": false
+      },
+      {
+       "name": "US Boulogne",
+       "city": "Boulogne-sur-Mer",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Stade de la Libération",
+       "capacity": 9534,
+       "bTeam": false
+      },
+      {
+       "name": "Clermont Foot",
+       "city": "Clermont-Ferrand",
+       "colors": [
+        "red",
+        "blue"
+       ],
+       "stadium": "Stade Gabriel-Montpied",
+       "capacity": 11980,
+       "bTeam": false
+      },
+      {
+       "name": "Dijon FCO",
+       "city": "Dijon",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Stade Gaston Gérard",
+       "capacity": 15995,
+       "bTeam": false
+      },
+      {
+       "name": "USL Dunkerque",
+       "city": "Dunkirk",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Stade Marcel-Tribut",
+       "capacity": 4933,
+       "bTeam": false
+      },
+      {
+       "name": "Grenoble Foot 38",
+       "city": "Grenoble",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Stade des Alpes",
+       "capacity": 20068,
+       "bTeam": false
+      },
+      {
+       "name": "En Avant Guingamp",
+       "city": "Guingamp",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Stade de Roudourou",
+       "capacity": 18378,
+       "bTeam": false
+      },
+      {
+       "name": "Stade Lavallois",
+       "city": "Laval",
+       "colors": [
+        "orange",
+        "black"
+       ],
+       "stadium": "Stade Francis Le Basser",
+       "capacity": 18607,
+       "bTeam": false
+      },
+      {
+       "name": "FC Metz",
+       "city": "Longeville-lès-Metz",
+       "colors": [
+        "claret",
+        "white"
+       ],
+       "stadium": "Stade Saint-Symphorien",
+       "capacity": 28786,
+       "bTeam": false
+      },
+      {
+       "name": "Montpellier HSC",
+       "city": "Montpellier",
+       "colors": [
+        "orange",
+        "blue"
+       ],
+       "stadium": "Stade de la Mosson",
+       "capacity": 32900,
+       "bTeam": false
+      },
+      {
+       "name": "AS Nancy Lorraine",
+       "city": "Tomblaine",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Stade Marcel Picot",
+       "capacity": 20087,
+       "bTeam": false
+      },
+      {
+       "name": "FC Nantes",
+       "city": "Nantes",
+       "colors": [
+        "yellow",
+        "green"
+       ],
+       "stadium": "Stade de la Beaujoire",
+       "capacity": 35322,
+       "bTeam": false
+      },
+      {
+       "name": "Pau FC",
+       "city": "Pau",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": "Nouste Camp",
+       "capacity": 4031,
+       "bTeam": false
+      },
+      {
+       "name": "Red Star FC",
+       "city": "Saint-Ouen-sur-Seine",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Stade Bauer",
+       "capacity": 10000,
+       "bTeam": false
+      },
+      {
+       "name": "Stade de Reims",
+       "city": "Reims",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Stade Auguste-Delaune",
+       "capacity": 21029,
+       "bTeam": false
+      },
+      {
+       "name": "Rodez AF",
+       "city": "Rodez",
+       "colors": [
+        "red",
+        "yellow"
+       ],
+       "stadium": "Stade Paul-Lignon",
+       "capacity": 5955,
+       "bTeam": false
+      },
+      {
+       "name": "AS Saint-Étienne",
+       "city": "Saint-Étienne",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Stade Geoffroy-Guichard",
+       "capacity": 41965,
+       "bTeam": false
+      },
+      {
+       "name": "FC Sochaux-Montbéliard",
+       "city": "Montbéliard",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": "Stade Auguste-Bonal",
+       "capacity": 20005,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 18,
+   "rounds": 34,
+   "promotion": "Top 2 promoted directly",
+   "relegation": "17th-18th relegated to Ligue 3; 16th plays barrage vs Ligue 3 play-off winner",
+   "playoffs": "Play-offs: 4th v 5th (quarter), winner at 3rd (semi), winner plays Ligue 1 16th over two legs",
+   "europe": null,
+   "foreignerRules": "Max 4 non-EU players per squad in Ligue 1/Ligue 2 (players from Cotonou/association countries count as EU). Max 3 non-EU on the match sheet in lower tiers.",
+   "bTeamsAllowed": false
+  },
+  {
+   "level": 3,
+   "name": "Ligue 3 (ex-Championnat National)",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "Amiens SC",
+       "city": "Amiens",
+       "colors": [
+        "white",
+        "black"
+       ],
+       "stadium": "Stade de la Licorne",
+       "capacity": 12097,
+       "bTeam": false
+      },
+      {
+       "name": "Aubagne Air Bel",
+       "city": "Aubagne",
+       "colors": null,
+       "stadium": "Stade de Lattre-de-Tassigny",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "SC Bastia",
+       "city": "Bastia",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Stade Armand-Cesari",
+       "capacity": 16048,
+       "bTeam": false
+      },
+      {
+       "name": "Bourg-Péronnas",
+       "city": "Bourg-en-Bresse",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Stade Marcel-Verchère",
+       "capacity": 11400,
+       "bTeam": false
+      },
+      {
+       "name": "Stade Malherbe Caen",
+       "city": "Caen",
+       "colors": [
+        "blue",
+        "red"
+       ],
+       "stadium": "Stade Michel d'Ornano",
+       "capacity": 21215,
+       "bTeam": false
+      },
+      {
+       "name": "AS Cannes",
+       "city": "Cannes",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Stade Pierre de Coubertin",
+       "capacity": 9819,
+       "bTeam": false
+      },
+      {
+       "name": "US Concarneau",
+       "city": "Concarneau",
+       "colors": [
+        "red",
+        "blue"
+       ],
+       "stadium": "Stade Guy-Piriou",
+       "capacity": 5800,
+       "bTeam": false
+      },
+      {
+       "name": "FC Fleury 91",
+       "city": "Fleury-Mérogis",
+       "colors": null,
+       "stadium": "Stade Auguste Gentelet",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "La Roche VF",
+       "city": "La Roche-sur-Yon",
+       "colors": null,
+       "stadium": "Stade Henri Desgranges",
+       "capacity": 10000,
+       "bTeam": false
+      },
+      {
+       "name": "Le Puy Foot 43",
+       "city": "Le Puy-en-Velay",
+       "colors": null,
+       "stadium": "Stade Charles Massot",
+       "capacity": 4800,
+       "bTeam": false
+      },
+      {
+       "name": "US Orléans",
+       "city": "Orléans",
+       "colors": [
+        "yellow",
+        "red"
+       ],
+       "stadium": "Stade de la Source",
+       "capacity": 7000,
+       "bTeam": false
+      },
+      {
+       "name": "Paris 13 Atletico",
+       "city": "Paris",
+       "colors": null,
+       "stadium": "Stade Sébastien Charléty",
+       "capacity": 20000,
+       "bTeam": false
+      },
+      {
+       "name": "US Quevilly-Rouen",
+       "city": "Le Petit-Quevilly",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Stade Robert Diochon",
+       "capacity": 8372,
+       "bTeam": false
+      },
+      {
+       "name": "FC Rouen",
+       "city": "Rouen",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Stade Robert Diochon",
+       "capacity": 8372,
+       "bTeam": false
+      },
+      {
+       "name": "Thionville Lusitanos",
+       "city": "Thionville",
+       "colors": null,
+       "stadium": "Stade de la Plaine",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "Valenciennes FC",
+       "city": "Valenciennes",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Stade du Hainaut",
+       "capacity": 25172,
+       "bTeam": false
+      },
+      {
+       "name": "FC Versailles 78",
+       "city": "Versailles",
+       "colors": null,
+       "stadium": "Stade de Montbauron",
+       "capacity": 7545,
+       "bTeam": false
+      },
+      {
+       "name": "FC Villefranche Beaujolais",
+       "city": "Villefranche-sur-Saône",
+       "colors": null,
+       "stadium": "Stade Armand Chouffet",
+       "capacity": 3500,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 18,
+   "rounds": 34,
+   "promotion": "Top 2 promoted to Ligue 2",
+   "relegation": "Bottom 3 relegated to National 2",
+   "playoffs": "3rd-6th play-offs; winner plays Ligue 2 16th over two legs",
+   "europe": null,
+   "foreignerRules": "Max 4 non-EU players per squad in Ligue 1/Ligue 2 (players from Cotonou/association countries count as EU). Max 3 non-EU on the match sheet in lower tiers.",
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 4,
+   "name": "National 2",
+   "groups": 3,
+   "teamsPerGroup": 16
+  },
+  {
+   "level": 5,
+   "name": "National 3",
+   "groups": 8,
+   "teamsPerGroup": 14
+  },
+  {
+   "level": 6,
+   "name": "Régional 1 (by regional league)",
+   "groups": null,
+   "teamsPerGroup": null
+  }
+ ],
+ "cups": [
+  {
+   "name": "Coupe de France",
+   "format": "Open single-leg knockout from regional rounds (Aug); Ligue 1 clubs enter round of 64 (Dec/Jan); lower-tier side hosts; no extra time (straight to penalties) until final; final at Stade de France (May)",
+   "entrants": "All FFF clubs (~7,000 amateur + professional)"
+  },
+  {
+   "name": "Trophée des Champions",
+   "format": "Single match (often abroad)",
+   "entrants": "Ligue 1 champion vs Coupe de France winner"
+  }
+ ],
+ "youth": "Championnat National U19 and U17 (regional groups + final phase), Coupe Gambardella (U18/U19 cup). Reserve teams of pro clubs play in National 2 / National 3.",
+ "notes": "From 2026/27 the third tier was rebranded Ligue 3 (former Championnat National, 18 clubs). Winter break around Christmas (approx. 2-3 weeks). Ligue 1 has 18 clubs since 2023/24. Monaco (Monégasque club) plays in the French league. Reserve (B) teams play from National 2 down and cannot be promoted to Ligue 3. National 2/3 structure based on 2025/26 format (may have changed with the 2026 reform). Winter window dates indicative."
+}

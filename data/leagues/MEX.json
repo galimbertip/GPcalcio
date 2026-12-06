@@ -1,0 +1,260 @@
+{
+ "code": "MEX",
+ "country": "Messico",
+ "season": "2026/27",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026–27_Liga_MX_season"
+ ],
+ "transferWindows": {
+  "summer": null,
+  "winter": null
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "Liga MX",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "Club América",
+       "city": "Mexico City",
+       "colors": [
+        "yellow",
+        "navy"
+       ],
+       "stadium": "Estadio Azteca (Banorte)",
+       "capacity": 87523,
+       "bTeam": false
+      },
+      {
+       "name": "Atlante",
+       "city": "Mexico City",
+       "colors": [
+        "blue",
+        "red"
+       ],
+       "stadium": "Estadio Azteca",
+       "capacity": 87523,
+       "bTeam": false
+      },
+      {
+       "name": "Atlas",
+       "city": "Guadalajara",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Estadio Jalisco",
+       "capacity": 55020,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético San Luis",
+       "city": "San Luis Potosí",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Estadio Libertad Financiera (Alfonso Lastras)",
+       "capacity": 27029,
+       "bTeam": false
+      },
+      {
+       "name": "Cruz Azul",
+       "city": "Mexico City",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Estadio Azteca",
+       "capacity": 87523,
+       "bTeam": false
+      },
+      {
+       "name": "Guadalajara (Chivas)",
+       "city": "Zapopan",
+       "colors": [
+        "red",
+        "white",
+        "blue"
+       ],
+       "stadium": "Estadio Akron",
+       "capacity": 46232,
+       "bTeam": false
+      },
+      {
+       "name": "FC Juárez",
+       "city": "Ciudad Juárez",
+       "colors": [
+        "green",
+        "black"
+       ],
+       "stadium": "Olímpico Benito Juárez",
+       "capacity": 19703,
+       "bTeam": false
+      },
+      {
+       "name": "Club León",
+       "city": "León",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Estadio León",
+       "capacity": 31297,
+       "bTeam": false
+      },
+      {
+       "name": "Monterrey",
+       "city": "Guadalupe",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Estadio BBVA",
+       "capacity": 53500,
+       "bTeam": false
+      },
+      {
+       "name": "Necaxa",
+       "city": "Aguascalientes",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Estadio Victoria",
+       "capacity": 23851,
+       "bTeam": false
+      },
+      {
+       "name": "Pachuca",
+       "city": "Pachuca",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Estadio Hidalgo",
+       "capacity": 25922,
+       "bTeam": false
+      },
+      {
+       "name": "Puebla",
+       "city": "Puebla",
+       "colors": [
+        "white",
+        "blue"
+       ],
+       "stadium": "Estadio Cuauhtémoc",
+       "capacity": 51726,
+       "bTeam": false
+      },
+      {
+       "name": "Pumas UNAM",
+       "city": "Mexico City",
+       "colors": [
+        "gold",
+        "navy"
+       ],
+       "stadium": "Estadio Olímpico Universitario",
+       "capacity": 58445,
+       "bTeam": false
+      },
+      {
+       "name": "Querétaro",
+       "city": "Querétaro",
+       "colors": [
+        "blue",
+        "black"
+       ],
+       "stadium": "Estadio Corregidora",
+       "capacity": 34107,
+       "bTeam": false
+      },
+      {
+       "name": "Santos Laguna",
+       "city": "Torreón",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Estadio Corona",
+       "capacity": 29101,
+       "bTeam": false
+      },
+      {
+       "name": "Tigres UANL",
+       "city": "San Nicolás de los Garza",
+       "colors": [
+        "gold",
+        "blue"
+       ],
+       "stadium": "Estadio Universitario",
+       "capacity": 41886,
+       "bTeam": false
+      },
+      {
+       "name": "Club Tijuana",
+       "city": "Tijuana",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Estadio Caliente",
+       "capacity": 31158,
+       "bTeam": false
+      },
+      {
+       "name": "Toluca",
+       "city": "Toluca",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Estadio Nemesio Díez",
+       "capacity": 27273,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 18,
+   "rounds": 17,
+   "promotion": null,
+   "relegation": "Relegation suspended (no promotion/relegation with Liga de Expansión MX; clubs pay a fee instead) — status for 2026/27 not verified on source page",
+   "playoffs": "Two short tournaments per season (Apertura 2026, Clausura 2027): single round robin (17 rounds), top 8 go straight to the Liguilla (two-leg quarter-finals, semi-finals and final); play-in removed",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 2,
+   "name": "Liga de Expansión MX",
+   "groups": 1,
+   "teamsPerGroup": 16
+  },
+  {
+   "level": 3,
+   "name": "Liga Premier (Serie A / Serie B)",
+   "groups": 3,
+   "teamsPerGroup": 15
+  }
+ ],
+ "cups": [
+  {
+   "name": "Leagues Cup",
+   "format": "Summer tournament with MLS clubs",
+   "entrants": "All Liga MX and MLS clubs"
+  },
+  {
+   "name": "Campeón de Campeones",
+   "format": "Single match",
+   "entrants": "Apertura vs Clausura champions"
+  }
+ ],
+ "youth": "Liga MX U23/U21, U19, U17 youth tournaments mirroring the senior format.",
+ "notes": "Two champions per season. Atlante returned to Liga MX for 2026/27 (per source). Minimum minutes for young Mexican players rule varies. Foreign player limits not verified."
+}

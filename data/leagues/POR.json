@@ -1,0 +1,671 @@
+{
+ "code": "POR",
+ "country": "Portogallo",
+ "season": "2026/27",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026–27_Primeira_Liga",
+  "https://en.wikipedia.org/wiki/2026–27_Liga_Portugal_2",
+  "https://en.wikipedia.org/wiki/2026–27_Liga_3_(Portugal)"
+ ],
+ "transferWindows": {
+  "summer": "2026-07-01..2026-09-01",
+  "winter": "2027-01-02..2027-02-02"
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "Liga Portugal (Primeira Liga)",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "Académico de Viseu",
+       "city": "Viseu",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Estádio Municipal do Fontelo",
+       "capacity": 6912,
+       "bTeam": false
+      },
+      {
+       "name": "FC Alverca",
+       "city": "Alverca do Ribatejo",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Complexo Desportivo FC Alverca",
+       "capacity": 6932,
+       "bTeam": false
+      },
+      {
+       "name": "FC Arouca",
+       "city": "Arouca",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": "Estádio Municipal de Arouca",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Benfica",
+       "city": "Lisbon",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Estádio da Luz",
+       "capacity": 68100,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting de Braga",
+       "city": "Braga",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Estádio Municipal de Braga",
+       "capacity": 30286,
+       "bTeam": false
+      },
+      {
+       "name": "Casa Pia",
+       "city": "Lisbon",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Estádio Municipal de Rio Maior",
+       "capacity": 7000,
+       "bTeam": false
+      },
+      {
+       "name": "Estoril Praia",
+       "city": "Estoril",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": "Estádio António Coimbra da Mota",
+       "capacity": 5094,
+       "bTeam": false
+      },
+      {
+       "name": "Estrela da Amadora",
+       "city": "Amadora",
+       "colors": [
+        "red",
+        "green",
+        "white"
+       ],
+       "stadium": "Estádio José Gomes",
+       "capacity": 9288,
+       "bTeam": false
+      },
+      {
+       "name": "Famalicão",
+       "city": "Vila Nova de Famalicão",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Estádio Municipal de Famalicão",
+       "capacity": 5186,
+       "bTeam": false
+      },
+      {
+       "name": "Gil Vicente",
+       "city": "Barcelos",
+       "colors": [
+        "red",
+        "blue"
+       ],
+       "stadium": "Estádio Cidade de Barcelos",
+       "capacity": 12046,
+       "bTeam": false
+      },
+      {
+       "name": "Marítimo",
+       "city": "Funchal",
+       "colors": [
+        "green",
+        "red"
+       ],
+       "stadium": "Estádio do Marítimo",
+       "capacity": 10600,
+       "bTeam": false
+      },
+      {
+       "name": "Moreirense",
+       "city": "Moreira de Cónegos",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Estádio Comendador Joaquim de Almeida Freitas",
+       "capacity": 6150,
+       "bTeam": false
+      },
+      {
+       "name": "Nacional",
+       "city": "Funchal",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Estádio da Madeira",
+       "capacity": 5200,
+       "bTeam": false
+      },
+      {
+       "name": "Porto",
+       "city": "Porto",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Estádio do Dragão",
+       "capacity": 50033,
+       "bTeam": false
+      },
+      {
+       "name": "Rio Ave",
+       "city": "Vila do Conde",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Estádio dos Arcos",
+       "capacity": 5300,
+       "bTeam": false
+      },
+      {
+       "name": "Santa Clara",
+       "city": "Ponta Delgada",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Estádio de São Miguel",
+       "capacity": 12500,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting CP",
+       "city": "Lisbon",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Estádio José Alvalade",
+       "capacity": 52095,
+       "bTeam": false
+      },
+      {
+       "name": "Vitória de Guimarães",
+       "city": "Guimarães",
+       "colors": [
+        "white",
+        "black"
+       ],
+       "stadium": "Estádio D. Afonso Henriques",
+       "capacity": 30029,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 18,
+   "rounds": 34,
+   "promotion": null,
+   "relegation": "17th-18th relegated; 16th plays two-leg play-off vs Liga Portugal 2 3rd",
+   "playoffs": "16th vs LP2 3rd, two legs (late May/early June)",
+   "europe": "1-2 UCL league phase, 3 UCL 3rd qualifying round, 4 UEL 2nd qualifying round, 5 UECL 2nd qualifying round (Taça de Portugal winner takes a UEL spot)",
+   "foreignerRules": "No limit on foreign players; minimum number of home-grown/club-trained players on the match sheet",
+   "bTeamsAllowed": false
+  },
+  {
+   "level": 2,
+   "name": "Liga Portugal 2",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "Académica de Coimbra",
+       "city": "Coimbra",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Estádio Cidade de Coimbra",
+       "capacity": 29622,
+       "bTeam": false
+      },
+      {
+       "name": "AFS (Aves)",
+       "city": "Vila das Aves",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Estádio do Clube Desportivo das Aves",
+       "capacity": 6230,
+       "bTeam": false
+      },
+      {
+       "name": "Amarante",
+       "city": "Amarante",
+       "colors": null,
+       "stadium": "Estádio Municipal de Amarante",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Benfica B",
+       "city": "Seixal",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Benfica Campus",
+       "capacity": 2644,
+       "bTeam": true
+      },
+      {
+       "name": "Chaves",
+       "city": "Chaves",
+       "colors": [
+        "blue",
+        "red"
+       ],
+       "stadium": "Estádio Municipal Eng. Manuel Branco Teixeira",
+       "capacity": 8400,
+       "bTeam": false
+      },
+      {
+       "name": "Farense",
+       "city": "Faro",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Estádio de São Luís",
+       "capacity": 7000,
+       "bTeam": false
+      },
+      {
+       "name": "Feirense",
+       "city": "Santa Maria da Feira",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Estádio Marcolino Castro",
+       "capacity": 5401,
+       "bTeam": false
+      },
+      {
+       "name": "Felgueiras",
+       "city": "Felgueiras",
+       "colors": null,
+       "stadium": "Estádio Dr. Machado de Matos",
+       "capacity": 7540,
+       "bTeam": false
+      },
+      {
+       "name": "Leixões",
+       "city": "Matosinhos",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Estádio do Mar",
+       "capacity": 6000,
+       "bTeam": false
+      },
+      {
+       "name": "Lusitânia Lourosa",
+       "city": "Lourosa",
+       "colors": null,
+       "stadium": "Estádio do Lusitânia de Lourosa FC",
+       "capacity": 4900,
+       "bTeam": false
+      },
+      {
+       "name": "Penafiel",
+       "city": "Penafiel",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Estádio Municipal 25 de Abril",
+       "capacity": 5230,
+       "bTeam": false
+      },
+      {
+       "name": "Portimonense",
+       "city": "Portimão",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Estádio Municipal de Portimão",
+       "capacity": 4961,
+       "bTeam": false
+      },
+      {
+       "name": "Porto B",
+       "city": "Vila Nova de Gaia",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Estádio Luís Filipe Menezes",
+       "capacity": 3800,
+       "bTeam": true
+      },
+      {
+       "name": "Sporting CP B",
+       "city": "Alcochete",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Estádio Aurélio Pereira",
+       "capacity": 1180,
+       "bTeam": true
+      },
+      {
+       "name": "Tondela",
+       "city": "Tondela",
+       "colors": [
+        "yellow",
+        "green"
+       ],
+       "stadium": "Estádio João Cardoso",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Torreense",
+       "city": "Torres Vedras",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Estádio Manuel Marques",
+       "capacity": 2431,
+       "bTeam": false
+      },
+      {
+       "name": "União de Leiria",
+       "city": "Leiria",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Estádio Dr. Magalhães Pessoa",
+       "capacity": 23888,
+       "bTeam": false
+      },
+      {
+       "name": "Vizela",
+       "city": "Vizela",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Estádio do Futebol Clube de Vizela",
+       "capacity": 6000,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 18,
+   "rounds": 34,
+   "promotion": "Top 2 promoted directly; 3rd plays Primeira Liga 16th",
+   "relegation": "17th-18th relegated to Liga 3; 16th plays relegation play-off vs Liga 3",
+   "playoffs": "3rd vs Primeira 16th (two legs). B teams cannot be promoted to Primeira Liga.",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true
+  },
+  {
+   "level": 3,
+   "name": "Liga 3",
+   "groups": [
+    {
+     "name": "Série A",
+     "clubs": [
+      {
+       "name": "Fafe",
+       "city": "Fafe",
+       "colors": null,
+       "stadium": "Estádio Municipal de Fafe",
+       "capacity": 4000,
+       "bTeam": false
+      },
+      {
+       "name": "Leça",
+       "city": "Leça da Palmeira",
+       "colors": null,
+       "stadium": "Estádio do Leça FC",
+       "capacity": 4529,
+       "bTeam": false
+      },
+      {
+       "name": "Marco 09",
+       "city": "Marco de Canaveses",
+       "colors": null,
+       "stadium": "Estádio Municipal do Marco de Canaveses",
+       "capacity": 6000,
+       "bTeam": false
+      },
+      {
+       "name": "Paços de Ferreira",
+       "city": "Paços de Ferreira",
+       "colors": [
+        "yellow",
+        "green"
+       ],
+       "stadium": "Estádio Capital do Móvel",
+       "capacity": 8976,
+       "bTeam": false
+      },
+      {
+       "name": "Paredes",
+       "city": "Paredes",
+       "colors": null,
+       "stadium": "Estádio Municipal das Laranjeiras",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "São João de Ver",
+       "city": "Santa Maria da Feira",
+       "colors": null,
+       "stadium": "Estádio Sporting Clube São João de Ver",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Trofense",
+       "city": "Trofa",
+       "colors": null,
+       "stadium": "Estádio do Clube Desportivo Trofense",
+       "capacity": 5017,
+       "bTeam": false
+      },
+      {
+       "name": "Varzim",
+       "city": "Póvoa de Varzim",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Estádio do Varzim Sport Club",
+       "capacity": 7280,
+       "bTeam": false
+      },
+      {
+       "name": "Vianense",
+       "city": "Viana do Castelo",
+       "colors": null,
+       "stadium": "Estádio Dr. José de Matos",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Vitória SC B",
+       "city": "Guimarães",
+       "colors": [
+        "white",
+        "black"
+       ],
+       "stadium": "Academia Vitória Sport Clube",
+       "capacity": 2500,
+       "bTeam": true
+      }
+     ]
+    },
+    {
+     "name": "Série B",
+     "clubs": [
+      {
+       "name": "Atlético CP",
+       "city": "Lisbon",
+       "colors": null,
+       "stadium": "Estádio da Tapadinha",
+       "capacity": 4000,
+       "bTeam": false
+      },
+      {
+       "name": "Belenenses",
+       "city": "Lisbon",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Estádio do Restelo",
+       "capacity": 19856,
+       "bTeam": false
+      },
+      {
+       "name": "Caldas",
+       "city": "Caldas da Rainha",
+       "colors": null,
+       "stadium": "Campo da Mata",
+       "capacity": 5700,
+       "bTeam": false
+      },
+      {
+       "name": "Louletano",
+       "city": "Loulé",
+       "colors": null,
+       "stadium": "Estádio Algarve",
+       "capacity": 22000,
+       "bTeam": false
+      },
+      {
+       "name": "Lusitano Évora",
+       "city": "Évora",
+       "colors": null,
+       "stadium": "Campo Estrela",
+       "capacity": 4000,
+       "bTeam": false
+      },
+      {
+       "name": "Mafra",
+       "city": "Mafra",
+       "colors": null,
+       "stadium": "Estádio Municipal de Mafra",
+       "capacity": 1249,
+       "bTeam": false
+      },
+      {
+       "name": "Oliveirense",
+       "city": "Oliveira de Azeméis",
+       "colors": null,
+       "stadium": "Estádio Carlos Osório",
+       "capacity": 1625,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting da Covilhã",
+       "city": "Covilhã",
+       "colors": null,
+       "stadium": "Estádio Municipal José dos Santos Pinto",
+       "capacity": 3500,
+       "bTeam": false
+      },
+      {
+       "name": "União de Santarém",
+       "city": "Santarém",
+       "colors": null,
+       "stadium": "Campo Chã das Padeiras",
+       "capacity": 2167,
+       "bTeam": false
+      },
+      {
+       "name": "Vitória Sernache",
+       "city": "Cernache do Bonjardim",
+       "colors": null,
+       "stadium": "Estádio Municipal D. Nuno Álvares Pereira",
+       "capacity": 2500,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 20,
+   "rounds": 18,
+   "promotion": "Top 4 of each series go to a promotion stage (8 teams); top 2 promoted to LP2, 3rd plays LP2 16th",
+   "relegation": "5th-10th of each series play a relegation stage; bottom clubs relegated to Campeonato de Portugal",
+   "playoffs": "Two-phase format: regional series of 10 (18 rounds), then promotion and relegation stages",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 4,
+   "name": "Campeonato de Portugal",
+   "groups": 4,
+   "teamsPerGroup": 14
+  },
+  {
+   "level": 5,
+   "name": "Campeonatos Distritais (district FA leagues)",
+   "groups": null,
+   "teamsPerGroup": null
+  }
+ ],
+ "cups": [
+  {
+   "name": "Taça de Portugal",
+   "format": "Single-leg knockout (semi-finals two legs); final at Estádio Nacional, Oeiras (May)",
+   "entrants": "Primeira Liga, LP2 (non-B), Liga 3, Campeonato de Portugal, district qualifiers"
+  },
+  {
+   "name": "Taça da Liga",
+   "format": "Final-four tournament (Jan) after qualifying rounds",
+   "entrants": "Primeira Liga and Liga Portugal 2 clubs"
+  },
+  {
+   "name": "Supertaça Cândido de Oliveira",
+   "format": "Single match in August",
+   "entrants": "League champion vs cup winner"
+  }
+ ],
+ "youth": "Campeonato Nacional Sub-19 / Sub-17 / Sub-15; UEFA Youth League participation; Liga Revelação (U23) for pro clubs' U23 teams.",
+ "notes": "B teams (Benfica B, Porto B, Sporting B, Vitória B) play in LP2/Liga 3 but cannot be promoted to the same division as their first team. Madeira (Marítimo, Nacional) and Azores (Santa Clara) clubs play in the national league. Short Christmas break. Promotion stage details of Liga 3 are summarized. Winter window dates indicative."
+}

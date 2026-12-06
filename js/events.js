@@ -182,7 +182,7 @@ const EVENTS = [
   // ---------------- ragazzi ----------------
   { k: 'rappr', fit: 1, from: 'Federazione — Rappresentativa', when: c => c.age >= 13 && c.age <= 18 && c.inSeason && c.form >= 6.7, t: 'Convocazione in Rappresentativa',
     b: 'Le tue prestazioni sono state notate: sei convocato per un raduno della Rappresentativa regionale.', def: 0,
-    o: [['Vado al raduno', { rep: 4, attr: { det: 0.2, dec: 0.2 }, cond: -8, morale: 6 }, 'Esperienza importante: ti hanno visto in tanti.'],
+    o: [['Vado al raduno', () => { evLater(1, 'rapprRaduno', {}); return { rep: 4, attr: { det: 0.2, dec: 0.2 }, cond: -8, morale: 6 }; }, 'Esperienza importante: ti hanno visto in tanti. La settimana prossima i tecnici decidono chi gioca.'],
         ['Rinuncio, preferisco riposare', { rep: -1, cond: 6 }, 'Occasione persa.']] },
   { k: 'serata', fit: 2, from: 'Gli amici', when: c => c.age >= 15 && c.inSeason && c.hasClub && c.matchSoon, t: 'Sabato sera in centro',
     b: 'Gli amici ti propongono di uscire la sera prima della partita. "Dai, rientri presto!"', def: 1,
@@ -300,11 +300,55 @@ function evLaterRun() {
   S.later = (S.later || []).filter(x => x.at > now);
   for (const x of due) {
     if (x.k === 'amicoEsito') amicoEsito(x.d);
+    else if (x.k === 'rapprRaduno' || x.k === 'rapprTorneo') rapprEsito(x.k, x.d);
     else if (x.k === 'campOfferta') { const z = club(x.d.id); if (z && S.player.status === 'youth' && S.player.clubId !== z.id) addMsg('Settore giovanile — ' + z.name, 'Ti abbiamo notato al camp', `I tecnici del ${clubTxt(z)} ti hanno visto al camp estivo e ti offrono un posto nel loro settore giovanile.`, { type: 'offer', state: 'open', offer: { clubId: z.id, kind: 'youth' }, exp: Math.min(52, S.week + 3) }); }
     else if (x.k === 'latoEsito') { if (S.player.latoTrial && S.player.latoTrial.lato === x.d.lato) spawnEvent(EVENTS.find(e => e.k === 'latoEsito'), x.d); }
     else if (x.k === 'ruoloEsito') { if (S.player.trial && S.player.trial.role === x.d.role) spawnEvent(EVENTS.find(e => e.k === 'ruoloEsito'), x.d); }
     else if (x.k === 'societa') { if (myClub() && S.player.status === 'youth') spawnEvent(EVENTS.find(e => e.k === 'societa'), x.d); }
   }
+}
+// V.0.23.2 — la Rappresentativa regionale: dopo il raduno si sa se giochi, la partita, il Torneo delle Regioni in primavera
+const RAP_REG = ['Lombardia', 'Piemonte', 'Veneto', 'Liguria', 'Emilia-Romagna', 'Toscana', 'Lazio', 'Campania', 'Puglia', 'Sicilia', 'Sardegna', 'Marche', 'Umbria', 'Abruzzo', 'Calabria', 'Friuli-Venezia Giulia', 'Trentino-Alto Adige', 'Basilicata', 'Molise', "Valle d'Aosta"];
+function rapDi(r) { return /^(Abruzzo|Molise|Lazio|Veneto|Piemonte|Trentino|Friuli)/.test(r) ? 'del ' + r : r === 'Marche' ? 'delle Marche' : /^[AEIOU]/.test(r) ? "dell'" + r : 'della ' + r; }
+function rapGame(opp) {
+  const p = S.player, f = perf(), gs = rint(0, 3), ga = rint(0, 3);
+  let g = 0; for (let k = 0; k < gs; k++) if (R() < ROLES[p.ruolo].gShare * 1.1) g++;
+  const voto = clamp(Math.round((f + rnd(-0.6, 0.7) + g * 0.5 + (gs > ga ? 0.2 : gs < ga ? -0.2 : 0)) * 2) / 2, 4.5, 9);
+  const r = p.rap || (p.rap = { pres: 0, gol: 0, conv: 0 }); r.pres++; r.gol += g;
+  return { opp, gs, ga, g, voto, line: `Rappresentativa – ${opp} ${gs}-${ga} · hai giocato, voto ${voto}${g ? ', ' + g + ' gol' : ''}` };
+}
+function rapprEsito(k) {
+  const p = S.player; if (!p || p.status === 'retired' || ageNow() > 18) return;
+  const r = p.rap || (p.rap = { pres: 0, gol: 0, conv: 0 }), me = myClub(), af = ageFloat();
+  const lvl = me ? ovr() - youthStrAt(me, af) : 0, ch = clamp(0.45 + lvl * 0.05 + (perf() - 6.3) * 0.4 + (r.pres ? 0.15 : 0), 0.1, 0.92);
+  if (p.injury > 1) { addMsg('Federazione — Rappresentativa', 'Rappresentativa: sei infortunato', 'Il selezionatore sa del tuo infortunio: per questa volta niente. Ti richiamerà quando starai bene.'); return; }
+  if (k === 'rapprRaduno') {
+    if (R() > ch) { addMsg('Federazione — Rappresentativa', 'Raduno: per ora non giochi', 'Al raduno ti sei allenato con la Rappresentativa, ma per la partita il selezionatore ha scelto altri. Ti terrà d\'occhio: continua a giocare bene con la tua squadra.'); return; }
+    r.conv++; const opp = pick(RAP_REG), m = rapGame(opp);
+    let txt = `Il selezionatore ti ha scelto per l'amichevole contro la Rappresentativa ${rapDi(opp)}.\n\n${m.line}.`;
+    if (S.week < 30 && !(S.later || []).some(x => x.k === 'rapprTorneo')) { evLater(31 - S.week, 'rapprTorneo', {}); txt += '\n\nSe continui così, in primavera puoi essere tra i convocati per il Torneo delle Regioni.'; }
+    p.rep = clamp(p.rep + (m.voto >= 7 ? 3 : 1), 0, 100); p.morale = clamp(p.morale + (m.voto >= 6.5 ? 4 : -1), 0, 100);
+    addMsg('Federazione — Rappresentativa', `Rappresentativa: contro ${opp} ${m.gs}-${m.ga}, voto ${m.voto}`, txt);
+    rapScout(m.voto); return;
+  }
+  // Torneo delle Regioni: girone con due avversarie e, se si passa, semifinale e finale
+  if (R() > ch + 0.1) { addMsg('Federazione — Rappresentativa', 'Torneo delle Regioni: non sei tra i convocati', 'Il selezionatore ha diramato la lista per il Torneo delle Regioni: questa volta non ci sei.'); return; }
+  r.conv++; const games = shuffle(RAP_REG.slice()).slice(0, 2).map(o => rapGame(o)), pt = games.reduce((a, m) => a + (m.gs > m.ga ? 3 : m.gs === m.ga ? 1 : 0), 0), out = games.map(m => 'Girone: ' + m.line), all = games.slice();
+  let fin;
+  if (pt >= 4) { const s = rapGame(pick(RAP_REG)); all.push(s); out.push('Semifinale: ' + s.line + (s.gs === s.ga ? ' (rigori)' : ''));
+    if (s.gs > s.ga || (s.gs === s.ga && R() < 0.5)) { const f = rapGame(pick(RAP_REG)); all.push(f); out.push('Finale: ' + f.line + (f.gs === f.ga ? ' (rigori)' : ''));
+      const won = f.gs > f.ga || (f.gs === f.ga && R() < 0.5);
+      fin = won ? '\n\n🏆 Avete vinto il Torneo delle Regioni!' : '\n\nFinale persa, ma è stato un torneo bellissimo.'; if (won) { p.trofei.push(seasonLabel(S.season) + ' — Torneo delle Regioni'); p.rep = clamp(p.rep + 6, 0, 100); } }
+    else fin = '\n\nFuori in semifinale.'; } else fin = '\n\nFuori nel girone.';
+  const avg = all.reduce((a, m) => a + m.voto, 0) / all.length;
+  addMsg('Federazione — Rappresentativa', 'Torneo delle Regioni', out.join('\n') + fin + `\n\nCon la Rappresentativa: ${r.pres} presenze, ${r.gol} gol.`);
+  p.rep = clamp(p.rep + 3, 0, 100); rapScout(avg + 0.2);
+}
+function rapScout(v) {   // in tribuna ci sono gli osservatori dei club professionistici
+  const p = S.player, me = myClub(); if (v < 7 || p.status !== 'youth' || R() > 0.4) return;
+  const l = nearPro(1).filter(x => !me || (x.id !== me.id && youthStrAt(x, ageFloat()) > youthStrAt(me, ageFloat()) - 1)).slice(0, 5); if (!l.length) return;
+  const x = pick(l); addMsg('Settore giovanile — ' + x.name, 'Ti abbiamo visto con la Rappresentativa', `I nostri osservatori erano in tribuna: ci sei piaciuto. Se vuoi, nella prossima stagione c'è un posto per te nel settore giovanile del ${clubTxt(x)}.`,
+    { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'youth' }, exp: Math.min(52, S.week + 4) });
 }
 function amicoEsito(d) {
   const p = S.player, x = club(d.club), me = myClub(); if (!x || !me || p.clubId === x.id) return;

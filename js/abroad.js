@@ -51,6 +51,7 @@ function fxEnsure() {
   if (S.clubs.some(c => c.nat)) return false;
   const usedF = new Set();
   FX.forEach(n => n.lg.forEach((l, li) => {
+    if (S.lg && S.lg[n.nat] === 'off') return;   // campionato ignorato
     // in prima divisione prima i nomi già noti delle coppe europee, poi nomi inventati del paese
     const known = li === 0 && typeof FOREIGN !== 'undefined' ? FOREIGN.map((f, i) => ({ f, i })).filter(o => o.f[1] === n.nat) : [];
     const cities = shuffle(n.city.slice()), out = [];
@@ -69,7 +70,7 @@ function fxEnsure() {
   return true;
 }
 function fxRoster(c) {
-  const n = FXN[c.nat]; if (typeof DB === 'undefined' || !DB) return;
+  const n = FXN[c.nat]; if (typeof DB === 'undefined' || !DB || (typeof lgLive === 'function' && !lgLive(c))) return;
   dbGenRoster(c);
   rosterOf(c.id).forEach(x => fxName(x, n));
   DB._idx = null;
@@ -251,9 +252,9 @@ function nazTournament() {
   addMsg('FIGC — Nazionale', `${kind} ${yr} (${host})`, `Sei nella lista dei convocati per il ${kind} ${yr}.\n\n${lines.join('\n')}\n\n${won ? '🏆 L\'ITALIA È CAMPIONE! Notte magica.' : 'Si torna a casa.'}`);
 }
 function nazHTML() {
-  const N = S.player.azz; if (!N || !Object.keys(N).length) return '';
+  const N = S.player.azz || {}, rp = S.player.rap;
   const ord = ['U15', 'U16', 'U17', 'U18', 'U19', 'U20', 'U21', 'A'];
-  const rows = ord.filter(k => N[k] && N[k].conv).map(k => `<tr><td>${NAZ_NAME[k]}</td><td class="n">${N[k].conv}</td><td class="n">${N[k].pres}</td><td class="n">${N[k].gol}</td></tr>`).join('');
+  const rows = (rp && rp.conv ? `<tr><td>Rappresentativa regionale</td><td class="n">${rp.conv}</td><td class="n">${rp.pres}</td><td class="n">${rp.gol}</td></tr>` : '') + ord.filter(k => N[k] && N[k].conv).map(k => `<tr><td>${NAZ_NAME[k]}</td><td class="n">${N[k].conv}</td><td class="n">${N[k].pres}</td><td class="n">${N[k].gol}</td></tr>`).join('');
   return rows ? `<div class="card"><h3>Nazionale</h3><table><tr><th>Squadra</th><th class="n">Convocazioni</th><th class="n">Presenze</th><th class="n">Gol</th></tr>${rows}</table></div>` : '';
 }
 

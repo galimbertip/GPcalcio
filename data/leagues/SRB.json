@@ -1,0 +1,195 @@
+{
+ "code": "SRB",
+ "country": "Serbia",
+ "season": "2026/27",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026–27_Serbian_SuperLiga"
+ ],
+ "transferWindows": {
+  "summer": null,
+  "winter": null
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "Serbian SuperLiga (Mozzart Bet Superliga)",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "Red Star Belgrade",
+       "city": "Belgrade",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Rajko Mitić Stadium",
+       "capacity": 49167,
+       "bTeam": false
+      },
+      {
+       "name": "FK Čukarički",
+       "city": "Belgrade",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Čukarički Stadium",
+       "capacity": 4070,
+       "bTeam": false
+      },
+      {
+       "name": "FK IMT",
+       "city": "Belgrade",
+       "colors": null,
+       "stadium": "Lagator Stadium",
+       "capacity": 8030,
+       "bTeam": false
+      },
+      {
+       "name": "FK Mačva Šabac",
+       "city": "Šabac",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "FK Mačva Stadium",
+       "capacity": 5500,
+       "bTeam": false
+      },
+      {
+       "name": "FK Mladost Lučani",
+       "city": "Lučani",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "SRC Mr Radoš Milovanović",
+       "capacity": 6000,
+       "bTeam": false
+      },
+      {
+       "name": "FK Novi Pazar",
+       "city": "Novi Pazar",
+       "colors": [
+        "red",
+        "blue"
+       ],
+       "stadium": "Novi Pazar City Stadium",
+       "capacity": 10000,
+       "bTeam": false
+      },
+      {
+       "name": "OFK Beograd",
+       "city": "Belgrade",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "SC FSS",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "FK Partizan",
+       "city": "Belgrade",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Partizan Stadium",
+       "capacity": 29775,
+       "bTeam": false
+      },
+      {
+       "name": "FK Radnički 1923",
+       "city": "Kragujevac",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Čika Dača Stadium",
+       "capacity": 15100,
+       "bTeam": false
+      },
+      {
+       "name": "FK Radnički Niš",
+       "city": "Niš",
+       "colors": [
+        "red",
+        "blue"
+       ],
+       "stadium": "Čair Stadium",
+       "capacity": 18151,
+       "bTeam": false
+      },
+      {
+       "name": "FK Radnik Surdulica",
+       "city": "Surdulica",
+       "colors": null,
+       "stadium": "Surdulica City Stadium",
+       "capacity": 3312,
+       "bTeam": false
+      },
+      {
+       "name": "FK Vojvodina",
+       "city": "Novi Sad",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Karađorđe Stadium",
+       "capacity": 14458,
+       "bTeam": false
+      },
+      {
+       "name": "FK Zemun",
+       "city": "Belgrade",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Stadium Dragan Džajić",
+       "capacity": 4000,
+       "bTeam": false
+      },
+      {
+       "name": "FK Železničar Pančevo",
+       "city": "Pančevo",
+       "colors": null,
+       "stadium": "SC Mladost Stadium",
+       "capacity": 2967,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 14,
+   "rounds": null,
+   "promotion": null,
+   "relegation": "4 relegated automatically in 2026/27 (league shrinks to 12 clubs from 2027/28)",
+   "playoffs": "Regular season (double round robin, 26 rounds), then split: 1st-6th Championship round, 7th-14th Relegation round",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 2,
+   "name": "Serbian First League (Prva liga)",
+   "groups": 1,
+   "teamsPerGroup": 16
+  }
+ ],
+ "cups": [
+  {
+   "name": "Serbian Cup",
+   "format": "Single-leg knockout; final in May",
+   "entrants": "SuperLiga, First League and regional cup winners"
+  }
+ ],
+ "youth": "Omladinska liga (U19) and Kadetska liga (U17).",
+ "notes": "League reduces from 14 to 12 clubs for 2027/28. European spots not stated on source page. Winter break mid December - early February."
+}

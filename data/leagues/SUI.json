@@ -1,0 +1,316 @@
+{
+ "code": "SUI",
+ "country": "Svizzera",
+ "season": "2026/27",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026–27_Swiss_Super_League",
+  "https://en.wikipedia.org/wiki/2026–27_Swiss_Challenge_League"
+ ],
+ "transferWindows": {
+  "summer": null,
+  "winter": null
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "Swiss Super League",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "FC Basel",
+       "city": "Basel",
+       "colors": [
+        "red",
+        "blue"
+       ],
+       "stadium": "St. Jakob-Park",
+       "capacity": 37994,
+       "bTeam": false
+      },
+      {
+       "name": "Grasshopper Club Zürich",
+       "city": "Zurich",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Letzigrund",
+       "capacity": 26103,
+       "bTeam": false
+      },
+      {
+       "name": "FC Zürich",
+       "city": "Zurich",
+       "colors": [
+        "white",
+        "blue"
+       ],
+       "stadium": "Letzigrund",
+       "capacity": 26103,
+       "bTeam": false
+      },
+      {
+       "name": "FC Lausanne-Sport",
+       "city": "Lausanne",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Stade de la Tuilière",
+       "capacity": 12544,
+       "bTeam": false
+      },
+      {
+       "name": "FC Lugano",
+       "city": "Lugano",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "AIL Arena (Cornaredo)",
+       "capacity": 8793,
+       "bTeam": false
+      },
+      {
+       "name": "FC Luzern",
+       "city": "Lucerne",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Thermoplan Arena",
+       "capacity": 16490,
+       "bTeam": false
+      },
+      {
+       "name": "Servette FC",
+       "city": "Geneva",
+       "colors": [
+        "claret",
+        "white"
+       ],
+       "stadium": "Stade de Genève",
+       "capacity": 28833,
+       "bTeam": false
+      },
+      {
+       "name": "FC Sion",
+       "city": "Sion",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Stade de Tourbillon",
+       "capacity": 14283,
+       "bTeam": false
+      },
+      {
+       "name": "FC St. Gallen",
+       "city": "St. Gallen",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Berit Sitterstadion",
+       "capacity": 19455,
+       "bTeam": false
+      },
+      {
+       "name": "FC Thun",
+       "city": "Thun",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Visana Stadion",
+       "capacity": 10000,
+       "bTeam": false
+      },
+      {
+       "name": "FC Vaduz",
+       "city": "Vaduz",
+       "colors": [
+        "red",
+        "blue"
+       ],
+       "stadium": "Rheinpark Stadion",
+       "capacity": 7584,
+       "bTeam": false
+      },
+      {
+       "name": "BSC Young Boys",
+       "city": "Bern",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Stadion Wankdorf",
+       "capacity": 31120,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 12,
+   "rounds": 38,
+   "promotion": null,
+   "relegation": "12th relegated; 11th plays two-leg play-off vs Challenge League runner-up",
+   "playoffs": "33 rounds (3x round robin), then split into championship group and relegation group of 6 (5 more rounds, points carried over)",
+   "europe": "1 UCL 2nd qualifying round, 2 UECL 2nd qualifying round (UCL path depends on coefficient), Swiss Cup winner UEL 1st qualifying round, 3rd/4th UECL",
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  },
+  {
+   "level": 2,
+   "name": "Swiss Challenge League",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "FC Aarau",
+       "city": "Aarau",
+       "colors": [
+        "black",
+        "white",
+        "red"
+       ],
+       "stadium": "Stadion Brügglifeld",
+       "capacity": 8000,
+       "bTeam": false
+      },
+      {
+       "name": "Étoile Carouge FC",
+       "city": "Carouge",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Stade de la Fontenette",
+       "capacity": 3600,
+       "bTeam": false
+      },
+      {
+       "name": "SC Kriens",
+       "city": "Kriens",
+       "colors": [
+        "black",
+        "yellow"
+       ],
+       "stadium": "Stadion Kleinfeld",
+       "capacity": 3500,
+       "bTeam": false
+      },
+      {
+       "name": "FC Stade Lausanne-Ouchy",
+       "city": "Lausanne",
+       "colors": null,
+       "stadium": "Stade Olympique de la Pontaise",
+       "capacity": 15850,
+       "bTeam": false
+      },
+      {
+       "name": "FC Rapperswil-Jona",
+       "city": "Rapperswil-Jona",
+       "colors": null,
+       "stadium": "Stadion Grünfeld",
+       "capacity": 3200,
+       "bTeam": false
+      },
+      {
+       "name": "FC Stade Nyonnais",
+       "city": "Nyon",
+       "colors": null,
+       "stadium": "Stade de Colovray",
+       "capacity": 7200,
+       "bTeam": false
+      },
+      {
+       "name": "FC Wil 1900",
+       "city": "Wil",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Lidl Arena",
+       "capacity": 6958,
+       "bTeam": false
+      },
+      {
+       "name": "FC Winterthur",
+       "city": "Winterthur",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Stadion Schützenwiese",
+       "capacity": 8700,
+       "bTeam": false
+      },
+      {
+       "name": "Neuchâtel Xamax",
+       "city": "Neuchâtel",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Stade de la Maladière",
+       "capacity": 11997,
+       "bTeam": false
+      },
+      {
+       "name": "Yverdon-Sport FC",
+       "city": "Yverdon-les-Bains",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Stade Municipal",
+       "capacity": 4200,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 10,
+   "rounds": 36,
+   "promotion": "Champion promoted; runner-up plays Super League 11th (two legs)",
+   "relegation": "10th relegated to Promotion League",
+   "playoffs": "2nd vs Super League 11th, two legs",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 3,
+   "name": "Promotion League",
+   "groups": 1,
+   "teamsPerGroup": 18
+  },
+  {
+   "level": 4,
+   "name": "1. Liga Classic",
+   "groups": 3,
+   "teamsPerGroup": 16
+  },
+  {
+   "level": 5,
+   "name": "2. Liga Interregional",
+   "groups": 6,
+   "teamsPerGroup": 14
+  }
+ ],
+ "cups": [
+  {
+   "name": "Swiss Cup",
+   "format": "64-team single-leg knockout, lower-tier side hosts; final in Bern (May)",
+   "entrants": "Super League, Challenge League, Promotion League and amateur qualifiers (Vaduz excluded: Liechtenstein clubs play Liechtenstein Cup)"
+  }
+ ],
+ "youth": "U21 teams of Super League clubs (e.g. Basel U21, YB U21) play in the Promotion League / 1. Liga; national U19 and U17 elite leagues.",
+ "notes": "Super League has 12 clubs and a split format (33+5). FC Vaduz (Liechtenstein) plays in the Swiss league but enters Europe via the Liechtenstein Cup. Winter break approx. 4-5 weeks (mid Dec - late Jan). Transfer window dates and foreigner rule not verified."
+}

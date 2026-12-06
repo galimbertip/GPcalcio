@@ -1,0 +1,435 @@
+{
+ "code": "BEL",
+ "country": "Belgio",
+ "season": "2026/27",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026–27_Belgian_Pro_League",
+  "https://en.wikipedia.org/wiki/2026–27_Challenger_Pro_League"
+ ],
+ "transferWindows": {
+  "summer": "2026-07-01..2026-09-01",
+  "winter": "2027-01-01..2027-02-01"
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "Jupiler Pro League",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "RSC Anderlecht",
+       "city": "Brussels (Anderlecht)",
+       "colors": [
+        "purple",
+        "white"
+       ],
+       "stadium": "Lotto Park (Constant Vanden Stock)",
+       "capacity": 21500,
+       "bTeam": false
+      },
+      {
+       "name": "Royal Antwerp",
+       "city": "Antwerp",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Bosuilstadion",
+       "capacity": 21000,
+       "bTeam": false
+      },
+      {
+       "name": "SK Beveren",
+       "city": "Beveren",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": "Freethiel Stadion",
+       "capacity": 8190,
+       "bTeam": false
+      },
+      {
+       "name": "Cercle Brugge",
+       "city": "Bruges",
+       "colors": [
+        "green",
+        "black"
+       ],
+       "stadium": "Jan Breydel Stadium",
+       "capacity": 29042,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting Charleroi",
+       "city": "Charleroi",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Stade du Pays de Charleroi",
+       "capacity": 14000,
+       "bTeam": false
+      },
+      {
+       "name": "Club Brugge",
+       "city": "Bruges",
+       "colors": [
+        "blue",
+        "black"
+       ],
+       "stadium": "Jan Breydel Stadium",
+       "capacity": 29042,
+       "bTeam": false
+      },
+      {
+       "name": "KRC Genk",
+       "city": "Genk",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Cegeka Arena",
+       "capacity": 24956,
+       "bTeam": false
+      },
+      {
+       "name": "KAA Gent",
+       "city": "Ghent",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Planet Group Arena",
+       "capacity": 20000,
+       "bTeam": false
+      },
+      {
+       "name": "KV Kortrijk",
+       "city": "Kortrijk",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Guldensporen Stadion",
+       "capacity": 9399,
+       "bTeam": false
+      },
+      {
+       "name": "RAAL La Louvière",
+       "city": "La Louvière",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Easi Arena",
+       "capacity": 8050,
+       "bTeam": false
+      },
+      {
+       "name": "Lommel SK",
+       "city": "Lommel",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Soevereinstadion",
+       "capacity": 8000,
+       "bTeam": false
+      },
+      {
+       "name": "KV Mechelen",
+       "city": "Mechelen",
+       "colors": [
+        "red",
+        "yellow"
+       ],
+       "stadium": "AFAS-stadion Achter de Kazerne",
+       "capacity": 16700,
+       "bTeam": false
+      },
+      {
+       "name": "OH Leuven",
+       "city": "Leuven",
+       "colors": [
+        "white",
+        "red"
+       ],
+       "stadium": "Den Dreef",
+       "capacity": 10000,
+       "bTeam": false
+      },
+      {
+       "name": "Sint-Truiden",
+       "city": "Sint-Truiden",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": "Stayen",
+       "capacity": 14600,
+       "bTeam": false
+      },
+      {
+       "name": "Standard Liège",
+       "city": "Liège",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Stade Maurice Dufrasne",
+       "capacity": 30023,
+       "bTeam": false
+      },
+      {
+       "name": "Union Saint-Gilloise",
+       "city": "Brussels (Forest)",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": "Stade Joseph Marien",
+       "capacity": 9400,
+       "bTeam": false
+      },
+      {
+       "name": "KVC Westerlo",
+       "city": "Westerlo",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": "Het Kuipje",
+       "capacity": 8035,
+       "bTeam": false
+      },
+      {
+       "name": "Zulte Waregem",
+       "city": "Waregem",
+       "colors": [
+        "red",
+        "green"
+       ],
+       "stadium": "Regenboogstadion",
+       "capacity": 12500,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 18,
+   "rounds": 34,
+   "promotion": null,
+   "relegation": "Bottom 2 relegated to Challenger Pro League",
+   "playoffs": "None from 2026/27: expanded to 18 clubs with a plain double round robin (the old Champions'/Europe play-off system was dropped)",
+   "europe": "1 UCL league phase, 2 UCL 3rd qualifying round, 3 UEL 2nd qualifying round, 4 UECL 2nd qualifying round (Belgian Cup winner takes a UEL spot)",
+   "foreignerRules": "Minimum number of home-grown (club-trained/Belgian-trained) players in the 25-man list; non-EU players need a minimum salary",
+   "bTeamsAllowed": false
+  },
+  {
+   "level": 2,
+   "name": "Challenger Pro League",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "RE Virton",
+       "city": "Virton",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "KSC Lokeren",
+       "city": "Lokeren",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting Hasselt",
+       "city": "Hasselt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "KAS Eupen",
+       "city": "Eupen",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Kehrweg Stadion",
+       "capacity": 8363,
+       "bTeam": false
+      },
+      {
+       "name": "K Beerschot VA",
+       "city": "Antwerp",
+       "colors": [
+        "purple",
+        "white"
+       ],
+       "stadium": "Olympisch Stadion",
+       "capacity": 12771,
+       "bTeam": false
+      },
+      {
+       "name": "Club NXT",
+       "city": "Bruges",
+       "colors": [
+        "blue",
+        "black"
+       ],
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "FCV Dender EH",
+       "city": "Denderleeuw",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Van Roystadion",
+       "capacity": 6429,
+       "bTeam": false
+      },
+      {
+       "name": "RFC Liège",
+       "city": "Liège",
+       "colors": [
+        "red",
+        "blue"
+       ],
+       "stadium": "Stade de Rocourt",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Patro Eisden Maasmechelen",
+       "city": "Maasmechelen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Francs Borains",
+       "city": "Boussu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Jong Genk",
+       "city": "Genk",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Jong KAA Gent",
+       "city": "Ghent",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Lierse SK",
+       "city": "Lier",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Herman Vanderpoortenstadion",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "RSCA Futures",
+       "city": "Brussels",
+       "colors": [
+        "purple",
+        "white"
+       ],
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "RFC Seraing",
+       "city": "Seraing",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Stade du Pairay",
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 15,
+   "rounds": 28,
+   "promotion": "Champion promoted directly; 2nd-5th (eligible, non-U23) play two-leg semi-finals and final for the 2nd promotion place",
+   "relegation": "Bottom 2 relegated (U23 teams can be relegated)",
+   "playoffs": "Two-leg semis + two-leg final among the four best eligible teams not promoted. U23 teams (Club NXT, Jong Genk, Jong Gent, RSCA Futures) cannot be promoted.",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 3,
+   "name": "Belgian National Division 1 (Nationale 1)",
+   "groups": 1,
+   "teamsPerGroup": 16
+  },
+  {
+   "level": 4,
+   "name": "Belgian Division 2 (VV A/B, ACFF)",
+   "groups": 3,
+   "teamsPerGroup": 16
+  },
+  {
+   "level": 5,
+   "name": "Belgian Division 3 (VV A/B, ACFF A/B)",
+   "groups": 4,
+   "teamsPerGroup": 16
+  }
+ ],
+ "cups": [
+  {
+   "name": "Belgian Cup (Croky Cup)",
+   "format": "Single-leg knockout, Pro League clubs enter round of 32; semi-finals two legs; final in Brussels (King Baudouin Stadium)",
+   "entrants": "All national-level clubs plus provincial qualifiers"
+  },
+  {
+   "name": "Belgian Super Cup",
+   "format": "Single match in July",
+   "entrants": "Champion vs cup winner"
+  }
+ ],
+ "youth": "U23 teams play in Challenger Pro League (Club NXT, Jong Genk, Jong Gent, RSCA Futures) or national divisions; Elite U18/U16 youth leagues.",
+ "notes": "Pro League expanded to 18 clubs from 2026/27 without play-offs (per Wikipedia). Winter break roughly 2 weeks around New Year. Several Challenger Pro League stadium/capacity values unknown (null). Winter window dates indicative."
+}

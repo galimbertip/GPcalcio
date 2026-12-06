@@ -1,0 +1,588 @@
+{
+ "code": "SCO",
+ "country": "Scozia",
+ "season": "2026/27",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026–27_Scottish_Premiership",
+  "https://en.wikipedia.org/wiki/2026–27_Scottish_Championship",
+  "https://en.wikipedia.org/wiki/2026–27_Scottish_League_One",
+  "https://en.wikipedia.org/wiki/2026–27_Scottish_League_Two"
+ ],
+ "transferWindows": {
+  "summer": "2026-06-15..2026-09-01",
+  "winter": "2027-01-01..2027-02-01"
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "Scottish Premiership",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "Aberdeen",
+       "city": "Aberdeen",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Pittodrie Stadium",
+       "capacity": 19274,
+       "bTeam": false
+      },
+      {
+       "name": "Celtic",
+       "city": "Glasgow",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Celtic Park",
+       "capacity": 60411,
+       "bTeam": false
+      },
+      {
+       "name": "Dundee",
+       "city": "Dundee",
+       "colors": [
+        "navy",
+        "white"
+       ],
+       "stadium": "Dens Park",
+       "capacity": 11775,
+       "bTeam": false
+      },
+      {
+       "name": "Dundee United",
+       "city": "Dundee",
+       "colors": [
+        "orange",
+        "black"
+       ],
+       "stadium": "Tannadice Park",
+       "capacity": 14223,
+       "bTeam": false
+      },
+      {
+       "name": "Falkirk",
+       "city": "Falkirk",
+       "colors": [
+        "navy",
+        "white"
+       ],
+       "stadium": "Falkirk Stadium",
+       "capacity": 7937,
+       "bTeam": false
+      },
+      {
+       "name": "Heart of Midlothian",
+       "city": "Edinburgh",
+       "colors": [
+        "maroon",
+        "white"
+       ],
+       "stadium": "Tynecastle Park",
+       "capacity": 19852,
+       "bTeam": false
+      },
+      {
+       "name": "Hibernian",
+       "city": "Edinburgh",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Easter Road",
+       "capacity": 20421,
+       "bTeam": false
+      },
+      {
+       "name": "Kilmarnock",
+       "city": "Kilmarnock",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Rugby Park",
+       "capacity": 15003,
+       "bTeam": false
+      },
+      {
+       "name": "Motherwell",
+       "city": "Motherwell",
+       "colors": [
+        "amber",
+        "claret"
+       ],
+       "stadium": "Fir Park",
+       "capacity": 13677,
+       "bTeam": false
+      },
+      {
+       "name": "Rangers",
+       "city": "Glasgow",
+       "colors": [
+        "blue",
+        "white",
+        "red"
+       ],
+       "stadium": "Ibrox Stadium",
+       "capacity": 51700,
+       "bTeam": false
+      },
+      {
+       "name": "St Johnstone",
+       "city": "Perth",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "McDiarmid Park",
+       "capacity": 10696,
+       "bTeam": false
+      },
+      {
+       "name": "St Mirren",
+       "city": "Paisley",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "St Mirren Park",
+       "capacity": 8000,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 12,
+   "rounds": 38,
+   "promotion": null,
+   "relegation": "12th relegated directly; 11th plays the Premiership play-off final vs Championship play-off winner",
+   "playoffs": "After 33 rounds (3x round robin) the league splits into top six and bottom six (5 more games each). 11th plays two-leg final vs Championship play-off winner.",
+   "europe": "1 UCL 2nd qualifying round (UCL path), 2 UCL qualifying/UECL depending on coefficient, Scottish Cup winner UEL, 3rd+ UECL qualifying",
+   "foreignerRules": "Non-UK players need Governing Body Endorsement (points-based, post-Brexit); no squad quota",
+   "bTeamsAllowed": false
+  },
+  {
+   "level": 2,
+   "name": "Scottish Championship",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "Arbroath",
+       "city": "Arbroath",
+       "colors": [
+        "maroon",
+        "white"
+       ],
+       "stadium": "Gayfield Park",
+       "capacity": 6056,
+       "bTeam": false
+      },
+      {
+       "name": "Ayr United",
+       "city": "Ayr",
+       "colors": [
+        "white",
+        "black"
+       ],
+       "stadium": "Somerset Park",
+       "capacity": 10185,
+       "bTeam": false
+      },
+      {
+       "name": "Dunfermline Athletic",
+       "city": "Dunfermline",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "East End Park",
+       "capacity": 11480,
+       "bTeam": false
+      },
+      {
+       "name": "Greenock Morton",
+       "city": "Greenock",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Cappielow",
+       "capacity": 11589,
+       "bTeam": false
+      },
+      {
+       "name": "Inverness Caledonian Thistle",
+       "city": "Inverness",
+       "colors": [
+        "blue",
+        "red"
+       ],
+       "stadium": "Caledonian Stadium",
+       "capacity": 7512,
+       "bTeam": false
+      },
+      {
+       "name": "Livingston",
+       "city": "Livingston",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Almondvale Stadium",
+       "capacity": 9713,
+       "bTeam": false
+      },
+      {
+       "name": "Partick Thistle",
+       "city": "Glasgow",
+       "colors": [
+        "red",
+        "yellow",
+        "black"
+       ],
+       "stadium": "Firhill Stadium",
+       "capacity": 10887,
+       "bTeam": false
+      },
+      {
+       "name": "Queen's Park",
+       "city": "Glasgow",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Lesser Hampden",
+       "capacity": 990,
+       "bTeam": false
+      },
+      {
+       "name": "Raith Rovers",
+       "city": "Kirkcaldy",
+       "colors": [
+        "navy",
+        "white"
+       ],
+       "stadium": "Stark's Park",
+       "capacity": 8867,
+       "bTeam": false
+      },
+      {
+       "name": "Stenhousemuir",
+       "city": "Stenhousemuir",
+       "colors": [
+        "maroon",
+        "white"
+       ],
+       "stadium": "Ochilview Park",
+       "capacity": 3746,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 10,
+   "rounds": 36,
+   "promotion": "Champion promoted directly",
+   "relegation": "10th relegated directly; 9th enters League One play-offs",
+   "playoffs": "2nd-4th play-offs (quarter-final 3v4, semi vs 2nd) then two-leg final vs Premiership 11th. 9th joins League One play-offs.",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  },
+  {
+   "level": 3,
+   "name": "Scottish League One",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "Airdrieonians",
+       "city": "Airdrie",
+       "colors": [
+        "white",
+        "red"
+       ],
+       "stadium": "Excelsior Stadium",
+       "capacity": 10101,
+       "bTeam": false
+      },
+      {
+       "name": "Alloa Athletic",
+       "city": "Alloa",
+       "colors": [
+        "gold",
+        "black"
+       ],
+       "stadium": "Recreation Park",
+       "capacity": 3100,
+       "bTeam": false
+      },
+      {
+       "name": "Cove Rangers",
+       "city": "Aberdeen",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Balmoral Stadium",
+       "capacity": 2602,
+       "bTeam": false
+      },
+      {
+       "name": "East Fife",
+       "city": "Methil",
+       "colors": [
+        "black",
+        "gold"
+       ],
+       "stadium": "Bayview Stadium",
+       "capacity": 1980,
+       "bTeam": false
+      },
+      {
+       "name": "East Kilbride",
+       "city": "East Kilbride",
+       "colors": null,
+       "stadium": "K-Park Training Academy",
+       "capacity": 700,
+       "bTeam": false
+      },
+      {
+       "name": "Hamilton Academical",
+       "city": "Hamilton",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "New Douglas Park",
+       "capacity": 6018,
+       "bTeam": false
+      },
+      {
+       "name": "Montrose",
+       "city": "Montrose",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Links Park",
+       "capacity": 4936,
+       "bTeam": false
+      },
+      {
+       "name": "Peterhead",
+       "city": "Peterhead",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Balmoor",
+       "capacity": 3150,
+       "bTeam": false
+      },
+      {
+       "name": "Queen of the South",
+       "city": "Dumfries",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Palmerston Park",
+       "capacity": 8690,
+       "bTeam": false
+      },
+      {
+       "name": "Ross County",
+       "city": "Dingwall",
+       "colors": [
+        "navy",
+        "white",
+        "red"
+       ],
+       "stadium": "Victoria Park",
+       "capacity": 6541,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 10,
+   "rounds": 36,
+   "promotion": "Champion promoted; 2nd-4th + Championship 9th play-offs",
+   "relegation": "10th relegated; 9th enters play-offs",
+   "playoffs": "2nd-4th plus Championship 9th (two-leg semis and final)",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  },
+  {
+   "level": 4,
+   "name": "Scottish League Two",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "Annan Athletic",
+       "city": "Annan",
+       "colors": [
+        "black",
+        "gold"
+       ],
+       "stadium": "Galabank",
+       "capacity": 2504,
+       "bTeam": false
+      },
+      {
+       "name": "Clyde",
+       "city": "Cumbernauld",
+       "colors": [
+        "white",
+        "black"
+       ],
+       "stadium": "New Douglas Park",
+       "capacity": 6018,
+       "bTeam": false
+      },
+      {
+       "name": "Dumbarton",
+       "city": "Dumbarton",
+       "colors": [
+        "gold",
+        "black"
+       ],
+       "stadium": "The Rock",
+       "capacity": 2020,
+       "bTeam": false
+      },
+      {
+       "name": "Edinburgh City",
+       "city": "Edinburgh",
+       "colors": [
+        "white",
+        "black"
+       ],
+       "stadium": "Meadowbank Stadium",
+       "capacity": 1280,
+       "bTeam": false
+      },
+      {
+       "name": "Elgin City",
+       "city": "Elgin",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Borough Briggs",
+       "capacity": 4520,
+       "bTeam": false
+      },
+      {
+       "name": "Forfar Athletic",
+       "city": "Forfar",
+       "colors": [
+        "sky blue",
+        "navy"
+       ],
+       "stadium": "Station Park",
+       "capacity": 6777,
+       "bTeam": false
+      },
+      {
+       "name": "Kelty Hearts",
+       "city": "Kelty",
+       "colors": [
+        "maroon",
+        "white"
+       ],
+       "stadium": "New Central Park",
+       "capacity": 2181,
+       "bTeam": false
+      },
+      {
+       "name": "Stirling Albion",
+       "city": "Stirling",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Forthbank Stadium",
+       "capacity": 3808,
+       "bTeam": false
+      },
+      {
+       "name": "Stranraer",
+       "city": "Stranraer",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Stair Park",
+       "capacity": 4178,
+       "bTeam": false
+      },
+      {
+       "name": "The Spartans",
+       "city": "Edinburgh",
+       "colors": [
+        "white",
+        "red"
+       ],
+       "stadium": "Ainslie Park",
+       "capacity": 3612,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 10,
+   "rounds": 36,
+   "promotion": "Champion promoted to League One; 2nd (and others per rules) enter League One play-offs",
+   "relegation": "10th plays League Two play-off final vs Highland/Lowland League play-off winner (pyramid play-off)",
+   "playoffs": "League One play-offs for 2nd(-4th); 10th vs Highland/Lowland winner, two legs",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 5,
+   "name": "Highland Football League / Lowland Football League",
+   "groups": 2,
+   "teamsPerGroup": 18
+  },
+  {
+   "level": 6,
+   "name": "East of Scotland / West of Scotland / North Superleague (SJFA North)",
+   "groups": 3,
+   "teamsPerGroup": 16
+  }
+ ],
+ "cups": [
+  {
+   "name": "Scottish Cup",
+   "format": "Single-leg knockout, Premiership clubs enter 4th round (Jan); semi-finals and final at Hampden Park",
+   "entrants": "SPFL clubs, Highland/Lowland League, qualifiers from junior/amateur leagues"
+  },
+  {
+   "name": "Scottish League Cup (Premier Sports Cup)",
+   "format": "Group stage in July (8 groups of 5), then knockout from August; final at Hampden (Dec)",
+   "entrants": "All 42 SPFL clubs + Highland/Lowland champions; European entrants get a bye to round of 16"
+  },
+  {
+   "name": "Scottish Challenge Cup",
+   "format": "Knockout incl. Premiership B/colt teams and clubs from Wales/NI/Ireland in some years",
+   "entrants": "Championship, League One, League Two, B teams, Highland/Lowland clubs"
+  }
+ ],
+ "youth": "Scottish Reserve League / Lowland League B teams (Celtic B and Rangers B play in the Lowland League); Club Academy Scotland U18 league.",
+ "notes": "Premiership: 12 teams, 38 rounds with split after 33 matches. Winter break around early January (approx. 2-3 weeks). Celtic B and Rangers B play in the Lowland League (tier 5) but cannot be promoted. Lower SPFL divisions play each other 4 times (36 rounds). Play-off detail for League Two is partial. Winter window dates indicative."
+}

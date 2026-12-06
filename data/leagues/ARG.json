@@ -1,0 +1,707 @@
+{
+ "code": "ARG",
+ "country": "Argentina",
+ "season": "2026",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026_AFA_Liga_Profesional_de_F%C3%BAtbol",
+  "https://en.wikipedia.org/wiki/2026_Primera_Nacional"
+ ],
+ "transferWindows": {
+  "summer": null,
+  "winter": null
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "Liga Profesional de Fútbol (Primera División)",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "Aldosivi",
+       "city": "Mar del Plata",
+       "colors": [
+        "green",
+        "yellow"
+       ],
+       "stadium": "José María Minella",
+       "capacity": 35180,
+       "bTeam": false
+      },
+      {
+       "name": "Argentinos Juniors",
+       "city": "Buenos Aires",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Diego Armando Maradona",
+       "capacity": 25000,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Tucumán",
+       "city": "San Miguel de Tucumán",
+       "colors": [
+        "sky blue",
+        "white"
+       ],
+       "stadium": "Monumental José Fierro",
+       "capacity": 32700,
+       "bTeam": false
+      },
+      {
+       "name": "Banfield",
+       "city": "Banfield",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Florencio Sola",
+       "capacity": 21820,
+       "bTeam": false
+      },
+      {
+       "name": "Barracas Central",
+       "city": "Buenos Aires",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Claudio Chiqui Tapia",
+       "capacity": 4400,
+       "bTeam": false
+      },
+      {
+       "name": "Belgrano",
+       "city": "Córdoba",
+       "colors": [
+        "sky blue",
+        "white"
+       ],
+       "stadium": "Julio César Villagra",
+       "capacity": 30000,
+       "bTeam": false
+      },
+      {
+       "name": "Boca Juniors",
+       "city": "Buenos Aires",
+       "colors": [
+        "blue",
+        "yellow"
+       ],
+       "stadium": "La Bombonera",
+       "capacity": 54000,
+       "bTeam": false
+      },
+      {
+       "name": "Central Córdoba (SdE)",
+       "city": "Santiago del Estero",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Único Madre de Ciudades",
+       "capacity": 34000,
+       "bTeam": false
+      },
+      {
+       "name": "Defensa y Justicia",
+       "city": "Florencio Varela",
+       "colors": [
+        "yellow",
+        "green"
+       ],
+       "stadium": "Norberto Tito Tomaghello",
+       "capacity": 12000,
+       "bTeam": false
+      },
+      {
+       "name": "Deportivo Riestra",
+       "city": "Buenos Aires",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Guillermo Laza",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Estudiantes de La Plata",
+       "city": "La Plata",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Jorge Luis Hirschi",
+       "capacity": 30000,
+       "bTeam": false
+      },
+      {
+       "name": "Estudiantes de Río Cuarto",
+       "city": "Río Cuarto",
+       "colors": null,
+       "stadium": "Ciudad de Río Cuarto Antonio Candini",
+       "capacity": 12000,
+       "bTeam": false
+      },
+      {
+       "name": "Gimnasia y Esgrima La Plata",
+       "city": "La Plata",
+       "colors": [
+        "white",
+        "navy"
+       ],
+       "stadium": "Juan Carmelo Zerillo",
+       "capacity": 26544,
+       "bTeam": false
+      },
+      {
+       "name": "Gimnasia y Esgrima de Mendoza",
+       "city": "Mendoza",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Víctor Legrotaglie",
+       "capacity": 11000,
+       "bTeam": false
+      },
+      {
+       "name": "Huracán",
+       "city": "Buenos Aires",
+       "colors": [
+        "white",
+        "red"
+       ],
+       "stadium": "Tomás Adolfo Ducó",
+       "capacity": 48314,
+       "bTeam": false
+      },
+      {
+       "name": "Independiente",
+       "city": "Avellaneda",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Libertadores de América - Ricardo Bochini",
+       "capacity": 52853,
+       "bTeam": false
+      },
+      {
+       "name": "Independiente Rivadavia",
+       "city": "Mendoza",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Bautista Gargantini",
+       "capacity": 24000,
+       "bTeam": false
+      },
+      {
+       "name": "Instituto",
+       "city": "Córdoba",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Juan Domingo Perón",
+       "capacity": 26535,
+       "bTeam": false
+      },
+      {
+       "name": "Lanús",
+       "city": "Lanús",
+       "colors": [
+        "maroon",
+        "white"
+       ],
+       "stadium": "Ciudad de Lanús - Néstor Díaz Pérez",
+       "capacity": 47090,
+       "bTeam": false
+      },
+      {
+       "name": "Newell's Old Boys",
+       "city": "Rosario",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Marcelo Bielsa",
+       "capacity": 38095,
+       "bTeam": false
+      },
+      {
+       "name": "Platense",
+       "city": "Florida Este",
+       "colors": [
+        "white",
+        "brown"
+       ],
+       "stadium": "Ciudad de Vicente López",
+       "capacity": 22530,
+       "bTeam": false
+      },
+      {
+       "name": "Racing Club",
+       "city": "Avellaneda",
+       "colors": [
+        "sky blue",
+        "white"
+       ],
+       "stadium": "El Cilindro (Presidente Perón)",
+       "capacity": 55880,
+       "bTeam": false
+      },
+      {
+       "name": "River Plate",
+       "city": "Buenos Aires",
+       "colors": [
+        "white",
+        "red"
+       ],
+       "stadium": "Estadio Monumental",
+       "capacity": 83196,
+       "bTeam": false
+      },
+      {
+       "name": "Rosario Central",
+       "city": "Rosario",
+       "colors": [
+        "blue",
+        "yellow"
+       ],
+       "stadium": "Gigante de Arroyito",
+       "capacity": 41654,
+       "bTeam": false
+      },
+      {
+       "name": "San Lorenzo",
+       "city": "Buenos Aires",
+       "colors": [
+        "blue",
+        "red"
+       ],
+       "stadium": "Pedro Bidegain (Nuevo Gasómetro)",
+       "capacity": 39494,
+       "bTeam": false
+      },
+      {
+       "name": "Sarmiento de Junín",
+       "city": "Junín",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Eva Perón",
+       "capacity": 19000,
+       "bTeam": false
+      },
+      {
+       "name": "Talleres de Córdoba",
+       "city": "Córdoba",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Mario Alberto Kempes",
+       "capacity": 57000,
+       "bTeam": false
+      },
+      {
+       "name": "Tigre",
+       "city": "Victoria",
+       "colors": [
+        "blue",
+        "red"
+       ],
+       "stadium": "José Dellagiovanna",
+       "capacity": 26282,
+       "bTeam": false
+      },
+      {
+       "name": "Unión de Santa Fe",
+       "city": "Santa Fe",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "15 de Abril",
+       "capacity": 22852,
+       "bTeam": false
+      },
+      {
+       "name": "Vélez Sarsfield",
+       "city": "Buenos Aires",
+       "colors": [
+        "white",
+        "blue"
+       ],
+       "stadium": "José Amalfitani",
+       "capacity": 49540,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 30,
+   "rounds": 16,
+   "promotion": null,
+   "relegation": "2 relegated: last in the annual aggregate table (Apertura + Clausura first-stage points) and lowest 3-year points-per-game average (promedio)",
+   "playoffs": "Two short tournaments per year (Apertura Jan-May, Clausura Jul-Dec): two zones of 15, single round robin + 2 interzonal games (16 rounds), top 8 per zone to single-leg knockout (R16, QF, SF, final at neutral venue)",
+   "europe": "Apertura and Clausura winners + Copa Argentina winner to Copa Libertadores; top 3 non-qualified in annual table to Libertadores; next 6 to Copa Sudamericana",
+   "foreignerRules": "Foreign-player quota exists (traditionally max 6 foreigners in squad, 5 on matchday sheet); not verified for 2026",
+   "bTeamsAllowed": false
+  },
+  {
+   "level": 2,
+   "name": "Primera Nacional",
+   "groups": [
+    {
+     "name": "Zona A",
+     "clubs": [
+      {
+       "name": "Acassuso",
+       "city": "Boulogne Sur Mer",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "All Boys",
+       "city": "Buenos Aires",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Almirante Brown",
+       "city": "Isidro Casanova",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Central Norte",
+       "city": "Salta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Chaco For Ever",
+       "city": "Resistencia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ciudad de Bolívar",
+       "city": "San Carlos de Bolívar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Colón",
+       "city": "Santa Fe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Defensores de Belgrano",
+       "city": "Buenos Aires",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Deportivo Madryn",
+       "city": "Puerto Madryn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Deportivo Morón",
+       "city": "Morón",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Estudiantes de Buenos Aires",
+       "city": "Caseros",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ferro Carril Oeste",
+       "city": "Buenos Aires",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Godoy Cruz",
+       "city": "Godoy Cruz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Los Andes",
+       "city": "Lomas de Zamora",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mitre (SdE)",
+       "city": "Santiago del Estero",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Racing de Córdoba",
+       "city": "Córdoba",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "San Miguel",
+       "city": "Los Polvorines",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "San Telmo",
+       "city": "Dock Sud",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Zona B",
+     "clubs": [
+      {
+       "name": "Agropecuario Argentino",
+       "city": "Carlos Casares",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Almagro",
+       "city": "José Ingenieros",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlanta",
+       "city": "Buenos Aires",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético de Rafaela",
+       "city": "Rafaela",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Chacarita Juniors",
+       "city": "Villa Maipú",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Colegiales",
+       "city": "Florida Oeste",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Deportivo Maipú",
+       "city": "Maipú",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ferrocarril Midland",
+       "city": "Libertad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gimnasia y Esgrima de Jujuy",
+       "city": "San Salvador de Jujuy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gimnasia y Tiro",
+       "city": "Salta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Güemes",
+       "city": "Santiago del Estero",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nueva Chicago",
+       "city": "Buenos Aires",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Patronato",
+       "city": "Paraná",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Quilmes",
+       "city": "Quilmes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "San Martín de San Juan",
+       "city": "San Juan",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "San Martín de Tucumán",
+       "city": "San Miguel de Tucumán",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Temperley",
+       "city": "Temperley",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tristán Suárez",
+       "city": "Tristán Suárez",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 36,
+   "rounds": 34,
+   "promotion": "2 promoted: zone winners play a final at neutral venue (winner promoted); the loser plus zone places 2-8 play the Torneo Reducido for the 2nd place",
+   "relegation": "Bottom 2 of each zone relegated to Primera B Metropolitana or Torneo Federal A (depending on affiliation)",
+   "playoffs": "Torneo Reducido: knockout among 2nd-8th of each zone + loser of the final",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 3,
+   "name": "Primera B Metropolitana (Buenos Aires area, directly affiliated clubs)",
+   "groups": 1,
+   "teamsPerGroup": 20
+  },
+  {
+   "level": 3,
+   "name": "Torneo Federal A (indirectly affiliated clubs, interior)",
+   "groups": 4,
+   "teamsPerGroup": 9
+  },
+  {
+   "level": 4,
+   "name": "Primera C / Torneo Regional Federal Amateur",
+   "groups": null,
+   "teamsPerGroup": null
+  }
+ ],
+ "cups": [
+  {
+   "name": "Copa Argentina",
+   "format": "Single-leg knockout at neutral venues, 64 teams from round of 64; winner to Copa Libertadores",
+   "entrants": "All 30 LPF clubs, Primera Nacional qualifiers, Primera B/C and Federal A qualifiers"
+  },
+  {
+   "name": "Trofeo de Campeones / Supercopa Argentina",
+   "format": "Single matches between champions",
+   "entrants": "Apertura/Clausura/league champions and Copa Argentina winner"
+  }
+ ],
+ "youth": "Torneo de Reserva (reserve league for LPF clubs, mirrors the first-team fixtures) and AFA youth divisions (Cuarta to Novena: U20-U14).",
+ "notes": "Calendar-year season (2026: Apertura from 22 Jan, Clausura from 23 Jul to 12 Dec, with a World Cup pause). Zone assignment of the 30 LPF clubs not retrieved (listed as one group). Reserve teams play in a separate reserve league, not the pyramid. Transfer windows not verified (typically Jan-Feb and Jul-Aug)."
+}

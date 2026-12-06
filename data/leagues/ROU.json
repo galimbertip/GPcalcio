@@ -1,0 +1,235 @@
+{
+ "code": "ROU",
+ "country": "Romania",
+ "season": "2026/27",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026–27_Liga_I"
+ ],
+ "transferWindows": {
+  "summer": null,
+  "winter": null
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "Liga I (SuperLiga)",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "FC Argeș Pitești",
+       "city": "Pitești (plays in Mioveni)",
+       "colors": [
+        "violet",
+        "white"
+       ],
+       "stadium": "Stadionul Orășenesc Mioveni",
+       "capacity": 11000,
+       "bTeam": false
+      },
+      {
+       "name": "FC Botoșani",
+       "city": "Botoșani",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Stadionul Municipal Botoșani",
+       "capacity": 7782,
+       "bTeam": false
+      },
+      {
+       "name": "CFR Cluj",
+       "city": "Cluj-Napoca",
+       "colors": [
+        "claret",
+        "white"
+       ],
+       "stadium": "Dr. Constantin Rădulescu",
+       "capacity": 22198,
+       "bTeam": false
+      },
+      {
+       "name": "Corvinul Hunedoara",
+       "city": "Hunedoara (plays in Arad)",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Francisc von Neuman",
+       "capacity": 11500,
+       "bTeam": false
+      },
+      {
+       "name": "FK Csíkszereda",
+       "city": "Miercurea Ciuc",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Stadionul Municipal Miercurea Ciuc",
+       "capacity": 2480,
+       "bTeam": false
+      },
+      {
+       "name": "Dinamo București",
+       "city": "Bucharest",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Arcul de Triumf",
+       "capacity": 8207,
+       "bTeam": false
+      },
+      {
+       "name": "Farul Constanța",
+       "city": "Ovidiu",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Stadionul Central (Academia Hagi)",
+       "capacity": 4554,
+       "bTeam": false
+      },
+      {
+       "name": "FCSB",
+       "city": "Bucharest",
+       "colors": [
+        "red",
+        "blue"
+       ],
+       "stadium": "Arena Națională",
+       "capacity": 55634,
+       "bTeam": false
+      },
+      {
+       "name": "Oțelul Galați",
+       "city": "Galați",
+       "colors": [
+        "red",
+        "white",
+        "blue"
+       ],
+       "stadium": "Stadionul Oțelul",
+       "capacity": 13500,
+       "bTeam": false
+      },
+      {
+       "name": "Petrolul Ploiești",
+       "city": "Ploiești",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": "Ilie Oană",
+       "capacity": 15073,
+       "bTeam": false
+      },
+      {
+       "name": "Rapid București",
+       "city": "Bucharest",
+       "colors": [
+        "claret",
+        "white"
+       ],
+       "stadium": "Superbet Arena-Giulești",
+       "capacity": 14047,
+       "bTeam": false
+      },
+      {
+       "name": "Sepsi OSK",
+       "city": "Sfântu Gheorghe",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Sepsi Arena",
+       "capacity": 8400,
+       "bTeam": false
+      },
+      {
+       "name": "Universitatea Cluj",
+       "city": "Cluj-Napoca",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Cluj Arena",
+       "capacity": 30355,
+       "bTeam": false
+      },
+      {
+       "name": "Universitatea Craiova",
+       "city": "Craiova",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Ion Oblemenco",
+       "capacity": 30983,
+       "bTeam": false
+      },
+      {
+       "name": "UTA Arad",
+       "city": "Arad",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Francisc von Neuman",
+       "capacity": 11500,
+       "bTeam": false
+      },
+      {
+       "name": "FC Voluntari",
+       "city": "Voluntari",
+       "colors": null,
+       "stadium": "Anghel Iordănescu",
+       "capacity": 4518,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 16,
+   "rounds": null,
+   "promotion": null,
+   "relegation": "Bottom of play-out relegated (15th-16th per standings labels; 15th relegated directly) and 13th-14th play relegation play-offs vs Liga II",
+   "playoffs": "30-round regular season, then top 6 Championship play-off (10 rounds, points halved) and bottom 10 play-out (9 rounds, points halved); 3rd of play-off vs play-out winner (7th/8th) for UECL place",
+   "europe": "1st UCL 1st qualifying round, 2nd UECL 2nd qualifying round, 3rd European play-off; Romanian Cup winner UEL qualifying",
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 2,
+   "name": "Liga II",
+   "groups": 1,
+   "teamsPerGroup": 22
+  },
+  {
+   "level": 3,
+   "name": "Liga III",
+   "groups": 10,
+   "teamsPerGroup": 10
+  }
+ ],
+ "cups": [
+  {
+   "name": "Cupa României",
+   "format": "Qualifying rounds, group stage, then knockout; final in May",
+   "entrants": "Liga I, II, III and county qualifiers"
+  },
+  {
+   "name": "Supercupa României",
+   "format": "Single match (July)",
+   "entrants": "Champion vs cup winner"
+  }
+ ],
+ "youth": "Liga Elitelor U19/U17.",
+ "notes": "Points halving after regular season. Winter break mid-December to mid-January. Total rounds: 40 for the title play-off, 39 for the play-out."
+}

@@ -156,6 +156,35 @@ function showTitle() {
   $('#bImp').onclick = importSave;
 }
 
+/* ================= campionati da caricare (V.0.23.2, come in FM) ================= */
+const LG_LBL = { play: 'Giocato', view: 'Solo risultati', off: 'Ignorato' };
+function lgDefault() { const o = { ITA: {} }; TIERS.forEach((t, i) => o.ITA[i] = 'play'); FX.forEach(n => o[n.nat] = 'play'); return o; }
+function lgPickHTML(c) {
+  const L = c.lg || (c.lg = lgDefault()), sel = (id, v, opts) => `<select data-lg="${id}" style="width:auto">${opts.map(k => `<option value="${k}" ${v === k ? 'selected' : ''}>${LG_LBL[k]}</option>`).join('')}</select>`;
+  const it = TIERS.map((t, i) => `<tr><td>${esc(t.name)}</td><td class="n mute">${t.gironi * t.size}</td><td>${i <= 2 ? '<span class="mute">Giocato (sempre)</span>' : sel('ITA:' + i, L.ITA[i], ['play', 'view'])}</td></tr>`).join('');
+  const fx = FX.map(n => `<tr><td>${typeof flagOf === 'function' ? flagOf(n.nat) + ' ' : ''}${esc(n.paese)} <span class="mute">(${n.lg.map(l => esc(l.name)).join(', ')})</span></td><td class="n mute">${n.lg.reduce((a, l) => a + l.size, 0)}</td><td>${sel(n.nat, L[n.nat], ['play', 'view', 'off'])}</td></tr>`).join('');
+  return `<div class="card" style="margin-top:14px"><h3>4 · Campionati</h3>
+   <div class="mute" style="font-size:.82rem;margin-bottom:8px">Come in FM: un campionato <b>giocato</b> ha le rose complete, i giocatori con le statistiche, il mercato; <b>solo risultati</b> si gioca con la forza dei club (classifiche, promozioni, coppe) senza giocatori; <b>ignorato</b> non c'è (le sue squadre in Europa diventano squadre generiche). Meno campionati giocati = partita più leggera e salvataggi più veloci. Se tu o la tua squadra arrivate in un campionato «solo risultati», la vostra rosa nasce in quel momento.</div>
+   <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:8px"><button data-lgp="all">Tutto giocato</button><button data-lgp="mid">Equilibrato</button><button data-lgp="light">Leggero</button><span class="mute" id="lgEst" style="align-self:center"></span></div>
+   <div class="f2"><div><table class="nosort"><tr><th>Italia</th><th class="n">Club</th><th></th></tr>${it}</table></div><div><table class="nosort"><tr><th>Estero</th><th class="n">Club</th><th></th></tr>${fx}</table></div></div></div>`;
+}
+function lgPickRead(c) {
+  const L = c.lg || lgDefault();
+  document.querySelectorAll('[data-lg]').forEach(s => { const [a, b] = s.dataset.lg.split(':'); if (b != null) L.ITA[b] = s.value; else L[a] = s.value; });
+  c.lg = L; return JSON.parse(JSON.stringify(L));
+}
+function lgPickBind(c) {
+  const est = () => { const L = lgPickRead(c); let n = 0; TIERS.forEach((t, i) => { if (L.ITA[i] === 'play') n += t.gironi * t.size; }); FX.forEach(f => { if (L[f.nat] === 'play') n += f.lg.reduce((a, l) => a + l.size, 0); });
+    if ($('#lgEst')) $('#lgEst').textContent = `≈ ${n} club con la rosa, circa ${Math.round(n * 27 / 1000)}.000 giocatori`; };
+  document.querySelectorAll('[data-lg]').forEach(s => s.onchange = est);
+  document.querySelectorAll('[data-lgp]').forEach(b => b.onclick = () => {
+    const L = lgDefault(), k = b.dataset.lgp;
+    if (k === 'mid') { [6, 7, 8].forEach(i => L.ITA[i] = 'view'); }
+    if (k === 'light') { [5, 6, 7, 8].forEach(i => L.ITA[i] = 'view'); FX.forEach(n => L[n.nat] = n.nat === 'ENG' || n.nat === 'ESP' ? 'play' : 'view'); }
+    c.lg = L; document.querySelectorAll('[data-lg]').forEach(s => { const [a, x] = s.dataset.lg.split(':'); s.value = x != null ? L.ITA[x] : L[a]; }); est(); });
+  est();
+}
+
 /* ================= creazione personaggio ================= */
 function showCreate() {
   CREATE = CREATE || { modo: 'calciatore', nome: pick(NOMI), cognome: pick(COGNOMI), sopr: '', citta: 'Milano', luogo: '', naz: 'Italiana',
@@ -212,6 +241,7 @@ function showCreate() {
      </div>
      <label>Titolo di studio (servirà se un giorno farai l'allenatore)</label><select id="studio" style="max-width:320px">${Object.entries(STUDIO).map(([k, v]) => `<option value="${k}" ${c.studio === k ? 'selected' : ''}>${v.n}</option>`).join('')}</select>
    </div>`}
+   ${lgPickHTML(c)}
    <div class="row" style="justify-content:flex-end;margin:16px 0 40px"><button class="pri" id="bGo">${c.modo === 'allenatore' ? 'Inizia da allenatore →' : c.modo === 'dirigente' ? 'Inizia da dirigente →' : c.modo === 'presidente' ? 'Inizia da presidente →' : 'Avanti: scegli la squadra →'}</button></div>
   </div>${verTag()}`;
   const hint = () => {
@@ -222,7 +252,7 @@ function showCreate() {
         : e <= 19 ? 'Inizi a giocare da ragazzo: parti indietro tecnicamente, ma i progressi potrebbero sorprenderti… oppure no.'
           : 'Parti da adulto, senza giovanili alle spalle: dovrai convincere qualche squadra dilettante.';
   };
-  $('#eta').oninput = hint; hint();
+  $('#eta').oninput = hint; hint(); lgPickBind(c);
   document.querySelectorAll('.mode').forEach(b => b.onclick = () => { if (!b.disabled) { c.modo = b.dataset.m; showCreate(); } });
   $('#bBack').onclick = () => { CREATE = null; showTitle(); };
   $('#bGo').onclick = () => {
@@ -231,6 +261,7 @@ function showCreate() {
     if (c.modo === 'allenatore' || c.modo === 'dirigente' || c.modo === 'presidente') c.etaAll = +$('#eta').value; else c.eta = +$('#eta').value;
     if (!c.nome || !c.cognome) { toast('Inserisci nome e cognome'); return; }
     c.giorno = clamp(c.giorno || 1, 1, 28);
+    LG_NEW = lgPickRead(c);
     // anno di nascita: età compiuta al 1° settembre 2026
     const after = c.mese > 9 || (c.mese === 9 && c.giorno > 1);
     const eta = c.modo === 'allenatore' || c.modo === 'dirigente' || c.modo === 'presidente' ? c.etaAll : c.eta;
@@ -263,6 +294,7 @@ const MENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['gioc', 'Giocatore'],
   ['comp', 'Competizione'], ['mondo', 'Campionati'], ['naz', 'Nazionali'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']];
 
 function bootGame() {
+  if (S && S.lg && typeof lgWake === 'function' && typeof myClubNow === 'function') lgWake(myClubNow());
   document.body.innerHTML = `<div id="app"><header id="top"></header><nav id="side"></nav><main id="view"></main></div>${verTag()}`;
   VIEW = (S.mode === 'coach' && !S.coach.job) || (S.mode === 'exec' && !S.exec.job) ? 'lavoro' : 'home'; render();
 }
@@ -918,6 +950,7 @@ function clubCard(id) {
    <h3 style="margin-top:14px">Maglie</h3>${kitsCard(c)}
    <h3 style="margin-top:14px">Ultime stagioni</h3>${hist.length ? `<table>${hist.map(h => `<tr><td>${seasonLabel(h.s)}</td><td>${h.lg && typeof FXL !== 'undefined' && FXL[h.lg] ? FXL[h.lg].name : TIERS[h.t].name + (TIERS[h.t].gironi > 1 ? ' ' + GIRONI[h.g] : '')}</td><td class="n">${h.p}°/${h.n}</td><td>${h.e === 'P' ? '<span class="ok-t">promossa</span>' : h.e === 'R' ? '<span class="bad-t">retrocessa</span>' : ''}</td></tr>`).join('')}</table>` : '<p class="mute">Nessuna stagione conclusa da quando giochi.</p>'}
    ${rivals}
+   ${dbw && !rosterOf(c.id).length && typeof lgMode === 'function' && lgMode(c) !== 'play' ? '<p class="mute" style="margin-top:14px">Campionato «solo risultati»: questa squadra non ha la rosa nell\'anagrafe.</p>' : ''}
    ${dbw ? `<h3 style="margin-top:14px">Rosa della prima squadra</h3><table><tr><th>Giocatore</th><th>Ruolo</th><th class="n">Età</th><th>Livello</th><th class="n">Contratto</th></tr>
      ${rosterOf(c.id).slice().sort((a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo) || b.ovr - a.ovr).map(x => `<tr><td><a class="lnk" data-lq="${x.id}">${esc(x.nome + ' ' + x.cognome)}</a></td><td>${ROLES[x.ruolo].name}</td><td class="n">${plEta(x)}</td><td>${S.mode === 'exec' && typeof mkStars === 'function' ? mkStars(x) : starStr(stars(x.ovr))}</td><td class="n">${x.ln ? 'prestito' : x.ct + (x.ct > 1 ? ' anni' : ' anno')}</td></tr>`).join('')}</table>
      ${mktTable(DB.news.filter(n => n[3] === c.id || n[4] === c.id).slice(-12).reverse(), 'Mercato recente')}` : ''}`;

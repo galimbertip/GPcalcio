@@ -1,0 +1,701 @@
+{
+ "code": "USA",
+ "country": "Stati Uniti",
+ "season": "2026",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026_Major_League_Soccer_season",
+  "https://en.wikipedia.org/wiki/2026_USL_Championship_season"
+ ],
+ "transferWindows": {
+  "summer": null,
+  "winter": null
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "Major League Soccer",
+   "groups": [
+    {
+     "name": "Eastern Conference",
+     "clubs": [
+      {
+       "name": "Atlanta United FC",
+       "city": "Atlanta",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Mercedes-Benz Stadium",
+       "capacity": 42500,
+       "bTeam": false
+      },
+      {
+       "name": "Charlotte FC",
+       "city": "Charlotte",
+       "colors": [
+        "blue",
+        "black"
+       ],
+       "stadium": "Bank of America Stadium",
+       "capacity": 38000,
+       "bTeam": false
+      },
+      {
+       "name": "Chicago Fire FC",
+       "city": "Chicago",
+       "colors": [
+        "red",
+        "navy"
+       ],
+       "stadium": "Soldier Field",
+       "capacity": 24955,
+       "bTeam": false
+      },
+      {
+       "name": "Columbus Crew",
+       "city": "Columbus",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "ScottsMiracle-Gro Field",
+       "capacity": 20011,
+       "bTeam": false
+      },
+      {
+       "name": "CF Montréal",
+       "city": "Montreal",
+       "colors": [
+        "black",
+        "blue"
+       ],
+       "stadium": "Saputo Stadium",
+       "capacity": 19619,
+       "bTeam": false
+      },
+      {
+       "name": "D.C. United",
+       "city": "Washington, D.C.",
+       "colors": [
+        "black",
+        "red"
+       ],
+       "stadium": "Audi Field",
+       "capacity": 20000,
+       "bTeam": false
+      },
+      {
+       "name": "FC Cincinnati",
+       "city": "Cincinnati",
+       "colors": [
+        "orange",
+        "blue"
+       ],
+       "stadium": "TQL Stadium",
+       "capacity": 26000,
+       "bTeam": false
+      },
+      {
+       "name": "Inter Miami CF",
+       "city": "Fort Lauderdale",
+       "colors": [
+        "pink",
+        "black"
+       ],
+       "stadium": "Nu Stadium",
+       "capacity": 26700,
+       "bTeam": false
+      },
+      {
+       "name": "New England Revolution",
+       "city": "Foxborough",
+       "colors": [
+        "navy",
+        "red"
+       ],
+       "stadium": "Gillette Stadium",
+       "capacity": 20000,
+       "bTeam": false
+      },
+      {
+       "name": "New York City FC",
+       "city": "New York",
+       "colors": [
+        "sky blue",
+        "navy"
+       ],
+       "stadium": "Yankee Stadium",
+       "capacity": 28743,
+       "bTeam": false
+      },
+      {
+       "name": "New York Red Bulls",
+       "city": "Harrison",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Sports Illustrated Stadium",
+       "capacity": 25000,
+       "bTeam": false
+      },
+      {
+       "name": "Nashville SC",
+       "city": "Nashville",
+       "colors": [
+        "yellow",
+        "navy"
+       ],
+       "stadium": "Geodis Park",
+       "capacity": 30000,
+       "bTeam": false
+      },
+      {
+       "name": "Orlando City SC",
+       "city": "Orlando",
+       "colors": [
+        "purple",
+        "white"
+       ],
+       "stadium": "Inter&Co Stadium",
+       "capacity": 25500,
+       "bTeam": false
+      },
+      {
+       "name": "Philadelphia Union",
+       "city": "Chester",
+       "colors": [
+        "navy",
+        "gold"
+       ],
+       "stadium": "Subaru Park",
+       "capacity": 18500,
+       "bTeam": false
+      },
+      {
+       "name": "Toronto FC",
+       "city": "Toronto",
+       "colors": [
+        "red",
+        "grey"
+       ],
+       "stadium": "BMO Field",
+       "capacity": 28351,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Western Conference",
+     "clubs": [
+      {
+       "name": "Austin FC",
+       "city": "Austin",
+       "colors": [
+        "green",
+        "black"
+       ],
+       "stadium": "Q2 Stadium",
+       "capacity": 20738,
+       "bTeam": false
+      },
+      {
+       "name": "Colorado Rapids",
+       "city": "Commerce City",
+       "colors": [
+        "burgundy",
+        "sky blue"
+       ],
+       "stadium": "Dick's Sporting Goods Park",
+       "capacity": 18061,
+       "bTeam": false
+      },
+      {
+       "name": "FC Dallas",
+       "city": "Frisco",
+       "colors": [
+        "red",
+        "blue"
+       ],
+       "stadium": "Toyota Stadium",
+       "capacity": 20500,
+       "bTeam": false
+      },
+      {
+       "name": "Houston Dynamo FC",
+       "city": "Houston",
+       "colors": [
+        "orange",
+        "black"
+       ],
+       "stadium": "Shell Energy Stadium",
+       "capacity": 22039,
+       "bTeam": false
+      },
+      {
+       "name": "LA Galaxy",
+       "city": "Carson",
+       "colors": [
+        "white",
+        "navy",
+        "gold"
+       ],
+       "stadium": "Dignity Health Sports Park",
+       "capacity": 27000,
+       "bTeam": false
+      },
+      {
+       "name": "Los Angeles FC",
+       "city": "Los Angeles",
+       "colors": [
+        "black",
+        "gold"
+       ],
+       "stadium": "BMO Stadium",
+       "capacity": 22000,
+       "bTeam": false
+      },
+      {
+       "name": "Minnesota United FC",
+       "city": "Saint Paul",
+       "colors": [
+        "grey",
+        "sky blue"
+       ],
+       "stadium": "Allianz Field",
+       "capacity": 19400,
+       "bTeam": false
+      },
+      {
+       "name": "Portland Timbers",
+       "city": "Portland",
+       "colors": [
+        "green",
+        "gold"
+       ],
+       "stadium": "Providence Park",
+       "capacity": 25218,
+       "bTeam": false
+      },
+      {
+       "name": "Real Salt Lake",
+       "city": "Sandy",
+       "colors": [
+        "claret",
+        "blue"
+       ],
+       "stadium": "America First Field",
+       "capacity": 20213,
+       "bTeam": false
+      },
+      {
+       "name": "San Diego FC",
+       "city": "San Diego",
+       "colors": [
+        "navy",
+        "blue"
+       ],
+       "stadium": "Snapdragon Stadium",
+       "capacity": 35000,
+       "bTeam": false
+      },
+      {
+       "name": "San Jose Earthquakes",
+       "city": "San Jose",
+       "colors": [
+        "blue",
+        "black"
+       ],
+       "stadium": "PayPal Park",
+       "capacity": 18000,
+       "bTeam": false
+      },
+      {
+       "name": "Seattle Sounders FC",
+       "city": "Seattle",
+       "colors": [
+        "green",
+        "blue"
+       ],
+       "stadium": "Lumen Field",
+       "capacity": 37722,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting Kansas City",
+       "city": "Kansas City",
+       "colors": [
+        "sky blue",
+        "navy"
+       ],
+       "stadium": "Sporting Park",
+       "capacity": 18467,
+       "bTeam": false
+      },
+      {
+       "name": "St. Louis City SC",
+       "city": "St. Louis",
+       "colors": [
+        "red",
+        "navy"
+       ],
+       "stadium": "Energizer Park",
+       "capacity": 22423,
+       "bTeam": false
+      },
+      {
+       "name": "Vancouver Whitecaps FC",
+       "city": "Vancouver",
+       "colors": [
+        "white",
+        "navy"
+       ],
+       "stadium": "BC Place",
+       "capacity": 22120,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 30,
+   "rounds": 34,
+   "promotion": "None (closed league, franchise system)",
+   "relegation": "None (closed league)",
+   "playoffs": "Top 9 per conference qualify: 8th v 9th wild card, then best-of-3 round one (1v8/9, 2v7, 3v6, 4v5), then single-game conference semis, conference finals and MLS Cup (Dec)",
+   "europe": "Supporters' Shield winner + MLS Cup winner (and others) to CONCACAF Champions Cup; also Leagues Cup qualification route",
+   "foreignerRules": "8 international roster slots per team (tradeable); up to 3 Designated Players outside the salary budget; Canadian clubs have their own domestic quota rules",
+   "bTeamsAllowed": false
+  },
+  {
+   "level": 2,
+   "name": "USL Championship",
+   "groups": [
+    {
+     "name": "Eastern Conference",
+     "clubs": [
+      {
+       "name": "Birmingham Legion FC",
+       "city": "Birmingham, AL",
+       "colors": [
+        "black",
+        "gold"
+       ],
+       "stadium": "Protective Stadium",
+       "capacity": 47000,
+       "bTeam": false
+      },
+      {
+       "name": "Brooklyn FC",
+       "city": "New York",
+       "colors": null,
+       "stadium": "Maimonides Park",
+       "capacity": 7000,
+       "bTeam": false
+      },
+      {
+       "name": "Charleston Battery",
+       "city": "Charleston",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Patriots Point Soccer Complex",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Detroit City FC",
+       "city": "Detroit",
+       "colors": [
+        "maroon",
+        "gold"
+       ],
+       "stadium": "Keyworth Stadium",
+       "capacity": 7933,
+       "bTeam": false
+      },
+      {
+       "name": "Hartford Athletic",
+       "city": "Hartford",
+       "colors": [
+        "green",
+        "navy"
+       ],
+       "stadium": "Trinity Health Stadium",
+       "capacity": 5500,
+       "bTeam": false
+      },
+      {
+       "name": "Indy Eleven",
+       "city": "Indianapolis",
+       "colors": [
+        "navy",
+        "red"
+       ],
+       "stadium": "IU Michael A. Carroll Stadium",
+       "capacity": 10524,
+       "bTeam": false
+      },
+      {
+       "name": "Loudoun United FC",
+       "city": "Leesburg",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Segra Field",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Louisville City FC",
+       "city": "Louisville",
+       "colors": [
+        "purple",
+        "gold"
+       ],
+       "stadium": "Lynn Family Stadium",
+       "capacity": 15304,
+       "bTeam": false
+      },
+      {
+       "name": "Miami FC",
+       "city": "Miami",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Pitbull Stadium",
+       "capacity": 25000,
+       "bTeam": false
+      },
+      {
+       "name": "Pittsburgh Riverhounds SC",
+       "city": "Pittsburgh",
+       "colors": [
+        "black",
+        "gold"
+       ],
+       "stadium": "F.N.B. Stadium (Highmark)",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Rhode Island FC",
+       "city": "Pawtucket",
+       "colors": [
+        "navy",
+        "gold"
+       ],
+       "stadium": "Centreville Bank Stadium",
+       "capacity": 10500,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting Club Jacksonville",
+       "city": "Jacksonville",
+       "colors": null,
+       "stadium": "Hodges Stadium",
+       "capacity": 12000,
+       "bTeam": false
+      },
+      {
+       "name": "Tampa Bay Rowdies",
+       "city": "St. Petersburg",
+       "colors": [
+        "green",
+        "yellow"
+       ],
+       "stadium": "Al Lang Stadium",
+       "capacity": 7227,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Western Conference",
+     "clubs": [
+      {
+       "name": "Colorado Springs Switchbacks FC",
+       "city": "Colorado Springs",
+       "colors": [
+        "navy",
+        "blue"
+       ],
+       "stadium": "Weidner Field",
+       "capacity": 8000,
+       "bTeam": false
+      },
+      {
+       "name": "El Paso Locomotive FC",
+       "city": "El Paso",
+       "colors": [
+        "navy",
+        "orange"
+       ],
+       "stadium": "Southwest University Park",
+       "capacity": 9500,
+       "bTeam": false
+      },
+      {
+       "name": "FC Tulsa",
+       "city": "Tulsa",
+       "colors": [
+        "orange",
+        "navy"
+       ],
+       "stadium": "ONEOK Field",
+       "capacity": 7833,
+       "bTeam": false
+      },
+      {
+       "name": "Las Vegas Lights FC",
+       "city": "Las Vegas",
+       "colors": [
+        "pink",
+        "yellow"
+       ],
+       "stadium": "Cashman Field",
+       "capacity": 9334,
+       "bTeam": false
+      },
+      {
+       "name": "Lexington SC",
+       "city": "Lexington",
+       "colors": [
+        "green",
+        "blue"
+       ],
+       "stadium": "Lexington SC Stadium",
+       "capacity": 7500,
+       "bTeam": false
+      },
+      {
+       "name": "Monterey Bay FC",
+       "city": "Seaside",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Cardinale Stadium",
+       "capacity": 6000,
+       "bTeam": false
+      },
+      {
+       "name": "New Mexico United",
+       "city": "Albuquerque",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Isotopes Park",
+       "capacity": 13500,
+       "bTeam": false
+      },
+      {
+       "name": "Oakland Roots SC",
+       "city": "Oakland",
+       "colors": [
+        "black",
+        "green"
+       ],
+       "stadium": "Oakland Coliseum",
+       "capacity": 15000,
+       "bTeam": false
+      },
+      {
+       "name": "Orange County SC",
+       "city": "Irvine",
+       "colors": [
+        "orange",
+        "black"
+       ],
+       "stadium": "Championship Soccer Stadium",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Phoenix Rising FC",
+       "city": "Phoenix",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Phoenix Rising Soccer Stadium",
+       "capacity": 10000,
+       "bTeam": false
+      },
+      {
+       "name": "Sacramento Republic FC",
+       "city": "Sacramento",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Heart Health Park",
+       "capacity": 11569,
+       "bTeam": false
+      },
+      {
+       "name": "San Antonio FC",
+       "city": "San Antonio",
+       "colors": [
+        "black",
+        "red"
+       ],
+       "stadium": "Toyota Field",
+       "capacity": 8296,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 25,
+   "rounds": 30,
+   "promotion": "None (no promotion to MLS); USL plans pro/rel with USL League One from 2028 with the planned USL Premier",
+   "relegation": "None currently",
+   "playoffs": "Top 8 per conference qualify for single-game knockout playoffs leading to the USL Championship Final",
+   "europe": null,
+   "foreignerRules": "No specific international limit stated (US visa rules apply)",
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 3,
+   "name": "USL League One / MLS Next Pro (reserve-style league of MLS clubs)",
+   "groups": 2,
+   "teamsPerGroup": 15
+  },
+  {
+   "level": 4,
+   "name": "USL League Two / NPSL (amateur, regional divisions)",
+   "groups": null,
+   "teamsPerGroup": null
+  }
+ ],
+ "cups": [
+  {
+   "name": "U.S. Open Cup (Lamar Hunt)",
+   "format": "Single-leg knockout open to amateur and pro clubs; MLS participation partly via selected teams",
+   "entrants": "MLS, USL Championship, USL League One, MLS Next Pro, amateur qualifiers"
+  },
+  {
+   "name": "Leagues Cup",
+   "format": "MLS vs Liga MX tournament in summer",
+   "entrants": "MLS and Liga MX clubs"
+  },
+  {
+   "name": "USL Cup (USL Jägermeister Cup)",
+   "format": "Group-stage cup among USL Championship and League One clubs",
+   "entrants": "USL Championship + USL League One"
+  },
+  {
+   "name": "Canadian Championship",
+   "format": "Knockout for Canadian clubs",
+   "entrants": "Toronto FC, CF Montréal, Vancouver Whitecaps + CPL clubs"
+  }
+ ],
+ "youth": "MLS NEXT (academy U13-U19) and MLS NEXT Pro (reserve/second teams, tier 3 pro league); Homegrown Player rule lets clubs sign academy players outside the draft.",
+ "notes": "No promotion/relegation between MLS and USL. Canadian MLS clubs (Toronto, Montréal, Vancouver) play in MLS. MLS salary cap with allocation money (GAM/TAM); MLS SuperDraft. 2026 season Feb 21 - Nov 7 with a World Cup break; a shortened 14-match season is planned in early 2027 before MLS moves to a summer-spring (European) calendar from 2027/28. USL Championship conferences inferred from standings; city names added from general knowledge. Transfer windows not verified (MLS primary window Feb-Apr, secondary July-Aug)."
+}

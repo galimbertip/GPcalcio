@@ -1,0 +1,760 @@
+{
+ "code": "BRA",
+ "country": "Brasile",
+ "season": "2026",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_A",
+  "https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_B",
+  "https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_C"
+ ],
+ "transferWindows": {
+  "summer": null,
+  "winter": null
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "Campeonato Brasileiro Série A",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "Athletico Paranaense",
+       "city": "Curitiba",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Arena da Baixada",
+       "capacity": 42372,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Mineiro",
+       "city": "Belo Horizonte",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Arena MRV",
+       "capacity": 44892,
+       "bTeam": false
+      },
+      {
+       "name": "Bahia",
+       "city": "Salvador",
+       "colors": [
+        "blue",
+        "red",
+        "white"
+       ],
+       "stadium": "Arena Fonte Nova",
+       "capacity": 50052,
+       "bTeam": false
+      },
+      {
+       "name": "Botafogo",
+       "city": "Rio de Janeiro",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Estádio Nilton Santos",
+       "capacity": 44661,
+       "bTeam": false
+      },
+      {
+       "name": "Chapecoense",
+       "city": "Chapecó",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Arena Condá",
+       "capacity": 20089,
+       "bTeam": false
+      },
+      {
+       "name": "Corinthians",
+       "city": "São Paulo",
+       "colors": [
+        "white",
+        "black"
+       ],
+       "stadium": "Neo Química Arena",
+       "capacity": 47252,
+       "bTeam": false
+      },
+      {
+       "name": "Coritiba",
+       "city": "Curitiba",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Couto Pereira",
+       "capacity": 40502,
+       "bTeam": false
+      },
+      {
+       "name": "Cruzeiro",
+       "city": "Belo Horizonte",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Mineirão",
+       "capacity": 66658,
+       "bTeam": false
+      },
+      {
+       "name": "Flamengo",
+       "city": "Rio de Janeiro",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Maracanã",
+       "capacity": 78838,
+       "bTeam": false
+      },
+      {
+       "name": "Fluminense",
+       "city": "Rio de Janeiro",
+       "colors": [
+        "maroon",
+        "green",
+        "white"
+       ],
+       "stadium": "Maracanã",
+       "capacity": 78838,
+       "bTeam": false
+      },
+      {
+       "name": "Grêmio",
+       "city": "Porto Alegre",
+       "colors": [
+        "blue",
+        "black",
+        "white"
+       ],
+       "stadium": "Arena do Grêmio",
+       "capacity": 60540,
+       "bTeam": false
+      },
+      {
+       "name": "Internacional",
+       "city": "Porto Alegre",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Beira-Rio",
+       "capacity": 49055,
+       "bTeam": false
+      },
+      {
+       "name": "Mirassol",
+       "city": "Mirassol",
+       "colors": [
+        "yellow",
+        "green"
+       ],
+       "stadium": "Campos Maia",
+       "capacity": 14534,
+       "bTeam": false
+      },
+      {
+       "name": "Palmeiras",
+       "city": "São Paulo",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Nubank Parque (Allianz Parque)",
+       "capacity": 43713,
+       "bTeam": false
+      },
+      {
+       "name": "Red Bull Bragantino",
+       "city": "Bragança Paulista",
+       "colors": [
+        "white",
+        "red"
+       ],
+       "stadium": "Cícero de Souza Marques",
+       "capacity": 12000,
+       "bTeam": false
+      },
+      {
+       "name": "Remo",
+       "city": "Belém",
+       "colors": [
+        "navy",
+        "white"
+       ],
+       "stadium": "Mangueirão",
+       "capacity": 53645,
+       "bTeam": false
+      },
+      {
+       "name": "Santos",
+       "city": "Santos",
+       "colors": [
+        "white",
+        "black"
+       ],
+       "stadium": "Vila Belmiro",
+       "capacity": 16068,
+       "bTeam": false
+      },
+      {
+       "name": "São Paulo",
+       "city": "São Paulo",
+       "colors": [
+        "white",
+        "red",
+        "black"
+       ],
+       "stadium": "MorumBIS",
+       "capacity": 66671,
+       "bTeam": false
+      },
+      {
+       "name": "Vasco da Gama",
+       "city": "Rio de Janeiro",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "São Januário",
+       "capacity": 24584,
+       "bTeam": false
+      },
+      {
+       "name": "Vitória",
+       "city": "Salvador",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Barradão",
+       "capacity": 30793,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 20,
+   "rounds": 38,
+   "promotion": null,
+   "relegation": "Bottom 4 (17th-20th) relegated to Série B",
+   "playoffs": null,
+   "europe": "1-5 Copa Libertadores (plus Copa do Brasil winner and runner-up), next 6 Copa Sudamericana",
+   "foreignerRules": "Max 9 foreign players per matchday squad; no squad limit (2026)",
+   "bTeamsAllowed": false
+  },
+  {
+   "level": 2,
+   "name": "Campeonato Brasileiro Série B",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "América Mineiro",
+       "city": "Belo Horizonte",
+       "colors": [
+        "green",
+        "black"
+       ],
+       "stadium": "Arena Independência",
+       "capacity": 23018,
+       "bTeam": false
+      },
+      {
+       "name": "Athletic Club",
+       "city": "São João del-Rei",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Arena Sicredi",
+       "capacity": 6000,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Goianiense",
+       "city": "Goiânia",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Antônio Accioly",
+       "capacity": 12500,
+       "bTeam": false
+      },
+      {
+       "name": "Avaí",
+       "city": "Florianópolis",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Ressacada",
+       "capacity": 17826,
+       "bTeam": false
+      },
+      {
+       "name": "Botafogo-SP",
+       "city": "Ribeirão Preto",
+       "colors": [
+        "red",
+        "white",
+        "black"
+       ],
+       "stadium": "Santa Cruz",
+       "capacity": 29292,
+       "bTeam": false
+      },
+      {
+       "name": "Ceará",
+       "city": "Fortaleza",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Castelão",
+       "capacity": 57876,
+       "bTeam": false
+      },
+      {
+       "name": "CRB",
+       "city": "Maceió",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Rei Pelé",
+       "capacity": 17126,
+       "bTeam": false
+      },
+      {
+       "name": "Criciúma",
+       "city": "Criciúma",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Heriberto Hülse",
+       "capacity": 19225,
+       "bTeam": false
+      },
+      {
+       "name": "Cuiabá",
+       "city": "Cuiabá",
+       "colors": [
+        "green",
+        "yellow"
+       ],
+       "stadium": "Arena Pantanal",
+       "capacity": 44000,
+       "bTeam": false
+      },
+      {
+       "name": "Fortaleza",
+       "city": "Fortaleza",
+       "colors": [
+        "red",
+        "blue",
+        "white"
+       ],
+       "stadium": "Castelão",
+       "capacity": 57876,
+       "bTeam": false
+      },
+      {
+       "name": "Goiás",
+       "city": "Goiânia",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Estádio da Serrinha",
+       "capacity": 14450,
+       "bTeam": false
+      },
+      {
+       "name": "Juventude",
+       "city": "Caxias do Sul",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Alfredo Jaconi",
+       "capacity": 19924,
+       "bTeam": false
+      },
+      {
+       "name": "Londrina",
+       "city": "Londrina",
+       "colors": [
+        "sky blue",
+        "white"
+       ],
+       "stadium": "Estádio do Café",
+       "capacity": 31000,
+       "bTeam": false
+      },
+      {
+       "name": "Náutico",
+       "city": "Recife",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Aflitos",
+       "capacity": 22856,
+       "bTeam": false
+      },
+      {
+       "name": "Novorizontino",
+       "city": "Novo Horizonte",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Jorge Ismael de Biasi",
+       "capacity": 16000,
+       "bTeam": false
+      },
+      {
+       "name": "Operário Ferroviário",
+       "city": "Ponta Grossa",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Germano Krüger",
+       "capacity": 10632,
+       "bTeam": false
+      },
+      {
+       "name": "Ponte Preta",
+       "city": "Campinas",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Moisés Lucarelli",
+       "capacity": 19728,
+       "bTeam": false
+      },
+      {
+       "name": "São Bernardo",
+       "city": "São Bernardo do Campo",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "1º de Maio",
+       "capacity": 15159,
+       "bTeam": false
+      },
+      {
+       "name": "Sport Recife",
+       "city": "Recife",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Ilha do Retiro",
+       "capacity": 32983,
+       "bTeam": false
+      },
+      {
+       "name": "Vila Nova",
+       "city": "Goiânia",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Onésio Brasileiro Alvarenga",
+       "capacity": 6500,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 20,
+   "rounds": 38,
+   "promotion": "Top 2 promoted directly; 3rd-6th play two-leg promotion play-offs (higher seed hosts 2nd leg and advances on aggregate tie) for 2 more places",
+   "relegation": "Bottom 4 relegated to Série C",
+   "playoffs": "3v6, 4v5 two legs; winners promoted (4 promoted in total)",
+   "europe": null,
+   "foreignerRules": "Max 9 foreign players per match (CBF rule, assumed same as Série A)",
+   "bTeamsAllowed": false
+  },
+  {
+   "level": 3,
+   "name": "Campeonato Brasileiro Série C",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "Amazonas",
+       "city": "Manaus",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Carlos Zamith",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Anápolis",
+       "city": "Anápolis",
+       "colors": null,
+       "stadium": "Jonas Duarte",
+       "capacity": 14000,
+       "bTeam": false
+      },
+      {
+       "name": "Barra",
+       "city": "Itajaí",
+       "colors": null,
+       "stadium": "Arena Barra FC",
+       "capacity": 5500,
+       "bTeam": false
+      },
+      {
+       "name": "Botafogo-PB",
+       "city": "João Pessoa",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Almeidão",
+       "capacity": 25770,
+       "bTeam": false
+      },
+      {
+       "name": "Brusque",
+       "city": "Brusque",
+       "colors": [
+        "yellow",
+        "green"
+       ],
+       "stadium": "Augusto Bauer",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Caxias",
+       "city": "Caxias do Sul",
+       "colors": [
+        "maroon",
+        "white"
+       ],
+       "stadium": "Centenário",
+       "capacity": 22132,
+       "bTeam": false
+      },
+      {
+       "name": "Confiança",
+       "city": "Aracaju",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Batistão",
+       "capacity": 15575,
+       "bTeam": false
+      },
+      {
+       "name": "Ferroviária",
+       "city": "Araraquara",
+       "colors": [
+        "maroon",
+        "white"
+       ],
+       "stadium": "Fonte Luminosa",
+       "capacity": 20000,
+       "bTeam": false
+      },
+      {
+       "name": "Figueirense",
+       "city": "Florianópolis",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Orlando Scarpelli",
+       "capacity": 19584,
+       "bTeam": false
+      },
+      {
+       "name": "Floresta",
+       "city": "Fortaleza",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Presidente Vargas",
+       "capacity": 20262,
+       "bTeam": false
+      },
+      {
+       "name": "Guarani",
+       "city": "Campinas",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Brinco de Ouro",
+       "capacity": 29130,
+       "bTeam": false
+      },
+      {
+       "name": "Inter de Limeira",
+       "city": "Limeira",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Major José Levy Sobrinho",
+       "capacity": 23475,
+       "bTeam": false
+      },
+      {
+       "name": "Itabaiana",
+       "city": "Itabaiana",
+       "colors": null,
+       "stadium": "Etelvino Mendonça",
+       "capacity": 12000,
+       "bTeam": false
+      },
+      {
+       "name": "Ituano",
+       "city": "Itu",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Novelli Júnior",
+       "capacity": 18560,
+       "bTeam": false
+      },
+      {
+       "name": "Maranhão",
+       "city": "São Luís",
+       "colors": null,
+       "stadium": "Castelão",
+       "capacity": 40149,
+       "bTeam": false
+      },
+      {
+       "name": "Maringá",
+       "city": "Maringá",
+       "colors": null,
+       "stadium": "Willie Davids",
+       "capacity": 16226,
+       "bTeam": false
+      },
+      {
+       "name": "Paysandu",
+       "city": "Belém",
+       "colors": [
+        "sky blue",
+        "white"
+       ],
+       "stadium": "Curuzu",
+       "capacity": 16200,
+       "bTeam": false
+      },
+      {
+       "name": "Santa Cruz",
+       "city": "Recife",
+       "colors": [
+        "black",
+        "white",
+        "red"
+       ],
+       "stadium": "Arruda",
+       "capacity": 60044,
+       "bTeam": false
+      },
+      {
+       "name": "Volta Redonda",
+       "city": "Volta Redonda",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Raulino de Oliveira",
+       "capacity": 20255,
+       "bTeam": false
+      },
+      {
+       "name": "Ypiranga",
+       "city": "Erechim",
+       "colors": null,
+       "stadium": "Colosso da Lagoa",
+       "capacity": 22000,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 20,
+   "rounds": null,
+   "promotion": "Stage 2: two groups of 4 (home and away); top 2 of each group promoted to Série B (4 total); group winners play the final",
+   "relegation": "Bottom 2 of Stage 1 relegated to Série D",
+   "playoffs": "Stage 1: single round robin (19 rounds), top 8 to Stage 2 (6 rounds), then final",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 4,
+   "name": "Campeonato Brasileiro Série D",
+   "groups": null,
+   "teamsPerGroup": null
+  },
+  {
+   "level": 5,
+   "name": "State championships (Campeonatos Estaduais, 27 states, Jan-Apr)",
+   "groups": 27,
+   "teamsPerGroup": null
+  }
+ ],
+ "cups": [
+  {
+   "name": "Copa do Brasil",
+   "format": "Knockout: early rounds single-leg, from round of 16 two legs; final two legs (Nov/Dec)",
+   "entrants": "~126 clubs: Série A/B, state championship qualifiers, Série D/C clubs"
+  },
+  {
+   "name": "Supercopa do Brasil",
+   "format": "Single match (Feb)",
+   "entrants": "Série A champion vs Copa do Brasil winner"
+  },
+  {
+   "name": "State championships (Paulistão, Carioca, Mineiro, Gaúcho, ...)",
+   "format": "State leagues + knockout, January-March/April",
+   "entrants": "All clubs of each state (top clubs play their state's first division)"
+  },
+  {
+   "name": "Regional cups (Copa do Nordeste, Copa Verde)",
+   "format": "Group stage + knockout",
+   "entrants": "Clubs from North-East / North & Centre-West"
+  }
+ ],
+ "youth": "Brasileirão Sub-20 and Sub-17, Copa São Paulo de Futebol Júnior (U20, January, huge tournament), Copa do Brasil Sub-20.",
+ "notes": "Calendar-year season (2026: 28 Jan - 2 Dec, with a pause for the World Cup). Jan-Mar dominated by state championships (Estaduais) alongside the early national league. Very frequent midweek rounds. Data is for the 2026 season (2027 lists not yet available). Transfer windows not verified (Brazil typically has a long window in Jan-Mar and a mid-season window in July)."
+}

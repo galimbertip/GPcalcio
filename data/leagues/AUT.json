@@ -1,0 +1,375 @@
+{
+ "code": "AUT",
+ "country": "Austria",
+ "season": "2026/27",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026–27_Austrian_Football_Bundesliga",
+  "https://en.wikipedia.org/wiki/2026–27_Austrian_Football_Second_League"
+ ],
+ "transferWindows": {
+  "summer": null,
+  "winter": null
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "Austrian Bundesliga",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "SC Austria Lustenau",
+       "city": "Lustenau",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Sun Minimeal Arena",
+       "capacity": 5138,
+       "bTeam": false
+      },
+      {
+       "name": "FK Austria Wien",
+       "city": "Vienna",
+       "colors": [
+        "violet",
+        "white"
+       ],
+       "stadium": "Generali Arena",
+       "capacity": 17656,
+       "bTeam": false
+      },
+      {
+       "name": "Grazer AK",
+       "city": "Graz",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Merkur-Arena",
+       "capacity": 16364,
+       "bTeam": false
+      },
+      {
+       "name": "LASK",
+       "city": "Linz",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Raiffeisen Arena",
+       "capacity": 19080,
+       "bTeam": false
+      },
+      {
+       "name": "SK Rapid Wien",
+       "city": "Vienna",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Allianz Stadion",
+       "capacity": 28600,
+       "bTeam": false
+      },
+      {
+       "name": "Red Bull Salzburg",
+       "city": "Wals-Siezenheim",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Red Bull Arena",
+       "capacity": 30188,
+       "bTeam": false
+      },
+      {
+       "name": "SCR Altach",
+       "city": "Altach",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Stadion Schnabelholz",
+       "capacity": 8500,
+       "bTeam": false
+      },
+      {
+       "name": "SV Ried",
+       "city": "Ried im Innkreis",
+       "colors": [
+        "green",
+        "black"
+       ],
+       "stadium": "Keine Sorgen Arena",
+       "capacity": 7680,
+       "bTeam": false
+      },
+      {
+       "name": "SK Sturm Graz",
+       "city": "Graz",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Merkur-Arena",
+       "capacity": 16364,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Hartberg",
+       "city": "Hartberg",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Profertil Arena Hartberg",
+       "capacity": 5024,
+       "bTeam": false
+      },
+      {
+       "name": "Wolfsberger AC",
+       "city": "Wolfsberg",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Lavanttal-Arena",
+       "capacity": 7300,
+       "bTeam": false
+      },
+      {
+       "name": "WSG Tirol",
+       "city": "Innsbruck",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Tivoli Stadion Tirol",
+       "capacity": 16008,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 12,
+   "rounds": 32,
+   "promotion": null,
+   "relegation": "Last of the relegation round relegated to 2. Liga",
+   "playoffs": "22 rounds (double round robin), then top 6 Championship round and bottom 6 Relegation round (10 more rounds); from 2026/27 points are NOT halved. Winner of a play-off among top relegation-round teams and the 4th/5th of the championship round gets the last UECL place.",
+   "europe": "Champion UCL, 2nd UCL qualifying, cup winner UEL, 3rd-4th UEL/UECL qualifying, play-off winner UECL (exact allocation not verified)",
+   "foreignerRules": "'Österreicher-Topf': clubs fielding enough Austrian-eligible players receive extra TV money; no hard quota",
+   "bTeamsAllowed": false
+  },
+  {
+   "level": 2,
+   "name": "2. Liga (Admiral 2. Liga)",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "FC Admira Wacker",
+       "city": "Maria Enzersdorf",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Datenpol Arena",
+       "capacity": 10600,
+       "bTeam": false
+      },
+      {
+       "name": "SKU Amstetten",
+       "city": "Amstetten",
+       "colors": null,
+       "stadium": "Ertl Glas Stadion",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "SV Austria Salzburg",
+       "city": "Salzburg",
+       "colors": [
+        "violet",
+        "white"
+       ],
+       "stadium": "Max Aicher Stadion",
+       "capacity": 1566,
+       "bTeam": false
+      },
+      {
+       "name": "Austria Wien II",
+       "city": "Vienna",
+       "colors": [
+        "violet",
+        "white"
+       ],
+       "stadium": "Generali Arena",
+       "capacity": 17500,
+       "bTeam": true
+      },
+      {
+       "name": "FC Blau-Weiß Linz",
+       "city": "Linz",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Hofmann Personal Stadion",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "SW Bregenz",
+       "city": "Bregenz",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "ImmoAgentur Stadion",
+       "capacity": 12000,
+       "bTeam": false
+      },
+      {
+       "name": "First Vienna FC",
+       "city": "Vienna",
+       "colors": [
+        "blue",
+        "yellow"
+       ],
+       "stadium": "Hohe Warte Stadium",
+       "capacity": 5500,
+       "bTeam": false
+      },
+      {
+       "name": "Floridsdorfer AC",
+       "city": "Vienna",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "FAC-Platz",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Kapfenberger SV",
+       "city": "Kapfenberg",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Franz Fekete Stadium",
+       "capacity": 10000,
+       "bTeam": false
+      },
+      {
+       "name": "FC Liefering",
+       "city": "Salzburg",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Untersberg-Arena",
+       "capacity": 4128,
+       "bTeam": true
+      },
+      {
+       "name": "SK Rapid II",
+       "city": "Vienna",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Allianz Stadion",
+       "capacity": 28345,
+       "bTeam": true
+      },
+      {
+       "name": "Sturm Graz II",
+       "city": "Graz",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Merkur Arena",
+       "capacity": 16364,
+       "bTeam": true
+      },
+      {
+       "name": "SKN St. Pölten",
+       "city": "St. Pölten",
+       "colors": [
+        "blue",
+        "yellow"
+       ],
+       "stadium": "NV Arena",
+       "capacity": 8000,
+       "bTeam": false
+      },
+      {
+       "name": "ASK Voitsberg",
+       "city": "Voitsberg",
+       "colors": null,
+       "stadium": "Münzer Bioindustrie Sportpark",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "FC Wacker Innsbruck",
+       "city": "Innsbruck",
+       "colors": [
+        "green",
+        "black"
+       ],
+       "stadium": "Tivoli Stadion Tirol",
+       "capacity": 17000,
+       "bTeam": false
+      },
+      {
+       "name": "FC Hertha Wels",
+       "city": "Wels",
+       "colors": null,
+       "stadium": "Huber Arena",
+       "capacity": 3000,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 16,
+   "rounds": 30,
+   "promotion": "Champion promoted (licence required; reserve teams cannot be promoted)",
+   "relegation": "Bottom 3 relegated to Regionalliga (number may vary with licensing)",
+   "playoffs": null,
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 3,
+   "name": "Regionalliga (Ost, Mitte, Salzburg, Tirol, Vorarlberg / West)",
+   "groups": 5,
+   "teamsPerGroup": 16
+  },
+  {
+   "level": 4,
+   "name": "Landesligen (by state)",
+   "groups": 9,
+   "teamsPerGroup": 16
+  }
+ ],
+ "cups": [
+  {
+   "name": "ÖFB Cup",
+   "format": "Single-leg knockout from round 1 (July), 64 teams; final in May (Wörthersee Stadion Klagenfurt usually)",
+   "entrants": "Bundesliga, 2. Liga (non-reserve), Regionalliga and regional cup winners"
+  }
+ ],
+ "youth": "ÖFB Jugendliga (U15/U16/U18 academy leagues). Reserve teams (Austria Wien II, Rapid II, Sturm II, FC Liefering = Salzburg's farm team) play in the 2. Liga and Regionalliga.",
+ "notes": "Long winter break (mid December - early/mid February). Points halving after regular season abolished for 2026/27 (per Wikipedia). European spots allocation not verified for 2026/27. Transfer window dates not verified."
+}

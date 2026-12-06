@@ -1,0 +1,248 @@
+{
+ "code": "KSA",
+ "country": "Arabia Saudita",
+ "season": "2026/27",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026–27_Saudi_Pro_League",
+  "https://www.footballtransfers.com/en/transfer-news/uk-premier-league/2026/05/summer-transfer-window-2026-date-times-open-close-premier-league-la-liga-serie-a-bundesliga-ligue-1-saudi-arabia"
+ ],
+ "transferWindows": {
+  "summer": "2026-07-22..2026-10-12",
+  "winter": null
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "Saudi Pro League (Roshn)",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "Abha",
+       "city": "Abha",
+       "colors": [
+        "green",
+        "yellow"
+       ],
+       "stadium": "Al-Mahalah Stadium",
+       "capacity": 20000,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Ahli",
+       "city": "Jeddah",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "King Abdullah Sports City Stadium",
+       "capacity": 60342,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Diriyah",
+       "city": "Diriyah",
+       "colors": null,
+       "stadium": "SHG Arena",
+       "capacity": 13537,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Ettifaq",
+       "city": "Dammam",
+       "colors": [
+        "green",
+        "red"
+       ],
+       "stadium": "EGO Stadium",
+       "capacity": 12984,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Faisaly",
+       "city": "Harmah",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Al-Majma'ah Sports City Stadium",
+       "capacity": 7000,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Fateh",
+       "city": "Al-Mubarraz",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Maydan Tamweel Aloula",
+       "capacity": 11851,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Fayha",
+       "city": "Majmaah",
+       "colors": [
+        "orange",
+        "blue"
+       ],
+       "stadium": "Majmaah Sports City Stadium",
+       "capacity": 6843,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Hazem",
+       "city": "Ar Rass",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Al-Hazem Club Stadium",
+       "capacity": 5100,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Hilal",
+       "city": "Riyadh",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Kingdom Arena",
+       "capacity": 26090,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Ittihad",
+       "city": "Jeddah",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "King Abdullah Sports City Stadium",
+       "capacity": 60342,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Khaleej",
+       "city": "Saihat",
+       "colors": [
+        "green",
+        "yellow"
+       ],
+       "stadium": "Prince Mohamed bin Fahd Stadium",
+       "capacity": 22042,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Kholood",
+       "city": "Ar Rass",
+       "colors": null,
+       "stadium": "Al-Hazem Club Stadium",
+       "capacity": 5100,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Nassr",
+       "city": "Riyadh",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": "Al-Awwal Park",
+       "capacity": 26004,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Qadsiah",
+       "city": "Khobar",
+       "colors": [
+        "red",
+        "yellow"
+       ],
+       "stadium": "Prince Mohamed bin Fahd Stadium",
+       "capacity": 22042,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Riyadh",
+       "city": "Riyadh",
+       "colors": null,
+       "stadium": "SHG Arena",
+       "capacity": 13537,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Shabab",
+       "city": "Riyadh",
+       "colors": [
+        "white",
+        "black"
+       ],
+       "stadium": "SHG Arena",
+       "capacity": 13537,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Taawoun",
+       "city": "Buraidah",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": "King Abdullah Sports City Stadium (Buraidah)",
+       "capacity": 30180,
+       "bTeam": false
+      },
+      {
+       "name": "Neom SC",
+       "city": "Tabuk",
+       "colors": null,
+       "stadium": "King Khalid Sport City Stadium",
+       "capacity": 12000,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 18,
+   "rounds": 34,
+   "promotion": null,
+   "relegation": "Bottom 3 (16th-18th) relegated to First Division League",
+   "playoffs": null,
+   "europe": "Top 3 AFC Champions League Elite league stage, 4th-5th ACL Elite preliminary stage, next AFC Champions League Two; additional Gulf Club Champions League places",
+   "foreignerRules": "10 registered foreign players (8 any age + 2 U21); max 8 in a league matchday squad",
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 2,
+   "name": "Saudi First Division League",
+   "groups": 1,
+   "teamsPerGroup": 18
+  },
+  {
+   "level": 3,
+   "name": "Saudi Second Division League",
+   "groups": 2,
+   "teamsPerGroup": 16
+  }
+ ],
+ "cups": [
+  {
+   "name": "King's Cup",
+   "format": "Single-leg knockout; final in May",
+   "entrants": "Pro League and First Division clubs"
+  },
+  {
+   "name": "Saudi Super Cup",
+   "format": "4-team final tournament",
+   "entrants": "League and cup top teams"
+  }
+ ],
+ "youth": "Saudi U21 / U19 / U17 Premier Leagues.",
+ "notes": "Foreign limit: 10 registered foreigners (8 any age + 2 aged U21); 8 may be listed per league match (10 in King's Cup/Super Cup). Summer transfer window 22 Jul - 12 Oct 2026 (per footballtransfers.com)."
+}

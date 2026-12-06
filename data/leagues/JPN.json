@@ -1,0 +1,288 @@
+{
+ "code": "JPN",
+ "country": "Giappone",
+ "season": "2026/27",
+ "sources": [
+  "https://en.wikipedia.org/wiki/2026–27_J1_League"
+ ],
+ "transferWindows": {
+  "summer": null,
+  "winter": null
+ },
+ "tiers": [
+  {
+   "level": 1,
+   "name": "J1 League",
+   "groups": [
+    {
+     "name": "",
+     "clubs": [
+      {
+       "name": "Kashima Antlers",
+       "city": "Kashima",
+       "colors": [
+        "red",
+        "navy"
+       ],
+       "stadium": "Kashima Soccer Stadium",
+       "capacity": 39095,
+       "bTeam": false
+      },
+      {
+       "name": "Mito HollyHock",
+       "city": "Mito",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Kasamatsu Stadium",
+       "capacity": 22002,
+       "bTeam": false
+      },
+      {
+       "name": "Urawa Red Diamonds",
+       "city": "Saitama",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Saitama Stadium 2002",
+       "capacity": 62040,
+       "bTeam": false
+      },
+      {
+       "name": "JEF United Chiba",
+       "city": "Chiba",
+       "colors": [
+        "yellow",
+        "green"
+       ],
+       "stadium": "Fukuda Denshi Arena",
+       "capacity": 19470,
+       "bTeam": false
+      },
+      {
+       "name": "Kashiwa Reysol",
+       "city": "Kashiwa",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Sankyo Frontier Kashiwa Stadium",
+       "capacity": 15109,
+       "bTeam": false
+      },
+      {
+       "name": "FC Tokyo",
+       "city": "Chōfu, Tokyo",
+       "colors": [
+        "blue",
+        "red"
+       ],
+       "stadium": "Ajinomoto Stadium",
+       "capacity": 47851,
+       "bTeam": false
+      },
+      {
+       "name": "Tokyo Verdy",
+       "city": "Chōfu, Tokyo",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Ajinomoto Stadium",
+       "capacity": 47851,
+       "bTeam": false
+      },
+      {
+       "name": "FC Machida Zelvia",
+       "city": "Machida",
+       "colors": [
+        "blue",
+        "navy"
+       ],
+       "stadium": "Machida GION Stadium",
+       "capacity": 15320,
+       "bTeam": false
+      },
+      {
+       "name": "Kawasaki Frontale",
+       "city": "Kawasaki",
+       "colors": [
+        "sky blue",
+        "black"
+       ],
+       "stadium": "Uvance Todoroki Stadium by Fujitsu",
+       "capacity": 26827,
+       "bTeam": false
+      },
+      {
+       "name": "Yokohama F. Marinos",
+       "city": "Yokohama",
+       "colors": [
+        "blue",
+        "white",
+        "red"
+       ],
+       "stadium": "Nissan Stadium",
+       "capacity": 71624,
+       "bTeam": false
+      },
+      {
+       "name": "Shimizu S-Pulse",
+       "city": "Shizuoka",
+       "colors": [
+        "orange",
+        "white"
+       ],
+       "stadium": "IAI Stadium Nihondaira",
+       "capacity": 19594,
+       "bTeam": false
+      },
+      {
+       "name": "Nagoya Grampus",
+       "city": "Nagoya / Toyota",
+       "colors": [
+        "red",
+        "yellow"
+       ],
+       "stadium": "Toyota Stadium",
+       "capacity": 42753,
+       "bTeam": false
+      },
+      {
+       "name": "Kyoto Sanga",
+       "city": "Kameoka",
+       "colors": [
+        "purple",
+        "white"
+       ],
+       "stadium": "Sanga Stadium by Kyocera",
+       "capacity": 21269,
+       "bTeam": false
+      },
+      {
+       "name": "Gamba Osaka",
+       "city": "Suita",
+       "colors": [
+        "blue",
+        "black"
+       ],
+       "stadium": "Panasonic Stadium Suita",
+       "capacity": 39694,
+       "bTeam": false
+      },
+      {
+       "name": "Cerezo Osaka",
+       "city": "Osaka",
+       "colors": [
+        "pink",
+        "navy"
+       ],
+       "stadium": "Yodoko Sakura Stadium",
+       "capacity": 24481,
+       "bTeam": false
+      },
+      {
+       "name": "Vissel Kobe",
+       "city": "Kobe",
+       "colors": [
+        "crimson",
+        "black"
+       ],
+       "stadium": "Noevir Stadium Kobe",
+       "capacity": 27974,
+       "bTeam": false
+      },
+      {
+       "name": "Fagiano Okayama",
+       "city": "Okayama",
+       "colors": [
+        "red",
+        "navy"
+       ],
+       "stadium": "JFE Harenokuni Stadium",
+       "capacity": 15479,
+       "bTeam": false
+      },
+      {
+       "name": "Sanfrecce Hiroshima",
+       "city": "Hiroshima",
+       "colors": [
+        "purple",
+        "white"
+       ],
+       "stadium": "Edion Peace Wing Hiroshima",
+       "capacity": 28407,
+       "bTeam": false
+      },
+      {
+       "name": "Avispa Fukuoka",
+       "city": "Fukuoka",
+       "colors": [
+        "navy",
+        "silver"
+       ],
+       "stadium": "Best Denki Stadium",
+       "capacity": 21546,
+       "bTeam": false
+      },
+      {
+       "name": "V-Varen Nagasaki",
+       "city": "Nagasaki",
+       "colors": [
+        "orange",
+        "blue"
+       ],
+       "stadium": "Peace Stadium Connected by SoftBank",
+       "capacity": 20268,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 20,
+   "rounds": 38,
+   "promotion": null,
+   "relegation": "Bottom clubs relegated to J2 (exact number for 2026/27 not verified; 3 in recent seasons)",
+   "playoffs": null,
+   "europe": "1st AFC Champions League Elite league stage (other AFC places not verified); Emperor's Cup winner also qualifies",
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 2,
+   "name": "J2 League",
+   "groups": 1,
+   "teamsPerGroup": 20
+  },
+  {
+   "level": 3,
+   "name": "J3 League",
+   "groups": 1,
+   "teamsPerGroup": 20
+  },
+  {
+   "level": 4,
+   "name": "Japan Football League (JFL)",
+   "groups": 1,
+   "teamsPerGroup": 16
+  }
+ ],
+ "cups": [
+  {
+   "name": "Emperor's Cup",
+   "format": "Single-leg open knockout; final in late season",
+   "entrants": "J1, J2, J3, JFL, prefectural qualifiers, university teams"
+  },
+  {
+   "name": "J.League Cup (Levain Cup)",
+   "format": "Knockout format for all J.League clubs; final at National Stadium",
+   "entrants": "J1, J2, J3 clubs"
+  }
+ ],
+ "youth": "Prince Takamado U-18 Premier League (club academies + high schools), All-Japan High School Championship.",
+ "notes": "2026/27 is the first J.League season spanning two calendar years (7 Aug 2026 - 6 Jun 2027) after the switch to an autumn-spring calendar; a winter break in the snowy period (approx. mid Dec - mid Feb). Foreign player rules: J.League allows up to 5 foreign players on the matchday sheet (partner-nation players exempt) - not verified for 2026/27."
+}
