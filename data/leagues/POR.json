@@ -5,7 +5,8 @@
  "sources": [
   "https://en.wikipedia.org/wiki/2026–27_Primeira_Liga",
   "https://en.wikipedia.org/wiki/2026–27_Liga_Portugal_2",
-  "https://en.wikipedia.org/wiki/2026–27_Liga_3_(Portugal)"
+  "https://en.wikipedia.org/wiki/2026–27_Liga_3_(Portugal)",
+  "https://en.wikipedia.org/wiki/2026–27_Campeonato_de_Portugal"
  ],
  "transferWindows": {
   "summer": "2026-07-01..2026-09-01",
@@ -633,15 +634,491 @@
    "europe": null,
    "foreignerRules": null,
    "bTeamsAllowed": true
-  }
- ],
- "regionalBelow": [
+  },
   {
    "level": 4,
    "name": "Campeonato de Portugal",
-   "groups": 4,
-   "teamsPerGroup": 14
-  },
+   "groups": [
+    {
+     "name": "Série A",
+     "clubs": [
+      {
+       "name": "Chaves B",
+       "city": "Chaves",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Braga B",
+       "city": "Braga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Limianos",
+       "city": "Ponte de Lima",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bragança",
+       "city": "Bragança",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tirsense",
+       "city": "Santo Tirso",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Montalegre",
+       "city": "Montalegre",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vila Meã",
+       "city": "Amarante",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Celoricense",
+       "city": "Celorico de Basto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rebordosa",
+       "city": "Paredes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ponte da Barca",
+       "city": "Ponte da Barca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Maria da Fonte",
+       "city": "Póvoa de Lanhoso",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Brito",
+       "city": "Guimarães",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Maia",
+       "city": "Maia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vinhais",
+       "city": "Vinhais",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Série B",
+     "clubs": [
+      {
+       "name": "Ovarense",
+       "city": "Ovar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Machico",
+       "city": "Machico",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Camacha",
+       "city": "Santa Cruz (Madeira)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Castro Daire",
+       "city": "Castro Daire",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sanjoanense",
+       "city": "São João da Madeira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Salgueiros",
+       "city": "Porto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Florgrade",
+       "city": "Gondomar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cinfães",
+       "city": "Cinfães",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União de Lamas",
+       "city": "Santa Maria da Feira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Calheta",
+       "city": "Calheta (Madeira)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Beira-Mar",
+       "city": "Aveiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Alpendorada",
+       "city": "Marco de Canaveses",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Guarda",
+       "city": "Guarda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sousense",
+       "city": "Paredes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Série C",
+     "clubs": [
+      {
+       "name": "Oliveira do Hospital",
+       "city": "Oliveira do Hospital",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União da Serra",
+       "city": "Leiria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Marialvas",
+       "city": "Cantanhede",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mortágua",
+       "city": "Mortágua",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "O Elvas",
+       "city": "Elvas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Benfica Castelo Branco",
+       "city": "Castelo Branco",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Naval 1893",
+       "city": "Figueira da Foz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nogueirense",
+       "city": "Oliveira de Azeméis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético da Malveira",
+       "city": "Mafra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Fátima",
+       "city": "Ourém",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Alverca B",
+       "city": "Alverca do Ribatejo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Sertanense",
+       "city": "Sertã",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nazarenos",
+       "city": "Nazaré",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Fazendense",
+       "city": "Almeirim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Série D",
+     "clubs": [
+      {
+       "name": "Sintrense",
+       "city": "Sintra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Imortal",
+       "city": "Albufeira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Serpa",
+       "city": "Serpa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Juventude de Évora",
+       "city": "Évora",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Amora",
+       "city": "Seixal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Real",
+       "city": "Sintra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lajense",
+       "city": "Lajes do Pico",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lagoa",
+       "city": "Lagoa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Alcochetense",
+       "city": "Alcochete",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vitória de Setúbal",
+       "city": "Setúbal",
+       "colors": null,
+       "stadium": "Estádio do Bonfim",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "1.º Dezembro",
+       "city": "Sintra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santa Clara B",
+       "city": "Ponta Delgada",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Portel",
+       "city": "Portel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mineiro Aljustrelense",
+       "city": "Aljustrel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 56,
+   "rounds": 26,
+   "promotion": "First phase in 4 geographic series of 14; the series winners (top-placed eligible club of each series) go to the promotion play-offs for places in Liga 3",
+   "relegation": "13th and 14th of each series relegated to the district championships (AF leagues); 11th plays the relegation play-off",
+   "playoffs": "Promotion play-offs among series winners for Liga 3 places; relegation play-offs for 11th-placed clubs",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true
+  }
+ ],
+ "regionalBelow": [
   {
    "level": 5,
    "name": "Campeonatos Distritais (district FA leagues)",
@@ -667,5 +1144,56 @@
   }
  ],
  "youth": "Campeonato Nacional Sub-19 / Sub-17 / Sub-15; UEFA Youth League participation; Liga Revelação (U23) for pro clubs' U23 teams.",
- "notes": "B teams (Benfica B, Porto B, Sporting B, Vitória B) play in LP2/Liga 3 but cannot be promoted to the same division as their first team. Madeira (Marítimo, Nacional) and Azores (Santa Clara) clubs play in the national league. Short Christmas break. Promotion stage details of Liga 3 are summarized. Winter window dates indicative."
+ "notes": "B teams (Benfica B, Porto B, Sporting B, Vitória B) play in LP2/Liga 3 but cannot be promoted to the same division as their first team. Madeira (Marítimo, Nacional) and Azores (Santa Clara) clubs play in the national league. Short Christmas break. Promotion stage details of Liga 3 are summarized. Winter window dates indicative. Campeonato de Portugal (level 4) club lists from the 2026-27 Wikipedia page (56 clubs: 4 relegated from Liga 3, 32 retained, 20 promoted from districts). Stadiums/capacities/colors not on that page (null); cities from general knowledge. District leagues remain structure only.",
+ "youthLeagues": [
+  {
+   "name": "Liga Revelação (U23)",
+   "ageGroup": "U23",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": null,
+   "format": "Liga Portugal U23 league for professional clubs' teams (approx. 16 teams), regular phase then title phase; overage players limited"
+  },
+  {
+   "name": "Campeonato Nacional de Juniores A – 1.ª Divisão",
+   "ageGroup": "U19",
+   "level": 1,
+   "groups": 2,
+   "teamsPerGroup": null,
+   "format": "First phase in North and South series, then championship phase (top teams) and relegation phase; champion to UEFA Youth League domestic path"
+  },
+  {
+   "name": "Campeonato Nacional de Juniores A – 2.ª Divisão",
+   "ageGroup": "U19",
+   "level": 2,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Regional series (approx. 4-5), promotion to 1.ª Divisão, relegation to district leagues"
+  },
+  {
+   "name": "Campeonato Nacional de Juvenis B – 1.ª Divisão",
+   "ageGroup": "U17",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "National series (North/Centre/South), then championship phase"
+  },
+  {
+   "name": "Campeonato Nacional de Iniciados C – 1.ª Divisão",
+   "ageGroup": "U15",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "National series, then championship phase"
+  },
+  {
+   "name": "District (AF) youth championships",
+   "ageGroup": "U7-U19",
+   "level": 3,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "22 district associations run Juniores, Juvenis, Iniciados, Infantis, Benjamins, Traquinas and Petizes competitions"
+  }
+ ],
+ "youthNotes": "Portuguese categories: Petizes (U7, age 5-6, futebol de 3/5), Traquinas (U9, 7-8, futebol de 5), Benjamins (U11, 9-10, futebol de 7), Infantis (U13, 11-12, futebol de 7/9), Iniciados (U15, 13-14, 11-a-side), Juvenis (U17, 15-16, 11), Juniores (U19, 17-18, 11). B teams play in the senior Liga 2/Liga 3/Campeonato de Portugal. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
 }

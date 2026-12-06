@@ -4,7 +4,10 @@
  "season": "2026/27",
  "sources": [
   "https://en.wikipedia.org/wiki/2026–27_Belgian_Pro_League",
-  "https://en.wikipedia.org/wiki/2026–27_Challenger_Pro_League"
+  "https://en.wikipedia.org/wiki/2026–27_Challenger_Pro_League",
+  "https://en.wikipedia.org/wiki/2026–27_Belgian_Division_1",
+  "https://en.wikipedia.org/wiki/2026–27_Belgian_Division_2",
+  "https://en.wikipedia.org/wiki/2026–27_Belgian_Division_3"
  ],
  "transferWindows": {
   "summer": "2026-07-01..2026-09-01",
@@ -396,25 +399,1244 @@
    "europe": null,
    "foreignerRules": null,
    "bTeamsAllowed": true
+  },
+  {
+   "level": 3,
+   "name": "Belgian Division 1 (ex-National Division 1; VV and ACFF wings)",
+   "groups": [
+    {
+     "name": "Division 1 VV",
+     "clubs": [
+      {
+       "name": "Houtvenne",
+       "city": "Hulshout",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mandel United",
+       "city": "Izegem",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Roeselare",
+       "city": "Roeselare",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "OH Leuven U23",
+       "city": "Leuven",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Merelbeke",
+       "city": "Merelbeke",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Heist",
+       "city": "Heist-op-den-Berg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hoogstraten",
+       "city": "Hoogstraten",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Thes",
+       "city": "Tessenderlo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dessel",
+       "city": "Dessel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Belisia",
+       "city": "Bilzen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Knokke",
+       "city": "Knokke-Heist",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tienen",
+       "city": "Tienen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lyra-Lierse",
+       "city": "Lier",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Jong Cercle",
+       "city": "Bruges",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Harelbeke",
+       "city": "Harelbeke",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Zelzate",
+       "city": "Zelzate",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Division 1 ACFF",
+     "clubs": [
+      {
+       "name": "Rochefort",
+       "city": "Rochefort",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Meux",
+       "city": "La Bruyère",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "RWDM Brussels",
+       "city": "Brussels",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Union SG B",
+       "city": "Brussels",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Mons",
+       "city": "Mons",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tubize-Braine",
+       "city": "Tubize",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SL16 FC",
+       "city": "Liège",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Zébra Élites",
+       "city": "Charleroi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Olympic Charleroi",
+       "city": "Charleroi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Habay-la-Neuve",
+       "city": "Habay",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Onhaye",
+       "city": "Onhaye",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Flénu",
+       "city": "Mons",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 28,
+   "rounds": 30,
+   "promotion": "VV champion promoted to the Challenger Pro League (if licensed); ACFF: top 6 into promotion play-offs, winner promoted (licence-dependent)",
+   "relegation": "VV: bottom 2 relegated to Division 2 VV; ACFF: 7th-12th play relegation play-offs, bottom club(s) relegated to Division 2 ACFF",
+   "playoffs": "ACFF promotion play-off (top 6) and relegation play-off (7-12)",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true
+  },
+  {
+   "level": 4,
+   "name": "Belgian Division 2 (VV A, VV B, ACFF)",
+   "groups": [
+    {
+     "name": "Division 2 VV A",
+     "clubs": [
+      {
+       "name": "Eendracht Aalst Lede",
+       "city": "Aalst",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Jong KV Mechelen U23",
+       "city": "Mechelen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Diksmuide-Oostende",
+       "city": "Diksmuide",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Oostkamp",
+       "city": "Oostkamp",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Torhout",
+       "city": "Torhout",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Jong Essevee U23",
+       "city": "Waregem",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Wetteren",
+       "city": "Wetteren",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Voorde-Appelterre",
+       "city": "Ninove",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ninove",
+       "city": "Ninove",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Londerzeel",
+       "city": "Londerzeel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Petegem",
+       "city": "Deinze",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hamme",
+       "city": "Hamme",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Oudenaarde",
+       "city": "Oudenaarde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lebbeke",
+       "city": "Lebbeke",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Racing Gent",
+       "city": "Ghent",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kalken",
+       "city": "Laarne",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Division 2 VV B",
+     "clubs": [
+      {
+       "name": "Overijse",
+       "city": "Overijse",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hades",
+       "city": "Hasselt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "De Kempen",
+       "city": "Tielen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Termien",
+       "city": "Genk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Wellen",
+       "city": "Wellen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Wilrijk",
+       "city": "Antwerp",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Young Reds Antwerp U23",
+       "city": "Antwerp",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Diegem",
+       "city": "Machelen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Racing Mechelen",
+       "city": "Mechelen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bocholt",
+       "city": "Bocholt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "STVV Youth U23",
+       "city": "Sint-Truiden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Nijlen",
+       "city": "Nijlen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rupel Boom",
+       "city": "Boom",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tongeren",
+       "city": "Tongeren",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rotselaar",
+       "city": "Rotselaar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cappellen",
+       "city": "Kapellen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Division 2 ACFF",
+     "clubs": [
+      {
+       "name": "Jette",
+       "city": "Jette",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ganshoren",
+       "city": "Ganshoren",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Crossing Schaerbeek",
+       "city": "Schaerbeek",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Braine",
+       "city": "Braine-l'Alleud",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Verviers",
+       "city": "Verviers",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Eupen U23",
+       "city": "Eupen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "St-Ghislain Tertre Hautrage",
+       "city": "Saint-Ghislain",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Richelle United",
+       "city": "Visé",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ostiches-Ath",
+       "city": "Ath",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Stade Mouscronnois",
+       "city": "Mouscron",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Binche",
+       "city": "Binche",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "La Calamine",
+       "city": "Kelmis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Union Hutoise",
+       "city": "Huy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Stockay",
+       "city": "Saint-Georges-sur-Meuse",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Acren-Lessines",
+       "city": "Lessines",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Union Namur",
+       "city": "Namur",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Manageoise",
+       "city": "Manage",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Aywaille",
+       "city": "Aywaille",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 50,
+   "rounds": 30,
+   "promotion": "Each champion promoted to Division 1; VV runners-up to promotion play-offs; ACFF up to 4 promotions under the 2026 restructuring",
+   "relegation": "VV: 15th-16th relegated to Division 3 (14th relegation play-off); ACFF: 17th-18th relegated (number varies)",
+   "playoffs": "Promotion play-offs among runners-up; relegation play-offs for 14th",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true
+  },
+  {
+   "level": 5,
+   "name": "Belgian Division 3 (VV A, VV B, ACFF A, ACFF B)",
+   "groups": [
+    {
+     "name": "Division 3 VV A",
+     "clubs": [
+      {
+       "name": "Gullegem",
+       "city": "Wevelgem",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ieper",
+       "city": "Ypres",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rumbeke",
+       "city": "Roeselare",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "City Pirates",
+       "city": "Antwerp",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Olsa Brakel",
+       "city": "Brakel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "WS Lauwe",
+       "city": "Menen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Avanti Stekene",
+       "city": "Stekene",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Elene-Grotenberge",
+       "city": "Zottegem",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Blankenberge",
+       "city": "Blankenberge",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Drongen",
+       "city": "Ghent",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "St Denijs Sport",
+       "city": "Zwevegem",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Erpe-Mere United",
+       "city": "Erpe-Mere",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Zwevegem",
+       "city": "Zwevegem",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Berchem Sport",
+       "city": "Antwerp",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Wambeek-Ternat",
+       "city": "Ternat",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Elewijt",
+       "city": "Zemst",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Division 3 VV B",
+     "clubs": [
+      {
+       "name": "Wezel Sport",
+       "city": "Mol",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Zepperen-Brustem",
+       "city": "Sint-Truiden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sint-Lenaarts",
+       "city": "Brecht",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Turnhout",
+       "city": "Turnhout",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Achel",
+       "city": "Hamont-Achel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bree-Beek",
+       "city": "Bree",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Berg en Dal",
+       "city": "Lanaken",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Huldenberg",
+       "city": "Huldenberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Geel",
+       "city": "Geel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Betekom",
+       "city": "Begijnendijk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Schoonbeek-Beverst",
+       "city": "Bilzen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Esperanza Pelt",
+       "city": "Pelt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC ATO",
+       "city": "Antwerp",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Linden",
+       "city": "Lubbeek",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nieuwmoer",
+       "city": "Kalmthout",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lommel U23",
+       "city": "Lommel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Lille",
+       "city": "Lille (Antwerp)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Division 3 ACFF A",
+     "clubs": [
+      {
+       "name": "Arquet",
+       "city": "Namur",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Kosova Schaerbeek",
+       "city": "Schaerbeek",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Evelette-Jallet",
+       "city": "Ohey",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ciney",
+       "city": "Ciney",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Léopold",
+       "city": "Brussels",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Molenbaix",
+       "city": "Celles",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Soignies",
+       "city": "Soignies",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Buzet",
+       "city": "Pont-à-Celles",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Néchin",
+       "city": "Estaimpuis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Biesme",
+       "city": "Mettet",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rochefort U23",
+       "city": "Rochefort",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Stade Everois",
+       "city": "Evere",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting Bruxelles",
+       "city": "Brussels",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "USC Jemappes",
+       "city": "Mons",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Monceau",
+       "city": "Charleroi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Saint-Michel",
+       "city": "Waterloo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Division 3 ACFF B",
+     "clubs": [
+      {
+       "name": "Elsautoise",
+       "city": "Welkenraedt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Verlaine",
+       "city": "Verlaine",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Aubel",
+       "city": "Aubel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Libramontois",
+       "city": "Libramont-Chevigny",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Malmedy",
+       "city": "Malmedy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sprimont",
+       "city": "Sprimont",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Ans",
+       "city": "Ans",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Momalloise",
+       "city": "Remicourt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Messancy",
+       "city": "Messancy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Habay-la-Neuve U23",
+       "city": "Habay",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Du Geer",
+       "city": "Geer",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Meix-devant-Virton",
+       "city": "Meix-devant-Virton",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Stade Waremmien",
+       "city": "Waremme",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mormont",
+       "city": "Érezée",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Longlier",
+       "city": "Neufchâteau",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tilff",
+       "city": "Esneux",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 65,
+   "rounds": 30,
+   "promotion": "Each champion promoted to Division 2; ACFF: 6-9 clubs promoted in total through play-offs (restructuring)",
+   "relegation": "VV: bottom 3 of each division relegated to the provincial leagues; ACFF: 1-4 clubs relegated in total depending on movements above",
+   "playoffs": "Promotion play-offs between period/table qualifiers",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true
   }
  ],
  "regionalBelow": [
   {
-   "level": 3,
-   "name": "Belgian National Division 1 (Nationale 1)",
-   "groups": 1,
-   "teamsPerGroup": 16
-  },
-  {
-   "level": 4,
-   "name": "Belgian Division 2 (VV A/B, ACFF)",
-   "groups": 3,
-   "teamsPerGroup": 16
-  },
-  {
-   "level": 5,
-   "name": "Belgian Division 3 (VV A/B, ACFF A/B)",
-   "groups": 4,
+   "level": 6,
+   "name": "Provincial leagues (Eerste/Première Provinciale, by province)",
+   "groups": 11,
    "teamsPerGroup": 16
   }
  ],
@@ -431,5 +1653,40 @@
   }
  ],
  "youth": "U23 teams play in Challenger Pro League (Club NXT, Jong Genk, Jong Gent, RSCA Futures) or national divisions; Elite U18/U16 youth leagues.",
- "notes": "Pro League expanded to 18 clubs from 2026/27 without play-offs (per Wikipedia). Winter break roughly 2 weeks around New Year. Several Challenger Pro League stadium/capacity values unknown (null). Winter window dates indicative."
+ "notes": "Pro League expanded to 18 clubs from 2026/27 without play-offs (per Wikipedia). Winter break roughly 2 weeks around New Year. Several Challenger Pro League stadium/capacity values unknown (null). Winter window dates indicative. Division 1/2/3 (levels 3-5) club lists from 2026-27 Wikipedia pages (Division 1 now: VV 16 + ACFF 12 clubs). Cities from general knowledge (club home municipality); stadiums, capacities and colors not published there (null). U23 teams are B teams of pro clubs. Provincial leagues below are not included.",
+ "youthLeagues": [
+  {
+   "name": "U21 Elite / Jong Pro League reserve competition",
+   "ageGroup": "U21",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Reserve/U21 competitions; several pro clubs now field U23 teams in the senior pyramid (Challenger Pro League, Division 1-3)"
+  },
+  {
+   "name": "Elite Nationaal U18 / U17 / U16 / U15 / U14 / U13",
+   "ageGroup": "U18-U13",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": null,
+   "format": "National elite youth leagues per age group for clubs with an elite (licensed) academy (approx. 16-20 teams each)"
+  },
+  {
+   "name": "Nationaal / Interprovinciaal youth (IP)",
+   "ageGroup": "U19-U13",
+   "level": 2,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Interprovincial leagues by wing (VV / ACFF)"
+  },
+  {
+   "name": "Provincial youth leagues",
+   "ageGroup": "U19-U7",
+   "level": 3,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Provincial leagues per age group"
+  }
+ ],
+ "youthNotes": "Belgian youth by age (U6 to U21). Formats: U6-U7 2v2 / 3v3, U8-U9 5v5, U10-U13 8v8, U14 and above 11v11. Youth is organised separately by Voetbal Vlaanderen (VV) and ACFF below the national level. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
 }

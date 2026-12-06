@@ -3,7 +3,9 @@
  "country": "Danimarca",
  "season": "2026/27",
  "sources": [
-  "https://en.wikipedia.org/wiki/2026–27_Danish_Superliga"
+  "https://en.wikipedia.org/wiki/2026–27_Danish_Superliga",
+  "https://en.wikipedia.org/wiki/2026–27_Danish_1st_Division",
+  "https://en.wikipedia.org/wiki/2026–27_Danish_2nd_Division"
  ],
  "transferWindows": {
   "summer": null,
@@ -160,21 +162,260 @@
    "europe": "1st UCL qualifying, 2nd-3rd UECL/UEL qualifying, 4th European play-off; Danish Cup winner UEL qualifying (allocation depends on coefficient)",
    "foreignerRules": null,
    "bTeamsAllowed": false
-  }
- ],
- "regionalBelow": [
+  },
   {
    "level": 2,
    "name": "1st Division (NordicBet Liga)",
-   "groups": 1,
-   "teamsPerGroup": 12
+   "groups": [
+    {
+     "name": "1st Division",
+     "clubs": [
+      {
+       "name": "Akademisk Boldklub",
+       "city": "Gladsaxe",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Gladsaxe Stadium",
+       "capacity": 13800,
+       "bTeam": false
+      },
+      {
+       "name": "AaB",
+       "city": "Aalborg",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Aalborg Portland Park",
+       "capacity": 13997,
+       "bTeam": false
+      },
+      {
+       "name": "Aarhus Fremad",
+       "city": "Aarhus",
+       "colors": null,
+       "stadium": "Riisvangen Stadium",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Esbjerg fB",
+       "city": "Esbjerg",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Blue Water Arena",
+       "capacity": 18000,
+       "bTeam": false
+      },
+      {
+       "name": "FC Fredericia",
+       "city": "Fredericia",
+       "colors": null,
+       "stadium": "Monjasa Park",
+       "capacity": 6000,
+       "bTeam": false
+      },
+      {
+       "name": "Hillerød Fodbold",
+       "city": "Hillerød",
+       "colors": null,
+       "stadium": "Helsingør Stadion",
+       "capacity": 4500,
+       "bTeam": false
+      },
+      {
+       "name": "Hobro IK",
+       "city": "Hobro",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": "DS Arena",
+       "capacity": 10700,
+       "bTeam": false
+      },
+      {
+       "name": "Hvidovre IF",
+       "city": "Hvidovre",
+       "colors": [
+        "red",
+        "blue"
+       ],
+       "stadium": "Hvidovre Stadion",
+       "capacity": 12000,
+       "bTeam": false
+      },
+      {
+       "name": "Kolding IF",
+       "city": "Kolding",
+       "colors": null,
+       "stadium": "Autocentralen Park",
+       "capacity": 10000,
+       "bTeam": false
+      },
+      {
+       "name": "HB Køge",
+       "city": "Køge",
+       "colors": [
+        "black",
+        "blue"
+       ],
+       "stadium": "Capelli Sport Stadion",
+       "capacity": 4000,
+       "bTeam": false
+      },
+      {
+       "name": "Vejle Boldklub",
+       "city": "Vejle",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Vejle Stadion",
+       "capacity": 11060,
+       "bTeam": false
+      },
+      {
+       "name": "Vendsyssel FF",
+       "city": "Hjørring",
+       "colors": null,
+       "stadium": "Hjørring Stadion",
+       "capacity": 7500,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 12,
+   "rounds": 32,
+   "promotion": "After 22 rounds top 6 enter the promotion group (points carried over): top 2 promoted to the Superliga",
+   "relegation": "Bottom 6 play the relegation group: bottom 2 relegated to the 2nd Division",
+   "playoffs": "Split into promotion/relegation groups of 6 after 22 rounds",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
   },
   {
    "level": 3,
    "name": "2nd Division",
-   "groups": 1,
-   "teamsPerGroup": 12
-  },
+   "groups": [
+    {
+     "name": "2nd Division",
+     "clubs": [
+      {
+       "name": "B.93",
+       "city": "Copenhagen",
+       "colors": null,
+       "stadium": "Østerbro Stadion",
+       "capacity": 7000,
+       "bTeam": false
+      },
+      {
+       "name": "Brabrand IF",
+       "city": "Brabrand",
+       "colors": null,
+       "stadium": "Brabrand Stadion",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "FA 2000",
+       "city": "Frederiksberg",
+       "colors": null,
+       "stadium": "Frederiksberg Idrætspark",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "FC Roskilde",
+       "city": "Roskilde",
+       "colors": null,
+       "stadium": "Roskilde Idrætspark",
+       "capacity": 6000,
+       "bTeam": false
+      },
+      {
+       "name": "Fremad Amager",
+       "city": "Copenhagen",
+       "colors": null,
+       "stadium": "Sundby Idrætspark",
+       "capacity": 7200,
+       "bTeam": false
+      },
+      {
+       "name": "HIK",
+       "city": "Hellerup",
+       "colors": null,
+       "stadium": "Gentofte Sportspark",
+       "capacity": 15000,
+       "bTeam": false
+      },
+      {
+       "name": "Middelfart G&BK",
+       "city": "Middelfart",
+       "colors": null,
+       "stadium": "Middelfart Stadion",
+       "capacity": 4100,
+       "bTeam": false
+      },
+      {
+       "name": "Næstved BK",
+       "city": "Næstved",
+       "colors": null,
+       "stadium": "MTM Service Park",
+       "capacity": 7500,
+       "bTeam": false
+      },
+      {
+       "name": "Nykøbing FC",
+       "city": "Nykøbing Falster",
+       "colors": null,
+       "stadium": "Lollands Bank Park",
+       "capacity": 10000,
+       "bTeam": false
+      },
+      {
+       "name": "Skive IK",
+       "city": "Skive",
+       "colors": null,
+       "stadium": "SPAR Nord Arena",
+       "capacity": 10000,
+       "bTeam": false
+      },
+      {
+       "name": "Thisted FC",
+       "city": "Thisted",
+       "colors": null,
+       "stadium": "Sparekassen Thy Arena",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "VSK Aarhus",
+       "city": "Aarhus",
+       "colors": null,
+       "stadium": "Vejlby Stadium",
+       "capacity": 5000,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 12,
+   "rounds": 32,
+   "promotion": "After 22 rounds top 6 enter the promotion group: top 2 promoted to the 1st Division",
+   "relegation": "Bottom 6 play the relegation group: bottom 2 relegated to the 3rd Division",
+   "playoffs": "Split into promotion/relegation groups of 6 after 22 rounds",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
   {
    "level": 4,
    "name": "3rd Division",
@@ -190,5 +431,40 @@
   }
  ],
  "youth": "U19 and U17 Ligaen (academy leagues).",
- "notes": "Autumn-spring season with a long winter break (early December to mid February). Second-tier club list not collected."
+ "notes": "Autumn-spring season with a long winter break (early December to mid February). Second-tier club list not collected. 1st and 2nd Division (levels 2-3) club lists from 2026-27 Wikipedia pages; promotion/relegation counts follow the standard 2+2 DBU format (pages do not state them explicitly). 3rd Division remains structure only.",
+ "youthLeagues": [
+  {
+   "name": "U19 Ligaen",
+   "ageGroup": "U19",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": 12,
+   "format": "National U19 league for licensed academies, double round-robin then championship/qualification rounds"
+  },
+  {
+   "name": "U17 Ligaen",
+   "ageGroup": "U17",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": 12,
+   "format": "National U17 league"
+  },
+  {
+   "name": "U15 Ligaen",
+   "ageGroup": "U15",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": null,
+   "format": "National U15 league"
+  },
+  {
+   "name": "U19/U17 Divisionen and DBU regional series",
+   "ageGroup": "U19-U13",
+   "level": 2,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Second-level national divisions and regional associations' series"
+  }
+ ],
+ "youthNotes": "Danish formats: 3v3 (U5-U7), 5v5 (U8-U10), 8v8 (U11-U12), 11v11 from U13. Age groups by birth year (U5-U19). Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
 }

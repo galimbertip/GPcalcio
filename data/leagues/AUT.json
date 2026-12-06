@@ -4,7 +4,8 @@
  "season": "2026/27",
  "sources": [
   "https://en.wikipedia.org/wiki/2026–27_Austrian_Football_Bundesliga",
-  "https://en.wikipedia.org/wiki/2026–27_Austrian_Football_Second_League"
+  "https://en.wikipedia.org/wiki/2026–27_Austrian_Football_Second_League",
+  "https://en.wikipedia.org/wiki/2026–27_Austrian_Regionalliga"
  ],
  "transferWindows": {
   "summer": null,
@@ -347,15 +348,556 @@
    "europe": null,
    "foreignerRules": null,
    "bTeamsAllowed": true
+  },
+  {
+   "level": 3,
+   "name": "Regionalliga (Ost, Süd A/B, West, Nord)",
+   "groups": [
+    {
+     "name": "Regionalliga Ost (Vienna, Lower Austria, Burgenland)",
+     "clubs": [
+      {
+       "name": "Marchfeld",
+       "city": "Mannsdorf an der Donau",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Wiener Sport-Club",
+       "city": "Vienna",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Sportclub-Platz",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Oberwart",
+       "city": "Oberwart",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Parndorf",
+       "city": "Parndorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Warth",
+       "city": "Warth",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Donaufeld Wien",
+       "city": "Vienna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Horn",
+       "city": "Horn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Traiskirchen",
+       "city": "Traiskirchen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gloggnitz",
+       "city": "Gloggnitz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mattersburg SV 2020",
+       "city": "Mattersburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Favoritner AC",
+       "city": "Vienna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Leobendorf",
+       "city": "Leobendorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Wiener Viktoria",
+       "city": "Vienna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Donau",
+       "city": "Vienna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kremser SC",
+       "city": "Krems an der Donau",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Wienerberger",
+       "city": "Vienna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Regionalliga Süd Group A (Styria)",
+     "clubs": [
+      {
+       "name": "Kalsdorf",
+       "city": "Kalsdorf bei Graz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Deutschlandsberger SC",
+       "city": "Deutschlandsberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lafnitz",
+       "city": "Lafnitz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tillmitsch",
+       "city": "Tillmitsch",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Weiz",
+       "city": "Weiz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Allerheiligen",
+       "city": "Allerheiligen bei Wildon",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gleisdorf",
+       "city": "Gleisdorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Hartberg II",
+       "city": "Hartberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      }
+     ]
+    },
+    {
+     "name": "Regionalliga Süd Group B (Carinthia)",
+     "clubs": [
+      {
+       "name": "Treibach",
+       "city": "Althofen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Austria Klagenfurt",
+       "city": "Klagenfurt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ATUS Velden",
+       "city": "Velden am Wörthersee",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Völkermarkt",
+       "city": "Völkermarkt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Wolfsberger AC II",
+       "city": "Wolfsberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Bleiburg",
+       "city": "Bleiburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ATSV Wolfsberg",
+       "city": "Wolfsberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Donau Klagenfurt",
+       "city": "Klagenfurt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Regionalliga West (Tyrol, Vorarlberg)",
+     "clubs": [
+      {
+       "name": "SC Imst",
+       "city": "Imst",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dornbirn",
+       "city": "Dornbirn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hohenems",
+       "city": "Hohenems",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Schwaz",
+       "city": "Schwaz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Fügen",
+       "city": "Fügen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kitzbühel",
+       "city": "Kitzbühel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SK St. Johann",
+       "city": "St. Johann in Tirol",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Reichenau",
+       "city": "Innsbruck",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Röthis",
+       "city": "Röthis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kufstein",
+       "city": "Kufstein",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "WSG Tirol II",
+       "city": "Wattens",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Lochau",
+       "city": "Lochau",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rheindorf Altach U21",
+       "city": "Altach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Wolfurt",
+       "city": "Wolfurt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lauterach",
+       "city": "Lauterach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Lustenau",
+       "city": "Lustenau",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Regionalliga Nord (Salzburg, Upper Austria)",
+     "clubs": [
+      {
+       "name": "Wallern/St. Marienkirchen",
+       "city": "Wallern an der Trattnach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Wals-Grünau",
+       "city": "Wals-Siezenheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kuchl",
+       "city": "Kuchl",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Union Gurten",
+       "city": "Gurten",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Ried II",
+       "city": "Ried im Innkreis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Grödig",
+       "city": "Grödig",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "LASK II",
+       "city": "Linz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Schallerbach",
+       "city": "Bad Schallerbach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV St. Johann",
+       "city": "St. Johann im Pongau",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Seekirchen",
+       "city": "Seekirchen am Wallersee",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Leonfelden",
+       "city": "Bad Leonfelden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UFC Hallein",
+       "city": "Hallein",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dietach",
+       "city": "Dietach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vorwärts Steyr",
+       "city": "Steyr",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Saalfelden",
+       "city": "Saalfelden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 63,
+   "rounds": 30,
+   "promotion": "Ost, West and Nord champions (and the winner of the Süd play-off between the Styria and Carinthia group winners) play promotion play-offs for places in the 2. Liga, subject to licence; reserve teams of Bundesliga clubs may be promoted",
+   "relegation": "Bottom club(s) of each league relegated to the Landesliga of their state (number depends on 2. Liga relegations)",
+   "playoffs": "Süd play-off (Styria v Carinthia winners) and promotion play-offs between regional champions",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true,
+   "notes": "From 2026-27 the Regionalliga was restructured into Ost (16), Süd in two groups of 8 (Styria, Carinthia), West (16, Tyrol+Vorarlberg) and Nord (15, Salzburg+Upper Austria); the former Regionalliga Mitte no longer exists."
   }
  ],
  "regionalBelow": [
-  {
-   "level": 3,
-   "name": "Regionalliga (Ost, Mitte, Salzburg, Tirol, Vorarlberg / West)",
-   "groups": 5,
-   "teamsPerGroup": 16
-  },
   {
    "level": 4,
    "name": "Landesligen (by state)",
@@ -371,5 +913,40 @@
   }
  ],
  "youth": "ÖFB Jugendliga (U15/U16/U18 academy leagues). Reserve teams (Austria Wien II, Rapid II, Sturm II, FC Liefering = Salzburg's farm team) play in the 2. Liga and Regionalliga.",
- "notes": "Long winter break (mid December - early/mid February). Points halving after regular season abolished for 2026/27 (per Wikipedia). European spots allocation not verified for 2026/27. Transfer window dates not verified."
+ "notes": "Long winter break (mid December - early/mid February). Points halving after regular season abolished for 2026/27 (per Wikipedia). European spots allocation not verified for 2026/27. Transfer window dates not verified. Regionalliga (level 3, 63 clubs) club lists from the 2026-27 Wikipedia page; cities from general knowledge, stadiums/capacities null. Landesligen remain structure only.",
+ "youthLeagues": [
+  {
+   "name": "ÖFB Jugendliga U18",
+   "ageGroup": "U18",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": null,
+   "format": "National league of the Bundesliga academies (AKA), about 12-14 teams"
+  },
+  {
+   "name": "ÖFB Jugendliga U16 / U15",
+   "ageGroup": "U16",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": null,
+   "format": "National academy leagues per age group"
+  },
+  {
+   "name": "Landesverband youth leagues (U17-U12)",
+   "ageGroup": "U17-U12",
+   "level": 2,
+   "groups": 9,
+   "teamsPerGroup": null,
+   "format": "Leagues of the 9 state associations"
+  },
+  {
+   "name": "Kinderfußball (U7-U11)",
+   "ageGroup": "U11",
+   "level": 3,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Small-sided festivals without tables"
+  }
+ ],
+ "youthNotes": "Austrian categories by age (U7-U19). Formats: U7-U8 4v4/5v5, U9-U10 5v5/7v7, U11-U12 7v7/9v9, U13 and above 11v11. Bundesliga reserve teams (II / Amateure) play in the 2. Liga and Regionalliga. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
 }

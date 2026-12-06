@@ -4,7 +4,9 @@
  "season": "2026/27",
  "sources": [
   "https://en.wikipedia.org/wiki/2026–27_Süper_Lig",
-  "https://en.wikipedia.org/wiki/2026–27_TFF_1._Lig"
+  "https://en.wikipedia.org/wiki/2026–27_TFF_1._Lig",
+  "https://en.wikipedia.org/wiki/2026–27_TFF_2._Lig",
+  "https://www.politikam.com/tff-3-lig-gruplari-belli-oldu-koklu-devler-ayni-gruba-dustu-iste-1-2-ve-3-grup-sirali-tam-liste"
  ],
  "transferWindows": {
   "summer": null,
@@ -436,21 +438,791 @@
    "europe": null,
    "foreignerRules": null,
    "bTeamsAllowed": false
-  }
- ],
- "regionalBelow": [
+  },
   {
    "level": 3,
-   "name": "TFF 2. Lig (White/Red groups)",
-   "groups": 2,
-   "teamsPerGroup": 19
+   "name": "TFF 2. Lig (two groups)",
+   "groups": [
+    {
+     "name": "TFF 2. Lig Group 1",
+     "clubs": [
+      {
+       "name": "Elazığspor",
+       "city": "Elazığ",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Muşspor",
+       "city": "Muş",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Güzide Gebzespor",
+       "city": "Gebze",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Aliağa",
+       "city": "İzmir",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Şanlıurfaspor",
+       "city": "Şanlıurfa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Çorluspor 1947",
+       "city": "Çorlu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "İnegöl Kafkasspor",
+       "city": "İnegöl",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Isparta 32",
+       "city": "Isparta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Menemen",
+       "city": "İzmir",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Erbaaspor",
+       "city": "Erbaa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Somaspor",
+       "city": "Soma",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "68 Aksaray Belediyespor",
+       "city": "Aksaray",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ankaraspor",
+       "city": "Ankara",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kastamonuspor",
+       "city": "Kastamonu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sebatspor",
+       "city": "Trabzon",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Arnavutköy Belediyespor",
+       "city": "Istanbul",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hatayspor",
+       "city": "Antakya",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Adana Demirspor",
+       "city": "Adana",
+       "colors": [
+        "sky blue",
+        "navy"
+       ],
+       "stadium": "New Adana Stadium",
+       "capacity": 33543,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "TFF 2. Lig Group 2",
+     "clubs": [
+      {
+       "name": "Sakaryaspor",
+       "city": "Adapazarı",
+       "colors": [
+        "green",
+        "black"
+       ],
+       "stadium": "New Sakarya Stadium",
+       "capacity": 28154,
+       "bTeam": false
+      },
+      {
+       "name": "Adana 01",
+       "city": "Adana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "52 Orduspor",
+       "city": "Ordu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ankara Demirspor",
+       "city": "Ankara",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Erzincanspor",
+       "city": "Erzincan",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "1461 Trabzon",
+       "city": "Trabzon",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Kahramanmaraş İstiklalspor",
+       "city": "Kahramanmaraş",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Beyoğlu Yeni Çarşı",
+       "city": "Istanbul",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "12 Bingölspor",
+       "city": "Bingöl",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Karacabey Belediyespor",
+       "city": "Karacabey",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ankaragücü",
+       "city": "Ankara",
+       "colors": [
+        "yellow",
+        "navy"
+       ],
+       "stadium": "Eryaman Stadium",
+       "capacity": 20560,
+       "bTeam": false
+      },
+      {
+       "name": "Fethiyespor",
+       "city": "Fethiye",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kırklarelispor",
+       "city": "Kırklareli",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kütahyaspor",
+       "city": "Kütahya",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Serikspor",
+       "city": "Serik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "İnegölspor",
+       "city": "İnegöl",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "İskenderunspor",
+       "city": "İskenderun",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Altınordu",
+       "city": "İzmir",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 36,
+   "rounds": 34,
+   "promotion": "Each group champion promoted to TFF 1. Lig; 2nd-5th of each group play promotion play-offs (semi-finals and final, single leg at neutral venue) for one more place per group",
+   "relegation": "Bottom 2-3 of each group relegated to TFF 3. Lig (withdrawn clubs count as relegated)",
+   "playoffs": "2nd-5th per group: semi-finals and final at neutral venues",
+   "europe": null,
+   "foreignerRules": "Foreign players not allowed in TFF 2. Lig / 3. Lig squads (Turkish nationals only)",
+   "bTeamsAllowed": true
   },
   {
    "level": 4,
-   "name": "TFF 3. Lig",
-   "groups": 4,
-   "teamsPerGroup": 17
-  },
+   "name": "TFF 3. Lig (three groups)",
+   "groups": [
+    {
+     "name": "TFF 3. Lig Group 1",
+     "clubs": [
+      {
+       "name": "Amasyaspor",
+       "city": "Amasya",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Beykoz Anadoluspor",
+       "city": "Istanbul",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Beykoz İshaklıspor",
+       "city": "Istanbul",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bulvarspor",
+       "city": "Kocaeli",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Düzcespor",
+       "city": "Düzce",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Fatsa Belediyespor",
+       "city": "Fatsa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Galataspor",
+       "city": "Istanbul",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gölcükspor",
+       "city": "Gölcük",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "İnkılap Futbol",
+       "city": "Istanbul",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Karabük İdmanyurdu",
+       "city": "Karabük",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Karadeniz Ereğli Belediyespor",
+       "city": "Karadeniz Ereğli",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Küçükçekmece Sinopspor",
+       "city": "Istanbul",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Orduspor 1967",
+       "city": "Ordu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pazarspor",
+       "city": "Pazar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Silivrispor",
+       "city": "Silivri",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tokat Belediyespor",
+       "city": "Tokat",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Yalova FK 77",
+       "city": "Yalova",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Zonguldakspor",
+       "city": "Zonguldak",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "TFF 3. Lig Group 2",
+     "clubs": [
+      {
+       "name": "1922 Akşehirspor",
+       "city": "Akşehir",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Alanya 1221 Futbol",
+       "city": "Alanya",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Altay",
+       "city": "İzmir",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ayvalıkgücü Belediyespor",
+       "city": "Ayvalık",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Balıkesirspor",
+       "city": "Balıkesir",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bigaspor",
+       "city": "Biga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bucaspor 1928",
+       "city": "İzmir",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bursa Nilüfer Futbol",
+       "city": "Bursa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bursa Yıldırımspor",
+       "city": "Bursa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Denizli İdmanyurdu 1959",
+       "city": "Denizli",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Eskişehir Anadoluspor",
+       "city": "Eskişehir",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Eskişehirspor",
+       "city": "Eskişehir",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Etimesgutspor",
+       "city": "Ankara",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Karşıyaka",
+       "city": "İzmir",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kepezspor",
+       "city": "Antalya",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Söke 1970",
+       "city": "Söke",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tire 2021 Futbol",
+       "city": "Tire",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Uşakspor",
+       "city": "Uşak",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "TFF 3. Lig Group 3",
+     "clubs": [
+      {
+       "name": "Adanaspor",
+       "city": "Adana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ağrı 1970",
+       "city": "Ağrı",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bitlis 1916 Futbol",
+       "city": "Bitlis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Diyarbekirspor",
+       "city": "Diyarbakır",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Erciyes 38 Futbol",
+       "city": "Kayseri",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Karaköprü Belediyespor",
+       "city": "Şanlıurfa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Karaman FK",
+       "city": "Karaman",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kırıkkale FK",
+       "city": "Kırıkkale",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kırşehir Futbol",
+       "city": "Kırşehir",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Malatya Yeşilyurtspor",
+       "city": "Malatya",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mazıdağı Fosfatspor",
+       "city": "Mazıdağı",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Niğde Belediyespor",
+       "city": "Niğde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Osmaniyespor",
+       "city": "Osmaniye",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Silifke Belediyespor",
+       "city": "Silifke",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Yaz Sigorta Adaletgücüspor",
+       "city": null,
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Yeni Malatyaspor",
+       "city": "Malatya",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Yeni Mersin İdmanyurdu",
+       "city": "Mersin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Yozgat Belediyesi Bozokspor",
+       "city": "Yozgat",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 54,
+   "rounds": 34,
+   "promotion": "Each group champion promoted to TFF 2. Lig; 2nd-5th of each group play promotion play-offs for one more place per group",
+   "relegation": "Bottom 3 of each group relegated to the Bölgesel Amatör Lig",
+   "playoffs": "2nd-5th per group: semi-finals and final at neutral venues",
+   "europe": null,
+   "foreignerRules": "Turkish players only",
+   "bTeamsAllowed": true
+  }
+ ],
+ "regionalBelow": [
   {
    "level": 5,
    "name": "Bölgesel Amatör Lig (Regional Amateur League)",
@@ -471,5 +1243,40 @@
   }
  ],
  "youth": "U19 Elit A/B Ligi, U17 and U16 Elit leagues (TFF Gelişim Ligleri).",
- "notes": "Süper Lig 18 clubs. Winter break approx. 3 weeks (late Dec - mid Jan). Several Istanbul clubs. Foreign player quota exists and changes frequently (not verified for 2026/27; null). Transfer window dates not verified. TFF 1. Lig play-off format partly inferred."
+ "notes": "Süper Lig 18 clubs. Winter break approx. 3 weeks (late Dec - mid Jan). Several Istanbul clubs. Foreign player quota exists and changes frequently (not verified for 2026/27; null). Transfer window dates not verified. TFF 1. Lig play-off format partly inferred. TFF 2. Lig (2 groups of 18) and TFF 3. Lig (3 groups of 18; reduced from 4 groups) club lists for 2026-27 from Wikipedia standings and Turkish press; group names (White/Red) not confirmed, so groups are numbered. Cities from club names/general knowledge; stadiums/capacities mostly null. 1461 Trabzon is Trabzonspor's affiliate (flagged bTeam). Promotion numbers for 3. Lig play-offs follow the usual TFF format and are indicative.",
+ "youthLeagues": [
+  {
+   "name": "U19 Elit Ligi (A / B)",
+   "ageGroup": "U19",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "TFF national U19 elite development league for Süper Lig and 1. Lig clubs, in groups, then play-offs"
+  },
+  {
+   "name": "U17 Elit Ligi",
+   "ageGroup": "U17",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "National U17 elite league for professional clubs"
+  },
+  {
+   "name": "U16 / U15 / U14 Gelişim Ligleri",
+   "ageGroup": "U16-U14",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "TFF development leagues for professional clubs' academies, regional groups then finals"
+  },
+  {
+   "name": "Bölgesel / il (provincial) youth leagues",
+   "ageGroup": "U19-U11",
+   "level": 2,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Regional and provincial amateur youth competitions"
+  }
+ ],
+ "youthNotes": "Turkish youth categories: Minikler (U11), Yıldızlar (U13-U15), Gençler (U17), U19 (A2). Small-sided formats up to U12 (7v7/8v8), 11v11 from U13/U14. Clubs also have 'A2' (U19) teams; there are no reserve teams in the senior pyramid except affiliate clubs. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
 }

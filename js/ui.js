@@ -179,7 +179,7 @@ function lgPickRead(c) {
 }
 function lgPickBind(c) {
   const est = () => { const L = lgPickRead(c); let n = 0; TIERS.forEach((t, i) => { if (L.ITA[i] === 'play') n += t.gironi * t.size; }); FX.forEach(f => { n += lgCount(f, L[f.nat]); });
-    if ($('#lgEst')) $('#lgEst').textContent = `≈ ${n} club con la rosa, circa ${Math.round(n * 27 / 1000)}.000 giocatori`; };
+    if ($('#lgEst')) $('#lgEst').textContent = `≈ ${n} club con la rosa, circa ${Math.round(n * 27 / 1000)}.000 giocatori` + (n > 2600 ? ' · ⚠ pesante: salvataggi più lenti, meglio su computer' : ''); };
   document.querySelectorAll('[data-lg]').forEach(s => s.onchange = est);
   document.querySelectorAll('[data-lgp]').forEach(b => b.onclick = () => {
     const L = lgDefault(), k = b.dataset.lgp;
@@ -966,7 +966,7 @@ function misterCard(key) {
   const [cid, team] = key.split(':'), c = club(+cid), y = team === 'S' ? null : YCATS.find(z => z[0] === team);
   const mine = teamKey(myKind()) === key;
   return `<div class="kv"><span>Squadra</span><span>${esc(c.name)} · ${y ? y[1] : 'prima squadra'}</span><span>Stile</span><span>${STILI[m.style]}</span>
-    <span>Modulo</span><span>${esc(m.mod)}</span><span>In panchina dal</span><span>${seasonLabel(m.since)}</span>
+    <span>Modulo</span><span>${esc(y && FORMATI[y[0]] ? FORMATI[y[0]].n + ' contro ' + FORMATI[y[0]].n + ', ' + fmtMod(y[0], m.mod) : m.mod)}</span><span>In panchina dal</span><span>${seasonLabel(m.since)}</span>
     ${mine ? `<span>Con te</span><span>${fidTxt(S.player.fid)}</span>` : ''}</div>`;
 }
 function mateCard(id) {

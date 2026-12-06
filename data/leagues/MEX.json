@@ -3,7 +3,9 @@
  "country": "Messico",
  "season": "2026/27",
  "sources": [
-  "https://en.wikipedia.org/wiki/2026–27_Liga_MX_season"
+  "https://en.wikipedia.org/wiki/2026–27_Liga_MX_season",
+  "https://en.wikipedia.org/wiki/2026–27_Liga_de_Expansión_MX_season",
+  "https://en.wikipedia.org/wiki/Serie_A_de_México"
  ],
  "transferWindows": {
   "summer": null,
@@ -227,20 +229,514 @@
    "europe": null,
    "foreignerRules": null,
    "bTeamsAllowed": false
+  },
+  {
+   "level": 2,
+   "name": "Liga de Expansión MX",
+   "groups": [
+    {
+     "name": "Liga de Expansión MX",
+     "clubs": [
+      {
+       "name": "Alacranes de Durango",
+       "city": "Durango",
+       "colors": null,
+       "stadium": "Estadio Francisco Zarco",
+       "capacity": 18000,
+       "bTeam": false
+      },
+      {
+       "name": "Alebrijes de Oaxaca",
+       "city": "Oaxaca",
+       "colors": null,
+       "stadium": "Estadio Tecnológico de Oaxaca",
+       "capacity": 14598,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético La Paz",
+       "city": "La Paz",
+       "colors": null,
+       "stadium": "Estadio Guaycura",
+       "capacity": 5209,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Morelia",
+       "city": "Morelia",
+       "colors": [
+        "red",
+        "yellow"
+       ],
+       "stadium": "Estadio Morelos",
+       "capacity": 35000,
+       "bTeam": false
+      },
+      {
+       "name": "Cancún FC",
+       "city": "Cancún",
+       "colors": null,
+       "stadium": "Estadio Andrés Quintana Roo",
+       "capacity": 18844,
+       "bTeam": false
+      },
+      {
+       "name": "Correcaminos UAT",
+       "city": "Ciudad Victoria",
+       "colors": [
+        "orange",
+        "blue"
+       ],
+       "stadium": "Estadio Marte R. Gómez",
+       "capacity": 10520,
+       "bTeam": false
+      },
+      {
+       "name": "Cruz Azul Hidalgo",
+       "city": "Jasso",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Estadio Refundación",
+       "capacity": 7761,
+       "bTeam": true
+      },
+      {
+       "name": "Dorados de Sinaloa",
+       "city": "Culiacán",
+       "colors": null,
+       "stadium": "Estadio El Encanto (Mazatlán)",
+       "capacity": 20195,
+       "bTeam": false
+      },
+      {
+       "name": "Jaiba Brava",
+       "city": "Tampico",
+       "colors": null,
+       "stadium": "Estadio Tamaulipas",
+       "capacity": 19667,
+       "bTeam": false
+      },
+      {
+       "name": "Leones Negros UdeG",
+       "city": "Guadalajara",
+       "colors": null,
+       "stadium": "Estadio Jalisco",
+       "capacity": 56713,
+       "bTeam": false
+      },
+      {
+       "name": "Mineros de Zacatecas",
+       "city": "Zacatecas",
+       "colors": null,
+       "stadium": "Estadio Carlos Vega Villalba",
+       "capacity": 20777,
+       "bTeam": false
+      },
+      {
+       "name": "Piratas de Veracruz",
+       "city": "Veracruz",
+       "colors": null,
+       "stadium": "Estadio Luis \"Pirata\" Fuente",
+       "capacity": 28703,
+       "bTeam": false
+      },
+      {
+       "name": "Tapatío",
+       "city": "Zapopan",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Estadio Akron",
+       "capacity": 49850,
+       "bTeam": true
+      },
+      {
+       "name": "Tepatitlán FC",
+       "city": "Tepatitlán",
+       "colors": null,
+       "stadium": "Estadio Gregorio \"Tepa\" Gómez",
+       "capacity": 8085,
+       "bTeam": false
+      },
+      {
+       "name": "Tlaxcala FC",
+       "city": "Tlaxcala",
+       "colors": null,
+       "stadium": "Estadio Tlahuicole",
+       "capacity": 11135,
+       "bTeam": false
+      },
+      {
+       "name": "Venados FC",
+       "city": "Mérida",
+       "colors": null,
+       "stadium": "Estadio Carlos Iturralde",
+       "capacity": 15087,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 16,
+   "rounds": 15,
+   "promotion": "No promotion: promotion/relegation with Liga MX suspended indefinitely. Apertura and Clausura (15 rounds each); top 8 to the liguilla.",
+   "relegation": "No relegation; bottom 3 of a multi-season coefficient table pay development fines (last place barred from the Clausura liguilla)",
+   "playoffs": "Liguilla (quarter-finals to final) in each tournament",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true
+  },
+  {
+   "level": 3,
+   "name": "Liga Premier Serie A (3 groups)",
+   "groups": [
+    {
+     "name": "Serie A Group 1",
+     "clubs": [
+      {
+       "name": "Autlán",
+       "city": "Autlán",
+       "colors": null,
+       "stadium": "Unidad Deportiva Chapultepec",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Colima FC",
+       "city": "Colima",
+       "colors": null,
+       "stadium": "Estadio Colima",
+       "capacity": 12000,
+       "bTeam": false
+      },
+      {
+       "name": "Ensenada",
+       "city": "Ensenada",
+       "colors": null,
+       "stadium": "Estadio Municipal de Ensenada",
+       "capacity": 7600,
+       "bTeam": false
+      },
+      {
+       "name": "La Piedad",
+       "city": "La Piedad",
+       "colors": null,
+       "stadium": "Estadio Juan N. López",
+       "capacity": 13356,
+       "bTeam": false
+      },
+      {
+       "name": "Los Cabos United",
+       "city": "Los Cabos",
+       "colors": null,
+       "stadium": "Complejo Don Koll",
+       "capacity": 3500,
+       "bTeam": false
+      },
+      {
+       "name": "Mineros de Fresnillo",
+       "city": "Fresnillo",
+       "colors": null,
+       "stadium": "Unidad Deportiva Minera Fresnillo",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Sonora",
+       "city": "Hermosillo",
+       "colors": null,
+       "stadium": "Estadio Héroe de Nacozari",
+       "capacity": 18747,
+       "bTeam": false
+      },
+      {
+       "name": "Tigres de Álica",
+       "city": "Tepic",
+       "colors": null,
+       "stadium": "Estadio Nicolás Álvarez Ortega",
+       "capacity": 12495,
+       "bTeam": false
+      },
+      {
+       "name": "Tritones Vallarta",
+       "city": "Puerto Vallarta",
+       "colors": null,
+       "stadium": "Club Deportivo Curiel",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "UAZ",
+       "city": "Zacatecas",
+       "colors": null,
+       "stadium": "Estadio Carlos Vega Villalba",
+       "capacity": 20068,
+       "bTeam": false
+      },
+      {
+       "name": "UdeG Premier",
+       "city": "Zapopan",
+       "colors": null,
+       "stadium": "Club Deportivo UdeG Cancha 3",
+       "capacity": 3000,
+       "bTeam": true
+      },
+      {
+       "name": "Zapotlanejo",
+       "city": "Zapotlanejo",
+       "colors": null,
+       "stadium": "Estadio Miguel Hidalgo",
+       "capacity": 1800,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Serie A Group 2",
+     "clubs": [
+      {
+       "name": "Atlético Hidalgo",
+       "city": "Atitalaquía",
+       "colors": null,
+       "stadium": "Estadio Municipal de Atitalaquía",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Calor",
+       "city": "Reynosa",
+       "colors": null,
+       "stadium": "Unidad Deportiva Solidaridad",
+       "capacity": 15000,
+       "bTeam": false
+      },
+      {
+       "name": "Chilpancingo",
+       "city": "Chilpancingo",
+       "colors": null,
+       "stadium": "Estadio Universitario de la UAGro",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Ciervos",
+       "city": "Chalco",
+       "colors": null,
+       "stadium": "Estadio Arreola",
+       "capacity": 3217,
+       "bTeam": false
+      },
+      {
+       "name": "Cordobés",
+       "city": "Cuautitlán",
+       "colors": null,
+       "stadium": "Estadio Los Pinos",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Gavilanes de Matamoros",
+       "city": "Matamoros",
+       "colors": null,
+       "stadium": "Estadio El Hogar",
+       "capacity": 22000,
+       "bTeam": false
+      },
+      {
+       "name": "Halcones",
+       "city": "Uruapan",
+       "colors": null,
+       "stadium": "Unidad Deportiva Hermanos López Rayón",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Lobos ULMX",
+       "city": "Celaya",
+       "colors": null,
+       "stadium": "Estadio Miguel Alemán Valdés",
+       "capacity": 23182,
+       "bTeam": false
+      },
+      {
+       "name": "Real Apodaca",
+       "city": "Apodaca",
+       "colors": null,
+       "stadium": "Estadio Centenario del Ejército Mexicano",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Santiago FC",
+       "city": "Allende",
+       "colors": null,
+       "stadium": "La Capilla Soccer Park",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting Canamy",
+       "city": "Oaxtepec",
+       "colors": null,
+       "stadium": "Estadio Olímpico de Oaxtepec",
+       "capacity": 9000,
+       "bTeam": false
+      },
+      {
+       "name": "UAT Premier",
+       "city": "Ciudad Victoria",
+       "colors": null,
+       "stadium": "Estadio Eugenio Alvizo Porras",
+       "capacity": 5000,
+       "bTeam": true
+      },
+      {
+       "name": "Zacatepec",
+       "city": "Xochitepec",
+       "colors": null,
+       "stadium": "Estadio Mariano Matamoros",
+       "capacity": 16000,
+       "bTeam": false
+      },
+      {
+       "name": "Zitácuaro",
+       "city": "Zitácuaro",
+       "colors": null,
+       "stadium": "Estadio Ignacio López Rayón",
+       "capacity": 10000,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Serie A Group 3",
+     "clubs": [
+      {
+       "name": "Cañoneros",
+       "city": "Xalapa",
+       "colors": null,
+       "stadium": "Estadio Antonio M. Quirasco",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Celaya FC",
+       "city": "Celaya",
+       "colors": null,
+       "stadium": "Estadio Miguel Alemán Valdés",
+       "capacity": 23182,
+       "bTeam": false
+      },
+      {
+       "name": "Chapulineros de Oaxaca",
+       "city": "San Jerónimo Tlacochahuaya",
+       "colors": null,
+       "stadium": "Estadio Independiente MRCI",
+       "capacity": 6000,
+       "bTeam": false
+      },
+      {
+       "name": "Deportiva Venados",
+       "city": "Tamanché",
+       "colors": null,
+       "stadium": "Estadio Alonso Diego Molina",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Dragones Toluca",
+       "city": "Zinacantepec",
+       "colors": null,
+       "stadium": "Unidad Cultural SNTE Sección 17",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "Héroes de Zaci",
+       "city": "Texcoco",
+       "colors": null,
+       "stadium": "Estadio Municipal Claudio Suárez",
+       "capacity": 4500,
+       "bTeam": false
+      },
+      {
+       "name": "Inter Playa del Carmen",
+       "city": "Playa del Carmen",
+       "colors": null,
+       "stadium": "Unidad Deportiva Mario Villanueva Madrid",
+       "capacity": 7500,
+       "bTeam": false
+      },
+      {
+       "name": "Jaguares de Chiapas",
+       "city": "Tuxtla Gutiérrez",
+       "colors": null,
+       "stadium": "Estadio Víctor Manuel Reyna",
+       "capacity": 29001,
+       "bTeam": false
+      },
+      {
+       "name": "Montañeses",
+       "city": "Orizaba",
+       "colors": null,
+       "stadium": "Estadio Socum",
+       "capacity": 7000,
+       "bTeam": false
+      },
+      {
+       "name": "Neza FC",
+       "city": "Ciudad Nezahualcóyotl",
+       "colors": null,
+       "stadium": "Estadio Municipal Claudio Suárez",
+       "capacity": 4500,
+       "bTeam": false
+      },
+      {
+       "name": "Pioneros de Cancún",
+       "city": "Cancún",
+       "colors": null,
+       "stadium": "Estadio Cancún 86",
+       "capacity": 6390,
+       "bTeam": false
+      },
+      {
+       "name": "Racing de Veracruz",
+       "city": "Boca del Río",
+       "colors": null,
+       "stadium": "Unidad Deportiva Hugo Sánchez",
+       "capacity": 4000,
+       "bTeam": false
+      },
+      {
+       "name": "Tapachula Soconusco",
+       "city": "Tapachula",
+       "colors": null,
+       "stadium": "Estadio Olímpico de Tapachula",
+       "capacity": 18017,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 39,
+   "rounds": null,
+   "promotion": "Champion may be promoted to Liga de Expansión MX if it meets requirements (2026-27: runner-up Alacranes de Durango was admitted instead of champion Deportiva Venados)",
+   "relegation": "Relegation to Liga Premier Serie B",
+   "playoffs": "Final knockout phase among group qualifiers decides the Serie A champion",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true
   }
  ],
  "regionalBelow": [
   {
-   "level": 2,
-   "name": "Liga de Expansión MX",
-   "groups": 1,
-   "teamsPerGroup": 16
-  },
-  {
-   "level": 3,
-   "name": "Liga Premier (Serie A / Serie B)",
-   "groups": 3,
-   "teamsPerGroup": 15
+   "level": 4,
+   "name": "Liga Premier Serie B / Liga TDP (amateur)",
+   "groups": null,
+   "teamsPerGroup": null
   }
  ],
  "cups": [
@@ -256,5 +752,32 @@
   }
  ],
  "youth": "Liga MX U23/U21, U19, U17 youth tournaments mirroring the senior format.",
- "notes": "Two champions per season. Atlante returned to Liga MX for 2026/27 (per source). Minimum minutes for young Mexican players rule varies. Foreign player limits not verified."
+ "notes": "Two champions per season. Atlante returned to Liga MX for 2026/27 (per source). Minimum minutes for young Mexican players rule varies. Foreign player limits not verified. Liga de Expansión MX (16 clubs) and Liga Premier Serie A (2026-27 tables from the Serie A de México Wikipedia page, 39 clubs in 3 unnamed groups). Three newly promoted clubs (Artesanos Metepec, Delfines de Coatzacoalcos, Saltillo Soccer) are listed on that page without a group and are not included; group names are not given on the page. Serie B remains structure only.",
+ "youthLeagues": [
+  {
+   "name": "Liga MX youth championships (Sub-23 / Sub-19 / Sub-17)",
+   "ageGroup": "U23-U17",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": 18,
+   "format": "Apertura and Clausura tournaments mirroring Liga MX (18 clubs), top teams to liguilla; age categories have changed frequently (Sub-20, Sub-18, Sub-23 in recent years)"
+  },
+  {
+   "name": "Liga MX Sub-15",
+   "ageGroup": "U15",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": 18,
+   "format": "Academy league of Liga MX clubs"
+  },
+  {
+   "name": "Liga TDP / Liga Premier youth",
+   "ageGroup": "U20-U15",
+   "level": 2,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "FMF third-division (amateur) youth and reserve teams"
+  }
+ ],
+ "youthNotes": "Mexican youth uses Sub-N names by birth year. Small-sided (fútbol 7) up to about Sub-12, 11v11 from Sub-13. Copa Promesas (2026-27) links Liga MX, Liga Premier and TDP youth. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
 }

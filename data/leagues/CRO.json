@@ -3,7 +3,8 @@
  "country": "Croazia",
  "season": "2026/27",
  "sources": [
-  "https://en.wikipedia.org/wiki/2026–27_Croatian_Football_League"
+  "https://en.wikipedia.org/wiki/2026–27_Croatian_Football_League",
+  "https://en.wikipedia.org/wiki/2026–27_First_Football_League_(Croatia)"
  ],
  "transferWindows": {
   "summer": null,
@@ -138,15 +139,162 @@
    "europe": "1st UCL 2nd qualifying round, 2nd-3rd UECL 2nd qualifying round, Croatian Cup winner UEL 1st qualifying round",
    "foreignerRules": null,
    "bTeamsAllowed": false
-  }
- ],
- "regionalBelow": [
+  },
   {
    "level": 2,
    "name": "Prva NL (First Football League)",
-   "groups": 1,
-   "teamsPerGroup": 12
-  },
+   "groups": [
+    {
+     "name": "Prva NL",
+     "clubs": [
+      {
+       "name": "BSK Bijelo Brdo",
+       "city": "Bijelo Brdo",
+       "colors": null,
+       "stadium": "Stadion BSK",
+       "capacity": 1200,
+       "bTeam": false
+      },
+      {
+       "name": "Cibalia",
+       "city": "Vinkovci",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Stadion Cibalia",
+       "capacity": 9958,
+       "bTeam": false
+      },
+      {
+       "name": "Croatia Zmijavci",
+       "city": "Zmijavci",
+       "colors": null,
+       "stadium": "Stadion Marijan Šuto Mrma",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Dubrava",
+       "city": "Zagreb",
+       "colors": null,
+       "stadium": "Stadion NŠC Stjepan Spajić",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Dugopolje",
+       "city": "Dugopolje",
+       "colors": null,
+       "stadium": "Stadion Hrvatski vitezovi",
+       "capacity": 5200,
+       "bTeam": false
+      },
+      {
+       "name": "Hrvace",
+       "city": "Hrvace",
+       "colors": null,
+       "stadium": "Gradski stadion",
+       "capacity": 3075,
+       "bTeam": false
+      },
+      {
+       "name": "Dinamo Zagreb II",
+       "city": "Zagreb",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Ivan Laljak-Ivić Stadium",
+       "capacity": 5228,
+       "bTeam": true
+      },
+      {
+       "name": "Karlovac 1919",
+       "city": "Karlovac",
+       "colors": null,
+       "stadium": "Stadion Branko Čavlović-Čavlek",
+       "capacity": 12000,
+       "bTeam": false
+      },
+      {
+       "name": "Opatija",
+       "city": "Opatija",
+       "colors": null,
+       "stadium": "Stadion Kantrida",
+       "capacity": 10600,
+       "bTeam": false
+      },
+      {
+       "name": "Orijent 1919",
+       "city": "Rijeka",
+       "colors": null,
+       "stadium": "Stadion Krimeja",
+       "capacity": 3500,
+       "bTeam": false
+      },
+      {
+       "name": "Kustošija",
+       "city": "Zagreb",
+       "colors": null,
+       "stadium": "Stadion Kustošija",
+       "capacity": 2550,
+       "bTeam": false
+      },
+      {
+       "name": "Sesvete",
+       "city": "Sesvete",
+       "colors": null,
+       "stadium": "Stadion Sveti Josip Radnik",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Vukovar 1991",
+       "city": "Vukovar",
+       "colors": null,
+       "stadium": "Stadion Borovo naselje",
+       "capacity": 6000,
+       "bTeam": false
+      },
+      {
+       "name": "Segesta",
+       "city": "Sisak",
+       "colors": null,
+       "stadium": "Gradski stadion Sisak",
+       "capacity": 8000,
+       "bTeam": false
+      },
+      {
+       "name": "Jadran Luka Ploče",
+       "city": "Ploče",
+       "colors": null,
+       "stadium": "Jadranovo",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "Mladost Ždralovi",
+       "city": "Ždralovi",
+       "colors": null,
+       "stadium": "Stadion Brdo",
+       "capacity": 1000,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 16,
+   "rounds": 30,
+   "promotion": "Champion promoted to the HNL (licence required)",
+   "relegation": "Bottom club relegated to Druga NL; 15th plays a relegation play-off",
+   "playoffs": "Relegation play-off",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true
+  }
+ ],
+ "regionalBelow": [
   {
    "level": 3,
    "name": "Druga NL",
@@ -162,5 +310,40 @@
   }
  ],
  "youth": "Prva HNL Juniori (U19) and Kadeti (U17).",
- "notes": "Season 31 Jul 2026 - 22 May 2027; winter break mid December - late January."
+ "notes": "Season 31 Jul 2026 - 22 May 2027; winter break mid December - late January. Prva NL (level 2, 16 clubs in 2026-27) club list from Wikipedia. Druga NL remains structure only (no 2026-27 page found).",
+ "youthLeagues": [
+  {
+   "name": "1. HNL juniori",
+   "ageGroup": "U19",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": 16,
+   "format": "National U19 league"
+  },
+  {
+   "name": "1. HNL kadeti",
+   "ageGroup": "U17",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": 16,
+   "format": "National U17 league"
+  },
+  {
+   "name": "1. HNL pioniri / mlađi pioniri",
+   "ageGroup": "U15",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "National/regional U15 and U13 leagues"
+  },
+  {
+   "name": "County (županija) youth leagues",
+   "ageGroup": "U19-U9",
+   "level": 2,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Regional youth leagues"
+  }
+ ],
+ "youthNotes": "Croatian categories: zagići (U9), limači (U11), mlađi pioniri (U13), pioniri (U15), kadeti (U17), juniori (U19). Small-sided up to U12, 11v11 from U13. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
 }

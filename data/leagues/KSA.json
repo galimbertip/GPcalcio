@@ -4,7 +4,8 @@
  "season": "2026/27",
  "sources": [
   "https://en.wikipedia.org/wiki/2026–27_Saudi_Pro_League",
-  "https://www.footballtransfers.com/en/transfer-news/uk-premier-league/2026/05/summer-transfer-window-2026-date-times-open-close-premier-league-la-liga-serie-a-bundesliga-ligue-1-saudi-arabia"
+  "https://www.footballtransfers.com/en/transfer-news/uk-premier-league/2026/05/summer-transfer-window-2026-date-times-open-close-premier-league-la-liga-serie-a-bundesliga-ligue-1-saudi-arabia",
+  "https://africasoccer.com/saudi-first-division-2026-27-what-to-know-as-new-campaign-kicks-off/"
  ],
  "transferWindows": {
   "summer": "2026-07-22..2026-10-12",
@@ -215,15 +216,181 @@
    "europe": "Top 3 AFC Champions League Elite league stage, 4th-5th ACL Elite preliminary stage, next AFC Champions League Two; additional Gulf Club Champions League places",
    "foreignerRules": "10 registered foreign players (8 any age + 2 U21); max 8 in a league matchday squad",
    "bTeamsAllowed": false
+  },
+  {
+   "level": 2,
+   "name": "Saudi First Division League (Yelo League)",
+   "groups": [
+    {
+     "name": "Saudi First Division League",
+     "clubs": [
+      {
+       "name": "Al-Okhdood",
+       "city": "Najran",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Zulfi",
+       "city": "Al-Zulfi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Najma",
+       "city": "Unaizah",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Raed",
+       "city": "Buraidah",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Wehda",
+       "city": "Mecca",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Adalah",
+       "city": "Al-Hasa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Bukayriyah",
+       "city": "Al-Bukayriyah",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Anwar",
+       "city": "Hotat Sudair",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Damac",
+       "city": "Khamis Mushait",
+       "colors": [
+        "red",
+        "yellow"
+       ],
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Ula",
+       "city": "Al-Ula",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Jabalain",
+       "city": "Ha'il",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Jeddah Club",
+       "city": "Jeddah",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Saqer",
+       "city": "Buraidah",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hajer",
+       "city": "Al-Hasa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Jandal",
+       "city": "Dumat al-Jandal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Orobah",
+       "city": "Sakakah",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Tai",
+       "city": "Ha'il",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Al-Jeel",
+       "city": "Al-Hasa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 18,
+   "rounds": 34,
+   "promotion": "Top 2 promoted to the Saudi Pro League; 3rd-6th play promotion play-offs for one more place",
+   "relegation": "Bottom 3-4 relegated to the Saudi Second Division",
+   "playoffs": "Promotion play-offs 3rd-6th",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
   }
  ],
  "regionalBelow": [
-  {
-   "level": 2,
-   "name": "Saudi First Division League",
-   "groups": 1,
-   "teamsPerGroup": 18
-  },
   {
    "level": 3,
    "name": "Saudi Second Division League",
@@ -244,5 +411,40 @@
   }
  ],
  "youth": "Saudi U21 / U19 / U17 Premier Leagues.",
- "notes": "Foreign limit: 10 registered foreigners (8 any age + 2 aged U21); 8 may be listed per league match (10 in King's Cup/Super Cup). Summer transfer window 22 Jul - 12 Oct 2026 (per footballtransfers.com)."
+ "notes": "Foreign limit: 10 registered foreigners (8 any age + 2 aged U21); 8 may be listed per league match (10 in King's Cup/Super Cup). Summer transfer window 22 Jul - 12 Oct 2026 (per footballtransfers.com). First Division (level 2) 2026-27 club list from an AfricaSoccer season preview; cities from general knowledge, stadiums null; promotion format indicative (based on recent seasons). Second Division remains structure only.",
+ "youthLeagues": [
+  {
+   "name": "Saudi Elite League (U-21)",
+   "ageGroup": "U21",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": 18,
+   "format": "U-21 league for Saudi Pro League clubs"
+  },
+  {
+   "name": "Saudi U-19 Premier League / First Division",
+   "ageGroup": "U19",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "National U-19 league with groups, then final phase"
+  },
+  {
+   "name": "Saudi U-17 and U-15 Premier Leagues",
+   "ageGroup": "U17",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "National youth leagues per age group"
+  },
+  {
+   "name": "Regional youth leagues",
+   "ageGroup": "U19-U13",
+   "level": 2,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Regional championships"
+  }
+ ],
+ "youthNotes": "Saudi youth categories: U-13, U-15, U-17, U-19, U-21. Grassroots via Saudi Arabian FA school and academy programmes (small-sided up to U-12). Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
 }

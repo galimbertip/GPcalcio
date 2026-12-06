@@ -414,7 +414,7 @@ function idbOpen() {
 }
 function idbGet(k) { return idbOpen().then(db => db ? new Promise(res => { try { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(undefined); } catch (e) { res(undefined); } }) : undefined); }
 function idbPut(k, v) { return idbOpen().then(db => db ? new Promise(res => { try { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = () => res(true); tx.onerror = () => res(false); tx.onabort = () => res(false); } catch (e) { res(false); } }) : false); }
-const DB_READY = IDB.ok ? idbGet(DB_KEY).then(v => { IDB.cache = typeof v === 'string' ? v : null; }).catch(() => { IDB.cache = null; }) : Promise.resolve();
+const DB_READY = IDB.ok ? Promise.all([idbGet(DB_KEY).then(v => { IDB.cache = typeof v === 'string' ? v : null; }), idbGet('S:' + GAME.saveKey).then(v => { IDB.scache = typeof v === 'string' ? v : null; })]).catch(() => { IDB.cache = null; }) : Promise.resolve();
 function dbSaveNow() {
   if (!DB) return;
   let j; try { j = dbEncode(); } catch (e) { return; }

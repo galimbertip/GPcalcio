@@ -3,7 +3,8 @@
  "country": "Repubblica Ceca",
  "season": "2026/27",
  "sources": [
-  "https://en.wikipedia.org/wiki/2026–27_Czech_First_League"
+  "https://en.wikipedia.org/wiki/2026–27_Czech_First_League",
+  "https://en.wikipedia.org/wiki/2026–27_Czech_National_Football_League"
  ],
  "transferWindows": {
   "summer": null,
@@ -201,15 +202,168 @@
    "europe": null,
    "foreignerRules": null,
    "bTeamsAllowed": false
-  }
- ],
- "regionalBelow": [
+  },
   {
    "level": 2,
    "name": "Czech National Football League (FNL)",
-   "groups": 1,
-   "teamsPerGroup": 16
-  },
+   "groups": [
+    {
+     "name": "Czech National Football League (FNL)",
+     "clubs": [
+      {
+       "name": "MFK Karviná",
+       "city": "Karviná",
+       "colors": null,
+       "stadium": "Městský stadion Karviná",
+       "capacity": 4833,
+       "bTeam": false
+      },
+      {
+       "name": "FK Dukla Prague",
+       "city": "Prague",
+       "colors": [
+        "yellow",
+        "red"
+       ],
+       "stadium": "Stadion Juliska",
+       "capacity": 8150,
+       "bTeam": false
+      },
+      {
+       "name": "FC Silon Táborsko",
+       "city": "Tábor",
+       "colors": null,
+       "stadium": "Stadion v Kvapilově ulici",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "FK Viagem Ústí nad Labem",
+       "city": "Ústí nad Labem",
+       "colors": null,
+       "stadium": "Městský stadion",
+       "capacity": 4000,
+       "bTeam": false
+      },
+      {
+       "name": "FC Baník Ostrava B",
+       "city": "Ostrava",
+       "colors": [
+        "white",
+        "blue"
+       ],
+       "stadium": "Městský stadion Ostrava",
+       "capacity": 15123,
+       "bTeam": true
+      },
+      {
+       "name": "FK Příbram",
+       "city": "Příbram",
+       "colors": null,
+       "stadium": "Na Litavce",
+       "capacity": 9100,
+       "bTeam": false
+      },
+      {
+       "name": "SFC Opava",
+       "city": "Opava",
+       "colors": null,
+       "stadium": "Stadion v Městských sadech",
+       "capacity": 7524,
+       "bTeam": false
+      },
+      {
+       "name": "FK Viktoria Žižkov",
+       "city": "Prague",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "FK Viktoria Stadion",
+       "capacity": 2799,
+       "bTeam": false
+      },
+      {
+       "name": "FC Sellier & Bellot Vlašim",
+       "city": "Vlašim",
+       "colors": null,
+       "stadium": "Stadion Kollárova ulice",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "SK Slavia Prague B",
+       "city": "Prague",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "FK Viktoria Stadion",
+       "capacity": 2799,
+       "bTeam": true
+      },
+      {
+       "name": "SK Hanácká Slavia Kroměříž",
+       "city": "Kroměříž",
+       "colors": null,
+       "stadium": "Stadion Jožky Silného",
+       "capacity": 1529,
+       "bTeam": false
+      },
+      {
+       "name": "1. SK Prostějov",
+       "city": "Prostějov",
+       "colors": null,
+       "stadium": "Stadion Za Místním nádražím",
+       "capacity": 3500,
+       "bTeam": false
+      },
+      {
+       "name": "FC Vysočina Jihlava",
+       "city": "Jihlava",
+       "colors": null,
+       "stadium": "Stadion v Jiráskově ulici",
+       "capacity": 4500,
+       "bTeam": false
+      },
+      {
+       "name": "SK Kladno",
+       "city": "Kladno",
+       "colors": null,
+       "stadium": "Stadion Františka Kloze",
+       "capacity": 3804,
+       "bTeam": false
+      },
+      {
+       "name": "FK Arsenal Česká Lípa",
+       "city": "Česká Lípa",
+       "colors": null,
+       "stadium": "Městský stadion u Ploučnice",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "FK Třinec",
+       "city": "Třinec",
+       "colors": null,
+       "stadium": "Stadion Rudolfa Labaje",
+       "capacity": 2200,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 16,
+   "rounds": 30,
+   "promotion": "Champion promoted to the First League; 2nd-3rd play two-leg play-offs against First League 14th-15th",
+   "relegation": "Bottom 2 relegated to ČFL (Bohemia) or MSFL (Moravia-Silesia) according to location",
+   "playoffs": "Promotion/relegation play-offs, two legs",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true
+  }
+ ],
+ "regionalBelow": [
   {
    "level": 3,
    "name": "ČFL / MSFL (Bohemian / Moravian-Silesian)",
@@ -225,5 +379,40 @@
   }
  ],
  "youth": "U19 Czech youth league; reserve (B) teams play in third tier.",
- "notes": "Long winter break (mid December - early February). European allocation not stated on source page."
+ "notes": "Long winter break (mid December - early February). European allocation not stated on source page. FNL (level 2) club list from the 2026-27 Wikipedia page (16 clubs). The page is inconsistent about Karviná (relegated administratively but also shown as promoted); it is kept as listed. ČFL/MSFL (level 3) remain structure only.",
+ "youthLeagues": [
+  {
+   "name": "Česká liga dorostu U19",
+   "ageGroup": "U19",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": 16,
+   "format": "National U19 league"
+  },
+  {
+   "name": "Česká liga dorostu U17 / U16",
+   "ageGroup": "U17",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": 16,
+   "format": "National U17 and U16 leagues"
+  },
+  {
+   "name": "Česká liga staršího žactva U15 / U14",
+   "ageGroup": "U15",
+   "level": 1,
+   "groups": 2,
+   "teamsPerGroup": null,
+   "format": "National U15/U14 leagues (Bohemia / Moravia)"
+  },
+  {
+   "name": "Divize and krajské přebory dorostu/žáků",
+   "ageGroup": "U19-U13",
+   "level": 2,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Regional youth leagues"
+  }
+ ],
+ "youthNotes": "Czech categories: Mladší přípravka (U9, 4+1), Starší přípravka (U11, 5+1), Mladší žáci (U13, 7+1), Starší žáci (U15, 10+1), Mladší dorost (U17, 10+1), Starší dorost (U19, 10+1). B teams play in the senior FNL/ČFL/MSFL. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
 }

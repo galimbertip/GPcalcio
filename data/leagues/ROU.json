@@ -3,7 +3,9 @@
  "country": "Romania",
  "season": "2026/27",
  "sources": [
-  "https://en.wikipedia.org/wiki/2026–27_Liga_I"
+  "https://en.wikipedia.org/wiki/2026–27_Liga_I",
+  "https://en.wikipedia.org/wiki/2026–27_Liga_II",
+  "https://www.flashscore.ro/stiri/fotbal-liga-3-2026-2027-serii-echipe-program/Qkhurfcc/"
  ],
  "transferWindows": {
   "summer": null,
@@ -202,20 +204,1043 @@
    "europe": "1st UCL 1st qualifying round, 2nd UECL 2nd qualifying round, 3rd European play-off; Romanian Cup winner UEL qualifying",
    "foreignerRules": null,
    "bTeamsAllowed": false
+  },
+  {
+   "level": 2,
+   "name": "Liga II",
+   "groups": [
+    {
+     "name": "Liga II",
+     "clubs": [
+      {
+       "name": "ASA Târgu Mureș",
+       "city": "Târgu Mureș",
+       "colors": null,
+       "stadium": "Trans-Sil",
+       "capacity": 8200,
+       "bTeam": false
+      },
+      {
+       "name": "Cetatea Suceava",
+       "city": "Suceava",
+       "colors": null,
+       "stadium": "Areni",
+       "capacity": 7000,
+       "bTeam": false
+      },
+      {
+       "name": "Chindia Târgoviște",
+       "city": "Târgoviște",
+       "colors": null,
+       "stadium": "Eugen Popescu",
+       "capacity": 8400,
+       "bTeam": false
+      },
+      {
+       "name": "Concordia Chiajna",
+       "city": "Chiajna",
+       "colors": null,
+       "stadium": "Concordia",
+       "capacity": 5123,
+       "bTeam": false
+      },
+      {
+       "name": "CS Afumați",
+       "city": "Afumați",
+       "colors": null,
+       "stadium": "CNAF",
+       "capacity": 1600,
+       "bTeam": false
+      },
+      {
+       "name": "CS Dinamo București",
+       "city": "Bucharest",
+       "colors": null,
+       "stadium": "Baza Sportivă Oxigen",
+       "capacity": 6000,
+       "bTeam": false
+      },
+      {
+       "name": "CSC 1599 Șelimbăr",
+       "city": "Șelimbăr",
+       "colors": null,
+       "stadium": "Măgura",
+       "capacity": 2450,
+       "bTeam": false
+      },
+      {
+       "name": "CSC Dumbrăvița",
+       "city": "Dumbrăvița",
+       "colors": null,
+       "stadium": "Ștefan Dobay",
+       "capacity": 500,
+       "bTeam": false
+      },
+      {
+       "name": "CSL Ștefănești",
+       "city": "Ștefăneștii de Jos",
+       "colors": null,
+       "stadium": "Dumitru Mătărău",
+       "capacity": 1150,
+       "bTeam": false
+      },
+      {
+       "name": "CSM Reșița",
+       "city": "Reșița",
+       "colors": null,
+       "stadium": "Mircea Chivu",
+       "capacity": 12500,
+       "bTeam": false
+      },
+      {
+       "name": "CSM Slatina",
+       "city": "Slatina",
+       "colors": null,
+       "stadium": "1 Mai",
+       "capacity": 12000,
+       "bTeam": false
+      },
+      {
+       "name": "FC Bacău",
+       "city": "Ruși-Ciutea",
+       "colors": null,
+       "stadium": "Ruși-Ciutea",
+       "capacity": 700,
+       "bTeam": false
+      },
+      {
+       "name": "FC Bihor Oradea",
+       "city": "Oradea",
+       "colors": [
+        "red",
+        "blue"
+       ],
+       "stadium": "Iuliu Bodola",
+       "capacity": 12376,
+       "bTeam": false
+      },
+      {
+       "name": "Gloria Bistrița",
+       "city": "Bistrița",
+       "colors": null,
+       "stadium": "Jean Pădureanu",
+       "capacity": 7814,
+       "bTeam": false
+      },
+      {
+       "name": "Metalul Buzău",
+       "city": "Buzău",
+       "colors": null,
+       "stadium": "Municipal",
+       "capacity": 12321,
+       "bTeam": false
+      },
+      {
+       "name": "Metaloglobus București",
+       "city": "Bucharest",
+       "colors": null,
+       "stadium": "Clinceni",
+       "capacity": 4500,
+       "bTeam": false
+      },
+      {
+       "name": "Olimpia Satu Mare",
+       "city": "Satu Mare",
+       "colors": null,
+       "stadium": "Daniel Prodan",
+       "capacity": 18000,
+       "bTeam": false
+      },
+      {
+       "name": "Politehnica Timișoara",
+       "city": "Timișoara",
+       "colors": [
+        "white",
+        "violet"
+       ],
+       "stadium": "Electrica",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "SC Popești-Leordeni",
+       "city": "Popești-Leordeni",
+       "colors": null,
+       "stadium": "Clinceni",
+       "capacity": 4500,
+       "bTeam": false
+      },
+      {
+       "name": "SCM Râmnicu Vâlcea",
+       "city": "Râmnicu Vâlcea",
+       "colors": null,
+       "stadium": "Municipal",
+       "capacity": 12000,
+       "bTeam": false
+      },
+      {
+       "name": "Steaua București",
+       "city": "Bucharest",
+       "colors": [
+        "red",
+        "blue"
+       ],
+       "stadium": "Steaua",
+       "capacity": 31254,
+       "bTeam": false
+      },
+      {
+       "name": "Unirea Slobozia",
+       "city": "Slobozia",
+       "colors": null,
+       "stadium": "1 Mai",
+       "capacity": 6000,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 22,
+   "rounds": null,
+   "promotion": "After a single round-robin (21 rounds), top 6 play the promotion play-off: top 2 promoted to Liga I; 3rd-4th play promotion/relegation play-offs against Liga I 13th-14th",
+   "relegation": "Bottom 16 play the play-out in two groups: last 2 of each group relegated to Liga III; the two 6th-placed teams play off for one more relegation place",
+   "playoffs": "Promotion play-off group and play-out groups",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true
+  },
+  {
+   "level": 3,
+   "name": "Liga III (8 series)",
+   "groups": [
+    {
+     "name": "Liga III Seria 1",
+     "clubs": [
+      {
+       "name": "Bradul Putna",
+       "city": "Putna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CSM Pașcani",
+       "city": "Pașcani",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "KSE Târgu Secuiesc",
+       "city": "Târgu Secuiesc",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Viitorul Onești",
+       "city": "Onești",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CSM Vaslui",
+       "city": "Vaslui",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AFC Odorheiu Secuiesc",
+       "city": "Odorheiu Secuiesc",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ACS USV Iași",
+       "city": "Iași",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CSM Adjud",
+       "city": "Adjud",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Aerostar Bacău",
+       "city": "Bacău",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CS Gheorgheni",
+       "city": "Gheorgheni",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Bacău 2",
+       "city": "Bacău",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Ceahlăul Piatra Neamț",
+       "city": "Piatra Neamț",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Liga III Seria 2",
+     "clubs": [
+      {
+       "name": "Corona Brașov",
+       "city": "Brașov",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Carpați Covasna",
+       "city": "Covasna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Olimpic Zărnești",
+       "city": "Zărnești",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tricolorul Breaza",
+       "city": "Breaza",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sepsi OSK Sfântu Gheorghe 2",
+       "city": "Sfântu Gheorghe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "ACS Mediaș",
+       "city": "Mediaș",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Muscelul Aro Câmpulung",
+       "city": "Câmpulung",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CSO Băicoi",
+       "city": "Băicoi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kids Tâmpa Brașov",
+       "city": "Brașov",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Inter Stars Sibiu",
+       "city": "Sibiu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CSM Săcele",
+       "city": "Săcele",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CSO Teleajenul Vălenii de Munte",
+       "city": "Vălenii de Munte",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Liga III Seria 3",
+     "clubs": [
+      {
+       "name": "Viitorul Corbeanca",
+       "city": "Corbeanca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Progresul Drăgănești",
+       "city": "Drăgănești",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Petrolul Berca",
+       "city": "Berca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Flacăra Moreni",
+       "city": "Moreni",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CS Blejoi",
+       "city": "Blejoi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Voința Crevedia",
+       "city": "Crevedia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CS Păulești",
+       "city": "Păulești",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CSO Plopeni",
+       "city": "Plopeni",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Urban Titu",
+       "city": "Titu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CSM Râmnicu Sărat",
+       "city": "Râmnicu Sărat",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Pucioasa",
+       "city": "Pucioasa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CS Tunari",
+       "city": "Tunari",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Liga III Seria 4",
+     "clubs": [
+      {
+       "name": "Portul Constanța",
+       "city": "Constanța",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting Liești",
+       "city": "Liești",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Agricola Borcea",
+       "city": "Borcea",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Înainte Modelu",
+       "city": "Modelu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dunărea Călărași",
+       "city": "Călărași",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Unirea Braniștea",
+       "city": "Braniștea",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Progresul Fundulea",
+       "city": "Fundulea",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Recolta Gheorghe Doja",
+       "city": "Gheorghe Doja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Axiopolis Cernavodă",
+       "city": "Cernavodă",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gloria Băneasa",
+       "city": "Băneasa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CS Agigea",
+       "city": "Agigea",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Oțelul Galați 2",
+       "city": "Galați",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      }
+     ]
+    },
+    {
+     "name": "Liga III Seria 5",
+     "clubs": [
+      {
+       "name": "Oxigen București",
+       "city": "Bucharest",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Omega Sport",
+       "city": "Bucharest",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cetatea Turnu Măgurele",
+       "city": "Turnu Măgurele",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Inter Ilfov",
+       "city": "Ilfov",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FCSB 2",
+       "city": "Bucharest",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "CSM Alexandria",
+       "city": "Alexandria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Progresul Spartac",
+       "city": "Bucharest",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Progresul Mogoșoaia",
+       "city": "Mogoșoaia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dunărea Giurgiu",
+       "city": "Giurgiu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ACS Axi Arena",
+       "city": null,
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dinamo București 2",
+       "city": "Bucharest",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "FC Voluntari 2",
+       "city": "Voluntari",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      }
+     ]
+    },
+    {
+     "name": "Liga III Seria 6",
+     "clubs": [
+      {
+       "name": "Petrolul Hîrtiești",
+       "city": "Hîrtiești",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CS Drobeta Turnu Severin",
+       "city": "Drobeta-Turnu Severin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Minerul Lupeni",
+       "city": "Lupeni",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Universitatea Craiova 2",
+       "city": "Craiova",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Jiul Petroșani",
+       "city": "Petroșani",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vulturii Fărcășești",
+       "city": "Fărcășești",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Academica Balș",
+       "city": "Balș",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ACS Oltul Curtișoara",
+       "city": "Curtișoara",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CSM Târgu Jiu",
+       "city": "Târgu Jiu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Păușești Otăsău",
+       "city": "Păușești-Otăsău",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Unirea Bascov",
+       "city": "Bascov",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ACSO Filiași",
+       "city": "Filiași",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Liga III Seria 7",
+     "clubs": [
+      {
+       "name": "AFC Nera Bogodinț",
+       "city": "Bogodinț",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CSM Deva",
+       "city": "Deva",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Știința Poli Timișoara 2",
+       "city": "Timișoara",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Unirea Alba Iulia",
+       "city": "Alba Iulia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Metalurgistul Cugir",
+       "city": "Cugir",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Viitorul Arad",
+       "city": "Arad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Unirea Sântana",
+       "city": "Sântana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CSC Ghiroda și Giarmata Vii",
+       "city": "Ghiroda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Progresul Pecica",
+       "city": "Pecica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ACS CIL Blaj",
+       "city": "Blaj",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CSU Alba Iulia",
+       "city": "Alba Iulia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CS Timișul Șag",
+       "city": "Șag",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Liga III Seria 8",
+     "clubs": [
+      {
+       "name": "Academica Recea",
+       "city": "Recea",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Transilvania Sport Academy",
+       "city": null,
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sănătatea Cluj",
+       "city": "Cluj-Napoca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SCM Zalău",
+       "city": "Zalău",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Minaur Baia Mare",
+       "city": "Baia Mare",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Unirea Tășnad",
+       "city": "Tășnad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Crișul Sântandrei",
+       "city": "Sântandrei",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lotus Băile Felix",
+       "city": "Băile Felix",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CSM Sighetu Marmației",
+       "city": "Sighetu Marmației",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CS Bihorul Beiuș",
+       "city": "Beiuș",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Viitorul Cluj",
+       "city": "Cluj-Napoca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Unirea Dej",
+       "city": "Dej",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 96,
+   "rounds": null,
+   "promotion": "Top 4 of each series enter play-off groups (series paired 1-2, 3-4, 5-6, 7-8; 8 more games): 4 group winners promoted to Liga II, the 4 runners-up play semi-finals and final for a 5th place",
+   "relegation": "Places 5-12 play a play-out (7 single-leg games): last 2 of each group relegated to the county leagues (Liga IV) plus some 6th-placed teams by overall standing",
+   "playoffs": "Play-off groups and play-out",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true
   }
  ],
  "regionalBelow": [
   {
-   "level": 2,
-   "name": "Liga II",
-   "groups": 1,
-   "teamsPerGroup": 22
-  },
-  {
-   "level": 3,
-   "name": "Liga III",
-   "groups": 10,
-   "teamsPerGroup": 10
+   "level": 4,
+   "name": "Liga IV (county leagues, 41 counties + Bucharest)",
+   "groups": 42,
+   "teamsPerGroup": null
   }
  ],
  "cups": [
@@ -231,5 +1256,40 @@
   }
  ],
  "youth": "Liga Elitelor U19/U17.",
- "notes": "Points halving after regular season. Winter break mid-December to mid-January. Total rounds: 40 for the title play-off, 39 for the play-out."
+ "notes": "Points halving after regular season. Winter break mid-December to mid-January. Total rounds: 40 for the title play-off, 39 for the play-out. Liga II (22 clubs) from the 2026-27 Wikipedia page; Liga III (8 series of 12, 96 clubs) from Flashscore.ro's 2026-27 series list (cities from club names; stadiums null). Liga IV county leagues not included.",
+ "youthLeagues": [
+  {
+   "name": "Liga Elitelor U19",
+   "ageGroup": "U19",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "National elite U19 league for licensed academies (groups then play-offs)"
+  },
+  {
+   "name": "Liga Elitelor U17 / U16 / U15",
+   "ageGroup": "U17",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "National elite leagues per age group"
+  },
+  {
+   "name": "Campionatul Național de Juniori A1 / B1 / C",
+   "ageGroup": "U19-U15",
+   "level": 2,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "National junior championships in regional series"
+  },
+  {
+   "name": "County (AJF) youth championships",
+   "ageGroup": "U19-U9",
+   "level": 3,
+   "groups": 42,
+   "teamsPerGroup": null,
+   "format": "County associations"
+  }
+ ],
+ "youthNotes": "Romanian categories: Juniori A (U19), B (U17), C (U15), D (U13), E (U11), F (U9), G (U7). Small-sided up to U12 (5v5/7v7/9v9), 11v11 from U13. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
 }

@@ -4,7 +4,10 @@
  "season": "2026",
  "sources": [
   "https://en.wikipedia.org/wiki/2026_AFA_Liga_Profesional_de_F%C3%BAtbol",
-  "https://en.wikipedia.org/wiki/2026_Primera_Nacional"
+  "https://en.wikipedia.org/wiki/2026_Primera_Nacional",
+  "https://www.record.com.mx/futbol/torneo/primera-b-metropolitana-411/equipos",
+  "https://canchallena.lanacion.com.ar/futbol/primera-b-metropolitana/fixture/",
+  "https://en.wikipedia.org/wiki/2026_Torneo_Federal_A"
  ],
  "transferWindows": {
   "summer": null,
@@ -668,21 +671,540 @@
    "europe": null,
    "foreignerRules": null,
    "bTeamsAllowed": false
-  }
- ],
- "regionalBelow": [
+  },
   {
    "level": 3,
    "name": "Primera B Metropolitana (Buenos Aires area, directly affiliated clubs)",
-   "groups": 1,
-   "teamsPerGroup": 20
+   "groups": [
+    {
+     "name": "Primera B Metropolitana",
+     "clubs": [
+      {
+       "name": "Argentino de Merlo",
+       "city": "Merlo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Argentino de Quilmes",
+       "city": "Quilmes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Arsenal de Sarandí",
+       "city": "Sarandí",
+       "colors": [
+        "sky blue",
+        "red"
+       ],
+       "stadium": "Estadio Julio Humberto Grondona",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Brown de Adrogué",
+       "city": "Adrogué",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CSD Liniers",
+       "city": "San Justo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Comunicaciones",
+       "city": "Buenos Aires",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Defensores Unidos",
+       "city": "Zárate",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Deportivo Armenio",
+       "city": "Ingeniero Maschwitz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Deportivo Camioneros",
+       "city": "Esteban Echeverría",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Deportivo Laferrere",
+       "city": "Gregorio de Laferrere",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Deportivo Merlo",
+       "city": "Merlo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dock Sud",
+       "city": "Dock Sud",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Excursionistas",
+       "city": "Buenos Aires",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Flandria",
+       "city": "Jáuregui",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ituzaingó",
+       "city": "Ituzaingó",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Real Pilar",
+       "city": "Pilar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "San Martín de Burzaco",
+       "city": "Burzaco",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sportivo Italiano",
+       "city": "Ciudad Evita",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Talleres de Remedios de Escalada",
+       "city": "Remedios de Escalada",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UAI Urquiza",
+       "city": "Villa Lynch",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Villa Dálmine",
+       "city": "Campana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Villa San Carlos",
+       "city": "Berisso",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 22,
+   "rounds": null,
+   "promotion": "Apertura and Clausura tournaments: the winner of the final between the two tournament champions is promoted to Primera Nacional; a Reducido (knockout play-off) among the next best clubs decides a second promotion place",
+   "relegation": "Bottom club(s) on the season average table relegated to Primera C",
+   "playoffs": "Reducido play-off for the second promotion place",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
   },
   {
    "level": 3,
-   "name": "Torneo Federal A (indirectly affiliated clubs, interior)",
-   "groups": 4,
-   "teamsPerGroup": 9
-  },
+   "name": "Torneo Federal A (interior clubs, 4 zones)",
+   "groups": [
+    {
+     "name": "Federal A Zone 1",
+     "clubs": [
+      {
+       "name": "Douglas Haig",
+       "city": "Pergamino",
+       "colors": null,
+       "stadium": "Miguel Morales",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sportivo Belgrano",
+       "city": "San Francisco",
+       "colors": null,
+       "stadium": "Oscar Boero",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gimnasia y Esgrima de Chivilcoy",
+       "city": "Chivilcoy",
+       "colors": null,
+       "stadium": "José María Paz",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Defensores de Belgrano de Villa Ramallo",
+       "city": "Villa Ramallo",
+       "colors": null,
+       "stadium": "Salomón Boeseldín",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "9 de Julio de Rafaela",
+       "city": "Rafaela",
+       "colors": null,
+       "stadium": "Germán Solterman",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sportivo Las Parejas",
+       "city": "Las Parejas",
+       "colors": null,
+       "stadium": "Fortaleza del Lobo",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Escobar",
+       "city": "Ingeniero Maschwitz",
+       "colors": null,
+       "stadium": "Armenia",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Independiente de Chivilcoy",
+       "city": "Chivilcoy",
+       "colors": null,
+       "stadium": "Raúl Orlando Lungarzo",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "El Linqueño",
+       "city": "Lincoln",
+       "colors": null,
+       "stadium": "Leonardo Costa",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gimnasia y Esgrima de Concepción del Uruguay",
+       "city": "Concepción del Uruguay",
+       "colors": null,
+       "stadium": "Manuel y Ramón Núñez",
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Federal A Zone 2",
+     "clubs": [
+      {
+       "name": "Bartolomé Mitre de Posadas",
+       "city": "Posadas",
+       "colors": null,
+       "stadium": "Ernesto Tito Cucchiaroni",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Boca Unidos",
+       "city": "Corrientes",
+       "colors": null,
+       "stadium": "José Antonio Romero Feris",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Defensores de Vilelas",
+       "city": "Puerto Vilelas",
+       "colors": null,
+       "stadium": "Estadio Vilelas",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Juventud Antoniana",
+       "city": "Salta",
+       "colors": null,
+       "stadium": "Fray Honorato Pistoia",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "San Martín de Formosa",
+       "city": "Formosa",
+       "colors": null,
+       "stadium": "17 de Octubre",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sarmiento de La Banda",
+       "city": "La Banda",
+       "colors": null,
+       "stadium": "Ciudad de La Banda",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sarmiento de Resistencia",
+       "city": "Resistencia",
+       "colors": null,
+       "stadium": "Centenario",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sol de América",
+       "city": "Formosa",
+       "colors": null,
+       "stadium": "Sol de América",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tucumán Central",
+       "city": "San Miguel de Tucumán",
+       "colors": null,
+       "stadium": "Estadio Tucumán Central",
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Federal A Zone 3",
+     "clubs": [
+      {
+       "name": "Argentino de Monte Maíz",
+       "city": "Monte Maíz",
+       "colors": null,
+       "stadium": "Modesto Marrone",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atenas de Río Cuarto",
+       "city": "Río Cuarto",
+       "colors": null,
+       "stadium": "9 de Julio",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cipolletti",
+       "city": "Cipolletti",
+       "colors": null,
+       "stadium": "La Visera de Cemento",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Costa Brava",
+       "city": "General Pico",
+       "colors": null,
+       "stadium": "Nuevo Pacaembú",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Deportivo Rincón",
+       "city": "Rincón de los Sauces",
+       "colors": null,
+       "stadium": "Elías Moisés Gómez",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FADEP",
+       "city": "Russell",
+       "colors": null,
+       "stadium": "Predio FADEP",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Huracán Las Heras",
+       "city": "Las Heras",
+       "colors": null,
+       "stadium": "General San Martín",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Juventud Unida Universitario",
+       "city": "San Luis",
+       "colors": null,
+       "stadium": "Mario Diez",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "San Martín de Mendoza",
+       "city": "San Martín",
+       "colors": null,
+       "stadium": "Libertador General San Martín",
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Federal A Zone 4",
+     "clubs": [
+      {
+       "name": "Alvarado",
+       "city": "Mar del Plata",
+       "colors": null,
+       "stadium": "José María Minella",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Círculo Deportivo",
+       "city": "Comandante Nicanor Otamendi",
+       "colors": null,
+       "stadium": "Guillermo Trama",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Germinal",
+       "city": "Rawson",
+       "colors": null,
+       "stadium": "El Fortín",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Guillermo Brown",
+       "city": "Puerto Madryn",
+       "colors": null,
+       "stadium": "Raúl Conti",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kimberley",
+       "city": "Mar del Plata",
+       "colors": null,
+       "stadium": "José Alberto Valle",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Olimpo",
+       "city": "Bahía Blanca",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Roberto Natalio Carminatti",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santamarina",
+       "city": "Tandil",
+       "colors": null,
+       "stadium": "Municipal General San Martín",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sol de Mayo",
+       "city": "Viedma",
+       "colors": null,
+       "stadium": "Sol de Mayo",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Villa Mitre",
+       "city": "Bahía Blanca",
+       "colors": null,
+       "stadium": "El Fortín",
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 37,
+   "rounds": null,
+   "promotion": "Zone double round-robin; top finishers enter two-legged knockout championship rounds ending in a neutral-ground final; the winner is promoted to Primera Nacional (a second place via the Reválida stage)",
+   "relegation": "Non-qualifiers play the Reválida; its bottom clubs are relegated to the Torneo Regional Federal Amateur",
+   "playoffs": "Championship knockout and Reválida stages",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
   {
    "level": 4,
    "name": "Primera C / Torneo Regional Federal Amateur",
@@ -703,5 +1225,48 @@
   }
  ],
  "youth": "Torneo de Reserva (reserve league for LPF clubs, mirrors the first-team fixtures) and AFA youth divisions (Cuarta to Novena: U20-U14).",
- "notes": "Calendar-year season (2026: Apertura from 22 Jan, Clausura from 23 Jul to 12 Dec, with a World Cup pause). Zone assignment of the 30 LPF clubs not retrieved (listed as one group). Reserve teams play in a separate reserve league, not the pyramid. Transfer windows not verified (typically Jan-Feb and Jul-Aug)."
+ "notes": "Calendar-year season (2026: Apertura from 22 Jan, Clausura from 23 Jul to 12 Dec, with a World Cup pause). Zone assignment of the 30 LPF clubs not retrieved (listed as one group). Reserve teams play in a separate reserve league, not the pyramid. Transfer windows not verified (typically Jan-Feb and Jul-Aug). Level 3 is split: Primera B Metropolitana (22 clubs, 2026 list from Récord/La Nación; cities from general knowledge, stadiums null) and Torneo Federal A (37 clubs in 4 zones from the 2026 Wikipedia page, with stadiums; capacities null). Exact B Metro promotion/relegation counts for 2026 are indicative (AFA formats change every year).",
+ "youthLeagues": [
+  {
+   "name": "Torneo de Reserva (Primera División)",
+   "ageGroup": "U23/reserve",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": 30,
+   "format": "Reserve teams of the 30 Liga Profesional clubs, same fixtures as the first team"
+  },
+  {
+   "name": "AFA Inferiores – Cuarta división",
+   "ageGroup": "U20",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "AFA youth league (directly affiliated clubs), Apertura/Clausura, zones by category"
+  },
+  {
+   "name": "AFA Inferiores – Quinta, Sexta, Séptima, Octava, Novena divisiones",
+   "ageGroup": "U18-U14",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Each 'división' is a birth-year category (Quinta approx. U18, Sexta U17, Séptima U16, Octava U15, Novena U14)"
+  },
+  {
+   "name": "Liga regional youth (interior clubs)",
+   "ageGroup": "U20-U13",
+   "level": 2,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Youth leagues of the ~200 regional leagues"
+  },
+  {
+   "name": "Infantiles / baby fútbol",
+   "ageGroup": "U13-U6",
+   "level": 3,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Children's football, often 7-a-side or futsal (baby fútbol) leagues"
+  }
+ ],
+ "youthNotes": "Argentine youth uses 'divisiones inferiores' named Novena (youngest, approx. U14) to Cuarta (approx. U20), then Reserva; below are Infantiles (6-12, small-sided/baby fútbol). Categories by birth year. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
 }

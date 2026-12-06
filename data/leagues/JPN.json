@@ -3,7 +3,9 @@
  "country": "Giappone",
  "season": "2026/27",
  "sources": [
-  "https://en.wikipedia.org/wiki/2026–27_J1_League"
+  "https://en.wikipedia.org/wiki/2026–27_J1_League",
+  "https://en.wikipedia.org/wiki/2026–27_J2_League",
+  "https://en.wikipedia.org/wiki/2026–27_J3_League"
  ],
  "transferWindows": {
   "summer": null,
@@ -249,21 +251,419 @@
    "europe": "1st AFC Champions League Elite league stage (other AFC places not verified); Emperor's Cup winner also qualifies",
    "foreignerRules": null,
    "bTeamsAllowed": false
-  }
- ],
- "regionalBelow": [
+  },
   {
    "level": 2,
    "name": "J2 League",
-   "groups": 1,
-   "teamsPerGroup": 20
+   "groups": [
+    {
+     "name": "J2 League",
+     "clubs": [
+      {
+       "name": "Albirex Niigata",
+       "city": "Niigata",
+       "colors": [
+        "orange",
+        "blue"
+       ],
+       "stadium": "Denka Big Swan Stadium",
+       "capacity": 41684,
+       "bTeam": false
+      },
+      {
+       "name": "Blaublitz Akita",
+       "city": "Akita",
+       "colors": [
+        "blue"
+       ],
+       "stadium": "Soyu Stadium",
+       "capacity": 18560,
+       "bTeam": false
+      },
+      {
+       "name": "FC Imabari",
+       "city": "Imabari",
+       "colors": null,
+       "stadium": "ASICS Satoyama Stadium",
+       "capacity": 5316,
+       "bTeam": false
+      },
+      {
+       "name": "Fujieda MYFC",
+       "city": "Fujieda",
+       "colors": null,
+       "stadium": "Fujieda Soccer Stadium",
+       "capacity": 10057,
+       "bTeam": false
+      },
+      {
+       "name": "Hokkaido Consadole Sapporo",
+       "city": "Sapporo",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Sapporo Dome",
+       "capacity": 38794,
+       "bTeam": false
+      },
+      {
+       "name": "Iwaki FC",
+       "city": "Iwaki",
+       "colors": null,
+       "stadium": "Hawaiians Stadium Iwaki",
+       "capacity": 5066,
+       "bTeam": false
+      },
+      {
+       "name": "Júbilo Iwata",
+       "city": "Iwata",
+       "colors": [
+        "sky blue"
+       ],
+       "stadium": "Yamaha Stadium",
+       "capacity": 15156,
+       "bTeam": false
+      },
+      {
+       "name": "Kataller Toyama",
+       "city": "Toyama",
+       "colors": null,
+       "stadium": "Toyama Athletic Stadium",
+       "capacity": 18588,
+       "bTeam": false
+      },
+      {
+       "name": "Montedio Yamagata",
+       "city": "Tendō",
+       "colors": [
+        "blue"
+       ],
+       "stadium": "ND Soft Stadium",
+       "capacity": 20638,
+       "bTeam": false
+      },
+      {
+       "name": "Oita Trinita",
+       "city": "Ōita",
+       "colors": [
+        "blue"
+       ],
+       "stadium": "Crasus Dome Oita",
+       "capacity": 31997,
+       "bTeam": false
+      },
+      {
+       "name": "RB Omiya Ardija",
+       "city": "Saitama",
+       "colors": [
+        "orange"
+       ],
+       "stadium": "NACK5 Stadium Omiya",
+       "capacity": 15491,
+       "bTeam": false
+      },
+      {
+       "name": "Sagan Tosu",
+       "city": "Tosu",
+       "colors": [
+        "blue",
+        "pink"
+       ],
+       "stadium": "Ekimae Real Estate Stadium",
+       "capacity": 20805,
+       "bTeam": false
+      },
+      {
+       "name": "Shonan Bellmare",
+       "city": "Hiratsuka",
+       "colors": [
+        "green",
+        "blue"
+       ],
+       "stadium": "Lemon Gas Stadium Hiratsuka",
+       "capacity": 15380,
+       "bTeam": false
+      },
+      {
+       "name": "Tegevajaro Miyazaki",
+       "city": "Shintomi",
+       "colors": null,
+       "stadium": "Ichigo Miyazaki Shintomi Football Stadium",
+       "capacity": 5354,
+       "bTeam": false
+      },
+      {
+       "name": "Tochigi City",
+       "city": "Tochigi",
+       "colors": null,
+       "stadium": "City Football Station",
+       "capacity": 5129,
+       "bTeam": false
+      },
+      {
+       "name": "Tokushima Vortis",
+       "city": "Naruto",
+       "colors": [
+        "blue"
+       ],
+       "stadium": "Pocari Sweat Stadium",
+       "capacity": 17924,
+       "bTeam": false
+      },
+      {
+       "name": "Vanraure Hachinohe",
+       "city": "Hachinohe",
+       "colors": null,
+       "stadium": "Prifoods Stadium",
+       "capacity": 5124,
+       "bTeam": false
+      },
+      {
+       "name": "Vegalta Sendai",
+       "city": "Sendai",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": "Yurtec Stadium Sendai",
+       "capacity": 19694,
+       "bTeam": false
+      },
+      {
+       "name": "Ventforet Kofu",
+       "city": "Kōfu",
+       "colors": [
+        "blue",
+        "red"
+       ],
+       "stadium": "JIT Recycle Ink Stadium",
+       "capacity": 15853,
+       "bTeam": false
+      },
+      {
+       "name": "Yokohama FC",
+       "city": "Yokohama",
+       "colors": [
+        "sky blue",
+        "white"
+       ],
+       "stadium": "NHK Spring Mitsuzawa Football Stadium",
+       "capacity": 15454,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 20,
+   "rounds": 38,
+   "promotion": "Champion and runner-up promoted to J1; 3rd-6th play promotion play-offs (semi-finals and final at higher seed) for the 3rd place",
+   "relegation": "Bottom 3 relegated to J3 (J2 licence permitting)",
+   "playoffs": "Promotion play-offs 3rd-6th",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
   },
   {
    "level": 3,
    "name": "J3 League",
-   "groups": 1,
-   "teamsPerGroup": 20
-  },
+   "groups": [
+    {
+     "name": "J3 League",
+     "clubs": [
+      {
+       "name": "Ehime FC",
+       "city": "Matsuyama",
+       "colors": [
+        "orange"
+       ],
+       "stadium": "Ningineer Stadium",
+       "capacity": 20919,
+       "bTeam": false
+      },
+      {
+       "name": "FC Gifu",
+       "city": "Gifu",
+       "colors": [
+        "green"
+       ],
+       "stadium": "Gifu Nagaragawa Stadium",
+       "capacity": 16310,
+       "bTeam": false
+      },
+      {
+       "name": "FC Osaka",
+       "city": "Higashiōsaka",
+       "colors": null,
+       "stadium": "Hanazono Rugby Stadium",
+       "capacity": 27346,
+       "bTeam": false
+      },
+      {
+       "name": "Fukushima United",
+       "city": "Fukushima",
+       "colors": null,
+       "stadium": "Toho Stadium",
+       "capacity": 15454,
+       "bTeam": false
+      },
+      {
+       "name": "Gainare Tottori",
+       "city": "Tottori",
+       "colors": null,
+       "stadium": "Axis Bird Stadium",
+       "capacity": 16033,
+       "bTeam": false
+      },
+      {
+       "name": "Giravanz Kitakyushu",
+       "city": "Kitakyushu",
+       "colors": [
+        "yellow"
+       ],
+       "stadium": "Mikuni World Stadium Kitakyushu",
+       "capacity": 15300,
+       "bTeam": false
+      },
+      {
+       "name": "Kagoshima United",
+       "city": "Kagoshima",
+       "colors": null,
+       "stadium": "Shiranami Stadium",
+       "capacity": 19934,
+       "bTeam": false
+      },
+      {
+       "name": "Kamatamare Sanuki",
+       "city": "Marugame",
+       "colors": null,
+       "stadium": "Shikoku Kasei Meglio Stadium",
+       "capacity": 30099,
+       "bTeam": false
+      },
+      {
+       "name": "Kochi United",
+       "city": "Kōchi",
+       "colors": null,
+       "stadium": "Kochi Haruno Athletic Stadium",
+       "capacity": 25000,
+       "bTeam": false
+      },
+      {
+       "name": "Matsumoto Yamaga",
+       "city": "Matsumoto",
+       "colors": [
+        "green"
+       ],
+       "stadium": "Sunpro Alwin",
+       "capacity": 20000,
+       "bTeam": false
+      },
+      {
+       "name": "Nagano Parceiro",
+       "city": "Nagano",
+       "colors": [
+        "orange"
+       ],
+       "stadium": "Nagano U Stadium",
+       "capacity": 15515,
+       "bTeam": false
+      },
+      {
+       "name": "Nara Club",
+       "city": "Nara",
+       "colors": null,
+       "stadium": "Rohto Field Nara",
+       "capacity": 30600,
+       "bTeam": false
+      },
+      {
+       "name": "Reilac Shiga",
+       "city": "Hikone",
+       "colors": null,
+       "stadium": "Heiwado HATO Stadium",
+       "capacity": 9000,
+       "bTeam": false
+      },
+      {
+       "name": "Renofa Yamaguchi",
+       "city": "Yamaguchi",
+       "colors": [
+        "orange"
+       ],
+       "stadium": "Ishin Me-Life Stadium",
+       "capacity": 15115,
+       "bTeam": false
+      },
+      {
+       "name": "Roasso Kumamoto",
+       "city": "Kumamoto",
+       "colors": [
+        "red"
+       ],
+       "stadium": "Egao Kenko Stadium",
+       "capacity": 30275,
+       "bTeam": false
+      },
+      {
+       "name": "Ryukyu Okinawa",
+       "city": "Okinawa",
+       "colors": null,
+       "stadium": "Okinawa Athletic Park Stadium",
+       "capacity": 10189,
+       "bTeam": false
+      },
+      {
+       "name": "SC Sagamihara",
+       "city": "Sagamihara",
+       "colors": null,
+       "stadium": "Sagamihara Gion Stadium",
+       "capacity": 6291,
+       "bTeam": false
+      },
+      {
+       "name": "Thespa Gunma",
+       "city": "Maebashi",
+       "colors": null,
+       "stadium": "Shoda Shoyu Stadium Gunma",
+       "capacity": 15253,
+       "bTeam": false
+      },
+      {
+       "name": "Tochigi SC",
+       "city": "Utsunomiya",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": "Kanseki Stadium Tochigi",
+       "capacity": 25244,
+       "bTeam": false
+      },
+      {
+       "name": "Zweigen Kanazawa",
+       "city": "Kanazawa",
+       "colors": [
+        "red"
+       ],
+       "stadium": "Kanazawa Go Go Curry Stadium",
+       "capacity": 10444,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 20,
+   "rounds": 38,
+   "promotion": "Top 2 promoted to J2; 3rd-6th play promotion play-offs for one more place",
+   "relegation": "Up to 2 relegated to the JFL depending on JFL clubs holding a J3 licence (19th may play a play-off with the JFL runner-up)",
+   "playoffs": "Promotion play-offs; J3/JFL play-off",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
   {
    "level": 4,
    "name": "Japan Football League (JFL)",
@@ -284,5 +684,56 @@
   }
  ],
  "youth": "Prince Takamado U-18 Premier League (club academies + high schools), All-Japan High School Championship.",
- "notes": "2026/27 is the first J.League season spanning two calendar years (7 Aug 2026 - 6 Jun 2027) after the switch to an autumn-spring calendar; a winter break in the snowy period (approx. mid Dec - mid Feb). Foreign player rules: J.League allows up to 5 foreign players on the matchday sheet (partner-nation players exempt) - not verified for 2026/27."
+ "notes": "2026/27 is the first J.League season spanning two calendar years (7 Aug 2026 - 6 Jun 2027) after the switch to an autumn-spring calendar; a winter break in the snowy period (approx. mid Dec - mid Feb). Foreign player rules: J.League allows up to 5 foreign players on the matchday sheet (partner-nation players exempt) - not verified for 2026/27. J2 and J3 (levels 2-3, first autumn-spring season 2026-27) club lists from Wikipedia; colors only where well known. JFL remains structure only.",
+ "youthLeagues": [
+  {
+   "name": "Prince Takamado U-18 Premier League (EAST / WEST)",
+   "ageGroup": "U18",
+   "level": 1,
+   "groups": 2,
+   "teamsPerGroup": 12,
+   "format": "Top U-18 league for J.League academies and high schools: EAST and WEST of 12, winners meet in the Final; bottom clubs relegated to Prince Leagues"
+  },
+  {
+   "name": "Prince Takamado U-18 Prince Leagues",
+   "ageGroup": "U18",
+   "level": 2,
+   "groups": 9,
+   "teamsPerGroup": null,
+   "format": "9 regional leagues; play-offs for promotion to the Premier League"
+  },
+  {
+   "name": "Prefectural U-18 leagues",
+   "ageGroup": "U18",
+   "level": 3,
+   "groups": 47,
+   "teamsPerGroup": null,
+   "format": "47 prefectural leagues"
+  },
+  {
+   "name": "All Japan High School Soccer Tournament",
+   "ageGroup": "U18",
+   "level": null,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "National high-school knockout cup (Dec-Jan)"
+  },
+  {
+   "name": "Prince Takamado U-15 leagues / Takamado Cup U-15",
+   "ageGroup": "U15",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Junior-youth (club and junior high school) leagues and national cup"
+  },
+  {
+   "name": "JFA U-12 Championship",
+   "ageGroup": "U12",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "National 8-a-side tournament for U-12 teams"
+  }
+ ],
+ "youthNotes": "Japanese categories: U-6, U-8, U-10, U-12 (junior, 8v8), U-15 (junior youth, 11v11), U-18 (youth / high school, 11v11). Formats: U-6 3v3/4v4, U-8 5v5, U-10 and U-12 8v8, U-13+ 11v11. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
 }

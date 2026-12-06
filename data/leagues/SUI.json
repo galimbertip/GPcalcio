@@ -4,7 +4,9 @@
  "season": "2026/27",
  "sources": [
   "https://en.wikipedia.org/wiki/2026–27_Swiss_Super_League",
-  "https://en.wikipedia.org/wiki/2026–27_Swiss_Challenge_League"
+  "https://en.wikipedia.org/wiki/2026–27_Swiss_Challenge_League",
+  "https://en.wikipedia.org/wiki/Promotion_League",
+  "https://www.nau.ch/sport/promotion-league/rankings"
  ],
  "transferWindows": {
   "summer": null,
@@ -282,15 +284,196 @@
    "europe": null,
    "foreignerRules": null,
    "bTeamsAllowed": false
-  }
- ],
- "regionalBelow": [
+  },
   {
    "level": 3,
    "name": "Promotion League",
-   "groups": 1,
-   "teamsPerGroup": 18
-  },
+   "groups": [
+    {
+     "name": "Promotion League",
+     "clubs": [
+      {
+       "name": "FC Basel U-21",
+       "city": "Basel",
+       "colors": [
+        "red",
+        "blue"
+       ],
+       "stadium": "Stadion Rankhof",
+       "capacity": 7000,
+       "bTeam": true
+      },
+      {
+       "name": "FC Bavois",
+       "city": "Bavois",
+       "colors": null,
+       "stadium": "Stade des Peupliers",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "FC Biel-Bienne",
+       "city": "Biel/Bienne",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Tissot Arena",
+       "capacity": 5200,
+       "bTeam": false
+      },
+      {
+       "name": "FC Breitenrain Bern",
+       "city": "Bern",
+       "colors": null,
+       "stadium": "Spitalacker",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "SC Brühl",
+       "city": "St. Gallen",
+       "colors": null,
+       "stadium": "Paul-Grüninger-Stadion",
+       "capacity": 4200,
+       "bTeam": false
+      },
+      {
+       "name": "FC Bulle",
+       "city": "Bulle",
+       "colors": null,
+       "stadium": "Stade de Bouleyres",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "SC Cham",
+       "city": "Cham",
+       "colors": null,
+       "stadium": "Stadion Eizmoos",
+       "capacity": 1800,
+       "bTeam": false
+      },
+      {
+       "name": "FC Grand-Saconnex",
+       "city": "Le Grand-Saconnex",
+       "colors": null,
+       "stadium": "Stade du Blanché",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "FC Kreuzlingen",
+       "city": "Kreuzlingen",
+       "colors": null,
+       "stadium": "EC Technik Remu Arena",
+       "capacity": 1200,
+       "bTeam": false
+      },
+      {
+       "name": "FC Lugano U-21",
+       "city": "Lugano",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Cornaredo Stadium",
+       "capacity": 6330,
+       "bTeam": true
+      },
+      {
+       "name": "FC Luzern U-21",
+       "city": "Lucerne",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Swissporarena Allmend Sud",
+       "capacity": 2000,
+       "bTeam": true
+      },
+      {
+       "name": "FC Paradiso",
+       "city": "Paradiso",
+       "colors": null,
+       "stadium": "Campo Pian Scairolo",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "FC Schaffhausen",
+       "city": "Schaffhausen",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Berformance Arena",
+       "capacity": 8200,
+       "bTeam": false
+      },
+      {
+       "name": "BSC Young Boys U-21",
+       "city": "Bern",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Stadion Wankdorf",
+       "capacity": 32000,
+       "bTeam": true
+      },
+      {
+       "name": "FC Zürich U-21",
+       "city": "Zurich",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Sportplatz Heerenschürli",
+       "capacity": 1120,
+       "bTeam": true
+      },
+      {
+       "name": "AC Bellinzona",
+       "city": "Bellinzona",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Stadio Comunale",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC YF Juventus",
+       "city": "Zurich",
+       "colors": null,
+       "stadium": "Utogrund",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Amical Saint-Prex",
+       "city": "Saint-Prex",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 18,
+   "rounds": 34,
+   "promotion": "Champion promoted to the Challenge League, subject to a professional licence (U-21 teams cannot be promoted; the best eligible club takes the place)",
+   "relegation": "Bottom 2 relegated to 1. Liga Classic",
+   "playoffs": null,
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true
+  }
+ ],
+ "regionalBelow": [
   {
    "level": 4,
    "name": "1. Liga Classic",
@@ -312,5 +495,40 @@
   }
  ],
  "youth": "U21 teams of Super League clubs (e.g. Basel U21, YB U21) play in the Promotion League / 1. Liga; national U19 and U17 elite leagues.",
- "notes": "Super League has 12 clubs and a split format (33+5). FC Vaduz (Liechtenstein) plays in the Swiss league but enters Europe via the Liechtenstein Cup. Winter break approx. 4-5 weeks (mid Dec - late Jan). Transfer window dates and foreigner rule not verified."
+ "notes": "Super League has 12 clubs and a split format (33+5). FC Vaduz (Liechtenstein) plays in the Swiss league but enters Europe via the Liechtenstein Cup. Winter break approx. 4-5 weeks (mid Dec - late Jan). Transfer window dates and foreigner rule not verified. Promotion League (level 3) 2026-27 club list from the nau.ch 2026-27 standings (18 clubs); stadium/capacity details from the Wikipedia Promotion League page (2025-26 teams table) or null for new clubs (Bellinzona, YF Juventus, Saint-Prex). 1. Liga Classic and below remain structure only.",
+ "youthLeagues": [
+  {
+   "name": "U21 teams in Promotion League / 1. Liga",
+   "ageGroup": "U21",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Super League clubs' U21 teams play in the senior Promotion League and 1. Liga"
+  },
+  {
+   "name": "U19 Elite",
+   "ageGroup": "U19",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": null,
+   "format": "National U19 elite league (Swiss Football League academies, approx. 16 teams)"
+  },
+  {
+   "name": "U18 Elite / U17 Elite / U16 Elite / U15 Elite",
+   "ageGroup": "U18-U15",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": null,
+   "format": "National elite leagues per age group for licensed academies (Footeco feeder programme for U12-U14)"
+  },
+  {
+   "name": "Junioren A/B/C regional leagues",
+   "ageGroup": "U19-U15",
+   "level": 2,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Regional football associations' Coca-Cola Junior League and lower divisions"
+  }
+ ],
+ "youthNotes": "Swiss junior categories: Junioren G (U7, 3v3/4v4), F (U9, 5v5), E (U11, 7v7), D (U13, 9v9), C (U15, 11v11), B (U17), A (U19). Footeco is the talent pathway for U12-U14. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
 }

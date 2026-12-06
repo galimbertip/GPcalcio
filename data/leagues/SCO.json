@@ -6,7 +6,9 @@
   "https://en.wikipedia.org/wiki/2026–27_Scottish_Premiership",
   "https://en.wikipedia.org/wiki/2026–27_Scottish_Championship",
   "https://en.wikipedia.org/wiki/2026–27_Scottish_League_One",
-  "https://en.wikipedia.org/wiki/2026–27_Scottish_League_Two"
+  "https://en.wikipedia.org/wiki/2026–27_Scottish_League_Two",
+  "https://en.wikipedia.org/wiki/2026–27_Highland_Football_League",
+  "https://en.wikipedia.org/wiki/2026–27_Lowland_Football_League"
  ],
  "transferWindows": {
   "summer": "2026-06-15..2026-09-01",
@@ -550,15 +552,465 @@
    "europe": null,
    "foreignerRules": null,
    "bTeamsAllowed": false
+  },
+  {
+   "level": 5,
+   "name": "Highland Football League / Lowland Football League (East, West)",
+   "groups": [
+    {
+     "name": "Highland Football League",
+     "clubs": [
+      {
+       "name": "Banks o' Dee",
+       "city": "Aberdeen",
+       "colors": null,
+       "stadium": "Spain Park",
+       "capacity": 876,
+       "bTeam": false
+      },
+      {
+       "name": "Brora Rangers",
+       "city": "Brora",
+       "colors": null,
+       "stadium": "Dudgeon Park",
+       "capacity": 4000,
+       "bTeam": false
+      },
+      {
+       "name": "Buckie Thistle",
+       "city": "Buckie",
+       "colors": null,
+       "stadium": "Victoria Park",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Clachnacuddin",
+       "city": "Inverness",
+       "colors": null,
+       "stadium": "Grant Street Park",
+       "capacity": 2074,
+       "bTeam": false
+      },
+      {
+       "name": "Deveronvale",
+       "city": "Banff",
+       "colors": null,
+       "stadium": "Princess Royal Park",
+       "capacity": 2561,
+       "bTeam": false
+      },
+      {
+       "name": "Formartine United",
+       "city": "Pitmedden",
+       "colors": null,
+       "stadium": "North Lodge Park",
+       "capacity": 1800,
+       "bTeam": false
+      },
+      {
+       "name": "Forres Mechanics",
+       "city": "Forres",
+       "colors": null,
+       "stadium": "Mosset Park",
+       "capacity": 2700,
+       "bTeam": false
+      },
+      {
+       "name": "Fraserburgh",
+       "city": "Fraserburgh",
+       "colors": null,
+       "stadium": "Bellslea Park",
+       "capacity": 1865,
+       "bTeam": false
+      },
+      {
+       "name": "Huntly",
+       "city": "Huntly",
+       "colors": null,
+       "stadium": "Christie Park",
+       "capacity": 2200,
+       "bTeam": false
+      },
+      {
+       "name": "Invergordon",
+       "city": "Invergordon",
+       "colors": null,
+       "stadium": "Recreation Grounds",
+       "capacity": 800,
+       "bTeam": false
+      },
+      {
+       "name": "Inverurie Loco Works",
+       "city": "Inverurie",
+       "colors": null,
+       "stadium": "Harlaw Park",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Keith",
+       "city": "Keith",
+       "colors": null,
+       "stadium": "Kynoch Park",
+       "capacity": 2362,
+       "bTeam": false
+      },
+      {
+       "name": "Lossiemouth",
+       "city": "Lossiemouth",
+       "colors": null,
+       "stadium": "Grant Park",
+       "capacity": 2050,
+       "bTeam": false
+      },
+      {
+       "name": "Nairn County",
+       "city": "Nairn",
+       "colors": null,
+       "stadium": "Station Park",
+       "capacity": 2250,
+       "bTeam": false
+      },
+      {
+       "name": "Rothes",
+       "city": "Rothes",
+       "colors": null,
+       "stadium": "Mackessack Park",
+       "capacity": 1731,
+       "bTeam": false
+      },
+      {
+       "name": "Strathspey Thistle",
+       "city": "Grantown-on-Spey",
+       "colors": null,
+       "stadium": "Seafield Park",
+       "capacity": 1600,
+       "bTeam": false
+      },
+      {
+       "name": "Turriff United",
+       "city": "Turriff",
+       "colors": null,
+       "stadium": "The Haughs",
+       "capacity": 2135,
+       "bTeam": false
+      },
+      {
+       "name": "Wick Academy",
+       "city": "Wick",
+       "colors": null,
+       "stadium": "Harmsworth Park",
+       "capacity": 2412,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Lowland Football League East",
+     "clubs": [
+      {
+       "name": "Berwick Rangers",
+       "city": "Berwick-upon-Tweed",
+       "colors": [
+        "black",
+        "gold"
+       ],
+       "stadium": "Shielfield Park",
+       "capacity": 4099,
+       "bTeam": false
+      },
+      {
+       "name": "Bo'ness United",
+       "city": "Bo'ness",
+       "colors": null,
+       "stadium": "Newtown Park",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Bonnyrigg Rose",
+       "city": "Bonnyrigg",
+       "colors": null,
+       "stadium": "New Dundas Park",
+       "capacity": 2400,
+       "bTeam": false
+      },
+      {
+       "name": "Brechin City",
+       "city": "Brechin",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Glebe Park",
+       "capacity": 3650,
+       "bTeam": false
+      },
+      {
+       "name": "Broxburn Athletic",
+       "city": "Broxburn",
+       "colors": null,
+       "stadium": "Albyn Park",
+       "capacity": 2050,
+       "bTeam": false
+      },
+      {
+       "name": "Civil Service Strollers",
+       "city": "Edinburgh",
+       "colors": null,
+       "stadium": "Christie Gillies Park",
+       "capacity": 1596,
+       "bTeam": false
+      },
+      {
+       "name": "Cowdenbeath",
+       "city": "Cowdenbeath",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Central Park",
+       "capacity": 4309,
+       "bTeam": false
+      },
+      {
+       "name": "Dunipace",
+       "city": "Denny",
+       "colors": null,
+       "stadium": "Westfield Park",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "East Stirlingshire",
+       "city": "Stenhousemuir",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Ochilview Park",
+       "capacity": 3746,
+       "bTeam": false
+      },
+      {
+       "name": "Gala Fairydean Rovers",
+       "city": "Galashiels",
+       "colors": null,
+       "stadium": "Netherdale",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Hill of Beath Hawthorn",
+       "city": "Hill of Beath",
+       "colors": null,
+       "stadium": "Keir's Park",
+       "capacity": 1080,
+       "bTeam": false
+      },
+      {
+       "name": "Linlithgow Rose",
+       "city": "Linlithgow",
+       "colors": null,
+       "stadium": "Prestonfield",
+       "capacity": 1773,
+       "bTeam": false
+      },
+      {
+       "name": "Lochee United",
+       "city": "Dundee",
+       "colors": null,
+       "stadium": "Thomson Park",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Musselburgh Athletic",
+       "city": "Musselburgh",
+       "colors": null,
+       "stadium": "Olivebank Stadium",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Tranent",
+       "city": "Tranent",
+       "colors": null,
+       "stadium": "Foresters Park",
+       "capacity": 1200,
+       "bTeam": false
+      },
+      {
+       "name": "University of Stirling",
+       "city": "Stirling",
+       "colors": null,
+       "stadium": "Forthbank Stadium",
+       "capacity": 3800,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Lowland Football League West",
+     "clubs": [
+      {
+       "name": "Albion Rovers",
+       "city": "Coatbridge",
+       "colors": [
+        "yellow",
+        "red"
+       ],
+       "stadium": "Cliftonhill",
+       "capacity": 1250,
+       "bTeam": false
+      },
+      {
+       "name": "Auchinleck Talbot",
+       "city": "Auchinleck",
+       "colors": null,
+       "stadium": "Beechwood Park",
+       "capacity": 3500,
+       "bTeam": false
+      },
+      {
+       "name": "Beith Juniors",
+       "city": "Beith",
+       "colors": null,
+       "stadium": "Bellsdale Park",
+       "capacity": 1809,
+       "bTeam": false
+      },
+      {
+       "name": "Caledonian Braves",
+       "city": "Motherwell",
+       "colors": null,
+       "stadium": "Alliance Park",
+       "capacity": 800,
+       "bTeam": false
+      },
+      {
+       "name": "Celtic B",
+       "city": "Airdrie",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Excelsior Stadium",
+       "capacity": 10101,
+       "bTeam": true
+      },
+      {
+       "name": "Clydebank",
+       "city": "Clydebank",
+       "colors": null,
+       "stadium": "Holm Park",
+       "capacity": 1200,
+       "bTeam": false
+      },
+      {
+       "name": "Cumbernauld Colts",
+       "city": "Cumbernauld",
+       "colors": null,
+       "stadium": "Broadwood Stadium",
+       "capacity": 7936,
+       "bTeam": false
+      },
+      {
+       "name": "Cumnock Juniors",
+       "city": "Cumnock",
+       "colors": null,
+       "stadium": "Townhead Park",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Dalbeattie Star",
+       "city": "Dalbeattie",
+       "colors": null,
+       "stadium": "Islecroft Stadium",
+       "capacity": 1320,
+       "bTeam": false
+      },
+      {
+       "name": "Gretna 2008",
+       "city": "Gretna",
+       "colors": null,
+       "stadium": "Raydale Park",
+       "capacity": 1046,
+       "bTeam": false
+      },
+      {
+       "name": "Johnstone Burgh",
+       "city": "Johnstone",
+       "colors": null,
+       "stadium": "Keanie Park",
+       "capacity": 2393,
+       "bTeam": false
+      },
+      {
+       "name": "Kilwinning Rangers",
+       "city": "Kilwinning",
+       "colors": null,
+       "stadium": "Buffs Park",
+       "capacity": 2800,
+       "bTeam": false
+      },
+      {
+       "name": "Largs Thistle",
+       "city": "Largs",
+       "colors": null,
+       "stadium": "Barrfields Park",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Newton Stewart",
+       "city": "Newton Stewart",
+       "colors": null,
+       "stadium": "Blairmount Park",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "Pollok",
+       "city": "Glasgow",
+       "colors": null,
+       "stadium": "Newlandsfield Park",
+       "capacity": 2088,
+       "bTeam": false
+      },
+      {
+       "name": "Renfrew",
+       "city": "Renfrew",
+       "colors": null,
+       "stadium": "New Western Park",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "Troon",
+       "city": "Troon",
+       "colors": null,
+       "stadium": "Portland Park",
+       "capacity": 2000,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 51,
+   "rounds": 34,
+   "promotion": "Highland champion and the Lowland play-off winner (East champion v West champion) meet in the Pyramid play-off; winner plays the League Two bottom club (two legs) for a place in SPFL League Two. Clubs must hold an SFA licence.",
+   "relegation": "Highland: bottom club plays the winner of the North Caledonian v North of Scotland (SJFA North) champions play-off. Lowland East/West: bottom clubs relegated to East of Scotland League / West of Scotland League (tier 6), subject to licensing",
+   "playoffs": "Pyramid play-off (Highland v Lowland champion, two legs) then SPFL League Two play-off",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true,
+   "notes": "Lowland League split into East and West conferences from 2026-27 (Wikipedia). Celtic B (and other B teams) ineligible for promotion."
   }
  ],
  "regionalBelow": [
-  {
-   "level": 5,
-   "name": "Highland Football League / Lowland Football League",
-   "groups": 2,
-   "teamsPerGroup": 18
-  },
   {
    "level": 6,
    "name": "East of Scotland / West of Scotland / North Superleague (SJFA North)",
@@ -584,5 +1036,40 @@
   }
  ],
  "youth": "Scottish Reserve League / Lowland League B teams (Celtic B and Rangers B play in the Lowland League); Club Academy Scotland U18 league.",
- "notes": "Premiership: 12 teams, 38 rounds with split after 33 matches. Winter break around early January (approx. 2-3 weeks). Celtic B and Rangers B play in the Lowland League (tier 5) but cannot be promoted. Lower SPFL divisions play each other 4 times (36 rounds). Play-off detail for League Two is partial. Winter window dates indicative."
+ "notes": "Premiership: 12 teams, 38 rounds with split after 33 matches. Winter break around early January (approx. 2-3 weeks). Celtic B and Rangers B play in the Lowland League (tier 5) but cannot be promoted. Lower SPFL divisions play each other 4 times (36 rounds). Play-off detail for League Two is partial. Winter window dates indicative. Level 5 (Highland 18, Lowland East 16, Lowland West 17) club lists from 2026-27 Wikipedia pages; colors only where well known. Tier 6 (EoSFL, WoSFL, North) remains structure only.",
+ "youthLeagues": [
+  {
+   "name": "Club Academy Scotland – Elite U18",
+   "ageGroup": "U18",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": null,
+   "format": "Academy league for SFA 'Elite' academies (approx. 10-12 clubs); champion to UEFA Youth League domestic path"
+  },
+  {
+   "name": "Club Academy Scotland – Elite U16 / U14",
+   "ageGroup": "U16",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": null,
+   "format": "Elite academy leagues per age group"
+  },
+  {
+   "name": "Club Academy Scotland – Progression / Development",
+   "ageGroup": "U18-U14",
+   "level": 2,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Leagues for non-elite academies"
+  },
+  {
+   "name": "Scottish Youth FA leagues",
+   "ageGroup": "U19-U13",
+   "level": 3,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Regional youth leagues and the Scottish Youth Cup (U18)"
+  }
+ ],
+ "youthNotes": "Scottish youth age groups U7-U19. Formats: U7-U8 4v4/5v5, U9-U11 7v7, U12 9v9, U13 and above 11v11. Old Firm B teams (Celtic B, Rangers B) play in the senior Lowland League. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
 }

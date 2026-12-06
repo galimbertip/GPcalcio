@@ -6,7 +6,12 @@
   "https://en.wikipedia.org/wiki/2026–27_Ligue_1",
   "https://en.wikipedia.org/wiki/2026–27_Ligue_2",
   "https://en.wikipedia.org/wiki/2026–27_Ligue_3",
-  "https://www.footballtransfers.com/en/transfer-news/uk-premier-league/2026/05/summer-transfer-window-2026-date-times-open-close-premier-league-la-liga-serie-a-bundesliga-ligue-1-saudi-arabia"
+  "https://www.footballtransfers.com/en/transfer-news/uk-premier-league/2026/05/summer-transfer-window-2026-date-times-open-close-premier-league-la-liga-serie-a-bundesliga-ligue-1-saudi-arabia",
+  "https://www.fff.fr/article/17102-les-groupes-pour-la-saison-2026-2027.html",
+  "https://media.fff.fr/uploads/documents/groupes-championnats-2026-2027-national-1-vdef-belfa.pdf",
+  "https://media.fff.fr/uploads/documents/groupes-championnats-2026-2027-national-2-vdef-belfa.pdf",
+  "https://media.fff.fr/uploads/documents/groupes-cn-u19-2026-2027.pdf",
+  "https://media.fff.fr/uploads/documents/groupes-cn-u17-2026-2027.pdf"
  ],
  "transferWindows": {
   "summer": "2026-07-01..2026-09-01",
@@ -641,21 +646,1405 @@
    "europe": null,
    "foreignerRules": "Max 4 non-EU players per squad in Ligue 1/Ligue 2 (players from Cotonou/association countries count as EU). Max 3 non-EU on the match sheet in lower tiers.",
    "bTeamsAllowed": false
-  }
- ],
- "regionalBelow": [
+  },
   {
    "level": 4,
-   "name": "National 2",
-   "groups": 3,
-   "teamsPerGroup": 16
+   "name": "National 1 (ex-National 2, renamed from 2026/27)",
+   "groups": [
+    {
+     "name": "National 1 Groupe A",
+     "clubs": [
+      {
+       "name": "AS Furiani-Agliani",
+       "city": "Furiani",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ASC Biesheim",
+       "city": "Biesheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SR Colmar",
+       "city": "Colmar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Borgo",
+       "city": "Borgo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Chambly Oise",
+       "city": "Chambly",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Dieppe",
+       "city": "Dieppe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Montlouis",
+       "city": "Montlouis-sur-Loire",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Feignies Aulnoye EFC",
+       "city": "Aulnoye-Aymeries",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FCSR Haguenau",
+       "city": "Haguenau",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Racing CFF",
+       "city": "Colombes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SA Épinal",
+       "city": "Épinal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "US Lusitanos Saint-Maur",
+       "city": "Saint-Maur-des-Fossés",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Saint-Pryvé Saint-Hilaire FC",
+       "city": "Saint-Pryvé-Saint-Mesmin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "US Chantilly",
+       "city": "Chantilly",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "US Créteil-Lusitanos",
+       "city": "Créteil",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "US Pays de Valois",
+       "city": "Crépy-en-Valois",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "National 1 Groupe B",
+     "clubs": [
+      {
+       "name": "Angoulême Charente FC",
+       "city": "Angoulême",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Aviron Bayonnais FC",
+       "city": "Bayonne",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FA Châteaubriant",
+       "city": "Châteaubriant",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dinan Léhon FC",
+       "city": "Dinan",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Chauray",
+       "city": "Chauray",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GSI Pontivy",
+       "city": "Pontivy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Le Poiré-sur-Vie VF",
+       "city": "Le Poiré-sur-Vie",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Les Herbiers VF",
+       "city": "Les Herbiers",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Locminé Saint-Colomban",
+       "city": "Locminé",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Lorient 2",
+       "city": "Lorient",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Olympique Saumur FC",
+       "city": "Saumur",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "US Saint-Malo",
+       "city": "Saint-Malo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Stade Briochin",
+       "city": "Saint-Brieuc",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tarbes Pyrénées Football",
+       "city": "Tarbes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "US Avranches MSM",
+       "city": "Avranches",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "US Granville",
+       "city": "Granville",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "National 1 Groupe C",
+     "clubs": [
+      {
+       "name": "FC Andrézieux-Bouthéon",
+       "city": "Andrézieux-Bouthéon",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AS Saint-Priest",
+       "city": "Saint-Priest",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bourges Foot 18",
+       "city": "Bourges",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Canet Roussillon FC",
+       "city": "Canet-en-Roussillon",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ESTAC Troyes 2",
+       "city": "Troyes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "FC Limonest Dardilly Saint-Didier",
+       "city": "Limonest",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Étoile FC Fréjus Saint-Raphaël",
+       "city": "Fréjus",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GFA Rumilly-Vallières",
+       "city": "Rumilly",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GOAL FC",
+       "city": "Chasselay",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hauts Lyonnais",
+       "city": "Pomeys",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hyères FC",
+       "city": "Hyères",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Istres",
+       "city": "Istres",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "LB Châteauroux",
+       "city": "Châteauroux",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lyon La Duchère",
+       "city": "Lyon",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nîmes Olympique",
+       "city": "Nîmes",
+       "colors": null,
+       "stadium": "Stade des Costières",
+       "capacity": 18482,
+       "bTeam": false
+      },
+      {
+       "name": "SC Toulon",
+       "city": "Toulon",
+       "colors": null,
+       "stadium": "Stade de Bon Rencontre",
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 48,
+   "rounds": 30,
+   "promotion": "Each group champion promoted to Ligue 3 (3); reserve teams cannot be promoted (next eligible club goes up)",
+   "relegation": "Bottom 3-4 of each group relegated to National 2 (ex-National 3); exact number depends on Ligue 3 relegations",
+   "playoffs": null,
+   "europe": null,
+   "foreignerRules": "Amateur status: no foreigner quota; reserve (2) teams limited in number of over-23 / professional players",
+   "bTeamsAllowed": true
   },
   {
    "level": 5,
-   "name": "National 3",
-   "groups": 8,
-   "teamsPerGroup": 14
-  },
+   "name": "National 2 (ex-National 3, renamed from 2026/27)",
+   "groups": [
+    {
+     "name": "National 2 Groupe A",
+     "clubs": [
+      {
+       "name": "US Colomiers",
+       "city": "Colomiers",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Bassin d'Arcachon",
+       "city": "Arcachon",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Blagnac",
+       "city": "Blagnac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Chamalières",
+       "city": "Chamalières",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pau FC 2",
+       "city": "Pau",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "FCE Mérignac-Arlac",
+       "city": "Mérignac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Genêts Anglet",
+       "city": "Anglet",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Onet-le-Château",
+       "city": "Onet-le-Château",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rodez AF 2",
+       "city": "Rodez",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "SAG Cestas",
+       "city": "Cestas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Toulouse FC 2",
+       "city": "Toulouse",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Trélissac FC",
+       "city": "Trélissac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Périgord FC",
+       "city": "Périgueux",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "US Castanet",
+       "city": "Castanet-Tolosan",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "US Lège-Cap-Ferret",
+       "city": "Lège-Cap-Ferret",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "National 2 Groupe B",
+     "clubs": [
+      {
+       "name": "AS Panazol",
+       "city": "Panazol",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Avoine Olympique Chinon Cinais",
+       "city": "Avoine",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Challans FC 85",
+       "city": "Challans",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Nantes 2",
+       "city": "Nantes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "AS La Châtaigneraie",
+       "city": "La Châtaigneraie",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Le Mans FC 2",
+       "city": "Le Mans",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Sablé FC",
+       "city": "Sablé-sur-Sarthe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Saint-Philbert-de-Grand-Lieu",
+       "city": "Saint-Philbert-de-Grand-Lieu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Stade Lavallois 2",
+       "city": "Laval",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "US Alençon 61",
+       "city": "Alençon",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Antonne",
+       "city": "Antonne-et-Trigonant",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "US Chauvigny",
+       "city": "Chauvigny",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vendée Fontenay Foot",
+       "city": "Fontenay-le-Comte",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vertou",
+       "city": "Vertou",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "National 2 Groupe C",
+     "clubs": [
+      {
+       "name": "AF Virois",
+       "city": "Vire",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AS Saint-Brieuc",
+       "city": "Saint-Brieuc",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AS Vitré",
+       "city": "Vitré",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ASPTT Caen Football",
+       "city": "Caen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "EA Guingamp 2",
+       "city": "Guingamp",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "FC Saint-Lô Manche",
+       "city": "Saint-Lô",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Saint-Pierre de Milizac",
+       "city": "Milizac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lannion FC",
+       "city": "Lannion",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "US Cesson (OC Cesson)",
+       "city": "Cesson-Sévigné",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rennes TA",
+       "city": "Rennes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SM Caen 2",
+       "city": "Caen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Stade Brestois 29 2",
+       "city": "Brest",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Stade Rennais 2",
+       "city": "Rennes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "USSA Vannes",
+       "city": "Vannes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ginglin Cesson",
+       "city": "Saint-Brieuc",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "National 2 Groupe D",
+     "clubs": [
+      {
+       "name": "AS Steenvoorde",
+       "city": "Steenvoorde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "C'Chartres Football",
+       "city": "Chartres",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CMS Oissel",
+       "city": "Oissel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Iris Club de Croix",
+       "city": "Croix",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Balagne",
+       "city": "L'Île-Rousse",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Versailles 2",
+       "city": "Versailles",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "LOSC Lille 2",
+       "city": "Lille",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Olympique Saint-Quentin",
+       "city": "Saint-Quentin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Red Star FC 2",
+       "city": "Saint-Ouen-sur-Seine",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "AS Saint-Ouen-l'Aumône",
+       "city": "Saint-Ouen-l'Aumône",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Bastia 2",
+       "city": "Bastia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Saint-Amand FC",
+       "city": "Saint-Amand-les-Eaux",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "US Vimy",
+       "city": "Vimy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AS Trouville-Deauville",
+       "city": "Trouville-sur-Mer",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "National 2 Groupe E",
+     "clubs": [
+      {
+       "name": "AS Nancy Lorraine 2",
+       "city": "Nancy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "FCM Aubervilliers",
+       "city": "Aubervilliers",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ASM Belfort",
+       "city": "Belfort",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Olympique Charleville Prix",
+       "city": "Charleville-Mézières",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Metz 2",
+       "city": "Metz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "FC Mulhouse",
+       "city": "Mulhouse",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Sochaux-Montbéliard 2",
+       "city": "Montbéliard",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Ivry Foot",
+       "city": "Ivry-sur-Seine",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "JA Drancy",
+       "city": "Drancy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "APM Metz",
+       "city": "Metz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SFC Neuilly-sur-Marne",
+       "city": "Neuilly-sur-Marne",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "RC Strasbourg Alsace 2",
+       "city": "Strasbourg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "ES Thaon",
+       "city": "Thaon-les-Vosges",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Torcy PVM",
+       "city": "Torcy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vierzon FC",
+       "city": "Vierzon",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "National 2 Groupe F",
+     "clubs": [
+      {
+       "name": "ASPTT Dijon",
+       "city": "Dijon",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CA Pontarlier",
+       "city": "Pontarlier",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dijon FCO 2",
+       "city": "Dijon",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "OAM",
+       "city": null,
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Bourgoin-Jallieu",
+       "city": "Bourgoin-Jallieu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Chalon",
+       "city": "Chalon-sur-Saône",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Vesoul",
+       "city": "Vesoul",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "US Is-Selongey",
+       "city": "Is-sur-Tille",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Jura Dolois Football",
+       "city": "Dole",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UF Mâconnais (Mâcon 71)",
+       "city": "Mâcon",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Olympique Lyonnais 2",
+       "city": "Lyon",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Racing Besançon",
+       "city": "Besançon",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Riviera FC",
+       "city": null,
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Berre",
+       "city": "Berre-l'Étang",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "US Feurs",
+       "city": "Feurs",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "National 2 Groupe G",
+     "clubs": [
+      {
+       "name": "AS Saint-Étienne 2",
+       "city": "Saint-Étienne",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Stade Beaucairois 30",
+       "city": "Beaucaire",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ES Cannet-Rocheville",
+       "city": "Le Cannet",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Annecy 2",
+       "city": "Annecy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "FC Espaly",
+       "city": "Espaly-Saint-Marcel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Rousset",
+       "city": "Rousset",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gallia Club Lucciana",
+       "city": "Lucciana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Montpellier Foot",
+       "city": "Montpellier",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Montpellier HSC 2",
+       "city": "Montpellier",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Olympique Alès en Cévennes",
+       "city": "Alès",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Olympique de Marseille 2",
+       "city": "Marseille",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Thonon Évian Grand Genève FC",
+       "city": "Thonon-les-Bains",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "US Mandelieu-La Napoule",
+       "city": "Mandelieu-la-Napoule",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "USC Corte",
+       "city": "Corte",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "National 2 Groupe H",
+     "clubs": [
+      {
+       "name": "AJ Auxerre 2",
+       "city": "Auxerre",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Blois Football 41",
+       "city": "Blois",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "LB Châteauroux 2",
+       "city": "Châteauroux",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "ESA Linas-Montlhéry",
+       "city": "Linas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ETS Fosséenne",
+       "city": "Fosses",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Saint-Jean-le-Blanc",
+       "city": "Saint-Jean-le-Blanc",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SVO",
+       "city": null,
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FCS Bretigny",
+       "city": "Brétigny-sur-Orge",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gazélec Ajaccio",
+       "city": "Ajaccio",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Paris FC 2",
+       "city": "Paris",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "SO Romorantin",
+       "city": "Romorantin-Lanthenay",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sainte-Geneviève Sports",
+       "city": "Sainte-Geneviève-des-Bois",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Union Foot Touraine",
+       "city": "Tours",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "US Orléans 2",
+       "city": "Orléans",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true
+      }
+     ]
+    }
+   ],
+   "teams": 116,
+   "rounds": 26,
+   "promotion": "Each group champion promoted to National 1 (8); reserve teams eligible only if their first team is at least two levels higher",
+   "relegation": "Bottom 2-3 of each group relegated to Régional 1 of the corresponding regional league",
+   "playoffs": null,
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true,
+   "notes": "Official format: 112 clubs in 8 groups of 14. Club lists extracted from the FFF group PDF, whose column layout was jumbled: group membership is best-effort (some groups show 15 entries and 2-3 clubs may be misplaced; 'OAM', 'SVO' and 'Riviera FC' are reproduced as abbreviated in the PDF)."
+  }
+ ],
+ "regionalBelow": [
   {
    "level": 6,
    "name": "Régional 1 (by regional league)",
@@ -676,5 +2065,70 @@
   }
  ],
  "youth": "Championnat National U19 and U17 (regional groups + final phase), Coupe Gambardella (U18/U19 cup). Reserve teams of pro clubs play in National 2 / National 3.",
- "notes": "From 2026/27 the third tier was rebranded Ligue 3 (former Championnat National, 18 clubs). Winter break around Christmas (approx. 2-3 weeks). Ligue 1 has 18 clubs since 2023/24. Monaco (Monégasque club) plays in the French league. Reserve (B) teams play from National 2 down and cannot be promoted to Ligue 3. National 2/3 structure based on 2025/26 format (may have changed with the 2026 reform). Winter window dates indicative."
+ "notes": "From 2026/27 the third tier was rebranded Ligue 3 (former Championnat National, 18 clubs). Winter break around Christmas (approx. 2-3 weeks). Ligue 1 has 18 clubs since 2023/24. Monaco (Monégasque club) plays in the French league. Reserve (B) teams play from National 2 down and cannot be promoted to Ligue 3. Winter window dates indicative. From 2026/27 the FFF renamed National 2 -> National 1 (3 groups of 16, level 4) and National 3 -> National 2 (8 groups of 14, level 5). Club lists from the FFF group PDFs; stadiums/capacities/colors not published there (null); cities added from club names.",
+ "youthLeagues": [
+  {
+   "name": "Championnat National U19",
+   "ageGroup": "U19",
+   "level": 1,
+   "groups": 4,
+   "teamsPerGroup": 14,
+   "format": "4 geographic groups of 14 (56 clubs), double round-robin; group winners and best runners-up to national play-offs (quarter/semi-finals, final); bottom clubs relegated to Régional 1 U19. Coupe Gambardella is the U18/U19 national cup.",
+   "clubs": [
+    "Groupe A: Amiens SC, C'Chartres Football, FC Rouen 1899, Havre AC, LOSC Lille, Paris Saint-Germain, Quevilly RM, Racing Club de France, RC Lens, SM Caen, US Orléans Loiret, USL Dunkerque, Valenciennes FC, Versailles 78 FC",
+    "Groupe B: AJ Auxerre, AS Nancy Lorraine, CA Pontarlier, Clermont Foot 63, Dijon FCO, ESTAC Troyes, FC Annecy, FC Metz, FC Sochaux-Montbéliard, Montfermeil FC, Olympique Lyonnais, Paris FC, RC Strasbourg Alsace, Stade de Reims",
+    "Groupe C: Angers SCO, EA Guingamp, FC Lorient, FC Nantes, FC Saint-Lô Manche, SA Mérignacais, Beaucouzé GFC, Stade Brestois 29, Stade Briochin, Stade Lavallois, Stade Poitevin FC, Stade Rennais FC, TA Rennes, USSA Vertou",
+    "Groupe D: AS Béziers, AS Monaco, AS Saint-Étienne, Balma SC, Cavigal Nice, FC Borgo, AC Ajaccio, Montpellier HSC, OGC Nice, Olympique de Marseille, Olympique Rovenain, SC Bastia, US Cap d'Ail, US Colomiers"
+   ]
+  },
+  {
+   "name": "Championnat National U17",
+   "ageGroup": "U17",
+   "level": 1,
+   "groups": 6,
+   "teamsPerGroup": 14,
+   "format": "6 groups of 14 (84 clubs), double round-robin; group winners + best runners-up into the final phase; bottom clubs relegated to Régional 1 U17. Group F shows 15 entries in the FFF PDF extraction (one club may belong to another group).",
+   "clubs": [
+    "Groupe A: Amiens SC, CS Brétigny, CS Mainvilliers, Évreux FC 27, Havre AC, Mantois 78 FC, Montrouge FC 92, Paris FC, Paris Saint-Germain, Quevilly RM, Racing Club de France, SM Caen, US Boulogne CO, Versailles FC 78",
+    "Groupe B: AAS Sarcelles, Feignies Aulnoye EFC, FC Metz, JA Drancy, Jeunesse Aubervilliers, LOSC Lille, Montfermeil FC, ES Nanterre, RC Joinville, RC Lens, Red Star FC, US Thionville Lusitanos, USL Dunkerque, Valenciennes FC",
+    "Groupe C: AJ Auxerre, AS Nancy Lorraine, AS Strasbourg, Chambéry Savoie Foot, Dijon FCO, ESTAC Troyes, FC Chalonnais, FC Annecy, FC Lyon, FC Sochaux-Montbéliard, Grenoble Foot 38, Olympique Lyonnais, RC Strasbourg Alsace, US Torcy",
+    "Groupe D: AC Ajaccio, AS Monaco, AS Saint-Étienne, AS Saint-Priest, Cavigal Nice, Clermont Foot 63, FC Villefranche Beaujolais, GFC Ajaccio, Istres FC, Nîmes Olympique, OGC Nice, Olympique de Valence, SC Aubagne Air Bel, PVMF",
+    "Groupe E: Académie Univers Club, AS Béziers, Balma SC, Burel FC, FC Girondins de Bordeaux, Gardanne Biver FC, Jeunesse Villenavaise, Montpellier HSC, Olympique de Marseille, Olympique Rovenain, RCO Agde, Rodez AF, Toulouse FC, SC Bastia",
+    "Groupe F: Angers SCO, Blois Foot 41, EA Guingamp, FC Lorient, FC Nantes, SO Cholet, Stade Brestois 29, Stade Briochin, Stade Rennais FC, TA Rennes, US Avranches MSM, USJA Carquefou, USSA Vertou, Vendée FC La Roche, UJS Toulouse"
+   ]
+  },
+  {
+   "name": "Régional 1 / 2 / 3 U19 and U17 (Ligues régionales)",
+   "ageGroup": "U19/U17",
+   "level": 2,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Run by the 13 regional leagues; champions promoted to the national championship"
+  },
+  {
+   "name": "U16 / U15 / U14 Régional (R1, R2) and district",
+   "ageGroup": "U15",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "No national U15 league: top level is Régional 1 U15 (Ligue), plus district (département) leagues; Pôles Espoirs and pre-academy U14 programmes"
+  },
+  {
+   "name": "Football d'animation (U6-U13)",
+   "ageGroup": "U13",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "District plateaux/tournaments; U12-U13 (Benjamins) district championships at 8-a-side"
+  },
+  {
+   "name": "Coupe Gambardella",
+   "ageGroup": "U18",
+   "level": null,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "National knockout cup for U18 players (formerly U19), all levels from regional rounds to the final at the Stade de France"
+  }
+ ],
+ "youthNotes": "French categories (season defined by birth year, U = under): U6-U7 Débutants (foot à 4 / plateaux), U8-U9 (foot à 5), U10-U11 Poussins (foot à 8), U12-U13 Benjamins (foot à 8), U14-U15 Minimes (11-a-side), U16-U17 Cadets (11), U18-U19 Juniors (11). Reserve (2) teams play in senior National 1/National 2. Club lists of the U19/U17 national championships come from the FFF 2026-27 group PDFs. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
 }

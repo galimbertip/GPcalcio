@@ -38,6 +38,11 @@ C = {
  'KSA': ('Arabia Saudita', 'arabo', False, None, 1, [68], [1.6], []),
 }
 ORDER = list(C.keys())
+# regole dei livelli aggiunti con la seconda raccolta (V.0.24.1): retrocesse per girone del livello sopra
+RX = {'CZE': {0: [2, None]}, 'DEN': {0: [2, None], 1: [2, None]}, 'CRO': {0: [1, None]}, 'UKR': {0: [2, None], 1: [2, None]}, 'POL': {0: [3, None], 1: [3, None]},
+      'SRB': {0: [2, None]}, 'NOR': {0: [2, None], 1: [2, None]}, 'SWE': {0: [2, None]}, 'ROU': {0: [2, None], 1: [4, None]}, 'MEX': {0: [0, None], 1: [2, None]},
+      'JPN': {0: [3, None], 1: [2, None]}, 'KSA': {0: [3, None]}, 'GRE': {1: [4, None]}, 'BRA': {2: [4, None]}, 'AUT': {1: [3, None]}, 'GER': {2: [4, None]},
+      'SCO': {3: [1, None]}, 'USA': {0: [0, None], 1: [0, None]}}
 
 HEX = {'white': '#ffffff', 'red': '#c8102e', 'blue': '#003da5', 'black': '#111111', 'yellow': '#ffd100', 'green': '#00843d', 'navy': '#14254a', 'sky blue': '#6cabdd',
        'claret': '#7a263a', 'orange': '#f07d00', 'gold': '#d8a42a', 'purple': '#4b306a', 'amber': '#ffbf00', 'maroon': '#6c1d45', 'violet': '#6a3d9a', 'pink': '#f4a6c0',
@@ -112,7 +117,24 @@ def main():
         d = json.load(open(p))
         paese, lingua, ue, eu, prolv, bases, sals, rules = C[code]
         tiers = []
-        tiers_src = [t for t in d['tiers'] if any(g.get('clubs') for g in (t.get('groups') or []))]
+        tiers_src = []
+        for t in d['tiers']:
+            if not any(g.get('clubs') for g in (t.get('groups') or [])): continue
+            t = dict(t); t['groups'] = [g for g in t['groups'] if g.get('clubs')]
+            if tiers_src and tiers_src[-1]['level'] == t['level']:   # due campionati allo stesso livello (es. Argentina, Stati Uniti): diventano gironi
+                prev = tiers_src[-1]
+                if len(prev['groups']) == 1 and not prev['groups'][0].get('name'): prev['groups'][0]['name'] = prev['name']
+                for g in t['groups']: g['name'] = (t['name'].split('(')[0].strip() + (' — ' + g['name'] if g.get('name') and g['name'] != t['name'] else '')).strip()
+                prev['groups'] = prev['groups'] + t['groups']; prev['name'] = prev['name'].split('(')[0].strip() + ' / ' + t['name'].split('(')[0].strip()
+                continue
+            tiers_src.append(t)
+        bases, sals, rules = list(bases), list(sals), list(rules)
+        while len(bases) < len(tiers_src): bases.append(max(24, bases[-1] - (5 if bases[-1] > 50 else 4))); sals.append(round(sals[-1] * 0.5, 3))
+        for li in range(len(rules), len(tiers_src) - 1):   # regole di default: retrocedono abbastanza squadre per promuovere tutte le prime dei gironi sotto
+            ug, dg = len(tiers_src[li]['groups']), len(tiers_src[li + 1]['groups'])
+            rules.append([max(1, -(-dg // ug)), None])
+        for k, v in RX.get(code, {}).items():
+            if k < len(rules): rules[k] = v
         # prima i nomi dei club professionistici (le seconde squadre dopo, con il nome della prima)
         realmap = {}
         for li, t in enumerate(tiers_src):
@@ -121,7 +143,6 @@ def main():
                     if li < prolv and not cl.get('bTeam'):
                         n = pro_name(cl, used, city_it(cl.get('city') or cl['name'], code)); used.add(n); realmap[cl['name']] = n
         for li, t in enumerate(tiers_src):
-            if li >= len(bases): break
             groups = []
             caps = [cl.get('capacity') for g in t['groups'] for cl in g['clubs'] if cl.get('capacity')]
             mu = sum(math.log(x) for x in caps) / len(caps) if caps else 0

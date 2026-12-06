@@ -9,7 +9,14 @@
   "https://en.wikipedia.org/wiki/2026–27_EFL_League_Two",
   "https://en.wikipedia.org/wiki/2026–27_National_League",
   "https://www.skysports.com/football/news/11711/13515549/championship-play-offs-efl-confirms-expansion-from-four-to-six-teams-from-2026-27-season-onwards",
-  "https://www.footballtransfers.com/en/transfer-news/uk-premier-league/2026/05/summer-transfer-window-2026-date-times-open-close-premier-league-la-liga-serie-a-bundesliga-ligue-1-saudi-arabia"
+  "https://www.footballtransfers.com/en/transfer-news/uk-premier-league/2026/05/summer-transfer-window-2026-date-times-open-close-premier-league-la-liga-serie-a-bundesliga-ligue-1-saudi-arabia",
+  "https://en.wikipedia.org/wiki/2026–27_Northern_Premier_League",
+  "https://en.wikipedia.org/wiki/2026–27_Southern_Football_League",
+  "https://en.wikipedia.org/wiki/2026–27_Isthmian_League",
+  "https://en.wikipedia.org/wiki/Premier_League_2",
+  "https://en.wikipedia.org/wiki/U18_Premier_League",
+  "https://en.wikipedia.org/wiki/Professional_Development_League",
+  "https://www.premierleague.com/en/news/58764/premier-league-2-competition-format-explained"
  ],
  "transferWindows": {
   "summer": "2026-06-15..2026-09-01",
@@ -1794,19 +1801,2213 @@
    "europe": null,
    "foreignerRules": null,
    "bTeamsAllowed": false
-  }
- ],
- "regionalBelow": [
+  },
   {
    "level": 7,
    "name": "Step 3: Northern Premier League Premier, Southern League Premier Central/South, Isthmian League Premier",
-   "groups": 4,
-   "teamsPerGroup": 22
+   "groups": [
+    {
+     "name": "Northern Premier League Premier Division",
+     "clubs": [
+      {
+       "name": "Alfreton Town",
+       "city": "Alfreton",
+       "colors": null,
+       "stadium": "North Street",
+       "capacity": 3600,
+       "bTeam": false
+      },
+      {
+       "name": "Ashton United",
+       "city": "Ashton-under-Lyne",
+       "colors": null,
+       "stadium": "Hurst Cross",
+       "capacity": 4500,
+       "bTeam": false
+      },
+      {
+       "name": "Avro",
+       "city": "Oldham",
+       "colors": null,
+       "stadium": "Whitebank Stadium",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Bamber Bridge",
+       "city": "Bamber Bridge",
+       "colors": null,
+       "stadium": "Irongate",
+       "capacity": 2642,
+       "bTeam": false
+      },
+      {
+       "name": "Bury",
+       "city": "Bury",
+       "colors": null,
+       "stadium": "Gigg Lane",
+       "capacity": 12500,
+       "bTeam": false
+      },
+      {
+       "name": "Cleethorpes Town",
+       "city": "Grimsby",
+       "colors": null,
+       "stadium": "Clee Road",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "Curzon Ashton",
+       "city": "Ashton-under-Lyne",
+       "colors": null,
+       "stadium": "Tameside Stadium",
+       "capacity": 4000,
+       "bTeam": false
+      },
+      {
+       "name": "Emley",
+       "city": "Emley",
+       "colors": null,
+       "stadium": "Fantastic Media Welfare Ground",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "FC United of Manchester",
+       "city": "Manchester",
+       "colors": null,
+       "stadium": "Broadhurst Park",
+       "capacity": 4400,
+       "bTeam": false
+      },
+      {
+       "name": "Gainsborough Trinity",
+       "city": "Gainsborough",
+       "colors": null,
+       "stadium": "The Northolme",
+       "capacity": 4304,
+       "bTeam": false
+      },
+      {
+       "name": "Guiseley",
+       "city": "Guiseley",
+       "colors": null,
+       "stadium": "Nethermoor Park",
+       "capacity": 4000,
+       "bTeam": false
+      },
+      {
+       "name": "Hyde United",
+       "city": "Hyde",
+       "colors": null,
+       "stadium": "Ewen Fields",
+       "capacity": 4250,
+       "bTeam": false
+      },
+      {
+       "name": "Ilkeston Town",
+       "city": "Ilkeston",
+       "colors": null,
+       "stadium": "New Manor Ground",
+       "capacity": 3029,
+       "bTeam": false
+      },
+      {
+       "name": "Lancaster City",
+       "city": "Lancaster",
+       "colors": null,
+       "stadium": "The Giant Axe",
+       "capacity": 3500,
+       "bTeam": false
+      },
+      {
+       "name": "Leek Town",
+       "city": "Leek",
+       "colors": null,
+       "stadium": "Harrison Park",
+       "capacity": 3600,
+       "bTeam": false
+      },
+      {
+       "name": "Quorn",
+       "city": "Quorn",
+       "colors": null,
+       "stadium": "Farley Way Stadium",
+       "capacity": 1477,
+       "bTeam": false
+      },
+      {
+       "name": "Redcar Athletic",
+       "city": "Redcar",
+       "colors": null,
+       "stadium": "Green Lane",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "Stockton Town",
+       "city": "Stockton-on-Tees",
+       "colors": null,
+       "stadium": "Bishopton Road West",
+       "capacity": 2200,
+       "bTeam": false
+      },
+      {
+       "name": "Warrington Rylands 1906",
+       "city": "Warrington",
+       "colors": null,
+       "stadium": "Gorsey Lane",
+       "capacity": 1345,
+       "bTeam": false
+      },
+      {
+       "name": "Warrington Town",
+       "city": "Warrington",
+       "colors": null,
+       "stadium": "Cantilever Park",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Whitby Town",
+       "city": "Whitby",
+       "colors": null,
+       "stadium": "Turnbull Ground",
+       "capacity": 3500,
+       "bTeam": false
+      },
+      {
+       "name": "Workington",
+       "city": "Workington",
+       "colors": null,
+       "stadium": "Borough Park",
+       "capacity": 3101,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Southern League Premier Division Central",
+     "clubs": [
+      {
+       "name": "Alvechurch",
+       "city": "Alvechurch",
+       "colors": null,
+       "stadium": "Lye Meadow",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Anstey Nomads",
+       "city": "Anstey",
+       "colors": null,
+       "stadium": "Cropston Road",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "Banbury United",
+       "city": "Banbury",
+       "colors": null,
+       "stadium": "Spencer Stadium",
+       "capacity": 3116,
+       "bTeam": false
+      },
+      {
+       "name": "Bishop's Stortford",
+       "city": "Bishop's Stortford",
+       "colors": null,
+       "stadium": "Woodside Park",
+       "capacity": 4525,
+       "bTeam": false
+      },
+      {
+       "name": "Bromsgrove Sporting",
+       "city": "Bromsgrove",
+       "colors": null,
+       "stadium": "Victoria Ground",
+       "capacity": 3500,
+       "bTeam": false
+      },
+      {
+       "name": "Bury Town",
+       "city": "Bury St Edmunds",
+       "colors": null,
+       "stadium": "Ram Meadow",
+       "capacity": 3500,
+       "bTeam": false
+      },
+      {
+       "name": "Halesowen Town",
+       "city": "Halesowen",
+       "colors": null,
+       "stadium": "The Grove",
+       "capacity": 3150,
+       "bTeam": false
+      },
+      {
+       "name": "Hitchin Town",
+       "city": "Hitchin",
+       "colors": null,
+       "stadium": "Top Field",
+       "capacity": 3529,
+       "bTeam": false
+      },
+      {
+       "name": "Kettering Town",
+       "city": "Kettering",
+       "colors": null,
+       "stadium": "Latimer Park",
+       "capacity": 3029,
+       "bTeam": false
+      },
+      {
+       "name": "Leamington",
+       "city": "Leamington Spa",
+       "colors": null,
+       "stadium": "New Windmill Ground",
+       "capacity": 3050,
+       "bTeam": false
+      },
+      {
+       "name": "Leighton Town",
+       "city": "Leighton Buzzard",
+       "colors": null,
+       "stadium": "Bell Close",
+       "capacity": 2800,
+       "bTeam": false
+      },
+      {
+       "name": "Leiston",
+       "city": "Leiston",
+       "colors": null,
+       "stadium": "Victory Road",
+       "capacity": 2250,
+       "bTeam": false
+      },
+      {
+       "name": "Needham Market",
+       "city": "Needham Market",
+       "colors": null,
+       "stadium": "Bloomfields",
+       "capacity": 4000,
+       "bTeam": false
+      },
+      {
+       "name": "Peterborough Sports",
+       "city": "Peterborough",
+       "colors": null,
+       "stadium": "Lincoln Road",
+       "capacity": 2300,
+       "bTeam": false
+      },
+      {
+       "name": "Racing Club Warwick",
+       "city": "Warwick",
+       "colors": null,
+       "stadium": "Townsend Meadow",
+       "capacity": 2100,
+       "bTeam": false
+      },
+      {
+       "name": "Real Bedford",
+       "city": "Bedford",
+       "colors": null,
+       "stadium": "McMullen Park",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Redditch United",
+       "city": "Redditch",
+       "colors": null,
+       "stadium": "The Valley",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Rushall Olympic",
+       "city": "Walsall",
+       "colors": null,
+       "stadium": "Dales Lane",
+       "capacity": 1400,
+       "bTeam": false
+      },
+      {
+       "name": "Stamford",
+       "city": "Stamford",
+       "colors": null,
+       "stadium": "Borderville Sports Centre",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Stourbridge",
+       "city": "Stourbridge",
+       "colors": null,
+       "stadium": "War Memorial Athletic Ground",
+       "capacity": 2035,
+       "bTeam": false
+      },
+      {
+       "name": "Stratford Town",
+       "city": "Stratford-upon-Avon",
+       "colors": null,
+       "stadium": "Knights Lane",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Worcester City",
+       "city": "Worcester",
+       "colors": null,
+       "stadium": "Sixways Stadium",
+       "capacity": 12067,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Southern League Premier Division South",
+     "clubs": [
+      {
+       "name": "Basingstoke Town",
+       "city": "Basingstoke",
+       "colors": null,
+       "stadium": "Winklebury Football Complex",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Bath City",
+       "city": "Bath",
+       "colors": null,
+       "stadium": "Twerton Park",
+       "capacity": 8840,
+       "bTeam": false
+      },
+      {
+       "name": "Berkhamsted",
+       "city": "Berkhamsted",
+       "colors": null,
+       "stadium": "Broadwater",
+       "capacity": 1950,
+       "bTeam": false
+      },
+      {
+       "name": "Bracknell Town",
+       "city": "Sandhurst",
+       "colors": null,
+       "stadium": "SB Stadium",
+       "capacity": 1950,
+       "bTeam": false
+      },
+      {
+       "name": "Chertsey Town",
+       "city": "Chertsey",
+       "colors": null,
+       "stadium": "Alwyns Lane",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Chichester City",
+       "city": "Chichester",
+       "colors": null,
+       "stadium": "Oaklands Park",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Chippenham Town",
+       "city": "Chippenham",
+       "colors": null,
+       "stadium": "Hardenhuish Park",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Evesham United",
+       "city": "Evesham",
+       "colors": null,
+       "stadium": "Jubilee Stadium",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Frome Town",
+       "city": "Frome",
+       "colors": null,
+       "stadium": "Badgers Hill",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Gloucester City",
+       "city": "Gloucester",
+       "colors": null,
+       "stadium": "Meadow Park",
+       "capacity": 4000,
+       "bTeam": false
+      },
+      {
+       "name": "Gosport Borough",
+       "city": "Gosport",
+       "colors": null,
+       "stadium": "Privett Park",
+       "capacity": 4500,
+       "bTeam": false
+      },
+      {
+       "name": "Hanwell Town",
+       "city": "London",
+       "colors": null,
+       "stadium": "Powerday Stadium",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Hanworth Villa",
+       "city": "London",
+       "colors": null,
+       "stadium": "Rectory Meadow",
+       "capacity": 1800,
+       "bTeam": false
+      },
+      {
+       "name": "Havant & Waterlooville",
+       "city": "Havant",
+       "colors": null,
+       "stadium": "Westleigh Park",
+       "capacity": 5300,
+       "bTeam": false
+      },
+      {
+       "name": "Malvern Town",
+       "city": "Malvern",
+       "colors": null,
+       "stadium": "Langland Stadium",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Plymouth Parkway",
+       "city": "Plymouth",
+       "colors": null,
+       "stadium": "Bolitho Park",
+       "capacity": 3500,
+       "bTeam": false
+      },
+      {
+       "name": "Poole Town",
+       "city": "Poole",
+       "colors": null,
+       "stadium": "The BlackGold Stadium",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Sholing",
+       "city": "Southampton",
+       "colors": null,
+       "stadium": "Universal Stadium",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Taunton Town",
+       "city": "Taunton",
+       "colors": null,
+       "stadium": "Wordsworth Drive",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Uxbridge",
+       "city": "London",
+       "colors": null,
+       "stadium": "Honeycroft",
+       "capacity": 3770,
+       "bTeam": false
+      },
+      {
+       "name": "Wimborne Town",
+       "city": "Wimborne Minster",
+       "colors": null,
+       "stadium": "The Cuthbury",
+       "capacity": 3250,
+       "bTeam": false
+      },
+      {
+       "name": "Yate Town",
+       "city": "Yate",
+       "colors": null,
+       "stadium": "Lodge Road",
+       "capacity": 2000,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Isthmian League Premier Division",
+     "clubs": [
+      {
+       "name": "AFC Whyteleafe",
+       "city": "Whyteleafe",
+       "colors": null,
+       "stadium": "Church Road",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Aveley",
+       "city": "Aveley",
+       "colors": null,
+       "stadium": "Parkside",
+       "capacity": 3500,
+       "bTeam": false
+      },
+      {
+       "name": "Brentwood Town",
+       "city": "Brentwood",
+       "colors": null,
+       "stadium": "The Brentwood Centre Arena",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Burgess Hill Town",
+       "city": "Burgess Hill",
+       "colors": null,
+       "stadium": "Leylands Park",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Carshalton Athletic",
+       "city": "London",
+       "colors": null,
+       "stadium": "War Memorial Sports Ground",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Chatham Town",
+       "city": "Chatham",
+       "colors": null,
+       "stadium": "The Bauvill Stadium",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Cheshunt",
+       "city": "Cheshunt",
+       "colors": null,
+       "stadium": "Theobalds Lane",
+       "capacity": 3174,
+       "bTeam": false
+      },
+      {
+       "name": "Cray Wanderers",
+       "city": "London",
+       "colors": null,
+       "stadium": "Flamingo Park",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Dartford",
+       "city": "Dartford",
+       "colors": null,
+       "stadium": "Princes Park",
+       "capacity": 4100,
+       "bTeam": false
+      },
+      {
+       "name": "Dulwich Hamlet",
+       "city": "London",
+       "colors": null,
+       "stadium": "Champion Hill",
+       "capacity": 3334,
+       "bTeam": false
+      },
+      {
+       "name": "Eastbourne Borough",
+       "city": "Eastbourne",
+       "colors": null,
+       "stadium": "Priory Lane",
+       "capacity": 4151,
+       "bTeam": false
+      },
+      {
+       "name": "Enfield Town",
+       "city": "London",
+       "colors": null,
+       "stadium": "Queen Elizabeth II Stadium",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Leatherhead",
+       "city": "Leatherhead",
+       "colors": null,
+       "stadium": "Fetcham Grove",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Lewes",
+       "city": "Lewes",
+       "colors": null,
+       "stadium": "The Dripping Pan",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Maldon & Tiptree",
+       "city": "Maldon",
+       "colors": null,
+       "stadium": "Wallace Binder Ground",
+       "capacity": 2800,
+       "bTeam": false
+      },
+      {
+       "name": "Ramsgate",
+       "city": "Ramsgate",
+       "colors": null,
+       "stadium": "Southwood Stadium",
+       "capacity": 3500,
+       "bTeam": false
+      },
+      {
+       "name": "St Albans City",
+       "city": "St Albans",
+       "colors": null,
+       "stadium": "Clarence Park",
+       "capacity": 5007,
+       "bTeam": false
+      },
+      {
+       "name": "Stanway Rovers",
+       "city": "Stanway",
+       "colors": null,
+       "stadium": "Hawthorns",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Three Bridges",
+       "city": "Crawley",
+       "colors": null,
+       "stadium": "Jubilee Field",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Welling United",
+       "city": "London",
+       "colors": null,
+       "stadium": "Park View Road",
+       "capacity": 4000,
+       "bTeam": false
+      },
+      {
+       "name": "Whitehawk",
+       "city": "Brighton",
+       "colors": null,
+       "stadium": "The Enclosed Ground",
+       "capacity": 3126,
+       "bTeam": false
+      },
+      {
+       "name": "Wingate & Finchley",
+       "city": "London",
+       "colors": null,
+       "stadium": "The Maurice Rebak Stadium",
+       "capacity": 2638,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 88,
+   "rounds": 42,
+   "promotion": "Each division: champion promoted to National League North or South (allocated geographically); 2nd-7th play-off for a second promotion place",
+   "relegation": "Bottom 4 of each division relegated to Step 4 (numbers can vary with FA restructuring/resignations)",
+   "playoffs": "Per division, 2nd-7th: 2nd and 3rd go straight to semi-finals, 4th-7th play single-leg quarter-finals; single-leg semis and final at the higher-placed club's ground",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
   },
   {
    "level": 8,
    "name": "Step 4: NPL East/West/Midlands, Southern League Div One Central/South, Isthmian North/South Central/South East",
-   "groups": 8,
+   "groups": [
+    {
+     "name": "Northern Premier League Division One East",
+     "clubs": [
+      {
+       "name": "Ashington",
+       "city": "Ashington",
+       "colors": null,
+       "stadium": "Woodhorn Lane",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Beverley Town",
+       "city": "Beverley",
+       "colors": null,
+       "stadium": "Norwood Recreation Ground",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Blyth Spartans",
+       "city": "Blyth",
+       "colors": null,
+       "stadium": "Croft Park",
+       "capacity": 4435,
+       "bTeam": false
+      },
+      {
+       "name": "Bradford (Park Avenue)",
+       "city": "Bradford",
+       "colors": null,
+       "stadium": "Horsfall Stadium",
+       "capacity": 3500,
+       "bTeam": false
+      },
+      {
+       "name": "Bridlington Town",
+       "city": "Bridlington",
+       "colors": null,
+       "stadium": "Queensgate",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Consett",
+       "city": "Consett",
+       "colors": null,
+       "stadium": "Belle View Stadium",
+       "capacity": 3770,
+       "bTeam": false
+      },
+      {
+       "name": "Dunston",
+       "city": "Dunston",
+       "colors": null,
+       "stadium": "Wellington Road",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Garforth Town",
+       "city": "Garforth",
+       "colors": null,
+       "stadium": "Wheatley Park",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Grimsby Borough",
+       "city": "Grimsby",
+       "colors": null,
+       "stadium": "Bradley Football Centre",
+       "capacity": 1250,
+       "bTeam": false
+      },
+      {
+       "name": "Guisborough Town",
+       "city": "Guisborough",
+       "colors": null,
+       "stadium": "King George V Ground",
+       "capacity": 3500,
+       "bTeam": false
+      },
+      {
+       "name": "Hallam",
+       "city": "Sheffield",
+       "colors": null,
+       "stadium": "Sandygate",
+       "capacity": 1665,
+       "bTeam": false
+      },
+      {
+       "name": "Heaton Stannington",
+       "city": "Newcastle upon Tyne",
+       "colors": null,
+       "stadium": "The Willow Park",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Lincoln United",
+       "city": "Lincoln",
+       "colors": null,
+       "stadium": "Ashby Avenue",
+       "capacity": 2714,
+       "bTeam": false
+      },
+      {
+       "name": "Liversedge",
+       "city": "Liversedge",
+       "colors": null,
+       "stadium": "Clayborn",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Matlock Town",
+       "city": "Matlock",
+       "colors": null,
+       "stadium": "Causeway Lane",
+       "capacity": 2400,
+       "bTeam": false
+      },
+      {
+       "name": "Morpeth Town",
+       "city": "Morpeth",
+       "colors": null,
+       "stadium": "Craik Park",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "North Ferriby",
+       "city": "North Ferriby",
+       "colors": null,
+       "stadium": "The Dransfield Stadium",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Ossett United",
+       "city": "Ossett",
+       "colors": null,
+       "stadium": "Ingfield",
+       "capacity": 3280,
+       "bTeam": false
+      },
+      {
+       "name": "Pontefract Collieries",
+       "city": "Pontefract",
+       "colors": null,
+       "stadium": "Harratt Nissan Stadium",
+       "capacity": 1200,
+       "bTeam": false
+      },
+      {
+       "name": "Silsden",
+       "city": "Silsden",
+       "colors": null,
+       "stadium": "Keighley Road Stadium",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Stocksbridge Park Steels",
+       "city": "Stocksbridge",
+       "colors": null,
+       "stadium": "Bracken Moor",
+       "capacity": 3500,
+       "bTeam": false
+      },
+      {
+       "name": "West Auckland Town",
+       "city": "West Auckland",
+       "colors": null,
+       "stadium": "Darlington Road",
+       "capacity": 2000,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Northern Premier League Division One Midlands",
+     "clubs": [
+      {
+       "name": "AFC Rushden & Diamonds",
+       "city": "Rushden",
+       "colors": null,
+       "stadium": "Hayden Road",
+       "capacity": 2955,
+       "bTeam": false
+      },
+      {
+       "name": "Barwell",
+       "city": "Barwell",
+       "colors": null,
+       "stadium": "Kirkby Road",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Basford United",
+       "city": "Nottingham",
+       "colors": null,
+       "stadium": "Greenwich Avenue",
+       "capacity": 1600,
+       "bTeam": false
+      },
+      {
+       "name": "Bedworth United",
+       "city": "Bedworth",
+       "colors": null,
+       "stadium": "The Oval",
+       "capacity": 2900,
+       "bTeam": false
+      },
+      {
+       "name": "Belper Town",
+       "city": "Belper",
+       "colors": null,
+       "stadium": "Christchurch Meadow",
+       "capacity": 2650,
+       "bTeam": false
+      },
+      {
+       "name": "Boldmere St Michaels",
+       "city": "Sutton Coldfield",
+       "colors": null,
+       "stadium": "Trevor Brown Memorial Ground",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Boston Town",
+       "city": "Boston",
+       "colors": null,
+       "stadium": "Tattershall Road",
+       "capacity": 6000,
+       "bTeam": false
+      },
+      {
+       "name": "Bourne Town",
+       "city": "Bourne",
+       "colors": null,
+       "stadium": "Abbey Lawn",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Carlton Town",
+       "city": "Carlton",
+       "colors": null,
+       "stadium": "Bill Stokeld Stadium",
+       "capacity": 1968,
+       "bTeam": false
+      },
+      {
+       "name": "Coleshill Town",
+       "city": "Coleshill",
+       "colors": null,
+       "stadium": "Pack Meadow",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Corby Town",
+       "city": "Corby",
+       "colors": null,
+       "stadium": "Steel Park",
+       "capacity": 3893,
+       "bTeam": false
+      },
+      {
+       "name": "Coventry United",
+       "city": "Coventry",
+       "colors": null,
+       "stadium": "Nick Newbold Stadium",
+       "capacity": 4000,
+       "bTeam": false
+      },
+      {
+       "name": "Grantham Town",
+       "city": "Grantham",
+       "colors": null,
+       "stadium": "South Kesteven Sports Stadium",
+       "capacity": 7500,
+       "bTeam": false
+      },
+      {
+       "name": "Long Eaton United",
+       "city": "Long Eaton",
+       "colors": null,
+       "stadium": "Grange Park",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Loughborough Students",
+       "city": "Loughborough",
+       "colors": null,
+       "stadium": "Loughborough University Stadium",
+       "capacity": 3300,
+       "bTeam": false
+      },
+      {
+       "name": "Mickleover",
+       "city": "Mickleover",
+       "colors": null,
+       "stadium": "Station Road",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Nuneaton Town",
+       "city": "Nuneaton",
+       "colors": null,
+       "stadium": "The Oval",
+       "capacity": 4614,
+       "bTeam": false
+      },
+      {
+       "name": "Rugby Borough",
+       "city": "Rugby",
+       "colors": null,
+       "stadium": "Kilsby Lane",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "Shepshed Dynamo",
+       "city": "Shepshed",
+       "colors": null,
+       "stadium": "The Dovecote Stadium",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "St Ives Town",
+       "city": "St Ives",
+       "colors": null,
+       "stadium": "Westwood Road",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Sutton Coldfield Town",
+       "city": "Sutton Coldfield",
+       "colors": null,
+       "stadium": "Coles Lane",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Wellingborough Town",
+       "city": "Wellingborough",
+       "colors": null,
+       "stadium": "Dog & Duck Football Ground",
+       "capacity": 5000,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Northern Premier League Division One West",
+     "clubs": [
+      {
+       "name": "1874 Northwich",
+       "city": "Barnton",
+       "colors": null,
+       "stadium": "The Offside Trust Stadium",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Atherton Collieries",
+       "city": "Atherton",
+       "colors": null,
+       "stadium": "Alder Street",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Bootle",
+       "city": "Bootle",
+       "colors": null,
+       "stadium": "New Bucks Park",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Chasetown",
+       "city": "Burntwood",
+       "colors": null,
+       "stadium": "The Scholars Ground",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Clitheroe",
+       "city": "Clitheroe",
+       "colors": null,
+       "stadium": "EcoGiants Stadium",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Congleton Town",
+       "city": "Congleton",
+       "colors": null,
+       "stadium": "Cleric Stadium",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Hanley Town",
+       "city": "Stoke-on-Trent",
+       "colors": null,
+       "stadium": "Potteries Park",
+       "capacity": 1300,
+       "bTeam": false
+      },
+      {
+       "name": "Kidsgrove Athletic",
+       "city": "Kidsgrove",
+       "colors": null,
+       "stadium": "The Autonet Insurance Stadium",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Lichfield City",
+       "city": "Lichfield",
+       "colors": null,
+       "stadium": "City Ground",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Lower Breck",
+       "city": "Liverpool",
+       "colors": null,
+       "stadium": "Anfield Sports and Community Centre",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "Mossley",
+       "city": "Mossley",
+       "colors": null,
+       "stadium": "Seel Park",
+       "capacity": 4000,
+       "bTeam": false
+      },
+      {
+       "name": "Nantwich Town",
+       "city": "Nantwich",
+       "colors": null,
+       "stadium": "The Weaver Stadium",
+       "capacity": 3500,
+       "bTeam": false
+      },
+      {
+       "name": "Newcastle Town",
+       "city": "Newcastle-under-Lyme",
+       "colors": null,
+       "stadium": "Lyme Valley Stadium",
+       "capacity": 4000,
+       "bTeam": false
+      },
+      {
+       "name": "Padiham",
+       "city": "Padiham",
+       "colors": null,
+       "stadium": "Arbories Memorial Sports Ground",
+       "capacity": 1688,
+       "bTeam": false
+      },
+      {
+       "name": "Prescot Cables",
+       "city": "Prescot",
+       "colors": null,
+       "stadium": "IP Truck Parts Stadium",
+       "capacity": 2070,
+       "bTeam": false
+      },
+      {
+       "name": "Runcorn Linnets",
+       "city": "Runcorn",
+       "colors": null,
+       "stadium": "APEC Taxis Stadium",
+       "capacity": 1600,
+       "bTeam": false
+      },
+      {
+       "name": "Shifnal Town",
+       "city": "Shifnal",
+       "colors": null,
+       "stadium": "Acoustafoam Stadium",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Stafford Rangers",
+       "city": "Stafford",
+       "colors": null,
+       "stadium": "Marston Road",
+       "capacity": 4150,
+       "bTeam": false
+      },
+      {
+       "name": "Stalybridge Celtic",
+       "city": "Stalybridge",
+       "colors": null,
+       "stadium": "Bower Fold",
+       "capacity": 6500,
+       "bTeam": false
+      },
+      {
+       "name": "Vauxhall Motors",
+       "city": "Ellesmere Port",
+       "colors": null,
+       "stadium": "Rivacre Park",
+       "capacity": 3300,
+       "bTeam": false
+      },
+      {
+       "name": "Witton Albion",
+       "city": "Northwich",
+       "colors": null,
+       "stadium": "Wincham Park",
+       "capacity": 4813,
+       "bTeam": false
+      },
+      {
+       "name": "Wythenshawe",
+       "city": "Wythenshawe",
+       "colors": null,
+       "stadium": "Hollyhedge Park",
+       "capacity": 1000,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Southern League Division One Central",
+     "clubs": [
+      {
+       "name": "Aylesbury United",
+       "city": "Chesham",
+       "colors": null,
+       "stadium": "The Meadow",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Barton Rovers",
+       "city": "Barton-le-Clay",
+       "colors": null,
+       "stadium": "Sharpenhoe Road",
+       "capacity": 4000,
+       "bTeam": false
+      },
+      {
+       "name": "Beaconsfield Town",
+       "city": "Beaconsfield",
+       "colors": null,
+       "stadium": "Holloways Park",
+       "capacity": 3500,
+       "bTeam": false
+      },
+      {
+       "name": "Biggleswade",
+       "city": "Biggleswade",
+       "colors": null,
+       "stadium": "The Eyrie",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Biggleswade Town",
+       "city": "Biggleswade",
+       "colors": null,
+       "stadium": "Langford Road",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Didcot Town",
+       "city": "Didcot",
+       "colors": null,
+       "stadium": "Loop Meadow",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Flackwell Heath",
+       "city": "Flackwell Heath",
+       "colors": null,
+       "stadium": "Wilks Park",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Hadley",
+       "city": "London",
+       "colors": null,
+       "stadium": "Brickfield Lane",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Haringey Borough",
+       "city": "London",
+       "colors": null,
+       "stadium": "Coles Park",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Hertford Town",
+       "city": "Hertford",
+       "colors": null,
+       "stadium": "Hertingfordbury Park",
+       "capacity": 6500,
+       "bTeam": false
+      },
+      {
+       "name": "Leverstock Green",
+       "city": "Hemel Hempstead",
+       "colors": null,
+       "stadium": "Pancake Lane",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "London Lions",
+       "city": "Chipping Barnet",
+       "colors": null,
+       "stadium": "Rowley Lane",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Marlow",
+       "city": "Marlow",
+       "colors": null,
+       "stadium": "Alfred Davis Memorial Ground",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Milton Keynes Irish",
+       "city": "Milton Keynes",
+       "colors": null,
+       "stadium": "Manor Fields",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Potters Bar Town",
+       "city": "Potters Bar",
+       "colors": null,
+       "stadium": "Parkfield",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Royston Town",
+       "city": "Royston",
+       "colors": null,
+       "stadium": "Garden Walk",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Stotfold",
+       "city": "Stotfold",
+       "colors": null,
+       "stadium": "The JSJ Stadium",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Thame United",
+       "city": "Thame",
+       "colors": null,
+       "stadium": "Meadow View Park",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Waltham Abbey",
+       "city": "Waltham Abbey",
+       "colors": null,
+       "stadium": "Capershotts",
+       "capacity": 550,
+       "bTeam": false
+      },
+      {
+       "name": "Ware",
+       "city": "Ware",
+       "colors": null,
+       "stadium": "Wodson Park",
+       "capacity": 3300,
+       "bTeam": false
+      },
+      {
+       "name": "Welwyn Garden City",
+       "city": "Welwyn Garden City",
+       "colors": null,
+       "stadium": "Herns Way",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Winslow United",
+       "city": "Winslow",
+       "colors": null,
+       "stadium": "Elmfields Gate",
+       "capacity": 2000,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Southern League Division One South",
+     "clubs": [
+      {
+       "name": "Barnstaple Town",
+       "city": "Barnstaple",
+       "colors": null,
+       "stadium": "Mill Road",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Bideford",
+       "city": "Bideford",
+       "colors": null,
+       "stadium": "The Sports Ground",
+       "capacity": 6000,
+       "bTeam": false
+      },
+      {
+       "name": "Bishop's Cleeve",
+       "city": "Bishop's Cleeve",
+       "colors": null,
+       "stadium": "Kayte Lane",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Bristol Manor Farm",
+       "city": "Bristol",
+       "colors": null,
+       "stadium": "The Creek",
+       "capacity": 1700,
+       "bTeam": false
+      },
+      {
+       "name": "Dorchester Town",
+       "city": "Dorchester",
+       "colors": null,
+       "stadium": "The Avenue Stadium",
+       "capacity": 5229,
+       "bTeam": false
+      },
+      {
+       "name": "Exmouth Town",
+       "city": "Exmouth",
+       "colors": null,
+       "stadium": "Southern Road",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Falmouth Town",
+       "city": "Falmouth",
+       "colors": null,
+       "stadium": "Bickland Park",
+       "capacity": 3572,
+       "bTeam": false
+      },
+      {
+       "name": "Hartpury",
+       "city": "Hartpury",
+       "colors": null,
+       "stadium": "Hartpury University Stadium",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Hungerford Town",
+       "city": "Hungerford",
+       "colors": null,
+       "stadium": "Bulpit Lane",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Larkhall Athletic",
+       "city": "Bath",
+       "colors": null,
+       "stadium": "The Plain Ham Ground",
+       "capacity": 1429,
+       "bTeam": false
+      },
+      {
+       "name": "Melksham Town",
+       "city": "Melksham",
+       "colors": null,
+       "stadium": "Oakfield Stadium",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Paulton Rovers",
+       "city": "Paulton",
+       "colors": null,
+       "stadium": "Winterfield Stadium",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Portland United",
+       "city": "Portland",
+       "colors": null,
+       "stadium": "Camp and Satherley Stadium",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Shaftesbury",
+       "city": "Shaftesbury",
+       "colors": null,
+       "stadium": "Cockrams",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Slimbridge",
+       "city": "Slimbridge",
+       "colors": null,
+       "stadium": "Thornhill Park",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting Club Inkberrow",
+       "city": "Inkberrow",
+       "colors": null,
+       "stadium": "Recreation Ground",
+       "capacity": 500,
+       "bTeam": false
+      },
+      {
+       "name": "Swindon Supermarine",
+       "city": "South Marston",
+       "colors": null,
+       "stadium": "Hunts Copse Ground",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Tiverton Town",
+       "city": "Tiverton",
+       "colors": null,
+       "stadium": "Ladysmead",
+       "capacity": 3500,
+       "bTeam": false
+      },
+      {
+       "name": "Westbury United",
+       "city": "Westbury",
+       "colors": null,
+       "stadium": "Meadow Lane",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Weymouth",
+       "city": "Weymouth",
+       "colors": null,
+       "stadium": "Bob Lucas Stadium",
+       "capacity": 6600,
+       "bTeam": false
+      },
+      {
+       "name": "Willand Rovers",
+       "city": "Willand",
+       "colors": null,
+       "stadium": "The Stan Robinson Stadium",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "Worcester Raiders",
+       "city": "Worcester",
+       "colors": null,
+       "stadium": "Claines Lane",
+       "capacity": 1000,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Isthmian League North Division",
+     "clubs": [
+      {
+       "name": "AFC Sudbury",
+       "city": "Sudbury",
+       "colors": null,
+       "stadium": "King's Marsh",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Bowers & Pitsea",
+       "city": "Pitsea",
+       "colors": null,
+       "stadium": "Len Salmon Stadium",
+       "capacity": 3500,
+       "bTeam": false
+      },
+      {
+       "name": "Brightlingsea Regent",
+       "city": "Brightlingsea",
+       "colors": null,
+       "stadium": "North Road",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Buckhurst Hill",
+       "city": "Buckhurst Hill",
+       "colors": null,
+       "stadium": "Roding Lane",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Cambridge City",
+       "city": "Sawston",
+       "colors": null,
+       "stadium": "West Way",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Canvey Island",
+       "city": "Canvey Island",
+       "colors": null,
+       "stadium": "Park Lane",
+       "capacity": 4100,
+       "bTeam": false
+      },
+      {
+       "name": "Concord Rangers",
+       "city": "Canvey Island",
+       "colors": null,
+       "stadium": "Thames Road",
+       "capacity": 3300,
+       "bTeam": false
+      },
+      {
+       "name": "Fakenham Town",
+       "city": "Fakenham",
+       "colors": null,
+       "stadium": "Clipbush Park",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Felixstowe & Walton United",
+       "city": "Felixstowe",
+       "colors": null,
+       "stadium": "Dellwood Avenue",
+       "capacity": 2160,
+       "bTeam": false
+      },
+      {
+       "name": "Gorleston",
+       "city": "Gorleston-on-Sea",
+       "colors": null,
+       "stadium": "Wellesley Recreation Ground",
+       "capacity": 3600,
+       "bTeam": false
+      },
+      {
+       "name": "Grays Athletic",
+       "city": "Tilbury",
+       "colors": null,
+       "stadium": "Chadfields",
+       "capacity": 4000,
+       "bTeam": false
+      },
+      {
+       "name": "Hashtag United",
+       "city": "Barkingside",
+       "colors": null,
+       "stadium": "Oakside Stadium",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Little Oakley",
+       "city": "Little Oakley",
+       "colors": null,
+       "stadium": "Little Oakley War Memorial Ground",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "Lowestoft Town",
+       "city": "Lowestoft",
+       "colors": null,
+       "stadium": "Crown Meadow",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Mulbarton Wanderers",
+       "city": "Mulbarton",
+       "colors": null,
+       "stadium": "Mulberry Park",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Newmarket Town",
+       "city": "Newmarket",
+       "colors": null,
+       "stadium": "Cricket Field Road",
+       "capacity": 2750,
+       "bTeam": false
+      },
+      {
+       "name": "Redbridge",
+       "city": "Barkingside",
+       "colors": null,
+       "stadium": "Oakside Stadium",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Takeley",
+       "city": "Takeley",
+       "colors": null,
+       "stadium": "Station Road",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Tilbury",
+       "city": "Tilbury",
+       "colors": null,
+       "stadium": "Chadfields",
+       "capacity": 4000,
+       "bTeam": false
+      },
+      {
+       "name": "Walthamstow",
+       "city": "London",
+       "colors": null,
+       "stadium": "Wadham Lodge",
+       "capacity": 3500,
+       "bTeam": false
+      },
+      {
+       "name": "Witham Town",
+       "city": "Witham",
+       "colors": null,
+       "stadium": "Spa Road",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Wroxham",
+       "city": "Wroxham",
+       "colors": null,
+       "stadium": "Trafford Park",
+       "capacity": 2500,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Isthmian League South Central Division",
+     "clubs": [
+      {
+       "name": "AFC Portchester",
+       "city": "Portchester",
+       "colors": null,
+       "stadium": "Onsite Group Stadium",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "AFC Stoneham",
+       "city": "Eastleigh",
+       "colors": null,
+       "stadium": "Stoneham Lane Football Complex",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "Ascot United",
+       "city": "Ascot",
+       "colors": null,
+       "stadium": "The Racecourse Ground",
+       "capacity": 1150,
+       "bTeam": false
+      },
+      {
+       "name": "Ashford Town",
+       "city": "Ashford, Surrey",
+       "colors": null,
+       "stadium": "Robert Parker Stadium",
+       "capacity": 2550,
+       "bTeam": false
+      },
+      {
+       "name": "Bedfont Sports",
+       "city": "Bedfont",
+       "colors": null,
+       "stadium": "Bedfont Recreation Ground",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Binfield",
+       "city": "Binfield",
+       "colors": null,
+       "stadium": "Hill Farm Lane",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "Bognor Regis Town",
+       "city": "Bognor Regis",
+       "colors": null,
+       "stadium": "Nyewood Lane",
+       "capacity": 4500,
+       "bTeam": false
+      },
+      {
+       "name": "Cobham",
+       "city": "Cobham",
+       "colors": null,
+       "stadium": "Leg O'Mutton Field",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Egham Town",
+       "city": "Egham",
+       "colors": null,
+       "stadium": "Runnymede Stadium",
+       "capacity": 5500,
+       "bTeam": false
+      },
+      {
+       "name": "Harrow Borough",
+       "city": "Harrow",
+       "colors": null,
+       "stadium": "Earlsmead Stadium",
+       "capacity": 3070,
+       "bTeam": false
+      },
+      {
+       "name": "Hartley Wintney",
+       "city": "Hartley Wintney",
+       "colors": null,
+       "stadium": "The Memorial Playing Fields",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Hayes & Yeading United",
+       "city": "Hayes",
+       "colors": null,
+       "stadium": "SkyEx Community Stadium",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Hendon",
+       "city": "London",
+       "colors": null,
+       "stadium": "Silver Jubilee Park",
+       "capacity": 1990,
+       "bTeam": false
+      },
+      {
+       "name": "Jersey Bulls",
+       "city": "St Helier",
+       "colors": null,
+       "stadium": "Springfield Stadium",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Kingstonian",
+       "city": "Kingston upon Thames",
+       "colors": null,
+       "stadium": "Imperial Fields",
+       "capacity": 3500,
+       "bTeam": false
+      },
+      {
+       "name": "Littlehampton Town",
+       "city": "Littlehampton",
+       "colors": null,
+       "stadium": "The Sportsfield",
+       "capacity": 4000,
+       "bTeam": false
+      },
+      {
+       "name": "Moneyfields",
+       "city": "Portsmouth",
+       "colors": null,
+       "stadium": "John Jenkins Stadium",
+       "capacity": 1180,
+       "bTeam": false
+      },
+      {
+       "name": "Raynes Park Vale",
+       "city": "London",
+       "colors": null,
+       "stadium": "Grand Drive",
+       "capacity": 1900,
+       "bTeam": false
+      },
+      {
+       "name": "Southall",
+       "city": "Hayes",
+       "colors": null,
+       "stadium": "SkyEx Community Stadium",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Westfield",
+       "city": "Woking",
+       "colors": null,
+       "stadium": "Woking Park",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Winchester City",
+       "city": "Winchester",
+       "colors": null,
+       "stadium": "The City Ground",
+       "capacity": 4500,
+       "bTeam": false
+      },
+      {
+       "name": "Windsor & Eton",
+       "city": "Windsor",
+       "colors": null,
+       "stadium": "Stag Meadow",
+       "capacity": 4500,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Isthmian League South East Division",
+     "clubs": [
+      {
+       "name": "AFC Croydon Athletic",
+       "city": "Thornton Heath",
+       "colors": null,
+       "stadium": "Mayfield Stadium",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Ashford United",
+       "city": "Ashford, Kent",
+       "colors": null,
+       "stadium": "The Homelands",
+       "capacity": 3200,
+       "bTeam": false
+      },
+      {
+       "name": "Broadbridge Heath",
+       "city": "Broadbridge Heath",
+       "colors": null,
+       "stadium": "High Wood Hill Sports Ground",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Cray Valley Paper Mills",
+       "city": "London",
+       "colors": null,
+       "stadium": "Badgers Sports Ground",
+       "capacity": 1550,
+       "bTeam": false
+      },
+      {
+       "name": "Crowborough Athletic",
+       "city": "Crowborough",
+       "colors": null,
+       "stadium": "Crowborough Community Stadium",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Deal Town",
+       "city": "Deal",
+       "colors": null,
+       "stadium": "Charles Sports Ground",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Eastbourne Town",
+       "city": "Eastbourne",
+       "colors": null,
+       "stadium": "The Saffrons",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Erith Town",
+       "city": "Thamesmead",
+       "colors": null,
+       "stadium": "Bayliss Avenue",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "Faversham Town",
+       "city": "Faversham",
+       "colors": null,
+       "stadium": "Salters Lane",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Hastings United",
+       "city": "Hastings",
+       "colors": null,
+       "stadium": "The Pilot Field",
+       "capacity": 4050,
+       "bTeam": false
+      },
+      {
+       "name": "Herne Bay",
+       "city": "Herne Bay",
+       "colors": null,
+       "stadium": "Winch's Field",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Horley Town",
+       "city": "Horley",
+       "colors": null,
+       "stadium": "The New Defence",
+       "capacity": 1800,
+       "bTeam": false
+      },
+      {
+       "name": "Margate",
+       "city": "Margate",
+       "colors": null,
+       "stadium": "Hartsdown Park",
+       "capacity": 2100,
+       "bTeam": false
+      },
+      {
+       "name": "Merstham",
+       "city": "Merstham",
+       "colors": null,
+       "stadium": "Moatside",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Peacehaven & Telscombe",
+       "city": "Peacehaven",
+       "colors": null,
+       "stadium": "The Sports Park",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Punjab United",
+       "city": "Gravesend",
+       "colors": null,
+       "stadium": "Elite Venue",
+       "capacity": 600,
+       "bTeam": false
+      },
+      {
+       "name": "Sevenoaks Town",
+       "city": "Sevenoaks",
+       "colors": null,
+       "stadium": "Greatness Park",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Sheppey United",
+       "city": "Minster, Sheppey",
+       "colors": null,
+       "stadium": "Holm Park",
+       "capacity": 1530,
+       "bTeam": false
+      },
+      {
+       "name": "Sittingbourne",
+       "city": "Sittingbourne",
+       "colors": null,
+       "stadium": "Woodstock Park",
+       "capacity": 1930,
+       "bTeam": false
+      },
+      {
+       "name": "South Park",
+       "city": "Reigate",
+       "colors": null,
+       "stadium": "King George's Field",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Steyning Town",
+       "city": "Steyning",
+       "colors": null,
+       "stadium": "The Shooting Field",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Whitstable Town",
+       "city": "Whitstable",
+       "colors": null,
+       "stadium": "The Belmont Ground",
+       "capacity": 3000,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 176,
+   "rounds": 42,
+   "promotion": "Each division: champion promoted to a Step 3 division (allocated geographically); 2nd-7th play-off for a second promotion place",
+   "relegation": "Bottom 4 of each division relegated to Step 5 regional leagues (Northern League, NCEL, Combined Counties, etc.)",
+   "playoffs": "Per division, 2nd-7th: 2nd and 3rd go straight to semi-finals, 4th-7th single-leg quarter-finals; single-leg semis and final",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
+  {
+   "level": 9,
+   "name": "Step 5: 16+ regional leagues (Northern League, NCEL, North West Counties, Midland, United Counties, Eastern Counties, Spartan South Midlands, Essex Senior, Combined Counties, Southern Counties East, Southern Combination, Wessex, Western, Hellenic)",
+   "groups": 16,
    "teamsPerGroup": 20
   }
  ],
@@ -1838,5 +4039,113 @@
   }
  ],
  "youth": "Premier League 2 (U21, 2 divisions/league format plus knockout), U18 Premier League (North/South then national final), Professional Development League for Category 2 academies; FA Youth Cup (U18). PL2/academy sides also play in EFL Trophy and Premier League International Cup.",
- "notes": "No reserve/B teams in the league pyramid. No official winter break (a mid-season 'gap' only in some years); heavy festive fixture programme (Boxing Day, New Year). Championship/League One/Two have frequent midweek rounds (46 games). Welsh clubs (Cardiff, Swansea, Wrexham, Newport) play in the English pyramid. Winter window dates are indicative. Season 2026/27 runs 21 Aug 2026 - 30 May 2027 (PL, later start due to the 2026 World Cup)."
+ "notes": "No reserve/B teams in the league pyramid. No official winter break (a mid-season 'gap' only in some years); heavy festive fixture programme (Boxing Day, New Year). Championship/League One/Two have frequent midweek rounds (46 games). Welsh clubs (Cardiff, Swansea, Wrexham, Newport) play in the English pyramid. Winter window dates are indicative. Season 2026/27 runs 21 Aug 2026 - 30 May 2027 (PL, later start due to the 2026 World Cup). Steps 3-4 (levels 7-8) club lists from 2026-27 Wikipedia league pages; colors not collected (null). Step 5 and below left as structure only (approx. 16 regional leagues).",
+ "youthLeagues": [
+  {
+   "name": "Premier League 2 (Category 1 academies)",
+   "ageGroup": "U21",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": 31,
+   "format": "31 clubs in 2026-27 (the 29 of 2025-26 plus Bournemouth and Brentford). Single table, no promotion/relegation: clubs seeded into three tiers by the previous three seasons, 20 matches each (10 home/10 away) drawn from the tier pots. Top 16 to knockout play-offs (round of 16 to final); 17th-24th play cross-category play-offs against the top 8 of the Professional Development League. Under-21 age limit.",
+   "clubs": [
+    "Arsenal",
+    "Aston Villa",
+    "Birmingham City",
+    "Blackburn Rovers",
+    "Bournemouth",
+    "Brentford",
+    "Brighton & Hove Albion",
+    "Burnley",
+    "Chelsea",
+    "Crystal Palace",
+    "Derby County",
+    "Everton",
+    "Fulham",
+    "Ipswich Town",
+    "Leeds United",
+    "Leicester City",
+    "Liverpool",
+    "Manchester City",
+    "Manchester United",
+    "Middlesbrough",
+    "Newcastle United",
+    "Norwich City",
+    "Nottingham Forest",
+    "Reading",
+    "Southampton",
+    "Stoke City",
+    "Sunderland",
+    "Tottenham Hotspur",
+    "West Bromwich Albion",
+    "West Ham United",
+    "Wolverhampton Wanderers"
+   ]
+  },
+  {
+   "name": "U18 Premier League North / South (Category 1)",
+   "ageGroup": "U18",
+   "level": 1,
+   "groups": 2,
+   "teamsPerGroup": 13,
+   "format": "Two regional divisions (North, South) of about 13 clubs each, double round-robin; the two winners meet in the national final. The champion qualifies for the UEFA Youth League domestic path. U18 Premier League Cup in group+knockout format."
+  },
+  {
+   "name": "Professional Development League U21 (Category 2 academies)",
+   "ageGroup": "U21",
+   "level": 2,
+   "groups": 2,
+   "teamsPerGroup": null,
+   "format": "Two regional divisions (North, South) for Category 2 academies; play-off series decides the overall champion"
+  },
+  {
+   "name": "Professional Development League U18 (Category 2 academies)",
+   "ageGroup": "U18",
+   "level": 2,
+   "groups": 2,
+   "teamsPerGroup": null,
+   "format": "Two regional divisions; end-of-season play-offs for the national title"
+  },
+  {
+   "name": "EFL Youth Alliance (Category 3 academies)",
+   "ageGroup": "U18",
+   "level": 3,
+   "groups": 4,
+   "teamsPerGroup": null,
+   "format": "Regional U18 league for Category 3 EFL academies (North West, North East, South West, South East) with a Youth Alliance Cup"
+  },
+  {
+   "name": "National League U19 Alliance",
+   "ageGroup": "U19",
+   "level": 4,
+   "groups": 4,
+   "teamsPerGroup": null,
+   "format": "Regional U19 league for non-League (National League system) academies, plus the FA Youth Cup"
+  },
+  {
+   "name": "Premier League / EFL academy games programme (U9-U16)",
+   "ageGroup": "U9-U16",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Non-competitive (no league tables) Games Programme organised by the Premier League/EFL for Category 1-3 academies; plus PL Cup competitions at U15/U16"
+  },
+  {
+   "name": "FA Youth Cup",
+   "ageGroup": "U18",
+   "level": null,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "National knockout cup for U18 teams of professional and non-League clubs (approx. 400+ entries), final over one leg"
+  },
+  {
+   "name": "County FA / grassroots youth leagues",
+   "ageGroup": "U7-U18",
+   "level": 5,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Hundreds of county and district Saturday/Sunday youth leagues organised by age group; no promotion to academies; no league tables published below U12 (results-only for mini-soccer)"
+  }
+ ],
+ "youthNotes": "Age groups are named Under-7 to Under-18 (school year cut-off 1 September). Formats (FA Youth Development Review): U7-U8 5v5 mini-soccer, U9-U10 7v7, U11-U12 9v9, U13 and above 11v11. Elite academies are graded Category 1-4 under the EPPP (Elite Player Performance Plan); clubs may sign players to academies from U9 (development centres earlier); scholarships at 16, professional contracts from 17. Premier League 2 is U21 (born on/after 1 Jan of the relevant year). Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27. PL2 2026-27 club list = 2025-26 list (premierleague.com) plus Bournemouth and Brentford as stated there; U18 Premier League club lists not published in the sources reached."
 }

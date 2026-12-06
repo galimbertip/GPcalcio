@@ -4,7 +4,8 @@
  "season": "2026/27",
  "sources": [
   "https://en.wikipedia.org/wiki/2026–27_Super_League_Greece",
-  "https://en.wikipedia.org/wiki/2026–27_Super_League_Greece_2"
+  "https://en.wikipedia.org/wiki/2026–27_Super_League_Greece_2",
+  "https://en.wikipedia.org/wiki/2026–27_Gamma_Ethniki"
  ],
  "transferWindows": {
   "summer": null,
@@ -345,15 +346,1007 @@
    "europe": null,
    "foreignerRules": null,
    "bTeamsAllowed": true
+  },
+  {
+   "level": 3,
+   "name": "Gamma Ethniki (10 groups)",
+   "groups": [
+    {
+     "name": "Group 1",
+     "clubs": [
+      {
+       "name": "Apollon Paralimnio",
+       "city": "Paralimnio",
+       "colors": null,
+       "stadium": "Paralimnio Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ardas Kastanies",
+       "city": "Kastanies",
+       "colors": null,
+       "stadium": "Kastanies Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Doxa Drama",
+       "city": "Drama",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Doxa Drama Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Doxa Neo Sidirochori",
+       "city": "Neo Sidirochori",
+       "colors": null,
+       "stadium": "Neo Sidirochori Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "A.E. Thraki",
+       "city": "Koutso",
+       "colors": null,
+       "stadium": "Koutso Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kavala",
+       "city": "Kavala",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Anthi Karagianni Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Megas Aetos Orfano",
+       "city": "Ofrynio",
+       "colors": null,
+       "stadium": "Ofrynio Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Xanthi",
+       "city": "Xanthi",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Xanthi Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Orfeas Eleftheroupoli",
+       "city": "Eleftheroupoli",
+       "colors": null,
+       "stadium": "Eleftheroupoli Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "PAO Pontioi Nea Amisos",
+       "city": "Nea Amisos",
+       "colors": null,
+       "stadium": "Nea Amisos Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Group 2",
+     "clubs": [
+      {
+       "name": "Akrites Sykies",
+       "city": "Sykies",
+       "colors": null,
+       "stadium": "Sykies Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Asteras Agios Nikolaos",
+       "city": "Agios Nikolaos (Chalkidiki)",
+       "colors": null,
+       "stadium": "Agios Nikolaos Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Iraklis Thermaikos",
+       "city": "Thessaloniki",
+       "colors": null,
+       "stadium": "Kampaniakos Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kilkisiakos",
+       "city": "Kilkis",
+       "colors": null,
+       "stadium": "Kilkis Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "PAOK Kristoni",
+       "city": "Kristoni",
+       "colors": null,
+       "stadium": "Kristoni Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Makedonikos",
+       "city": "Efkarpia",
+       "colors": null,
+       "stadium": "Makedonikos Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "MPAM FC",
+       "city": "Thessaloniki",
+       "colors": null,
+       "stadium": "Evosmos Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Panedessaikos",
+       "city": "Edessa",
+       "colors": null,
+       "stadium": "Rizari Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "A.E. Polykastro",
+       "city": "Polykastro",
+       "colors": null,
+       "stadium": "Polykastro Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Poseidon Nea Michaniona",
+       "city": "Michaniona",
+       "colors": null,
+       "stadium": "Nea Michaniona Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Foinikas Polichni",
+       "city": "Polichni",
+       "colors": null,
+       "stadium": "Polichni Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Group 3",
+     "clubs": [
+      {
+       "name": "Anagennisi Arta",
+       "city": "Arta",
+       "colors": null,
+       "stadium": "Arta Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "A.S. Vatolakkos",
+       "city": "Vatolakkos",
+       "colors": null,
+       "stadium": "Grevena FCA Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Veria",
+       "city": "Veria",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Veria Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Doxa Mascholouri",
+       "city": "Mascholouri",
+       "colors": null,
+       "stadium": "Mascholouri Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Eordaikos",
+       "city": "Ptolemaida",
+       "colors": null,
+       "stadium": "Emilios Theofanidis Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Thyella Katsikas",
+       "city": "Katsikas",
+       "colors": null,
+       "stadium": "Katsikas Municipal Sports Centre",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kastoria 1980",
+       "city": "Kastoria",
+       "colors": null,
+       "stadium": "Kastoria Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Makedonikos Siatista",
+       "city": "Siatista",
+       "colors": null,
+       "stadium": "Siatista Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Megas Alexandros Florina",
+       "city": "Florina",
+       "colors": null,
+       "stadium": "Florina Municipal Sports Centre",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Naousa",
+       "city": "Naousa",
+       "colors": null,
+       "stadium": "Antonios Konstantinidis Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "PAS Giannina",
+       "city": "Ioannina",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Zosimades Stadium",
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Group 4",
+     "clubs": [
+      {
+       "name": "Anthoupoli Larissa",
+       "city": "Larissa",
+       "colors": null,
+       "stadium": "Neapoli Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Digenis Neochori",
+       "city": "Oichalia",
+       "colors": null,
+       "stadium": "Babis Papachatzis Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ethnikos Neo Keramidi",
+       "city": "Neo Keramidi",
+       "colors": null,
+       "stadium": "Neo Keramidi Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Elassona",
+       "city": "Elassona",
+       "colors": null,
+       "stadium": "Elassona Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ermis Exochi",
+       "city": "Exochi",
+       "colors": null,
+       "stadium": "Exochi Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Iraklis Larissa",
+       "city": "Larissa",
+       "colors": null,
+       "stadium": "Neapoli Municipal Sports Centre",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "A.E. Karitsa",
+       "city": "Karitsa",
+       "colors": null,
+       "stadium": "Karitsa Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pierikos",
+       "city": "Katerini",
+       "colors": null,
+       "stadium": "Katerini Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rigas Feraios Velestino",
+       "city": "Velestino",
+       "colors": null,
+       "stadium": "Velestino Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sarakinos Volos",
+       "city": "Volos",
+       "colors": null,
+       "stadium": "Sarakinos Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Trikala",
+       "city": "Trikala",
+       "colors": null,
+       "stadium": "Trikala Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Group 5",
+     "clubs": [
+      {
+       "name": "Anagennisi Schimatari",
+       "city": "Schimatari",
+       "colors": null,
+       "stadium": "Schimatari Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Asteras Stavros",
+       "city": "Stavros",
+       "colors": null,
+       "stadium": "Stavros Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Diagoras Agia Paraskevi",
+       "city": "Agia Paraskevi",
+       "colors": null,
+       "stadium": "Agia Paraskevi Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Thiva",
+       "city": "Thebes",
+       "colors": null,
+       "stadium": "Thebes Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Karystos",
+       "city": "Karystos",
+       "colors": null,
+       "stadium": "Loumideio Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Katsantonis Agrafa",
+       "city": "Agrafa",
+       "colors": null,
+       "stadium": "Karpenisi Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kifissos Kato Tithorea",
+       "city": "Kato Tithorea",
+       "colors": null,
+       "stadium": "Kato Tithorea Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lamia",
+       "city": "Lamia",
+       "colors": null,
+       "stadium": "Lamia Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nea Artaki",
+       "city": "Nea Artaki",
+       "colors": null,
+       "stadium": "Nikos Kilimpas Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tamynaikos Aliveri",
+       "city": "Aliveri",
+       "colors": null,
+       "stadium": "Tsarpaleio Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Fokikos",
+       "city": "Amfissa",
+       "colors": null,
+       "stadium": "Amfissa Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Group 6",
+     "clubs": [
+      {
+       "name": "OF Agios Matthaios",
+       "city": "Agios Matthaios",
+       "colors": null,
+       "stadium": "Agios Matthaios Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Aris Filiates",
+       "city": "Filiates",
+       "colors": null,
+       "stadium": "Filiates National Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atromitos Patras",
+       "city": "Patras",
+       "colors": null,
+       "stadium": "Zarouchleika Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "A.O. Levante",
+       "city": "Galaro",
+       "colors": null,
+       "stadium": "Machairado Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lefkimmi",
+       "city": "Lefkimmi",
+       "colors": null,
+       "stadium": "Lefkimmi Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pallixouriakos",
+       "city": "Lixouri",
+       "colors": null,
+       "stadium": "Lixouri Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Panagriniakos",
+       "city": "Agrinio",
+       "colors": null,
+       "stadium": "Agios Konstantinos Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Panegialios",
+       "city": "Aigio",
+       "colors": null,
+       "stadium": "Aigio Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Panachaiki",
+       "city": "Patras",
+       "colors": [
+        "black",
+        "red"
+       ],
+       "stadium": "Kostas Davourlis Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "A.O. Plataria",
+       "city": "Plataria",
+       "colors": null,
+       "stadium": "Plataria Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "PAS Preveza",
+       "city": "Preveza",
+       "colors": null,
+       "stadium": "Athanasia Tsoumeleka Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tilikratis",
+       "city": "Lefkada",
+       "colors": null,
+       "stadium": "Lefkada Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Group 7",
+     "clubs": [
+      {
+       "name": "Asteras Amaliada",
+       "city": "Amaliada",
+       "colors": null,
+       "stadium": "Amaliada Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Asteras Vlachioti",
+       "city": "Vlachioti",
+       "colors": null,
+       "stadium": "Vlachioti Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ermis Kiveri",
+       "city": "Kiveri",
+       "colors": null,
+       "stadium": "Kiveri Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Iraklis Xylokastro",
+       "city": "Xylokastro",
+       "colors": null,
+       "stadium": "Sotiris Angelopoulos Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "P.A.S. Korinthos",
+       "city": "Corinth",
+       "colors": null,
+       "stadium": "Corinth Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Loutraki",
+       "city": "Loutraki",
+       "colors": null,
+       "stadium": "Thodeio Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Miltiadis Pyrgos Trifylia",
+       "city": "Pyrgos Trifylia",
+       "colors": null,
+       "stadium": "Gargalianoi Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Panargiakos",
+       "city": "Argos",
+       "colors": null,
+       "stadium": "Argos Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Panthouriakos",
+       "city": "Thouria",
+       "colors": null,
+       "stadium": "Stavros Papadopoulos Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Panthyreatikos",
+       "city": "Astros",
+       "colors": null,
+       "stadium": "Astros Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pelopas Kiato",
+       "city": "Kiato",
+       "colors": null,
+       "stadium": "Kiato Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Telos Agras Gargalianoi",
+       "city": "Gargalianoi",
+       "colors": null,
+       "stadium": "Gargalianoi Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Group 8",
+     "clubs": [
+      {
+       "name": "Amfiali",
+       "city": "Keratsini",
+       "colors": null,
+       "stadium": "Sitapothikes Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Apollon Kalythies",
+       "city": "Kalythies",
+       "colors": null,
+       "stadium": "Kalythies Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Apollon Smyrnis",
+       "city": "Athens",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Georgios Kamaras Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AER Afantou",
+       "city": "Afantou",
+       "colors": null,
+       "stadium": "Afantou Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Diagoras",
+       "city": "Rhodes",
+       "colors": null,
+       "stadium": "Diagoras Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Doxa Vyronas",
+       "city": "Vyronas",
+       "colors": null,
+       "stadium": "Vyronas Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Egaleo",
+       "city": "Egaleo",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Stavros Mavrothalassitis Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ethnikos Piraeus",
+       "city": "Piraeus",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Moschato Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ialysos",
+       "city": "Ialysos",
+       "colors": null,
+       "stadium": "Oikonomideio Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ionikos",
+       "city": "Nikaia",
+       "colors": null,
+       "stadium": "Neapoli Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Proodeftiki",
+       "city": "Nikaia",
+       "colors": null,
+       "stadium": "Nikaia Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "P.A.O. Rouf",
+       "city": "Athens",
+       "colors": null,
+       "stadium": "Dimitris Giannakopoulos Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Group 9",
+     "clubs": [
+      {
+       "name": "Asteras Magoula",
+       "city": "Magoula",
+       "colors": null,
+       "stadium": "Magoula Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Acharnaikos",
+       "city": "Acharnes",
+       "colors": null,
+       "stadium": "Acharnes Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ethnikos Asteras",
+       "city": "Kaisariani",
+       "colors": null,
+       "stadium": "Michalis Kritikopoulos Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ilioupoli",
+       "city": "Ilioupoli",
+       "colors": null,
+       "stadium": "Ilioupoli Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ilisiakos",
+       "city": "Zografou",
+       "colors": null,
+       "stadium": "Grigoris Lamprakis Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Thyella Rafina",
+       "city": "Rafina",
+       "colors": null,
+       "stadium": "Panagiotis Skoufos Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Asteras Vari",
+       "city": "Vari",
+       "colors": null,
+       "stadium": "Vari Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mykonos",
+       "city": "Mykonos",
+       "colors": null,
+       "stadium": "Korfos Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nea Ionia",
+       "city": "Nea Ionia",
+       "colors": null,
+       "stadium": "Nea Ionia Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pannaxiakos",
+       "city": "Naxos",
+       "colors": null,
+       "stadium": "Naxos Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Saronikos Anavyssos",
+       "city": "Anavyssos",
+       "colors": null,
+       "stadium": "Vari Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Group 10",
+     "clubs": [
+      {
+       "name": "Agios Nikolaos",
+       "city": "Agios Nikolaos (Crete)",
+       "colors": null,
+       "stadium": "Nikolaos Fourniotakis Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atsalenios",
+       "city": "Heraklion",
+       "colors": null,
+       "stadium": "Atsalenio Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Chania City",
+       "city": "Chania",
+       "colors": null,
+       "stadium": "Perivolia Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Giouchtas",
+       "city": "Archanes",
+       "colors": null,
+       "stadium": "Markomichalakeio Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Episkopi",
+       "city": "Episkopi",
+       "colors": null,
+       "stadium": "Theodoros Vardinogiannis Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ergotelis",
+       "city": "Heraklion",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Gazi Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "A.E. Neapoli",
+       "city": "Neapoli",
+       "colors": null,
+       "stadium": "Periklis Melidoniotis Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hersonissos",
+       "city": "Hersonissos",
+       "colors": null,
+       "stadium": "Chersonisos Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Panakrotiriakos",
+       "city": "Akrotiri",
+       "colors": null,
+       "stadium": "Mournies Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Platanias",
+       "city": "Platanias",
+       "colors": null,
+       "stadium": "Perivolia Municipal Stadium",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rethymniakos",
+       "city": "Rethymno",
+       "colors": null,
+       "stadium": "Sochora Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tympaki",
+       "city": "Tympaki",
+       "colors": null,
+       "stadium": "Tympaki Municipal Ground",
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 113,
+   "rounds": null,
+   "promotion": "Phase 1 double round-robin per group; top 5-6 per group into a promotion group (single round-robin, points carried), its winner to Phase 3: the 10 winners split into North (groups 1-5) and South (6-10) groups, double round-robin, top 2 of each promoted to Super League 2 (4 promoted)",
+   "relegation": "Remaining clubs play relegation groups; bottom 3 of each group relegated to the regional FA (EPS) leagues (about 30 clubs)",
+   "playoffs": "Phase 2 promotion/relegation groups and Phase 3 North/South final groups",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true
   }
  ],
  "regionalBelow": [
-  {
-   "level": 3,
-   "name": "Gamma Ethniki",
-   "groups": null,
-   "teamsPerGroup": null
-  },
   {
    "level": 4,
    "name": "Regional FA (EPS) leagues",
@@ -369,5 +1362,40 @@
   }
  ],
  "youth": "Super League K19 and K17 (academy leagues). B teams of Olympiacos, PAOK and Asteras Tripolis play in Super League 2.",
- "notes": "Super League has 14 clubs; total rounds after play-offs vary (26 + 6 for top 4, 26 + 6 for 5-8, 26 + 10 for 9-14). Winter break short (around New Year). Transfer window dates and European allocations not verified."
+ "notes": "Super League has 14 clubs; total rounds after play-offs vary (26 + 6 for top 4, 26 + 6 for 5-8, 26 + 10 for 9-14). Winter break short (around New Year). Transfer window dates and European allocations not verified. Gamma Ethniki (level 3, 112 clubs in 10 groups of 10-12) club lists, cities and grounds from the 2026-27 Wikipedia page; capacities not published (null). Regional EPS leagues remain structure only.",
+ "youthLeagues": [
+  {
+   "name": "Super League K19",
+   "ageGroup": "U19",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "U19 championship for Super League clubs' academies, in groups then play-offs"
+  },
+  {
+   "name": "Super League K17 / K15",
+   "ageGroup": "U17",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "U17 and U15 championships for Super League academies"
+  },
+  {
+   "name": "Super League 2 youth championships (K19/K17)",
+   "ageGroup": "U19",
+   "level": 2,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Youth leagues for Super League 2 clubs"
+  },
+  {
+   "name": "Regional EPS youth leagues",
+   "ageGroup": "U19-U13",
+   "level": 3,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Regional associations' youth leagues"
+  }
+ ],
+ "youthNotes": "Greek youth categories K19, K17, K15 (by age), Paidiko (children's) below. Small-sided formats up to about U12, 11v11 from U13. B teams of big clubs play in Super League 2. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
 }

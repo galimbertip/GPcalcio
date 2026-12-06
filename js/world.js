@@ -45,28 +45,49 @@ function seasonAwards() {
   if (!cand.length) return;
   cand.forEach(c => c.sc = awScore(c) + gauss() * 2);
   const po = cand.slice().sort((a, b) => b.sc - a.sc).slice(0, 30), gb = cand.filter(c => c.age <= 21).sort((a, b) => b.sc - a.sc).slice(0, 10);
-  const give = (c, t) => { if (!c) return; if (c.me) { p.trofei.push(lab + ' — ' + t); p.rep = clamp(p.rep + (t === 'Pallone d\'Oro' ? 25 : 8), 0, 100); } else { (c.x.tro = c.x.tro || []).push(lab + ' · ' + t); } };
-  give(po[0], 'Pallone d\'Oro'); give(gb[0], 'Golden Boy');
-  // capocannonieri
+  // capocannonieri: a fine campionato
   const cap = [];
   S.comps.filter(c => c.kind === 'senior' && (c.nat ? FXL[c.lg] && FXL[c.lg].eq === 0 : c.tier <= 3)).forEach(comp => {
     const L = compPlayers(comp).sort((a, b) => b[1][2] - a[1][2]); if (!L.length || !L[0][1][2]) return;
     const best = L[0]; (best[0].tro = best[0].tro || []).push(lab + ' · Capocannoniere ' + comp.name); cap.push([comp.name, best[0].nome + ' ' + best[0].cognome, club(best[2]).name, best[1][2]]);
   });
-  const nm = c => `${c.n} (${club(c.cid).name}${c.me ? ', tu' : ''})`;
-  const rec = { s: S.season, po: po.slice(0, 10).map(c => [c.n, club(c.cid).name, !!c.me, c.id || null]), gb: gb.slice(0, 3).map(c => [c.n, club(c.cid).name, !!c.me, c.id || null]), cap };
+  const row = c => ({ n: c.n, cl: club(c.cid).name, me: !!c.me, id: c.id || null, gol: c.gol, ass: c.ass, avg: Math.round(c.avg * 100) / 100 });
+  const rec = { s: S.season, po: [], gb: [], cap };
   (S.awards = S.awards || []).push(rec); if (S.awards.length > 40) S.awards.shift();
-  const myPos = po.findIndex(c => c.me);
-  addMsg('Notizie', 'Pallone d\'Oro ' + lab + ': vince ' + po[0].n, `Pallone d'Oro ${lab}\n${po.slice(0, 10).map((c, i) => `${i + 1}. ${nm(c)} — ${c.gol} gol, ${c.ass} assist, media ${c.avg.toFixed(2)}`).join('\n')}` +
-    (myPos >= 10 ? `\n…\n${myPos + 1}. tu` : '') + `\n\nGolden Boy (miglior under 21): ${gb[0] ? nm(gb[0]) : '—'}.\n\nCapocannonieri:\n${cap.map(c => `• ${c[0]}: ${c[1]} (${c[2]}), ${c[3]} gol`).join('\n')}`);
-  if (myPos === 0) addMsg('France Football', 'Hai vinto il Pallone d\'Oro!', 'Sei il miglior giocatore della stagione. Il premio più importante della carriera.');
-  else if (myPos > 0 && myPos < 30) addMsg('France Football', 'Sei tra i candidati al Pallone d\'Oro', `Hai chiuso al ${myPos + 1}° posto nella votazione.`);
+  addMsg('Notizie', 'Capocannonieri ' + lab, `Capocannonieri della stagione ${lab}:\n${cap.map(c => `• ${c[0]}: ${c[1]} (${c[2]}), ${c[3]} gol`).join('\n')}`);
+  // V.0.24.1: come nella realtà il Pallone d'Oro non si assegna a giugno: i 30 candidati ad agosto, la cerimonia a fine settembre; il Golden Boy a novembre
+  S.awPend = { s: S.season, lab, po: po.map(row), gb: gb.map(row), st: 0 };
+}
+// le date dei premi: candidati al Pallone d'Oro (inizio agosto), cerimonia (fine settembre), Golden Boy (metà novembre)
+function awWeek() {
+  const A = S.awPend; if (!A) return;
+  const now = S.season * 100 + S.week, p = S.player, me = (S.mode === 'player' || !S.mode) && p;
+  const nm = c => `${c.n} (${c.cl}${c.me ? ', tu' : ''})`, rec = (S.awards || []).find(r => r.s === A.s);
+  const give = (c, t) => { if (!c) return; if (c.me) { if (me) { p.trofei.push(A.lab + ' — ' + t); p.rep = clamp(p.rep + (t === 'Pallone d\'Oro' ? 25 : 8), 0, 100); } } else if (DB && DB.pl[c.id]) { const x = DB.pl[c.id]; (x.tro = x.tro || []).push(A.lab + ' · ' + t); } };
+  if (A.st === 0 && now >= A.s * 100 + 49) {
+    A.st = 1; const myPos = A.po.findIndex(c => c.me);
+    addMsg('Notizie', 'Pallone d\'Oro: i 30 candidati', `France Football ha annunciato i 30 candidati al Pallone d'Oro ${A.s + 1} (stagione ${A.lab}):\n${A.po.slice().sort((a, b) => a.n.localeCompare(b.n)).map(nm).join(', ')}.\n\nLa cerimonia è a fine settembre a Parigi.`);
+    if (myPos >= 0) addMsg('France Football', 'Sei tra i 30 candidati al Pallone d\'Oro!', 'Il tuo nome è nella lista dei 30 candidati. La cerimonia è a fine settembre.');
+  }
+  if (A.st === 1 && now >= (A.s + 1) * 100 + 4) {
+    A.st = 2; const myPos = A.po.findIndex(c => c.me); give(A.po[0], 'Pallone d\'Oro');
+    if (rec) rec.po = A.po.slice(0, 10).map(c => [c.n, c.cl, c.me, c.id]);
+    addMsg('Notizie', 'Pallone d\'Oro ' + (A.s + 1) + ': vince ' + A.po[0].n, `Pallone d'Oro ${A.s + 1} (stagione ${A.lab}) — la cerimonia a Parigi\n${A.po.slice(0, 10).map((c, i) => `${i + 1}. ${nm(c)} — ${c.gol} gol, ${c.ass} assist, media ${c.avg.toFixed(2)}`).join('\n')}` + (myPos >= 10 ? `\n…\n${myPos + 1}. tu` : ''));
+    if (myPos === 0) addMsg('France Football', 'Hai vinto il Pallone d\'Oro!', 'Sei il miglior giocatore della stagione. Il premio più importante della carriera.');
+    else if (myPos > 0) addMsg('France Football', 'Pallone d\'Oro: il tuo piazzamento', `Hai chiuso al ${myPos + 1}° posto nella votazione.`);
+  }
+  if (A.st === 2 && now >= (A.s + 1) * 100 + 12) {
+    A.st = 3; give(A.gb[0], 'Golden Boy'); if (rec) rec.gb = A.gb.slice(0, 3).map(c => [c.n, c.cl, c.me, c.id]);
+    addMsg('Notizie', 'Golden Boy ' + (A.s + 1) + ': vince ' + (A.gb[0] ? A.gb[0].n : '—'), `Golden Boy (miglior under 21 della stagione ${A.lab}):\n${A.gb.slice(0, 5).map((c, i) => `${i + 1}. ${nm(c)}`).join('\n')}`);
+    if (A.gb[0] && A.gb[0].me) addMsg('Tuttosport', 'Hai vinto il Golden Boy!', 'Sei il miglior under 21 della stagione.');
+    S.awPend = null;
+  }
 }
 function awardsHTML() {
   const A = (S.awards || []).slice().reverse(); if (!A.length) return '';
   return `<div class="card" style="margin-top:14px"><h3>Albo d'oro</h3><table><tr><th>Stagione</th><th>Pallone d'Oro</th><th>Golden Boy</th><th>Capocannoniere Serie A</th></tr>${A.slice(0, 12).map(a => { const sa = a.cap.find(c => c[0] === 'Serie A');
     const who = z => z ? `${z[3] != null ? `<a class="lnk" data-lq="${z[3]}">${esc(z[0])}</a>` : esc(z[0])}${z[2] ? ' (tu)' : ''} <span class="mute">${esc(z[1])}</span>` : '—';
-    return `<tr><td>${seasonLabel(a.s)}</td><td>🏆 ${who(a.po[0])}</td><td>${who(a.gb[0])}</td><td>${sa ? esc(sa[1]) + ' <span class="mute">' + sa[3] + ' gol</span>' : '—'}</td></tr>`; }).join('')}</table></div>`;
+    return `<tr><td>${seasonLabel(a.s)}</td><td>${a.po[0] ? '🏆 ' + who(a.po[0]) : '<span class="mute">a settembre</span>'}</td><td>${a.gb[0] ? who(a.gb[0]) : '<span class="mute">a novembre</span>'}</td><td>${sa ? esc(sa[1]) + ' <span class="mute">' + sa[3] + ' gol</span>' : '—'}</td></tr>`; }).join('')}</table></div>`;
 }
 
 /* ---------- arbitri ---------- */

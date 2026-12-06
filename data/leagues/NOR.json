@@ -3,7 +3,9 @@
  "country": "Norvegia",
  "season": "2026",
  "sources": [
-  "https://en.wikipedia.org/wiki/2026_Eliteserien"
+  "https://en.wikipedia.org/wiki/2026_Eliteserien",
+  "https://en.wikipedia.org/wiki/2026_Norwegian_First_Division",
+  "https://en.wikipedia.org/wiki/2026_Norwegian_Second_Division"
  ],
  "transferWindows": {
   "summer": null,
@@ -204,21 +206,437 @@
    "europe": "1st UCL play-off/qualifying, 2nd UCL 2nd qualifying round, 3rd UECL 2nd qualifying round, Norwegian Cup winner UEL qualifying",
    "foreignerRules": null,
    "bTeamsAllowed": false
-  }
- ],
- "regionalBelow": [
+  },
   {
    "level": 2,
    "name": "1. divisjon (OBOS-ligaen)",
-   "groups": 1,
-   "teamsPerGroup": 16
+   "groups": [
+    {
+     "name": "1. divisjon",
+     "clubs": [
+      {
+       "name": "Bryne",
+       "city": "Bryne",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Bryne Stadion",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Egersund",
+       "city": "Egersund",
+       "colors": null,
+       "stadium": "XL-BYGG Sørvest Arena",
+       "capacity": 1200,
+       "bTeam": false
+      },
+      {
+       "name": "Haugesund",
+       "city": "Haugesund",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Haugesund Sparebank Arena",
+       "capacity": 8983,
+       "bTeam": false
+      },
+      {
+       "name": "Hødd",
+       "city": "Ulsteinvik",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Høddvoll",
+       "capacity": 4081,
+       "bTeam": false
+      },
+      {
+       "name": "Kongsvinger",
+       "city": "Kongsvinger",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Gjemselund",
+       "capacity": 5824,
+       "bTeam": false
+      },
+      {
+       "name": "Lyn",
+       "city": "Oslo",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Bislett",
+       "capacity": 15400,
+       "bTeam": false
+      },
+      {
+       "name": "Moss",
+       "city": "Moss",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Melløs",
+       "capacity": 2373,
+       "bTeam": false
+      },
+      {
+       "name": "Odd",
+       "city": "Skien",
+       "colors": [
+        "white",
+        "black"
+       ],
+       "stadium": "Skagerak Arena",
+       "capacity": 11767,
+       "bTeam": false
+      },
+      {
+       "name": "Ranheim",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": "EXTRA Arena",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Raufoss",
+       "city": "Raufoss",
+       "colors": null,
+       "stadium": "NAMMO Stadion",
+       "capacity": 1800,
+       "bTeam": false
+      },
+      {
+       "name": "Sandnes Ulf",
+       "city": "Sandnes",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Øster Hus Arena",
+       "capacity": 6043,
+       "bTeam": false
+      },
+      {
+       "name": "Sogndal",
+       "city": "Sogndalsfjøra",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Fosshaugane Campus",
+       "capacity": 5622,
+       "bTeam": false
+      },
+      {
+       "name": "Stabæk",
+       "city": "Bærum",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Nadderud",
+       "capacity": 4542,
+       "bTeam": false
+      },
+      {
+       "name": "Strømmen",
+       "city": "Lillestrøm",
+       "colors": null,
+       "stadium": "Strømmen Stadion",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Strømsgodset",
+       "city": "Drammen",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Marienlyst Stadion",
+       "capacity": 8935,
+       "bTeam": false
+      },
+      {
+       "name": "Åsane",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": "Åsane Arena",
+       "capacity": 3300,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 16,
+   "rounds": 30,
+   "promotion": "Champion and runner-up promoted to Eliteserien; 3rd-6th promotion play-off (single-leg ladder: 5v6, winner away at 4th, then away at 3rd), winner plays Eliteserien 14th over two legs",
+   "relegation": "15th-16th relegated to 2. divisjon; 14th plays a two-leg play-off against the 2. divisjon play-off winner",
+   "playoffs": "Promotion ladder play-off and relegation play-off",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
   },
   {
    "level": 3,
-   "name": "2. divisjon",
-   "groups": 2,
-   "teamsPerGroup": 14
-  },
+   "name": "2. divisjon (two groups)",
+   "groups": [
+    {
+     "name": "2. divisjon Group 1",
+     "clubs": [
+      {
+       "name": "Arendal",
+       "city": "Arendal",
+       "colors": null,
+       "stadium": "Norac Stadion",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Bjarg",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": "Stavollen Kunstgress",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Brattvåg",
+       "city": "Ålesund",
+       "colors": null,
+       "stadium": "Brattvåg Stadion",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Eik Tønsberg",
+       "city": "Tønsberg",
+       "colors": null,
+       "stadium": "Tønsberg Gressbane",
+       "capacity": 5500,
+       "bTeam": false
+      },
+      {
+       "name": "Jerv",
+       "city": "Grimstad",
+       "colors": null,
+       "stadium": "Levermyr Stadion",
+       "capacity": 3300,
+       "bTeam": false
+      },
+      {
+       "name": "Kvik Halden",
+       "city": "Halden",
+       "colors": null,
+       "stadium": "Halden Stadion",
+       "capacity": 4200,
+       "bTeam": false
+      },
+      {
+       "name": "Lysekloster",
+       "city": "Bjørnafjorden",
+       "colors": null,
+       "stadium": "Lysekloster Family Arena",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Mjøndalen",
+       "city": "Drammen",
+       "colors": null,
+       "stadium": "Consto Arena",
+       "capacity": 4200,
+       "bTeam": false
+      },
+      {
+       "name": "Notodden",
+       "city": "Notodden",
+       "colors": null,
+       "stadium": "Notodden Kunstgress",
+       "capacity": 1700,
+       "bTeam": false
+      },
+      {
+       "name": "Pors",
+       "city": "Porsgrunn",
+       "colors": null,
+       "stadium": "Pors Stadion",
+       "capacity": 3700,
+       "bTeam": false
+      },
+      {
+       "name": "Sandviken",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": "Stemmemyren",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Sotra",
+       "city": "Øygarden",
+       "colors": null,
+       "stadium": "Straume Idrettspark",
+       "capacity": 1200,
+       "bTeam": false
+      },
+      {
+       "name": "Træff",
+       "city": "Molde",
+       "colors": null,
+       "stadium": "Reknesbanen",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Vidar",
+       "city": "Stavanger",
+       "colors": null,
+       "stadium": "Alustar Arena",
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "2. divisjon Group 2",
+     "clubs": [
+      {
+       "name": "Eidsvold Turn",
+       "city": "Eidsvoll",
+       "colors": null,
+       "stadium": "Myhrer Stadion",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Follo",
+       "city": "Nordre Follo",
+       "colors": null,
+       "stadium": "Ski Stadion",
+       "capacity": 2100,
+       "bTeam": false
+      },
+      {
+       "name": "Grorud",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": "Grorud Arctic Match",
+       "capacity": 1700,
+       "bTeam": false
+      },
+      {
+       "name": "Hønefoss",
+       "city": "Ringerike",
+       "colors": null,
+       "stadium": "Aka Arena",
+       "capacity": 4120,
+       "bTeam": false
+      },
+      {
+       "name": "Junkeren",
+       "city": "Bodø",
+       "colors": null,
+       "stadium": "Nordlandshallen",
+       "capacity": 5500,
+       "bTeam": false
+      },
+      {
+       "name": "Kjelsås",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": "Grefsen Stadion",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Levanger",
+       "city": "Levanger",
+       "colors": null,
+       "stadium": "TOBB Arena Levanger",
+       "capacity": 2200,
+       "bTeam": false
+      },
+      {
+       "name": "Lørenskog",
+       "city": "Lørenskog",
+       "colors": null,
+       "stadium": "Rolvsrud Stadion",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Rana",
+       "city": "Mo i Rana",
+       "colors": null,
+       "stadium": "Sagbakken Stadion",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Skeid",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": "Nordre Åsen",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Stjørdals-Blink",
+       "city": "Stjørdal",
+       "colors": null,
+       "stadium": "M.U.S Stadion Sandskogan",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "Tromsdalen",
+       "city": "Tromsø",
+       "colors": null,
+       "stadium": "TUIL Arena",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Trygg/Lade",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": "Obosbanen",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ullensaker/Kisa",
+       "city": "Ullensaker",
+       "colors": null,
+       "stadium": "Jessheim Stadion",
+       "capacity": 4500,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 28,
+   "rounds": 26,
+   "promotion": "Each group winner promoted to 1. divisjon; the two runners-up play a two-leg play-off, winner meets 1. divisjon 14th",
+   "relegation": "Bottom 3 of each group relegated to 3. divisjon",
+   "playoffs": "Runners-up play-off",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
   {
    "level": 4,
    "name": "3. divisjon",
@@ -234,5 +652,32 @@
   }
  ],
  "youth": "Eliteserien clubs' reserve teams play in 2./3. divisjon; national U19 (G19) league.",
- "notes": "Calendar-year season (March/April to November/December) due to climate; reserve teams play in the lower pyramid. Data for the 2026 season."
+ "notes": "Calendar-year season (March/April to November/December) due to climate; reserve teams play in the lower pyramid. Data for the 2026 season. 1. and 2. divisjon (levels 2-3, 2026 calendar season) club lists from Wikipedia. 3. divisjon remains structure only.",
+ "youthLeagues": [
+  {
+   "name": "G19 Interkrets / Elite junior league",
+   "ageGroup": "U19",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Inter-district junior league for top academies; NM Junior (U19 cup)"
+  },
+  {
+   "name": "G17 / G16 Interkrets / Elite",
+   "ageGroup": "U17",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Inter-district elite youth leagues; NM G16/G17"
+  },
+  {
+   "name": "Krets (district) youth series",
+   "ageGroup": "U19-U13",
+   "level": 2,
+   "groups": 18,
+   "teamsPerGroup": null,
+   "format": "18 district FAs run youth series"
+  }
+ ],
+ "youthNotes": "Norwegian formats: 3v3 (age 6-7), 5v5 (8-9), 7v7 (10-12), 9v9 (13), 11v11 (14+). Teams named G (gutter/boys) + age, e.g. G14. Reserve (2) teams play in senior 2.-4. divisjon. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
 }

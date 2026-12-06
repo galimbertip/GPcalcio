@@ -4,7 +4,9 @@
  "season": "2026/27",
  "sources": [
   "https://en.wikipedia.org/wiki/2026–27_Eredivisie",
-  "https://en.wikipedia.org/wiki/2026–27_Eerste_Divisie"
+  "https://en.wikipedia.org/wiki/2026–27_Eerste_Divisie",
+  "https://en.wikipedia.org/wiki/2026–27_Tweede_Divisie",
+  "https://en.wikipedia.org/wiki/2026–27_Derde_Divisie"
  ],
  "transferWindows": {
   "summer": "2026-07-01..2026-09-01",
@@ -469,21 +471,496 @@
    "europe": null,
    "foreignerRules": null,
    "bTeamsAllowed": true
-  }
- ],
- "regionalBelow": [
+  },
   {
    "level": 3,
    "name": "Tweede Divisie",
-   "groups": 1,
-   "teamsPerGroup": 18
+   "groups": [
+    {
+     "name": "Tweede Divisie",
+     "clubs": [
+      {
+       "name": "AFC",
+       "city": "Amsterdam",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Sportpark Goed Genoeg",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Barendrecht",
+       "city": "Barendrecht",
+       "colors": null,
+       "stadium": "Sportpark De Bongerd",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "GVVV",
+       "city": "Veenendaal",
+       "colors": null,
+       "stadium": "Sportpark Panhuis",
+       "capacity": 4500,
+       "bTeam": false
+      },
+      {
+       "name": "HHC",
+       "city": "Hardenberg",
+       "colors": null,
+       "stadium": "Sportpark De Boshoek",
+       "capacity": 4500,
+       "bTeam": false
+      },
+      {
+       "name": "Koninklijke HFC",
+       "city": "Haarlem",
+       "colors": null,
+       "stadium": "Sportpark Spanjaardslaan",
+       "capacity": 1500,
+       "bTeam": false
+      },
+      {
+       "name": "Hoek",
+       "city": "Hoek",
+       "colors": null,
+       "stadium": "Sportpark Denoek",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "IJsselmeervogels",
+       "city": "Spakenburg",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Sportpark De Westmaat",
+       "capacity": 8500,
+       "bTeam": false
+      },
+      {
+       "name": "Jong Almere City",
+       "city": "Almere",
+       "colors": null,
+       "stadium": "Yanmar Stadion",
+       "capacity": 4501,
+       "bTeam": true
+      },
+      {
+       "name": "Jong Sparta",
+       "city": "Rotterdam",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Robey Academy",
+       "capacity": 5000,
+       "bTeam": true
+      },
+      {
+       "name": "Katwijk",
+       "city": "Katwijk",
+       "colors": null,
+       "stadium": "Sportpark De Krom",
+       "capacity": 6000,
+       "bTeam": false
+      },
+      {
+       "name": "Kloetinge",
+       "city": "Kloetinge",
+       "colors": null,
+       "stadium": "Sportpark Wesselopark",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Kozakken Boys",
+       "city": "Werkendam",
+       "colors": null,
+       "stadium": "Sportpark De Zwaaier",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Quick Boys",
+       "city": "Katwijk aan Zee",
+       "colors": null,
+       "stadium": "Sportpark Nieuw Zuid",
+       "capacity": 8100,
+       "bTeam": false
+      },
+      {
+       "name": "Rijnsburgse Boys",
+       "city": "Rijnsburg",
+       "colors": null,
+       "stadium": "Sportpark Middelmors",
+       "capacity": 6100,
+       "bTeam": false
+      },
+      {
+       "name": "Rohda Raalte",
+       "city": "Raalte",
+       "colors": null,
+       "stadium": "Sportpark Tijenraan",
+       "capacity": 4500,
+       "bTeam": false
+      },
+      {
+       "name": "Spakenburg",
+       "city": "Spakenburg",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Sportpark De Westmaat",
+       "capacity": 8500,
+       "bTeam": false
+      },
+      {
+       "name": "De Treffers",
+       "city": "Groesbeek",
+       "colors": null,
+       "stadium": "Sportpark Zuid",
+       "capacity": 4000,
+       "bTeam": false
+      },
+      {
+       "name": "RKAV Volendam",
+       "city": "Volendam",
+       "colors": null,
+       "stadium": "KWABO-stadion",
+       "capacity": 6500,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 18,
+   "rounds": 34,
+   "promotion": "No promotion for first teams to the Eerste Divisie (suspended since 2017); only reserve (Jong) teams can move up, depending on the lowest-placed reserve team in the Eerste Divisie",
+   "relegation": "Lowest-placed first team relegated to the Derde Divisie; 14th-15th first teams play off against Derde Divisie period champions. Reserve teams: 17th-18th relegated to the U21 competition, 10th-16th play off against the U21 champion",
+   "playoffs": "Promotion/relegation play-off with Derde Divisie period winners for one place",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true
   },
   {
    "level": 4,
-   "name": "Derde Divisie (Saturday/Sunday)",
-   "groups": 2,
-   "teamsPerGroup": 18
-  },
+   "name": "Derde Divisie (A / B)",
+   "groups": [
+    {
+     "name": "Derde Divisie A",
+     "clubs": [
+      {
+       "name": "ACV",
+       "city": "Assen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ADO '20",
+       "city": "Heemskerk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "DOVO",
+       "city": "Veenendaal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "DVS '33",
+       "city": "Ermelo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Eemdijk",
+       "city": "Bunschoten",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Excelsior '31",
+       "city": "Rijssen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Genemuiden",
+       "city": "Genemuiden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Harkemase Boys",
+       "city": "Harkema",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hercules",
+       "city": "Utrecht",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hollandia",
+       "city": "Hoorn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hoogeveen",
+       "city": "Hoogeveen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Purmersteijn",
+       "city": "Purmerend",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Scherpenzeel",
+       "city": "Scherpenzeel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sparta Nijkerk",
+       "city": "Nijkerk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sportlust '46",
+       "city": "Woerden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Staphorst",
+       "city": "Staphorst",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SVZW",
+       "city": "Wierden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TEC",
+       "city": "Tiel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Derde Divisie B",
+     "clubs": [
+      {
+       "name": "Achilles Veen",
+       "city": "Veen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Blauw Geel '38",
+       "city": "Veghel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dongen",
+       "city": "Dongen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "EVV",
+       "city": "Echt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Excelsior Maassluis",
+       "city": "Maassluis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gemert",
+       "city": "Gemert",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GOES",
+       "city": "Goes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Groene Ster",
+       "city": "Heerlerheide",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lisse",
+       "city": "Lisse",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Noordwijk",
+       "city": "Noordwijk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Poortugaal",
+       "city": "Poortugaal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "RBC",
+       "city": "Roosendaal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rijnvogels",
+       "city": "Katwijk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TOGB",
+       "city": "Berkel en Rodenrijs",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UDI '19",
+       "city": "Uden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UNA",
+       "city": "Veldhoven",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VVSB",
+       "city": "Noordwijkerhout",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Zwaluwen",
+       "city": "Vlaardingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 36,
+   "rounds": 34,
+   "promotion": "Champions of A and B promoted directly to the Tweede Divisie; period winners of each division play off with the Tweede Divisie 14th-15th for one more place",
+   "relegation": "17th-18th of each division relegated directly to the Vierde Divisie; 15th-16th enter relegation play-offs against Vierde Divisie period champions",
+   "playoffs": "Period-champion play-offs (promotion and relegation)",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
   {
    "level": 5,
    "name": "Vierde Divisie",
@@ -504,5 +981,56 @@
   }
  ],
  "youth": "O21 Divisie, O19/O18 and O17 Eredivisie (youth leagues); Jong teams of Ajax, AZ, PSV, Utrecht play in the Eerste Divisie.",
- "notes": "Winter break approx. 2-3 weeks around Christmas/New Year. Since 2023/24 there is promotion/relegation between Eerste and Tweede Divisie only on a limited basis (license-based). Jong (reserve) teams play in the Eerste Divisie and are excluded from promotion. Winter window dates indicative."
+ "notes": "Winter break approx. 2-3 weeks around Christmas/New Year. Since 2023/24 there is promotion/relegation between Eerste and Tweede Divisie only on a limited basis (license-based). Jong (reserve) teams play in the Eerste Divisie and are excluded from promotion. Winter window dates indicative. Tweede Divisie and Derde Divisie club lists from the 2026-27 Wikipedia pages. Derde Divisie is now split A/B (not Saturday/Sunday); its stadiums/capacities are not published there (null). Vierde Divisie remains structure only.",
+ "youthLeagues": [
+  {
+   "name": "Onder 19 Divisie 1 (O19 Eredivisie)",
+   "ageGroup": "U19",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": null,
+   "format": "National top U19 league for professional (BVO) academies, then O19 Divisie 2; champion to UEFA Youth League domestic path"
+  },
+  {
+   "name": "Onder 18 Divisie",
+   "ageGroup": "U18",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": null,
+   "format": "National U18 league for BVO academies"
+  },
+  {
+   "name": "Onder 17 Divisie 1",
+   "ageGroup": "U17",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": null,
+   "format": "National U17 league for BVO academies, Divisie 2 below"
+  },
+  {
+   "name": "Onder 16 / Onder 15 / Onder 14 Divisie",
+   "ageGroup": "U16-U14",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "National academy leagues per age year"
+  },
+  {
+   "name": "Onder 21 competitie",
+   "ageGroup": "U21",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": null,
+   "format": "Reserve competition for clubs whose 'Jong' team is not in the senior pyramid; its champion can play off for a Tweede Divisie place"
+  },
+  {
+   "name": "KNVB district youth leagues (Hoofdklasse/1e klasse...)",
+   "ageGroup": "U19-U7",
+   "level": 2,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Amateur club youth teams in district leagues by age group"
+  }
+ ],
+ "youthNotes": "Dutch categories are now named by age (Onder 7 ... Onder 19); old letters: A (O19), B (O17), C (O15), D (O13), E (O11), F (O9), Mini's (O7). Formats: O7-O9 4v4 (2v2 for youngest), O10-O11 6v6, O12-O13 8v8, O14 and above 11v11. Jong (reserve) teams play in the Eerste Divisie/Tweede Divisie. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
 }

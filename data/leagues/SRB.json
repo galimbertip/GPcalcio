@@ -3,7 +3,8 @@
  "country": "Serbia",
  "season": "2026/27",
  "sources": [
-  "https://en.wikipedia.org/wiki/2026–27_Serbian_SuperLiga"
+  "https://en.wikipedia.org/wiki/2026–27_Serbian_SuperLiga",
+  "https://en.wikipedia.org/wiki/2026–27_Serbian_First_League"
  ],
  "transferWindows": {
   "summer": null,
@@ -173,13 +174,166 @@
    "europe": null,
    "foreignerRules": null,
    "bTeamsAllowed": false
+  },
+  {
+   "level": 2,
+   "name": "Serbian First League (Prva liga)",
+   "groups": [
+    {
+     "name": "Prva liga",
+     "clubs": [
+      {
+       "name": "Bor 1919",
+       "city": "Bor",
+       "colors": null,
+       "stadium": "Kraljevica Stadium (Zaječar)",
+       "capacity": 8000,
+       "bTeam": false
+      },
+      {
+       "name": "Borac 1926",
+       "city": "Čačak",
+       "colors": null,
+       "stadium": "Čačak Stadium",
+       "capacity": 8000,
+       "bTeam": false
+      },
+      {
+       "name": "Dubočica",
+       "city": "Leskovac",
+       "colors": null,
+       "stadium": "Dubočica Stadium",
+       "capacity": 8136,
+       "bTeam": false
+      },
+      {
+       "name": "RFK Grafičar",
+       "city": "Belgrade",
+       "colors": null,
+       "stadium": "Rajko Mitić Stadium (artificial pitch)",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "Javor-Matis",
+       "city": "Ivanjica",
+       "colors": null,
+       "stadium": "Stadion kraj Moravice",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Jedinstvo Ub",
+       "city": "Ub",
+       "colors": null,
+       "stadium": "Dragan Džajić Stadium",
+       "capacity": 4000,
+       "bTeam": false
+      },
+      {
+       "name": "Loznica",
+       "city": "Loznica",
+       "colors": null,
+       "stadium": "Lagator Stadium",
+       "capacity": 8030,
+       "bTeam": false
+      },
+      {
+       "name": "Metalac",
+       "city": "Gornji Milanovac",
+       "colors": null,
+       "stadium": "Metalac Stadium",
+       "capacity": 4500,
+       "bTeam": false
+      },
+      {
+       "name": "Napredak",
+       "city": "Kruševac",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Mladost Stadium",
+       "capacity": 10331,
+       "bTeam": false
+      },
+      {
+       "name": "Proleter 023",
+       "city": "Zrenjanin",
+       "colors": null,
+       "stadium": "Karađorđe's Park Stadium",
+       "capacity": 13500,
+       "bTeam": false
+      },
+      {
+       "name": "Smederevo 1924",
+       "city": "Smederevo",
+       "colors": null,
+       "stadium": "Smederevo Stadium",
+       "capacity": 17200,
+       "bTeam": false
+      },
+      {
+       "name": "Spartak ŽK",
+       "city": "Subotica",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Subotica City Stadium",
+       "capacity": 13000,
+       "bTeam": false
+      },
+      {
+       "name": "Teleoptik",
+       "city": "Belgrade",
+       "colors": null,
+       "stadium": "Zemunelo",
+       "capacity": 2000,
+       "bTeam": false
+      },
+      {
+       "name": "TSC",
+       "city": "Bačka Topola",
+       "colors": null,
+       "stadium": "TSC Arena",
+       "capacity": 4500,
+       "bTeam": false
+      },
+      {
+       "name": "Voždovac",
+       "city": "Belgrade",
+       "colors": null,
+       "stadium": "Voždovac Stadium",
+       "capacity": 5200,
+       "bTeam": false
+      },
+      {
+       "name": "OFK Vršac",
+       "city": "Vršac",
+       "colors": null,
+       "stadium": "Vršac City Stadium",
+       "capacity": 5000,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 16,
+   "rounds": 37,
+   "promotion": "After 30 rounds, top 6 play the championship round; top 2 promoted to the SuperLiga",
+   "relegation": "Bottom 10 play the relegation round; 11th-16th overall relegated to the Serbian League (4 regional groups)",
+   "playoffs": "Championship and relegation rounds after 30 games",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true
   }
  ],
  "regionalBelow": [
   {
-   "level": 2,
-   "name": "Serbian First League (Prva liga)",
-   "groups": 1,
+   "level": 3,
+   "name": "Serbian League (Srpska liga: Beograd, Vojvodina, Istok, Zapad)",
+   "groups": 4,
    "teamsPerGroup": 16
   }
  ],
@@ -191,5 +345,40 @@
   }
  ],
  "youth": "Omladinska liga (U19) and Kadetska liga (U17).",
- "notes": "League reduces from 14 to 12 clubs for 2027/28. European spots not stated on source page. Winter break mid December - early February."
+ "notes": "League reduces from 14 to 12 clubs for 2027/28. European spots not stated on source page. Winter break mid December - early February. Prva liga (level 2) club list from the 2026-27 Wikipedia page. Serbian League (level 3, 4 regional groups: Belgrade, Vojvodina, East, West) kept as structure only.",
+ "youthLeagues": [
+  {
+   "name": "Omladinska liga Srbije",
+   "ageGroup": "U19",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": 16,
+   "format": "National U19 league"
+  },
+  {
+   "name": "Kadetska liga Srbije",
+   "ageGroup": "U17",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": 16,
+   "format": "National U17 league"
+  },
+  {
+   "name": "Pionirska liga Srbije",
+   "ageGroup": "U15",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": 16,
+   "format": "National U15 league"
+  },
+  {
+   "name": "Regional youth leagues (Beograd, Vojvodina, Istok, Zapad)",
+   "ageGroup": "U19-U11",
+   "level": 2,
+   "groups": 4,
+   "teamsPerGroup": null,
+   "format": "Regional youth leagues"
+  }
+ ],
+ "youthNotes": "Serbian categories: predpetlići (U11), petlići (U13), pioniri (U15), kadeti (U17), omladinci (U19). Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
 }

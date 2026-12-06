@@ -1,0 +1,864 @@
+{
+ "generated": "2026-12-06",
+ "countries": {
+  "ARG": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "Liga Profesional de Fútbol (Primera División)",
+     "clubs": 30
+    },
+    {
+     "level": 2,
+     "name": "Primera Nacional",
+     "clubs": 36
+    },
+    {
+     "level": 3,
+     "name": "Primera B Metropolitana (Buenos Aires area, directly affiliated clubs)",
+     "clubs": 22
+    },
+    {
+     "level": 3,
+     "name": "Torneo Federal A (interior clubs, 4 zones)",
+     "clubs": 37
+    }
+   ],
+   "regionalBelowRemaining": [
+    "Primera C / Torneo Regional Federal Amateur"
+   ],
+   "youthLeagues": 5,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "Primera B Metropolitana (22)",
+    "Torneo Federal A (4 zones, 37)"
+   ]
+  },
+  "AUT": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "Austrian Bundesliga",
+     "clubs": 12
+    },
+    {
+     "level": 2,
+     "name": "2. Liga (Admiral 2. Liga)",
+     "clubs": 16
+    },
+    {
+     "level": 3,
+     "name": "Regionalliga (Ost, Süd A/B, West, Nord)",
+     "clubs": 63
+    }
+   ],
+   "regionalBelowRemaining": [
+    "Landesligen (by state)"
+   ],
+   "youthLeagues": 4,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "Regionalliga Ost/Süd A-B/West/Nord (63)"
+   ]
+  },
+  "BEL": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "Jupiler Pro League",
+     "clubs": 18
+    },
+    {
+     "level": 2,
+     "name": "Challenger Pro League",
+     "clubs": 15
+    },
+    {
+     "level": 3,
+     "name": "Belgian Division 1 (ex-National Division 1; VV and ACFF wings)",
+     "clubs": 28
+    },
+    {
+     "level": 4,
+     "name": "Belgian Division 2 (VV A, VV B, ACFF)",
+     "clubs": 50
+    },
+    {
+     "level": 5,
+     "name": "Belgian Division 3 (VV A, VV B, ACFF A, ACFF B)",
+     "clubs": 65
+    }
+   ],
+   "regionalBelowRemaining": [
+    "Provincial leagues (Eerste/Première Provinciale, by province)"
+   ],
+   "youthLeagues": 4,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "Division 1 VV+ACFF (28)",
+    "Division 2 (50)",
+    "Division 3 (65)"
+   ]
+  },
+  "BRA": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "Campeonato Brasileiro Série A",
+     "clubs": 20
+    },
+    {
+     "level": 2,
+     "name": "Campeonato Brasileiro Série B",
+     "clubs": 20
+    },
+    {
+     "level": 3,
+     "name": "Campeonato Brasileiro Série C",
+     "clubs": 20
+    },
+    {
+     "level": 4,
+     "name": "Campeonato Brasileiro Série D",
+     "clubs": 96
+    }
+   ],
+   "regionalBelowRemaining": [
+    "State championships (Campeonatos Estaduais, 27 states, Jan-Apr)"
+   ],
+   "youthLeagues": 5,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "Série D (16x6=96)"
+   ]
+  },
+  "CRO": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "SuperSport HNL",
+     "clubs": 10
+    },
+    {
+     "level": 2,
+     "name": "Prva NL (First Football League)",
+     "clubs": 16
+    }
+   ],
+   "regionalBelowRemaining": [
+    "Druga NL"
+   ],
+   "youthLeagues": 4,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "Prva NL (16)"
+   ]
+  },
+  "CZE": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "Czech First League (Chance Liga)",
+     "clubs": 16
+    },
+    {
+     "level": 2,
+     "name": "Czech National Football League (FNL)",
+     "clubs": 16
+    }
+   ],
+   "regionalBelowRemaining": [
+    "ČFL / MSFL (Bohemian / Moravian-Silesian)"
+   ],
+   "youthLeagues": 4,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "FNL (16)"
+   ]
+  },
+  "DEN": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "Danish Superliga",
+     "clubs": 12
+    },
+    {
+     "level": 2,
+     "name": "1st Division (NordicBet Liga)",
+     "clubs": 12
+    },
+    {
+     "level": 3,
+     "name": "2nd Division",
+     "clubs": 12
+    }
+   ],
+   "regionalBelowRemaining": [
+    "3rd Division"
+   ],
+   "youthLeagues": 4,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "1st Division (12)",
+    "2nd Division (12)"
+   ]
+  },
+  "ENG": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "Premier League",
+     "clubs": 20
+    },
+    {
+     "level": 2,
+     "name": "EFL Championship",
+     "clubs": 24
+    },
+    {
+     "level": 3,
+     "name": "EFL League One",
+     "clubs": 24
+    },
+    {
+     "level": 4,
+     "name": "EFL League Two",
+     "clubs": 24
+    },
+    {
+     "level": 5,
+     "name": "National League",
+     "clubs": 24
+    },
+    {
+     "level": 6,
+     "name": "National League North / South",
+     "clubs": 48
+    },
+    {
+     "level": 7,
+     "name": "Step 3: Northern Premier League Premier, Southern League Premier Central/South, Isthmian League Premier",
+     "clubs": 88
+    },
+    {
+     "level": 8,
+     "name": "Step 4: NPL East/West/Midlands, Southern League Div One Central/South, Isthmian North/South Central/South East",
+     "clubs": 176
+    }
+   ],
+   "regionalBelowRemaining": [
+    "Step 5: 16+ regional leagues (Northern League, NCEL, North West Counties, Midland, United Counties, Eastern Counties, Spartan South Midlands, Essex Senior, Combined Counties, Southern Counties East, Southern Combination, Wessex, Western, Hellenic)"
+   ],
+   "youthLeagues": 9,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "Step 3 (4 divisions, 88 clubs)",
+    "Step 4 (8 divisions, 176 clubs)"
+   ]
+  },
+  "ESP": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "LaLiga EA Sports",
+     "clubs": 20
+    },
+    {
+     "level": 2,
+     "name": "LaLiga Hypermotion (Segunda División)",
+     "clubs": 22
+    },
+    {
+     "level": 3,
+     "name": "Primera Federación",
+     "clubs": 40
+    },
+    {
+     "level": 4,
+     "name": "Segunda Federación",
+     "clubs": 90
+    },
+    {
+     "level": 5,
+     "name": "Tercera Federación",
+     "clubs": 324
+    }
+   ],
+   "regionalBelowRemaining": [
+    "Divisiones regionales (Preferente / Regional, by autonomous community)"
+   ],
+   "youthLeagues": 8,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "Tercera Federación (18 groups, 324 clubs)"
+   ]
+  },
+  "FRA": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "Ligue 1",
+     "clubs": 18
+    },
+    {
+     "level": 2,
+     "name": "Ligue 2",
+     "clubs": 18
+    },
+    {
+     "level": 3,
+     "name": "Ligue 3 (ex-Championnat National)",
+     "clubs": 18
+    },
+    {
+     "level": 4,
+     "name": "National 1 (ex-National 2, renamed from 2026/27)",
+     "clubs": 48
+    },
+    {
+     "level": 5,
+     "name": "National 2 (ex-National 3, renamed from 2026/27)",
+     "clubs": 116
+    }
+   ],
+   "regionalBelowRemaining": [
+    "Régional 1 (by regional league)"
+   ],
+   "youthLeagues": 6,
+   "youthLeaguesWithClubs": 2,
+   "seniorLevelsAdded": [
+    "National 1 (ex-N2, 3x16=48)",
+    "National 2 (ex-N3, 8 groups, 116 entries, group assignment best-effort)"
+   ]
+  },
+  "GER": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "Bundesliga",
+     "clubs": 18
+    },
+    {
+     "level": 2,
+     "name": "2. Bundesliga",
+     "clubs": 18
+    },
+    {
+     "level": 3,
+     "name": "3. Liga",
+     "clubs": 20
+    },
+    {
+     "level": 4,
+     "name": "Regionalliga (Nord, Nordost, West, Südwest, Bayern)",
+     "clubs": 91
+    }
+   ],
+   "regionalBelowRemaining": [
+    "Oberliga (14 regional divisions)"
+   ],
+   "youthLeagues": 7,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "Regionalliga 2026-27 (5 leagues, 91 clubs; venues partly from general knowledge)"
+   ]
+  },
+  "GRE": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "Super League Greece (Stoiximan Super League)",
+     "clubs": 14
+    },
+    {
+     "level": 2,
+     "name": "Super League 2",
+     "clubs": 16
+    },
+    {
+     "level": 3,
+     "name": "Gamma Ethniki (10 groups)",
+     "clubs": 113
+    }
+   ],
+   "regionalBelowRemaining": [
+    "Regional FA (EPS) leagues"
+   ],
+   "youthLeagues": 4,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "Gamma Ethniki (10 groups, 113)"
+   ]
+  },
+  "ITA": {
+   "youthLeaguesAdded": 23,
+   "file": "ITA_youth.json"
+  },
+  "JPN": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "J1 League",
+     "clubs": 20
+    },
+    {
+     "level": 2,
+     "name": "J2 League",
+     "clubs": 20
+    },
+    {
+     "level": 3,
+     "name": "J3 League",
+     "clubs": 20
+    }
+   ],
+   "regionalBelowRemaining": [
+    "Japan Football League (JFL)"
+   ],
+   "youthLeagues": 6,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "J2 (20)",
+    "J3 (20)"
+   ]
+  },
+  "KSA": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "Saudi Pro League (Roshn)",
+     "clubs": 18
+    },
+    {
+     "level": 2,
+     "name": "Saudi First Division League (Yelo League)",
+     "clubs": 18
+    }
+   ],
+   "regionalBelowRemaining": [
+    "Saudi Second Division League"
+   ],
+   "youthLeagues": 4,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "First Division (18)"
+   ]
+  },
+  "MEX": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "Liga MX",
+     "clubs": 18
+    },
+    {
+     "level": 2,
+     "name": "Liga de Expansión MX",
+     "clubs": 16
+    },
+    {
+     "level": 3,
+     "name": "Liga Premier Serie A (3 groups)",
+     "clubs": 39
+    }
+   ],
+   "regionalBelowRemaining": [
+    "Liga Premier Serie B / Liga TDP (amateur)"
+   ],
+   "youthLeagues": 3,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "Liga de Expansión (16)",
+    "Liga Premier Serie A (39)"
+   ]
+  },
+  "NED": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "Eredivisie",
+     "clubs": 18
+    },
+    {
+     "level": 2,
+     "name": "Eerste Divisie (Keuken Kampioen Divisie)",
+     "clubs": 20
+    },
+    {
+     "level": 3,
+     "name": "Tweede Divisie",
+     "clubs": 18
+    },
+    {
+     "level": 4,
+     "name": "Derde Divisie (A / B)",
+     "clubs": 36
+    }
+   ],
+   "regionalBelowRemaining": [
+    "Vierde Divisie"
+   ],
+   "youthLeagues": 6,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "Tweede Divisie (18)",
+    "Derde Divisie A/B (36)"
+   ]
+  },
+  "NOR": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "Eliteserien",
+     "clubs": 16
+    },
+    {
+     "level": 2,
+     "name": "1. divisjon (OBOS-ligaen)",
+     "clubs": 16
+    },
+    {
+     "level": 3,
+     "name": "2. divisjon (two groups)",
+     "clubs": 28
+    }
+   ],
+   "regionalBelowRemaining": [
+    "3. divisjon"
+   ],
+   "youthLeagues": 3,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "1. divisjon (16)",
+    "2. divisjon (2x14=28)"
+   ]
+  },
+  "POL": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "Ekstraklasa",
+     "clubs": 18
+    },
+    {
+     "level": 2,
+     "name": "I liga",
+     "clubs": 18
+    },
+    {
+     "level": 3,
+     "name": "II liga",
+     "clubs": 18
+    }
+   ],
+   "regionalBelowRemaining": [
+    "III liga"
+   ],
+   "youthLeagues": 5,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "I liga (18)",
+    "II liga (18)"
+   ]
+  },
+  "POR": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "Liga Portugal (Primeira Liga)",
+     "clubs": 18
+    },
+    {
+     "level": 2,
+     "name": "Liga Portugal 2",
+     "clubs": 18
+    },
+    {
+     "level": 3,
+     "name": "Liga 3",
+     "clubs": 20
+    },
+    {
+     "level": 4,
+     "name": "Campeonato de Portugal",
+     "clubs": 56
+    }
+   ],
+   "regionalBelowRemaining": [
+    "Campeonatos Distritais (district FA leagues)"
+   ],
+   "youthLeagues": 6,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "Campeonato de Portugal (4x14=56)"
+   ]
+  },
+  "ROU": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "Liga I (SuperLiga)",
+     "clubs": 16
+    },
+    {
+     "level": 2,
+     "name": "Liga II",
+     "clubs": 22
+    },
+    {
+     "level": 3,
+     "name": "Liga III (8 series)",
+     "clubs": 96
+    }
+   ],
+   "regionalBelowRemaining": [
+    "Liga IV (county leagues, 41 counties + Bucharest)"
+   ],
+   "youthLeagues": 4,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "Liga II (22)",
+    "Liga III (8x12=96)"
+   ]
+  },
+  "SCO": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "Scottish Premiership",
+     "clubs": 12
+    },
+    {
+     "level": 2,
+     "name": "Scottish Championship",
+     "clubs": 10
+    },
+    {
+     "level": 3,
+     "name": "Scottish League One",
+     "clubs": 10
+    },
+    {
+     "level": 4,
+     "name": "Scottish League Two",
+     "clubs": 10
+    },
+    {
+     "level": 5,
+     "name": "Highland Football League / Lowland Football League (East, West)",
+     "clubs": 51
+    }
+   ],
+   "regionalBelowRemaining": [
+    "East of Scotland / West of Scotland / North Superleague (SJFA North)"
+   ],
+   "youthLeagues": 4,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "Highland (18) + Lowland East (16) / West (17)"
+   ]
+  },
+  "SRB": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "Serbian SuperLiga (Mozzart Bet Superliga)",
+     "clubs": 14
+    },
+    {
+     "level": 2,
+     "name": "Serbian First League (Prva liga)",
+     "clubs": 16
+    }
+   ],
+   "regionalBelowRemaining": [
+    "Serbian League (Srpska liga: Beograd, Vojvodina, Istok, Zapad)"
+   ],
+   "youthLeagues": 4,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "Prva liga (16)"
+   ]
+  },
+  "SUI": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "Swiss Super League",
+     "clubs": 12
+    },
+    {
+     "level": 2,
+     "name": "Swiss Challenge League",
+     "clubs": 10
+    },
+    {
+     "level": 3,
+     "name": "Promotion League",
+     "clubs": 18
+    }
+   ],
+   "regionalBelowRemaining": [
+    "1. Liga Classic",
+    "2. Liga Interregional"
+   ],
+   "youthLeagues": 4,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "Promotion League (18)"
+   ]
+  },
+  "SWE": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "Allsvenskan",
+     "clubs": 16
+    },
+    {
+     "level": 2,
+     "name": "Superettan",
+     "clubs": 16
+    }
+   ],
+   "regionalBelowRemaining": [
+    "Ettan (North/South)",
+    "Division 2"
+   ],
+   "youthLeagues": 5,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "Superettan (16)"
+   ]
+  },
+  "TUR": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "Süper Lig",
+     "clubs": 18
+    },
+    {
+     "level": 2,
+     "name": "TFF 1. Lig",
+     "clubs": 20
+    },
+    {
+     "level": 3,
+     "name": "TFF 2. Lig (two groups)",
+     "clubs": 36
+    },
+    {
+     "level": 4,
+     "name": "TFF 3. Lig (three groups)",
+     "clubs": 54
+    }
+   ],
+   "regionalBelowRemaining": [
+    "Bölgesel Amatör Lig (Regional Amateur League)"
+   ],
+   "youthLeagues": 4,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "TFF 2. Lig (2x18=36)",
+    "TFF 3. Lig (3x18=54)"
+   ]
+  },
+  "UKR": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "Ukrainian Premier League",
+     "clubs": 16
+    },
+    {
+     "level": 2,
+     "name": "Ukrainian First League (Persha Liha)",
+     "clubs": 16
+    },
+    {
+     "level": 3,
+     "name": "Ukrainian Second League (Druha Liha, groups A/B)",
+     "clubs": 18
+    }
+   ],
+   "regionalBelowRemaining": [],
+   "youthLeagues": 3,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "First League (16)",
+    "Second League A/B (18)"
+   ]
+  },
+  "USA": {
+   "tiers": [
+    {
+     "level": 1,
+     "name": "Major League Soccer",
+     "clubs": 30
+    },
+    {
+     "level": 2,
+     "name": "USL Championship",
+     "clubs": 25
+    },
+    {
+     "level": 3,
+     "name": "USL League One",
+     "clubs": 17
+    },
+    {
+     "level": 3,
+     "name": "MLS Next Pro",
+     "clubs": 30
+    }
+   ],
+   "regionalBelowRemaining": [
+    "USL League Two / NPSL (amateur, regional divisions)"
+   ],
+   "youthLeagues": 3,
+   "youthLeaguesWithClubs": 0,
+   "seniorLevelsAdded": [
+    "USL League One (17)",
+    "MLS Next Pro (30)"
+   ]
+  }
+ },
+ "notAdded": {
+  "GER": "Oberliga (14 divisions) - no 2026-27 lists reachable",
+  "SWE": "Ettan - only 2025 list available",
+  "CZE": "ČFL/MSFL - no page",
+  "CRO": "Druga NL - no page",
+  "SRB": "Srpska liga - not fetched",
+  "KSA": "Second Division - no list",
+  "DEN": "3rd Division (level 4) - not attempted (task asked 2nd-3rd tiers)",
+  "ESP": "regional levels",
+  "ENG": "Step 5 and below",
+  "all": "lowest regional/district levels kept as structure"
+ },
+ "caveats": [
+  "Colors mostly null at the new levels (filled only where well known)",
+  "Capacities/stadiums null where sources do not publish them",
+  "FRA National 2 groups from a jumbled PDF extraction",
+  "GER Regionalliga venues from general knowledge",
+  "Youth structures largely from general knowledge of federation formats; only FRA U19/U17 national championships have club lists",
+  "es.wikipedia (and similar new domains) required an approval that went unanswered, so Spanish federation/Wikipedia pages were not used"
+ ],
+ "update2": {
+  "date": "2026-12-06",
+  "changes": {
+   "ESP": "youthLeagues: División de Honor Juvenil 2026-27 club lists (7 groups, 114 clubs; group 4 has 18) and official DHJ/Copa de Campeones/Liga Nacional Juvenil rules from RFEF documents. Liga Nacional Juvenil club lists not published by RFEF (17 groups, regional federations).",
+   "GER": "New tier level 5 'Oberliga (partial)': Bayernliga Nord (18), Bayernliga Süd (18), Oberliga Baden-Württemberg (18) = 54 clubs from diefalsche9.de; other 11 Oberliga divisions still structure only. youthLeagues: U19 DFB-Nachwuchsliga 2026-27 preliminary groups (9 groups, 64 clubs) and U17 (8x8=64) from dfb.de.",
+   "ENG": "youthLeagues: Premier League 2 2026-27 club list (31 clubs = 29 of 2025-26 + Bournemouth, Brentford) and updated format from premierleague.com. U18 Premier League lists not found.",
+   "ITA": "ITA_youth.json: club lists for Primavera 1 (20), Primavera 2 (2x16), Primavera 3 (2x12), new Primavera 4 entry (2x11), U17/U16/U15 Serie A e B (3 groups, 40 clubs), Juniores Nazionale U19 (10 groups, 148 teams); U18 Professionisti now single group of 20 (no list); U17 Serie C 58 teams in 4 groups (no list); U14 Pro 2025-26 format."
+  },
+  "stillMissing": [
+   "es.wikipedia had no 2026-27 youth pages (RFEF used instead)",
+   "de.wikipedia 2026-27 Oberliga/Regionalliga pages not available (only stale cached pages)",
+   "fussball.de not needed/used",
+   "U18 Premier League club lists",
+   "Italian Serie C U17/U16/U15 group lists and LND regional youth counts"
+  ]
+ }
+}

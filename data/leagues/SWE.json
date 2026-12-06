@@ -3,7 +3,9 @@
  "country": "Svezia",
  "season": "2026",
  "sources": [
-  "https://en.wikipedia.org/wiki/2026_Allsvenskan"
+  "https://en.wikipedia.org/wiki/2026_Allsvenskan",
+  "https://en.wikipedia.org/wiki/2026_Superettan",
+  "https://en.wikipedia.org/wiki/Ettan_Fotboll"
  ],
  "transferWindows": {
   "summer": null,
@@ -204,15 +206,189 @@
    "europe": "1st UCL 2nd qualifying round, 2nd-3rd UECL 2nd qualifying round, Svenska Cupen winner UEL 1st qualifying round",
    "foreignerRules": null,
    "bTeamsAllowed": false
-  }
- ],
- "regionalBelow": [
+  },
   {
    "level": 2,
    "name": "Superettan",
-   "groups": 1,
-   "teamsPerGroup": 16
-  },
+   "groups": [
+    {
+     "name": "Superettan",
+     "clubs": [
+      {
+       "name": "Falkenbergs FF",
+       "city": "Falkenberg",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Falcon Alkoholfri Arena",
+       "capacity": 5500,
+       "bTeam": false
+      },
+      {
+       "name": "GIF Sundsvall",
+       "city": "Sundsvall",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Idrottsparken",
+       "capacity": 8000,
+       "bTeam": false
+      },
+      {
+       "name": "Helsingborgs IF",
+       "city": "Helsingborg",
+       "colors": [
+        "red",
+        "blue"
+       ],
+       "stadium": "Olympia",
+       "capacity": 16000,
+       "bTeam": false
+      },
+      {
+       "name": "IFK Norrköping",
+       "city": "Norrköping",
+       "colors": [
+        "white",
+        "blue"
+       ],
+       "stadium": "Idrottsparken",
+       "capacity": 16000,
+       "bTeam": false
+      },
+      {
+       "name": "IFK Värnamo",
+       "city": "Värnamo",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Finnvedsvallen",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "IK Brage",
+       "city": "Borlänge",
+       "colors": [
+        "green",
+        "yellow"
+       ],
+       "stadium": "Borlänge Energi Arena",
+       "capacity": 6500,
+       "bTeam": false
+      },
+      {
+       "name": "IK Oddevold",
+       "city": "Uddevalla",
+       "colors": null,
+       "stadium": "Rimnersvallen",
+       "capacity": 4000,
+       "bTeam": false
+      },
+      {
+       "name": "Landskrona BoIS",
+       "city": "Landskrona",
+       "colors": [
+        "white",
+        "black"
+       ],
+       "stadium": "Landskrona IP",
+       "capacity": 10000,
+       "bTeam": false
+      },
+      {
+       "name": "Ljungskile SK",
+       "city": "Ljungskile",
+       "colors": null,
+       "stadium": "Skarsjövallen",
+       "capacity": 8000,
+       "bTeam": false
+      },
+      {
+       "name": "Nordic United",
+       "city": "Södertälje",
+       "colors": null,
+       "stadium": "Södertälje Fotbollsarena",
+       "capacity": 6400,
+       "bTeam": false
+      },
+      {
+       "name": "Norrby IF",
+       "city": "Borås",
+       "colors": null,
+       "stadium": "Borås Arena",
+       "capacity": 14500,
+       "bTeam": false
+      },
+      {
+       "name": "Sandvikens IF",
+       "city": "Sandviken",
+       "colors": null,
+       "stadium": "Jernvallen",
+       "capacity": 7000,
+       "bTeam": false
+      },
+      {
+       "name": "Varbergs BoIS",
+       "city": "Varberg",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Påskbergsvallen",
+       "capacity": 4575,
+       "bTeam": false
+      },
+      {
+       "name": "Örebro SK",
+       "city": "Örebro",
+       "colors": [
+        "black",
+        "white"
+       ],
+       "stadium": "Behrn Arena",
+       "capacity": 13072,
+       "bTeam": false
+      },
+      {
+       "name": "Östers IF",
+       "city": "Växjö",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Spiris Arena",
+       "capacity": 12000,
+       "bTeam": false
+      },
+      {
+       "name": "Östersunds FK",
+       "city": "Östersund",
+       "colors": [
+        "red",
+        "black"
+       ],
+       "stadium": "Jämtkraft Arena",
+       "capacity": 8466,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 16,
+   "rounds": 30,
+   "promotion": "Top 2 promoted to Allsvenskan; 3rd plays a two-leg play-off against Allsvenskan 14th",
+   "relegation": "Bottom 2 relegated to Ettan; 13th-14th play two-leg play-offs against the Ettan Norra/Södra runners-up",
+   "playoffs": "Promotion and relegation play-offs (two legs)",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  }
+ ],
+ "regionalBelow": [
   {
    "level": 3,
    "name": "Ettan (North/South)",
@@ -234,5 +410,48 @@
   }
  ],
  "youth": "U21 Allsvenskan / U19 Allsvenskan and P17 national leagues.",
- "notes": "Calendar-year season (April to November), long winter break Dec-March. Data for the 2026 season."
+ "notes": "Calendar-year season (April to November), long winter break Dec-March. Data for the 2026 season. Superettan (level 2, 2026 season) club list from Wikipedia. Ettan Norra/Södra (level 3) kept as structure only: no 2026 club list was available (the Wikipedia Ettan page still shows the 2025 line-up).",
+ "youthLeagues": [
+  {
+   "name": "U21 Allsvenskan / Utvecklingsserie",
+   "ageGroup": "U21",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Development series for Allsvenskan/Superettan clubs"
+  },
+  {
+   "name": "P19 Allsvenskan (Norra / Södra)",
+   "ageGroup": "U19",
+   "level": 1,
+   "groups": 2,
+   "teamsPerGroup": null,
+   "format": "National U19 league in two regional groups, then final phase"
+  },
+  {
+   "name": "P17 Allsvenskan (regional groups)",
+   "ageGroup": "U17",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "National U17 league in regional groups, then play-off"
+  },
+  {
+   "name": "P16 / P15 regional elite series and SM",
+   "ageGroup": "U16",
+   "level": 2,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Regional series and Swedish youth championships (Ungdoms-SM)"
+  },
+  {
+   "name": "District (förbund) youth series",
+   "ageGroup": "U19-U8",
+   "level": 3,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "24 district FAs"
+  }
+ ],
+ "youthNotes": "Swedish match formats (spelformer): 3v3 (age 6-7), 5v5 (8-9), 7v7 (10-12), 9v9 (13-14), 11v11 (15+). Teams named by birth year or age (P = pojkar/boys, e.g. P15). Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
 }

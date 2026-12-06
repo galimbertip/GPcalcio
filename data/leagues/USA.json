@@ -4,7 +4,9 @@
  "season": "2026",
  "sources": [
   "https://en.wikipedia.org/wiki/2026_Major_League_Soccer_season",
-  "https://en.wikipedia.org/wiki/2026_USL_Championship_season"
+  "https://en.wikipedia.org/wiki/2026_USL_Championship_season",
+  "https://en.wikipedia.org/wiki/2026_USL_League_One_season",
+  "https://en.wikipedia.org/wiki/2026_MLS_Next_Pro_season"
  ],
  "transferWindows": {
   "summer": null,
@@ -658,15 +660,441 @@
    "europe": null,
    "foreignerRules": "No specific international limit stated (US visa rules apply)",
    "bTeamsAllowed": false
+  },
+  {
+   "level": 3,
+   "name": "USL League One",
+   "groups": [
+    {
+     "name": "USL League One",
+     "clubs": [
+      {
+       "name": "Athletic Club Boise",
+       "city": "Garden City, Idaho",
+       "colors": null,
+       "stadium": "Stadium at Expo Idaho",
+       "capacity": 6225,
+       "bTeam": false
+      },
+      {
+       "name": "AV Alta FC",
+       "city": "Lancaster, California",
+       "colors": null,
+       "stadium": "Lancaster Municipal Stadium",
+       "capacity": 5300,
+       "bTeam": false
+      },
+      {
+       "name": "Charlotte Independence",
+       "city": "Charlotte, North Carolina",
+       "colors": null,
+       "stadium": "American Legion Memorial Stadium",
+       "capacity": 10500,
+       "bTeam": false
+      },
+      {
+       "name": "Chattanooga Red Wolves SC",
+       "city": "East Ridge, Tennessee",
+       "colors": null,
+       "stadium": "CHI Memorial Stadium",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "Corpus Christi FC",
+       "city": "Corpus Christi, Texas",
+       "colors": null,
+       "stadium": "Corpus Christi Sports Complex",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Fort Wayne FC",
+       "city": "Fort Wayne, Indiana",
+       "colors": null,
+       "stadium": "Ruoff Mortgage Stadium",
+       "capacity": 9200,
+       "bTeam": false
+      },
+      {
+       "name": "Forward Madison FC",
+       "city": "Madison, Wisconsin",
+       "colors": null,
+       "stadium": "Breese Stevens Field",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "Greenville Triumph SC",
+       "city": "Greenville, South Carolina",
+       "colors": null,
+       "stadium": "GE Vernova Park",
+       "capacity": 6300,
+       "bTeam": false
+      },
+      {
+       "name": "FC Naples",
+       "city": "Naples, Florida",
+       "colors": null,
+       "stadium": "Paradise Coast Sports Complex Stadium",
+       "capacity": 5000,
+       "bTeam": false
+      },
+      {
+       "name": "New York Cosmos",
+       "city": "Paterson, New Jersey",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Hinchliffe Stadium",
+       "capacity": 7500,
+       "bTeam": false
+      },
+      {
+       "name": "One Knoxville SC",
+       "city": "Knoxville, Tennessee",
+       "colors": null,
+       "stadium": "Covenant Health Park",
+       "capacity": 6500,
+       "bTeam": false
+      },
+      {
+       "name": "Portland Hearts of Pine",
+       "city": "Portland, Maine",
+       "colors": null,
+       "stadium": "Fitzpatrick Stadium",
+       "capacity": 5500,
+       "bTeam": false
+      },
+      {
+       "name": "Richmond Kickers",
+       "city": "Richmond, Virginia",
+       "colors": null,
+       "stadium": "City Stadium",
+       "capacity": 6000,
+       "bTeam": false
+      },
+      {
+       "name": "Sarasota Paradise",
+       "city": "Lakewood Ranch, Florida",
+       "colors": null,
+       "stadium": "Premier Sports Campus",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Spokane Velocity FC",
+       "city": "Spokane, Washington",
+       "colors": null,
+       "stadium": "ONE Spokane Stadium",
+       "capacity": 5100,
+       "bTeam": false
+      },
+      {
+       "name": "Union Omaha",
+       "city": "Omaha, Nebraska",
+       "colors": null,
+       "stadium": "Morrison Stadium",
+       "capacity": 6000,
+       "bTeam": false
+      },
+      {
+       "name": "Westchester SC",
+       "city": "Mount Vernon, New York",
+       "colors": null,
+       "stadium": "The Stadium at Memorial Field",
+       "capacity": 3900,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 17,
+   "rounds": 30,
+   "promotion": "No promotion/relegation (closed league)",
+   "relegation": "No relegation",
+   "playoffs": "Top 8 qualify for the single-elimination playoffs",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
+  },
+  {
+   "level": 3,
+   "name": "MLS Next Pro",
+   "groups": [
+    {
+     "name": "MLS Next Pro Eastern Conference – Southeast",
+     "clubs": [
+      {
+       "name": "Crown Legacy FC",
+       "city": "Matthews, North Carolina",
+       "colors": null,
+       "stadium": "Sportsplex at Matthews",
+       "capacity": 5000,
+       "bTeam": true
+      },
+      {
+       "name": "Chattanooga FC",
+       "city": "Chattanooga, Tennessee",
+       "colors": null,
+       "stadium": "Finley Stadium",
+       "capacity": 20412,
+       "bTeam": false
+      },
+      {
+       "name": "Atlanta United 2",
+       "city": "Kennesaw, Georgia",
+       "colors": null,
+       "stadium": "Fifth Third Stadium",
+       "capacity": 10200,
+       "bTeam": true
+      },
+      {
+       "name": "Huntsville City FC",
+       "city": "Huntsville, Alabama",
+       "colors": null,
+       "stadium": "Joe W. Davis Stadium",
+       "capacity": 6000,
+       "bTeam": true
+      },
+      {
+       "name": "Orlando City B",
+       "city": "Kissimmee, Florida",
+       "colors": null,
+       "stadium": "Osceola County Stadium",
+       "capacity": 5300,
+       "bTeam": true
+      },
+      {
+       "name": "Chicago Fire FC II",
+       "city": "Bridgeview, Illinois",
+       "colors": null,
+       "stadium": "SeatGeek Stadium",
+       "capacity": 20000,
+       "bTeam": true
+      },
+      {
+       "name": "Carolina Core FC",
+       "city": "High Point, North Carolina",
+       "colors": null,
+       "stadium": "Truist Point",
+       "capacity": 4500,
+       "bTeam": false
+      },
+      {
+       "name": "Inter Miami CF II",
+       "city": "Fort Lauderdale, Florida",
+       "colors": null,
+       "stadium": "Chase Stadium",
+       "capacity": 21000,
+       "bTeam": true
+      }
+     ]
+    },
+    {
+     "name": "MLS Next Pro Eastern Conference – Northeast",
+     "clubs": [
+      {
+       "name": "Columbus Crew 2",
+       "city": "Columbus, Ohio",
+       "colors": null,
+       "stadium": "Historic Crew Stadium",
+       "capacity": 19968,
+       "bTeam": true
+      },
+      {
+       "name": "New England Revolution II",
+       "city": "Foxborough, Massachusetts",
+       "colors": null,
+       "stadium": "Beirne Stadium",
+       "capacity": 4400,
+       "bTeam": true
+      },
+      {
+       "name": "New York City FC II",
+       "city": "New York, New York",
+       "colors": null,
+       "stadium": "Belson Stadium",
+       "capacity": 2168,
+       "bTeam": true
+      },
+      {
+       "name": "CT United FC",
+       "city": "Connecticut",
+       "colors": null,
+       "stadium": "Morrone Stadium",
+       "capacity": 5300,
+       "bTeam": false
+      },
+      {
+       "name": "New York Red Bulls II",
+       "city": "Montclair, New Jersey",
+       "colors": null,
+       "stadium": "MSU Soccer Park at Pittser Field",
+       "capacity": 5000,
+       "bTeam": true
+      },
+      {
+       "name": "Philadelphia Union II",
+       "city": "Chester, Pennsylvania",
+       "colors": null,
+       "stadium": "Subaru Park",
+       "capacity": 18500,
+       "bTeam": true
+      },
+      {
+       "name": "Toronto FC II",
+       "city": "Toronto, Ontario",
+       "colors": null,
+       "stadium": "York Lions Stadium",
+       "capacity": 4000,
+       "bTeam": true
+      },
+      {
+       "name": "FC Cincinnati 2",
+       "city": "Highland Heights, Kentucky",
+       "colors": null,
+       "stadium": "NKU Soccer Stadium",
+       "capacity": 1000,
+       "bTeam": true
+      }
+     ]
+    },
+    {
+     "name": "MLS Next Pro Western Conference – Frontier",
+     "clubs": [
+      {
+       "name": "Austin FC II",
+       "city": "Austin, Texas",
+       "colors": null,
+       "stadium": "Parmer Field",
+       "capacity": 1000,
+       "bTeam": true
+      },
+      {
+       "name": "Houston Dynamo 2",
+       "city": "Houston, Texas",
+       "colors": null,
+       "stadium": "SaberCats Stadium",
+       "capacity": 3200,
+       "bTeam": true
+      },
+      {
+       "name": "Minnesota United FC 2",
+       "city": "Blaine, Minnesota",
+       "colors": null,
+       "stadium": "National Sports Center",
+       "capacity": 5500,
+       "bTeam": true
+      },
+      {
+       "name": "St. Louis City 2",
+       "city": "St. Louis, Missouri",
+       "colors": null,
+       "stadium": "Energizer Park",
+       "capacity": 22423,
+       "bTeam": true
+      },
+      {
+       "name": "North Texas SC",
+       "city": "Mansfield, Texas",
+       "colors": null,
+       "stadium": "Texas Health Mansfield Stadium",
+       "capacity": 7000,
+       "bTeam": true
+      },
+      {
+       "name": "Sporting Kansas City II",
+       "city": "Kansas City, Kansas",
+       "colors": null,
+       "stadium": "Swope Soccer Village",
+       "capacity": 3500,
+       "bTeam": true
+      },
+      {
+       "name": "Colorado Rapids 2",
+       "city": "Denver, Colorado",
+       "colors": null,
+       "stadium": "Denver Soccer Stadium",
+       "capacity": 2000,
+       "bTeam": true
+      }
+     ]
+    },
+    {
+     "name": "MLS Next Pro Western Conference – Pacific",
+     "clubs": [
+      {
+       "name": "Portland Timbers 2",
+       "city": "Portland, Oregon",
+       "colors": null,
+       "stadium": "Providence Park",
+       "capacity": 25218,
+       "bTeam": true
+      },
+      {
+       "name": "Ventura County FC",
+       "city": "Oxnard, California",
+       "colors": null,
+       "stadium": "William Rolland Stadium",
+       "capacity": 3000,
+       "bTeam": true
+      },
+      {
+       "name": "Los Angeles FC 2",
+       "city": "Fullerton, California",
+       "colors": null,
+       "stadium": "Titan Stadium",
+       "capacity": 10000,
+       "bTeam": true
+      },
+      {
+       "name": "San Jose Earthquakes II",
+       "city": "Moraga, California",
+       "colors": null,
+       "stadium": "Saint Mary's Stadium",
+       "capacity": 5500,
+       "bTeam": true
+      },
+      {
+       "name": "Tacoma Defiance",
+       "city": "Tukwila, Washington",
+       "colors": null,
+       "stadium": "Starfire Sports Complex",
+       "capacity": 4500,
+       "bTeam": true
+      },
+      {
+       "name": "Real Monarchs",
+       "city": "Herriman, Utah",
+       "colors": null,
+       "stadium": "Zions Bank Stadium",
+       "capacity": 5000,
+       "bTeam": true
+      },
+      {
+       "name": "Whitecaps FC 2",
+       "city": "Burnaby, British Columbia",
+       "colors": null,
+       "stadium": "Swangard Stadium",
+       "capacity": 5288,
+       "bTeam": true
+      }
+     ]
+    }
+   ],
+   "teams": 30,
+   "rounds": 28,
+   "promotion": "No promotion/relegation (developmental league; mostly MLS reserve teams plus independent clubs)",
+   "relegation": "No relegation",
+   "playoffs": "Top 9 per conference qualify; 8 v 9 play-in, then single elimination to the MLS Next Pro Cup",
+   "europe": null,
+   "foreignerRules": "Roster mainly MLS academy/second-team players; no international slot limits beyond league rules",
+   "bTeamsAllowed": true
   }
  ],
  "regionalBelow": [
-  {
-   "level": 3,
-   "name": "USL League One / MLS Next Pro (reserve-style league of MLS clubs)",
-   "groups": 2,
-   "teamsPerGroup": 15
-  },
   {
    "level": 4,
    "name": "USL League Two / NPSL (amateur, regional divisions)",
@@ -697,5 +1125,32 @@
   }
  ],
  "youth": "MLS NEXT (academy U13-U19) and MLS NEXT Pro (reserve/second teams, tier 3 pro league); Homegrown Player rule lets clubs sign academy players outside the draft.",
- "notes": "No promotion/relegation between MLS and USL. Canadian MLS clubs (Toronto, Montréal, Vancouver) play in MLS. MLS salary cap with allocation money (GAM/TAM); MLS SuperDraft. 2026 season Feb 21 - Nov 7 with a World Cup break; a shortened 14-match season is planned in early 2027 before MLS moves to a summer-spring (European) calendar from 2027/28. USL Championship conferences inferred from standings; city names added from general knowledge. Transfer windows not verified (MLS primary window Feb-Apr, secondary July-Aug)."
+ "notes": "No promotion/relegation between MLS and USL. Canadian MLS clubs (Toronto, Montréal, Vancouver) play in MLS. MLS salary cap with allocation money (GAM/TAM); MLS SuperDraft. 2026 season Feb 21 - Nov 7 with a World Cup break; a shortened 14-match season is planned in early 2027 before MLS moves to a summer-spring (European) calendar from 2027/28. USL Championship conferences inferred from standings; city names added from general knowledge. Transfer windows not verified (MLS primary window Feb-Apr, secondary July-Aug). USL League One (17 clubs) and MLS Next Pro (30 teams, 4 divisions) for 2026 from Wikipedia; both are listed at level 3 in parallel. MLS Next Pro cities from general knowledge.",
+ "youthLeagues": [
+  {
+   "name": "MLS NEXT (Homegrown and Academy divisions)",
+   "ageGroup": "U19-U13",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Academy league of MLS and elite clubs for U13, U14, U15, U16, U17 and U19, regional conferences then MLS NEXT Cup/Fest; MLS NEXT Pro (senior U23 developmental) above"
+  },
+  {
+   "name": "ECNL Boys / USL Academy / US Youth Soccer National League",
+   "ageGroup": "U19-U13",
+   "level": 2,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Parallel national elite youth platforms with regional conferences and national finals"
+  },
+  {
+   "name": "State association youth leagues",
+   "ageGroup": "U19-U8",
+   "level": 3,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "US Youth Soccer / US Club Soccer state leagues"
+  }
+ ],
+ "youthNotes": "US youth uses birth-year registration (U6-U19). US Soccer Player Development Initiatives: U6-U8 4v4, U9-U10 7v7, U11-U12 9v9, U13 and above 11v11. MLS reserve teams play in MLS Next Pro. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
 }

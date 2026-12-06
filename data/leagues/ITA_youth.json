@@ -1,0 +1,278 @@
+{
+ "code": "ITA",
+ "country": "Italia",
+ "season": "2026/27",
+ "type": "youth",
+ "sources": [
+  "https://en.wikipedia.org/wiki/Campionato_Primavera_1",
+  "https://en.wikipedia.org/wiki/Campionato_Primavera_2",
+  "https://en.wikipedia.org/wiki/Campionato_Primavera_3",
+  "https://www.futbol24.com/national/Italy/Campionato-Primavera/2026-2027/Primavera-1",
+  "https://files.figc.it/version/c:ZmI5ZTdhOTYtMmYxOS00:YTFkNzg5MDItMWQ5Zi00/26%20-%20Deroga%20Art.%2051%20NOIF%20-%20Classifica%20finale%2C%20play%20off%20e%20play%20out%20Campionato%20Primavera%202%20ss%202026-2027.pdf",
+  "https://files.figc.it/version/c:MzJhZDMxNDAtNmFkZS00:YWZhMDc0ODYtNjZiOC00/c.u.001%20-%20iscrizioni%20campionati.pdf",
+  "https://files.figc.it/version/c:YWNkYWM2MjMtM2Y0YS00:YTU0M2EwZDEtYTg0NS00/c.u.078%20-%20Disposizioni%20partecipazione%20Under%2018%20Professionisti%202026-27.pdf",
+  "https://files.figc.it/version/c:OWRlZjIxNjEtMDk2Yi00:YTY2ZmJkYjctYTk4My00/c.u.018%20All.%201%20-%20Under%2017%20Serie%20C%20regolamento%202026-27.pdf",
+  "https://www.figc.it/media/279352/cu_n_20_sgs_u14_pro_gruppi.pdf",
+  "https://www.zonacalciofaidate.it/primavera-2/la-lega-nazionale-professionisti-di-serie-b-ha-ufficializzato-la-composizione-dei-gironi-del-campionato-primavera-2/",
+  "https://www.zonacalciofaidate.it/news-dai-campi-e-sedi-settori-giovanili/campionati-giovanili-serie-a-e-b-2026-27-ufficiali-i-gironi-under-15-16-17-e-18-le-novita-e-le-date-dinizio/",
+  "https://www.zonacalciofaidate.it/primavera-3/campionato-primavera-3-e-campionato-primavera-4-girone-a-i-gironi/",
+  "https://www.zonacalciofaidate.it/serie-d/juniores-nazionali-under-19regolamento-e-composizione-dei-gironi/"
+ ],
+ "youthLeagues": [
+  {
+   "name": "Campionato Primavera 1",
+   "ageGroup": "U20",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": 20,
+   "format": "National U20 league of 20 clubs (mostly Serie A academies), double round-robin (38 rounds). Top 6 to play-offs: 3rd-6th single-leg quarter-finals, winners meet 1st and 2nd in semi-finals, single-leg final at a neutral venue. Bottom clubs relegated to Primavera 2 (2 directly, plus a play-out between the next two in recent seasons). Champion qualifies for the UEFA Youth League domestic path. Under-20 age limit since 2024-25 (born on/after 1 Jan 2007 for 2026-27) with a few over-age players allowed.",
+   "clubs": [
+    "AS Roma",
+    "Inter",
+    "Parma",
+    "Bologna",
+    "Lazio",
+    "Lecce",
+    "Fiorentina",
+    "Empoli",
+    "Genoa",
+    "AC Milan",
+    "Como",
+    "Torino",
+    "Cagliari",
+    "Hellas Verona",
+    "Juventus",
+    "Atalanta",
+    "Sassuolo",
+    "Cesena",
+    "Monza",
+    "AlbinoLeffe"
+   ]
+  },
+  {
+   "name": "Campionato Primavera 2",
+   "ageGroup": "U20",
+   "level": 2,
+   "groups": 2,
+   "teamsPerGroup": 16,
+   "format": "2026-27 (Lega B): 32 clubs in Girone A and Girone B of 16, double round-robin. Each group winner promoted to Primavera 1; 2nd-5th of both groups (8 teams) play single-match quarter-finals, semi-finals and final for the third promotion. Relegation: 15th v 16th of each group play a two-leg play-out (two of the four relegated to Primavera 3); a 16th-placed club 9+ points behind 15th is relegated directly.",
+   "clubs": [
+    "Girone A: Cittadella, Cremonese, Vicenza, Lecco, Mantova, Modena, Padova, Pro Vercelli, Reggiana, Renate, Sampdoria, Südtirol, Udinese, Union Brescia, Venezia, Virtus Entella",
+    "Girone B: Ascoli, Avellino, Bari, Benevento, Catanzaro, Cosenza, Frosinone, Latina, Monopoli, Napoli, Palermo, Perugia, Pescara, Pisa, Salernitana, Spezia"
+   ]
+  },
+  {
+   "name": "Campionato Primavera 3",
+   "ageGroup": "U20",
+   "level": 3,
+   "groups": 2,
+   "teamsPerGroup": 12,
+   "format": "2026-27 (Lega Pro): 24 Serie C clubs in two groups of 12 (A North, B Centre-South), 19 Sept 2026-10 Apr 2027, then final phase; winner(s) promoted to Primavera 2. Below it, Campionato Primavera 4 (2 groups of 11, 22 clubs) feeds Primavera 3.",
+   "clubs": [
+    "Girone A: Alcione Milano, Arzignano Valchiampo, Carpi, Carrarese, Dolomiti Bellunesi, Giana Erminio, Lumezzane, Novara, Pergolettese, Torres, Trento, Vis Pesaro",
+    "Girone B: Arezzo, Audace Cerignola, Catania, Cavese, Crotone, Foggia, Giugliano, Gubbio, Guidonia Montecelio, Juve Stabia, Potenza, Sorrento"
+   ]
+  },
+  {
+   "name": "Campionato Primavera 4",
+   "ageGroup": "U20",
+   "level": 4,
+   "groups": 2,
+   "teamsPerGroup": 11,
+   "format": "2026-27 (Lega Pro): 22 clubs in two groups of 11; promotion to Primavera 3.",
+   "clubs": [
+    "Girone A: Desenzano, Folgore Caratese, Forlì, Livorno, Ospitaletto Franciacorta, Pianese, Ravenna, Sambenedettese, San Marino Academy, Treviso, Vado",
+    "Girone B: Altamura, Barletta, Campobasso, Casarano, Casertana, Grosseto, Ostiamare, AZ Picerno, Pineto, Savoia, Scafatese"
+   ]
+  },
+  {
+   "name": "Campionato Nazionale Under 18 Professionisti",
+   "ageGroup": "U18",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": 20,
+   "format": "2026-27 novelty: single group of 20 (girone unico), from 30 Aug 2026. Compulsory for Primavera 1 clubs, optional for other Serie A/B clubs (Juventus and Como join in 2026-27); title decided by final phase. Club list not published in the sources reached."
+  },
+  {
+   "name": "Campionato Under 17 Serie A e B",
+   "ageGroup": "U17",
+   "level": 1,
+   "groups": 3,
+   "teamsPerGroup": 13,
+   "format": "2026-27: 40 Serie A and B clubs in 3 groups (A 13, B 13, C 14; same groups for U17, U16 and U15), double round-robin from 6 Sept 2026, then knockout final phase to the national title.",
+   "clubs": [
+    "Girone A: Bologna, Carrarese, Cesena, Cremonese, Genoa, Juventus, Modena, Parma, Pisa, Sampdoria, Sassuolo, Torino, Virtus Entella",
+    "Girone B: Atalanta, Cagliari, Como, Hellas Verona, Inter, Mantova, Milan, Monza, Padova, Südtirol, Udinese, Venezia, Vicenza",
+    "Girone C: Arezzo, Ascoli, Avellino, Benevento, Catanzaro, Empoli, Fiorentina, Frosinone, Juve Stabia, Lazio, Lecce, Napoli, Palermo, Roma"
+   ]
+  },
+  {
+   "name": "Campionato Under 16 Serie A e B",
+   "ageGroup": "U16",
+   "level": 1,
+   "groups": 3,
+   "teamsPerGroup": 13,
+   "format": "2026-27: 40 Serie A and B clubs in 3 groups (A 13, B 13, C 14; same groups for U17, U16 and U15), double round-robin from 13 Sept 2026, then knockout final phase to the national title.",
+   "clubs": [
+    "Girone A: Bologna, Carrarese, Cesena, Cremonese, Genoa, Juventus, Modena, Parma, Pisa, Sampdoria, Sassuolo, Torino, Virtus Entella",
+    "Girone B: Atalanta, Cagliari, Como, Hellas Verona, Inter, Mantova, Milan, Monza, Padova, Südtirol, Udinese, Venezia, Vicenza",
+    "Girone C: Arezzo, Ascoli, Avellino, Benevento, Catanzaro, Empoli, Fiorentina, Frosinone, Juve Stabia, Lazio, Lecce, Napoli, Palermo, Roma"
+   ]
+  },
+  {
+   "name": "Campionato Under 15 Serie A e B",
+   "ageGroup": "U15",
+   "level": 1,
+   "groups": 3,
+   "teamsPerGroup": 13,
+   "format": "2026-27: 40 Serie A and B clubs in 3 groups (A 13, B 13, C 14; same groups for U17, U16 and U15), double round-robin from 13 Sept 2026, then knockout final phase to the national title.",
+   "clubs": [
+    "Girone A: Bologna, Carrarese, Cesena, Cremonese, Genoa, Juventus, Modena, Parma, Pisa, Sampdoria, Sassuolo, Torino, Virtus Entella",
+    "Girone B: Atalanta, Cagliari, Como, Hellas Verona, Inter, Mantova, Milan, Monza, Padova, Südtirol, Udinese, Venezia, Vicenza",
+    "Girone C: Arezzo, Ascoli, Avellino, Benevento, Catanzaro, Empoli, Fiorentina, Frosinone, Juve Stabia, Lazio, Lecce, Napoli, Palermo, Roma"
+   ]
+  },
+  {
+   "name": "Campionato Under 14 Serie A e B (Under 14 Pro)",
+   "ageGroup": "U14",
+   "level": 1,
+   "groups": 8,
+   "teamsPerGroup": null,
+   "format": "Under 14 Pro: 2025-26 format (latest published): first phase in 8 groups of 8-11 (Serie A, B and C clubs together), top 2 of groups 1-6 and winners of groups 7-8 + 2 best 3rd = 16 teams to an interregional phase (4 groups of 4), group winners to the national final phase."
+  },
+  {
+   "name": "Campionato Under 17 Serie C",
+   "ageGroup": "U17",
+   "level": 2,
+   "groups": 4,
+   "teamsPerGroup": 15,
+   "format": "2026-27: 58 teams (57 Lega Pro clubs + San Marino Academy) in 4 groups (A 13, B-D 15), double round-robin; top 4 of each group to two-leg round of 16 and quarter-finals, then Final Four (single matches, neutral venue). Club lists per group not published in the sources reached."
+  },
+  {
+   "name": "Campionato Nazionale Sperimentale Under 16 Serie C",
+   "ageGroup": "U16",
+   "level": 2,
+   "groups": 3,
+   "teamsPerGroup": null,
+   "format": "Experimental U16 championship for Lega Pro clubs (2026-27), structure similar to Under 17 Serie C."
+  },
+  {
+   "name": "Campionato Under 15 Serie C",
+   "ageGroup": "U15",
+   "level": 2,
+   "groups": 3,
+   "teamsPerGroup": null,
+   "format": "Same structure as Under 17 Serie C."
+  },
+  {
+   "name": "Campionato Under 14 Serie C",
+   "ageGroup": "U14",
+   "level": 2,
+   "groups": 3,
+   "teamsPerGroup": null,
+   "format": "Lega Pro U14 groups with a final phase."
+  },
+  {
+   "name": "Campionato Nazionale Juniores Under 19 (LND, Serie D clubs)",
+   "ageGroup": "U19",
+   "level": 3,
+   "groups": 10,
+   "teamsPerGroup": 15,
+   "format": "2026-27: 148 teams (143 Serie D clubs + 5 Lega Pro clubs playing outside the classification: Pescara, Grosseto, Latina, Novara, Savoia) in 10 groups (A-L, no J; 13-16 teams), from 12 Sept 2026; group winners and best placed to the national final phase (Scudetto Juniores).",
+   "clubs": [
+    "Girone A: Celle Varazze, Fezzanese, Imperia, Ligorna, Millesimo, Sanremese, Sestri Levante, Alessandria, Asti, Bra, Chisola, Derthona, Lascaris, Saluzzo, Valenzana",
+    "Girone B: Arconatese, Aurora Pro Patria, Casatese, Castellanzese, Club Milano, Leon, Pro Sesto, Solbiatese, Varese, Varesina, Biellese, Borgosesia, Gozzano, Novara",
+    "Girone C: Brusaporto, Palazzolo, Pavonese, Real Calepina, Rovato, Scanzorosciate, Tritium, Villa Valle, Virtus Ciserano Bergamo, Obermais, Virtus Bolzano, Caldiero Terme, ChievoVerona, Virtus Verona",
+    "Girone D: Brian Lignano, Cjarlins Muzane, LME, Triestina, Bassano, Calvi Noale, Campodarsego, Conegliano, Este, Legnago Salus, Luparense, Mestre, Sandonà, Schio, Clodiense Chioggia, La Rocca Altavilla",
+    "Girone E: Aquila Montevarchi, Città di Pontedera, Follonica Gavorrano, Ghiviborgo, Grassina, Grosseto, Lucchese, Pistoiese, Prato, Rondinella Marzocco, San Donato Tavarnelle, Scandicci, Seravezza, Siena, Tau Altopascio, Terranuova Traiana",
+    "Girone F: Cittadella Modena, Correggese, Fiorenzuola, Lentigione, Mezzolara, Nibbiano e Valtidone, Piacenza, Progresso, Sasso Marconi, Tropical Coriano, Crema, Oltrepò, Pavia, Sant'Angelo",
+    "Girone G: Ancona, Ascoli, Forsempronese, Montecchio Gallo, Maceratese, Recanatese, Vigor Senigallia, Città di Lanciano, Delfino Pescara, Giulianova, L'Aquila, Notaresco, Santegidiese, Teramo, Termoli",
+    "Girone H: Albalonga, Anzio, Aranova, Lodigiani, Certosa Campagnano, Città di Anagni, Flaminia Civitacastellana, Latina, Trastevere, Unipomezia, Angelana, Foligno, Nuova Ternana, Pietralunghese, Trestina",
+    "Girone I: Afragolese, Ebolitana, Flegrea Puteolana, Gelbison, Gladiator, Ischia Isola Verde, Nocerina, Paganese, Palmese, Puteoli Real Normanna, Real Forio, Sarnese, Savoia, Francavilla, Melfi, Venafro",
+    "Girone L: Digiesse Praiatortora, Reggina, Sambiase, Vibonese, Vigor Lamezia, Bisceglie, Brindisi, Fidelis Andria, Gravina, Manfredonia, Martina, Nardò, Virtus Francavilla"
+   ]
+  },
+  {
+   "name": "Juniores Under 19 Regionale (Élite / Regionale)",
+   "ageGroup": "U19",
+   "level": 4,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Run by the 20 LND Regional Committees (Comitati Regionali): one or two divisions (Élite and Regionali) with several groups per region; regional champions to the regional/national final stages (Trofeo Juniores)."
+  },
+  {
+   "name": "Juniores Under 19 Provinciale",
+   "ageGroup": "U19",
+   "level": 5,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Provincial/district (Delegazioni) groups; promotion to regional level."
+  },
+  {
+   "name": "Allievi Under 17 Regionali (Élite / Regionali)",
+   "ageGroup": "U17",
+   "level": 3,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "LND regional committees' U17 leagues for amateur clubs, in Élite and regional groups; regional champions to the national final phase (Campionato Allievi Dilettanti)."
+  },
+  {
+   "name": "Allievi Under 16 Regionali",
+   "ageGroup": "U16",
+   "level": 3,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Regional U16 leagues (second year Allievi) in groups per committee."
+  },
+  {
+   "name": "Allievi Provinciali (Under 17 / Under 16)",
+   "ageGroup": "U17",
+   "level": 4,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Provincial (Delegazione) groups; promotion to regional level."
+  },
+  {
+   "name": "Giovanissimi Under 15 Regionali (Élite / Regionali)",
+   "ageGroup": "U15",
+   "level": 3,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Regional U15 leagues of amateur clubs in groups; regional champions to the national final phase."
+  },
+  {
+   "name": "Giovanissimi Under 14 Regionali",
+   "ageGroup": "U14",
+   "level": 3,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Regional U14 leagues (first-year Giovanissimi) in groups."
+  },
+  {
+   "name": "Giovanissimi Provinciali (Under 15 / Under 14)",
+   "ageGroup": "U15",
+   "level": 4,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Provincial groups; promotion to regional level."
+  },
+  {
+   "name": "Coppa Italia Primavera",
+   "ageGroup": "U20",
+   "level": null,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Knockout cup for Primavera 1 and Primavera 2 clubs; Supercoppa Primavera between champion and cup winner"
+  },
+  {
+   "name": "Torneo di Viareggio (Viareggio Cup)",
+   "ageGroup": "U19",
+   "level": null,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Invitational international U19 tournament (groups then knockout), traditionally in March"
+  }
+ ],
+ "youthNotes": "Settore Giovanile e Scolastico (SGS) categories, already used in the game: Piccoli Amici (5-6), Primi Calci (7-8), Pulcini (9-10), Esordienti (11-12), Giovanissimi Under 14/15 (13-14), Allievi Under 16/17 (15-16), Juniores Under 18/19 (17-18). Professional clubs' youth sides use the Under-N names (Under 14 to Under 18) and Primavera (Under 20). Levels: 1 = Serie A/B academies' national championships, 2 = Serie C (Lega Pro) championships, 3+ = LND (dilettanti) Juniores/Allievi/Giovanissimi, organised nationally (Juniores Nazionale for Serie D) or by the 20 Comitati Regionali and their provincial Delegazioni.",
+ "notes": "Updated with 2026-27 official FIGC communications and Lega/press reports of the official groups: Primavera 1 (20 clubs, list from futbol24 standings), Primavera 2 (2x16), Primavera 3 (2x12) and Primavera 4 (2x11), U18 Professionisti (single group of 20, no list), U17/U16/U15 Serie A e B (40 clubs, 3 groups), U17 Serie C (58 teams, 4 groups, no list), Juniores Nazionale (148 teams, 10 groups). Under 14 Pro uses the 2025-26 format (2026-27 groups not found). LND regional/provincial Juniores, Allievi and Giovanissimi: counts vary by Comitato Regionale and are left null."
+}

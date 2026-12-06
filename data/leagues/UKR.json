@@ -3,7 +3,9 @@
  "country": "Ucraina",
  "season": "2026/27",
  "sources": [
-  "https://en.wikipedia.org/wiki/2026–27_Ukrainian_Premier_League"
+  "https://en.wikipedia.org/wiki/2026–27_Ukrainian_Premier_League",
+  "https://en.wikipedia.org/wiki/2026–27_Ukrainian_First_League",
+  "https://en.wikipedia.org/wiki/2026–27_Ukrainian_Second_League"
  ],
  "transferWindows": {
   "summer": null,
@@ -189,22 +191,330 @@
    "europe": "1st UCL 2nd qualifying round, 2nd-3rd UECL 2nd qualifying round, Ukrainian Cup winner UEL qualifying",
    "foreignerRules": null,
    "bTeamsAllowed": false
-  }
- ],
- "regionalBelow": [
+  },
   {
    "level": 2,
-   "name": "Ukrainian First League",
-   "groups": 1,
-   "teamsPerGroup": 16
+   "name": "Ukrainian First League (Persha Liha)",
+   "groups": [
+    {
+     "name": "Persha Liha (First League)",
+     "clubs": [
+      {
+       "name": "Feniks-Mariupol",
+       "city": "Lviv",
+       "colors": null,
+       "stadium": "Skif",
+       "capacity": 3742,
+       "bTeam": false
+      },
+      {
+       "name": "Inhulets Petrove",
+       "city": "Petrove",
+       "colors": null,
+       "stadium": "Inhulets Arena",
+       "capacity": 4600,
+       "bTeam": false
+      },
+      {
+       "name": "Kolos-2 Kovalivka",
+       "city": "Obukhiv",
+       "colors": null,
+       "stadium": "imeni Melnyka",
+       "capacity": 2064,
+       "bTeam": true
+      },
+      {
+       "name": "Kulykiv-Bilka",
+       "city": "Kulykiv",
+       "colors": null,
+       "stadium": "Arena Kulykiv",
+       "capacity": 630,
+       "bTeam": false
+      },
+      {
+       "name": "Lokomotyv Kyiv",
+       "city": "Kyiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Metalist Kharkiv",
+       "city": "Uzhhorod",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": "Avanhard",
+       "capacity": 10383,
+       "bTeam": false
+      },
+      {
+       "name": "Nyva Ternopil",
+       "city": "Ternopil",
+       "colors": null,
+       "stadium": "Miskyi imeni Shukhevycha",
+       "capacity": 15150,
+       "bTeam": false
+      },
+      {
+       "name": "Oleksandriya",
+       "city": "Oleksandriya",
+       "colors": [
+        "yellow",
+        "black"
+       ],
+       "stadium": "Nika",
+       "capacity": 7000,
+       "bTeam": false
+      },
+      {
+       "name": "Poltava",
+       "city": "Poltava",
+       "colors": null,
+       "stadium": "Vorskla imeni Butovskoho",
+       "capacity": 23842,
+       "bTeam": false
+      },
+      {
+       "name": "Polissya-2 Zhytomyr",
+       "city": "Zhytomyr",
+       "colors": null,
+       "stadium": "Tsentralnyi Stadion",
+       "capacity": 5928,
+       "bTeam": true
+      },
+      {
+       "name": "Prykarpattia-Blaho",
+       "city": "Ivano-Frankivsk",
+       "colors": null,
+       "stadium": "Rukh",
+       "capacity": 6500,
+       "bTeam": false
+      },
+      {
+       "name": "Probiy Horodenka",
+       "city": "Horodenka",
+       "colors": null,
+       "stadium": "Probiy Arena",
+       "capacity": 2500,
+       "bTeam": false
+      },
+      {
+       "name": "UCSA Tarasivka",
+       "city": "Kyiv",
+       "colors": null,
+       "stadium": "imeni Bannikova",
+       "capacity": 1678,
+       "bTeam": false
+      },
+      {
+       "name": "Viktoriya Sumy",
+       "city": "Trostianets",
+       "colors": null,
+       "stadium": "imeni Kutsa",
+       "capacity": 1124,
+       "bTeam": false
+      },
+      {
+       "name": "Ahrobiznes Volochysk",
+       "city": "Volochysk",
+       "colors": null,
+       "stadium": "Yunist",
+       "capacity": 2700,
+       "bTeam": false
+      },
+      {
+       "name": "Chernihiv",
+       "city": "Chernihiv",
+       "colors": null,
+       "stadium": "Chernihiv Arena",
+       "capacity": 500,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 16,
+   "rounds": 30,
+   "promotion": "Champion (and runner-up) promoted to the Premier League; 3rd-4th play promotion play-offs against Premier League 13th-14th",
+   "relegation": "15th-16th relegated to the Second League; 13th-14th play relegation play-offs against Second League runners-up",
+   "playoffs": "Promotion/relegation play-offs",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true
   },
   {
    "level": 3,
-   "name": "Ukrainian Second League",
-   "groups": 2,
-   "teamsPerGroup": 10
+   "name": "Ukrainian Second League (Druha Liha, groups A/B)",
+   "groups": [
+    {
+     "name": "Druha Liha Group A",
+     "clubs": [
+      {
+       "name": "Rukh Lviv",
+       "city": "Lviv",
+       "colors": null,
+       "stadium": "Arena Lviv",
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Podillya Khmelnytskyi",
+       "city": "Khmelnytskyi",
+       "colors": null,
+       "stadium": "Podillya SC",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nyva Vinnytsia",
+       "city": "Vinnytsia",
+       "colors": null,
+       "stadium": "Nyva training base",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sambir-Nyva-2 Ternopil",
+       "city": "Ternopil",
+       "colors": null,
+       "stadium": "imeni Brovarskoho (Sambir)",
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Skala 1911 Stryi",
+       "city": "Stryi",
+       "colors": null,
+       "stadium": "Sokil",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vilkhivtsi",
+       "city": "Vilkhivtsi",
+       "colors": null,
+       "stadium": "Vilkhivtsi Arena",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dinaz Vyshhorod",
+       "city": "Vyshhorod",
+       "colors": null,
+       "stadium": "Dinaz Stadium (Demydiv)",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bratslav Vinnytsia",
+       "city": "Vinnytsia",
+       "colors": null,
+       "stadium": "Kolos (Stavyshche)",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dnister Zalishchyky",
+       "city": "Zalishchyky",
+       "colors": null,
+       "stadium": "Dnister",
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Druha Liha Group B",
+     "clubs": [
+      {
+       "name": "Metalurh Zaporizhia",
+       "city": "Zaporizhia",
+       "colors": null,
+       "stadium": "Slavutych Arena",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rebel Kyiv",
+       "city": "Kyiv",
+       "colors": null,
+       "stadium": "Tsentralnyi imeni Brukvenka (Makariv)",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlet Kyiv",
+       "city": "Kyiv",
+       "colors": null,
+       "stadium": "imeni Bannikova",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Trostianets",
+       "city": "Trostianets",
+       "colors": null,
+       "stadium": "imeni Kutsa",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Oleksandriya-2",
+       "city": "Oleksandriya",
+       "colors": null,
+       "stadium": "Nika-plyus",
+       "capacity": null,
+       "bTeam": true
+      },
+      {
+       "name": "Penuel Kryvyi Rih",
+       "city": "Kryvyi Rih",
+       "colors": null,
+       "stadium": "Hirnyk training base",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Avanhard Lozova",
+       "city": "Lozova",
+       "colors": null,
+       "stadium": "Livyi Bereh field 4 (Hnidyn)",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Carbon Cherkasy",
+       "city": "Cherkasy",
+       "colors": null,
+       "stadium": "LNZ training field (Heronymivka)",
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Poltava-2",
+       "city": "Poltava",
+       "colors": null,
+       "stadium": "Kremin Arena (Kremenchuk)",
+       "capacity": null,
+       "bTeam": true
+      }
+     ]
+    }
+   ],
+   "teams": 18,
+   "rounds": null,
+   "promotion": "Both group winners promoted to the First League (and meet in a title match); runners-up play-off then face First League 13th-14th",
+   "relegation": "No relegation (bottom professional tier; amateur clubs join by application)",
+   "playoffs": "Title match between group winners; runners-up play-offs",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true
   }
  ],
+ "regionalBelow": [],
  "cups": [
   {
    "name": "Ukrainian Cup",
@@ -213,5 +523,32 @@
   }
  ],
  "youth": "U19 Premier League youth championship.",
- "notes": "Wartime conditions: several clubs displaced (Shakhtar in Lviv, Zorya in Kyiv, Kharkiv near Kyiv); matches often behind closed doors. Long winter break (mid December - late February)."
+ "notes": "Wartime conditions: several clubs displaced (Shakhtar in Lviv, Zorya in Kyiv, Kharkiv near Kyiv); matches often behind closed doors. Long winter break (mid December - late February). First and Second League (levels 2-3) club lists from 2026-27 Wikipedia pages; many clubs play away from home cities because of the war (stadium city may differ). Capacities of Second League grounds not published (null).",
+ "youthLeagues": [
+  {
+   "name": "UPL U19 Championship",
+   "ageGroup": "U19",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": 16,
+   "format": "U19 league of the Premier League clubs (mirrors the senior fixture list)"
+  },
+  {
+   "name": "DYuFL (Children-Youth Football League) – Higher League",
+   "ageGroup": "U17-U14",
+   "level": 1,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "National academy leagues for U17, U16, U15, U14 in groups, then finals"
+  },
+  {
+   "name": "DYuFL – First / Second League and regional",
+   "ageGroup": "U17-U13",
+   "level": 2,
+   "groups": null,
+   "teamsPerGroup": null,
+   "format": "Lower divisions and oblast youth leagues"
+  }
+ ],
+ "youthNotes": "Ukrainian youth is organised by birth year (U13-U19). Many academies are relocated due to the war. Small-sided formats up to U12, 11v11 from U13. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
 }

@@ -3,7 +3,9 @@
  "country": "Polonia",
  "season": "2026/27",
  "sources": [
-  "https://en.wikipedia.org/wiki/2026–27_Ekstraklasa"
+  "https://en.wikipedia.org/wiki/2026–27_Ekstraklasa",
+  "https://en.wikipedia.org/wiki/2026–27_I_liga",
+  "https://en.wikipedia.org/wiki/2026–27_II_liga"
  ],
  "transferWindows": {
   "summer": null,
@@ -230,21 +232,376 @@
    "europe": "1st UCL play-off round (champions path), 2nd UCL 2nd qualifying round, 3rd UEL 2nd qualifying round, 4th UECL 2nd qualifying round; Polish Cup winner UEL qualifying",
    "foreignerRules": "Non-EU players: limited number on the match sheet (not verified for 2026/27)",
    "bTeamsAllowed": false
-  }
- ],
- "regionalBelow": [
+  },
   {
    "level": 2,
    "name": "I liga",
-   "groups": 1,
-   "teamsPerGroup": 18
+   "groups": [
+    {
+     "name": "I liga",
+     "clubs": [
+      {
+       "name": "Arka Gdynia",
+       "city": "Gdynia",
+       "colors": [
+        "yellow",
+        "blue"
+       ],
+       "stadium": "GOSiR Stadium",
+       "capacity": 15139,
+       "bTeam": false
+      },
+      {
+       "name": "Bruk-Bet Termalica Nieciecza",
+       "city": "Nieciecza",
+       "colors": [
+        "orange",
+        "black"
+       ],
+       "stadium": "Bruk-Bet Stadium",
+       "capacity": 4666,
+       "bTeam": false
+      },
+      {
+       "name": "Chrobry Głogów",
+       "city": "Głogów",
+       "colors": null,
+       "stadium": "GOS Stadium",
+       "capacity": 2817,
+       "bTeam": false
+      },
+      {
+       "name": "Lechia Gdańsk",
+       "city": "Gdańsk",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Polsat Plus Arena Gdańsk",
+       "capacity": 41620,
+       "bTeam": false
+      },
+      {
+       "name": "ŁKS Łódź",
+       "city": "Łódź",
+       "colors": [
+        "red",
+        "white"
+       ],
+       "stadium": "Władysław Król Stadium",
+       "capacity": 18029,
+       "bTeam": false
+      },
+      {
+       "name": "Miedź Legnica",
+       "city": "Legnica",
+       "colors": [
+        "green",
+        "blue",
+        "red"
+       ],
+       "stadium": "White Eagle Stadium",
+       "capacity": 6864,
+       "bTeam": false
+      },
+      {
+       "name": "Odra Opole",
+       "city": "Opole",
+       "colors": [
+        "blue",
+        "red"
+       ],
+       "stadium": "Itaka Arena",
+       "capacity": 11600,
+       "bTeam": false
+      },
+      {
+       "name": "Podbeskidzie Bielsko-Biała",
+       "city": "Bielsko-Biała",
+       "colors": null,
+       "stadium": "BBOSiR Stadium",
+       "capacity": 15316,
+       "bTeam": false
+      },
+      {
+       "name": "Pogoń Grodzisk Mazowiecki",
+       "city": "Pruszków",
+       "colors": null,
+       "stadium": "MZOS Stadium",
+       "capacity": 1977,
+       "bTeam": false
+      },
+      {
+       "name": "Pogoń Siedlce",
+       "city": "Siedlce",
+       "colors": null,
+       "stadium": "ROSRRiT Stadium",
+       "capacity": 2901,
+       "bTeam": false
+      },
+      {
+       "name": "Polonia Bytom",
+       "city": "Bytom",
+       "colors": [
+        "blue",
+        "red"
+       ],
+       "stadium": "Polonia Bytom Stadium",
+       "capacity": 2220,
+       "bTeam": false
+      },
+      {
+       "name": "Polonia Warsaw",
+       "city": "Warsaw",
+       "colors": [
+        "black",
+        "white",
+        "red"
+       ],
+       "stadium": "General Kazimierz Sosnkowski Stadium",
+       "capacity": 7150,
+       "bTeam": false
+      },
+      {
+       "name": "Puszcza Niepołomice",
+       "city": "Niepołomice",
+       "colors": null,
+       "stadium": "Puszcza Stadium",
+       "capacity": 2118,
+       "bTeam": false
+      },
+      {
+       "name": "Ruch Chorzów",
+       "city": "Chorzów",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Silesian Stadium",
+       "capacity": 54378,
+       "bTeam": false
+      },
+      {
+       "name": "Stal Mielec",
+       "city": "Mielec",
+       "colors": [
+        "blue",
+        "white"
+       ],
+       "stadium": "Grzegorz Lato Stadium",
+       "capacity": 6864,
+       "bTeam": false
+      },
+      {
+       "name": "Stal Rzeszów",
+       "city": "Rzeszów",
+       "colors": null,
+       "stadium": "Stal Stadium",
+       "capacity": 11547,
+       "bTeam": false
+      },
+      {
+       "name": "Unia Skierniewice",
+       "city": "Skierniewice",
+       "colors": null,
+       "stadium": "Municipal Stadium",
+       "capacity": 3000,
+       "bTeam": false
+      },
+      {
+       "name": "Warta Poznań",
+       "city": "Poznań",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Ogródek",
+       "capacity": 1600,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 18,
+   "rounds": 34,
+   "promotion": "Champion (and runner-up) promoted to the Ekstraklasa; 3rd-6th play promotion play-offs (semi-finals 3v6, 4v5, final) for the last place",
+   "relegation": "Bottom 3 relegated to II liga",
+   "playoffs": "Promotion play-offs, single leg",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": false
   },
   {
    "level": 3,
    "name": "II liga",
-   "groups": 1,
-   "teamsPerGroup": 18
-  },
+   "groups": [
+    {
+     "name": "II liga",
+     "clubs": [
+      {
+       "name": "Avia Świdnik",
+       "city": "Świdnik",
+       "colors": null,
+       "stadium": "Czesław Krygier Municipal Stadium",
+       "capacity": 2886,
+       "bTeam": false
+      },
+      {
+       "name": "Chojniczanka Chojnice",
+       "city": "Chojnice",
+       "colors": null,
+       "stadium": "Chojniczanka 1930 Municipal Stadium",
+       "capacity": 2923,
+       "bTeam": false
+      },
+      {
+       "name": "GKS Tychy",
+       "city": "Tychy",
+       "colors": null,
+       "stadium": "Tychy Stadium",
+       "capacity": 15150,
+       "bTeam": false
+      },
+      {
+       "name": "Górnik Łęczna",
+       "city": "Łęczna",
+       "colors": null,
+       "stadium": "Górnik Łęczna Stadium",
+       "capacity": 7464,
+       "bTeam": false
+      },
+      {
+       "name": "Hutnik Kraków",
+       "city": "Kraków",
+       "colors": null,
+       "stadium": "Suche Stawy Stadium",
+       "capacity": 6000,
+       "bTeam": false
+      },
+      {
+       "name": "Lechia Zielona Góra",
+       "city": "Zielona Góra",
+       "colors": null,
+       "stadium": "MOSiR Stadium",
+       "capacity": 1000,
+       "bTeam": false
+      },
+      {
+       "name": "Legia Warsaw II",
+       "city": "Książenice",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Legia Training Center",
+       "capacity": 1000,
+       "bTeam": true
+      },
+      {
+       "name": "Olimpia Grudziądz",
+       "city": "Grudziądz",
+       "colors": null,
+       "stadium": "Bronisław Malinowski Stadium",
+       "capacity": 5323,
+       "bTeam": false
+      },
+      {
+       "name": "Podhale Nowy Targ",
+       "city": "Nowy Targ",
+       "colors": null,
+       "stadium": "Marshal Józef Piłsudski Stadium",
+       "capacity": 900,
+       "bTeam": false
+      },
+      {
+       "name": "Rekord Bielsko-Biała",
+       "city": "Bielsko-Biała",
+       "colors": null,
+       "stadium": "Centrum Sportu REKORD",
+       "capacity": 593,
+       "bTeam": false
+      },
+      {
+       "name": "Resovia Rzeszów",
+       "city": "Rzeszów",
+       "colors": null,
+       "stadium": "Stal Stadium",
+       "capacity": 11547,
+       "bTeam": false
+      },
+      {
+       "name": "Sandecja Nowy Sącz",
+       "city": "Nowy Sącz",
+       "colors": null,
+       "stadium": "Sandecja Stadium",
+       "capacity": 8111,
+       "bTeam": false
+      },
+      {
+       "name": "Sokół Kleczew",
+       "city": "Kleczew",
+       "colors": null,
+       "stadium": "OSiR Stadium",
+       "capacity": 800,
+       "bTeam": false
+      },
+      {
+       "name": "Stal Stalowa Wola",
+       "city": "Stalowa Wola",
+       "colors": null,
+       "stadium": "Subcarpathian Football Center",
+       "capacity": 3764,
+       "bTeam": false
+      },
+      {
+       "name": "Śląsk Wrocław II",
+       "city": "Wrocław",
+       "colors": [
+        "green",
+        "white"
+       ],
+       "stadium": "Oporowska Stadium",
+       "capacity": 8346,
+       "bTeam": true
+      },
+      {
+       "name": "Świt Szczecin",
+       "city": "Szczecin",
+       "colors": null,
+       "stadium": "Obiekt Sportowy Skolwin",
+       "capacity": 974,
+       "bTeam": false
+      },
+      {
+       "name": "Zawisza Bydgoszcz",
+       "city": "Bydgoszcz",
+       "colors": null,
+       "stadium": "Zdzisław Krzyszkowiak Stadium",
+       "capacity": 20187,
+       "bTeam": false
+      },
+      {
+       "name": "Znicz Pruszków",
+       "city": "Pruszków",
+       "colors": null,
+       "stadium": "MZOS Stadium",
+       "capacity": 1977,
+       "bTeam": false
+      }
+     ]
+    }
+   ],
+   "teams": 18,
+   "rounds": 34,
+   "promotion": "Top 2 promoted to I liga; 3rd-6th play promotion play-offs for one place",
+   "relegation": "15th-18th relegated to III liga; 13th-14th play relegation play-offs against III liga group runners-up",
+   "playoffs": "Promotion and relegation play-offs",
+   "europe": null,
+   "foreignerRules": null,
+   "bTeamsAllowed": true
+  }
+ ],
+ "regionalBelow": [
   {
    "level": 4,
    "name": "III liga",
@@ -265,5 +622,48 @@
   }
  ],
  "youth": "Centralna Liga Juniorów (CLJ U19, U17); reserve teams play in III liga / IV liga.",
- "notes": "Winter break mid-December to late January/February. Youth rule: each team must field a Polish U22 player (rule has varied by season)."
+ "notes": "Winter break mid-December to late January/February. Youth rule: each team must field a Polish U22 player (rule has varied by season). I liga and II liga (levels 2-3) club lists from 2026-27 Wikipedia pages; colors only where well known. III liga (4 groups) remains structure only. Exact relegation counts can vary with licensing.",
+ "youthLeagues": [
+  {
+   "name": "Centralna Liga Juniorów U19 (CLJ U19)",
+   "ageGroup": "U19",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": 18,
+   "format": "National U19 league (18 teams), double round-robin; bottom teams relegated to the Makroregionalna Liga Juniorów"
+  },
+  {
+   "name": "Centralna Liga Juniorów U17 (CLJ U17)",
+   "ageGroup": "U17",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": 16,
+   "format": "National U17 league"
+  },
+  {
+   "name": "Centralna Liga Juniorów U15 (CLJ U15)",
+   "ageGroup": "U15",
+   "level": 1,
+   "groups": 1,
+   "teamsPerGroup": 16,
+   "format": "National U15 league"
+  },
+  {
+   "name": "Makroregionalne Ligi Juniorów",
+   "ageGroup": "U19-U15",
+   "level": 2,
+   "groups": 4,
+   "teamsPerGroup": null,
+   "format": "4 macro-regional leagues per age group"
+  },
+  {
+   "name": "Wojewódzkie ligi (16 voivodeships)",
+   "ageGroup": "U19-U9",
+   "level": 3,
+   "groups": 16,
+   "teamsPerGroup": null,
+   "format": "Regional FA youth leagues"
+  }
+ ],
+ "youthNotes": "Polish categories: Skrzat (U8-U9, 5v5), Żak (U10-U11, 5v5/7v7), Orlik (U12, 7v7), Młodzik (U13-U14, 9v9), Trampkarz (U15, 11v11), Junior młodszy (U17), Junior starszy (U19). Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
 }
