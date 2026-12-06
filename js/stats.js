@@ -17,7 +17,7 @@ function psAdd(x, o) {
 // una partita simulata: chi gioca, chi segna, i voti
 function psMatch(cid, gf, ga) {
   if (typeof cid !== 'number' || !psOn() || !S.clubs[cid]) return;
-  const ros = rosterOf(cid).filter(x => !(x.ln && x.ln.o === cid && x.cl !== cid)); if (ros.length < 11) return;
+  const ros = rosterOf(cid).filter(x => !(x.ln && x.ln.o === cid && x.cl !== cid) && !(typeof ntAway === 'function' && ntAway(x))); if (ros.length < 11) return;   // chi è in Coppa d'Africa non gioca
   let xi = dbBestXI(ros); const used = new Set(xi.map(x => x.id));
   const bench = ros.filter(x => !used.has(x.id)).sort((a, b) => b.ovr - a.ovr);
   const forced = typeof dsForced === 'function' ? dsForced(cid) : null;

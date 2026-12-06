@@ -260,7 +260,7 @@ function showClubChoice() {
 
 /* ================= gioco ================= */
 const MENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['gioc', 'Giocatore'], ['allen', 'Allenamento'], ['form', 'Formazione'], ['partita', 'Partita'], ['squadra', 'Squadra'], ['spog', 'Spogliatoio'],
-  ['comp', 'Competizione'], ['mondo', 'Campionati'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']];
+  ['comp', 'Competizione'], ['mondo', 'Campionati'], ['naz', 'Nazionali'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']];
 
 function bootGame() {
   document.body.innerHTML = `<div id="app"><header id="top"></header><nav id="side"></nav><main id="view"></main></div>${verTag()}`;
@@ -317,6 +317,7 @@ function cont() {
 const VIEWS = {};
 const BIND = {};
 
+VIEWS.naz = () => natView(); BIND.naz = () => natBind();
 VIEWS.home = () => {
   const p = S.player, c = myClub(), o = ovr(), [pl, ph] = scoutPotential(), s = S.ss;
   const last = S.myRes.slice(-5).reverse();

@@ -269,6 +269,7 @@ function advanceExecWeek() {
   if (typeof condWeekClub === 'function') condWeekClub();   // stanchezza e stress della rosa del club
   execWeekly();
   execEvents();
+  if (typeof natWeekAll === 'function') natWeekAll();
   if (typeof julyWeek === 'function') julyWeek();
   return rec;
 }

@@ -500,6 +500,7 @@ function advanceCoachWeek() {
   if (typeof flowMarkB === 'function') flowMarkB();
   coachWeekly();
   coachEvents();
+  if (typeof natWeekAll === 'function') natWeekAll();
   if (typeof julyWeek === 'function') julyWeek();
   if (S.week === PRE_WEEK_C && typeof preSpawn === 'function') preSpawn();
   if (S.week === 1 && typeof numSpawn === 'function') numSpawn();   // numeri di maglia della nuova stagione

@@ -72,7 +72,7 @@ function lmFmtOf() {
 }
 function lmPool(cid, n) {
   // giocatori dell'avversario: dall'anagrafe se c'è, altrimenti nomi inventati (sempre gli stessi per quella squadra e stagione)
-  if (n === 11 && typeof dbOn === 'function' && dbOn()) { const l = rosterOf(cid).slice().sort((a, b) => b.ovr - a.ovr); if (l.length >= 14) return l.map(x => ({ id: 'o' + x.id, n: x.cognome, r: x.ruolo })); }
+  if (n === 11 && typeof dbOn === 'function' && dbOn()) { const l = rosterOf(cid).filter(x => !(typeof ntAway === 'function' && ntAway(x))).sort((a, b) => b.ovr - a.ovr); if (l.length >= 14) return l.map(x => ({ id: 'o' + x.id, n: x.cognome, r: x.ruolo })); }
   const rng = lmRng((typeof cid === 'string' ? 5000 + +cid.slice(1) : cid) * 977 + S.season * 13), out = [];
   // la nazionalità della squadra decide i cognomi (club stranieri delle coppe e dei campionati esteri)
   const nat = typeof cid === 'string' ? FOREIGN[+cid.slice(1)][1] : (club(cid) || {}).nat, used = new Set();

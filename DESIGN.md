@@ -618,6 +618,17 @@ Il racconto della partita (azioni, passaggi, tiri, gol, risultati) è lo stesso:
 - **Premi di fine stagione** (a luglio): Pallone d'Oro tra tutti i giocatori dei campionati del gioco (gol, assist, media, livello del campionato, trofei della stagione), con la classifica dei primi dieci; Golden Boy (under 21); capocannoniere di ogni campionato. Vanno nei trofei dei giocatori; da calciatore puoi vincerli anche tu (e vieni avvisato se sei tra i candidati). Albo d'oro in Campionati.
 - **Arbitri:** ogni partita della tua squadra ha arbitro (con la sezione), assistenti e quarto uomo, e in Serie A e B il VAR, presi da elenchi fissi per paese e livello. Nel prepartita e nel riepilogo, con le partite che ha già diretto con te e i cartellini.
 
+## V.0.23.1 — Le nazionali di tutti i paesi
+- **Circa 100 nazionali** (UEFA, CONMEBOL, CAF, CONCACAF, AFC) con forza storica e ranking Elo che si muove con i risultati. L'Italia pesa anche il valore reale dei convocati.
+- **Convocati veri dall'anagrafe** (23 per l'Italia; per gli altri paesi solo chi, nei nostri campionati, è all'altezza: gli altri giocano all'estero). Presenze e gol in nazionale per giocatore.
+- **Calendario a cicli:** soste di settembre, ottobre, novembre, marzo e giugno (due partite ciascuna).
+  - Stagione prima del Mondiale: qualificazioni in tutte le confederazioni, poi Mondiale a 32 in estate (paese ospitante qualificato).
+  - Stagione prima dell'Europeo: qualificazioni europee, poi Europeo a 24 e Coppa America (con 6 invitate) in estate.
+  - Altri anni: Nations League (leghe A-D, gironi da 4 in autunno, finale a quattro a giugno).
+  - Coppa d'Africa a gennaio (anni dispari): i giocatori africani lasciano i club per quattro settimane e saltano le partite (da allenatore risultano indisponibili).
+- **Tutte le modalità:** pagina «Nazionali» nei menu di calciatore, allenatore e dirigente (paese, ranking, gironi e partite, tornei, convocati, albo d'oro). Club: notizia dei propri convocati a ogni sosta.
+- **Da calciatore:** con la Nazionale maggiore giochi le partite vere dell'Italia (qualificazioni, Nations League, tornei); trofeo in carriera se l'Italia vince con te. Le giovanili restano come prima.
+
 ## Roadmap
 - **Dalle prove da DS (5/12), in ordine di lavoro:**
   - ~~V.0.20.1 — il DS in stagione~~ (fatto): riunioni con l'allenatore (indicazioni, confronto, «fallo giocare in Coppa Italia per valutarlo»), rosa del DS con tutti i dati (stanchezza, stress, ultime 5 pagelle, media voto, statistiche, attributi), settore giovanile visibile, osservatori in giro per il mondo in qualsiasi momento, tabella del mercato per stagione (acquisti e cessioni) e storico del club; svincolati e acquisti meno facili (oggi si pescano troppi fenomeni); prima e seconda squadra: la prima pesca dalla seconda e le manda giocatori in prestito, un solo presidente per tutte e due; controllo del passare degli anni da DS (tra 67 e 68 anni sembrano passate 7-8 stagioni).
