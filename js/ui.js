@@ -974,6 +974,7 @@ function clubCard(id) {
    ${typeof bLink === 'function' && (bLink(), c.bteam != null || c.parent != null) ? `<p style="margin:10px 0 0">${c.bteam != null ? 'Seconda squadra: <a class="lnk" data-lc="' + c.bteam + '">' + esc(club(c.bteam).name) + '</a> (' + esc(lgName(club(c.bteam))) + ')' : 'È la seconda squadra di <a class="lnk" data-lc="' + c.parent + '">' + esc(club(c.parent).name) + '</a>: non può salire nella stessa categoria; i giocatori passano da una squadra all\'altra senza trasferimento.'}</p>` : ''}
    ${typeof clubCondTxt === 'function' && c.tier != null ? `<p class="mute" style="margin:10px 0 0">In questo momento: ${clubCondTxt(c.id)}.</p>` : ''}
    ${typeof clubLastXI === 'function' ? clubLastXI(c.id) : ''}
+   ${typeof figsHTML === 'function' && !c.nat ? `<h3 style="margin-top:14px">Dirigenza</h3>${figsHTML(c.id, false)}` : ''}
    <h3 style="margin-top:14px">Maglie</h3>${kitsCard(c)}
    <h3 style="margin-top:14px">Ultime stagioni</h3>${hist.length ? `<table>${hist.map(h => `<tr><td>${seasonLabel(h.s)}</td><td>${h.lg && typeof FXL !== 'undefined' && FXL[h.lg] ? FXL[h.lg].name : TIERS[h.t].name + (TIERS[h.t].gironi > 1 ? ' ' + GIRONI[h.g] : '')}</td><td class="n">${h.p}°/${h.n}</td><td>${h.e === 'P' ? '<span class="ok-t">promossa</span>' : h.e === 'R' ? '<span class="bad-t">retrocessa</span>' : ''}</td></tr>`).join('')}</table>` : '<p class="mute">Nessuna stagione conclusa da quando giochi.</p>'}
    ${rivals}

@@ -544,8 +544,9 @@ function coachMatch(pm) {
   t.forma = clamp(t.forma - 2, 30, 100);
   if (j.role === 'capo' && co.board && co.board.exp) {
     const pos = teamPosition(), b = co.board;
-    b.conf = clamp(b.conf + (r.gf > r.ga ? 2.5 : r.gf < r.ga ? -2.8 : 0) + (b.exp - pos) * 0.35 + (55 - b.conf) * 0.03, 0, 100);
-    if (b.conf < 12 && S.week > 8 && j.team === 'S') sacked();
+    const fm = typeof figConfMul === 'function' ? figConfMul(j.clubId) : 1;   // V.0.25.4: il carattere del presidente
+    b.conf = clamp(b.conf + ((r.gf > r.ga ? 2.5 : r.gf < r.ga ? -2.8 : 0) + (b.exp - pos) * 0.35) * fm + (55 - b.conf) * 0.03, 0, 100);
+    if (b.conf < (typeof figSackAt === 'function' ? figSackAt(j.clubId) : 12) && S.week > 8 && j.team === 'S') sacked();
   }
   co.rep = clamp(co.rep + (r.gf > r.ga ? 0.06 : r.gf < r.ga ? -0.04 : 0) * (j.role === 'capo' ? 1 : 0.3), 0, 100);
   return rec;

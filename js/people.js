@@ -150,3 +150,103 @@ function exArrive(x, to) {
   const n = sharedSeasons(x); if (n < 2) return;
   exNote('a' + x.id, 'Ritrovi ' + x.nome + ' ' + x.cognome, `${x.nome} ${x.cognome} arriva da noi: avete passato ${n} stagioni nello stesso club (${exWhere(x)}). Una faccia amica nello spogliatoio.`);
 }
+
+/* ---------- V.0.25.4: le figure della società, le stesse in tutte le modalità ----------
+   Presidente (con il suo mestiere e il suo carattere), amministratore delegato, direttore sportivo, segretario,
+   team manager, addetto stampa, responsabile del settore giovanile, magazziniere: con nome, età, da quando ci sono.
+   Firmano i messaggi della società; da allenatore ci parli e il carattere del presidente pesa su fiducia ed esonero. */
+const FIG_R = { pres: 'Presidente', ad: 'Amministratore delegato', ds: 'Direttore sportivo', seg: 'Segretario', tm: 'Team manager', stampa: 'Addetto stampa', rsg: 'Responsabile del settore giovanile', mag: 'Magazziniere' };
+const FIG_CAR = { paz: ['paziente', 'aspetta prima di cambiare allenatore'], imp: ['impulsivo', 'reagisce subito alle sconfitte'], amb: ['ambizioso', 'vuole sempre di più'], avaro: ['attento ai conti', 'difficile strappargli soldi'], pass: ['tifoso appassionato', 'vive le partite come in curva'], cal: ['calmo e riservato', 'parla poco, decide con la testa'] };
+const FIG_JOB = ['imprenditore edile', 'industriale del mobile', 'commercialista', 'titolare di una catena di supermercati', 'avvocato', 'produttore di vino', 'concessionario d\'auto', 'farmacista', 'imprenditore dei trasporti', 'ristoratore', 'imprenditore agricolo', 'notaio', 'industriale tessile', 'titolare di un\'impresa di pulizie', 'imprenditore del turismo'];
+function figRoles(c) {
+  if (!c) return [];
+  if (c.nat || c.tier <= 2) return ['pres', c.tier <= 1 || c.nat ? 'ad' : null, 'ds', 'seg', 'tm', 'stampa', 'rsg', 'mag'].filter(Boolean);
+  return c.tier <= 5 ? ['pres', 'ds', 'seg', 'tm', 'rsg', 'mag'] : ['pres', 'ds', 'seg', 'mag'];
+}
+function figMake(c, r) {
+  const big = c.nat || c.tier <= 1;
+  return { n: pick(NOMI) + ' ' + pick(COGNOMI), eta: r === 'pres' ? rint(42, 79) : r === 'mag' ? rint(38, 74) : rint(29, 66), car: pick(Object.keys(FIG_CAR)),
+    job: r === 'pres' ? (big && R() < 0.4 ? pick(['fondo d\'investimento americano', 'gruppo industriale', 'imprenditore della moda', 'famiglia di industriali']) : pick(FIG_JOB)) : null, since: S.season - rint(0, r === 'mag' ? 25 : 12), rel: 50 };
+}
+function figsOf(cid) {
+  const c = club(cid); if (!c || c.parent != null && club(c.parent)) return c && c.parent != null ? figsOf(c.parent) : {};
+  const F = S.figs || (S.figs = {}), f = F[cid] || (F[cid] = {});
+  figRoles(c).forEach(r => { if (!f[r]) f[r] = figMake(c, r); });
+  if (f.ds && typeof cmDS === 'function') f.ds.n = cmDS(c);
+  return f;
+}
+// chi sei tu, se sei una figura della società (DS, direttore tecnico, presidente)
+function figMe(cid) {
+  if (S.mode !== 'exec' || !S.exec || !S.exec.job || S.exec.job.clubId !== cid) return null;
+  const r = S.exec.job.role; return r === 'pres' ? 'pres' : r === 'ds' || r === 'dt' ? 'ds' : r === 'rsg' ? 'rsg' : null;
+}
+function figName(cid, r) { if (figMe(cid) === r) return S.player.nome + ' ' + S.player.cognome; const f = figsOf(cid)[r]; return f ? f.n : ''; }
+// i messaggi della società hanno la firma della persona
+let FIG_IDX = null;
+function figSign(from) {
+  if (typeof from !== 'string' || !S || !S.clubs) return from;
+  const m = /^(Presidente|Direttore sportivo|DS|Segreteria|Società) — (.+)$/.exec(from); if (!m) return from;
+  if (!FIG_IDX || FIG_IDX.n !== S.clubs.length) { FIG_IDX = new Map(); S.clubs.forEach(c => { if (!FIG_IDX.has(c.name)) FIG_IDX.set(c.name, c); }); FIG_IDX.n = S.clubs.length; }
+  const c = FIG_IDX.get(m[2]); if (!c || c.nat) return from;
+  const r = { Presidente: 'pres', 'Direttore sportivo': 'ds', DS: 'ds', Segreteria: 'seg', Società: null }[m[1]];
+  if (!r) return from;
+  if (figMe(c.id) === r) return from;
+  const f = figsOf(c.id)[r]; if (!f) return from;
+  return (r === 'pres' ? 'Presidente ' : r === 'ds' ? 'DS ' : 'Segretario ') + f.n + ' — ' + m[2];
+}
+function figsHTML(cid, actions) {
+  const c = club(cid), f = figsOf(cid), me = figMe(cid);
+  const rows = figRoles(c).filter(r => f[r]).map(r => { const x = f[r], mine = me === r;
+    return `<tr><td><b>${esc(FIG_R[r])}</b></td><td>${mine ? '<b>tu</b>' : esc(x.n) + ` <span class="mute">${x.eta + (S.season - 2026)} anni</span>`}</td>
+      <td style="font-size:.85rem">${mine ? '' : (x.job ? esc(x.job) + ' · ' : '') + (['pres', 'ad', 'ds'].includes(r) ? esc(FIG_CAR[x.car][0]) + ' · ' : '') + (x.since < S.season ? `in società dal ${x.since}` : 'nuovo')}</td>
+      ${actions ? `<td style="white-space:nowrap">${figRelBar(cid, r)}</td><td class="n">${figActBtn(cid, r)}</td>` : ''}</tr>`; }).join('');
+  return `<table class="stack">${rows}</table>`;
+}
+function figRelBar(cid, r) {
+  const v = figRel(cid, r); if (v == null) return '';
+  return `<div class="bar" style="width:90px;display:inline-block;vertical-align:middle" title="Rapporto con te: ${Math.round(v)}/100"><i style="width:${v}%;background:${v < 35 ? 'var(--bad)' : v < 60 ? 'var(--warn)' : 'var(--ok)'}"></i></div>`;
+}
+function figRel(cid, r) {
+  const co = S.coach; if (S.mode !== 'coach' || !co || !co.job || co.job.clubId !== cid) return null;
+  if (r === 'pres' && co.board && co.job.role === 'capo') return co.board.conf;
+  const f = figsOf(cid)[r]; return f ? f.rel : null;
+}
+/* da allenatore: parlare con le figure della società (una volta ogni qualche settimana) */
+const FIG_ACT = {
+  pres: ['Parla con il presidente', 6], ds: ['Confronto con il DS', 4], tm: ['Chiedi al team manager di curare il gruppo', 5],
+  rsg: ['Fatti segnalare i migliori del vivaio', 8], stampa: ['Prepara con l\'addetto stampa la comunicazione', 6], seg: ['Passa in segreteria', 8], mag: ['Un caffè con il magazziniere', 8], ad: ['Incontro con l\'amministratore delegato', 8]
+};
+function figActBtn(cid, r) {
+  const co = S.coach; if (S.mode !== 'coach' || !co || !co.job || co.job.clubId !== cid || co.job.role !== 'capo' || !FIG_ACT[r]) return '';
+  const cd = (co.figCd || {})[r] || 0, now = S.season * 60 + S.week;
+  return cd > now ? `<span class="mute" style="font-size:.8rem">tra ${cd - now} sett.</span>` : `<button data-fig="${r}">${esc(FIG_ACT[r][0])}</button>`;
+}
+function figAct(r) {
+  const co = S.coach, j = co && co.job; if (!j || j.role !== 'capo') return '';
+  const c = club(j.clubId), f = figsOf(c.id)[r], now = S.season * 60 + S.week; if (!f) return '';
+  co.figCd = co.figCd || {}; if ((co.figCd[r] || 0) > now) return 'Ne avete parlato da poco';
+  co.figCd[r] = now + FIG_ACT[r][1];
+  const b = co.board, t = co.team, pos = b && b.exp && typeof teamPosition === 'function' ? teamPosition() : null, good = pos != null && b.exp ? pos <= b.exp : true;
+  const from = (r === 'ds' ? 'DS' : FIG_R[r]) + ' ' + f.n + ' — ' + c.name; let txt = '';
+  if (r === 'pres') {
+    if (b) { const d = good ? (f.car === 'amb' ? 2 : 4) : f.car === 'imp' ? -2 : f.car === 'paz' ? 3 : 1; b.conf = clamp(b.conf + d, 0, 100);
+      txt = good ? `«Mister, si vede il lavoro. ${f.car === 'amb' ? 'Però non accontentiamoci: voglio di più.' : 'Andiamo avanti così.'}»` : f.car === 'imp' ? '«Le chiacchiere non mi interessano: voglio i risultati, e subito.»' : f.car === 'paz' ? '«Lo so che è un momento difficile. Ho fiducia in lei, ma serve una svolta.»' : '«Capisco. Vediamo le prossime partite.»'; }
+  } else if (r === 'ds') {
+    f.rel = clamp(f.rel + 6, 0, 100); const m = co.cm, open = typeof mkSess === 'function' && mkSess(c.tier).open;
+    if (m && open && f.rel >= 60) { const add = Math.round((m.budget || 0) * 0.05 / 500) * 500; if (add > 0) { m.budget += add; txt = `«Ho parlato con la proprietà: per il mercato ci sono altri ${eur(add)}. Usiamoli bene.»`; } }
+    if (!txt) txt = '«Ci sentiamo spesso, mister: sui nomi del mercato ragioniamo insieme.» Il rapporto con il DS migliora.';
+  } else if (r === 'tm') { f.rel = clamp(f.rel + 5, 0, 100); if (t) t.morale = clamp(t.morale + 3, 10, 100); txt = 'Trasferte, orari, cene: il team manager sistema tutto. Il gruppo è più sereno (morale +3).'; }
+  else if (r === 'rsg') { f.rel = clamp(f.rel + 5, 0, 100); const l = typeof cmViv === 'function' ? cmViv(typeof cmState === 'function' ? cmState() : {}) : [];
+    const best = l.slice().sort((a, b2) => (b2.pot || b2.ovr) - (a.pot || a.ovr)).slice(0, 3);
+    txt = best.length ? '«I ragazzi da tenere d\'occhio: ' + best.map(x => `${x.nome} ${x.cognome} (${x.eta} anni, ${ROLES[x.ruolo] ? ROLES[x.ruolo].name.toLowerCase() : x.ruolo})`).join(', ') + '. Li può aggregare quando vuole.»' : '«In questo momento nel vivaio non c\'è nessuno pronto per la prima squadra.»'; }
+  else if (r === 'stampa') { f.rel = clamp(f.rel + 5, 0, 100); if (b) b.conf = clamp(b.conf + 1, 0, 100); txt = 'Conferenze e interviste preparate insieme: i giornali ti trattano meglio (fiducia della società +1).'; }
+  else if (r === 'mag') { f.rel = clamp(f.rel + 8, 0, 100); if (t) t.morale = clamp(t.morale + 1, 10, 100); txt = pick(['«Mister, qui sono passati tanti allenatori. Quelli bravi ascoltavano lo spogliatoio: i ragazzi la stimano.»', '«Le dico una cosa: il capitano ha qualche problema a casa. Gli stia vicino.»', '«Le maglie della domenica sono pronte. E il caffè è sempre caldo, quando vuole.»']); }
+  else if (r === 'seg') { f.rel = clamp(f.rel + 4, 0, 100); txt = 'Tesseramenti, visite mediche, rimborsi: tutto in ordine. Il segretario ti ringrazia per l\'attenzione.'; }
+  else if (r === 'ad') { if (b) b.conf = clamp(b.conf + (good ? 3 : 0), 0, 100); txt = good ? '«I conti tornano e la squadra va: così si lavora bene.»' : '«I risultati pesano anche sul bilancio, mister.»'; }
+  addMsg(from, FIG_ACT[r][0], txt);
+  return 'Fatto: la risposta è in Posta';
+}
+// il carattere del presidente pesa sulla fiducia e sull'esonero (allenatore)
+function figPresCar(cid) { const f = figsOf(cid).pres; return f ? f.car : null; }
+function figSackAt(cid) { const k = figPresCar(cid); return k === 'imp' ? 18 : k === 'paz' ? 7 : 12; }
+function figConfMul(cid) { const k = figPresCar(cid); return k === 'imp' ? 1.3 : k === 'paz' || k === 'cal' ? 0.8 : 1; }

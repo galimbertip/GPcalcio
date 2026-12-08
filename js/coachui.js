@@ -108,6 +108,8 @@ CVIEWS.societa = () => {
   const c = club(j.clubId), l = rqCoachList(), md = rqMood(), q = RQ(co);
   const st = r => r.st === 'pend' ? '<span class="gold">in attesa di risposta</span>' : r.st === 'wait' ? `<span class="mute">riprova tra ${r.wait} sett.</span>` : r.st === 'no' ? '<span class="mute">non ora</span>' : `<button class="pri" data-rq="${r.k}">Chiedi</button>`;
   return `<div class="grid">
+   ${typeof figsHTML === 'function' ? `<div class="card" style="grid-column:1/-1"><h3>Le persone della società</h3>${figsHTML(c.id, true)}
+    <p class="mute" style="font-size:.8rem">Il presidente ${esc((FIG_CAR[figPresCar(c.id)] || ['', ''])[0])}: ${esc((FIG_CAR[figPresCar(c.id)] || ['', ''])[1])}. La barra è il rapporto con te (per il presidente, la fiducia della società). Parlarci ogni tanto aiuta: con il presidente conta come va la squadra.</p></div>` : ''}
    <div class="card"><h3>Richieste ${j.role === 'capo' ? 'alla società' : 'al mister e alla società'}</h3>
     <p style="margin-top:0">La ${j.role === 'capo' ? 'società' : 'squadra'} oggi è <b class="${md[1]}">${md[0]}</b> nei tuoi confronti (${Math.round(rqConf())}/100). Più va bene la squadra, più è facile ottenere quello che chiedi; un no fa perdere un po' di fiducia, e dopo ogni richiesta bisogna aspettare prima di riproporla.</p>
     <table class="stack"><tr><th>Richiesta</th><th>Cosa comporta</th><th></th></tr>${l.map(r => `<tr><td><b>${esc(r.n)}</b></td><td class="mute" style="font-size:.85rem">${esc(r.d)}</td><td class="n" style="white-space:nowrap">${st(r)}</td></tr>`).join('')}</table></div>
@@ -120,7 +122,8 @@ CVIEWS.societa = () => {
     ${j.role === 'capo' && co.board ? `<span>Obiettivo</span><span>${esc(co.board.label)}</span>` : ''}</div>
     <h3 style="margin-top:14px">Le ultime risposte</h3>${q.log.length ? q.log.slice(0, 10).map(x => `<div style="margin-bottom:6px"><span class="${x.yes ? 'ok-t' : 'bad-t'}">${x.yes ? '✔' : '✖'}</span> <b>${esc((REQS_C.find(r => r.k === x.k) || {}).n || x.k)}</b> <span class="mute" style="font-size:.8rem">· ${seasonLabel(x.s)} sett. ${x.w}</span><br><span class="mute" style="font-size:.85rem">${esc(x.t)}</span></div>`).join('') : '<p class="mute">Nessuna richiesta finora.</p>'}</div></div>`;
 };
-CBIND.societa = () => document.querySelectorAll('[data-rq]').forEach(b => b.onclick = () => { toast(rqCoachAsk(b.dataset.rq)); saveLocal(); render(); });
+CBIND.societa = () => { document.querySelectorAll('[data-fig]').forEach(b => b.onclick = () => { toast(figAct(b.dataset.fig)); saveLocal(); render(); }); cbSocRq(); };
+const cbSocRq = () => document.querySelectorAll('[data-rq]').forEach(b => b.onclick = () => { toast(rqCoachAsk(b.dataset.rq)); saveLocal(); render(); });
 
 CVIEWS.patentini = () => {
   const co = S.coach, rp = rankingPoints(), cr = co.course;

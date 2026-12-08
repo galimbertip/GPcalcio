@@ -50,7 +50,7 @@ function rqCoachWeek() {
     const r = REQS_C.find(x => x.k === p.k); if (!r) return false;
     q.cd[r.k] = now + r.cd;
     const pos = co.board && co.board.exp ? teamPosition() : null, ahead = pos && co.board.exp ? (co.board.exp - pos) * 2 : 0;
-    const money = r.big ? clamp(1.25 - c.tier * 0.06, 0.6, 1.2) / (r.big === 2 ? 1.4 : 1) : 1;
+    const money = (r.big ? clamp(1.25 - c.tier * 0.06, 0.6, 1.2) / (r.big === 2 ? 1.4 : 1) : 1) * (r.big && typeof figPresCar === 'function' && figPresCar(c.id) === 'avaro' ? 0.8 : 1);
     const again = q.log.filter(x => x.k === r.k && x.yes && (S.season - x.s) * 52 + S.week - x.w < 80).length;   // chiedere sempre la stessa cosa stanca
     const ch = sig((rqConf() + ahead + co.rep / 10 - r.need - again * 12) / 7) * money;
     const yes = r.k === 'obj' || R() < ch;

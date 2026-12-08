@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.25.3', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.25.4', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -951,6 +951,7 @@ function injure() {
 /* ---------- messaggi ---------- */
 const MUST_RE = /Esoner|Verdetti|Riepilogo della stagione|Bilancio stagione|Fine dei prestiti|Licenzia|Promoss|Retrocess|Infortun|Squalificat|Convocat|Rinnovo|scadenza|Ti vogliono|fa sul serio|Rivenduto|recompra/i;
 function addMsg(from, title, body, extra) {
+  if (typeof figSign === 'function') from = figSign(from);   // V.0.25.4: la firma della persona (presidente, DS, segretario)
   // V.0.25.2: le seconde squadre (Under 23, Futuro) non hanno settore giovanile: il posto nelle giovanili è della prima squadra
   const of = extra && extra.offer;
   // V.0.25.2: in prestito il cartellino è della tua società: nessuna squadra può comprarti o tesserarti finché il prestito non finisce
