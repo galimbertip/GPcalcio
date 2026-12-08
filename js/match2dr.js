@@ -73,38 +73,38 @@ function lmSetDpr(ctx) {
   if (cv.width !== Math.round(L2W * k)) { cv.width = Math.round(L2W * k); cv.height = Math.round(L2H * k); }
   ctx.setTransform(cv.width / L2W, 0, 0, cv.height / L2H, 0, 0);
 }
-function lmPitch(ctx) {
-  // bordo e pista
+// V.0.25.1: il campo ha le misure del formato (calcio a 3, 5, 7, 9, 11): le linee in metri veri, i giocatori più grandi nei campi piccoli
+const LM_FIELD = { 3: { L: 25, W: 16, area: 0, sm: 0, goal: 3, spot: 0, cc: 3 }, 5: { L: 40, W: 25, area: [6, 12], sm: 0, goal: 4, spot: 6, cc: 4 },
+  7: { L: 55, W: 36, area: [9, 22], sm: 0, goal: 5, spot: 7, cc: 6 }, 9: { L: 65, W: 45, area: [13, 30], sm: [5, 14], goal: 6, spot: 9, cc: 7 },
+  11: { L: 105, W: 68, area: [16.5, 40.32], sm: [5.5, 18.32], goal: 7.32, spot: 11, cc: 9.15 } };
+function lmFieldOf(LM) { const n = (LM && LM.fmt && LM.fmt.n) || 11; return LM_FIELD[n >= 11 ? 11 : n >= 9 ? 9 : n >= 7 ? 7 : n >= 5 ? 5 : 3]; }
+function lmPitch(ctx, LM) {
+  const F = lmFieldOf(LM), mx = v => v * 105 / F.L, my = v => v * 68 / F.W;   // metri → coordinate del campo
   ctx.fillStyle = '#1f5f27'; ctx.fillRect(0, 0, L2W, L2H);
-  // erba tagliata a strisce, con una luce che arriva dall'alto
-  for (let i = 0; i < 14; i++) { ctx.fillStyle = i % 2 ? '#2f8a3a' : '#2a7f35'; ctx.fillRect(l2x(i * 105 / 14), L2M, L2X * 105 / 14 + 1, L2Y * 68); }
+  const ns = Math.max(6, Math.round(F.L / 7.5));
+  for (let i = 0; i < ns; i++) { ctx.fillStyle = i % 2 ? '#2f8a3a' : '#2a7f35'; ctx.fillRect(l2x(i * 105 / ns), L2M, L2X * 105 / ns + 1, L2Y * 68); }
   const g = ctx.createRadialGradient(L2W / 2, L2H * 0.35, 60, L2W / 2, L2H / 2, L2W * 0.65); g.addColorStop(0, 'rgba(255,255,255,.07)'); g.addColorStop(1, 'rgba(0,0,0,.22)');
   ctx.fillStyle = g; ctx.fillRect(0, 0, L2W, L2H);
   ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2; ctx.lineJoin = 'round';
   ctx.strokeRect(l2x(0), l2y(0), L2X * 105, L2Y * 68);
   ctx.beginPath(); ctx.moveTo(l2x(52.5), l2y(0)); ctx.lineTo(l2x(52.5), l2y(68)); ctx.stroke();
-  ctx.beginPath(); ctx.ellipse(l2x(52.5), l2y(34), 9.15 * L2X, 9.15 * L2Y, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(l2x(52.5), l2y(34), mx(F.cc) * L2X, my(F.cc) * L2Y, 0, 0, Math.PI * 2); ctx.stroke();
   const spot = (x, y) => { ctx.beginPath(); ctx.arc(l2x(x), l2y(y), 2.6, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fill(); };
   spot(52.5, 34);
   [0, 1].forEach(side => {
     const X = v => side ? 105 - v : v;
-    ctx.strokeRect(Math.min(l2x(X(0)), l2x(X(16.5))), l2y(34 - 20.16), 16.5 * L2X, 40.32 * L2Y);
-    ctx.strokeRect(Math.min(l2x(X(0)), l2x(X(5.5))), l2y(34 - 9.16), 5.5 * L2X, 18.32 * L2Y);
-    spot(X(11), 34);
-    // lunetta dell'area
-    ctx.save(); ctx.beginPath(); ctx.rect(side ? l2x(0) : l2x(16.5), 0, side ? l2x(88.5) - l2x(0) : L2W, L2H); ctx.clip();
-    ctx.beginPath(); ctx.ellipse(l2x(X(11)), l2y(34), 9.15 * L2X, 9.15 * L2Y, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
-    // bandierine
-    [0, 68].forEach(y => { ctx.beginPath(); ctx.ellipse(l2x(X(0)), l2y(y), 1 * L2X, 1 * L2Y, 0, side ? (y ? Math.PI : Math.PI / 2) : (y ? -Math.PI / 2 : 0), side ? (y ? Math.PI * 1.5 : Math.PI) : (y ? 0 : Math.PI / 2)); ctx.stroke(); });
-    // porta con la rete
-    const gx = side ? l2x(105) : l2x(0) - 2.2 * L2X, gw = 2.2 * L2X, gy = l2y(34 - 3.66), gh = 7.32 * L2Y;
+    if (F.area) { const d = mx(F.area[0]), w = my(F.area[1]); ctx.strokeRect(Math.min(l2x(X(0)), l2x(X(d))), l2y(34 - w / 2), d * L2X, w * L2Y);
+      if (F.L >= 105) { ctx.save(); ctx.beginPath(); ctx.rect(side ? l2x(0) : l2x(d), 0, side ? l2x(105 - d) - l2x(0) : L2W, L2H); ctx.clip(); ctx.beginPath(); ctx.ellipse(l2x(X(mx(F.spot))), l2y(34), mx(9.15) * L2X, my(9.15) * L2Y, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); } }
+    if (F.sm) { const d = mx(F.sm[0]), w = my(F.sm[1]); ctx.strokeRect(Math.min(l2x(X(0)), l2x(X(d))), l2y(34 - w / 2), d * L2X, w * L2Y); }
+    if (F.spot) spot(X(mx(F.spot)), 34);
+    [0, 68].forEach(y => { ctx.beginPath(); ctx.ellipse(l2x(X(0)), l2y(y), mx(1) * L2X, my(1) * L2Y, 0, side ? (y ? Math.PI : Math.PI / 2) : (y ? -Math.PI / 2 : 0), side ? (y ? Math.PI * 1.5 : Math.PI) : (y ? 0 : Math.PI / 2)); ctx.stroke(); });
+    const gd = Math.min(mx(2), 4.5), gw = gd * L2X, gx = side ? l2x(105) : l2x(0) - gw, gh = my(F.goal) * L2Y, gy = l2y(34) - gh / 2;
     ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(gx, gy, gw, gh);
     ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1; ctx.beginPath();
     for (let k = gx; k <= gx + gw; k += 5) { ctx.moveTo(k, gy); ctx.lineTo(k, gy + gh); } for (let k = gy; k <= gy + gh; k += 5) { ctx.moveTo(gx, k); ctx.lineTo(gx + gw, k); } ctx.stroke(); ctx.restore();
     ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.strokeRect(gx, gy, gw, gh); ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,.85)';
   });
 }
-// la maglia vista dall'alto: cerchio con il disegno della divisa
 function lmShirt(ctx, x, y, r, kit, num, ring) {
   ctx.save();
   ctx.beginPath(); ctx.ellipse(x + 2.5, y + 4, r * 1.05, r * 0.8, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fill();
@@ -137,7 +137,8 @@ function lmRound(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ct
 function lmDraw(ctx, LM, t) {
   lmSetDpr(ctx);
   const k = Math.floor(t / 60), B = lmBallAt(t), P = lmMove(LM, t, B);
-  lmPitch(ctx);
+  lmPitch(ctx, LM);
+  const FS = clamp(Math.sqrt(105 / lmFieldOf(LM).L), 1, 1.75), myN = S.player ? S.player.cognome : 'Tu';   // nei campi piccoli i giocatori si vedono più grandi
   const K = [clubKits(lmClub(LM.h)), clubKits(lmClub(LM.a))];
   // giocatori: prima chi è lontano dalla palla, poi chi è vicino (sopra)
   const all = [];
@@ -145,10 +146,10 @@ function lmDraw(ctx, LM, t) {
   all.sort((a, b) => b[2] - a[2]).forEach(([s, i]) => {
     const q = LM.T[s][i], o = slotAt(q, k), p = P[s][i], kit = q.r === 'P' ? K[s][s === 0 ? 'gk1' : 'gk2'] : K[s][LM.kits[s]];
     const bob = p.v > 1.5 ? Math.sin(t * 9 + i * 1.3 + s) * 0.9 : 0, x = l2x(p.x), y = l2y(p.y) + bob, carrier = !LMV.pre && B.s === s && B.h === i && B.u > 0.85;
-    lmShirt(ctx, x, y, 14, kit, o.num, o.me ? '#ffd43b' : carrier ? '#ffffff' : null);
-    if (LMV.pre) lmTag(ctx, o.me ? 'Tu' : o.n, x, y + 25);
-    else if (o.me) lmTag(ctx, 'Tu', x, y - 25, 'rgba(180,140,0,.85)');
-    else if (carrier) lmTag(ctx, o.n, x, y - 25);
+    lmShirt(ctx, x, y, 14 * FS, kit, o.num, o.me ? '#ffd43b' : carrier ? '#ffffff' : null);
+    if (LMV.pre) lmTag(ctx, o.me ? myN : o.n, x, y + 25 * FS);
+    else if (o.me) lmTag(ctx, myN, x, y - 25 * FS, 'rgba(180,140,0,.85)');
+    else if (carrier) lmTag(ctx, o.n, x, y - 25 * FS);
   });
   // scia e pallone
   if (LMR.trail.length > 1) { ctx.save(); ctx.lineCap = 'round'; for (let j = 1; j < LMR.trail.length; j++) { const a = LMR.trail[j - 1], b = LMR.trail[j]; ctx.strokeStyle = `rgba(255,255,255,${0.08 + 0.4 * j / LMR.trail.length})`; ctx.lineWidth = 2 + 4 * j / LMR.trail.length; ctx.beginPath(); ctx.moveTo(l2x(a[0]), l2y(a[1])); ctx.lineTo(l2x(b[0]), l2y(b[1])); ctx.stroke(); } ctx.restore(); }
@@ -183,9 +184,11 @@ function lmBanner(ctx, LM, t, B) {
 }
 // tabellone: le due squadre con il colore, il risultato e il tempo
 function lmClock(ctx, LM, t, END) {
-  const k = Math.min(LM.M.len - 1, Math.floor(t / 60)), st = lmStats(LM, t >= END ? LM.M.len : k), sc = 90 / LM.M.len;
+  const k = Math.min(LM.M.len - 1, Math.floor(t / 60)), st = lmStats(LM, LMV.pre ? -1 : t >= END ? LM.M.len : k), sc = 90 / LM.M.len;   // prima del fischio d'inizio 0-0
   const tt = t * sc, mm = Math.floor(tt / 60), ss = Math.floor(tt % 60), half = Math.abs(t - END / 2) < 0.5 && LMV.ht;
-  const lab = LMV.pre ? '00:00' : t >= END ? 'FINALE' : half ? 'INTERVALLO' : String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0');
+  let lab = LMV.pre ? '00:00' : t >= END ? 'FINALE' : half ? 'INTERVALLO' : String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0');
+  if (LM.M.tl && !LMV.pre && t < END) { const tp = Math.min(2, Math.floor(k / 30)), sec = (t / 60 - tp * 30) / 30 * LM.M.tl * 60; lab = (tp + 1) + '°T ' + String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(Math.floor(sec % 60)).padStart(2, '0'); }
+  if (LM.M.tl && !LMV.pre) { const T = lmTempi(LM.M, t >= END ? null : k); st[0] = Object.assign({}, st[0], { g: T.pts[0] }); st[1] = Object.assign({}, st[1], { g: T.pts[1] }); }
   const cl = [lmClub(LM.h), lmClub(LM.a)], K = [clubKits(cl[0]), clubKits(cl[1])], ab = c => (c.name.split(/\s+/)[0] || '').slice(0, 3).toUpperCase();
   ctx.save();
   const w = 330, x = L2W / 2 - w / 2, y = 4;

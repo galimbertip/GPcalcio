@@ -179,6 +179,11 @@ const EVENTS = [
     t: 'Lo scherzo nello spogliatoio', b: (c, d) => `${d.a} vuole nascondere i vestiti di ${d.b} mentre è sotto la doccia e ti chiede di fare da palo.`, def: 1,
     o: [['Ci sto', () => R() < 0.3 ? { sp: 2, fid: -4, _r: 'Il mister vi ha beccati: giro di campo extra per tutti e due.' } : { sp: 3, morale: 2 }, 'Risate per tutta la settimana.'],
         ['Lascio perdere', { sp: -1 }, '"Che noia che sei."']] },
+  // V.0.25.1: nelle categorie dove non ci sono gli assistenti dell'AIA, la bandierina la tiene un dirigente… o chi non gioca
+  { k: 'guardalinee', fit: 2, from: 'Il dirigente accompagnatore', when: c => c.senior && c.age >= 18 && c.tier >= 6 && c.inSeason && c.matchSoon && (c.out || c.benchRun >= 1), t: 'Manca il guardalinee di parte',
+    b: 'Domenica il dirigente che fa da assistente di parte non c\'è. «Tanto non giochi dall\'inizio: la bandierina nel primo tempo la tieni tu?»', def: 0,
+    o: [['Va bene, la tengo io', () => R() < 0.25 ? { sp: 3, fid: 2, morale: -1, _r: 'Un fuorigioco dubbio sventolato contro di voi: in panchina qualcuno ti guarda storto, ma il mister ringrazia.' } : { sp: 3, fid: 2 }, 'Primo tempo con la bandierina in mano: la squadra apprezza.'],
+        ['Meglio di no, mi scaldo per entrare', { fid: -1 }, 'Trovano un altro: il magazziniere.']] },
   // ---------------- ragazzi ----------------
   { k: 'rappr', fit: 1, from: 'Federazione — Rappresentativa', when: c => c.age >= 13 && c.age <= 18 && c.inSeason && c.form >= 6.7, t: 'Convocazione in Rappresentativa',
     b: 'Le tue prestazioni sono state notate: sei convocato per un raduno della Rappresentativa regionale.', def: 0,

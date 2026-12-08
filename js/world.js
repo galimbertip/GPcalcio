@@ -103,18 +103,47 @@ function refPool(key) {
   }
   return (S.refs[key] = out);
 }
+/* V.0.25.1: chi arbitra dipende dalla categoria (regolamenti AIA/FIGC/LND):
+   Serie A e B arbitro, due assistenti, quarto uomo, VAR e AVAR (designati in tutta Italia); Serie C arbitro, assistenti, quarto uomo (FVS a chiamata);
+   Serie D arbitro e assistenti da tutta Italia; Eccellenza e Promozione arbitro e assistenti del comitato regionale;
+   Prima, Seconda e Terza Categoria solo l'arbitro della sezione locale, con gli «assistenti di parte» (un dirigente per squadra);
+   giovanili nazionali arbitro e assistenti; giovanili regionali e provinciali solo l'arbitro; Esordienti il dirigente-arbitro della squadra di casa;
+   Pulcini, Primi Calci e Piccoli Amici l'autoarbitraggio (i bambini, con l'aiuto degli istruttori). */
+function refMode(LM) {
+  const cid = typeof LM.h === 'number' ? LM.h : LM.a, c = typeof cid === 'number' ? club(cid) : null, cp = typeof compById === 'function' ? compById(LM.compId) : null;
+  if (c && c.nat) { const t = FXL[c.lg] ? FXL[c.lg].lv : 0; return { crew: t === 0 ? 'var' : t <= 1 ? 'quarto' : 'terna', lv: t === 0 ? 'a' : t <= 2 ? 'b' : 'c', nat: c.nat }; }
+  if (cp && cp.kind === 'youth') {
+    const key = cp.catKey || (LM.fmt && LM.fmt.n);
+    if (cp.base) return { crew: (LM.fmt && LM.fmt.n >= 9) || key === 'es' ? 'dirigente' : 'auto', lv: 'c', nat: 'ITA' };
+    if (cp.yt && !cp.dil) return { crew: 'terna', lv: 'b', nat: 'ITA' };
+    return { crew: 'solo', lv: 'c', nat: 'ITA', local: 1 };
+  }
+  const t = c ? c.tier : 0;
+  return { crew: t <= 1 ? 'var' : t === 2 ? 'quarto' : t <= 5 ? 'terna' : 'solo', lv: t <= 1 ? 'a' : t <= 3 ? 'b' : 'c', nat: 'ITA', local: t >= 4 ? 1 : 0 };
+}
 function refFor(LM) {
-  if (LM.ref) return LM.ref;
-  const cid = typeof LM.h === 'number' ? LM.h : LM.a, c = typeof cid === 'number' ? club(cid) : null;
-  const nat = c && c.nat ? c.nat : 'ITA', t = c ? (c.nat ? (FXL[c.lg] ? FXL[c.lg].eq : 0) : c.tier) : 0, lv = t <= 1 ? 'a' : t <= 3 ? 'b' : 'c', pool = refPool(nat + ':' + lv), rng = lmRng(LM.M.seed + 31);
+  if (LM.ref && LM.ref.crew) return LM.ref;
+  const md = refMode(LM), cid = typeof LM.h === 'number' ? LM.h : LM.a, c = typeof cid === 'number' ? club(cid) : null;
+  const nat = md.nat, lv = md.lv, pool = refPool(nat + ':' + lv), rng = lmRng(LM.M.seed + 31);
   const pk = () => pool[Math.floor(rng() * pool.length)], a = pk(); let b = pk(), d = pk(); if (b === a) b = pool[(pool.indexOf(a) + 1) % pool.length];
-  LM.ref = { n: a.n, sez: a.sez, k: nat + ':' + lv, i: pool.indexOf(a), as: [b.n, pool[(pool.indexOf(a) + 3) % pool.length].n], q: d.n, var: lv === 'a' ? pool[(pool.indexOf(a) + 5) % pool.length].n : null };
+  // sezione: in Serie A-D da tutta Italia; dai dilettanti in giù della zona (la città di un club vicino)
+  let sez = a.sez;
+  if (md.local && c && !c.nat) { const near = S.clubs.filter(x => !x.nat && cityDist(x, c) < 35); sez = (near.length ? near[Math.floor(rng() * near.length)] : c).city; }
+  LM.ref = { n: a.n, sez, k: nat + ':' + lv, i: pool.indexOf(a), crew: md.crew,
+    as: ['var', 'quarto', 'terna'].includes(md.crew) ? [b.n, pool[(pool.indexOf(a) + 3) % pool.length].n] : null,
+    q: md.crew === 'var' || md.crew === 'quarto' ? d.n : null, var: md.crew === 'var' ? pool[(pool.indexOf(a) + 5) % pool.length].n : null,
+    avar: md.crew === 'var' ? pool[(pool.indexOf(a) + 7) % pool.length].n : null };
+  if (md.crew === 'dirigente' || md.crew === 'auto') { const h = lmClub(LM.h); LM.ref.n = md.crew === 'dirigente' ? NOMI[Math.floor(rng() * NOMI.length)] + ' ' + COGNOMI[Math.floor(rng() * COGNOMI.length)] : null; LM.ref.casa = h.name; }
   return LM.ref;
 }
 function refLine(LM) {
   if (!LM || !LM.M) return '';
-  const r = refFor(LM), z = refPool(r.k)[r.i];
-  return `<div class="mute" style="font-size:.8rem;text-align:center;margin-top:4px">Arbitro <b>${esc(r.n)}</b>${r.sez ? ' (sezione di ' + esc(r.sez) + ')' : ''}${z && z.p ? ` · ${z.p} partite con noi, ${z.y} gialli, ${z.r} rossi` : ''} · assistenti ${esc(r.as.join(' e '))} · quarto uomo ${esc(r.q)}${r.var ? ' · VAR ' + esc(r.var) : ''}</div>`;
+  const r = refFor(LM), z = refPool(r.k)[r.i], st = 'font-size:.8rem;text-align:center;margin-top:4px';
+  if (r.crew === 'auto') return `<div class="mute" style="${st}">Autoarbitraggio: i bambini si fermano da soli quando c'è un fallo, con l'aiuto degli istruttori (dirigente garante di ${esc(r.casa)}).</div>`;
+  if (r.crew === 'dirigente') return `<div class="mute" style="${st}">Arbitra il dirigente-arbitro di ${esc(r.casa)}, <b>${esc(r.n)}</b> (attività di base: niente arbitri dell'AIA).</div>`;
+  const stats = z && z.p ? ` · ${z.p} partite con noi, ${z.y} gialli, ${z.r} rossi` : '';
+  const crew = r.crew === 'solo' ? ' · assistenti di parte (un dirigente per squadra)' : ` · assistenti ${esc(r.as[0])} e ${esc(r.as[1])}` + (r.q ? ` · quarto uomo ${esc(r.q)}` : '') + (r.var ? ` · VAR ${esc(r.var)}, AVAR ${esc(r.avar)}` : r.crew === 'quarto' && r.k.startsWith('ITA') ? ' · FVS (revisione a chiamata)' : '');
+  return `<div class="mute" style="${st}">Arbitro <b>${esc(r.n)}</b>${r.sez ? ' (sezione di ' + esc(r.sez) + ')' : ''}${stats}${crew}</div>`;
 }
 // a fine partita: le statistiche dell'arbitro
 function refCount(LM) {

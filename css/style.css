@@ -262,3 +262,10 @@ tr.lm-sub td{background:rgba(127,127,127,.07)}
   .lm-score{font-size:.9rem}
   .lm-res{font-size:1.4rem}
 }
+
+/* V.0.25.1: cronaca completa, si scorre */
+.lm-feed{max-height:340px;overflow-y:auto;padding-right:4px}
+.lm-feed .lm-d{color:var(--mute);font-size:.82rem;padding-left:18px;border-bottom:0}
+.lm-ico{display:inline-flex;align-items:center;justify-content:center;min-width:36px;padding:4px 8px}
+.lm-ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:8px}
+.lm-ctl select{width:auto;padding:4px}
