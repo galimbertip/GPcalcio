@@ -182,11 +182,25 @@ function ytSeasonEnd() {
   S.yt.comps.filter(c => c.dil != null && c.lvl < 2).forEach(c => { const t = sortedTable(c);
     t.forEach((r, i) => { const x = club(r.id); x.yl = x.yl || {}; const l = ytDilLvl(x, c.yk); if (i === 0 && l === 0) { x.yl[c.yk] = 1; if (x.id === my) lines.push(`${YT_CNAME[c.yk]}: promossi nel campionato regionale!`); } else if (i >= t.length - 2 && l === 1) { x.yl[c.yk] = 0; if (x.id === my) lines.push(`${YT_CNAME[c.yk]}: retrocessi nel campionato provinciale.`); } }); });
   // i ragazzi: chi cambia squadra per età, chi esce dal vivaio (in prima squadra o libero)
-  const nextS = S.season + 1, ccid = typeof coachCid === 'function' ? coachCid() : null, myUp = [], myOut = [];
+  const nextS = S.season + 1, ccid = typeof coachCid === 'function' ? coachCid() : null, myUp = [], myOut = [], myQuit = [], myCut = [], myMove = [], myIn = [], myUpC = [];
   const gradN = {}, grads = Object.values(DB.pl).filter(x => x.cl === -3).sort((a, b) => b.ovr - a.ovr);   // i migliori per primi
   for (const x of grads) {
     const c = club(x.yc), d = ytD(x, nextS), k = c && ytLive(c) ? ytKeyFor(c, d) : null;
-    if (k) { x.yk = k; continue; }
+    if (k) {
+      // V.0.25.2: la squadra resta quella della sua annata; solo qualche caso: chi smette, chi viene lasciato andare, chi passa a un club più grande, chi gioca sotto età
+      const team = ytTeam(c.id, x.yk), rank = team.indexOf(x) / Math.max(1, team.length - 1), mineC = c.id === my;
+      const quit = 0.015 + (rank > 0.8 ? 0.04 : 0) + (d >= 16 ? 0.015 : 0), cut = ytType(c) !== 'dil' && rank > 0.88 ? 0.35 : 0;
+      const r = R();
+      if (r < quit + cut) { x.cl = -2; x.ret = nextS; delete x.yc; delete x.yk; if (mineC) (r < quit ? myQuit : myCut).push(x); continue; }
+      if (rank < 0.12 && R() < 0.06) {   // un club più grande lo vuole (stessa categoria)
+        const big = S.clubs.filter(z => ytLive(z) && z.id !== c.id && z.youth > c.youth + 3 && cityDist(z, c) < 60 && ytKeyFor(z, d)).sort((p2, q2) => q2.youth - p2.youth)[0];
+        if (big) { x.yc = big.id; x.yk = ytKeyFor(big, d); if (mineC) myMove.push([x, big]); if (big.id === my) myIn.push([x, c]); continue; }
+      }
+      x.yk = k;
+      const cats = ytCats(c).map(z => z[0]), up = cats[cats.indexOf(k) - 1];
+      if (up && rank < 0.05 && x.pa > x.ovr + 10 && R() < 0.35) { x.yk = up; x.yup = 1; if (mineC) myUpC.push([x, up]); } else delete x.yup;   // sotto età nella categoria sopra
+      continue;
+    }
     // fuori età: i migliori salgono in prima squadra (al massimo quattro per società), gli altri cercano squadra
     const ros = c && c.id >= 0 ? rosterOf(c.id) : [], same = ros.filter(z => z.ruolo === x.ruolo).sort((a, b) => a.ovr - b.ovr), worst = same.length ? same[0].ovr : 0;
     gradN[x.yc] = gradN[x.yc] || 0;
@@ -204,7 +218,11 @@ function ytSeasonEnd() {
     const nm = l => l.map(x => `${x.nome} ${x.cognome} (${x.ruolo}, ${x.ovr.toFixed(0)})`).join(', ');
     addMsg('Settore giovanile — ' + club(my).name, 'Il vivaio della nuova stagione', (lines.length ? lines.join('\n') + '\n\n' : '') +
       (myUp.length ? `Salgono in prima squadra dalla Primavera/Juniores: ${nm(myUp)}.\n` : '') + (myOut.length ? `Lasciano il vivaio (fuori età, non confermati): ${nm(myOut)}.\n` : '') +
-      `Ogni ragazzo passa nella squadra della sua età; nell'annata più piccola arrivano i nuovi. Li trovi nella pagina Settore giovanile.`);
+      (myUpC.length ? `Giocheranno sotto età nella categoria superiore: ${myUpC.map(([x, k]) => x.nome + ' ' + x.cognome + ' (' + ytName(club(my), k) + ')').join(', ')}.\n` : '') +
+      (myMove.length ? `Passano a un settore giovanile più grande: ${myMove.map(([x, z]) => x.nome + ' ' + x.cognome + ' (' + z.name + ')').join(', ')}.\n` : '') +
+      (myIn.length ? `Arrivano da altre società: ${myIn.map(([x, z]) => x.nome + ' ' + x.cognome + ' (da ' + z.name + ')').join(', ')}.\n` : '') +
+      (myCut.length ? `Non confermati: ${nm(myCut)}.\n` : '') + (myQuit.length ? `Smettono di giocare: ${nm(myQuit)}.\n` : '') +
+      `Gli altri passano insieme alla categoria della loro annata; nelle squadre arrivano i nuovi solo dove servono. Li trovi nella pagina Settore giovanile.`);
   }
   S.yt.s = -1;   // a settembre si rifanno i campionati
 }

@@ -108,7 +108,7 @@ function scoutsBind() {
 }
 
 /* ---------- mercato in uscita (allenatore) ---------- */
-const LOAN_F = { pre: 'Prestito secco', dr: 'Prestito con diritto di riscatto', ob: 'Prestito con obbligo di riscatto', def: 'Cessione definitiva' };
+const LOAN_F = { pre: 'Prestito secco', dr: 'Prestito con diritto di riscatto', ob: 'Prestito con obbligo di riscatto', obc: 'Prestito con obbligo di riscatto condizionato', def: 'Cessione definitiva' };
 function cmAffil() { const c = club(S.coach.job.clubId); return c.affil != null && club(c.affil) ? [club(c.affil)] : []; }
 // squadre adatte: per i prestiti anche categorie sotto (dove il giocatore può giocare), per le cessioni il suo livello
 function destClubs(me, ovr, loan) {
@@ -129,12 +129,14 @@ async function cmPropose(id) {
     <span>A chi</span><span><select id="pD" style="width:auto"><option value="">al miglior offerente</option>${dests.map(z => `<option value="${z.id}">${esc(z.name)} (${esc(lgName(z))})${aff.includes(z) ? ' · affiliata' : ''}</option>`).join('')}</select></span>
     <span>Stipendio (prestiti)</span><span><select id="pW" style="width:auto">${[100, 75, 50, 25, 0].map(v => `<option value="${v}">${v}% lo paga chi lo prende</option>`).join('')}</select></span>
     <span>Minutaggio (prestiti)</span><span><label style="display:flex;gap:6px;align-items:center;margin:0;width:auto"><input type="checkbox" id="pG" style="width:auto"> garantito: deve giocare titolare</label></span>
-    <span>Recompra (cessioni)</span><span><select id="pR" style="width:auto"><option value="0">nessuna</option>${[1.5, 2, 3].map(k => `<option value="${Math.round(val * k / 1000) * 1000}">${eur(Math.round(val * k / 1000) * 1000)}</option>`).join('')}</select></span>
+    <span>Obbligo condizionato</span><span><select id="pC" style="width:auto">${LN_CONDS.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></span>
+    <span>Durata (prestiti)</span><span><select id="pY" style="width:auto"><option value="1">fino al 30 giugno</option><option value="2">biennale</option></select></span>
+    <span>Recompra / controriscatto</span><span><select id="pR" style="width:auto"><option value="0">nessuna</option>${[1.5, 2, 3].map(k => `<option value="${Math.round(val * k / 1000) * 1000}">${eur(Math.round(val * k / 1000) * 1000)}</option>`).join('')}</select></span>
     <span>% sulla rivendita</span><span><select id="pS" style="width:auto">${[0, 10, 20, 30, 50].map(v => `<option value="${v}">${v}%</option>`).join('')}</select></span></div>
     <p class="mute" style="font-size:.82rem">Più chiedi (stipendio a carico loro, minutaggio garantito, recompra, percentuale) più è difficile che accettino o meno pagano. Le affiliate accettano i prestiti con minutaggio garantito. Il DS lavora nelle settimane di mercato aperto.</p>`;
-  const r = await modal('Proponi ' + esc(x.cognome), body, [['Annulla'], ['Dai mandato al DS', 'pri']], () => ({ f: $('#pF').value, cl: $('#pD').value, ws: +$('#pW').value, gm: $('#pG').checked, rb: +$('#pR').value, so: +$('#pS').value }));
+  const r = await modal('Proponi ' + esc(x.cognome), body, [['Annulla'], ['Dai mandato al DS', 'pri']], () => ({ f: $('#pF').value, cl: $('#pD').value, ws: +$('#pW').value, gm: $('#pG').checked, rb: +$('#pR').value, so: +$('#pS').value, c: lnCondParse($('#pC').value), dur: +$('#pY').value || 1 }));
   if (r.i !== 1) return;
-  const m = cmState(), d = r.data; d.cl = d.cl === '' ? null : +d.cl; d.since = S.season * 60 + S.week;
+  const m = cmState(), d = r.data; if (d.f !== 'obc') d.c = null; if (d.f === 'def') d.dur = 1; if (d.f === 'pre') d.rb = 0; d.cl = d.cl === '' ? null : +d.cl; d.since = S.season * 60 + S.week;
   (m.dest = m.dest || {})[x.id] = d; m.marks[x.id] = d.f === 'def' ? 'vendi' : 'prest';
   toast(`Mandato al DS: ${LOAN_F[d.f].toLowerCase()}${d.cl != null ? ' → ' + club(d.cl).name : ''}.`); saveLocal(); render();
 }
@@ -155,7 +157,7 @@ function cmDestOffer(m, x, c) {
   if (why) { if (d.cl != null) { addMsg('DS — ' + c.name, 'No di ' + b.name + ' per ' + x.cognome, `${b.name}: ${why}. Proviamo con un'altra squadra?`); delete m.dest[x.id]; } return {}; }
   const V = playerValue(x.ovr, x.eta, c.tier) * (b.tier < c.tier ? 1.2 : 1);
   const fee = d.f === 'def' ? Math.round(V * rnd(0.8, 1.05) * (1 - d.so / 300) * (d.rb ? 0.92 : 1) / 500) * 500 : d.f === 'pre' ? 0 : Math.round(V * rnd(0.05, 0.12) / 500) * 500;
-  const risc = d.f === 'dr' || d.f === 'ob' ? Math.round(V * rnd(0.8, 1.05) / 500) * 500 : 0;
+  const risc = d.f !== 'def' && d.f !== 'pre' ? Math.round(V * rnd(0.8, 1.05) / 500) * 500 : 0;
   return { b, fee, risc, d };
 }
 // prestiti in corso: presenze, voti, crescita (ogni settimana di campionato)
@@ -174,14 +176,18 @@ function cmLoanWeek(m) {
 }
 // fine stagione: rientro, riscatto con diritto (se ha giocato bene) o con obbligo
 function cmLoanEnd(m, c) {
-  const back = [], lines = [];
+  const back = [], lines = [], keep = [];
   (m.out || []).forEach(x => {
     const l = x.ln || { p: 0, v: [], g: 0, f: 'pre', o0: x.ovr }, avg = l.v.length ? l.v.reduce((a, b) => a + b, 0) / l.v.length : null, gr = x.ovr - (l.o0 || x.ovr), b = club(l.cl);
     const st = `${x.cognome} (${b ? b.name : '?'}): ${l.p} presenze${l.g ? ', ' + l.g + ' gol' : ''}${avg ? ', media ' + avg.toFixed(2) : ''}${gr > 0.3 ? ', è cresciuto (+' + gr.toFixed(1) + ')' : ''}`;
-    if (l.f === 'ob' || (l.f === 'dr' && avg && avg >= 6.4 && R() < 0.6)) { if (typeof coachDbOut === 'function') coachDbOut(x, l.cl, 'riscatto'); { const q = Math.round((l.risc || 0) * CM_SHARE); m.budget += q; m.inc = (m.inc || 0) + q; } m.log.unshift({ s: S.season, w: S.week, t: 'out', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: 'riscattato', c: b ? b.name : '', f: l.risc || 0 }); lines.push(st + ` → riscattato per ${eur(l.risc || 0)}.`); return; }
+    if (l.u != null && l.u > S.season) { keep.push(x); lines.push(st + ' → resta in prestito anche la prossima stagione (biennale).'); l.p = 0; l.g = 0; l.v = []; return; }
+    const met = l.f !== 'obc' || lnCondMet(l.c, l.cl, l.p, l.g);
+    if (l.f === 'obc') lines.push(`${x.cognome}: obbligo di riscatto ${lnCondTxt(l.c)} — ${met ? 'condizione raggiunta' : 'condizione non raggiunta'}.`);
+    if (l.f === 'ob' || (l.f === 'obc' && met) || (l.f === 'dr' && avg && avg >= 6.4 && R() < 0.6)) {
+      if (l.rb) (m.sold = m.sold || []).push({ n: x.nome + ' ' + x.cognome, x: Object.assign({}, x, { ln: undefined }), cl: l.cl, rb: l.rb, rbv: l.rb, so: 0, s: S.season, ovr: x.ovr, o0: x.ovr, eta: x.eta, pot: x.pot || x.ovr }); if (typeof coachDbOut === 'function') coachDbOut(x, l.cl, 'riscatto'); { const q = Math.round((l.risc || 0) * CM_SHARE); m.budget += q; m.inc = (m.inc || 0) + q; } m.log.unshift({ s: S.season, w: S.week, t: 'out', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: 'riscattato', c: b ? b.name : '', f: l.risc || 0 }); lines.push(st + ` → riscattato per ${eur(l.risc || 0)}.`); return; }
     delete x.ln; x.nuovo = 0; back.push(x); lines.push(st + ' → rientra.');
   });
-  m.out = [];
+  m.out = keep;
   return { back, lines };
 }
 // cessioni passate: recompra e percentuale sulla rivendita
@@ -211,7 +217,7 @@ function cmBuyBack(i) {
 function cmOutHTML(m) {
   const aff = cmAffil(), out = (m.out || []), sold = (m.sold || []).filter(o => o.rb || o.so);
   const lo = out.map(x => { const l = x.ln || {}, avg = l.v && l.v.length ? (l.v.reduce((a, b) => a + b, 0) / l.v.length).toFixed(2) : '—', gr = x.ovr - (l.o0 || x.ovr);
-    return `<tr><td><b>${esc(x.cognome)}</b> <span class="mute">${x.eta} anni</span></td><td>${esc((club(l.cl) || {}).name || '?')}</td><td>${esc(LOAN_F[l.f] || 'prestito')}${l.gm ? ' · minutaggio garantito' : ''}</td><td class="n">${l.ws != null ? l.ws + '%' : '—'}</td><td class="n">${l.p || 0}</td><td class="n">${avg}</td><td class="n ${gr > 0.3 ? 'ok-t' : ''}">${gr > 0.05 ? '+' + gr.toFixed(1) : '—'}</td></tr>`; }).join('');
+    return `<tr><td><b>${esc(x.cognome)}</b> <span class="mute">${x.eta} anni</span></td><td>${esc((club(l.cl) || {}).name || '?')}</td><td>${esc(lnDesc(Object.assign({}, l, { ws: null })))}${l.gm ? ' · minutaggio garantito' : ''}</td><td class="n">${l.ws != null ? l.ws + '%' : '—'}</td><td class="n">${l.p || 0}</td><td class="n">${avg}</td><td class="n ${gr > 0.3 ? 'ok-t' : ''}">${gr > 0.05 ? '+' + gr.toFixed(1) : '—'}</td></tr>`; }).join('');
   const so = sold.map((o, i) => `<tr><td><b>${esc(o.n)}</b></td><td>${esc(club(o.cl).name)}</td><td class="n">${o.rb ? eur(o.rbv || o.rb) : '—'}</td><td class="n">${o.so ? o.so + '%' : '—'}${o.resold ? ' (già incassata)' : ''}</td><td class="n">${o.rb ? `<button data-rb="${m.sold.indexOf(o)}">Esercita recompra</button>` : ''}</td></tr>`).join('');
   return `<div class="card"><h3>Società affiliate</h3>${aff.length ? aff.map(z => `<p style="margin:4px 0">${crest(z)} <a class="lnk" data-lc="${z.id}">${esc(z.name)}</a> · ${esc(lgName(z))} — accetta i tuoi giovani in prestito con minutaggio garantito</p>`).join('') : '<p class="mute">Nessuna affiliata. Puoi chiederne una alla società in «Richieste alla società».</p>'}</div>
    ${lo ? `<div class="card"><h3>I nostri in prestito</h3><table><tr><th>Giocatore</th><th>Squadra</th><th>Formula</th><th class="n">Stipendio a loro</th><th class="n">Pres</th><th class="n">Media</th><th class="n">Crescita</th></tr>${lo}</table></div>` : ''}
@@ -229,11 +235,13 @@ async function mkPropose(id) {
     <span>A chi</span><span><select id="pD" style="width:auto"><option value="">al miglior offerente</option>${dests.map(z => `<option value="${z.id}">${esc(z.name)} (${esc(lgName(z))})${aff.includes(z) ? ' · affiliata' : ''}</option>`).join('')}</select></span>
     <span>Stipendio (prestiti)</span><span><select id="pW" style="width:auto">${[100, 75, 50, 25, 0].map(v => `<option value="${v}">${v}% lo paga chi lo prende</option>`).join('')}</select></span>
     <span>Minutaggio (prestiti)</span><span><label style="display:flex;gap:6px;align-items:center;margin:0;width:auto"><input type="checkbox" id="pG" style="width:auto"> garantito</label></span>
-    <span>Recompra (cessioni)</span><span><select id="pR" style="width:auto"><option value="0">nessuna</option>${[1.5, 2, 3].map(k => `<option value="${Math.round(val * k / 1000) * 1000}">${eur(Math.round(val * k / 1000) * 1000)}</option>`).join('')}</select></span>
+    <span>Obbligo condizionato</span><span><select id="pC" style="width:auto">${LN_CONDS.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></span>
+    <span>Durata (prestiti)</span><span><select id="pY" style="width:auto"><option value="1">fino al 30 giugno</option><option value="2">biennale</option></select></span>
+    <span>Recompra / controriscatto</span><span><select id="pR" style="width:auto"><option value="0">nessuna</option>${[1.5, 2, 3].map(k => `<option value="${Math.round(val * k / 1000) * 1000}">${eur(Math.round(val * k / 1000) * 1000)}</option>`).join('')}</select></span>
     <span>% sulla rivendita</span><span><select id="pS" style="width:auto">${[0, 10, 20, 30, 50].map(v => `<option value="${v}">${v}%</option>`).join('')}</select></span></div>`;
-  const r = await modal('Proponi ' + esc(mkNm(x)), body, [['Annulla'], ['Metti sul mercato', 'pri']], () => ({ f: $('#pF').value, cl: $('#pD').value, ws: +$('#pW').value, gm: $('#pG').checked, rb: +$('#pR').value, so: +$('#pS').value }));
+  const r = await modal('Proponi ' + esc(mkNm(x)), body, [['Annulla'], ['Metti sul mercato', 'pri']], () => ({ f: $('#pF').value, cl: $('#pD').value, ws: +$('#pW').value, gm: $('#pG').checked, rb: +$('#pR').value, so: +$('#pS').value, c: lnCondParse($('#pC').value), dur: +$('#pY').value || 1 }));
   if (r.i !== 1) return;
-  const m = MK(), d = r.data; d.cl = d.cl === '' ? null : +d.cl;
+  const m = MK(), d = r.data; if (d.f !== 'obc') d.c = null; if (d.f === 'def') d.dur = 1; if (d.f === 'pre') d.rb = 0; d.cl = d.cl === '' ? null : +d.cl;
   (m.dest = m.dest || {})[x.id] = d; m.sale[x.id] = d.f === 'def' ? 'v' : 'p';
   toast('Giocatore proposto: le offerte arrivano a mercato aperto.'); saveLocal(); render();
 }

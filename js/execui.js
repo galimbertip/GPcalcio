@@ -139,7 +139,7 @@ XVIEWS.rosa = () => {
   const xi = new Set(dbBestXI(rosterOf(cid)).map(x => x.id));
   const ros = rosterOf(cid).slice().sort((a, b) => MK_ORDER[a.ruolo] - MK_ORDER[b.ruolo] || b.ovr - a.ovr);
   const away = Object.values(DB.pl).filter(x => x.ln && x.ln.o === cid), caps = typeof clubCaps === 'function' ? clubCaps(cid) : null;
-  const st = x => { const n = mkOpenFor(x.id); return (xi.has(x.id) ? ' <span class="pill">titolare</span>' : '') + (x.ln ? ` <span class="pill">in prestito dal ${esc(club(x.ln.o).name)}${x.ln.ob ? ', obbligo ' + eur(x.ln.dr) : x.ln.dr ? ', riscatto ' + eur(x.ln.dr) : ''}</span>` : '') +
+  const st = x => { const n = mkOpenFor(x.id); return (xi.has(x.id) ? ' <span class="pill">titolare</span>' : '') + (x.ln ? ` <span class="pill">in prestito dal ${esc(club(x.ln.o).name)}${x.ln.dr ? ', ' + esc(lnDesc(x.ln).split(' · ').slice(1, 3).join(', ')) : ''}</span>` : '') +
     (m.sale[x.id] === 'v' ? ' <span class="pill gold">in vendita</span>' : m.sale[x.id] === 'p' ? ' <span class="pill gold">da prestare</span>' : '') + (n ? ' <span class="pill gold">trattativa</span>' : '') + (x.pre ? ' <span class="pill">ha firmato altrove</span>' : ''); };
   return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">${mkHead()}
    <div class="card"><h3>Rosa (${ros.length} giocatori)</h3>
@@ -149,7 +149,7 @@ XVIEWS.rosa = () => {
       <td>${x.ln ? '' : `<select data-sl="${x.id}" style="width:auto"><option value="">Non in vendita</option><option value="v" ${m.sale[x.id] === 'v' ? 'selected' : ''}>In vendita</option><option value="p" ${m.sale[x.id] === 'p' ? 'selected' : ''}>Da prestare</option></select>`}</td>
       <td class="n" style="white-space:nowrap">${x.ln ? '' : `<button data-prop="${x.id}" title="Cessione o prestito con le tue condizioni">Proponi</button> <button data-ren="${x.id}" ${mkOpenFor(x.id) ? 'disabled' : ''}>Rinnova</button> <button class="no" data-resc="${x.id}">Rescindi</button>`}</td></tr>`).join('')}</table>
     <p class="mute" style="font-size:.8rem">Chi è "in vendita" o "da prestare" riceve offerte durante la sessione di mercato; per i titolari bravi arrivano offerte anche se non sono sul mercato. I contratti in rosso scadono a fine stagione: se non rinnovi, il giocatore se ne va a parametro zero. La rescissione costa una parte degli ingaggi che restano (molto meno, nei dilettanti, nelle liste di svincolo di dicembre e di fine stagione).</p></div>
-   ${away.length ? `<div class="card"><h3>In prestito altrove</h3><table class="stack"><tr><th>Giocatore</th><th>Pos.</th><th class="n">Età</th><th>Squadra</th><th>Formula</th><th>Gioca?</th><th class="n">Stipendio a loro</th></tr>${away.map(x => `<tr><td>${mkPlLink(x)}</td><td>${posLab(x)}</td><td class="n">${plEta(x)}</td><td>${mkClLink(x.cl, x)}</td><td>${x.ln.ob ? 'obbligo di riscatto ' + eur(x.ln.dr) : x.ln.dr ? 'diritto di riscatto ' + eur(x.ln.dr) : 'prestito secco'}</td><td>${x.gm ? '<span class="ok-t">minutaggio garantito</span>' : dbBestXI(rosterOf(x.cl)).includes(x) ? 'titolare' : '<span class="bad-t">poco</span>'}</td><td class="n">${x.ln.ws != null ? x.ln.ws + '%' : '100%'}</td></tr>`).join('')}</table></div>` : ''}
+   ${away.length ? `<div class="card"><h3>In prestito altrove</h3><table class="stack"><tr><th>Giocatore</th><th>Pos.</th><th class="n">Età</th><th>Squadra</th><th>Formula</th><th>Gioca?</th><th class="n">Stipendio a loro</th></tr>${away.map(x => `<tr><td>${mkPlLink(x)}</td><td>${posLab(x)}</td><td class="n">${plEta(x)}</td><td>${mkClLink(x.cl, x)}</td><td>${esc(lnDesc(x.ln))}</td><td>${x.gm ? '<span class="ok-t">minutaggio garantito</span>' : dbBestXI(rosterOf(x.cl)).includes(x) ? 'titolare' : '<span class="bad-t">poco</span>'}</td><td class="n">${x.ln.ws != null ? x.ln.ws + '%' : '100%'}</td></tr>`).join('')}</table></div>` : ''}
    ${typeof bDsHTML === 'function' ? bDsHTML() : ''}
    ${typeof mkOutHTML === 'function' ? mkOutHTML() : ''}</div>`;
 };
@@ -219,16 +219,19 @@ async function mkBidUI(id) {
   if (x.cl === -1 || x.cl === mkMine()) { const er = x.cl === -1 ? mkStart(id, 'buy', {}) : mkStart(id, 'ren', {}); toast(er || 'Contatti avviati: trovi la richiesta del procuratore in Trattative'); if (!er) { VIEW = 'trattative'; } saveLocal(); render(); return; }
   const v = mkValue(x);
   const r = await modal(`Offerta per ${esc(mkNm(x))}`, `<div class="kv"><span>Squadra</span><span>${esc(club(x.cl).name)} (${lgName(club(x.cl))})</span><span>Valore stimato</span><span>${eur(v)}</span><span>Contratto</span><span>ancora ${x.ct} ${x.ct > 1 ? 'stagioni' : 'stagione'}</span>${x.cr ? `<span>Clausola rescissoria</span><span>${eur(x.cr)}</span>` : ''}<span>Budget</span><span>${eur(Math.round(S.exec.cl.budget.tr))}</span></div>
-    <label>Formula</label><select id="mF">${[['def', 'Acquisto a titolo definitivo'], ['pre', 'Prestito secco (fino a fine stagione)'], ['dr', 'Prestito con diritto di riscatto'], ['ob', 'Prestito con obbligo di riscatto']].concat(pz ? [['pz', 'Precontratto a parametro zero (arriva a giugno)']] : []).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select>
+    <label>Formula</label><select id="mF">${[['def', 'Acquisto a titolo definitivo'], ['pre', 'Prestito secco (fino a fine stagione)'], ['dr', 'Prestito con diritto di riscatto'], ['ob', 'Prestito con obbligo di riscatto'], ['obc', 'Prestito con obbligo di riscatto condizionato']].concat(pz ? [['pz', 'Precontratto a parametro zero (arriva a giugno)']] : []).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select>
     <label>Cifra alla società adesso (€) — per i prestiti è il costo del prestito</label><input id="mFee" type="number" min="0" step="500" value="${Math.round(v * 0.85 / 500) * 500}" oninput="moneyHint(this)"><span class="money-hint"></span>
     <label>Riscatto a fine prestito (€)</label><input id="mRisc" type="number" min="0" step="500" value="${Math.round(v / 500) * 500}" oninput="moneyHint(this)"><span class="money-hint"></span>
+    <label>Condizione dell'obbligo (solo obbligo condizionato)</label><select id="mC">${LN_CONDS.map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select>
+    <label>Durata (prestiti)</label><select id="mY"><option value="1">fino al 30 giugno</option><option value="2">biennale (due stagioni)</option></select>
+    <label>Controriscatto a loro favore (prestiti con riscatto: abbassa le pretese)</label><select id="mRb"><option value="0">nessuno</option>${[1.4, 1.8, 2.5].map(k => `<option value="${Math.round(v * k / 1000) * 1000}">${eur(Math.round(v * k / 1000) * 1000)}</option>`).join('')}</select>
     <label>Pagamento della cifra</label><select id="mRate"><option value="1">tutto subito</option><option value="2">in 2 rate (metà adesso, metà alla prossima estate)</option><option value="3">in 3 rate (un terzo l'anno)</option></select>
     <label>Contropartita tecnica (un tuo giocatore che va a loro)</label><select id="mCp"><option value="">nessuna</option>${rosterOf(mkMine()).filter(y => !y.ln && y.id !== x.id).sort((a, b) => mkValue(b) - mkValue(a)).slice(0, 25).map(y => `<option value="${y.id}">${esc(mkNm(y))} · ${PG_S[bestPos(y)]} · ${eur(mkValue(y))}</option>`).join('')}</select>
     <label>Percentuale sulla futura rivendita a loro (solo definitivo)</label><select id="mSo">${[0, 10, 15, 20, 30].map(n => `<option value="${n}">${n ? n + '%' : 'nessuna'}</option>`).join('')}</select>
     <p class="mute" style="font-size:.8rem">La società risponde la settimana dopo: accetta, chiede di più o rifiuta. Con l'accordo tra le società si tratta il contratto con il giocatore. Il riscatto si paga a fine stagione. Una percentuale sulla rivendita abbassa la cifra che chiedono. Con le rate il budget di oggi paga solo la prima: le altre si tolgono dal budget delle estati successive. Una contropartita tecnica vale come parte del prezzo.</p>`,
-    [['Annulla'], ['Invia', 'pri']], () => ({ f: $('#mF').value, fee: +$('#mFee').value || 0, risc: +$('#mRisc').value || 0, so: +$('#mSo').value || 0, rate: +$('#mRate').value || 1, cp: $('#mCp').value ? +$('#mCp').value : null }));
+    [['Annulla'], ['Invia', 'pri']], () => ({ f: $('#mF').value, fee: +$('#mFee').value || 0, risc: +$('#mRisc').value || 0, so: +$('#mSo').value || 0, rate: +$('#mRate').value || 1, cp: $('#mCp').value ? +$('#mCp').value : null, c: lnCondParse($('#mC').value), dur: +$('#mY').value || 1, rb: +$('#mRb').value || 0 }));
   if (r.i !== 1) return;
-  const d = r.data; if (d.f === 'pre' || d.f === 'pz') d.risc = 0; if (d.f !== 'def') d.so = 0; if (d.f === 'pz') d.fee = 0;
+  const d = r.data; if (d.f !== 'obc') d.c = null; if (!LN_LOANS.includes(d.f)) d.dur = 1; if (d.f === 'def' || d.f === 'pre' || d.f === 'pz') d.rb = 0; if (d.f === 'pre' || d.f === 'pz') d.risc = 0; if (d.f !== 'def') d.so = 0; if (d.f === 'pz') d.fee = 0;
   const er = mkStart(id, 'buy', d); toast(er || (mkSess(club(mkMine()).tier).open ? 'Offerta inviata' : 'Mercato chiuso: offerta preparata, parte all\'apertura della finestra')); saveLocal(); render();
 }
 async function mkContractUI(n) {
@@ -250,11 +253,11 @@ async function mkRelUI(n) {
     return;
   }
   if (n.st === 'pl') return mkContractUI(n);
-  const r = await modal('Nuova offerta', `<label>Formula</label><select id="mF">${['def', 'pre', 'dr', 'ob'].map(k => `<option value="${k}" ${n.f === k ? 'selected' : ''}>${FORM[k]}</option>`).join('')}</select>
+  const r = await modal('Nuova offerta', `<label>Formula</label><select id="mF">${['def', 'pre', 'dr', 'ob', 'obc'].map(k => `<option value="${k}" ${n.f === k ? 'selected' : ''}>${FORM[k]}</option>`).join('')}</select>
     <label>Cifra adesso (€)</label><input id="mFee" type="number" min="0" step="500" value="${(n.ask && n.ask.fee) || Math.round(n.fee * 1.15 / 500) * 500}" oninput="moneyHint(this)"><span class="money-hint"></span>
     <label>Riscatto (€)</label><input id="mRisc" type="number" min="0" step="500" value="${(n.ask && n.ask.risc) || n.risc}" oninput="moneyHint(this)"><span class="money-hint"></span>
     <label>Percentuale sulla rivendita</label><select id="mSo">${[0, 10, 15, 20, 30].map(k => `<option value="${k}" ${n.so === k ? 'selected' : ''}>${k ? k + '%' : 'nessuna'}</option>`).join('')}</select>`,
-    [['Annulla'], ['Invia', 'pri']], () => ({ f: $('#mF').value, fee: +$('#mFee').value || 0, risc: +$('#mRisc').value || 0, so: +$('#mSo').value || 0 }));
+    [['Annulla'], ['Invia', 'pri']], () => ({ f: $('#mF').value, fee: +$('#mFee').value || 0, risc: +$('#mRisc').value || 0, so: +$('#mSo').value || 0, c: n.c, dur: n.dur, rb: n.rb }));
   if (r.i !== 1) return;
   const d = r.data; if (d.f === 'pre') d.risc = 0; if (d.f !== 'def') d.so = 0;
   toast(mkAct(n.id, 'rel', d)); saveLocal(); render();

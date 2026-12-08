@@ -171,7 +171,54 @@ function mkScoutWeek() {
 }
 
 /* ---------- trattative ---------- */
-const FORM = { def: 'Definitivo', pre: 'Prestito secco', dr: 'Prestito con diritto di riscatto', ob: 'Prestito con obbligo di riscatto', sv: 'Svincolato', pz: 'Parametro zero (precontratto)', ren: 'Rinnovo' };
+/* ---------- V.0.25.2: condizioni dei prestiti, le stesse in tutte le modalità ----------
+   formula (secco, diritto, obbligo, obbligo condizionato), riscatto, condizione, durata (fino al 30 giugno o biennale),
+   controriscatto (la società che cede può riprenderlo dopo il riscatto), quota dello stipendio, contratto già fissato in caso di riscatto */
+const LN_F = { pre: 'Prestito secco', dr: 'Prestito con diritto di riscatto', ob: 'Prestito con obbligo di riscatto', obc: 'Prestito con obbligo di riscatto condizionato' };
+const LN_LOANS = ['pre', 'dr', 'ob', 'obc'];
+const LN_CONDS = [['pres:20', 'almeno 20 presenze'], ['pres:15', 'almeno 15 presenze'], ['salv', 'salvezza della squadra'], ['promo', 'promozione della squadra'], ['gol:10', 'almeno 10 gol']];
+function lnCondParse(v) { if (!v) return null; const [k, n] = String(v).split(':'); return n ? { k, n: +n } : { k }; }
+function lnCondTxt(c) { return !c ? '' : c.k === 'pres' ? `con almeno ${c.n} presenze` : c.k === 'gol' ? `con almeno ${c.n} gol` : c.k === 'salv' ? 'se la squadra si salva' : 'se la squadra viene promossa'; }
+function lnCondGen(role, cid) {
+  const c = club(cid), r = R(), it = c && !c.nat;
+  if (it && r < 0.35) return c.tier > 0 && R() < 0.3 ? { k: 'promo' } : { k: 'salv' };
+  if (role === 'A' && r < 0.55) return { k: 'gol', n: rint(6, 12) };
+  return { k: 'pres', n: rint(14, 24) };
+}
+function lnZone(cid) {
+  const c = club(cid); if (!c || typeof compOfClub !== 'function') return '';
+  const cp = compOfClub(cid); if (!cp || !cp.table || !cp.table[cid]) return '';
+  const t = sortedTable(cp), i = t.findIndex(r => r.id === cid);
+  return c.nat ? (i >= t.length - 3 ? 'zone-dn' : i === 0 ? 'zone-up' : '') : tableZone(c.tier, i, t.length);
+}
+function lnCondMet(c, cid, pres, gol) {
+  if (!c) return true;
+  if (c.k === 'pres') return (pres || 0) >= c.n;
+  if (c.k === 'gol') return (gol || 0) >= c.n;
+  const z = lnZone(cid); return c.k === 'salv' ? z !== 'zone-dn' && z !== 'zone-pl' : z === 'zone-up';
+}
+function lnForm(l) { return l.f || (l.ob ? (l.c ? 'obc' : 'ob') : l.dr ? 'dr' : 'pre'); }
+function lnEnd(dur) { return (S.week > END_WEEK ? S.season + 1 : S.season) + ((dur || 1) > 1 ? 1 : 0); }   // ultima stagione: finisce il 30 giugno
+function lnDesc(l) {
+  const f = lnForm(l), amt = l.risc || (l.dr > 1 ? l.dr : 0), t = [LN_F[f]];
+  if (amt) t.push((f === 'dr' ? 'riscatto a ' : 'riscatto obbligatorio a ') + eur(amt));
+  if (f === 'obc' && l.c) t.push('obbligo ' + lnCondTxt(l.c));
+  if ((l.d || l.dur) > 1) t.push('biennale');
+  if (l.u != null) t.push('fino al 30 giugno ' + (l.u + 1));
+  if (l.rb) t.push('controriscatto ' + eur(l.rb));
+  if (l.ws != null && l.ws !== 100) t.push(l.ws + '% dello stipendio a chi lo prende');
+  return t.join(' · ');
+}
+// condizioni di un prestito offerto (calciatore e modalità senza trattativa)
+function lnGen(val, role, to, opt) {
+  opt = opt || {}; const r = R(), r5 = v => Math.round(v / 500) * 500;
+  const f = opt.f || (r < 0.38 ? 'pre' : r < 0.68 ? 'dr' : r < 0.86 ? 'obc' : 'ob');
+  const t = { f, fee: R() < 0.55 ? 0 : r5(val * rnd(0.04, 0.12)), ws: pick([100, 100, 100, 75, 50]), d: f === 'pre' && R() < 0.2 ? 2 : 1 };
+  if (f !== 'pre') { t.risc = r5(val * rnd(0.8, 1.1)); if (R() < 0.3) t.rb = r5(t.risc * rnd(1.3, 1.8)); }
+  if (f === 'obc') t.c = lnCondGen(role, to);
+  return t;
+}
+const FORM = { def: 'Definitivo', pre: 'Prestito secco', dr: 'Prestito con diritto di riscatto', ob: 'Prestito con obbligo di riscatto', obc: 'Prestito con obbligo di riscatto condizionato', sv: 'Svincolato', pz: 'Parametro zero (precontratto)', ren: 'Rinnovo' };
 function mkNeg(id) { return MK().neg.find(n => n.id === id); }
 function mkOpenFor(pid) { return MK().neg.find(n => n.pid === pid && !['ok', 'ko'].includes(n.st)); }
 function mkWho(n) { const x = DB.pl[n.pid]; return x ? mkNm(x) : 'giocatore'; }
@@ -180,7 +227,9 @@ function mkTermsTxt(n) {
   if (n.fee) t.push((n.f === 'def' ? 'cartellino ' : 'costo del prestito ') + eur(n.fee));
   if (n.risc) t.push('riscatto ' + eur(n.risc));
   if (n.so) t.push(n.so + '% sulla futura rivendita');
-  if (n.rb) t.push('recompra ' + eur(n.rb));
+  if (n.f === 'obc' && n.c) t.push('obbligo ' + lnCondTxt(n.c));
+  if (n.dur > 1) t.push('prestito biennale');
+  if (n.rb) t.push((n.f === 'def' ? 'recompra ' : 'controriscatto ') + eur(n.rb));
   if (n.rate > 1) t.push('in ' + n.rate + ' rate');
   if (n.cp != null && DB.pl[n.cp]) t.push('più ' + mkNm(DB.pl[n.cp]) + ' come contropartita');
   if (n.ws != null) t.push(n.ws + '% dello stipendio a chi lo prende');
@@ -213,7 +262,8 @@ function mkStart(pid, kind, t) {
     if (up > mkBudget().tr) return 'Il budget per i trasferimenti non basta (' + eur(Math.round(mkBudget().tr)) + ')';
   }
   const n = { wait: t.wait || 0, rate: t.rate || 1, cp: t.cp != null ? t.cp : null, id: m.nid++, pid, kind, f: t.f || (kind === 'ren' ? 'ren' : 'def'), fee: t.fee || 0, risc: t.risc || 0, so: t.so || 0,
-    buyer: kind === 'sell' ? t.buyer : mine, seller: x.cl, st: 'club', rnd: 0, prnd: 0, pat: 3, k: rnd(0.9, 1.12), k2: rnd(0.88, 1.0), due: mkNow() + 1, turn: 'them', log: [], ws: S.week, la: mkNow() };
+    buyer: kind === 'sell' ? t.buyer : mine, seller: x.cl, st: 'club', rnd: 0, prnd: 0, pat: 3, k: rnd(0.9, 1.12), k2: rnd(0.88, 1.0), due: mkNow() + 1, turn: 'them', log: [], ws: kind === 'sell' && t.ws != null ? t.ws : null, la: mkNow(),
+    c: t.f === 'obc' ? (t.c || lnCondGen(x.ruolo, mine)) : null, dur: LN_LOANS.includes(t.f) && t.dur > 1 ? 2 : 1, rb: t.f && t.f !== 'def' && t.f !== 'pre' && t.rb ? t.rb : (t.f === 'def' ? t.rb || 0 : 0) };
   if (kind === 'ren' || n.f === 'sv' || n.f === 'pz') { n.st = 'pl'; n.want = mkWant(n); n.turn = 'me'; }
   m.neg.push(n);
   if (n.st === 'pl') { mkPost(n, (kind === 'ren' ? 'Rinnovo di ' : 'Contatti con ') + mkNm(x), mkWantTxt(n), true); return ''; }
@@ -227,11 +277,11 @@ function mkWant(n) {
   const down = b.tier - cur; if (n.kind !== 'ren' && down > 0) f *= 1 + down * 0.15;
   const my = rosterOf(b.id).filter(y => y.ruolo === x.ruolo && y !== x).sort((a, c) => c.ovr - a.ovr), tit = my[XI_N[x.ruolo] - 1];
   if (tit && x.ovr < tit.ovr - 3) f *= 1.1;                                    // verrebbe a fare panchina: vuole di più
-  if (n.f === 'pre' || n.f === 'dr' || n.f === 'ob') f = Math.min(f, 1.05);
+  if (LN_LOANS.includes(n.f)) f = Math.min(f, 1.05);
   let w = Math.max(salaryFor(b.tier, x.ovr) * f, x.cl >= 0 ? plWage(x) * (n.kind === 'ren' ? 1.05 : 1.08) : 0);
   if (n.kind === 'ren' && plRank(x) === 'esu') w = Math.min(w, plWage(x));
-  const y = n.f === 'pre' || n.f === 'dr' || n.f === 'ob' ? 1 : age < 23 ? 4 : age < 27 ? 3 : age < 31 ? 2 : 1;
-  const refuse = (n.kind === 'buy' && n.f !== 'sv' && down >= 2 && age < 29 && n.k > 1.0 && !['pre', 'dr', 'ob'].includes(n.f)) || (n.f === 'sv' && !x.ext && down >= 3 && age < 31);   // uno svincolato forte non scende di tre categorie
+  const y = LN_LOANS.includes(n.f) ? (n.dur > 1 ? 2 : 1) : age < 23 ? 4 : age < 27 ? 3 : age < 31 ? 2 : 1;
+  const refuse = (n.kind === 'buy' && n.f !== 'sv' && down >= 2 && age < 29 && n.k > 1.0 && !LN_LOANS.includes(n.f)) || (n.f === 'sv' && !x.ext && down >= 3 && age < 31);   // uno svincolato forte non scende di tre categorie
   return { w: Math.round(w / 100) * 100, y, refuse, comm: b.tier <= 2 && n.kind !== 'ren' ? Math.round(w * 0.06 / 100) * 100 : 0 };
 }
 function mkWantTxt(n) {
@@ -273,8 +323,8 @@ function mkClubResp(n, x) {
   if (gem && x.pa >= s.str + 12 && n.rnd === 0 && mkNoise(x, 7) > 0) { n.rnd++; n.st = 'ko'; n.end = mkNow(); return mkPost(n, 'Incedibile: ' + mkNm(x), `${s.name}: "${x.cognome} è il gioiello del nostro vivaio, non è in vendita. Ripassate tra qualche anno."`, false); }
   n.rnd++;
   const cpX = n.cp != null && DB.pl[n.cp] && DB.pl[n.cp].cl === n.buyer ? DB.pl[n.cp] : null, cpV = cpX ? mkValue(cpX) * (cpX.ovr >= s.str - 2 ? 0.9 : 0.6) : 0;   // gli serve davvero?
-  const val = ((n.f === 'def' ? n.fee + n.so / 100 * V * 0.5 : n.f === 'pre' ? n.fee + V * 0.25 : n.f === 'dr' ? n.fee + n.risc * 0.6 : n.fee + n.risc * 0.95) * (1 - 0.04 * ((n.rate || 1) - 1)) + cpV) * tf;
-  const loanNo = (n.f === 'pre' || n.f === 'dr') && rk === 'tit';
+  const val = ((n.f === 'def' ? n.fee + n.so / 100 * V * 0.5 : n.f === 'pre' ? n.fee + V * 0.25 * (n.dur > 1 ? 1.6 : 1) : n.f === 'dr' ? n.fee + n.risc * 0.6 : n.f === 'obc' ? n.fee + n.risc * 0.8 : n.fee + n.risc * 0.95) * (1 - 0.04 * ((n.rate || 1) - 1)) * (n.rb && n.f !== 'def' ? 1.08 : 1) + cpV) * tf;
+  const loanNo = (n.f === 'pre' || n.f === 'dr' || (n.f === 'obc' && n.dur > 1)) && rk === 'tit';
   if (n.f === 'def' && x.cr && n.fee >= x.cr) return mkClubOk(n, x, `${s.name} non può opporsi: hai pagato la clausola rescissoria.`);
   if (!loanNo && val >= V) return mkClubOk(n, x, `${s.name} accetta: ${mkTermsTxt(n)}.`);
   if (loanNo) { n.st = 'ko'; n.end = mkNow(); return mkPost(n, 'Niente prestito per ' + mkNm(x), `${s.name}: "È un nostro titolare, in prestito non lo diamo. Se lo volete, fate un'offerta per il cartellino."`, false); }
@@ -282,7 +332,7 @@ function mkClubResp(n, x) {
     const need = V * 1.04 / tf;
     n.ask = n.f === 'def' ? { fee: Math.round(Math.max(need - n.so / 100 * V * 0.5, n.fee * 1.05) / 500) * 500 } :
       n.f === 'pre' ? { fee: Math.round(Math.max(need - V * 0.25, 500) / 500) * 500 } :
-      n.f === 'dr' ? { fee: n.fee, risc: Math.round(Math.max((need - n.fee) / 0.6, n.risc) / 500) * 500 } : { fee: n.fee, risc: Math.round(Math.max((need - n.fee) / 0.95, n.risc) / 500) * 500 };
+      n.f === 'dr' ? { fee: n.fee, risc: Math.round(Math.max((need - n.fee) / 0.6, n.risc) / 500) * 500 } : n.f === 'obc' ? { fee: n.fee, risc: Math.round(Math.max((need - n.fee) / 0.8, n.risc) / 500) * 500 } : { fee: n.fee, risc: Math.round(Math.max((need - n.fee) / 0.95, n.risc) / 500) * 500 };
     n.turn = 'me'; n.due = mkNow();
     return mkPost(n, 'Controproposta per ' + mkNm(x), `${s.name} giudica bassa l'offerta (${mkTermsTxt(n)}). Chiedono: ${mkTermsTxt(Object.assign({}, n, n.ask))}.`, true);
   }
@@ -330,15 +380,15 @@ function mkDone(n, x) {
     x.pre = { c: n.buyer, w: c.w, y: c.y, cr: c.cr || 0 };
     return mkPost(n, 'Precontratto firmato: ' + mkNm(x), `${mkNm(x)} ha firmato con ${me.name}: arriverà a parametro zero a fine stagione, quando scade il contratto con ${club(from).name}. ${mkContrTxt(c)}.`, false);
   }
-  const loan = ['pre', 'dr', 'ob'].includes(n.f), ct = x.ct;
+  const loan = LN_LOANS.includes(n.f), ct = x.ct;
   const extN = x.ext ? x.ext.n + ' (' + x.ext.paese + ')' : null; delete x.ext;
   dbMove(x, n.buyer, loan ? 'prestito' : extN ? 'acquisto dall\'estero: ' + extN : n.f === 'sv' ? 'firma' : 'acquisto', extN ? extFee : n.fee || 0);
-  if (loan) { x.ct = ct; x.ln = { o: from, u: S.week > END_WEEK ? S.season + 1 : S.season, dr: n.risc || 0, ob: n.f === 'ob' ? 1 : 0, w0: x.w || 0 }; }
+  if (loan) { x.ct = ct; x.ln = { o: from, u: lnEnd(n.dur), dr: n.risc || 0, ob: n.f === 'ob' || n.f === 'obc' ? 1 : 0, w0: x.w || 0 }; if (n.f === 'obc' && n.c) x.ln.c = n.c; if (n.dur > 1) x.ln.d = 2; if (n.rb && n.f !== 'pre') x.ln.rb = n.rb; }
   else { x.ct = c.y; if (c.cr) x.cr = c.cr; else delete x.cr; if (n.so && from >= 0) x.so = [from, n.so]; }
   x.w = c.w; MK().kn[x.id] = 100; MK().short = MK().short.filter(i => i !== x.id);
   mkPost(n, (loan ? 'In prestito: ' : 'Colpo di mercato: ') + mkNm(x),
     `${mkNm(x)} (${mkR(x)}, ${plEta(x)} anni) è un nuovo giocatore di ${me.name}` + (from >= 0 ? ` dal ${club(from).name}` : ' (era svincolato)') + `.\nFormula: ${mkTermsTxt(n)}.\nContratto: ${mkContrTxt(c)}.` +
-    (n.want.comm ? `\nCommissione al procuratore: ${eur(n.want.comm)}.` : '') + (loan ? `\nIl prestito dura fino a fine stagione${n.f === 'ob' ? ': poi il riscatto è obbligatorio' : n.f === 'dr' ? ': poi potrai decidere se riscattarlo' : ''}.` : ''), false);
+    (n.want.comm ? `\nCommissione al procuratore: ${eur(n.want.comm)}.` : '') + (loan ? `\nIl prestito dura fino al 30 giugno ${x.ln.u + 1}${n.f === 'ob' ? ': poi il riscatto è obbligatorio' : n.f === 'obc' ? ': poi il riscatto è obbligatorio ' + lnCondTxt(n.c) : n.f === 'dr' ? ': poi potrai decidere se riscattarlo' : ''}.` : ''), false);
   updateClubStrength();
 }
 // le tue mosse
@@ -355,7 +405,7 @@ function mkAct(id, act, data) {
     if (act === 'acc' && n.ask) { Object.assign(n, n.ask); if (n.fee > mkBudget().tr) return 'Il budget non basta'; mkClubOk(n, x, `Hai accettato la richiesta di ${club(n.seller).name}: ${mkTermsTxt(n)}.`); return 'Accordo con la società'; }
     if (act === 'rel') {
       if (data.fee > mkBudget().tr) return 'Il budget per i trasferimenti non basta';
-      Object.assign(n, { f: data.f, fee: data.fee, risc: data.risc || 0, so: data.so || 0 }); n.turn = 'them'; n.due = mkNow() + 1;
+      Object.assign(n, { f: data.f, fee: data.fee, risc: data.risc || 0, so: data.so || 0 }); if (n.f === 'obc' && !n.c) n.c = lnCondGen(x.ruolo, n.buyer); if (n.f !== 'obc') n.c = null; if (!LN_LOANS.includes(n.f)) n.dur = 1; n.turn = 'them'; n.due = mkNow() + 1;
       mkPost(n, 'Nuova offerta per ' + mkNm(x), `Hai proposto: ${mkTermsTxt(n)}. Risposta la settimana prossima.`, null); return 'Offerta inviata';
     }
   }
@@ -388,7 +438,7 @@ function mkSellWeek() {
       if (why) { if (d.cl != null) { addMsg('Direttore sportivo — ' + me.name, 'No di ' + b.name + ' per ' + mkNm(x), `${b.name}: ${why}.`); delete m.dest[x.id]; } continue; }
       const V = mkValue(x, Math.min(b.tier, me.tier)), f = d.f;
       const n = { id: m.nid++, pid: x.id, kind: 'sell', f, fee: f === 'def' ? Math.round(V * rnd(0.75, 0.95) * (1 - d.so / 300) * (d.rb ? 0.92 : 1) / 500) * 500 : f === 'pre' ? 0 : Math.round(V * rnd(0.05, 0.12) / 500) * 500,
-        risc: f === 'dr' || f === 'ob' ? Math.round(V * rnd(0.8, 1.0) / 500) * 500 : 0, so: f === 'def' ? d.so : 0, rb: f === 'def' ? d.rb : 0, ws: loan ? d.ws : null, gm: loan && d.gm ? 1 : 0,
+        risc: f !== 'def' && f !== 'pre' ? Math.round(V * rnd(0.8, 1.0) / 500) * 500 : 0, so: f === 'def' ? d.so : 0, rb: f !== 'pre' ? d.rb : 0, ws: loan ? d.ws : null, gm: loan && d.gm ? 1 : 0, c: f === 'obc' ? (d.c || lnCondGen(x.ruolo, b.id)) : null, dur: loan && d.dur > 1 ? 2 : 1,
         buyer: b.id, seller: mine, st: 'club', rnd: 0, prnd: 0, pat: 2, k: rnd(0.95, 1.15), turn: 'me', due: mkNow(), log: [], max: 0 };
       n.max = Math.round((f === 'def' ? V : Math.max(n.fee, V * 0.12)) * n.k / 500) * 500;
       m.neg.push(n);
@@ -398,9 +448,9 @@ function mkSellWeek() {
     const pool = itc().filter(b => b.id !== mine && Math.abs(b.tier - me.tier) <= 2 && (loan ? b.str <= x.ovr + 1.5 && b.str >= x.ovr - 6 : b.str >= x.ovr - 5 && b.str <= x.ovr + 3) && rosterOf(b.id).length < 28);
     if (!pool.length) continue;
     const b = pick(pool), V = mkValue(x, Math.min(b.tier, me.tier)) * (rk === 'tit' ? 1.15 : 1);
-    const f = loan ? (R() < 0.45 ? 'pre' : R() < 0.6 ? 'dr' : 'ob') : 'def';
+    const f = loan ? (R() < 0.42 ? 'pre' : R() < 0.5 ? 'dr' : R() < 0.5 ? 'obc' : 'ob') : 'def';
     const n = { id: m.nid++, pid: x.id, kind: 'sell', f, fee: f === 'def' ? Math.round(V * rnd(0.6, 0.95) / 500) * 500 : f === 'pre' ? 0 : Math.round(V * rnd(0.05, 0.15) / 500) * 500,
-      risc: f === 'dr' || f === 'ob' ? Math.round(V * rnd(0.75, 1.0) / 500) * 500 : 0, so: f === 'def' && R() < 0.2 ? 10 : 0,
+      risc: f !== 'def' && f !== 'pre' ? Math.round(V * rnd(0.75, 1.0) / 500) * 500 : 0, so: f === 'def' && R() < 0.2 ? 10 : 0, c: f === 'obc' ? lnCondGen(x.ruolo, b.id) : null, dur: f === 'pre' && R() < 0.2 ? 2 : 1,
       buyer: b.id, seller: mine, st: 'club', rnd: 0, prnd: 0, pat: 2, k: s === 'v' ? rnd(0.9, 1.12) : rnd(1.0, 1.25), turn: 'me', due: mkNow(), log: [], max: 0 };
     n.max = Math.round((f === 'def' ? V : Math.max(n.fee, V * 0.12)) * n.k / 500) * 500;
     m.neg.push(n);
@@ -423,7 +473,7 @@ function mkSellAccept(n, x) {
   bud.tr += n.fee;
   if (!loan && x.so && x.so[0] !== n.buyer && x.so[0] >= 0) { const q = Math.round(n.fee * x.so[1] / 100); bud.tr -= q; txt = ` Al ${club(x.so[0]).name} va il ${x.so[1]}% (${eur(q)}) per la clausola sulla rivendita.`; }
   dbMove(x, n.buyer, loan ? 'prestito' : 'cessione', n.fee || 0);
-  if (loan) { x.ct = ct; x.ln = { o: mine, u: S.week > END_WEEK ? S.season + 1 : S.season, dr: n.risc, ob: n.f === 'ob' ? 1 : 0, ws: n.ws != null ? n.ws : 100 }; if (n.gm) x.gm = 1; }
+  if (loan) { x.ct = ct; x.ln = { o: mine, u: lnEnd(n.dur), dr: n.risc, ob: n.f === 'ob' || n.f === 'obc' ? 1 : 0, ws: n.ws != null ? n.ws : 100 }; if (n.f === 'obc' && n.c) x.ln.c = n.c; if (n.dur > 1) x.ln.d = 2; if (n.rb && n.f !== 'pre') x.ln.rb = n.rb; if (n.gm) x.gm = 1; }
   else { delete x.so; delete x.cr; if (n.so) x.so = [mine, n.so]; if (n.rb) x.rb = { o: mine, v: n.rb }; }
   delete MK().sale[x.id]; if (MK().dest) delete MK().dest[x.id];
   n.st = 'ok'; n.end = mkNow(); S.exec.attrs.tra = clamp(S.exec.attrs.tra + 0.05, 1, 20);
@@ -465,12 +515,15 @@ function mkSeasonEnd() {        // chiamata da dbSeasonEnd prima dei contratti
     const x = DB.pl[id];
     if (!x.ln || x.ln.u > S.season) continue;
     const b = x.cl, own = x.ln.o;
-    let keep = x.ln.ob || (b === mine ? x.ln.ex === 1 : x.ln.dr && x.ovr >= club(b).str - 1 && R() < 0.5);
+    const ss = typeof psSeason === 'function' ? psSeason(x) || [] : [], met = x.ln.ob && x.ln.c ? lnCondMet(x.ln.c, b, ss[1], ss[2]) : true;
+    let keep = x.ln.ob ? met : (b === mine ? x.ln.ex === 1 : x.ln.dr && x.ovr >= club(b).str - 1 && R() < 0.5);
+    if (x.ln.ob && x.ln.c && (b === mine || own === mine)) out.push(`${mkNm(x)}: obbligo di riscatto ${lnCondTxt(x.ln.c)} — ${met ? 'condizione raggiunta' : 'condizione non raggiunta, l\'obbligo non scatta'}`);
     if (b >= 0 && own === mine && keep) out.push(`${mkNm(x)}: riscattato dal ${club(b).name}` + (x.ln.dr ? ` (+${eur(x.ln.dr)})` : ''));
     if (keep) {
       if (b === mine) { mkBudget().tr -= x.ln.dr; out.push(`${mkNm(x)}: riscattato dal ${club(own).name} per ${eur(x.ln.dr)}`); }
       if (own === mine) mkBudget().tr += x.ln.dr;
-      x.ct = rint(2, 3) + 1; delete x.ln; dbNews(x, own, b, 'riscatto');
+      x.ct = rint(2, 3) + 1; const rb = x.ln.rb; delete x.ln; dbNews(x, own, b, 'riscatto');
+      if (rb && own >= 0) { x.rb = { o: own, v: rb }; if (own === mine) out.push(`${mkNm(x)}: abbiamo il controriscatto a ${eur(rb)}`); }
     } else {
       const ct = x.ct; if (b === mine) out.push(`${mkNm(x)}: torna al ${club(own).name}`); if (own === mine) out.push(`${mkNm(x)}: rientra dal prestito al ${club(b).name}`);
       delete x.ln; delete x.gm; dbMove(x, own, 'rientro'); x.ct = ct; if (x.w && own !== mine) delete x.w;
@@ -591,9 +644,23 @@ function pLoanWeek() {
   // in categoria superiore (per mettersi in vetrina) o più in basso (per giocare)
   const o = ovr(), pool = itc().filter(x => x.id !== c.id && (up ? x.tier < c.tier && x.tier >= c.tier - 1 && x.str <= o + 5 && x.str >= o - 2 : x.tier >= c.tier && x.tier <= c.tier + 2 && x.str <= o + 1 && x.str >= o - 5) && mkSess(x.tier).open);
   if (!pool.length) return;
-  const x = pick(pool), dr = R() < 0.35;
-  addMsg('Direttore sportivo — ' + c.name, 'Prestito al ' + x.name, `${x.name} (${lgName(x)}) ti chiede in prestito fino a fine stagione${dr ? ', con diritto di riscatto' : ''}: ${up ? 'è una categoria sopra la tua, la vetrina che cercavi' : 'lì giocheresti con continuità'}. Lo stipendio resta quello del tuo contratto. La società è d'accordo, decidi tu.`,
-    { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'senior', loan: 1, up: up ? 1 : 0, dr: dr ? 1 : 0, years: p.contract.years, salary: p.contract.salary }, exp: S.week + 2 });
+  const x = pick(pool), t = lnGen(playerValue(o, ageNow(), c.tier), p.ruolo, x.id);
+  t.nc = { years: rint(2, 4), salary: Math.round(Math.max(p.contract.salary, salaryFor(x.tier, o)) * rnd(1, 1.15) / 100) * 100 };   // il contratto se scatta il riscatto
+  addMsg('Direttore sportivo — ' + c.name, 'Prestito al ' + x.name, `${x.name} (${lgName(x)}) ti chiede in prestito: ${up ? 'è una categoria sopra la tua, la vetrina che cercavi' : 'lì giocheresti con continuità'}. La società è d'accordo, decidi tu.\n\n${pLoanTerms(t, c, x)}`,
+    { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'senior', loan: 1, up: up ? 1 : 0, dr: t.f !== 'pre' ? 1 : 0, lt: t, years: p.contract.years, salary: p.contract.salary }, exp: S.week + 2 });
+}
+// le condizioni del prestito, scritte per il calciatore
+function pLoanTerms(t, own, to) {
+  const end = lnEnd(t.d), S_ = S.player.contract;
+  const L = [`Formula: ${LN_F[t.f].toLowerCase()}${t.d > 1 ? ', biennale' : ''}, fino al 30 giugno ${end + 1}.`];
+  if (t.fee) L.push(`${to.name} paga ${eur(t.fee)} a ${own.name} per il prestito.`);
+  L.push(`Stipendio: resta quello del tuo contratto (${eur(S_.salary)} a stagione)${t.ws !== 100 ? `, il ${t.ws}% lo paga ${to.name}` : ', lo paga tutto ' + to.name}.`);
+  if (t.f === 'dr') L.push(`Diritto di riscatto a ${eur(t.risc)}: a fine prestito ${to.name} può decidere di tenerti.`);
+  if (t.f === 'ob') L.push(`Obbligo di riscatto a ${eur(t.risc)}: a fine prestito diventi un giocatore di ${to.name}.`);
+  if (t.f === 'obc') L.push(`Obbligo di riscatto a ${eur(t.risc)} ${lnCondTxt(t.c)}; altrimenti torni a ${own.name}.`);
+  if (t.rb) L.push(`Controriscatto: dopo il riscatto ${own.name} può riprenderti per ${eur(t.rb)} (nella sessione estiva successiva).`);
+  if (t.nc && t.f !== 'pre') L.push(`Se vieni riscattato: contratto già fissato di ${t.nc.years} anni a ${eur(t.nc.salary)} a stagione.`);
+  return L.join('\n');
 }
 // a nuova stagione: rientro dal prestito o riscatto
 function pLoanEnd() {
@@ -607,9 +674,16 @@ function pLoanEnd() {
     addMsg('Direttore sportivo — ' + club(L.o).name, 'Ti sei messo in vetrina', `Con il ${cur ? cur.name : 'club del prestito'} hai fatto bene in una categoria superiore (media ${vm.toFixed(2)}): ora vali di più e le richieste per te non mancheranno.`);
     p.req = 'cess';
   }
-  if (L.dr && cur && vm >= 6.4 && R() < 0.7) {
-    addMsg('Direttore sportivo — ' + cur.name, 'Ti riscattiamo', `${cur.name} ha esercitato il diritto di riscatto: resti qui a titolo definitivo, con un contratto nuovo di 2 anni.`);
-    p.contract = { years: 2, salary: Math.round(Math.max(p.contract.salary, salaryFor(cur.tier, ovr())) / 100) * 100 }; return;
+  const f = lnForm(L), ds = cur ? 'Direttore sportivo — ' + cur.name : '';
+  const met = f !== 'obc' || (cur && lnCondMet(L.c, cur.id, S.ss && S.ss.pres, S.ss && S.ss.gol));
+  const buy = cur && (f === 'ob' || (f === 'obc' && met) || (f === 'dr' && vm >= 6.4 && R() < 0.7) || (f === 'obc' && !met && vm >= 6.6 && R() < 0.35));
+  if (f === 'obc' && cur) addMsg(ds, 'Obbligo di riscatto: ' + (met ? 'condizione raggiunta' : 'condizione non raggiunta'), `L'obbligo di riscatto scattava ${lnCondTxt(L.c)}: ${met ? 'è successo, il riscatto è automatico.' : buy ? 'non è successo, ma ti vogliamo lo stesso e paghiamo il riscatto.' : 'non è successo: torni alla tua squadra.'}`);
+  if (buy) {
+    const nc = L.nc || { years: 2, salary: Math.round(Math.max(p.contract.salary, salaryFor(cur.tier, ovr())) / 100) * 100 };
+    addMsg(ds, 'Ti riscattiamo', `${cur.name} ${f === 'dr' ? 'ha esercitato il diritto di riscatto' : 'ha pagato il riscatto'}${L.risc ? ' (' + eur(L.risc) + ' al ' + club(L.o).name + ')' : ''}: resti qui a titolo definitivo, con un contratto di ${nc.years} anni a ${eur(nc.salary)} a stagione.${L.rb ? `\nAttenzione: ${club(L.o).name} ha il controriscatto a ${eur(L.rb)} e può riprenderti nella prossima sessione estiva.` : ''}`);
+    if (typeof dbTr === 'function') { /* storico trasferimenti gestito da moveTo per i cambi di club */ }
+    p.contract = { years: nc.years, salary: nc.salary }; if (L.rb) p.rb = { o: L.o, v: L.rb, c: cur.id, u: S.season + 1 };
+    return;
   }
   const own = club(L.o), ct = p.contract;
   moveTo(L.o, 'senior', { years: ct.years, salary: ct.salary });

@@ -176,7 +176,7 @@ function starTxt(o, c) { const d = o - c.str; return d > 3 ? 'uno dei migliori d
 const CM_MIN = { P: 2, D: 5, C: 5, A: 3 };
 function cmCanLeave(x) { const l = S.coach.team.roster.filter(z => z.ruolo === x.ruolo && z !== x && !z.gone); return l.length >= CM_MIN[x.ruolo]; }
 EVENTS.push({ k: 'cm_off', from: (c, d) => 'DS — ' + d.club, when: () => false, t: (c, d) => (d.loan ? 'Richiesta di prestito per ' : 'Offerta per ') + d.name,
-  b: (c, d) => `${d.buyer} ${d.loan ? 'prende ' + d.name + ' in prestito (' + (LOAN_F[d.f] || 'prestito secco').toLowerCase() + (d.fee ? ', ' + eur(d.fee) + ' subito' : '') + (d.risc ? ', riscatto ' + eur(d.risc) : '') + '), con il ' + (d.ws != null ? d.ws : 100) + '% dello stipendio a carico loro' + (d.gm ? ' e minutaggio garantito' : '') : 'offre ' + eur(d.fee) + ' per ' + d.name + (d.rb ? ', con recompra a ' + eur(d.rb) : '') + (d.so ? ' e il ' + d.so + '% sulla rivendita' : '')}${d.unsol ? '. Non era sul mercato, ma è un\'offerta seria' : ''}. Che faccio, mister?`, def: 1,
+  b: (c, d) => `${d.buyer} ${d.loan ? 'prende ' + d.name + ' in prestito (' + (LOAN_F[d.f] || 'prestito secco').toLowerCase() + (d.fee ? ', ' + eur(d.fee) + ' subito' : '') + (d.risc ? ', riscatto ' + eur(d.risc) : '') + (d.f === 'obc' && d.c ? ', obbligo ' + lnCondTxt(d.c) : '') + (d.dur > 1 ? ', biennale' : '') + (d.rb && d.f !== 'pre' ? ', controriscatto ' + eur(d.rb) : '') + '), con il ' + (d.ws != null ? d.ws : 100) + '% dello stipendio a carico loro' + (d.gm ? ' e minutaggio garantito' : '') : 'offre ' + eur(d.fee) + ' per ' + d.name + (d.rb ? ', con recompra a ' + eur(d.rb) : '') + (d.so ? ' e il ' + d.so + '% sulla rivendita' : '')}${d.unsol ? '. Non era sul mercato, ma è un\'offerta seria' : ''}. Che faccio, mister?`, def: 1,
   o: [['Accetta', (c, m) => cmSell(m.data, true), ''], ['Rifiuta', (c, m) => cmSell(m.data, false), '']] });
 function cmSell(d, yes) {
   const co = S.coach, t = co.team, x = t && t.roster.find(z => z.id === d.id); const cm = co.cm;
@@ -189,7 +189,7 @@ function cmSell(d, yes) {
   if (cm) {
     const q = Math.round((d.fee || 0) * CM_SHARE); cm.budget += q; cm.inc = (cm.inc || 0) + q;   // la quota dell'incasso che la società lascia al mercato
     cm.wused = Math.max(0, cm.wused - Math.round(salaryFor(club(co.job.clubId).tier, x.ovr) * (d.loan ? (d.ws != null ? d.ws : 100) / 100 : 1)));
-    if (d.loan) { x.ln = { cl: d.bid, f: d.f || 'pre', ws: d.ws != null ? d.ws : 100, gm: !!d.gm, risc: d.risc || 0, p: 0, g: 0, v: [], o0: x.ovr }; cm.out.push(x); }
+    if (d.loan) { x.ln = { cl: d.bid, f: d.f || 'pre', ws: d.ws != null ? d.ws : 100, gm: !!d.gm, risc: d.risc || 0, p: 0, g: 0, v: [], o0: x.ovr, u: lnEnd(d.dur) }; if (d.c) x.ln.c = d.c; if (d.dur > 1) x.ln.d = 2; if (d.rb && d.f !== 'pre') x.ln.rb = d.rb; cm.out.push(x); }
     else (cm.sold = cm.sold || []).push({ n: x.nome + ' ' + x.cognome, x: Object.assign({}, x), cl: d.bid, rb: d.rb || 0, rbv: d.rb || 0, so: d.so || 0, s: S.season, ovr: x.ovr, o0: x.ovr, eta: x.eta, pot: x.pot || x.ovr });
     if (cm.dest) delete cm.dest[x.id];
     cm.log.unshift({ s: S.season, w: S.week, t: 'out', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: d.loan ? 'prestito' : 'cessione', c: d.buyer, f: d.loan ? 0 : d.fee });
@@ -229,7 +229,7 @@ function cmWeek() {
     for (const x of ord) {
       const mk = m.marks[x.id]; if (mk === 'inc' || mk === 'svin') continue;
       const dO = cmDestOffer(m, x, c);          // mandato con condizioni: la squadra scelta (o la migliore) risponde
-      if (dO && dO.b) { spawnEvent(ev, { id: x.id, name: x.nome + ' ' + x.cognome, club: c.name, buyer: dO.b.name, bid: dO.b.id, fee: dO.fee, loan: dO.d.f !== 'def', f: dO.d.f, ws: dO.d.ws, gm: dO.d.gm, rb: dO.d.rb, so: dO.d.so, risc: dO.risc, unsol: false }); break; }
+      if (dO && dO.b) { spawnEvent(ev, { id: x.id, name: x.nome + ' ' + x.cognome, club: c.name, buyer: dO.b.name, bid: dO.b.id, fee: dO.fee, loan: dO.d.f !== 'def', f: dO.d.f, ws: dO.d.ws, gm: dO.d.gm, rb: dO.d.rb, c: dO.d.f === 'obc' ? (dO.d.c || lnCondGen(x.ruolo, dO.b.id)) : null, dur: dO.d.dur || 1, so: dO.d.so, risc: dO.risc, unsol: false }); break; }
       if (dO) continue;
       if (m.dest && m.dest[x.id]) continue;
       const p = mk === 'vendi' || mk === 'prest' ? 0.25 : best.includes(x) ? 0.03 : 0;

@@ -141,6 +141,11 @@ function lmMake(o) {
     coach: S.mode === 'coach' && S.coach.job && S.coach.job.role === 'capo' && S.coach.job.team === 'S' && !o.post, cupRef: o.cupRef || null, post: !!o.post, subs: [], ment: 'eq', base: !!o.base, bn, mid: S._mid ? 1 : 0 };
   if (LM.mode === 'coach' && !(S.coach.job && S.coach.job.role === 'capo') && o.compId) LM.coach = false;
   LM.ex = exIds;
+  // V.0.25.2: sei titolare ma la formazione viene dall'anagrafe (coppe): prendi il posto di chi ha il tuo ruolo
+  if (LM.rec && LM.rec.played && o.starter && !T[mySide].some(x => x.me) && S.player) {
+    const q = T[mySide].find(x => x.r === S.player.ruolo && x.r !== 'P') || T[mySide].find(x => x.r !== 'P');
+    if (q) { q.id = 'me'; q.n = S.player.cognome; q.me = true; if (S.player.num) q.num = S.player.num; }
+  }
   // tu che entri dalla panchina
   const me = T[mySide].findIndex(x => x.me);
   if (LM.rec && LM.rec.played && me < 0 && !LM.base) {
@@ -368,7 +373,7 @@ function matchView() {
    </div>
    <div class="card"><h3>Cronaca</h3><div id="lmFeed" class="lm-feed"></div>
      <h3 style="margin-top:12px">Statistiche</h3><div id="lmStats"></div>
-     ${lmPreKick(LM) ? '' : `<h3 style="margin-top:12px">Formazioni e voti</h3><div id="lmLine" class="lm-line"></div>`}
+     ${lmPreKick(LM) || lmEnded(LM) ? '' : `<h3 style="margin-top:12px">Formazioni e voti <span class="mute" style="font-size:.75rem;font-weight:400">(dal vivo; a fine partita nel riepilogo)</span></h3><div id="lmLine" class="lm-line"></div>`}
      ${lmPreKick(LM) ? '' : LM.rec && LM.rec.played && LM.mode !== 'coach' ? `<h3 style="margin-top:12px">Tu</h3><div id="lmMe"></div>` : LM.rec && LM.mode !== 'coach' && LM.mode !== 'exec' ? `<p class="mute">Non hai giocato: ${esc(LM.rec.why || '')}.</p>` : ''}
      ${ctrl && LMV.ht && Math.abs(LMV.t - LM.M.len * 30) < 1 ? `<div class="card hl" style="margin-top:12px"><h3>Intervallo</h3><p class="mute" style="margin-top:0">Partita ferma: fai i cambi, cambia indicazioni${LM.talk ? '' : ' e parla alla squadra'}, poi riprendi.</p>${typeof stViceTip === 'function' ? stViceTip(LM) : ''}
        ${LM.talk ? `<p>Discorso fatto: ${{ calma: 'calma e concentrazione', car: 'incoraggiamento', urla: 'sfuriata' }[LM.talk]}.</p>` : `<div class="row" style="gap:6px;flex-wrap:wrap"><button data-talk="calma">Calma, teniamo il risultato</button><button data-talk="car">Incoraggia: ci crediamo</button><button data-talk="urla">Sfuriata nello spogliatoio</button></div>`}
@@ -386,13 +391,13 @@ function matchView() {
 // V.0.25.1: i comandi della partita, a icone (la spiegazione compare passandoci sopra); prima del fischio d'inizio stanno nel riquadro delle formazioni
 function lmCtlHTML(pre) {
   const spA = [['0.5', 'lente'], ['1', 'normali'], ['1.6', 'veloci'], ['3', 'velocissime']], spB = [['skip', 'salta'], ['40', 'velocissimo'], ['18', 'veloce'], ['8', 'normale'], ['same', 'come le azioni']];
-  return `<div class="lm-ctl">${pre ? '' : `<button class="pri lm-ico" id="lmPlay" title="${LMV.play ? 'Pausa (in pausa puoi fare cambi e dare indicazioni)' : 'Riprendi'}">${LMV.play ? '⏸' : '▶'}</button>
-      <button class="lm-ico" id="lmRestart" title="Rivedi dall'inizio">⏮</button><button class="lm-ico" id="lmEnd" title="Vai al risultato finale">⏭</button>`}
-      <span title="Velocità delle azioni">⚡ <select id="lmSpA">${spA.map(([k, n]) => `<option value="${k}" ${(LMV.spA || '1') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></span>
-      <span title="Velocità tra un'azione e l'altra">⏩ <select id="lmSpB">${spB.map(([k, n]) => `<option value="${k}" ${(LMV.spB || '18') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></span>
+  return `<div class="lm-ctl">${pre ? '' : `<button class="pri lm-btn" id="lmPlay" title="In pausa puoi fare cambi e dare indicazioni">${LMV.play ? '⏸ Pausa' : '▶ Gioca'}</button>
+      <button class="lm-btn" id="lmRestart" title="Rivedi la partita dall'inizio">⏮ Dall'inizio</button><button class="lm-btn" id="lmEnd" title="Salta al risultato finale">⏭ Risultato</button>`}
+      <label class="lm-sel" title="Quanto vanno veloci le azioni da gol, i tiri, gli angoli">Azioni <select id="lmSpA">${spA.map(([k, n]) => `<option value="${k}" ${(LMV.spA || '1') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+      <label class="lm-sel" title="Quanto va veloce il tempo tra un'azione e l'altra">Tra le azioni <select id="lmSpB">${spB.map(([k, n]) => `<option value="${k}" ${(LMV.spB || '18') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
       <select id="lmSpd" style="display:none">${[['hl', 'Azioni salienti'], ['3', 'Lenta'], ['12', 'Normale'], ['60', 'Veloce'], ['600', 'Velocissima']].map(([k, n]) => `<option value="${k}" ${LMV.speed === k ? 'selected' : ''}>${n}</option>`).join('')}</select>
-      <label title="Apri la partita dal vivo dopo «Continua»" style="display:flex;align-items:center;gap:4px;width:auto;margin:0">📺 <input type="checkbox" id="lmAuto" style="width:auto" ${lmWatch() ? 'checked' : ''}></label>
-      <button class="lm-ico" id="lmExit" title="Esci dalla partita (vai al risultato)">✖</button></div>`;
+      <label class="lm-sel" title="Dopo «Continua» la partita si apre dal vivo"><input type="checkbox" id="lmAuto" ${lmWatch() ? 'checked' : ''}> Guarda dal vivo</label>
+      <button class="lm-btn" id="lmExit" title="Esci dalla partita e vai al risultato">✖ Esci</button></div>`;
 }
 function lmPreKick(LM) { const f = typeof flowCur === 'function' && flowCur(); return !!(f && f.match && !f.kick && !f.done && LM.week === S.week && LM.season === S.season); }
 function lmKey(LM) { return LM.season + ':' + LM.week + ':' + LM.M.seed + ':' + LM.M.ev.length + ':' + LM.subs.length + ':' + LM.ment + ':' + LM.press + ':' + LM.ritmo + ':' + LM.talk + ':' + LM.comp; }
@@ -405,10 +410,10 @@ function bindMatch() {
   if (LMV.kfKey !== key) { LM.M.poss = clamp(0.5 + (LM.M.lam[0] * LM.M.mod[0] - LM.M.lam[1] * LM.M.mod[1]) / 6, 0.32, 0.68); LMV.kf = lmBall(LM); LMV.kfKey = key; }
   if (LMV.seenKey !== sk) { LMV.t = LM.seen || 0; LMV.seenKey = sk; LMV.ht = 0; LMV.hold = 0; LMV.jump = 0; }
   if (lmPreKick(LM)) { LMV.t = 0; LMV.play = false; LM.seen = 0; }   // prima del «Via!» la partita non è ancora cominciata
-  if ($('#lmPlay')) $('#lmPlay').onclick = () => { if (LMV.ht) { LMV.ht = 0; LMV.t += 0.5; } LMV.play = !LMV.play; $('#lmPlay').textContent = LMV.play ? '⏸' : '▶'; };
+  if ($('#lmPlay')) $('#lmPlay').onclick = () => { if (LMV.ht) { LMV.ht = 0; LMV.t += 0.5; } LMV.play = !LMV.play; $('#lmPlay').textContent = LMV.play ? '⏸ Pausa' : '▶ Gioca'; };
   $('#lmSpA').onchange = e => { LMV.spA = e.target.value; try { localStorage.setItem('gpc_spA', LMV.spA); } catch (x) { } };
   $('#lmSpB').onchange = e => { LMV.spB = e.target.value; try { localStorage.setItem('gpc_spB', LMV.spB); } catch (x) { } };
-  if ($('#lmRestart')) $('#lmRestart').onclick = () => { LMV.ht = 0; LMV.t = 0; LMV.play = true; $('#lmPlay').textContent = '⏸'; };
+  if ($('#lmRestart')) $('#lmRestart').onclick = () => { LMV.ht = 0; LMV.t = 0; LMV.play = true; $('#lmPlay').textContent = '⏸ Pausa'; };
   $('#lmExit').onclick = () => lmExit();
   if ($('#lmKick')) $('#lmKick').onclick = () => { S.flow.kick = true; LMV.play = true; LMV.t = 0; render(); };
   if ($('#lmPostCont')) $('#lmPostCont').onclick = () => { if (flowState().k === 'adv') VIEW = 'home'; const c = $('#cont'); if (c) c.click(); };

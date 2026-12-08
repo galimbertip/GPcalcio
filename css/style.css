@@ -269,3 +269,10 @@ tr.lm-sub td{background:rgba(127,127,127,.07)}
 .lm-ico{display:inline-flex;align-items:center;justify-content:center;min-width:36px;padding:4px 8px}
 .lm-ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:8px}
 .lm-ctl select{width:auto;padding:4px}
+
+/* V.0.25.2: comandi della partita grandi e leggibili */
+.lm-ctl{gap:10px;margin-top:10px}
+.lm-btn{font-size:1rem;padding:9px 16px;min-height:42px}
+.lm-sel{display:flex;align-items:center;gap:6px;width:auto;margin:0;font-size:.95rem;background:var(--panel2);padding:6px 10px;border-radius:8px}
+.lm-sel select{font-size:.95rem;padding:6px 8px;width:auto}
+.lm-sel input[type=checkbox]{width:18px;height:18px;margin:0}

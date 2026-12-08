@@ -197,7 +197,7 @@ function showCreate() {
   const c = CREATE;
   const modes = [['calciatore', 'Calciatore', 'Dai Piccoli Amici al ritiro', true], ['allenatore', 'Allenatore', 'Dalla gavetta alla panchina', true],
     ['dirigente', 'Dirigente', 'Osservatore, DS, direttore tecnico', true], ['presidente', 'Presidente', 'Compri un club e lo guidi', true]];
-  const cityOpts = CITIES.slice().sort((a, b) => a[0].localeCompare(b[0])).map(x => `<option ${x[0] === c.citta ? 'selected' : ''}>${esc(x[0])}</option>`).join('');
+  const cityOpts = CITIES.map(x => x[0]).sort((a, b) => a.localeCompare(b, 'it')).map(n => `<option value="${esc(n)}">`).join('');   // V.0.25.2: tutti i comuni italiani
   const mesi = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
   document.body.innerHTML = `<div class="screen">
    <div class="row" style="justify-content:space-between">${logoHTML()}<button id="bBack">← Indietro</button></div>
@@ -211,7 +211,7 @@ function showCreate() {
        <div><label>Soprannome (facoltativo)</label><input id="sopr" value="${esc(c.sopr)}" maxlength="20"></div>
      </div>
      <div class="f3">
-       <div><label>Città dove vivi</label><select id="citta">${cityOpts}</select></div>
+       <div><label>Comune dove vivi</label><input id="citta" list="cittaL" value="${esc(c.citta)}" placeholder="scrivi il comune" autocomplete="off"><datalist id="cittaL">${cityOpts}</datalist></div>
        <div><label>Luogo di nascita</label><input id="luogo" value="${esc(c.luogo)}" placeholder="come la città" maxlength="30"></div>
        <div><label>Nazionalità</label><input id="naz" value="${esc(c.naz)}" maxlength="24"></div>
      </div>
@@ -265,6 +265,7 @@ function showCreate() {
     for (const k of ['giorno', 'mese', 'numero', 'altezza']) c[k] = +$('#' + k).value;
     if (c.modo === 'allenatore' || c.modo === 'dirigente' || c.modo === 'presidente') c.etaAll = +$('#eta').value; else c.eta = +$('#eta').value;
     if (!c.nome || !c.cognome) { toast('Inserisci nome e cognome'); return; }
+    { const ct = cityOf(c.citta); if (!ct) { toast('Scegli il comune dall\'elenco: ' + (c.citta || 'vuoto') + ' non c\'è'); return; } c.citta = ct[0]; }
     c.giorno = clamp(c.giorno || 1, 1, 28);
     LG_NEW = lgPickRead(c);
     // anno di nascita: età compiuta al 1° settembre 2026
@@ -301,6 +302,7 @@ const MENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['gioc', 'Giocatore'],
 function bootGame() {
   if (S && S.lg && typeof lgWake === 'function' && typeof myClubNow === 'function') lgWake(myClubNow());
   if (S && typeof ytRelink === 'function') { ytFixB(); ytRelink(); }
+  if (S && S.player && S.player.loan && S.msgs) S.msgs.forEach(m => { if (m.type === 'offer' && m.state === 'open' && m.offer && m.offer.kind === 'senior' && !m.offer.renew && m.offer.clubId !== S.player.loan.o) { m.state = 'expired'; } });   // in prestito: niente trasferimenti
   document.body.innerHTML = `<div id="app"><header id="top"></header><nav id="side"></nav><main id="view"></main></div>${verTag()}`;
   VIEW = (S.mode === 'coach' && !S.coach.job) || (S.mode === 'exec' && !S.exec.job) ? 'lavoro' : 'home'; render();
 }
@@ -414,7 +416,7 @@ VIEWS.posta = () => {
   return `<div class="grid posta-grid" style="grid-template-columns:minmax(260px,1fr) 2fr">
    <div class="card posta-list" style="padding:0;max-height:75vh;overflow:auto">${S.msgs.map(m => `<div class="msg ${m.read ? '' : 'unread'}" data-m="${m.id}" ${sel && m.id === sel.id ? 'style="background:#2c2550"' : ''}>
      <div><div class="t">${esc(m.title)}</div><div class="f">${esc(m.from)} · ${seasonLabel(m.season)} sett. ${m.week}${m.state === 'open' ? ' · <span class="gold">da decidere</span>' : ''}</div></div></div>`).join('')}</div>
-   <div class="card posta-det">${sel ? `<h2>${linkify(sel.title)}</h2><div class="mute" style="margin-bottom:12px">${linkify(sel.from)}</div><div class="msgbody" style="white-space:pre-line">${linkify(sel.body)}</div>${typeof plMsgBox === 'function' ? plMsgBox(sel) : ''}
+   <div class="card posta-det">${sel ? `<h2>${linkify(sel.title)}</h2><div class="mute" style="margin-bottom:12px">${linkify(sel.from)}</div>${sel.type === 'matchpre' && sel.body.split('\n\n').length >= 3 ? (() => { const b = sel.body.split('\n\n'); return `<div class="msgbody" style="white-space:pre-line">${linkify(b[0])}</div><div class="lm-pre-grid" style="margin-top:10px"><div class="msgbody" style="white-space:pre-line;font-size:.92rem">${linkify(b[1])}</div><div class="msgbody" style="white-space:pre-line;font-size:.92rem">${linkify(b[2])}</div></div><div class="msgbody mute" style="white-space:pre-line;margin-top:10px">${linkify(b.slice(3).join('\n\n'))}</div>`; })() : `<div class="msgbody" style="white-space:pre-line">${linkify(sel.body)}</div>`}${typeof plMsgBox === 'function' ? plMsgBox(sel) : ''}${typeof mtBox === 'function' ? mtBox(sel) : ''}
      ${sel.type === 'offer' && sel.offer ? offerBox(sel) : ''}${sel.type === 'joboffer' ? jobOfferBox(sel) : ''}${['execjob', 'sellofer', 'execswitch'].includes(sel.type) ? execOfferBox(sel) : ''}${sel.type === 'mkneg' && typeof mkNegBox === 'function' ? mkNegBox(mkNeg(sel.neg)) : ''}${sel.type === 'pres' && sel.state === 'open' ? `<div class="row" style="margin-top:14px;flex-wrap:wrap;gap:6px">${sel.opts.map(([t, k], i) => `<button class="${i === 0 ? 'pri' : ''}" data-pc="${sel.id}" data-k="${k}">${esc(t)}</button>`).join('')}</div>` : ''}${sel.type === 'mkrisc' && sel.state === 'open' ? `<div class="row" style="margin-top:14px"><button class="ok" data-acc="${sel.id}">Lo riscattiamo</button><button class="no" data-dec="${sel.id}">Torna alla sua società</button></div>` : ''}${sel.type === 'event' ? eventBox(sel) : ''}
      ${sel.type === 'career' && sel.state === 'open' ? `<div class="row" style="margin-top:16px"><button class="no" data-acc="${sel.id}">Mi ritiro</button><button class="ok" data-dec="${sel.id}">Ci provo comunque</button></div>` : ''}
      ${sel.state && sel.state !== 'open' && sel.type !== 'event' && sel.type !== 'mkneg' && sel.type !== 'pres' ? `<p class="mute" style="margin-top:14px">${{ accepted: '✔ Accettata', declined: '✖ Rifiutata', expired: '⌛ Scaduta', neg: '⏳ In trattativa: la risposta arriva la settimana prossima' }[sel.state] || ''}</p>` : ''}`
@@ -435,12 +437,13 @@ function offerBox(m) {
     <span>Livello squadra</span><span>${starStr(stars(o.kind === 'youth' ? c.youth : c.str))}</span>
     ${er ? `<span>Ruolo previsto</span><span class="${er.k >= 2 ? 'ok-t' : er.k < 0 ? 'bad-t' : ''}">${er.t}</span>` : ''}
     ${o.kind === 'youth' ? `<span>Squadra</span><span>${esc((catNext(c) || { name: '' }).name)} · ${esc(ylvlName(c, catNext(c)))}</span>` : ''}
-    ${o.loan ? `<span>Formula</span><span>prestito fino a fine stagione${o.dr ? ', con diritto di riscatto' : ''}</span>` : o.pz ? '<span>Formula</span><span>precontratto: parametro zero dalla prossima stagione</span>' : o.fee ? `<span>Trasferimento</span><span>${eur(o.fee)} alla tua società (accordo già fatto)</span>` : ''}
+    ${o.loan ? `<span>Formula</span><span>${o.lt ? esc(lnDesc(Object.assign({ u: lnEnd(o.lt.d) }, o.lt))) : 'prestito fino al 30 giugno' + (o.dr ? ', con diritto di riscatto' : '')}</span>${o.lt && o.lt.nc && o.lt.f !== 'pre' ? `<span>Se riscattato</span><span>${o.lt.nc.years} anni a ${eur(o.lt.nc.salary)} a stagione</span>` : ''}` : o.pz ? '<span>Formula</span><span>precontratto: parametro zero dalla prossima stagione</span>' : o.fee ? `<span>Trasferimento</span><span>${eur(o.fee)} alla tua società (accordo già fatto)</span>` : ''}
     ${o.years ? `<span>Durata</span><span>${o.years} ${o.years > 1 ? 'anni' : 'anno'}</span><span>Ingaggio</span><span>${eur(o.salary)} / stagione${S.player.agent && S.player.agent.c ? ` (al procuratore il ${S.player.agent.c}%)` : ''}</span>` : ''}</div>
     ${m.state === 'open' ? `<p class="mute" style="font-size:.82rem;margin:10px 0 0">Tocca il nome della società per vedere rosa, concorrenti nel tuo ruolo, mister, storico e ambizioni.</p><div class="row" style="margin-top:10px"><button class="ok" data-acc="${m.id}">Accetta</button>${o.kind !== 'youth' && !o.loan && (o.nr || 0) < 2 && typeof pNegotiate === 'function' ? `<button data-neg="${m.id}">Tratta</button>` : ''}<button class="no" data-dec="${m.id}">Rifiuta</button></div>` : ''}</div>`;
 }
 BIND.posta = () => {
   if (typeof plMsgBind === 'function') plMsgBind();
+  if (typeof mtBind === 'function') mtBind();
   document.querySelectorAll('.msg').forEach(x => x.onclick = () => { SEL.msg = +x.dataset.m; render(); if (innerWidth <= 760) { window.scrollTo(0, 0); const v = $('#view'); if (v) v.scrollTop = 0; } });   // da smartphone il messaggio è sopra l'elenco
   document.querySelectorAll('[data-acc]').forEach(b => b.onclick = () => { acceptOffer(+b.dataset.acc); saveLocal(); render(); });
   document.querySelectorAll('[data-dec]').forEach(b => b.onclick = () => { declineOffer(+b.dataset.dec); saveLocal(); render(); });
@@ -495,7 +498,7 @@ function pMarketCard() {
   return `<div class="card"><h3>Mercato, società e procuratore</h3><div class="kv">
     ${c ? `<span>Sessione</span><span style="font-size:.85rem">${mkSessTxt(c.tier)}</span>` : ''}
     ${rk ? `<span>Nella tua squadra</span><span>${RANK_T[rk]}</span><span>Il tuo valore</span><span>${eur(pValue())}</span>` : ''}
-    ${p.loan ? `<span>Prestito</span><span>dal ${esc(club(p.loan.o).name)}, fino a fine stagione${p.loan.dr ? ' (con diritto di riscatto)' : ''}</span>` : ''}
+    ${p.loan ? `<span>Prestito</span><span>dal ${esc(club(p.loan.o).name)}: ${esc(lnDesc(p.loan))}${p.loan.c ? '' : ''}${p.loan.nc && p.loan.f !== 'pre' ? ` · se riscattato: ${p.loan.nc.years} anni a ${eur(p.loan.nc.salary)}` : ''}</span>` : ''}${p.rb && !p.loan ? `<span>Controriscatto</span><span>il ${esc(club(p.rb.o).name)} può riprenderti per ${eur(p.rb.v)} a fine stagione</span>` : ''}
     ${p.pre ? `<span>Precontratto</span><span>con ${esc(club(p.pre.clubId).name)}, dalla prossima stagione</span>` : ''}
     ${p.status === 'senior' ? `<span>Tua richiesta</span><span>${reqT}</span>` : ''}
     <span>Procuratore</span><span>${a ? `<b>${esc(a.n)}</b> · bravura ${starStr(clamp(a.q / 4, 0.5, 5))} · prende il ${a.c}% del tuo ingaggio` : 'nessuno'}</span></div>

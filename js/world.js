@@ -121,6 +121,8 @@ function refMode(LM) {
   const t = c ? c.tier : 0;
   return { crew: t <= 1 ? 'var' : t === 2 ? 'quarto' : t <= 5 ? 'terna' : 'solo', lv: t <= 1 ? 'a' : t <= 3 ? 'b' : 'c', nat: 'ITA', local: t >= 4 ? 1 : 0 };
 }
+// arbitro, assistenti, quarto uomo e VAR sempre persone diverse
+function refDistinct(pool, a, l) { const used = new Set([a.n]), out = []; l.forEach(z => { let k = pool.indexOf(z); while (used.has(pool[k].n)) k = (k + 1) % pool.length; used.add(pool[k].n); out.push(pool[k].n); }); return out; }
 function refFor(LM) {
   if (LM.ref && LM.ref.crew) return LM.ref;
   const md = refMode(LM), cid = typeof LM.h === 'number' ? LM.h : LM.a, c = typeof cid === 'number' ? club(cid) : null;
@@ -129,10 +131,10 @@ function refFor(LM) {
   // sezione: in Serie A-D da tutta Italia; dai dilettanti in giù della zona (la città di un club vicino)
   let sez = a.sez;
   if (md.local && c && !c.nat) { const near = S.clubs.filter(x => !x.nat && cityDist(x, c) < 35); sez = (near.length ? near[Math.floor(rng() * near.length)] : c).city; }
-  LM.ref = { n: a.n, sez, k: nat + ':' + lv, i: pool.indexOf(a), crew: md.crew,
-    as: ['var', 'quarto', 'terna'].includes(md.crew) ? [b.n, pool[(pool.indexOf(a) + 3) % pool.length].n] : null,
-    q: md.crew === 'var' || md.crew === 'quarto' ? d.n : null, var: md.crew === 'var' ? pool[(pool.indexOf(a) + 5) % pool.length].n : null,
-    avar: md.crew === 'var' ? pool[(pool.indexOf(a) + 7) % pool.length].n : null };
+  const ia = pool.indexOf(a), cr = refDistinct(pool, a, [b, pool[(ia + 3) % pool.length], d, pool[(ia + 5) % pool.length], pool[(ia + 7) % pool.length]]);
+  LM.ref = { n: a.n, sez, k: nat + ':' + lv, i: ia, crew: md.crew,
+    as: ['var', 'quarto', 'terna'].includes(md.crew) ? cr.slice(0, 2) : null,
+    q: md.crew === 'var' || md.crew === 'quarto' ? cr[2] : null, var: md.crew === 'var' ? cr[3] : null, avar: md.crew === 'var' ? cr[4] : null };
   if (md.crew === 'dirigente' || md.crew === 'auto') { const h = lmClub(LM.h); LM.ref.n = md.crew === 'dirigente' ? NOMI[Math.floor(rng() * NOMI.length)] + ' ' + COGNOMI[Math.floor(rng() * COGNOMI.length)] : null; LM.ref.casa = h.name; }
   return LM.ref;
 }
