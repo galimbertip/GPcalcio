@@ -280,15 +280,16 @@ function scoutMeWeek() {
   const c = myClub(), o = ovr(), age = ageFloat();
   const youth = p.status === 'youth';
   if (R() > (youth ? 0.22 : 0.28) * (1 + (p.rep || 0) / 80)) return;
-  const pool = S.clubs.filter(x => x.id !== c.id && (youth ? (x.youth > c.youth + 1 && (age >= 16 || cityDist(x, c) < 25)) : (x.str > c.str - 1 && x.str < o + 7 && (!x.nat || age >= 18))));
+  const euOk = x => !x.nat || (age >= 16 && typeof FXN !== 'undefined' && FXN[x.nat] && FXN[x.nat].ue && FXL[x.lg] && FXL[x.lg].lv === 0);   // V.0.25.5: all'estero a 16-17 anni solo nell'Unione Europea
+  const pool = S.clubs.filter(x => x.id !== c.id && (youth ? (x.parent == null && x.youth > c.youth + 1 && (age >= 16 || cityDist(x, c) < 25) && euOk(x)) : (x.str > c.str - 1 && x.str < o + 7 && (!x.nat || age >= 18))));
   if (!pool.length) return;
   const x = pick(pool.sort((a, b) => (sc[b.id] ? 1 : 0) - (sc[a.id] ? 1 : 0)).slice(0, 12));
   const e = sc[x.id] || (sc[x.id] = { i: 0, n: 0 }), was = e.i;
   e.n++; e.i = clamp(e.i + (rec.voto - 6.1) * 14 + (rec.g || 0) * 6, 0, 100); e.last = S.season * 60 + S.week;
   const a = typeof agentOf === 'function' && agentOf();
   if ((e.n === 1 && rec.voto >= 6.5) || (was < 60 && e.i >= 60)) addMsg(a ? 'Procuratore — ' + a.n : 'Voci di spogliatoio', e.i >= 60 ? x.name + ' fa sul serio' : 'In tribuna c\'era un osservatore',
-    e.i >= 60 ? `${x.name} (${lgName(x)}) ti ha fatto osservare più volte: il loro osservatore ha scritto relazioni molto buone. ${a ? 'Mi hanno chiamato: se continui così, alla prossima finestra di mercato arriva l\'offerta.' : 'Si dice che possa arrivare un\'offerta.'}`
-      : `${a ? 'Ti segnalo che' : 'Pare che'} domenica in tribuna ci fosse un osservatore di ${x.name} (${lgName(x)}). ${rec.voto >= 6.5 ? 'Hai fatto una bella partita: ha preso appunti.' : 'Non è stata la tua partita migliore.'}`);
+    e.i >= 60 ? `${x.name} (${lgName(x)}${x.nat && typeof natOf === 'function' && natOf(x) ? ', ' + natOf(x).paese : ''}) ti ha fatto osservare più volte: il loro osservatore ha scritto relazioni molto buone. ${a ? 'Mi hanno chiamato: se continui così, alla prossima finestra di mercato arriva l\'offerta.' : 'Si dice che possa arrivare un\'offerta.'}`
+      : `${a ? 'Ti segnalo che' : 'Pare che'} domenica in tribuna ci fosse un osservatore di ${x.name} (${lgName(x)}${x.nat && typeof natOf === 'function' && natOf(x) ? ', ' + natOf(x).paese : ''}). ${rec.voto >= 6.5 ? 'Hai fatto una bella partita: ha preso appunti.' : 'Non è stata la tua partita migliore.'}`);
   // interesse alto + mercato aperto: arriva l'offerta
   if (e.i >= 75 && !e.off && typeof mkSess === 'function' && (mkSess(x.tier).open || p.status === 'free')) {
     e.off = 1; e.i = 45;
@@ -306,7 +307,7 @@ function scoutMeHTML() {
   const l = Object.entries(sc).map(([id, e]) => ({ c: club(+id), e })).filter(o => o.c).sort((a, b) => b.e.i - a.e.i).slice(0, 8);
   const lab = i => i >= 75 ? 'pronta a fare un\'offerta' : i >= 50 ? 'è venuta a vederti più volte' : i >= 25 ? 'si è informata su di te' : 'ti segue';   // V.0.25.3: livelli di interesse
   return `<div class="card"><h3>Chi ti segue</h3>${a ? '' : '<p class="mute" style="font-size:.82rem;margin-top:0">Senza procuratore sono solo voci: con un procuratore sapresti esattamente chi e quanto.</p>'}
-    <table>${l.map(o => `<tr><td>${crest(o.c)} <a class="lnk" data-lc="${o.c.id}">${esc(o.c.name)}</a> <span class="mute">${esc(lgName(o.c))}</span></td><td>${a ? starStr(o.e.i >= 75 ? 4 : o.e.i >= 50 ? 3 : o.e.i >= 25 ? 2 : 1) : ''}</td><td class="mute">${lab(o.e.i)}${o.e.n ? ` · i suoi osservatori ti hanno visto ${o.e.n} ${o.e.n > 1 ? 'volte' : 'volta'}` : ''}${o.e.ag ? ' · sentita dal tuo procuratore' : ''}</td></tr>`).join('')}</table>
+    <table>${l.map(o => `<tr><td>${crest(o.c)} <a class="lnk" data-lc="${o.c.id}">${esc(o.c.name)}</a> <span class="mute">${esc(lgName(o.c))}${o.c.nat && typeof natOf === 'function' && natOf(o.c) ? ' · ' + esc(natOf(o.c).paese) : ''}</span></td><td>${a ? starStr(o.e.i >= 75 ? 4 : o.e.i >= 50 ? 3 : o.e.i >= 25 ? 2 : 1) : ''}</td><td class="mute">${lab(o.e.i)}${o.e.n ? ` · i suoi osservatori ti hanno visto ${o.e.n} ${o.e.n > 1 ? 'volte' : 'volta'}` : ''}${o.e.ag ? ' · sentita dal tuo procuratore' : ''}</td></tr>`).join('')}</table>
     <p class="mute" style="font-size:.78rem">Livelli: ti segue ★ · si è informata ★★ · è venuta a vederti più volte ★★★ · pronta a fare un'offerta ★★★★.</p></div>`;
 }
 

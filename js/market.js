@@ -445,7 +445,10 @@ function mkSellWeek() {
       mkPost(n, (loan ? 'Prestito: ' : 'Offerta per ') + mkNm(x), `${b.name} (${lgName(b)}) risponde al tuo mandato: ${mkTermsTxt(n)}.`, true);
       continue;
     }
-    const pool = itc().filter(b => b.id !== mine && Math.abs(b.tier - me.tier) <= 2 && (loan ? b.str <= x.ovr + 1.5 && b.str >= x.ovr - 6 : b.str >= x.ovr - 5 && b.str <= x.ovr + 3) && rosterOf(b.id).length < 28);
+    const pool0 = itc().filter(b => b.id !== mine && Math.abs(b.tier - me.tier) <= 2 && (loan ? b.str <= x.ovr + 1.5 && b.str >= x.ovr - 6 : b.str >= x.ovr - 5 && b.str <= x.ovr + 3) && rosterOf(b.id).length < 28);
+    // V.0.25.5: i club esteri comprano i giocatori bravi (osservatori stranieri)
+    const fxP = x.ovr >= me.str && plEta(x) <= 30 && R() < 0.2 ? S.clubs.filter(b => b.nat && b.str >= x.ovr - 3 && b.str <= x.ovr + 4 && rosterOf(b.id).length < 30) : [];
+    const pool = fxP.length ? fxP : pool0;
     if (!pool.length) continue;
     const b = pick(pool), V = mkValue(x, Math.min(b.tier, me.tier)) * (rk === 'tit' ? 1.15 : 1);
     const f = loan ? (R() < 0.42 ? 'pre' : R() < 0.5 ? 'dr' : R() < 0.5 ? 'obc' : 'ob') : 'def';

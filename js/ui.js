@@ -302,6 +302,11 @@ const MENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['gioc', 'Giocatore'],
 function bootGame() {
   if (S && S.lg && typeof lgWake === 'function' && typeof myClubNow === 'function') lgWake(myClubNow());
   if (S && typeof ytRelink === 'function') { ytFixB(); ytRelink(); }
+  // V.0.25.5: nell'attività di base c'erano anche le seconde squadre (Under 23, Futuro), che non hanno settore giovanile: si rifà il calendario
+  if (S && S.youth && S.youth.teams && !S.youthRef && S.youth.teams.some(id => S.clubs[id] && S.clubs[id].parent != null)) {
+    if (S.mode === 'coach' && S.coach && S.coach.job) coachYouthComp(club(S.coach.job.clubId), S.coach.job.team);
+    else if (S.player && S.player.status === 'youth') buildYouthComp();
+  }
   if (S && S.player && S.player.loan && S.msgs) S.msgs.forEach(m => { if (m.type === 'offer' && m.state === 'open' && m.offer && m.offer.kind === 'senior' && !m.offer.renew && m.offer.clubId !== S.player.loan.o) { m.state = 'expired'; } });   // in prestito: niente trasferimenti
   document.body.innerHTML = `<div id="app"><header id="top"></header><nav id="side"></nav><main id="view"></main></div>${verTag()}`;
   VIEW = (S.mode === 'coach' && !S.coach.job) || (S.mode === 'exec' && !S.exec.job) ? 'lavoro' : 'home'; render();

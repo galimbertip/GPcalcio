@@ -274,7 +274,7 @@ CBIND.oss = () => scoutsBind();
 CVIEWS.cmerc = () => cmView();
 CBIND.cmerc = () => bindCm();
 CVIEWS.spog = () => coachSpogHTML();
-CBIND.spog = () => document.querySelectorAll('[data-ciz]').forEach(b => b.onclick = () => { toast(cInizDo(b.dataset.ciz)); saveLocal(); render(); });
+CBIND.spog = () => { document.querySelectorAll('[data-ciz]').forEach(b => b.onclick = () => { toast(cInizDo(b.dataset.ciz)); saveLocal(); render(); }); if (typeof umBind === 'function') umBind(); };
 CVIEWS.mondo = () => VIEWS.mondo();
 CBIND.mondo = () => BIND.mondo();
 

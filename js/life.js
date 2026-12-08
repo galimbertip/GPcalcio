@@ -359,5 +359,74 @@ function coachSpogHTML() {
   const it = CINIZ.map(x => { const why = cInizState(x); return `<tr><td><b>${esc(x.n)}</b><br><span class="mute" style="font-size:.82rem">${esc(x.d)}</span></td><td class="n"><button class="${why ? '' : 'pri'}" data-ciz="${x.k}" ${why ? 'disabled' : ''}>${why ? esc(why) : 'Fallo'}</button></td></tr>`; }).join('');
   return `<div class="grid"><div class="card hl"><h3>Il gruppo</h3><div class="kv"><span>Morale</span><span>${confBar(t.morale)}</span><span>Intesa</span><span>${confBar(t.intesa)}</span><span>Forma</span><span>${confBar(t.forma)}</span>${co.board ? `<span>Fiducia della società</span><span>${confBar(co.board.conf)}</span>` : ''}</div>
     <p class="mute" style="margin:10px 0 0;font-size:.85rem">Prima e dopo le partite arrivano in Posta le conferenze stampa: il tono delle risposte muove morale, intesa e società.</p></div>
-    <div class="card"><h3>Iniziative per la squadra</h3><table>${it}</table></div></div>`;
+    <div class="card"><h3>Iniziative per la squadra</h3><table>${it}</table></div>${typeof umHTML === 'function' ? umHTML() : ''}</div>`;
 }
+
+/* ---------- V.0.25.5: l'umore dei giocatori e i colloqui (allenatore) ----------
+   Ogni giocatore ha il suo umore: sale se gioca quanto si aspetta (secondo come si sente nella gerarchia del suo ruolo),
+   scende se resta fuori. I colloqui con l'allenatore (elogio, critica, promessa di spazio, più impegno, proposta di
+   cessione) lo spostano; le promesse vanno mantenute. L'umore di tutti pesa sul morale del gruppo. */
+const UM_T = { lode: 'Elogialo', crit: 'Critica le sue prestazioni', prom: 'Promettigli più spazio', imp: 'Chiedigli più impegno', via: 'Digli che può cercarsi un\'altra squadra' };
+function umExp(x, t) {   // quanto si aspetta di giocare: titolari 0,8, alternative 0,4, gli altri 0,15
+  const same = t.roster.filter(y => y.ruolo === x.ruolo && !(y.rest > 0)).sort((a, b) => b.ovr - a.ovr), i = same.indexOf(x), n = (typeof XI_N !== 'undefined' && XI_N[x.ruolo]) || 3;
+  return i < n ? 0.8 : i < n * 2 ? 0.4 : 0.15;
+}
+function umMatch(xi) {
+  const t = S.coach && S.coach.team; if (!t) return;
+  const ids = new Set(xi.map(x => x.id));
+  t.roster.forEach(y => { y.pl6 = ((y.pl6 == null ? 0.5 : y.pl6) * 5 + (ids.has(y.id) ? 1 : 0)) / 6; });
+}
+function umWeek() {
+  const co = S.coach, j = co && co.job, t = co && co.team; if (!j || j.role !== 'capo' || !t || !t.roster.length) return;
+  const now = S.season * 60 + S.week, inSeason = S.week >= 2 && S.week <= END_WEEK;
+  let sum = 0;
+  t.roster.forEach(x => {
+    if (x.um == null) x.um = rint(55, 75);
+    if (inSeason && x.pl6 != null) x.um += ((x.pl6 - umExp(x, t)) * 5) + (t.morale - 60) * 0.03 + (x.inj > 0 ? 0.5 : 0);
+    x.um += (62 - x.um) * 0.035;
+    const P = x.prom;
+    if (P && now >= P.w) {   // la promessa: è stata mantenuta?
+      delete x.prom;
+      if ((x.pl6 || 0) >= 0.5) { x.um += 6; addMsg('Spogliatoio', 'Promessa mantenuta: ' + x.cognome, `${x.nome} ${x.cognome} ha avuto lo spazio che gli avevi promesso: ti ringrazia e si sente parte del progetto.`); }
+      else { x.um -= 22; t.morale = clamp(t.morale - 3, 10, 100); addMsg('Spogliatoio', 'Promessa non mantenuta: ' + x.cognome, `Avevi promesso più spazio a ${x.nome} ${x.cognome}, ma ha giocato poco. È furioso e nello spogliatoio se ne parla: la tua parola vale meno.`); }
+    }
+    x.um = clamp(x.um, 0, 100); sum += x.um;
+    if (x.um < 25 && (!x.umW || now - x.umW >= 10) && inSeason) { x.umW = now;
+      addMsg('Spogliatoio', x.cognome + ' è scontento', `${x.nome} ${x.cognome} (${ROLES[x.ruolo] ? ROLES[x.ruolo].name.toLowerCase() : x.ruolo}) gioca poco e non lo nasconde: musi lunghi in allenamento e qualche frecciata ai compagni. Un colloquio (Spogliatoio → Colloqui) potrebbe servire, o forse è meglio lasciarlo andare.`); }
+  });
+  const avg = sum / t.roster.length;
+  t.morale = clamp(t.morale + (avg - 60) * 0.02, 10, 100);   // l'umore di tutti pesa sul gruppo
+}
+function umTalk(id, k) {
+  const co = S.coach, t = co.team, x = t && t.roster.find(z => String(z.id) === String(id)); if (!x || !UM_T[k]) return '';
+  const now = S.season * 60 + S.week; if (x.umCd && x.umCd > now) return `Con ${x.cognome} hai parlato da poco`;
+  x.umCd = now + 3; if (x.um == null) x.um = 62;
+  const v = x.vt && x.vt.length ? x.vt.reduce((a, b) => a + b, 0) / x.vt.length : 6, mot = co.attrs.mot || 10, good = v >= 6.5, bad = v < 5.9;
+  const chance = clamp(0.45 + mot / 40 + (x.um - 50) / 200, 0.2, 0.95), ok = R() < chance;
+  let txt = '';
+  if (k === 'lode') { const d = good ? 7 : 2; x.um += d; if (!good) txt = `«Grazie mister, ma so di poter fare meglio.» (umore +${d})`; else txt = `«Grazie, mister: continuo così.» Contento (umore +${d}).`; if (good) t.morale = clamp(t.morale + 1, 10, 100); }
+  else if (k === 'crit') { if (bad && ok) { x.um -= 3; x.ovr = Math.round((x.ovr + 0.15) * 100) / 100; txt = `Ha incassato la critica: «Ha ragione, mi rifarò.» Nelle prossime settimane ci metterà qualcosa in più.`; }
+    else { x.um -= 10; txt = bad ? `Non l'ha presa bene: «Non sono l'unico a sbagliare.» (umore -10)` : `«Critiche? Sto giocando bene!» Si sente trattato ingiustamente (umore -10).`; } }
+  else if (k === 'prom') { x.um += 12; x.prom = { w: now + 5 }; txt = `«Grazie mister, non la deluderò.» Ora però deve giocare almeno metà delle prossime partite: hai 5 settimane per mantenere la promessa.`; }
+  else if (k === 'imp') { if (ok) { x.um -= 1; if (x.eta <= 23 && x.pot > x.ovr) x.ovr = Math.min(x.pot, x.ovr + 0.3); txt = `Ha capito il messaggio: si ferma dopo l'allenamento a lavorare di più.`; } else { x.um -= 6; txt = `«Mi alleno già al massimo.» Un po' offeso (umore -6).`; } }
+  else if (k === 'via') { x.um -= x.um < 35 ? -8 : 15; const m = typeof cmState === 'function' ? cmState() : null; if (m && m.marks) m.marks[x.id] = 'vendi'; t.morale = clamp(t.morale - (x.ovr >= (t.roster.slice().sort((a, b) => b.ovr - a.ovr)[10] || x).ovr ? 2 : 0), 10, 100);
+    txt = x.um >= 40 ? `«Se è così, cerco un'altra squadra.» È sul mercato (Mercato: in vendita).` : `Quasi sollevato: «Meglio così, voglio giocare.» È sul mercato (Mercato: in vendita).`; }
+  x.um = clamp(x.um, 0, 100);
+  addMsg('Spogliatoio', 'Colloquio con ' + x.nome + ' ' + x.cognome, txt);
+  return 'Colloquio fatto: ' + UM_T[k].toLowerCase();
+}
+function umFace(v) { return v >= 75 ? '😀' : v >= 55 ? '🙂' : v >= 35 ? '😐' : v >= 20 ? '🙁' : '😠'; }
+function umHTML() {
+  const co = S.coach, t = co.team; if (!co.job || co.job.role !== 'capo' || !t) return '';
+  const now = S.season * 60 + S.week;
+  const l = t.roster.slice().sort((a, b) => (a.um == null ? 62 : a.um) - (b.um == null ? 62 : b.um));
+  return `<div class="card" style="grid-column:1/-1"><h3>Colloqui: l'umore dei giocatori</h3>
+    <table class="stack"><tr><th>Giocatore</th><th>Umore</th><th class="n">Gioca</th><th class="n">Ultimi voti</th><th>Promessa</th><th>Colloquio</th></tr>
+    ${l.map(x => { const v = x.um == null ? 62 : Math.round(x.um), cd = x.umCd && x.umCd > now;
+      return `<tr><td><b>${esc(x.nome)} ${esc(x.cognome)}</b> <span class="mute">${esc(ROLES[x.ruolo] ? ROLES[x.ruolo].name.toLowerCase() : x.ruolo)}, ${x.eta} anni</span></td>
+        <td style="white-space:nowrap">${umFace(v)} ${confBar(v)}</td><td class="n">${x.pl6 == null ? '—' : Math.round(x.pl6 * 100) + '%'}</td>
+        <td class="n">${x.vt && x.vt.length ? x.vt.map(z => z.toFixed(1)).join(' ') : '—'}</td><td>${x.prom ? `<span class="gold">più spazio (scade tra ${x.prom.w - now} sett.)</span>` : ''}</td>
+        <td>${cd ? `<span class="mute">tra ${x.umCd - now} sett.</span>` : `<select data-umk="${esc(String(x.id))}" style="width:auto"><option value="">Parla…</option>${Object.entries(UM_T).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select>`}</td></tr>`; }).join('')}</table>
+    <p class="mute" style="font-size:.8rem">«Gioca» è quanto ha giocato nelle ultime partite: un titolare si aspetta di giocare quasi sempre, una riserva meno. Chi gioca meno di quanto si aspetta perde umore; l'umore di tutti pesa sul morale della squadra. Le promesse vanno mantenute: se non lo fai lo sa tutto lo spogliatoio. Un allenatore bravo a motivare convince di più.</p></div>`;
+}
+function umBind() { document.querySelectorAll('[data-umk]').forEach(s => s.onchange = () => { if (!s.value) return; toast(umTalk(s.dataset.umk, s.value)); saveLocal(); render(); }); }

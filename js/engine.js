@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.25.4', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.25.5', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -225,6 +225,8 @@ function cityOf(n) {
 function compOfClub(cid) { const c = club(cid); return c.nat ? S.comps.find(x => x.lg === c.lg) : S.comps.find(x => x.tier === c.tier && x.girone === c.girone && !x.nat); }
 // i club della piramide italiana (i club esteri hanno c.nat)
 function itc() { return S.clubs.filter(c => !c.nat); }
+// V.0.25.5: le società con un settore giovanile (le seconde squadre, Under 23 e Futuro, non ce l'hanno)
+function ytc() { return S.clubs.filter(c => !c.nat && c.parent == null); }
 function lgName(c) { return c && c.nat && typeof FXL !== 'undefined' && FXL[c.lg] ? FXL[c.lg].name : TIERS[c.tier].name; }
 function compById(id) { return id === 'Y' || (S.youth && S.youth.id === id) ? S.youth : id === 'T' ? S.torneo : S.comps.find(c => c.id === id) || (S.yt && S.yt.comps.find(c => c.id === id)); }
 // nelle giovanili le squadre crescono durante la stagione insieme ai ragazzi
@@ -278,7 +280,7 @@ function youthCompFor(c, cat) {
   if (c.nat && typeof fxYouthComp === 'function') return fxYouthComp(c, cat);
   const pro = TIERS[c.tier].pro;
   const lv = cat.base ? null : ylvl(c, cat.key);
-  let pool = itc().filter(x => x.id !== c.id && (pro ? TIERS[x.tier].pro : (!TIERS[x.tier].pro && (lv == null ? Math.abs(x.tier - c.tier) <= 2 : ylvl(x, cat.key) === lv))));
+  let pool = ytc().filter(x => x.id !== c.id && (pro ? TIERS[x.tier].pro : (!TIERS[x.tier].pro && (lv == null ? Math.abs(x.tier - c.tier) <= 2 : ylvl(x, cat.key) === lv))));
   if (!(pro && cat.d >= 15)) pool.sort((a, b) => cityDist(a, c) - cityDist(b, c));
   else pool.sort((a, b) => cityDist(a, c) - cityDist(b, c) + (R() - 0.5) * 20);
   const n = cat.base ? 10 : (pro ? 16 : 12);
@@ -994,13 +996,13 @@ function genOffers(intensity) {
   // settore giovanile
   if (p.status === 'youth' && nextD <= 19 && age >= 6) {
     const cur = youthStrAt(c, age);
-    const cands = itc().filter(x => x.id !== c.id && !has(x.id) && youthStrAt(x, age) > cur + 1.2 && youthStrAt(x, age) < o + 2.5 &&
+    const cands = ytc().filter(x => x.id !== c.id && !has(x.id) && youthStrAt(x, age) > cur + 1.2 && youthStrAt(x, age) < o + 2.5 &&
       (age >= 13.5 ? true : cityDist(x, p) < 9));
     cands.sort((a, b) => b.youth - a.youth);
     // chi non gioca mai riceve proposte da società dove avrebbe spazio
     const ratio = S.ss.team ? S.ss.pres / S.ss.team : 1;
     if (age >= 12.5 && ratio < 0.4 && (S.ss.team >= 6 || S.week >= END_WEEK)) {
-      const more = shuffle(itc().filter(x => x.id !== c.id && !has(x.id) && cityDist(x, p) < 10 &&
+      const more = shuffle(ytc().filter(x => x.id !== c.id && !has(x.id) && cityDist(x, p) < 10 &&
         youthStrAt(x, age) <= o + 1 && youthStrAt(x, age) >= o - 7));
       if (more.length && R() < 0.3 * intensity) {
         const x = more[0];
@@ -1164,7 +1166,7 @@ function buildTorneo() {
   const p = S.player, c = myClub(); if (p.status !== 'youth' || !c) return;
   const cat = youthCat(c); if (!cat || cat.d > 14) return;
   const near = itc().filter(x => x.id !== c.id && cityDist(x, c) < 8).sort((a, b) => cityDist(a, c) - cityDist(b, c));
-  const big = shuffle(itc().filter(x => x.id !== c.id && x.youth > c.youth + 4 && cityDist(x, c) < (cat.d <= 12 ? 7 : 12))).slice(0, 2);
+  const big = shuffle(ytc().filter(x => x.id !== c.id && x.youth > c.youth + 4 && cityDist(x, c) < (cat.d <= 12 ? 7 : 12))).slice(0, 2);
   const teams = [c.id];
   for (const x of big.concat(shuffle(near.slice(0, 10)))) { if (teams.length >= 4) break; if (!teams.includes(x.id)) teams.push(x.id); }
   if (teams.length < 4) return;
@@ -1210,7 +1212,7 @@ function provinoInvite() {
   const pr = (0.1 + Math.max(0, pf - 6.2) * 0.15 + (o > cur + 3 ? 0.08 : 0)) * (endSeason ? 1 : 0.2);
   if (R() > pr) return;
   // società un gradino sopra la tua, dove hai una possibilità vera
-  const x = shuffle(itc().filter(x => x.id !== c.id && youthStrAt(x, af) > cur + 1 && youthStrAt(x, af) < o + 4 && (age >= 13 || cityDist(x, p) < 10)))[0];
+  const x = shuffle(ytc().filter(x => x.id !== c.id && youthStrAt(x, af) > cur + 1 && youthStrAt(x, af) < o + 4 && (age >= 13 || cityDist(x, p) < 10)))[0];
   if (!x) return;
   S.provinoS = Math.max(S.provinoS || 0, S.season * 10) + 1;
   addMsg('Osservatori — ' + x.name, 'Invito a un provino: ' + x.name,
@@ -1259,7 +1261,7 @@ function youthConfirm() {
   const af = ageFloat() + 0.5, o = ovr(), gap = youthStrAt(c, af) - o;
   S.cut = null;
   if (gap < 6 || R() > clamp((gap - 5) * 0.2, 0, 0.85)) return;
-  const near = itc().filter(x => x.id !== c.id && cityDist(x, p) < 10 && youthStrAt(x, af) <= o + 2).sort((a, b) => youthStrAt(b, af) - youthStrAt(a, af));
+  const near = ytc().filter(x => x.id !== c.id && cityDist(x, p) < 10 && youthStrAt(x, af) <= o + 2).sort((a, b) => youthStrAt(b, af) - youthStrAt(a, af));
   const opts = near.slice(0, 2);
   S.cut = { clubId: c.id, to: opts.length ? opts[0].id : null };
   addMsg('Settore giovanile — ' + c.name, 'Non sei confermato',
@@ -1463,7 +1465,7 @@ function startingClubs() {
     // squadre vicino a casa che accettano un bambino/ragazzo
     const near = itc().filter(c => !TIERS[c.tier].pro && c.parent == null).sort((a, b) => cityDist(a, p) - cityDist(b, p));
     const list = near.slice(0, 5);
-    const proNear = itc().filter(c => TIERS[c.tier].pro && c.parent == null && cityDist(c, p) < 6 && youthStrAt(c, age) < o + 1.5);
+    const proNear = ytc().filter(c => TIERS[c.tier].pro && c.parent == null && cityDist(c, p) < 6 && youthStrAt(c, age) < o + 1.5);
     if (proNear.length) list.unshift(pick(proNear));
     return { kind: 'youth', list };
   }

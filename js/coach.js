@@ -535,6 +535,7 @@ function coachMatch(pm) {
   const comp = jobComp(), base = comp.kind === 'youth' && comp.base;
   const xi = j.role === 'capo' && !base ? availableXI(false) : t.roster.filter(x => x.inj === 0).sort((a, b) => b.ovr - a.ovr).slice(0, base ? 99 : jobFormat().n);
   xi.forEach(x => x.pres++);
+  if (typeof umMatch === 'function' && j.role === 'capo' && !base) umMatch(xi);   // V.0.25.5: chi gioca e chi no
   if (typeof tacRate === 'function' && !base) tacRate(xi, r.gf, r.ga, null);
   if (!r.live) for (let g = 0; g < r.gf; g++) {   // con la partita in 2D i marcatori li decide la cronaca
     const w = xi.map(x => ({ A: 5, C: 2, D: 0.7, P: 0.02 }[x.ruolo] * x.ovr)), tot = w.reduce((a, b) => a + b, 0);
@@ -572,6 +573,7 @@ function coachWeekly() {
     else if (co.team) co.team.roster.forEach(x => { if (x.inj > 0) x.inj--; });
     if (j.role !== 'capo') staffWeek();
     if (typeof rqCoachWeek === 'function') rqCoachWeek();     // risposte alle richieste alla società
+    if (typeof umWeek === 'function') umWeek();               // V.0.25.5: umore dei giocatori e promesse
   }
   if (typeof agWeek === 'function') agWeek();   // V.0.25.3: il mandato al procuratore
   const age = ageNow();

@@ -44,7 +44,7 @@ function evAddMate(o) {
   r.list.push(x); return x;
 }
 const RUOLO = r => ROLES[r].name.toLowerCase();
-function nearPro(maxTier) { const p = S.player; return itc().filter(x => x.tier <= (maxTier == null ? 2 : maxTier)).sort((a, b) => cityDist(a, p) - cityDist(b, p)); }
+function nearPro(maxTier) { const p = S.player; return ytc().filter(x => x.tier <= (maxTier == null ? 2 : maxTier)).sort((a, b) => cityDist(a, p) - cityDist(b, p)); }
 function catNextSeason(x) { const s = S.season; if (S.week > END_WEEK) S.season = s + 1; const y = youthCat(x); S.season = s; return y; }
 function aCity(c) { return (/^[AEIOUÈ]/i.test(c) ? 'ad ' : 'a ') + c; }
 function clubTxt(x) { return `${x.name} (${lgName(x)}, ${x.city})`; }

@@ -166,7 +166,7 @@ function fxYouthCat(c, d) {
   return null;
 }
 function fxYouthComp(c, cat) {
-  const pool = shuffle(S.clubs.filter(x => x.nat === c.nat && x.id !== c.id)).sort((a, b) => b.youth - a.youth).slice(0, 15);
+  const pool = shuffle(S.clubs.filter(x => x.nat === c.nat && x.id !== c.id && x.parent == null)).sort((a, b) => b.youth - a.youth).slice(0, 15);
   const teams = [c.id].concat(pool.map(x => x.id)), age = cat.d - 0.6, str = {};
   teams.forEach(id => str[id] = Math.round(S.clubs[id].youth * interp(AGE_CURVE, age) * 10) / 10);
   return makeComp('Y', cat.name + ' ' + cat.u + ' · Campionato nazionale (' + natOf(c).paese + ')', teams, 4, 34, 'youth', { str, base: false, cat: cat.name, catKey: cat.key, age0: age, season: S.season });

@@ -235,7 +235,8 @@ function cmWeek() {
       const p = mk === 'vendi' || mk === 'prest' ? 0.25 : best.includes(x) ? 0.03 : 0;
       if (R() >= p) continue;
       const loan = mk === 'prest', bt = clamp(c.tier + (x.ovr > c.str + 2 ? -1 : R() < 0.5 ? 0 : 1), 0, TIERS.length - 1);
-      const buyer = pick(itc().filter(z => z.tier === bt && z.id !== c.id)); if (!buyer) continue;
+      const fxB = !loan && x.ovr >= c.str && x.eta <= 30 && R() < 0.2 ? S.clubs.filter(z => z.nat && z.str >= x.ovr - 3 && z.str <= x.ovr + 4) : [];   // V.0.25.5: offerte dall'estero
+      const buyer = pick(fxB.length ? fxB : itc().filter(z => z.tier === bt && z.id !== c.id)); if (!buyer) continue;
       const fee = Math.round(playerValue(x.ovr, x.eta, c.tier) * (bt < c.tier ? 1.3 : 1) * rnd(0.75, !mk ? 1.5 : 1.1) / 500) * 500;
       spawnEvent(ev, { id: x.id, name: x.nome + ' ' + x.cognome, club: c.name, buyer: buyer.name, bid: buyer.id, fee, loan, f: loan ? 'pre' : 'def', ws: 100, unsol: !mk });
       break;
