@@ -174,6 +174,10 @@ EVENTS.push(
         ['Salto, torno dai miei', { sp: -3, morale: 1 }, 'Qualcuno lo ha notato.']] });
 
 /* ---------- appuntamenti della squadra durante l'anno (calciatore) ---------- */
+const RITIRI_FX = { GER: ['a Tegernsee', 'a Rottach-Egern', 'a Kitzbühel (Austria)', 'a Bad Ragaz (Svizzera)', 'a Herzogenaurach', 'a Bad Wiessee'], ENG: ['a St George\'s Park', 'in Algarve (Portogallo)', 'a Marbella (Spagna)', 'in Austria, a Seefeld'],
+  ESP: ['a Marbella', 'a Las Rozas', 'a Benidorm', 'in Austria, a Bad Ragaz', 'a Pinatar'], FRA: ['a Tignes', 'a Évian-les-Bains', 'a Divonne-les-Bains', 'a Le Touquet', 'in Austria'], POR: ['in Algarve', 'a Lagos', 'a Óbidos', 'in Svizzera'],
+  NED: ['a Zeist', 'in Austria, a Mittersill', 'a Papendal', 'in Germania'], BEL: ['a Tubize', 'in Olanda', 'in Austria'], SCO: ['in Spagna', 'in Austria', 'a St Andrews'], TUR: ['ad Antalya', 'a Bolu', 'in Austria'],
+  SUI: ['a Bad Ragaz', 'a Crans-Montana', 'in Austria'], AUT: ['a Saalfelden', 'a Bad Waltersdorf', 'a Kitzbühel'], GRE: ['in Austria', 'in Olanda', 'ad Atene'], BRA: ['a Teresópolis', 'ad Atibaia'], ARG: ['a Ezeiza', 'a Pilar'], USA: ['a IMG Academy (Florida)', 'in California'] };
 const RITIRI = ['a Moena', 'a Pinzolo', 'a Folgaria', 'a Castel di Sangro', 'a Bormio', 'a Sestola', 'a Roccaraso', 'a Ponte di Legno', 'a Livigno', 'a Pieve di Cadore', 'a Rovereto', 'a Bressanone'];
 const TORNEI_E = ['Trofeo', 'Memorial', 'Quadrangolare', 'Torneo dell\'Amicizia', 'Coppa della Fiera'];
 function lifeWeek() {
@@ -182,7 +186,8 @@ function lifeWeek() {
   const ev = k => EVENTS.find(e => e.k === k);
   // ritiro estivo (fine luglio)
   if (w === 48 && (sen || age >= 14) && !(p.injury > 2)) {
-    const pro = c.tier <= 3; spawnEvent(ev('ritiro'), { dove: pro ? pick(RITIRI) : 'al centro sportivo ' + (R() < 0.5 ? 'di ' + c.city : 'in collina'), pro });
+    const pro = c.nat ? true : c.tier <= 3, fxR = c.nat ? RITIRI_FX[c.nat] : null;   // V.0.25.7: all'estero il ritiro è nei posti del paese
+    spawnEvent(ev('ritiro'), { dove: c.nat ? (fxR ? pick(fxR) : 'al centro sportivo di ' + c.city) : pro ? pick(RITIRI) : 'al centro sportivo ' + (R() < 0.5 ? 'di ' + c.city : 'in collina'), pro });
   }
   // amichevoli e tornei estivi (agosto)
   if (w === 51 && (sen || age >= 12)) {

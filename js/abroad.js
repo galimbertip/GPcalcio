@@ -351,6 +351,16 @@ const NAT_COGN = {
   ISR: ['Cohen', 'Levi', 'Mizrahi', 'Peretz', 'Biton', 'Dahan', 'Avraham', 'Friedman', 'Malka', 'Azulay', 'Katz', 'Yosef', 'Ohana', 'Golan'],
 };
 // cognome di un paese (con qualche straniero, come nelle squadre vere)
+// V.0.25.7: nome e cognome di una persona del paese (allenatori, staff, dirigenti all'estero)
+function natPerson(nat) { const n = typeof FXN !== 'undefined' && FXN[nat]; return n && n.nomi && n.cogn ? pick(n.nomi) + ' ' + pick(n.cogn) : null; }
+// gli allenatori dei club esteri sono (quasi sempre) del paese
+function fxCoachFix() {
+  if (typeof DB === 'undefined' || !DB || !DB.co) return;
+  for (const id in DB.co) { const z = DB.co[id]; if (z.naz || z.cl == null || z.cl < 0) continue; const c = S.clubs[z.cl]; if (!c) continue;
+    if (!c.nat) { z.naz = 'ITA'; continue; }
+    if (R() < 0.12) { z.naz = 'ITA'; continue; }   // qualche italiano all'estero c'è
+    const n = natPerson(c.nat); if (n) { z.name = n; z.naz = c.nat; if (z.job === 'S') c.coach = n; } }
+}
 function natSurname(nat, rng) {
   rng = rng || R;
   const pool = nat && FXN[nat] ? FXN[nat].cogn : nat && NAT_COGN[nat] ? NAT_COGN[nat] : null;

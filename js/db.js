@@ -95,6 +95,7 @@ function dbInit() {
     S.mister[k] = co.id;
   }
   if (typeof fxNameAll === 'function') fxNameAll();   // nei club esteri nomi del paese
+  if (typeof fxCoachFix === 'function') fxCoachFix();   // V.0.25.7: e allenatori del paese
   dbSyncStr(true);
   DB.tierMean = TIERS.map((t, ti) => { const cl = itc().filter(c => c.tier === ti && lgLive(c)); return cl.length ? cl.reduce((a, c) => a + c.str, 0) / cl.length : t.base; });
   if (S.rosters) delete S.rosters.S;
@@ -160,7 +161,9 @@ function dbHireCoach(cid, job, youth) {
   // mai richiamare chi è appena stato mandato via dallo stesso club (prima l'esonerato poteva tornare subito al suo posto)
   const recent = z => z.h.some(h => h[1] === cid && h[0] >= S.season - 1);
   const pool = freeCoaches().filter(z => Math.abs(coachQ(z) - lv) < 3.5 && !recent(z));
-  const z = pool.length ? pick(pool) : dbNewCoach({ level: lv, youth });
+  const fxPool = c.nat ? pool.filter(z => z.naz === c.nat || (z.naz === 'ITA' && R() < 0.1)) : pool.filter(z => !z.naz || z.naz === 'ITA');   // V.0.25.7: all'estero allenatori del paese
+  const z = fxPool.length ? pick(fxPool) : dbNewCoach({ level: lv, youth, name: c.nat && typeof natPerson === 'function' ? natPerson(c.nat) : null });
+  z.naz = c.nat || 'ITA';
   z.cl = cid; z.job = job; z.since = S.season;
   if (job === 'S') { c.coach = z.name; c.style = z.style; c.mod = z.mod; }
   dbTouch(); return z;

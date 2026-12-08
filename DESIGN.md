@@ -729,6 +729,12 @@ Il racconto della partita (azioni, passaggi, tiri, gol, risultati) è lo stesso:
 - **Correzione:** il messaggio di inizio stagione nelle giovanili diceva «Campionato: undefined» e «nei Allievi»: ora il nome del campionato è giusto e gli articoli pure (negli Allievi, negli Esordienti, nella Primavera).
 - **Da allenatore** di una categoria di base hai tutta l'annata (rosa più ampia) e ogni weekend segui a turno una delle squadre: in campo vanno i convocati di quella squadra. Pagina Squadra: le squadre, i convocati e chi le segue.
 
+## V.0.25.7 — all'estero si vive all'estero (fatto)
+- **Allenatori del paese:** nei club esteri gli allenatori (prima squadra e giovanili) hanno nome e cognome del paese (qualche italiano all'estero c'è, come nella realtà); prima erano tutti italiani. Nei salvataggi in corso vengono sistemati all'apertura.
+- **Compagni del paese:** nelle giovanili dei club esteri (A-Jugend, Juvenil…) i compagni hanno nomi del paese, anche nei salvataggi in corso.
+- **Ritiro estivo nei posti del paese:** Tegernsee, Kitzbühel o Bad Ragaz per i tedeschi, Marbella o Las Rozas per gli spagnoli, St George's Park o l'Algarve per gli inglesi, Tignes o Évian per i francesi, e così via; per gli altri paesi al centro sportivo del club.
+- **Correzione:** «la tua squadra ha un nuovo mister» con la maiuscola.
+
 ## Roadmap
 - **Dalle prove da DS (5/12), in ordine di lavoro:**
   - ~~V.0.20.1 — il DS in stagione~~ (fatto): riunioni con l'allenatore (indicazioni, confronto, «fallo giocare in Coppa Italia per valutarlo»), rosa del DS con tutti i dati (stanchezza, stress, ultime 5 pagelle, media voto, statistiche, attributi), settore giovanile visibile, osservatori in giro per il mondo in qualsiasi momento, tabella del mercato per stagione (acquisti e cessioni) e storico del club; svincolati e acquisti meno facili (oggi si pescano troppi fenomeni); prima e seconda squadra: la prima pesca dalla seconda e le manda giocatori in prestito, un solo presidente per tutte e due; controllo del passare degli anni da DS (tra 67 e 68 anni sembrano passate 7-8 stagioni).

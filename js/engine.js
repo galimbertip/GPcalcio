@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.25.6', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.25.7', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -538,7 +538,7 @@ function teamKey(kind) {
 function newMister(kind) {
   const c = myClub(), y = kind === 'Y' ? youthCat(c) : null;
   const mod = y && FORMATI[y.key] ? pick(MODULI_FMT[y.key] || [FORMATI[y.key].mod]) : pick(MODULI);
-  return { name: pick(NOMI) + ' ' + pick(COGNOMI), style: pick(['tec', 'fis', 'tat']), mod, since: S.season };
+  return { name: (c && c.nat && typeof natPerson === 'function' && natPerson(c.nat)) || pick(NOMI) + ' ' + pick(COGNOMI), style: pick(['tec', 'fis', 'tat']), mod, since: S.season };
 }
 function misterOf(kind) {
   const k = teamKey(kind); if (!k) return null;
@@ -601,7 +601,7 @@ function checkMister() {
   if (sameClub) p.fid = clamp(50 + (p.fid - 50) * 0.35, 0, 100);   // un mister nuovo ti deve ancora conoscere
   const f = formatOfTeam(myKind());
   addMsg('Mister ' + m.name, 'Il tuo nuovo allenatore',
-    `${sameClub ? 'Cambio in panchina: ' : ''}la tua squadra ha un nuovo mister, ${m.name}. Stile ${STILI[m.style].toLowerCase()}, ` +
+    `${sameClub ? 'Cambio in panchina: la' : 'La'} tua squadra ha un nuovo mister, ${m.name}. Stile ${STILI[m.style].toLowerCase()}, ` +
     (f.n === 11 ? 'modulo ' + f.mod : 'gioca ' + f.n + ' contro ' + f.n + ' con la disposizione ' + f.mod) + '.' +
     (sameClub ? ' Dovrai conquistarti di nuovo la sua fiducia.' : '') + gia);
 }
@@ -665,6 +665,7 @@ function genRosterFor(c, kind, f, str) {
       eta: kind === 'Y' ? Math.max(5, age + pick([-1, 0, 0, 0, 1])) : rint(18, 34),
       ovr: Math.round(Math.max(2, str + (tit ? 1 : -3) + gauss() * 2.5) * 10) / 10 });
   }
+  if (c.nat && typeof fxName === 'function' && typeof FXN !== 'undefined' && FXN[c.nat]) list.forEach(x => fxName(x, FXN[c.nat]));   // V.0.25.7: all'estero compagni del paese
   return { clubId: c.id, kind, season: S.season, str, list };
 }
 // che posto avresti in quella squadra

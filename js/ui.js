@@ -302,6 +302,8 @@ const MENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['gioc', 'Giocatore'],
 function bootGame() {
   if (S && S.lg && typeof lgWake === 'function' && typeof myClubNow === 'function') lgWake(myClubNow());
   if (S && typeof ytRelink === 'function') { ytFixB(); ytRelink(); }
+  if (S && typeof fxCoachFix === 'function') fxCoachFix();   // V.0.25.7: allenatori del paese nei club esteri
+  if (S && S.rosters && typeof fxName === 'function') ['Y', 'S'].forEach(k => { const r = S.rosters[k], c = r && club(r.clubId); if (c && c.nat && FXN[c.nat] && !r.db) r.list.forEach(x => { if (!x.naz && !x.amico && !x.me) fxName(x, FXN[c.nat]); }); });   // e compagni del paese
   // V.0.25.5: nell'attività di base c'erano anche le seconde squadre (Under 23, Futuro), che non hanno settore giovanile: si rifà il calendario
   if (S && S.torneo && S.torneo.teams && S.torneo.teams.some(id => S.clubs[id] && S.clubs[id].parent != null) && typeof buildTorneo === 'function') buildTorneo();   // V.0.25.6: anche il torneo di fine stagione
   if (S && S.youth && S.youth.teams && !S.youthRef && S.youth.teams.some(id => S.clubs[id] && S.clubs[id].parent != null)) {
