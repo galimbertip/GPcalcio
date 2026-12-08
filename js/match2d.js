@@ -119,10 +119,13 @@ function lmMake(o) {
   const hid = o.home ? o.mine : o.opp, aid = o.home ? o.opp : o.mine, mySide = o.home ? 0 : 1;
   const T = o.home ? [lmTeam(my.list), lmTeam(op.list)] : [lmTeam(op.list), lmTeam(my.list)];
   const benches = o.home ? [my.bench, op.bench] : [op.bench, my.bench];
+  { const cb = typeof compById === 'function' ? compById(o.compId) : null;   // V.0.25.0: nell'attività di base (fino agli Esordienti) numeri progressivi: titolari da 1, poi la panchina
+    if (cb && cb.kind === 'youth' && cb.base) T.forEach((t, s) => { t.forEach((q, i) => q.num = i + 1); (benches[s] || []).forEach((b, j) => b.num = t.length + 1 + j); }); }
   const bn = benches.map(b => b.slice(0, 12).map(x => ({ n: x.n, r: x.r, num: x.num || '' })));   // la panchina com'era al fischio d'inizio
   const kh = typeof kitFor === 'function' ? kitFor(lmClub(hid), lmClub(aid), true) : 'home', ka = typeof kitFor === 'function' ? kitFor(lmClub(aid), lmClub(hid), false) : 'away';
   const rc = S.mode === 'coach' || S.mode === 'exec' ? null : o.rec;   // da allenatore o dirigente non sei tu in campo
-  const LM = { season: S.season, week: S.week, comp: o.comp, compId: o.compId, h: hid, a: aid, mySide, M: o.M, T, kits: [kh, ka], seen: 0, mode: S.mode || 'player',
+  const ycp = typeof compById === 'function' ? compById(o.compId) : null, yth = !!(ycp && ycp.kind === 'youth');
+  const LM = { season: S.season, week: S.week, comp: o.comp, compId: o.compId, h: hid, a: aid, mySide, M: o.M, T, kits: [kh, ka], seen: 0, mode: S.mode || 'player', fmt, yth, mine: o.mine,
     rec: rc ? { voto: rc.voto, g: rc.g || 0, a: rc.a || 0, mins: rc.mins || 0, played: !!rc.played, starter: !!o.starter, yc: !!rc.yc, rc: !!rc.rc, why: rc.why || '' } : null,
     coach: S.mode === 'coach' && S.coach.job && S.coach.job.role === 'capo' && S.coach.job.team === 'S' && !o.post, cupRef: o.cupRef || null, post: !!o.post, subs: [], ment: 'eq', base: !!o.base, bn, mid: S._mid ? 1 : 0 };
   if (LM.mode === 'coach' && !(S.coach.job && S.coach.job.role === 'capo') && o.compId) LM.coach = false;
@@ -460,8 +463,15 @@ function lmFinal(LM) {
 function lmHowPlays(LM, s) {
   const cid = s === 0 ? LM.h : LM.a;
   if (S.mode === 'coach' && S.coach.job && cid === S.coach.job.clubId && S.coach.team && S.coach.team.tac) { const tc = S.coach.team.tac; return `${tc.att}${tc.def !== tc.att ? ' (senza palla ' + tc.def + ')' : ''} · la tua squadra`; }
-  const z = typeof cid === 'number' && typeof dbOn === 'function' && dbOn() && typeof coachOfClub === 'function' ? coachOfClub(cid, 'S') : null, c = lmClub(cid);
   const st = { tec: 'gioco tecnico', fis: 'gioco fisico', tat: 'gioco tattico', att: 'offensivo', dif: 'difensivo' };
+  if (LM.yth) {   // V.0.25.0: nelle giovanili l'allenatore della squadra giovanile, con la disposizione del formato in cui si gioca
+    const f = LM.fmt || { n: 11 }, yk = typeof youthCat === 'function' && typeof myClub === 'function' && myClub() ? (youthCat(myClub()) || {}).key : null;
+    let m = cid === LM.mine && (S.mode === 'player' || !S.mode) && typeof myMister === 'function' ? myMister() : null;
+    if (!m) { let h = 7; for (const ch of String(cid) + ':' + S.season + ':' + yk) h = (h * 31 + ch.charCodeAt(0)) % 100003; m = { name: NOMI[h % NOMI.length] + ' ' + COGNOMI[(h >> 3) % COGNOMI.length], style: ['tec', 'fis', 'tat'][h % 3], mod: MODULI[h % MODULI.length] }; }
+    const mod = f.n < 11 && yk && typeof fmtMod === 'function' ? fmtMod(yk, m.mod) : f.n < 11 ? f.mod : m.mod;
+    return `${f.n < 11 ? f.n + ' contro ' + f.n + ', ' : ''}${mod} · all. ${m.name}${st[m.style] ? ', ' + st[m.style] : ''}`;
+  }
+  const z = typeof cid === 'number' && typeof dbOn === 'function' && dbOn() && typeof coachOfClub === 'function' ? coachOfClub(cid, 'S') : null, c = lmClub(cid);
   return `${(z && z.mod) || c.mod || '4-4-2'}${z ? ' · all. ' + z.name + (st[z.style] ? ', ' + st[z.style] : '') : c.coach ? ' · all. ' + c.coach : ''}`;
 }
 function lmLineHTML(LM, k) {

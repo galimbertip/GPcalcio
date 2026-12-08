@@ -74,11 +74,11 @@ function inizDo(k) {
   const fx = { money: -inizCost(it), sp: 0, morale: 0 };
   const lines = [];
   if (l.length && share < 0.3 && it.att < 0.9) {
-    fx.sp = -1; fx.morale = -3; lines.push(`Sono venuti in pochi (${went.length} su ${l.length}): un mezzo flop.`);
+    fx.sp = -1; fx.morale = -3; lines.push(it.k === 'whatsapp' ? `Nel gruppo sono entrati in pochi (${went.length} su ${l.length}): resta quasi muto.` : `Sono venuti in pochi (${went.length} su ${l.length}): un mezzo flop.`);
   } else {
     fx.sp = Math.max(1, Math.round(it.sp * (0.5 + share * 0.5) * (1.15 - sp / 120))); fx.morale = it.mor || 0;
     if (it.fid) fx.fid = it.fid; if (it.rep) fx.rep = it.rep; if (it.attr) fx.attr = it.attr; if (it.cond) fx.cond = it.cond;
-    lines.push(`C'erano ${went.length} compagni su ${l.length}.`);
+    lines.push(it.k === 'whatsapp' ? `Nel gruppo sono entrati ${went.length} compagni su ${l.length}${went.length < l.length ? ': qualcuno non ha WhatsApp o non vuole notifiche' : ''}.` : `C'erano ${went.length} compagni su ${l.length}.`);
   }
   went.forEach(x => relAdd(x, rint(2, 5) * (relOf(x) > 40 ? 0.5 : 1)));
   // imprevisti
@@ -89,11 +89,12 @@ function inizDo(k) {
   if (it.risk && R() < it.risk) { const v = went.length ? pick(went) : null; if (v) relAdd(v, -18); fx.sp -= 2; fx.fid = (fx.fid || 0) - 2; lines.push(`Lo scherzo è andato storto${v ? ': ' + mateName(v) + ' non l\'ha presa bene' : ''}.`); }
   else if (went.length >= 3 && R() < 0.2) { const v = pick(went); relAdd(v, 15); lines.push(`Hai legato molto con ${mateName(v)}.`); }
   if (went.length && R() < 0.05 && it.k !== 'whatsapp') { const a = pick(went), b = pick(l); if (b !== a) { relAdd(a, -12); lines.push(`${mateName(a)} ha litigato con te per una sciocchezza.`); } }
-  const sen = senatore(); if (sen && went.includes(sen)) { relAdd(sen, 3); fx.sp += 1; lines.push(`È venuto anche ${mateName(sen)}, il senatore dello spogliatoio: conta.`); }
-  else if (sen && l.length > 6) lines.push(`${mateName(sen)}, il senatore, non è venuto.`);
+  const sen = senatore(); if (sen && went.includes(sen)) { relAdd(sen, 3); fx.sp += 1; lines.push(it.k === 'whatsapp' ? `C'è anche ${mateName(sen)}, il senatore dello spogliatoio, che ha scritto subito «bravo»: conta.` : `È venuto anche ${mateName(sen)}, il senatore dello spogliatoio: conta.`); }
+  else if (sen && l.length > 6) lines.push(it.k === 'whatsapp' ? `${mateName(sen)}, il senatore, non è entrato nel gruppo.` : `${mateName(sen)}, il senatore, non è venuto.`);
   const eff = evFx(fx);
   const txt = lines.join(' ') + (eff.length ? ' (' + eff.join(', ') + ')' : '');
-  addMsg('Spogliatoio', it.n, txt + (went.length ? '\n\nPresenti: ' + went.slice(0, 8).map(mateName).join(', ') + (went.length > 8 ? ' e altri ' + (went.length - 8) : '') + '.' + (no.length && no.length <= 6 ? ' Assenti: ' + no.map(mateName).join(', ') + '.' : '') : ''));
+  const PR = it.k === 'whatsapp' ? ['Nel gruppo: ', ' Non sono entrati: '] : ['Presenti: ', ' Assenti: '];
+  addMsg('Spogliatoio', it.n, txt + (went.length ? '\n\n' + PR[0] + went.slice(0, 8).map(mateName).join(', ') + (went.length > 8 ? ' e altri ' + (went.length - 8) : '') + '.' + (no.length && no.length <= 6 ? PR[1] + no.map(mateName).join(', ') + '.' : '') : ''));
   (S.inizLog = S.inizLog || []).unshift({ s: S.season, w: S.week, n: it.n, t: lines[0] || '' }); if (S.inizLog.length > 12) S.inizLog.pop();
   return it.n + ': ' + (lines[0] || 'fatto');
 }

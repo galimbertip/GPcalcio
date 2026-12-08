@@ -296,10 +296,11 @@ function showClubChoice() {
 
 /* ================= gioco ================= */
 const MENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['gioc', 'Giocatore'], ['allen', 'Allenamento'], ['form', 'Formazione'], ['partita', 'Partita'], ['squadra', 'Squadra'], ['spog', 'Spogliatoio'],
-  ['comp', 'Competizione'], ['mondo', 'Campionati'], ['naz', 'Nazionali'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']];
+  ['comp', 'Competizione'], ['mondo', 'Campionati'], ['naz', 'Nazionali'], ['giov', 'Settore giovanile'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']];
 
 function bootGame() {
   if (S && S.lg && typeof lgWake === 'function' && typeof myClubNow === 'function') lgWake(myClubNow());
+  if (S && typeof ytRelink === 'function') { ytFixB(); ytRelink(); }
   document.body.innerHTML = `<div id="app"><header id="top"></header><nav id="side"></nav><main id="view"></main></div>${verTag()}`;
   VIEW = (S.mode === 'coach' && !S.coach.job) || (S.mode === 'exec' && !S.exec.job) ? 'lavoro' : 'home'; render();
 }
@@ -355,6 +356,7 @@ const VIEWS = {};
 const BIND = {};
 
 VIEWS.naz = () => natView(); BIND.naz = () => natBind();
+VIEWS.giov = () => ytView(); BIND.giov = () => ytBind();
 VIEWS.home = () => {
   const p = S.player, c = myClub(), o = ovr(), [pl, ph] = scoutPotential(), s = S.ss;
   const last = S.myRes.slice(-5).reverse();

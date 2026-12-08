@@ -1,0 +1,314 @@
+/* GP Calcio — il settore giovanile vero, uguale per tutte le modalità (V.0.25.0)
+   I ragazzi delle giovanili sono nell'anagrafe come tutti gli altri giocatori (x.cl = -3, x.yc = società, x.yk = squadra):
+   da calciatore sono i tuoi compagni, da allenatore la tua rosa (giovanili) o il vivaio da cui pescare (prima squadra),
+   da DS e presidente il vivaio da promuovere. Stessi ragazzi, stesse squadre, stessi campionati, stesse regole.
+   Squadre per società (stagione 2026/27, per anno di nascita):
+   · Serie A e B: Primavera (U20), Under 18, Under 17, Under 16, Under 15, Under 14;
+   · Serie C: Primavera, Under 17, Under 16, Under 15;
+   · Serie D e dilettanti: Juniores (U19), Allievi (U17), Giovanissimi (U15).
+   Campionati nazionali per le società professionistiche (Primavera 1-2-3-4 con promozioni e retrocessioni e lo scudetto,
+   Under 18, Under 17-16-15-14 di Serie A e B, Under 17-16-15 di Serie C con le fasi finali); per i dilettanti la Juniores
+   Nazionale (Serie D) e i campionati regionali e provinciali, giocati con i ragazzi veri della tua società.
+   I ragazzi veri ci sono per tutte le società professionistiche; tra i dilettanti nella tua società (in qualsiasi modalità). */
+
+const YT_DEF = {
+  pro: [['pri', 'Primavera', 18, 19], ['u18', 'Under 18', 17, 17], ['u17', 'Under 17', 16, 16], ['u16', 'Under 16', 15, 15], ['u15', 'Under 15', 14, 14], ['u14', 'Under 14', 13, 13]],
+  c: [['pri', 'Primavera', 17, 19], ['u17', 'Under 17', 16, 16], ['u16', 'Under 16', 15, 15], ['u15', 'Under 15', 14, 14]],
+  dil: [['jun', 'Juniores', 17, 18], ['all', 'Allievi', 15, 16], ['gio', 'Giovanissimi', 13, 14]]
+};
+const YT_N = { pri: 24, jun: 22 };
+const YT_TOP = { pri: 1, jun: 1 };
+function ytOn() { return typeof DB !== 'undefined' && !!DB && typeof dbOn === 'function' && dbOn(); }
+function ytType(c) { if (!c || c.nat || c.parent != null) return null; return c.tier <= 1 ? 'pro' : c.tier === 2 ? 'c' : 'dil'; }
+function ytCats(c) { const t = ytType(c); return t ? YT_DEF[t] : []; }
+function ytCat(c, k) { return ytCats(c).find(z => z[0] === k); }
+function ytLive(c) { return !!ytType(c) && (c.tier <= 2 || !!c.ytOn); }
+const ytBy = x => Math.floor(x.nato);                     // anno di nascita
+const ytD = (x, s) => (s == null ? S.season : s) - ytBy(x);   // età «di categoria» nella stagione
+function ytKeyFor(c, d) { const z = ytCats(c).find(z => d >= z[2] && d <= z[3]); return z ? z[0] : null; }
+function ytName(c, k) { const z = ytCat(c, k); return z ? z[1] : k; }
+
+/* ---------- indice: i ragazzi per società e squadra ---------- */
+let YT_IX = null, YT_IXK = '', YT_REV = 0;
+function ytDirty() { YT_REV++; }
+function ytIdx() {
+  const k = (DB.gid || '') + ':' + DB.next + ':' + YT_REV;
+  if (YT_IX && YT_IXK === k) return YT_IX;
+  const m = new Map();
+  for (const id in DB.pl) { const x = DB.pl[id]; if (x.cl !== -3) continue; const key = x.yc + ':' + x.yk; if (!m.has(key)) m.set(key, []); m.get(key).push(x); }
+  m.forEach(l => l.sort((a, b) => b.ovr - a.ovr));
+  YT_IX = m; YT_IXK = k; return m;
+}
+function ytTeam(cid, k) { return ytOn() ? (ytIdx().get(cid + ':' + k) || []) : []; }
+function ytAll(cid) { return ytCats(club(cid)).flatMap(z => ytTeam(cid, z[0])); }
+function ytStr(cid, k) {
+  const c = club(cid), z = ytCat(c, k), l = ytTeam(cid, k);
+  if (l.length >= 11) { const xi = typeof dbBestXI === 'function' ? dbBestXI(l) : l.slice(0, 11); return xi.reduce((a, x) => a + x.ovr, 0) / xi.length + 1; }
+  return c.youth * interp(AGE_CURVE, (z ? (z[2] + z[3]) / 2 : 17) + 0.4);
+}
+
+/* ---------- i ragazzi ---------- */
+function ytNewKid(c, k, d) {
+  const r = pick(['P', 'D', 'D', 'D', 'C', 'C', 'C', 'A', 'A', 'D', 'C']), age = d + 0.45, cur = interp(AGE_CURVE, age);
+  const o = Math.max(2, c.youth * cur * rnd(0.86, 1.1) + gauss() * 1.6);
+  const x = dbNewPlayer({ ruolo: r, ovr: o, age, cl: -3, ct: 0 });
+  x.nato = Math.round((S.season - d + 0.03 + R() * 0.94) * 100) / 100;
+  x.pa = Math.round(clamp(x.ovr / interp(AGE_CURVE, Math.max(13, ageAtNato(x.nato))) * rnd(0.86, 1.22), x.ovr, 99) * 10) / 10;
+  x.yc = c.id; x.yk = k; delete x.js; return x;
+}
+function ytGen(c, roles) {
+  if (!ytOn() || !ytLive(c)) return 0;
+  let n = 0;
+  ytCats(c).forEach(([k, , lo, hi]) => {
+    const l = ytTeam(c.id, k), want = YT_N[k] || 22, cnt = { P: 0, D: 0, C: 0, A: 0 }; l.forEach(x => cnt[x.ruolo]++);
+    const need = { P: 3, D: 7, C: 7, A: 4 };
+    for (let i = l.length; i < want; i++) {
+      const x = ytNewKid(c, k, rint(lo, hi)); n++;
+      const miss = Object.keys(need).find(r => cnt[r] < need[r]); if (miss && x.ruolo !== miss) { x.ruolo = miss; x.ovr = plOvr(x); }
+      cnt[x.ruolo]++;
+      if (typeof dbForeignize === 'function' && R() < 0.12) dbForeignize(x, c);
+    }
+  });
+  if (n) ytDirty();
+  return n;
+}
+function ytWake(cid) { const c = club(cid); if (!c || !ytType(c) || ytLive(c) && ytAll(cid).length) return; c.ytOn = 1; ytGen(c); }
+function ytEnsure() { if (!ytOn()) return; let n = 0; S.clubs.forEach(c => { if (ytLive(c) && !ytTeam(c.id, ytCats(c)[0][0]).length) n += ytGen(c); }); if (n) { DB._idx = null; if (typeof dbTouch === 'function') dbTouch(); } }
+
+/* ---------- campionati ---------- */
+const YT_CNAME = { pri: 'Primavera', u18: 'Under 18', u17: 'Under 17', u16: 'Under 16', u15: 'Under 15', u14: 'Under 14', jun: 'Juniores', all: 'Allievi', gio: 'Giovanissimi' };
+function ytGroups(ids, g) {                                // gironi per area geografica (da nord a sud)
+  const l = ids.slice().sort((a, b) => club(b).geo - club(a).geo), out = Array.from({ length: g }, () => []);
+  l.forEach((id, i) => out[Math.min(g - 1, Math.floor(i * g / l.length))].push(id)); return out;
+}
+function ytComp(id, name, k, teams, ex) {
+  const str = {}; teams.forEach(t => str[t] = Math.round(ytStr(t, k) * 10) / 10);
+  const c = makeComp(id, name, teams, 3, teams.length >= 16 ? 36 : 34, 'youth', Object.assign({ str, yk: k, yt: 1, season: S.season }, ex || {}));
+  c.pi = 0; return c;
+}
+function ytPrimLevels() {                                  // Primavera 1-2-3-4: il livello resta alla società (c.ypl)
+  const pro = S.clubs.filter(c => !c.nat && c.parent == null && c.tier <= 2);
+  if (pro.some(c => !c.ypl)) {
+    const r = pro.slice().sort((a, b) => a.tier - b.tier || b.youth - a.youth);
+    r.forEach((c, i) => { if (!c.ypl) c.ypl = i < 20 ? 1 : i < 52 ? 2 : i < 76 ? 3 : 4; });
+  }
+  return pro;
+}
+function ytBuild() {
+  const comps = [], ab = S.clubs.filter(c => !c.nat && c.parent == null && c.tier <= 1).map(c => c.id), cc = S.clubs.filter(c => !c.nat && c.parent == null && c.tier === 2).map(c => c.id);
+  const pro = ytPrimLevels();
+  [1, 2, 3, 4].forEach(L => {
+    const t = pro.filter(c => c.ypl === L).map(c => c.id); if (t.length < 4) return;
+    const g = L === 1 ? 1 : Math.max(1, Math.round(t.length / 14));
+    ytGroups(t, g).forEach((gr, i) => comps.push(ytComp('yP' + L + (g > 1 ? 'ABCD'[i] : ''), 'Primavera ' + L + (g > 1 ? ' — Girone ' + 'ABCD'[i] : ''), 'pri', gr, { lvl: L })));
+  });
+  const a = S.clubs.filter(c => !c.nat && c.parent == null && c.tier === 0).map(c => c.id);
+  if (a.length >= 4) comps.push(ytComp('yU18', 'Under 18 Serie A', 'u18', a, { fin: 1 }));
+  ['u17', 'u16', 'u15', 'u14'].forEach(k => ytGroups(ab, 3).forEach((gr, i) => comps.push(ytComp('y' + k + 'AB' + 'ABC'[i], YT_CNAME[k] + ' Serie A e B — Girone ' + 'ABC'[i], k, gr, { fin: 'AB' }))));
+  ['u17', 'u16', 'u15'].forEach(k => ytGroups(cc, 4).forEach((gr, i) => comps.push(ytComp('y' + k + 'C' + 'ABCD'[i], YT_CNAME[k] + ' Serie C — Girone ' + 'ABCD'[i], k, gr, { fin: 'C' }))));
+  // dilettanti: i gironi delle società con i ragazzi veri (la tua) con le avversarie della zona
+  S.clubs.filter(c => ytType(c) === 'dil' && c.ytOn).forEach(c => YT_DEF.dil.forEach(([k]) => comps.push(ytDilComp(c, k))));
+  S.yt = { s: S.season, comps, fin: [] };
+}
+const YT_LV = ['Provinciale', 'Regionale'];
+function ytDilLvl(c, k) { return c.yl && c.yl[k] != null ? c.yl[k] : c.tier <= 4 ? 1 : 0; }
+function ytDilComp(c, k) {
+  const nat = k === 'jun' && c.tier === 3, lv = ytDilLvl(c, k);
+  const pool = S.clubs.filter(x => x.id !== c.id && !x.nat && x.parent == null && (nat ? x.tier === 3 : x.tier >= 3 && ytDilLvl(x, k) === lv && !(k === 'jun' && x.tier === 3)))
+    .sort((a, b) => cityDist(a, c) - cityDist(b, c)).slice(0, nat ? 15 : 13).map(x => x.id);
+  const name = YT_CNAME[k] + (nat ? ' Nazionale' : ' ' + YT_LV[lv]) + ' — girone di ' + c.city;
+  return ytComp('yD' + c.id + k, name, k, [c.id].concat(pool), { dil: c.id, lvl: nat ? 2 : lv });
+}
+function ytCompOf(cid, k) { return S.yt && S.yt.comps.find(cp => cp.yk === k && cp.str[cid] != null); }
+
+/* ---------- la settimana (tutte le modalità) ---------- */
+function ytWeek() {
+  if (!ytOn()) return;
+  ytEnsure();
+  if (!S.yt || S.yt.s !== S.season) { if (S.week <= 4 || !S.yt) ytBuild(); else return; }
+  ytRelink();
+  const linked = S.youth && S.youth.yt ? S.youth : null;
+  S.yt.comps.forEach(cp => {
+    if (cp === linked) { cp.pi = cp.weeks.filter(w => w < S.week).length; return; }   // la tua partita la gioca la tua carriera
+    while (cp.pi < cp.weeks.length && cp.weeks[cp.pi] < S.week) { const w = cp.weeks[cp.pi]; simRound(cp, w, null); ytStats(cp); cp.pi++; }
+  });
+  if (S.week % 4 === 0) S.yt.comps.forEach(cp => Object.keys(cp.str).forEach(t => { if (ytTeam(+t, cp.yk).length) cp.str[t] = Math.round(ytStr(+t, cp.yk) * 10) / 10; }));
+  if (S.mode === 'coach') ytCoachSync();
+  if (S.week === END_WEEK + 1 && !S.yt.finDone) ytFinals();
+}
+// presenze e gol dei ragazzi veri (chi gioca: i migliori, con un po' di turnover)
+function ytStats(cp) {
+  (cp.last && cp.last.res || []).forEach(([h, a, gh, ga]) => [[h, gh], [a, ga]].forEach(([t, g]) => {
+    const l = ytTeam(t, cp.yk); if (l.length < 11) return;
+    const xi = l.filter(x => R() < 0.9).slice(0, 11), sub = l.filter(x => !xi.includes(x)).slice(0, 3);
+    xi.concat(sub).forEach(x => { if (!x.ys || x.ys[0] !== S.season) x.ys = [S.season, 0, 0]; x.ys[1]++; });
+    for (let i = 0; i < g; i++) { const w = xi.map(x => ({ A: 5, C: 2.2, D: 0.7, P: 0.02 }[x.ruolo])), tot = w.reduce((p, q) => p + q, 0); let r = R() * tot, j = 0; for (; j < xi.length - 1; j++) { r -= w[j]; if (r <= 0) break; } xi[j].ys[2]++; }
+  }));
+}
+function ytKo(a, b) { const [x, y] = simMatch(ytStr(a, ytKo.k) + 0.5, ytStr(b, ytKo.k)); return { w: x > y ? a : x < y ? b : (R() < 0.5 ? a : b), s: `${club(a).name} – ${club(b).name} ${x}-${y}${x === y ? ' (rigori)' : ''}` }; }
+// fasi finali: scudetto Primavera (playoff 1ª-6ª) e final four delle altre categorie nazionali
+function ytFinals() {
+  S.yt.finDone = 1; const out = [], my = typeof myClubNow === 'function' ? myClubNow() : null;
+  const p1 = S.yt.comps.find(c => c.id === 'yP1');
+  const ko = (k, list, name) => { ytKo.k = k; let al = list.slice(); const lines = [];
+    while (al.length > 1) { const nx = []; for (let i = 0; i < al.length / 2; i++) { const m = ytKo(al[i], al[al.length - 1 - i]); nx.push(m.w); lines.push(m.s); } al = nx; }
+    S.yt.fin.push([name, al[0]]); (club(al[0]).trophies = club(al[0]).trophies || []).push(seasonLabel(S.season) + ' — ' + name);
+    ytTeam(al[0], k).forEach(x => (x.tro = x.tro || []).push(seasonLabel(S.season) + ' · ' + name));
+    out.push(`${name}: ${club(al[0]).name}${lines.length ? '\n  ' + lines.join('\n  ') : ''}`); return al[0]; };
+  if (p1) { const t = sortedTable(p1).map(r => r.id); ytKo.k = 'pri'; const q1 = ytKo(t[2], t[5]).w, q2 = ytKo(t[3], t[4]).w; ko('pri', [t[0], t[1], q2, q1].filter(x => x != null), 'Scudetto Primavera'); }
+  const fin = (k, tag, name) => { const g = S.yt.comps.filter(c => c.yk === k && c.fin === tag); if (!g.length) return;
+    const tabs = g.map(sortedTable), w = tabs.map(t => t[0].id), sec = tabs.map(t => t[1]).sort((a, b) => b.pt - a.pt)[0]; const l = w.concat(sec ? [sec.id] : []).slice(0, 4); if (l.length >= 2) ko(k, l, name); };
+  const u18 = S.yt.comps.find(c => c.id === 'yU18'); if (u18) { const t = sortedTable(u18).map(r => r.id); ko('u18', t.slice(0, 4), 'Scudetto Under 18'); }
+  ['u17', 'u16', 'u15', 'u14'].forEach(k => fin(k, 'AB', 'Scudetto ' + YT_CNAME[k] + ' Serie A e B'));
+  ['u17', 'u16', 'u15'].forEach(k => fin(k, 'C', 'Scudetto ' + YT_CNAME[k] + ' Serie C'));
+  if (out.length) addMsg('Notizie', 'Giovanili: i titoli della stagione', out.join('\n\n'));
+  if (my != null && S.yt.fin.some(f => f[1] === my)) addMsg('Settore giovanile — ' + club(my).name, 'Un titolo per il nostro vivaio!', S.yt.fin.filter(f => f[1] === my).map(f => '🏆 ' + f[0]).join('\n'));
+}
+
+/* ---------- fine stagione (1° luglio): promozioni, chi sale di categoria, chi esce dal vivaio, i nuovi ---------- */
+function ytSeasonEnd() {
+  if (!ytOn() || !S.yt) return;
+  const my = typeof myClubNow === 'function' ? myClubNow() : null, lines = [];
+  // Primavera: le ultime due della 1 scendono, le prime dei gironi della 2 salgono; tra 2-3 e 3-4 le ultime due di ogni girone e le prime due
+  [1, 2, 3].forEach(L => {
+    const up = S.yt.comps.filter(c => c.yk === 'pri' && c.lvl === L), dn = S.yt.comps.filter(c => c.yk === 'pri' && c.lvl === L + 1); if (!up.length || !dn.length) return;
+    const per = L === 1 ? 2 : 2, down = up.flatMap(c => sortedTable(c).slice(-per).map(r => r.id)), rank = [];
+    dn.forEach(c => sortedTable(c).forEach((r, i) => rank.push({ id: r.id, i, pt: r.pt })));
+    rank.sort((a, b) => a.i - b.i || b.pt - a.pt); const ups = rank.slice(0, down.length).map(r => r.id);
+    down.forEach(id => { club(id).ypl = L + 1; if (id === my) lines.push(`La Primavera retrocede in Primavera ${L + 1}.`); });
+    ups.forEach(id => { club(id).ypl = L; if (id === my) lines.push(`La Primavera sale in Primavera ${L}!`); });
+  });
+  // dilettanti: chi vince il girone sale (provinciale → regionale), le ultime due scendono
+  S.yt.comps.filter(c => c.dil != null && c.lvl < 2).forEach(c => { const t = sortedTable(c);
+    t.forEach((r, i) => { const x = club(r.id); x.yl = x.yl || {}; const l = ytDilLvl(x, c.yk); if (i === 0 && l === 0) { x.yl[c.yk] = 1; if (x.id === my) lines.push(`${YT_CNAME[c.yk]}: promossi nel campionato regionale!`); } else if (i >= t.length - 2 && l === 1) { x.yl[c.yk] = 0; if (x.id === my) lines.push(`${YT_CNAME[c.yk]}: retrocessi nel campionato provinciale.`); } }); });
+  // i ragazzi: chi cambia squadra per età, chi esce dal vivaio (in prima squadra o libero)
+  const nextS = S.season + 1, ccid = typeof coachCid === 'function' ? coachCid() : null, myUp = [], myOut = [];
+  const gradN = {}, grads = Object.values(DB.pl).filter(x => x.cl === -3).sort((a, b) => b.ovr - a.ovr);   // i migliori per primi
+  for (const x of grads) {
+    const c = club(x.yc), d = ytD(x, nextS), k = c && ytLive(c) ? ytKeyFor(c, d) : null;
+    if (k) { x.yk = k; continue; }
+    // fuori età: i migliori salgono in prima squadra (al massimo quattro per società), gli altri cercano squadra
+    const ros = c && c.id >= 0 ? rosterOf(c.id) : [], same = ros.filter(z => z.ruolo === x.ruolo).sort((a, b) => a.ovr - b.ovr), worst = same.length ? same[0].ovr : 0;
+    gradN[x.yc] = gradN[x.yc] || 0;
+    const good = c && ros.length + gradN[x.yc] < 30 && gradN[x.yc] < 4 && (x.ovr >= worst - 1.5 || (x.pa >= c.str + 2 && x.ovr >= c.str - 9));
+    if (good) gradN[x.yc]++;
+    delete x.yk; delete x.yc;
+    if (good) { x.cl = c.id; x.ct = rint(2, 3); x.js = nextS; x.w = Math.round(salaryFor(c.tier, x.ovr) * 0.5 / 100) * 100; dbNews(x, -3, c.id, 'vivaio'); if (c.id === my) myUp.push(x);
+      if (c.id === ccid && S.coach && S.coach.team && typeof dbToCoach === 'function') { S.coach.team.roster.push(Object.assign(dbToCoach(x), { nuovo: nextS, viv: 1 }));
+        const m = typeof cmState === 'function' ? cmState() : null; if (m) m.log.unshift({ s: S.season, w: S.week, t: 'in', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: 'promosso dal vivaio', c: c.name + ' (giovanili)', f: 0 }); } }
+    else { x.cl = -1; x.ct = 0; if (c && c.id === my) myOut.push(x); }
+  }
+  DB._idx = null; ytDirty();
+  S.clubs.forEach(c => { if (ytLive(c)) { const s = S.season; S.season = nextS; ytGen(c); S.season = s; } });   // l'annata nuova (e chi completa le squadre)
+  if (my != null && ytLive(club(my))) {
+    const nm = l => l.map(x => `${x.nome} ${x.cognome} (${x.ruolo}, ${x.ovr.toFixed(0)})`).join(', ');
+    addMsg('Settore giovanile — ' + club(my).name, 'Il vivaio della nuova stagione', (lines.length ? lines.join('\n') + '\n\n' : '') +
+      (myUp.length ? `Salgono in prima squadra dalla Primavera/Juniores: ${nm(myUp)}.\n` : '') + (myOut.length ? `Lasciano il vivaio (fuori età, non confermati): ${nm(myOut)}.\n` : '') +
+      `Ogni ragazzo passa nella squadra della sua età; nell'annata più piccola arrivano i nuovi. Li trovi nella pagina Settore giovanile.`);
+  }
+  S.yt.s = -1;   // a settembre si rifanno i campionati
+}
+
+/* ---------- la tua squadra giovanile (calciatore e allenatore delle giovanili) ---------- */
+// la categoria del calciatore / dell'allenatore → la squadra vera della società
+function ytMapKey(c, oldKey, d) {
+  if (!ytLive(c)) return null;
+  if (d != null) return ytKeyFor(c, d);
+  const t = ytType(c); return { gi: t === 'dil' ? 'gio' : 'u15', al: t === 'dil' ? 'all' : 'u17', ju: t === 'dil' ? 'jun' : 'pri' }[oldKey] || null;
+}
+// S.youth diventa il campionato vero (stesso oggetto: non salvato due volte)
+function ytLinkYouth(cid, k) {
+  if (!ytOn() || k == null) return null;
+  ytEnsure();
+  if (!S.yt || S.yt.s !== S.season) ytBuild();
+  let cp = ytCompOf(cid, k);
+  if (!cp && ytType(club(cid)) === 'dil') { ytWake(cid); cp = ytDilComp(club(cid), k); S.yt.comps.push(cp); }
+  if (!cp) return null;
+  Object.defineProperty(S, 'youth', { value: cp, writable: true, enumerable: false, configurable: true });
+  S.youthRef = cp.id; return cp;
+}
+function ytUnlink() { if (S.youthRef) { delete S.youthRef; const d = Object.getOwnPropertyDescriptor(S, 'youth'); if (d && !d.enumerable) { delete S.youth; S.youth = null; } } }
+function ytRelink() {
+  if (!S.youthRef) return;
+  const need = S.mode === 'coach' ? !!(S.coach && S.coach.job && S.coach.job.team !== 'S') : (S.mode === 'player' || !S.mode) ? !!(S.player && S.player.status === 'youth') : false;
+  if (!need || !S.yt) { ytUnlink(); return; }
+  const d = Object.getOwnPropertyDescriptor(S, 'youth'), cp = S.yt.comps.find(c => c.id === S.youthRef);
+  if (cp && (!d || d.value !== cp)) Object.defineProperty(S, 'youth', { value: cp, writable: true, enumerable: false, configurable: true });
+  if (!cp) delete S.youthRef;
+}
+// compagni (calciatore) dall'anagrafe
+function ytMatesFor(cid, k) { return ytTeam(cid, k).map(x => { x.eta = plEta(x); x.mate = 1; return x; }); }
+// allenatore delle giovanili: la rosa sono i ragazzi veri, allineati ogni settimana
+function ytCoachSync() {
+  const co = S.coach, j = co && co.job, t = co && co.team; if (!j || j.team === 'S' || !t || !t.roster || !t.ytk) return;
+  t.roster.forEach(x => { const d = x.db != null && DB.pl[x.db]; if (!d || d.cl !== -3) return;
+    if (Math.abs(d.ovr - x.ovr) > 0.3) { const f = x.ovr / Math.max(1, d.ovr); AK.forEach(a => { if (d.at[a] != null) d.at[a] = Math.round(clamp(d.at[a] * f, 1, 20) * 4) / 4; }); d.ovr = plOvr(d); }
+    if (x.pres != null) { if (!d.ys || d.ys[0] !== S.season) d.ys = [S.season, 0, 0]; d.ys[1] = x.pres; d.ys[2] = x.gol || 0; } });
+}
+function ytCoachRoster(cid, k) { return ytTeam(cid, k).map(d => Object.assign(dbToCoach(d), { id: 'y' + d.id })); }
+
+/* ---------- promuovere un ragazzo in prima squadra (DS, presidente, allenatore della prima squadra) ---------- */
+function ytPromote(id, temp) {
+  const x = DB.pl[id]; if (!x || x.cl !== -3) return 'Ragazzo non trovato';
+  const c = club(x.yc);
+  if (S.mode === 'coach' && typeof coachCid === 'function' && coachCid() === c.id) {
+    const t = S.coach.team; if (t.roster.length >= (temp ? 32 : 30)) return temp ? 'Rosa troppo piena anche per un aggregato' : 'Hai già 30 giocatori: prima libera un posto';
+    if (temp) { t.roster.push(Object.assign(dbToCoach(x), { id: 'y' + x.id, agg: S.season * 60 + S.week + 1, yAgg: x.id, viv: 1 }));
+      const m = typeof cmState === 'function' ? cmState() : null; if (m) m.log.unshift({ s: S.season, w: S.week, t: 'in', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: 'aggregato dal vivaio', c: c.name + ' (giovanili)', f: 0 }); return `${x.cognome} si allena con la prima squadra ed è convocabile per la prossima partita; poi torna nel vivaio.`; }
+  } else if (temp) return '';
+  if (rosterOf(c.id).length >= 30 && !(S.mode === 'coach')) return 'La prima squadra ha già 30 giocatori';
+  x.cl = c.id; x.ct = 3; x.js = S.season; x.w = Math.round(salaryFor(c.tier, x.ovr) * 0.5 / 100) * 100; delete x.yc; delete x.yk;
+  DB._idx = null; ytDirty(); dbNews(x, -3, c.id, 'vivaio'); if (typeof dbTouch === 'function') dbTouch();
+  if (S.mode === 'coach' && coachCid() === c.id) { S.coach.team.roster.push(Object.assign(dbToCoach(x), { nuovo: S.season, viv: 1 })); const m = typeof cmState === 'function' ? cmState() : null;
+    if (m) { m.log.unshift({ s: S.season, w: S.week, t: 'in', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: 'promosso dal vivaio', c: c.name + ' (giovanili)', f: 0 }); m.wused += Math.round(salaryFor(c.tier, x.ovr) * 0.3 / 100) * 100; } }
+  if (typeof updateClubStrength === 'function' && S.mode === 'exec') updateClubStrength();
+  return `${x.nome} ${x.cognome} entra in prima squadra con il primo contratto (3 stagioni).`;
+}
+function ytRelease(id) { const x = DB.pl[id]; if (!x || x.cl !== -3) return ''; const n = x.nome + ' ' + x.cognome; delete x.yc; delete x.yk; x.cl = -1; ytDirty(); return `${n} lascia il vivaio.`; }
+
+// salvataggi di prima: un calciatore delle giovanili di una seconda squadra passa alle giovanili della prima squadra
+function ytFixB() {
+  const p = S.player; if (!p || (S.mode && S.mode !== 'player') || p.status !== 'youth' || p.clubId == null) return;
+  const b = club(p.clubId); if (!b || b.parent == null) return;
+  const a = club(b.parent); p.clubId = a.id; if (S.rosters) delete S.rosters.Y;
+  if (typeof buildYouthComp === 'function') buildYouthComp();
+  addMsg('Settore giovanile — ' + a.name, 'Le giovanili sono della prima squadra', `Le seconde squadre come ${b.name} non hanno un settore giovanile: i ragazzi fanno parte del vivaio di ${a.name}. Da oggi la tua squadra giovanile è quella di ${a.name}.`);
+}
+/* ---------- pagina «Settore giovanile» (tutte le modalità) ---------- */
+const YTV = { c: null, k: null };
+function ytView() {
+  if (!ytOn()) return '<div class="card"><p class="mute">Il settore giovanile si apre con l\'anagrafe.</p></div>';
+  ytEnsure(); if (!S.yt || S.yt.s !== S.season) ytBuild();
+  const my = typeof myClubNow === 'function' ? myClubNow() : null, cid = YTV.c != null && club(YTV.c) ? YTV.c : my;
+  const pros = S.clubs.filter(c => ytLive(c) && (c.tier <= 2 || c.id === my)).sort((a, b) => a.tier - b.tier || a.name.localeCompare(b.name));
+  const sel = `<select id="ytClub" style="width:auto">${(cid != null && !pros.some(c => c.id === cid) ? [club(cid)] : []).concat(pros).map(c => `<option value="${c.id}" ${c.id === cid ? 'selected' : ''}>${esc(c.name)}${c.id === my ? ' (la tua)' : ''}</option>`).join('')}</select>`;
+  if (cid == null || !ytType(club(cid))) return `<div class="card"><h2>Settore giovanile</h2><div class="row" style="gap:8px">${sel}</div><p class="mute">Scegli una società.</p></div>`;
+  const c = club(cid); if (!ytLive(c)) return `<div class="card"><h2>Settore giovanile</h2>${sel}<p class="mute">${esc(c.name)}: settore giovanile solo con la forza (${starStr(stars(c.youth))}). I ragazzi veri ci sono per le società professionistiche e per la tua.</p></div>`;
+  const cats = ytCats(c), k = cats.some(z => z[0] === YTV.k) ? YTV.k : cats[0][0], cp = ytCompOf(cid, k) || (S.youth && S.youth.yk === k && S.youth.str[cid] != null ? S.youth : null);
+  const mine = cid === my, canPro = mine && (S.mode === 'exec' || (S.mode === 'coach' && typeof coachCid === 'function' && coachCid() === cid));
+  const l = ytTeam(cid, k).slice().sort((a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo) || b.ovr - a.ovr);
+  const val = S.mode === 'exec' && typeof E_ === 'function' && E_() && E_().attrs ? E_().attrs.val : S.mode === 'coach' ? 12 : 10, err = clamp((21 - val) / 2.5, 1, 8);
+  const est = x => mine || S.mode !== 'player' ? (Math.round(x.ovr + (mine ? 0 : (x.id % 7 - 3) * err / 4))) : '—';
+  const potS = x => { const g = x.pa - x.ovr; return g > 18 ? '<span class="ok-t" title="Margini enormi">↗↗</span>' : g > 9 ? '<span class="ok-t" title="Buoni margini">↗</span>' : ''; };
+  const ys = x => x.ys && x.ys[0] === S.season ? x.ys : [0, 0, 0];
+  const tab = cp ? `<h3 style="margin-top:12px">${esc(cp.name)}</h3><div style="overflow-x:auto"><table class="nosort"><tr><th class="n">#</th><th>Squadra</th><th class="n">G</th><th class="n">V</th><th class="n">N</th><th class="n">P</th><th class="n">DR</th><th class="n">Pt</th></tr>
+    ${sortedTable(cp).map((r, i) => `<tr class="${r.id === cid ? 'me' : ''}"><td class="n">${i + 1}</td><td>${crest(club(r.id))} <a class="lnk" data-ytc="${r.id}">${esc(club(r.id).name)}</a></td><td class="n">${r.g}</td><td class="n">${r.v}</td><td class="n">${r.n}</td><td class="n">${r.p}</td><td class="n">${r.gf - r.gs}</td><td class="n"><b>${r.pt}</b></td></tr>`).join('')}</table></div>` : '<p class="mute">Campionato della squadra: a settembre.</p>';
+  const fin = (S.yt.fin || []).filter(f => f[1] === cid);
+  return `<div class="grid" style="grid-template-columns:minmax(0,1fr)"><div class="card">
+   <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><h2 style="margin:0">Settore giovanile</h2>${sel}<span class="mute">vivaio ${starStr(stars(c.youth))}${c.ypl ? ' · Primavera ' + c.ypl : ''}</span></div>
+   <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">${cats.map(([kk, n, lo, hi]) => `<button data-ytk="${kk}" class="${kk === k ? 'pri' : ''}">${n} <span class="mute" style="font-size:.75rem">${S.season - hi}${hi !== lo ? '-' + String(S.season - lo).slice(2) : ''}</span> (${ytTeam(cid, kk).length})</button>`).join('')}</div>
+   ${fin.length ? `<p>🏆 ${fin.map(f => esc(f[0])).join(' · ')}</p>` : ''}
+   <div style="overflow-x:auto;margin-top:8px"><table><tr><th>Ragazzo</th><th>Pos.</th><th class="n">Età</th><th class="n">Liv.</th><th></th><th class="n">Pres.</th><th class="n">Gol</th>${canPro ? '<th></th>' : ''}</tr>
+   ${l.map(x => `<tr><td>${typeof natTag === 'function' ? natTag(x) + ' ' : ''}<a class="lnk" data-lq="${x.id}">${esc(x.nome + ' ' + x.cognome)}</a></td><td>${typeof posLab === 'function' ? posLab(x) : x.ruolo}</td><td class="n">${plEta(x)}</td><td class="n">${est(x)}</td><td>${mine ? potS(x) : ''}</td><td class="n">${ys(x)[1]}</td><td class="n">${ys(x)[2]}</td>
+     ${canPro ? `<td style="white-space:nowrap"><button data-ytp="${x.id}">Promuovi</button>${S.mode === 'coach' && YT_TOP[k] ? ` <button data-yta="${x.id}">Aggrega</button>` : ''} <button data-ytr="${x.id}" title="Lascia andare">✕</button></td>` : ''}</tr>`).join('')}</table></div>
+   <p class="mute" style="font-size:.8rem">Gli stessi ragazzi in tutte le modalità: compagni da calciatore, rosa da allenatore delle giovanili, vivaio da promuovere da allenatore, DS e presidente. A fine stagione chi esce dall'età della Primavera/Juniores sale in prima squadra se è all'altezza, altrimenti lascia il club.</p>
+   ${tab}</div></div>`;
+}
+function ytBind() {
+  if ($('#ytClub')) $('#ytClub').onchange = e => { YTV.c = +e.target.value; YTV.k = null; render(); };
+  document.querySelectorAll('[data-ytk]').forEach(b => b.onclick = () => { YTV.k = b.dataset.ytk; render(); });
+  document.querySelectorAll('[data-ytc]').forEach(b => b.onclick = () => { YTV.c = +b.dataset.ytc; render(); });
+  document.querySelectorAll('[data-ytp]').forEach(b => b.onclick = () => { const r = ytPromote(+b.dataset.ytp); if (r) toast(r); saveLocal(); render(); });
+  document.querySelectorAll('[data-yta]').forEach(b => b.onclick = () => { const r = ytPromote(+b.dataset.yta, true); if (r) toast(r); saveLocal(); render(); });
+  document.querySelectorAll('[data-ytr]').forEach(b => b.onclick = () => { if (!confirm('Lasciare andare il ragazzo?')) return; const r = ytRelease(+b.dataset.ytr); if (r) toast(r); saveLocal(); render(); });
+}

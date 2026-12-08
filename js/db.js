@@ -222,11 +222,13 @@ function dbSeasonEnd() {
   }
   DB._idx = null;
   if (typeof mkExpiryMsg === 'function') mkExpiryMsg();
+  if (typeof ytSeasonEnd === 'function') ytSeasonEnd();   // V.0.25.0: il settore giovanile vero (chi sale in prima squadra, chi esce, i nuovi)
   // vivai: ragazzi che salgono in prima squadra (nella tua società i compagni della tua Juniores)
   const me = dbMe(), yr = me && S.rosters && S.rosters.Y && me && S.rosters.Y.clubId === me.id ? S.rosters.Y : null;
   S.clubs.forEach(c => {
     if (ccid != null && c.id === ccid) return;   // la squadra dell'allenatore: il vivaio lo gestisce lui
     if (!lgLive(c)) return;
+    if (typeof ytLive === 'function' && ytLive(c) && ytOn()) return;   // ci pensa il settore giovanile vero
     if (yr && c.id === me.id) {
       yr.list.filter(x => !x.gone && x.eta >= 18).sort((a, b) => b.ovr - a.ovr).slice(0, 3).forEach(x => {
         const n = dbNewPlayer({ ruolo: x.ruolo, ovr: x.ovr, age: x.eta + 0.3, cl: c.id, nome: x.nome, cognome: x.cognome, lato: x.lato, ct: 2 });
@@ -361,7 +363,7 @@ function dbMarketWeek() {
 function atEnc(at, keys) { return keys.map(k => String.fromCharCode(40 + Math.round((at[k] || 1) * 4))).join(''); }
 function atDec(s, keys, q) { const o = {}; keys.forEach((k, i) => o[k] = (s.charCodeAt(i) - 40) / (q || 4)); return o; }
 // dati di mercato (V.0.7.0): ingaggio trattato, prestito, clausola rescissoria, percentuale sulla rivendita, precontratto
-function dbExt(x) { const o = {}; let n = 0; for (const k of ['w', 'ln', 'cr', 'so', 'pre', 'naz', 'gm', 'rb', 'fat', 'fd', 'str', 'ss', 'vt', 'naz2', 'sty', 'hx', 'tro', 'ext', 'nc', 'away']) if (x[k]) { o[k] = x[k]; n++; } return n ? o : 0; }
+function dbExt(x) { const o = {}; let n = 0; for (const k of ['w', 'ln', 'cr', 'so', 'pre', 'naz', 'gm', 'rb', 'fat', 'fd', 'str', 'ss', 'vt', 'naz2', 'sty', 'hx', 'tro', 'ext', 'nc', 'away', 'yc', 'yk', 'ys']) if (x[k]) { o[k] = x[k]; n++; } return n ? o : 0; }
 function dbEncode() {
   const pl = Object.values(DB.pl).map(x => [x.id, x.nome, x.cognome, x.ruolo, x.lato, Math.round(x.nato * 100), Math.round(x.pa * 10), atEnc(x.at, AK), x.cl, x.ct, x.js, x.h.flat(), (x.amico ? 1 : 0) | (x.mate ? 2 : 0), x.rit || 0, dbExt(x)]);
   const co = Object.values(DB.co).map(z => [z.id, z.name, z.style, z.mod, Math.round(z.nato * 100), CAK.map(([k]) => String.fromCharCode(40 + z.a[k] * 4)).join(''), z.cl, z.job, z.since, z.h.flat()]);

@@ -46,7 +46,7 @@ const ntConf = cf => Object.keys(NT).filter(c => NT[c][1] === cf);
 function ntIdx() {                       // i giocatori dell'anagrafe per nazionalità (una volta a settimana)
   const k = S.season * 60 + S.week + ':' + (DB ? DB.v : 0);
   if (ntIdx.k === k) return ntIdx.m;
-  const m = {}; if (DB) for (const id in DB.pl) { const x = DB.pl[id]; if (x.cl === -2) continue; const n = (x.naz && NT[x.naz]) ? x.naz : x.naz ? null : 'ITA'; if (!n) continue; (m[n] = m[n] || []).push(x); }
+  const m = {}; if (DB) for (const id in DB.pl) { const x = DB.pl[id]; if (x.cl === -2 || x.cl === -3) continue; const n = (x.naz && NT[x.naz]) ? x.naz : x.naz ? null : 'ITA'; if (!n) continue; (m[n] = m[n] || []).push(x); }
   for (const n in m) m[n].sort((a, b) => b.ovr - a.ovr);
   ntIdx.k = k; ntIdx.m = m; return m;
 }
@@ -167,7 +167,8 @@ function ntTourStep(T, w) {
 /* ---------- la settimana delle nazionali (tutte le modalità) ---------- */
 function natWeekAll() {
   if (typeof DB === 'undefined' || !DB) return;
-  if (typeof awWeek === 'function') awWeek();   // le date dei premi (Pallone d'Oro, Golden Boy)
+  if (typeof awWeek === 'function') awWeek();
+  if (typeof ytWeek === 'function') { const mc = typeof myClubNow === 'function' ? myClubNow() : null; if (mc != null && typeof ytWake === 'function') ytWake(mc); ytWeek(); }   // settore giovanile   // le date dei premi (Pallone d'Oro, Golden Boy)
   if (S.lg && typeof lgWake === 'function' && typeof myClubNow === 'function') lgWake(myClubNow());   // la tua squadra ha sempre la rosa
   S.nat = S.nat || { elo: {}, comps: [], tour: [], hist: [] };
   const N = S.nat; if (!Object.keys(N.elo).length) Object.keys(NT).forEach(c => N.elo[c] = ntElo0(c));

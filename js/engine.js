@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.24.1', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.25.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -187,7 +187,7 @@ function makeComp(id, name, teams, startW, endW, kind, extra) {
   const table = {}; teams.forEach(t => table[t] = { g: 0, v: 0, n: 0, p: 0, gf: 0, gs: 0, pt: 0 });
   return Object.assign({ id, name, teams, rounds, weeks: extra && extra.skip ? schedWeeks(rounds.length, startW, endW, extra.skip) : spread(startW, endW, rounds.length), table, kind }, extra || {});
 }
-/* V.0.24.1: il calendario vero di un campionato. Si gioca la domenica nelle settimane libere (niente soste per le nazionali,
+/* V.0.25.0: il calendario vero di un campionato. Si gioca la domenica nelle settimane libere (niente soste per le nazionali,
    niente sosta natalizia per chi la fa); se le domeniche non bastano si aggiungono i turni infrasettimanali (settimana − 0,5:
    il mercoledì). Prima le giornate in più finivano nella stessa settimana e non si giocavano (Serie D, Championship, Segunda). */
 const FIFA_W = [1, 6, 11, 30];          // soste per le nazionali: inizio settembre, ottobre, novembre, fine marzo (giugno: a campionato finito)
@@ -205,7 +205,7 @@ function schedWeeks(n, a, b, skip) {
 }
 function buildSeniorComps() {
   S.comps = [];
-  if (!S.lg && typeof LG_NEW !== 'undefined' && LG_NEW) { S.lg = LG_NEW; LG_NEW = null; }   // V.0.24.1: campionati scelti all'avvio
+  if (!S.lg && typeof LG_NEW !== 'undefined' && LG_NEW) { S.lg = LG_NEW; LG_NEW = null; }   // V.0.25.0: campionati scelti all'avvio
   TIERS.forEach((t, ti) => {
     for (let g = 0; g < t.gironi; g++) {
       const teams = itc().filter(c => c.tier === ti && c.girone === g).map(c => c.id);
@@ -219,7 +219,7 @@ function compOfClub(cid) { const c = club(cid); return c.nat ? S.comps.find(x =>
 // i club della piramide italiana (i club esteri hanno c.nat)
 function itc() { return S.clubs.filter(c => !c.nat); }
 function lgName(c) { return c && c.nat && typeof FXL !== 'undefined' && FXL[c.lg] ? FXL[c.lg].name : TIERS[c.tier].name; }
-function compById(id) { return id === 'Y' ? S.youth : id === 'T' ? S.torneo : S.comps.find(c => c.id === id); }
+function compById(id) { return id === 'Y' || (S.youth && S.youth.id === id) ? S.youth : id === 'T' ? S.torneo : S.comps.find(c => c.id === id) || (S.yt && S.yt.comps.find(c => c.id === id)); }
 // nelle giovanili le squadre crescono durante la stagione insieme ai ragazzi
 function youthGrowth(comp) {
   if (!comp || comp.age0 == null || comp.season !== S.season || (S.mode && S.mode !== 'player')) return 1;
@@ -233,9 +233,12 @@ function sortedTable(comp) {
 }
 
 function buildYouthComp() {
+  if (typeof ytUnlink === 'function') ytUnlink();
   S.youth = null;
   const p = S.player; if (p.status !== 'youth') return;
   const c = myClub(), cat = youthCat(c); if (!cat) return;
+  // V.0.25.0: dai Giovanissimi in su la squadra vera del settore giovanile (stessi ragazzi e campionati in tutte le modalità)
+  if (!cat.base && typeof ytLinkYouth === 'function' && ytOn() && ytType(c)) { if (ytType(c) === 'dil') ytWake(c.id); const k = ytMapKey(c, null, cat.d); if (k && ytLinkYouth(c.id, k)) return; }
   S.youth = youthCompFor(c, cat);
 }
 // campionato giovanile di una società per una categoria (usato dal calciatore e dall'allenatore)
@@ -288,7 +291,7 @@ function simMatch(sh, sa) {
   const lh = clamp(1.4 + 0.5 * d, 0.15, 6), la = clamp(1.15 - 0.5 * d, 0.12, 6);
   return [poisson(lh), poisson(la)];
 }
-// il turno infrasettimanale della settimana (V.0.24.1): per un momento il mercoledì diventa «la» giornata della settimana,
+// il turno infrasettimanale della settimana (V.0.25.0): per un momento il mercoledì diventa «la» giornata della settimana,
 // così la tua partita passa da tutta la solita strada (formazione, voti, 2D, conferenze); poi tutto torna com'era
 function midPass(mk, proc) {
   const W = S.week, mids = S.comps.filter(c => c.weeks.includes(W - 0.5)); if (!mids.length) return null;
@@ -502,7 +505,7 @@ function trainingWeek(week) {
   return { plan: dc.plan, days: dc.days, n, extraN, load, f, w, im, skipped, sched, skipMatch, work, off: dc.off, rec, cost, inj, injured: !!dc.inj, out: dc.out, tribuna, dayLoad };
 }
 
-// V.0.24.1: nel calcio a 3, 5, 7 e 9 il mister usa una disposizione di quel formato (ricavata dal suo modulo preferito a 11, sempre la stessa)
+// V.0.25.0: nel calcio a 3, 5, 7 e 9 il mister usa una disposizione di quel formato (ricavata dal suo modulo preferito a 11, sempre la stessa)
 function fmtMod(key, mod) {
   const l = MODULI_FMT[key]; if (!FORMATI[key]) return mod; if (!l) return FORMATI[key].mod;
   if (mod && l.includes(mod)) return mod;
@@ -661,7 +664,9 @@ function expectedRole(clubId, kind) {
 function carryRoster(old, fresh, keepRate) {
   if (!old || old.clubId !== fresh.clubId || old.kind !== fresh.kind) return fresh;
   const d = (fresh.str || 0) - (old.str || 0), used = new Set();
-  old.list.filter(x => !x.gone && !x.me && R() < keepRate).forEach(x => {
+  // V.0.25.0: nelle giovanili restano insieme i ragazzi della stessa annata; chi è troppo grande per la nuova categoria sale
+  const maxEta = fresh.kind === 'Y' ? Math.max(...fresh.list.map(y => y.eta)) : 99;
+  old.list.filter(x => !x.gone && !x.me && x.eta + 1 <= maxEta && R() < (fresh.kind === 'Y' ? Math.max(keepRate, 0.9) : keepRate)).forEach(x => {
     const i = fresh.list.findIndex((y, j) => !used.has(j) && y.ruolo === x.ruolo);
     if (i < 0) return;
     used.add(i);
@@ -674,7 +679,13 @@ function ensureRosters() {
   const p = S.player, c = myClub(); if (!c) return;
   S.rosters = S.rosters || {};
   const ok = r => r && r.clubId === c.id && r.season === S.season;
-  if (p.status === 'youth' && S.youth && !ok(S.rosters.Y)) {
+  if (p.status === 'youth' && S.youth && S.youth.yt && (!S.rosters.Y || S.rosters.Y.clubId !== c.id || S.rosters.Y.season !== S.season || !S.rosters.Y.db || S.rosters.Y.yk !== S.youth.yk || S.rosters.Y.rev !== YT_REV || !S.rosters.Y.list.some(x => x.mate && DB.pl[x.id] === x))) {
+    // i compagni sono i ragazzi veri dell'anagrafe (gli stessi che vede l'allenatore o il DS di quella società)
+    const old = S.rosters.Y, keep = old && old.clubId === c.id ? old.list.filter(x => x.amico && !x.gone && !x.mate) : [];
+    S.rosters.Y = { clubId: c.id, kind: 'Y', season: S.season, str: teamStr(S.youth, c.id), db: true, yk: S.youth.yk, rev: YT_REV, list: ytMatesFor(c.id, S.youth.yk) };
+    if (S.friendAt && S.friendAt.clubId === c.id && !keep.some(x => x.id === S.friendAt.id)) keep.push(Object.assign({}, S.friendAt.p, { amico: true, gone: false }));
+    keep.forEach(x => { x.eta = Math.max(5, ageNow() + (x.eta0 || 0)); S.rosters.Y.list.push(x); });
+  } else if (p.status === 'youth' && S.youth && !S.youth.yt && !ok(S.rosters.Y)) {
     const old = S.rosters.Y, keep = old && old.clubId === c.id ? old.list.filter(x => x.amico && !x.gone) : [];
     S.rosters.Y = carryRoster(old && old.kind === 'Y' ? Object.assign({}, old, { list: old.list.filter(x => !x.amico) }) : null, genRoster('Y'), 0.8);
     if (old && old.clubId === c.id && typeof mktLog === 'function') {      // riepilogo mensile: la tua squadra giovanile
@@ -714,7 +725,7 @@ function rosterLato(x) { if (!x.lato) x.lato = x.ruolo === 'P' ? 'c' : pick(x.ru
 function assignPositions(starters, f) {
   const rows = lineSlots(f); if (!rows) return;
   const slots = []; rows.forEach((row, ri) => row.c.forEach((code, ci) => slots.push({ code, r: row.r, ri, ci, n: row.c.length, x: null })));
-  // V.0.24.1: conta il lato ma soprattutto quanto il giocatore sa giocare in quella casella (posizione naturale prima di tutto)
+  // V.0.25.0: conta il lato ma soprattutto quanto il giocatore sa giocare in quella casella (posizione naturale prima di tutto)
   const fitOf = (x, s) => typeof posFit === 'function' ? (x.me ? (myPosMap()[SLOT_G[s.code]] || 1) : posFit(x, s.code)) : 10;
   const dist = (x, s) => Math.abs(SIDE_I[x.lato || 'c'] - SIDE_I[POSTI[s.code].s]) * 0.6 + (20 - fitOf(x, s)) / 4;
   const put = (x, list) => { let best = null; list.forEach(s => { if (!s.x && (!best || dist(x, s) < dist(x, best))) best = s; }); if (best) { best.x = x; x.pos = best.code; x.ri = best.ri; x.ci = best.ci; x.rn = best.n; } };
@@ -921,6 +932,13 @@ function injure() {
 /* ---------- messaggi ---------- */
 const MUST_RE = /Esoner|Verdetti|Riepilogo della stagione|Bilancio stagione|Fine dei prestiti|Licenzia|Promoss|Retrocess|Infortun|Squalificat|Convocat|Rinnovo|scadenza|Ti vogliono|fa sul serio|Rivenduto|recompra/i;
 function addMsg(from, title, body, extra) {
+  // V.0.25.0: le seconde squadre (Under 23, Futuro) non hanno settore giovanile: il posto nelle giovanili è della prima squadra
+  const of = extra && extra.offer;
+  if (of && of.kind === 'youth' && S.clubs[of.clubId] && S.clubs[of.clubId].parent != null) {
+    const b = S.clubs[of.clubId], a = S.clubs[b.parent], fx = t => typeof t === 'string' ? t.split(b.name).join(a.name) : t;
+    if (S.player && S.player.clubId === a.id) return null;
+    from = fx(from); title = fx(title); body = fx(body); extra = Object.assign({}, extra, { offer: Object.assign({}, of, { clubId: a.id }) });
+  }
   S.msgs.unshift(Object.assign({ id: ++S.msgId, from, title, body, season: S.season, week: S.week, read: false, must: MUST_RE.test(title) ? 1 : 0 }, extra || {}));
   if (S.msgs.length > 150) S.msgs.pop();
   return S.msgs[0];
@@ -1393,9 +1411,9 @@ function startingClubs() {
   const p = S.player, o = ovr(), age = ageFloat();
   if (yearsFromBirth() <= 19) {
     // squadre vicino a casa che accettano un bambino/ragazzo
-    const near = itc().filter(c => !TIERS[c.tier].pro).sort((a, b) => cityDist(a, p) - cityDist(b, p));
+    const near = itc().filter(c => !TIERS[c.tier].pro && c.parent == null).sort((a, b) => cityDist(a, p) - cityDist(b, p));
     const list = near.slice(0, 5);
-    const proNear = itc().filter(c => TIERS[c.tier].pro && cityDist(c, p) < 6 && youthStrAt(c, age) < o + 1.5);
+    const proNear = itc().filter(c => TIERS[c.tier].pro && c.parent == null && cityDist(c, p) < 6 && youthStrAt(c, age) < o + 1.5);
     if (proNear.length) list.unshift(pick(proNear));
     return { kind: 'youth', list };
   }
@@ -1487,7 +1505,7 @@ if (typeof window !== 'undefined' && window.addEventListener) window.addEventLis
 });
 function saveLocal() {
   if (SAVE_STALE) return;
-  // V.0.24.1: con tanti campionati la partita può superare lo spazio di localStorage: allora va in IndexedDB (e localStorage tiene solo il segnaposto)
+  // V.0.25.0: con tanti campionati la partita può superare lo spazio di localStorage: allora va in IndexedDB (e localStorage tiene solo il segnaposto)
   let t = null; try { S.savedAt = Date.now(); t = JSON.stringify(S); if (t.length > SAVE_LS_MAX) throw 0; localStorage.setItem(GAME.saveKey, t); }
   catch (e) { if (t && typeof IDB !== 'undefined' && IDB.ok) { IDB.scache = t; idbPut('S:' + GAME.saveKey, t); try { localStorage.setItem(GAME.saveKey, '@idb:' + S.savedAt); } catch (e2) { } if (typeof dbSaveSoon === 'function') dbSaveSoon(); return; } if (Date.now() - SAVE_WARNED > 60000 && typeof toast === 'function') { SAVE_WARNED = Date.now(); toast('⚠ Salvataggio non riuscito: lo spazio del browser è pieno. Esporta la partita da Salvataggi.'); } }
   if (typeof dbSaveSoon === 'function') dbSaveSoon();
@@ -1499,7 +1517,7 @@ function dbAfterLoad() {
   DB = dbLoad();
   if (!DB && (S.mode === 'player' || !S.mode) && S.player && S.player.status !== 'retired') { dbInit(); dbSaveNow(); }
   // carriera da dirigente (V.0.7.0): anche il DS lavora sull'anagrafe
-  if (S.mode === 'coach' && !DB && typeof dbInit === 'function') { dbInit(); if (S.coach) S.coach.dbLinked = false; }   // allenatore (V.0.24.1): l'anagrafe serve anche qui
+  if (S.mode === 'coach' && !DB && typeof dbInit === 'function') { dbInit(); if (S.coach) S.coach.dbLinked = false; }   // allenatore (V.0.25.0): l'anagrafe serve anche qui
   if (S.mode === 'exec' && S.exec) {
     const e = S.exec;
     if (!DB) { dbInit(); }
@@ -1518,7 +1536,7 @@ function hasLocal() { try { return !!localStorage.getItem(GAME.saveKey); } catch
 
 if (typeof module !== 'undefined') module.exports = { get S() { return S; }, newGame, advanceWeek, startingClubs, joinStartingClub, ovr, ageNow, acceptOffer, declineOffer, retire, openOffers, sortedTable };
 
-/* ---------- la stagione sportiva va dal 1° luglio al 30 giugno (V.0.24.1) ----------
+/* ---------- la stagione sportiva va dal 1° luglio al 30 giugno (V.0.25.0) ----------
    Il calendario delle partite resta quello di sempre (settimana 1 = inizio settembre). Cambiano i momenti:
    - fine campionato (inizio giugno): classifiche, playoff, promozioni e retrocessioni;
    - 1° luglio: contratti che scadono, prestiti che tornano, ritiri, crescita dei giocatori dell'anagrafe, seconde

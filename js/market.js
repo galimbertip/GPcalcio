@@ -108,7 +108,7 @@ function mkSearch(f) {
   const mine = mkMine(), out = [], m = MK(), sh = new Set(m.short);
   for (const id in DB.pl) {
     const x = DB.pl[id];
-    if (x.cl === -2 || x.cl === mine) continue;
+    if (x.cl === -2 || x.cl === -3 || x.cl === mine) continue;
     if (x.ext && !(m.found || []).includes(x.id)) continue;   // i talenti all'estero li trovano solo i tuoi osservatori
     if (f.only === 'ext' && !x.ext) continue;
     if (f.only === 'sh' && !sh.has(x.id)) continue;

@@ -146,7 +146,7 @@ function dsEvents() {
     const x = pick(ros.filter(y => plEta(y) >= 22)); if (x && S.week < END_WEEK) spawnEvent(ev('d_lite'), { pid: x.id, n: x.nome + ' ' + x.cognome });
   } else {
     const need = st.want || pick(['D', 'C', 'A']), lo = c.str - 2, hi = c.str + 5;
-    const l = Object.values(DB.pl).filter(y => y.ruolo === need && y.cl !== me && y.cl !== -2 && !y.ext && y.ovr >= lo && y.ovr <= hi && plEta(y) <= 30 && (y.cl === -1 || Math.abs(club(y.cl).tier - c.tier) <= 1)).slice(0, 200);
+    const l = Object.values(DB.pl).filter(y => y.ruolo === need && y.cl !== me && y.cl !== -2 && y.cl !== -3 && !y.ext && y.ovr >= lo && y.ovr <= hi && plEta(y) <= 30 && (y.cl === -1 || Math.abs(club(y.cl).tier - c.tier) <= 1)).slice(0, 200);
     const x = l.length ? pick(l) : null;
     if (x) spawnEvent(ev('d_proc'), { pid: x.id, n: x.nome + ' ' + x.cognome, eta: plEta(x), rn: ROLES[x.ruolo].name.toLowerCase(), cl: x.cl >= 0 ? club(x.cl).name : '', ag: pick(NOMI) + ' ' + pick(COGNOMI) });
   }

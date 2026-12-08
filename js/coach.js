@@ -244,13 +244,22 @@ function jobFormat() {
   if (j.team !== 'S' && FORMATI[j.team]) return FORMATI[j.team];
   const t = C_().team; return { n: 11, mod: (t && t.tac && t.tac.att) || (t && t.mod) || c.mod, gk: true, min: 90 };
 }
+// la squadra giovanile dell'allenatore: il campionato vero del settore giovanile se la società ha i ragazzi veri
+function coachYouthComp(c, team) {
+  if (typeof ytUnlink === 'function') ytUnlink();
+  S.youth = null; if (team === 'S') return;
+  const cat = catByKey(team);
+  if (cat && !cat.base && typeof ytLinkYouth === 'function' && ytOn() && ytType(c)) { if (ytType(c) === 'dil') ytWake(c.id); const k = ytMapKey(c, team); if (k && ytLinkYouth(c.id, k)) return; }
+  S.youth = youthCompFor(c, cat);
+}
 function setupTeam() {
   const co = C_(), j = co.job, c = club(j.clubId);
-  S.youth = j.team === 'S' ? null : youthCompFor(c, catByKey(j.team));
+  coachYouthComp(c, j.team);
   const comp = jobComp(), lvl = levelOf(j.clubId, j.team);
   const days = {}; Object.entries(PLANS[lvl].d).forEach(([k, v]) => days[k] = v.slice());
   co.team = { season: S.season, mod: c.mod, plan: { md: PLANS[lvl].md, d: days }, lvl, key: j.clubId + ':' + j.team, forma: 70, intesa: 45, morale: 60, xi: null, roster: [] };
-  co.team.roster = j.team === 'S' && typeof dbOn === 'function' && dbOn() && typeof coachRosterFromDB === 'function' && rosterOf(j.clubId).length >= 16 ? coachRosterFromDB(j.clubId) : genTeamRoster();
+  co.team.ytk = S.youth && S.youth.yt ? S.youth.yk : null;
+  co.team.roster = co.team.ytk ? ytCoachRoster(j.clubId, co.team.ytk) : j.team === 'S' && typeof dbOn === 'function' && dbOn() && typeof coachRosterFromDB === 'function' && rosterOf(j.clubId).length >= 16 ? coachRosterFromDB(j.clubId) : genTeamRoster();
   if (j.team === 'S' && typeof dbOn === 'function' && dbOn()) co.dbLinked = co.team.roster.some(x => x.db != null);
   co.board = boardObjective();
 }
@@ -259,7 +268,16 @@ function setupTeam() {
 function carryTeam() {
   const co = C_(), j = co.job, c = club(j.clubId), old = co.team;
   if (!old || !old.roster || old.key && old.key !== j.clubId + ':' + j.team) { setupTeam(); return; }
-  S.youth = j.team === 'S' ? null : youthCompFor(c, catByKey(j.team));
+  coachYouthComp(c, j.team);
+  // V.0.25.0: la squadra giovanile è fatta dei ragazzi veri del settore giovanile (cambiano per età a fine stagione, nell'anagrafe)
+  if (S.youth && S.youth.yt) {
+    const k = S.youth.yk, before = new Set(old.roster.map(x => x.db)), now = ytCoachRoster(j.clubId, k), nm = l => l.map(x => x.nome + ' ' + x.cognome).join(', ');
+    const stay = now.filter(x => before.has(x.db)), arr = now.filter(x => !before.has(x.db)), gone = old.roster.filter(x => !now.some(y => y.db === x.db));
+    arr.forEach(x => x.nuovo = S.season); co.team.roster = now; co.team.ytk = k; co.team.season = S.season; co.team.lvl = levelOf(j.clubId, j.team);
+    co.team.xi = null; co.team.forma = 62; co.team.intesa = clamp(old.intesa * 0.6 + 15, 30, 80); co.team.morale = 60; co.board = boardObjective();
+    addMsg('Settore giovanile — ' + c.name, 'La rosa della nuova stagione', `${ytName(c, k)}: restano ${stay.length} ragazzi.` + (gone.length ? `\nPassano alla categoria successiva o lasciano: ${nm(gone)}.` : '') + (arr.length ? `\nArrivano: ${nm(arr)}.` : '') + `\nObiettivo: ${co.board.label}.`);
+    return;
+  }
   const comp = jobComp(), lvl = levelOf(j.clubId, j.team), cat = j.team === 'S' ? null : catByKey(j.team);
   const str = teamStr(comp, j.clubId), out = [], up = [], rit = [];
   // da primo allenatore della prima squadra il mercato passa dal DS (pagina Mercato): niente partenze né arrivi a sorpresa

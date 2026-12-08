@@ -64,7 +64,7 @@ function cmDbPick(c, n, o) {
   const okClub = z => z && z.id !== cid && (o.zone === 'est' ? !!z.nat : !z.nat && (o.low ? z.tier >= c.tier + 2 && z.tier <= c.tier + 4 : Math.abs(z.tier - c.tier) <= 1) && (!o.zone || o.zone === 'all' || cmZone(z) === o.zone));
   const L = [];
   for (const id in DB.pl) {
-    const d = DB.pl[id]; if (busy.has(d.id) || d.ln || d.pre || d.cl === -2) continue;
+    const d = DB.pl[id]; if (busy.has(d.id) || d.ln || d.pre || d.cl === -2 || d.cl === -3) continue;
     if (o.r && d.ruolo !== o.r) continue;
     const eta = plEta(d); if (o.amax && eta > o.amax) continue;
     if (d.cl === -1) { if (o.low || o.zone === 'est' || eta > 34 || d.ovr < str - 8 || d.ovr > str + 6) continue; }

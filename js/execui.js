@@ -5,7 +5,7 @@ const XVIEWS = {}, XBIND = {};
 function execMenu() {
   const j = S.exec.job, r = j ? j.role : null, m = [['home', 'Panoramica'], ['posta', 'Posta'], ['lavoro', 'Lavoro'], ['diploma', 'Diploma DS']];
   if (r === 'ds' || r === 'dt') m.push(['rosa', 'Rosa e contratti'], ['mercato', 'Cerca giocatori'], ['trattative', 'Trattative'], ['osservatori', 'Osservatori'], ['mister', 'Il mister'], ['staff', 'Staff tecnico'], ['mstor', 'Mercato della società']);
-  if (r === 'rsg' || r === 'dt' || r === 'ds') m.push(['vivaio', 'Vivaio']);
+  if (r === 'rsg' || r === 'dt' || r === 'ds' || r === 'pres') m.push(['vivaio', 'Settore giovanile']);
   if (r === 'oss') m.push(['osserva', 'Osservazione']);
   if (r === 'pres') { m.splice(m.findIndex(x => x[0] === 'diploma'), 1); m.push(['bilancio', 'Bilancio'], ['stadio', 'Stadio e tifosi'], ['pstaff', 'Allenatore e DS'], ['psquadra', 'Squadra'], ['mstor', 'Mercato della società']); }
   return m.concat([['cal', 'Calendario'], ['partita', 'Partita'], ['comp', 'Competizione'], ['mondo', 'Campionati'], ['naz', 'Nazionali'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']]);
@@ -320,17 +320,14 @@ XBIND.staffC = () => document.querySelectorAll('[data-hire]').forEach(b => b.onc
 });
 
 XVIEWS.vivaio = () => {
-  const e = S.exec, c = club(e.job.clubId), inv = e.cl.youthInv, order = { P: 0, D: 1, C: 2, A: 3 };
-  if (!e.cl.vivaio || !e.cl.vivaio.length) e.cl.vivaio = genVivaio(c, 5);   // salvataggi di prima: anche il DS vede il vivaio
+  // V.0.25.0: il settore giovanile vero (gli stessi ragazzi e campionati di tutte le modalità); qui anche gli investimenti
+  const e = S.exec, c = club(e.job.clubId), inv = e.cl && e.cl.youthInv;
   const sel = (k, n) => `<label>${n}: <b>${inv[k]}%</b></label><input type="range" min="0" max="100" value="${inv[k]}" data-inv="${k}">`;
-  return `<div class="grid"><div class="card"><h3>Investimenti nel settore giovanile</h3>
+  YTV.c = YTV.c != null && YTV.c !== c.id ? YTV.c : c.id;
+  return (inv && e.job.role !== 'pres' ? `<div class="card" style="margin-bottom:14px"><h3>Investimenti nel settore giovanile</h3>
     <div class="kv"><span>Livello del vivaio</span><span>${starStr(stars(c.youth))}</span><span>Inizio stagione</span><span>${starStr(stars(e.cl.startYouth))}</span></div>
     ${sel('str', 'Strutture e campi')}${sel('tec', 'Tecnici e istruttori')}${sel('sco', 'Osservatori sul territorio')}
-    <p class="mute" style="font-size:.8rem">Le tre voci si dividono il 100% del budget del vivaio. Strutture e tecnici fanno crescere il livello del settore giovanile; gli osservatori portano nuovi ragazzi di talento.</p></div>
-   <div class="card"><h3>I ragazzi più promettenti</h3><table class="stack"><tr><th>Pos.</th><th>Giocatore</th><th class="n">Età</th><th>Oggi</th><th>Potenziale (stima)</th><th></th></tr>
-    ${e.cl.vivaio.slice().sort((a, b) => order[a.ruolo] - order[b.ruolo] || b.pot - a.pot).map(x => { const err = clamp((21 - e.attrs.val) / 2.5, 1, 8), m = x.pot + x.err * err * 0.7;
-      return `<tr><td>${posLab(x)}</td><td>${esc(x.nome)} ${esc(x.cognome)}</td><td class="n">${x.eta}</td><td>${starStr(stars(x.ovr))}</td><td>${rangeStars(m - err, m + err)}</td>
-       <td class="n">${x.eta >= 16 ? `<button class="pri" data-pro="${x.id}">Promuovi in prima squadra</button>` : ''}</td></tr>`; }).join('') || '<tr><td colspan="6" class="mute">Nessun ragazzo segnalato</td></tr>'}</table></div></div>`;
+    <p class="mute" style="font-size:.8rem">Le tre voci si dividono il 100% del budget del vivaio. Strutture e tecnici fanno crescere il livello del settore giovanile (e i ragazzi nuovi che arrivano ogni anno); gli osservatori portano ragazzi migliori.</p></div>` : '') + ytView();
 };
 XBIND.vivaio = () => {
   document.querySelectorAll('[data-inv]').forEach(r => r.onchange = () => {
@@ -340,7 +337,7 @@ XBIND.vivaio = () => {
     inv[others[1]] = 100 - v - inv[others[0]];
     saveLocal(); render();
   });
-  document.querySelectorAll('[data-pro]').forEach(b => b.onclick = () => { toast(promoteYouth(b.dataset.pro)); saveLocal(); render(); });
+  ytBind();
 };
 
 XVIEWS.osserva = () => {

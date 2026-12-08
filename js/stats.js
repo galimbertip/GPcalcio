@@ -73,6 +73,18 @@ function capTag(x, caps) { if (!x || !caps) return ''; const id = x.id; return i
 // in partita: chi porta la fascia (se il capitano non gioca, il vice) tra i titolari
 function lmCaps(LM, s) {
   if (LM.caps && LM.caps[s]) return LM.caps[s];
+  // V.0.25.0: nella tua squadra da calciatore conta la tua fascia; nelle giovanili capitano e vice sono tra chi è in campo (i più grandi e bravi)
+  const cid0 = s === 0 ? LM.h : LM.a, mineP = (LM.mode === 'player' || !LM.mode) && S.player && cid0 === S.player.clubId;
+  if (mineP || LM.yth) {
+    const me = LM.T[s].find(q => q.me), oth = LM.T[s].filter(q => !q.me).slice().sort((a, b) => ((b.eta || 0) - (a.eta || 0)) || ((b.o || b.ovr || 0) - (a.o || a.ovr || 0)));
+    let r;
+    if (mineP && me && S.player.captain) r = { c: me.id, v: oth[0] ? oth[0].id : null };
+    else if (mineP && me && S.player.vice) r = { c: oth[0] ? oth[0].id : null, v: me.id };
+    else if (mineP || LM.yth) { const caps0 = !LM.yth ? clubCaps(cid0) : { cap: null, vic: null }, is = (q, w) => w != null && (String(q.id) === String(w) || (psOn() && (psDbOf(q.id) || {}).id === w));
+      const cq = LM.T[s].find(q => is(q, caps0.cap)) || oth[0], vq = LM.T[s].find(q => is(q, caps0.vic) && q !== cq) || oth.find(q => q !== cq);
+      r = { c: cq ? cq.id : null, v: vq ? vq.id : null }; }
+    (LM.caps = LM.caps || [])[s] = r; return r;
+  }
   const caps = clubCaps(s === 0 ? LM.h : LM.a);
   const is = (q, w) => w != null && (String(q.id) === String(w) || (psOn() && (psDbOf(q.id) || {}).id === w));
   const cq = LM.T[s].find(q => is(q, caps.cap)), vq = LM.T[s].find(q => is(q, caps.vic));
