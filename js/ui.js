@@ -303,6 +303,7 @@ function bootGame() {
   if (S && S.lg && typeof lgWake === 'function' && typeof myClubNow === 'function') lgWake(myClubNow());
   if (S && typeof ytRelink === 'function') { ytFixB(); ytRelink(); }
   // V.0.25.5: nell'attività di base c'erano anche le seconde squadre (Under 23, Futuro), che non hanno settore giovanile: si rifà il calendario
+  if (S && S.torneo && S.torneo.teams && S.torneo.teams.some(id => S.clubs[id] && S.clubs[id].parent != null) && typeof buildTorneo === 'function') buildTorneo();   // V.0.25.6: anche il torneo di fine stagione
   if (S && S.youth && S.youth.teams && !S.youthRef && S.youth.teams.some(id => S.clubs[id] && S.clubs[id].parent != null)) {
     if (S.mode === 'coach' && S.coach && S.coach.job) coachYouthComp(club(S.coach.job.clubId), S.coach.job.team);
     else if (S.player && S.player.status === 'youth') buildYouthComp();
@@ -474,6 +475,7 @@ VIEWS.gioc = () => {
      <span>Nazionalità</span><span>${esc(p.naz)}</span><span>Vive a</span><span>${esc(p.citta)}</span>
      <span>Ruolo</span><span><select id="ruoloSel" style="width:auto">${Object.entries(ROLES).map(([k, r]) => `<option value="${k}" ${p.ruolo === k ? 'selected' : ''}>${r.name}</option>`).join('')}</select></span>
      ${p.ruolo !== 'P' ? `<span>Posizione preferita</span><span><select id="posSel" style="width:auto">${Object.keys(PG).filter(k => PG_R[k] === p.ruolo).map(k => `<option value="${k}" ${myNat() === k ? 'selected' : ''}>${PG[k]}</option>`).join('')}</select> <span class="mute" style="font-size:.8rem">dai Giovanissimi in su (calcio a 11)</span></span>` : ''}
+     ${ageNow() >= 12 ? `<span>Interpretazione del ruolo</span><span>${typeof myStyleSel === 'function' ? myStyleSel() : ''} <span class="mute" style="font-size:.78rem">${(() => { const f = typeof myStyleFx === 'function' ? myStyleFx() : [1, 1]; return f[0] > 1.05 ? 'segni di più' : f[1] > 1.05 ? 'fai segnare di più' : 'equilibrato'; })()}</span></span>` : ''}
      <span>Piede</span><span>${p.piede}</span><span>Maglia preferita</span><span>${p.numero}</span><span>Altezza da adulto</span><span>${p.altezza} cm</span>
      <span>Reputazione</span><span>${starStr(clamp(p.rep / 12, 0, 5))}</span><span>Risparmi</span><span>${eur(Math.round(p.money))}</span>
      ${p.contract ? `<span>Contratto</span><span>${p.contract.years} ${p.contract.years > 1 ? 'stagioni' : 'stagione'} · ${eur(p.contract.salary)}/anno</span>` : ''}
@@ -518,6 +520,7 @@ BIND.gioc = () => {
   document.querySelectorAll('[data-ag]').forEach(b => b.onclick = () => { toast(hireAgent(+b.dataset.ag)); saveLocal(); render(); });
   if ($('#bFireAg')) $('#bFireAg').onclick = () => { toast(fireAgent()); saveLocal(); render(); };
   if (typeof agPanelBind === 'function') agPanelBind();
+  if ($('#stySel')) $('#stySel').onchange = e => { S.player.sty = e.target.value; saveLocal(); render(); toast('Interpretazione: ' + e.target.value.split(':')[1]); };
   if ($('#posSel')) $('#posSel').onchange = e => { const g = e.target.value, p = S.player; p.posN = g; p.lato = POSTI[{ DC: 'DC', MED: 'MED', CC: 'CC', MEZ: 'CC', TRQ: 'TRQ', PC: 'PC' }[g] || g] ? POSTI[{ DC: 'DC', MED: 'MED', CC: 'CC', MEZ: 'CC', TRQ: 'TRQ', PC: 'PC' }[g] || g].s : 'c'; p.latoTrial = null; p.ppK = null; saveLocal(); render(); toast('Posizione preferita: ' + PG[g].toLowerCase()); };
   $('#ruoloSel').onchange = e => { S.player.ruolo = e.target.value; S.player.trial = null; saveLocal(); render(); toast('Ruolo cambiato'); };
   $('#bRit').onclick = async () => {
@@ -733,7 +736,8 @@ VIEWS.squadra = () => {
   const c = myClub(); if (!c) return `<div class="card"><h2>Nessuna squadra</h2><p class="mute">Sei svincolato. Continua ad allenarti e controlla la posta: le offerte arrivano soprattutto durante il mercato estivo e a gennaio.</p></div>`;
   const sc = compOfClub(c.id), pos = sortedTable(sc).findIndex(r => r.id === c.id) + 1;
   const cs = S.clubStats[c.id];
-  return `<div class="grid"><div class="card hl"><div class="row">${crest(c, true)}<div><h2 style="margin:0">${esc(c.name)}</h2><span class="mute">${esc(c.city)} · fondata nel ${c.founded}</span></div></div>
+  if (S.player.status === 'youth' && typeof sqWeek === 'function') sqWeek();
+  return `<div class="grid">${typeof sqHTML === 'function' ? sqHTML() : ''}<div class="card hl"><div class="row">${crest(c, true)}<div><h2 style="margin:0">${esc(c.name)}</h2><span class="mute">${esc(c.city)} · fondata nel ${c.founded}</span></div></div>
     <div class="kv" style="margin-top:12px"><span>Prima squadra</span><span>${esc(sc.name)} · ${pos}° posto</span>
     <span>Forza prima squadra</span><span>${starStr(stars(c.str))}</span><span>Forza settore giovanile</span><span>${starStr(stars(c.youth))}</span>
     <span>Strutture</span><span>${starStr(clamp(TIERS[c.tier].fac * 5 + (c.facB || 0) * 0.5, 0.5, 5))}</span>

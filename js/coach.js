@@ -317,11 +317,13 @@ function genTeamRoster() {
   const str = teamStr(comp, j.clubId), cat = j.team === 'S' ? null : catByKey(j.team);
   const cnt = { P: f.gk ? 2 : 0, D: Math.max(2, sl.D * 2), C: Math.max(2, sl.C * 2), A: Math.max(2, sl.A * 2) };
   if (f.n === 11) { cnt.P = 3; cnt.D = sl.D + 4; cnt.C = sl.C + 4; cnt.A = sl.A + 3; }
+  const nSq = cat && cat.base && typeof sqCount === 'function' ? sqCount(club(j.clubId), j.team) : 1;   // V.0.25.6: tutta l'annata, divisa in più squadre
+  if (nSq > 1) for (const r in cnt) cnt[r] = Math.ceil(cnt[r] * nSq * 0.75);
   const list = [];
   for (const r of ['P', 'D', 'C', 'A']) for (let i = 0; i < cnt[r]; i++) {
     const tit = i < (sl[r] || 1);
     const eta = cat ? cat.d - rint(0, 1) - 1 : rint(18, 34);
-    const o = Math.max(2, str + (tit ? 1 : -3) + gauss() * 2.5);
+    const o = Math.max(2, str + (tit ? 1 : -3) - (nSq > 1 ? i / cnt[r] * nSq : 0) + gauss() * 2.5);
     list.push({ id: 'n' + (++S.npcId), nome: pick(NOMI), cognome: pick(COGNOMI), ruolo: r, eta, ovr: o,
       pot: cat ? o / interp(AGE_CURVE, eta + 0.5) * rnd(0.85, 1.25) : o, inj: 0, pres: 0, gol: 0 });
   }
@@ -334,7 +336,7 @@ function availableXI(auto) {
   const t = C_().team, f = jobFormat(), roles = slotRoles(f);
   if (f.n === 11 && typeof tacXI === 'function') return tacXI(t, auto).filter(Boolean);   // V.0.14.0: caselle della tattica
   if (t.xi && !t.xs) { t.xi = t.xi.map(id => t.roster.find(x => x.id === id)).filter(Boolean).sort((a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo)).map(x => x.id); t.xs = 1; }   // formazioni di prima della V.0.6.3
-  const fit = t.roster.filter(x => x.inj === 0 && !(typeof resting === 'function' && resting(x))), used = new Set(), xi = new Array(roles.length).fill(null);
+  const fit = (typeof sqRosterC === 'function' ? sqRosterC(t) : t.roster).filter(x => x.inj === 0 && !(typeof resting === 'function' && resting(x))), used = new Set(), xi = new Array(roles.length).fill(null);
   if (!auto && t.xi) t.xi.forEach((id, i) => { if (i >= roles.length || id == null) return; const x = fit.find(z => z.id === id); if (x && !used.has(x)) { xi[i] = x; used.add(x); } });
   roles.forEach((r, i) => {
     if (xi[i]) return;
@@ -533,7 +535,7 @@ function coachMatch(pm) {
   ss.g++; ss.gf += r.gf; ss.gs += r.ga;
   S.myRes.push(rec); if (S.myRes.length > 60) S.myRes.shift();
   const comp = jobComp(), base = comp.kind === 'youth' && comp.base;
-  const xi = j.role === 'capo' && !base ? availableXI(false) : t.roster.filter(x => x.inj === 0).sort((a, b) => b.ovr - a.ovr).slice(0, base ? 99 : jobFormat().n);
+  const xi = j.role === 'capo' && !base ? availableXI(false) : (base && typeof sqRosterC === 'function' ? sqRosterC(t) : t.roster).filter(x => x.inj === 0).sort((a, b) => b.ovr - a.ovr).slice(0, base ? 99 : jobFormat().n);
   xi.forEach(x => x.pres++);
   if (typeof umMatch === 'function' && j.role === 'capo' && !base) umMatch(xi);   // V.0.25.5: chi gioca e chi no
   if (typeof tacRate === 'function' && !base) tacRate(xi, r.gf, r.ga, null);

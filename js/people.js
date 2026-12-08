@@ -6,18 +6,24 @@
    - Notizie quando ritrovi un ex compagno o un ex allenatore con cui hai passato almeno due stagioni. */
 
 /* ---------- stile di gioco ---------- */
-const STY = {
-  P: [['tra i pali', { rif: 2, pre: 2 }], ['di movimento', { pas: 2, vel: 1, dec: 1 }], ['dominatore dell\'area', { pos: 2, for: 1.5 }]],
-  DC: [['marcatore', { mar: 2, con: 1.5 }], ['impostatore', { pas: 2, tec: 1, dec: 1 }], ['colosso aereo', { for: 2, pos: 1 }], ['veloce in copertura', { vel: 2, pos: 1 }]],
-  T: [['di spinta', { vel: 1.5, res: 1, dri: 1 }], ['difensivo', { mar: 1.5, con: 1, pos: 1 }], ['crossatore', { pas: 2, tec: 1 }]],
-  MED: [['incontrista', { con: 2, mar: 1, res: 1 }], ['regista basso', { pas: 2, dec: 1, tec: 1 }]],
-  CC: [['box to box', { res: 2, tir: 1, con: 1 }], ['regista', { pas: 2, dec: 1.5, tec: 1 }], ['tuttocampista', { dec: 1, res: 1, pas: 1, con: 1 }]],
-  MEZ: [['incursore', { tir: 1.5, res: 1, vel: 1 }], ['mezzala di qualità', { tec: 1.5, pas: 1, dri: 1 }]],
-  TRQ: [['fantasista', { dri: 2, tec: 1.5 }], ['rifinitore', { pas: 2, dec: 1 }], ['seconda punta', { tir: 2, vel: 1 }]],
-  E: [['tornante', { res: 1.5, con: 1 }], ['dribblatore', { dri: 2, vel: 1 }], ['crossatore', { pas: 2, tec: 1 }]],
-  A: [['ala dribblatrice', { dri: 2, vel: 1 }], ['ala che accentra e tira', { tir: 2, dri: 1 }], ['velocista', { vel: 2.5 }]],
-  PC: [['punta di peso', { for: 2, tir: 1 }], ['rapace d\'area', { tir: 2, pos: 1, dec: 1 }], ['falso nove', { tec: 1.5, pas: 1.5, dri: 1 }], ['attaccante di profondità', { vel: 2, tir: 1 }]]
+const STY = {   // V.0.25.6: più interpretazioni per ogni posizione
+  P: [['tra i pali', { rif: 2, pre: 2 }], ['di movimento', { pas: 2, vel: 1, dec: 1 }], ['dominatore dell\'area', { pos: 2, for: 1.5 }], ['portiere-libero', { vel: 1.5, dec: 1.5, pas: 1 }], ['para-rigori', { rif: 2.5, det: 1 }]],
+  DC: [['marcatore', { mar: 2, con: 1.5 }], ['impostatore', { pas: 2, tec: 1, dec: 1 }], ['colosso aereo', { for: 2, pos: 1 }], ['veloce in copertura', { vel: 2, pos: 1 }], ['libero', { pos: 2, dec: 1.5, pas: 1 }], ['braccetto della difesa a tre', { vel: 1, pas: 1, con: 1, res: 1 }], ['leader della difesa', { det: 2, pos: 1.5, mar: 1 }]],
+  T: [['di spinta', { vel: 1.5, res: 1, dri: 1 }], ['difensivo', { mar: 1.5, con: 1, pos: 1 }], ['crossatore', { pas: 2, tec: 1 }], ['a tutta fascia', { res: 2, vel: 1.5 }], ['che entra nel campo', { pas: 1.5, dec: 1.5, tec: 1 }], ['terzino bloccato', { mar: 2, pos: 1.5 }]],
+  MED: [['incontrista', { con: 2, mar: 1, res: 1 }], ['regista basso', { pas: 2, dec: 1, tec: 1 }], ['schermo davanti alla difesa', { pos: 2, con: 1.5 }], ['mediano di corsa', { res: 2, con: 1 }]],
+  CC: [['box to box', { res: 2, tir: 1, con: 1 }], ['regista', { pas: 2, dec: 1.5, tec: 1 }], ['tuttocampista', { dec: 1, res: 1, pas: 1, con: 1 }], ['centrocampista difensivo', { con: 1.5, pos: 1.5, mar: 1 }], ['metronomo', { pas: 2.5, tec: 1 }]],
+  MEZ: [['incursore', { tir: 1.5, res: 1, vel: 1 }], ['mezzala di qualità', { tec: 1.5, pas: 1, dri: 1 }], ['mezzala di corsa', { res: 2, con: 1 }], ['mezzala offensiva', { tir: 1, dri: 1, pas: 1 }]],
+  TRQ: [['fantasista', { dri: 2, tec: 1.5 }], ['rifinitore', { pas: 2, dec: 1 }], ['seconda punta', { tir: 2, vel: 1 }], ['trequartista d\'inserimento', { tir: 1.5, res: 1, pos: 1 }], ['regista avanzato', { pas: 2, tec: 1.5, dec: 1 }]],
+  E: [['tornante', { res: 1.5, con: 1 }], ['dribblatore', { dri: 2, vel: 1 }], ['crossatore', { pas: 2, tec: 1 }], ['a tutta fascia', { res: 2, vel: 1 }], ['esterno che accentra', { tir: 1.5, dri: 1 }]],
+  A: [['ala dribblatrice', { dri: 2, vel: 1 }], ['ala che accentra e tira', { tir: 2, dri: 1 }], ['velocista', { vel: 2.5 }], ['ala classica da cross', { pas: 2, vel: 1 }], ['attaccante esterno', { tir: 1.5, pos: 1, vel: 1 }], ['ala di lavoro', { res: 1.5, con: 1, pas: 1 }]],
+  PC: [['punta di peso', { for: 2, tir: 1 }], ['rapace d\'area', { tir: 2, pos: 1, dec: 1 }], ['falso nove', { tec: 1.5, pas: 1.5, dri: 1 }], ['attaccante di profondità', { vel: 2, tir: 1 }], ['centravanti', { tir: 1.5, for: 1, pos: 1 }], ['attaccante boa', { for: 2.5, tec: 1, pas: 0.5 }], ['seconda punta', { tir: 1.5, dri: 1, pas: 1 }], ['punta di manovra', { pas: 1.5, tec: 1.5, dec: 1 }], ['bomber', { tir: 2.5, det: 1 }]]
 };
+// quanto ogni interpretazione segna e fa segnare (calciatore)
+const STY_FX = { 'rapace d\'area': [1.3, 0.8], 'bomber': [1.35, 0.75], 'attaccante boa': [0.85, 1.35], 'falso nove': [0.8, 1.45], 'seconda punta': [1, 1.25], 'punta di manovra': [0.85, 1.35], 'centravanti': [1.1, 0.95],
+  'attaccante di profondità': [1.15, 0.9], 'punta di peso': [1.1, 1], 'fantasista': [1, 1.25], 'rifinitore': [0.8, 1.45], 'trequartista d\'inserimento': [1.25, 0.9], 'regista avanzato': [0.75, 1.4],
+  'ala che accentra e tira': [1.25, 0.9], 'ala classica da cross': [0.75, 1.4], 'attaccante esterno': [1.2, 0.9], 'incursore': [1.3, 0.9], 'mezzala offensiva': [1.1, 1.15], 'esterno che accentra': [1.2, 0.9],
+  'crossatore': [0.8, 1.35], 'di spinta': [1, 1.2], 'a tutta fascia': [1, 1.15], 'regista': [0.8, 1.3], 'metronomo': [0.7, 1.3], 'box to box': [1.15, 1] };
+
 const STY_G = { P: 'P', DC: 'DC', TS: 'T', TD: 'T', MED: 'MED', CC: 'CC', MEZ: 'MEZ', TRQ: 'TRQ', ES: 'E', ED: 'E', AS: 'A', AD: 'A', PC: 'PC' };
 function styleOf(x) {
   if (!x || typeof bestPos !== 'function') return null;
@@ -26,6 +32,19 @@ function styleOf(x) {
   const l = STY[g]; let best = l[0], bv = -1e9;
   l.forEach(s => { const w = s[1], tot = Object.values(w).reduce((a, b) => a + b, 0), v = Object.entries(w).reduce((a, [k, q]) => a + (at[k] || 8) * q, 0) / tot; if (v > bv) { bv = v; best = s; } });
   return { k: g + ':' + best[0], n: best[0], g };
+}
+// l'interpretazione del ruolo del calciatore: scelta da lui o, se non sceglie, quella che gli viene meglio
+function myStyle() {
+  const p = S.player, g = STY_G[typeof myNat === 'function' ? myNat() : 'PC'] || 'PC';
+  if (p.sty && p.sty.startsWith(g + ':') && STY[g].some(s => g + ':' + s[0] === p.sty)) return { k: p.sty, n: p.sty.slice(g.length + 1), g };
+  const at = p.attrs, l = STY[g]; let best = l[0], bv = -1e9;
+  l.forEach(s => { const w = s[1], tot = Object.values(w).reduce((a, b) => a + b, 0), v = Object.entries(w).reduce((a, [k, q]) => a + (at[k] || 8) * q, 0) / tot; if (v > bv) { bv = v; best = s; } });
+  return { k: g + ':' + best[0], n: best[0], g, auto: true };
+}
+function myStyleFx() { const s = myStyle(); return STY_FX[s.n] || [1, 1]; }
+function myStyleSel() {
+  const p = S.player, s = myStyle(), g = s.g, auto = (() => { const q = p.sty; p.sty = null; const r = myStyle(); p.sty = q; return r.n; })();
+  return `<select id="stySel" style="width:auto">${STY[g].map(([n]) => `<option value="${g}:${esc(n)}" ${s.n === n ? 'selected' : ''}>${esc(n)}${n === auto ? ' (ti viene meglio)' : ''}</option>`).join('')}</select>`;
 }
 function styTag(x) { const s = styleOf(x); return s ? `<span class="mute" style="font-size:.75rem;font-style:italic">${esc(s.n)}</span>` : ''; }
 function styOptions(sel) { return Object.entries(STY).map(([g, l]) => `<optgroup label="${({ P: 'Portiere', DC: 'Difensore centrale', T: 'Terzino', MED: 'Mediano', CC: 'Centrocampista centrale', MEZ: 'Mezzala', TRQ: 'Trequartista', E: 'Esterno', A: 'Ala', PC: 'Punta' })[g]}">${l.map(s => `<option value="${g}:${s[0]}" ${sel === g + ':' + s[0] ? 'selected' : ''}>${s[0]}</option>`).join('')}</optgroup>`).join(''); }

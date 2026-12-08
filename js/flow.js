@@ -53,7 +53,7 @@ function flowState() {
   const preNews = f && f.match && !f.done ? news.filter(m => (m.day || 0) < f.md) : news;
   const nx = preNews[0] || (must && (!f || f.done || !f.match) ? must : null);
   if (nx) return { k: 'news', m: nx, lab: '📨 Prossima notizia', sub: (nx.day != null && f ? DAYS[nx.day] + ' · ' : '') + nx.title };
-  if (f && f.match && !f.done) return { k: 'match', lab: '⚽ La partita', sub: DAYS[f.md] + ' · ' + (S.weekMatches || []).filter(x => x.week === S.week).map(x => lmClub(x.h).name + ' – ' + lmClub(x.a).name)[0] };
+  if (f && f.match && !f.done) return { k: 'match', lab: '⚽ La partita', sub: DAYS[f.md] + ' · ' + (S.weekMatches || []).filter(x => x.week === S.week).map(x => lmClub(x.h, x).name + ' – ' + lmClub(x.a, x).name)[0] };
   return { k: 'adv', lab: 'Avanza ▶', sub: nextLabel() };
 }
 function contHTML(dis) { const st = flowState(); return `<button id="cont" class="${st.k === 'adv' ? '' : 'flow-' + st.k}" ${dis ? 'disabled' : ''} title="${esc(st.sub || '')}">${st.lab}<span class="k">${esc((st.sub || '').slice(0, 46))}</span></button>`; }
@@ -204,7 +204,7 @@ const MT_OUT = { trib: ['In tribuna con i compagni', { sp: 2, fid: 1 }, 'Eri in 
   tv: ['La guardo in TV / in streaming', {}, 'L\'hai vista da casa, con il fiato sospeso.'],
   casa: ['Resto a casa (recupero, riposo)', { sp: -1, cond: 2 }, 'Hai pensato a recuperare: qualche compagno ha notato la tua assenza.'] };
 const mtStrip = h => String(h || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
-function mtTeams(LM) { return [lmClub(LM.h).name, lmClub(LM.a).name]; }
+function mtTeams(LM) { return [lmClub(LM.h, LM).name, lmClub(LM.a, LM).name]; }
 function mtPreText(LM) {
   const nm = mtTeams(LM), ord = { P: 0, D: 1, C: 2, A: 3 };
   const side = s => { const l = LM.T[s].slice().sort((a, b) => ord[a.r] - ord[b.r]), bn = (LM.bn && LM.bn[s]) || [];

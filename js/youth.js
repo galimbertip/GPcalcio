@@ -330,3 +330,134 @@ function ytBind() {
   document.querySelectorAll('[data-yta]').forEach(b => b.onclick = () => { const r = ytPromote(+b.dataset.yta, true); if (r) toast(r); saveLocal(); render(); });
   document.querySelectorAll('[data-ytr]').forEach(b => b.onclick = () => { if (!confirm('Lasciare andare il ragazzo?')) return; const r = ytRelease(+b.dataset.ytr); if (r) toast(r); saveLocal(); render(); });
 }
+
+/* ---------- V.0.25.6: le squadre dell'annata nell'attività di base ----------
+   Piccoli Amici, Primi Calci e Pulcini: fino a quattro formazioni (A, B, C, D, o con i colori); Esordienti: due.
+   I bambini si allenano tutti insieme; ogni settimana sono convocati in una delle squadre secondo bravura, impegno e resa
+   (la A è la più forte). Gli istruttori dell'annata si dividono a turno ogni weekend per seguire tutte le formazioni.
+   Vale per il calciatore (i compagni dell'annata) e per l'allenatore (che segue a turno le squadre). */
+const SQ_COL = ['Bianchi', 'Rossi', 'Blu', 'Gialli', 'Verdi', 'Neri', 'Arancio', 'Azzurri', 'Viola', 'Granata'];
+function sqHash(s) { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) % 1000003; return h; }
+function sqCount(c, key) {
+  if (!c || !['pa', 'pc', 'pu', 'es'].includes(key)) return 1;
+  const big = c.tier <= 2 || c.youth >= 60, mid = c.tier <= 5;
+  if (key === 'es') return big || mid ? 2 : 1;
+  return big ? 4 : mid ? 3 : 2;
+}
+function sqNames(c, n) {
+  const h = sqHash(c.id + ':' + (c.name || '')), cols = h % 3 === 0;   // un terzo delle società usa i colori
+  if (!cols) return 'ABCD'.slice(0, n).split('');
+  const l = SQ_COL.slice(), out = []; let k = h;
+  for (let i = 0; i < n; i++) { k = (k * 17 + 11) % 997; out.push(l.splice(k % l.length, 1)[0]); }
+  return out;
+}
+function sqLabel(c, key, i) { const n = sqCount(c, key); return n > 1 ? sqNames(c, n)[Math.min(i, n - 1)] : ''; }
+// gli istruttori dell'annata (il primo è il mister della categoria)
+function sqStaff(c, key, n, head) {
+  S.sqStaff = S.sqStaff || {};
+  const k = c.id + ':' + key, cur = S.sqStaff[k];
+  if (!cur || cur.s !== S.season || cur.l.length !== n) S.sqStaff[k] = { s: S.season, l: [head || (pick(NOMI) + ' ' + pick(COGNOMI))].concat(Array.from({ length: n - 1 }, () => pick(NOMI) + ' ' + pick(COGNOMI))) };
+  if (head) S.sqStaff[k].l[0] = head;
+  return S.sqStaff[k].l;
+}
+// divide l'annata in n squadre: per ogni ruolo i migliori nella prima, poi nella seconda… (così ogni squadra ha il portiere)
+function sqSplit(l, n) {
+  const teams = Array.from({ length: n }, () => []), by = {};
+  l.forEach(z => (by[z.r] = by[z.r] || []).push(z));
+  Object.values(by).forEach(g => { g.sort((a, b) => b.s - a.s); g.forEach((z, k) => teams[Math.min(n - 1, Math.floor(k * n / g.length))].push(z.id)); });
+  return teams;
+}
+function sqArt(n, p) { const v = /^[AEIOU]/.test(n); return { nei: v ? 'negli' : 'nei', dei: v ? 'degli' : 'dei', i: v ? 'gli' : 'i' }[p]; }   // nei Pulcini, negli Esordienti
+function sqCoachFor(staff, i, w) { return staff[(i + w) % staff.length]; }   // a turno, ogni weekend
+/* calciatore */
+function sqMyKey() { const p = S.player, c = myClub(); if (!c || p.status !== 'youth') return null; const y = youthCat(c); return y && y.base ? y.key : null; }
+function sqEnsureRoster() {
+  const c = myClub(), key = sqMyKey(); if (!key) return;
+  const n = sqCount(c, key), r = S.rosters && S.rosters.Y; if (!r || n <= 1) return;
+  const f = FORMATI[key], need = n * (f.n + 2) - 1;
+  let guard = 0;
+  while (r.list.length < need && guard++ < 8) {
+    const extra = genRosterFor(c, 'Y', f, (r.str || 10) - 1 - guard * 0.6).list;
+    extra.forEach(x => { x.sqx = 1; x.imp = Math.round(rnd(-1.5, 1.5) * 10) / 10; });
+    r.list.push(...extra.slice(0, need - r.list.length));
+  }
+  r.list.forEach(x => { if (x.imp == null) x.imp = Math.round(rnd(-1.5, 1.5) * 10) / 10; });
+}
+function sqMyScore() {
+  const p = S.player, imp = { min: -1.5, norm: 0, max: 1.5 }[p.train && p.train.imp] || 0;
+  const tw = typeof trainingWeek === 'function' ? trainingWeek() : null, work = tw && tw.work != null ? (tw.work - 1) * 3 : 0;
+  const v = (S.ss && S.ss.voti || []).slice(-3), res = v.length ? (v.reduce((a, b) => a + b, 0) / v.length - 6.3) * 2 : 0;
+  return ovr() + imp + work + res + (p.fid - 50) / 20;
+}
+// le convocazioni della settimana: chi va nella A, nella B…
+function sqWeek() {
+  const c = myClub(), key = sqMyKey(); if (!key) { S.sq = null; return null; }
+  const n = sqCount(c, key); if (n <= 1) { S.sq = null; return null; }
+  sqEnsureRoster();
+  const r = S.rosters.Y, now = S.season * 60 + S.week;
+  if (S.sq && S.sq.at === now && S.sq.k === key) return S.sq;
+  const all = r.list.filter(x => !x.gone).map(x => ({ id: x.id, r: x.ruolo, s: x.ovr + (x.imp || 0) + gauss() * 0.8 }));
+  all.push({ id: 'me', r: typeof effRole === 'function' ? effRole(FORMATI[key]) : S.player.ruolo, s: sqMyScore() + gauss() * 0.5 });
+  const teams = sqSplit(all, n);
+  const my = teams.findIndex(t => t.includes('me')), names = sqNames(c, n), mis = typeof myMister === 'function' && myMister();
+  const staff = sqStaff(c, key, n, mis ? mis.name : null);
+  const prev = S.sq && S.sq.k === key && S.sq.s === S.season ? S.sq.my : null;
+  S.sq = { at: now, s: S.season, k: key, n, names, teams, my, coach: teams.map((_, i) => sqCoachFor(staff, i, S.week)) };
+  const cat = youthCat(c);
+  if (prev == null) addMsg('Mister ' + S.sq.coach[my], 'Le squadre ' + sqArt(cat.name, 'dei') + ' ' + cat.name, `${sqArt(cat.name, 'nei').replace(/^n/, 'N')} ${cat.name} ${c.name} ha ${n} squadre: ${names.map(z => cat.name + ' ' + z).join(', ')}${names[0] === 'A' ? ' (la A è la più forte)' : ' (i ' + names[0] + ' sono la squadra più forte)'}. Vi allenate tutti insieme e ogni settimana gli istruttori decidono le convocazioni secondo bravura, impegno e come giocate. Gli istruttori si dividono a turno le squadre.\n\nQuesta settimana giochi con ${sqArt(cat.name, 'i')} ${cat.name} ${names[my]}.`);
+  else if (prev !== my) addMsg('Mister ' + S.sq.coach[my], (my < prev ? 'Sali ' : 'Scendi ') + sqArt(cat.name, 'nei') + ' ' + cat.name + ' ' + names[my], my < prev ? `Bravo: ti sei allenato bene e in partita ti sei fatto valere. Questa settimana giochi con ${sqArt(cat.name, 'i')} ${cat.name} ${names[my]}.` : `Questa settimana giochi con ${sqArt(cat.name, 'i')} ${cat.name} ${names[my]}: c'è chi si è impegnato di più. Lavora e torni su.`);
+  return S.sq;
+}
+// la rosa della tua squadra di questa settimana (per la formazione)
+function sqMyRoster() {
+  const q = S.sq, r = S.rosters && S.rosters.Y; if (!q || !r) return r;
+  const ids = new Set(q.teams[q.my]); return Object.assign({}, r, { list: r.list.filter(x => ids.has(x.id)) });
+}
+/* allenatore: segue a turno una delle squadre dell'annata */
+function sqCoachInfo() {
+  const co = S.coach, j = co && co.job; if (!j || !co.team || !['pa', 'pc', 'pu', 'es'].includes(j.team)) return null;
+  const c = club(j.clubId), n = sqCount(c, j.team); if (n <= 1) return null;
+  const now = S.season * 60 + S.week, t = co.team;
+  if (t.sq && t.sq.at === now) return t.sq;
+  const l = t.roster.filter(x => x.inj === 0).map(x => ({ id: x.id, r: x.ruolo, s: x.ovr + (x.imp == null ? (x.imp = Math.round(rnd(-1.5, 1.5) * 10) / 10) : x.imp) + gauss() * 0.8 }));
+  const teams = sqSplit(l, n);
+  const me = S.player.nome + ' ' + S.player.cognome, staff = sqStaff(c, j.team, n, me), follow = staff.findIndex(z => z === me), names = sqNames(c, n);
+  const mine = ((0 - S.week) % n + n) % n;   // la squadra che segui tu: sqCoachFor(staff, i, w) === staff[0]
+  t.sq = { at: now, n, names, teams, mine, coach: teams.map((_, i) => sqCoachFor(staff, i, S.week)) };
+  return t.sq;
+}
+function sqRosterC(t) {
+  const q = sqCoachInfo(); if (!q || !t) return t ? t.roster : [];
+  const ids = new Set(q.teams[q.mine]); return t.roster.filter(x => ids.has(x.id));
+}
+// in campo: i nomi delle squadre (Bergamo Nerazzurra B contro Monza Brianzola B)
+function sqLM(LM, pm) {
+  if (!LM) return;
+  if ((!S.mode || S.mode === 'player') && S.sq && pm && pm.base && pm.sq != null) {
+    const me = club(pm.clubId), oid = pm.result ? pm.result.opp : null, op = typeof oid === 'number' ? club(oid) : null, i = pm.sq;
+    LM.sqN = {}; LM.sqN[me.id] = me.name + ' ' + S.sq.names[i];
+    if (op) { const on = sqCount(op, S.sq.k); if (on > 1) LM.sqN[op.id] = op.name + ' ' + sqNames(op, on)[Math.min(i, on - 1)]; }
+    LM.sqCoach = S.sq.coach[i];
+  }
+  if (S.mode === 'coach') { const q = sqCoachInfo(); if (q) { const j = S.coach.job, me = club(j.clubId), oid = pm && pm.result ? pm.result.opp : null, op = typeof oid === 'number' ? club(oid) : null;
+    LM.sqN = {}; LM.sqN[me.id] = me.name + ' ' + q.names[q.mine]; if (op) { const on = sqCount(op, j.team); if (on > 1) LM.sqN[op.id] = op.name + ' ' + sqNames(op, on)[Math.min(q.mine, on - 1)]; } } }
+}
+function sqHTML() {
+  const p = S.player;
+  if ((!S.mode || S.mode === 'player') && p.status === 'youth') {
+    const q = S.sq && S.sq.s === S.season && S.sq.k === sqMyKey() ? S.sq : null; if (!q) return '';
+    const c = myClub(), cat = youthCat(c), r = S.rosters.Y, nm = id => { if (id === 'me') return '<b>tu</b>'; const x = r.list.find(z => z.id === id); return x ? esc(x.nome + ' ' + x.cognome) : '?'; };
+    return `<div class="card" style="grid-column:1/-1"><h3>Le squadre ${sqArt(cat.name, 'dei')} ${esc(cat.name)} (${q.n})</h3>
+      <p style="margin-top:0">Questa settimana giochi con ${sqArt(cat.name, 'i')} <b>${esc(cat.name + ' ' + q.names[q.my])}</b>${q.my === 0 ? ' — la squadra più forte' : ''}.</p>
+      <table class="stack"><tr><th>Squadra</th><th>Istruttore questo weekend</th><th>Convocati</th></tr>${q.teams.map((t, i) => `<tr class="${i === q.my ? 'me' : ''}"><td><b>${esc(cat.name + ' ' + q.names[i])}</b></td><td>${esc(q.coach[i])}</td><td style="font-size:.85rem">${t.map(nm).join(', ')}</td></tr>`).join('')}</table>
+      <p class="mute" style="font-size:.8rem">Vi allenate tutti insieme; le convocazioni cambiano ogni settimana secondo bravura, impegno negli allenamenti e come giocate. Gli istruttori dell'annata si dividono a turno le squadre ogni weekend.</p></div>`;
+  }
+  if (S.mode === 'coach') {
+    const q = sqCoachInfo(); if (!q) return '';
+    const t = S.coach.team, cat = catByKey(S.coach.job.team), nm = id => { const x = t.roster.find(z => z.id === id); return x ? esc(x.nome + ' ' + x.cognome) : '?'; };
+    return `<div class="card" style="grid-column:1/-1"><h3>Le squadre dell'annata (${q.n})</h3>
+      <p style="margin-top:0">Questo weekend segui ${sqArt(cat.name, 'i')} <b>${esc(cat.name + ' ' + q.names[q.mine])}</b>: in campo vanno loro. Le altre squadre le seguono gli altri istruttori, a turno.</p>
+      <table class="stack"><tr><th>Squadra</th><th>Istruttore</th><th>Convocati</th></tr>${q.teams.map((tt, i) => `<tr class="${i === q.mine ? 'me' : ''}"><td><b>${esc(cat.name + ' ' + q.names[i])}</b></td><td>${esc(q.coach[i])}</td><td style="font-size:.85rem">${tt.map(nm).join(', ')}</td></tr>`).join('')}</table></div>`;
+  }
+  return '';
+}

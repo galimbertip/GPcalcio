@@ -139,7 +139,7 @@ function lmDraw(ctx, LM, t) {
   const k = Math.floor(t / 60), B = lmBallAt(t), P = lmMove(LM, t, B);
   lmPitch(ctx, LM);
   const FS = clamp(Math.sqrt(105 / lmFieldOf(LM).L), 1, 1.75), myN = S.player ? S.player.cognome : 'Tu';   // nei campi piccoli i giocatori si vedono più grandi
-  const K = [clubKits(lmClub(LM.h)), clubKits(lmClub(LM.a))];
+  const K = [clubKits(lmClub(LM.h, LM)), clubKits(lmClub(LM.a, LM))];
   // giocatori: prima chi è lontano dalla palla, poi chi è vicino (sopra)
   const all = [];
   for (let s = 0; s < 2; s++) LM.T[s].forEach((q, i) => all.push([s, i, Math.hypot(P[s][i].x - B.x, P[s][i].y - B.y)]));
@@ -162,7 +162,7 @@ function lmDraw(ctx, LM, t) {
 }
 // le scritte: gol con il marcatore, parate, pali, cartellini, angoli
 function lmBanner(ctx, LM, t, B) {
-  const f = B.a.f, dt = t - B.a.t, cl = [lmClub(LM.h), lmClub(LM.a)], K = [clubKits(cl[0]), clubKits(cl[1])];
+  const f = B.a.f, dt = t - B.a.t, cl = [lmClub(LM.h, LM), lmClub(LM.a, LM)], K = [clubKits(cl[0]), clubKits(cl[1])];
   const sideOf = s => K[s][LM.kits[s]].b;
   const ev = (type, s) => LM.M.ev.filter(e => e.t === type && (s == null || e.s === s) && Math.abs(e.k * 60 + 30 - B.a.t) < 75).sort((a, b) => Math.abs(a.k * 60 - B.a.t) - Math.abs(b.k * 60 - B.a.t))[0];
   let txt = null, sub = '', col = 'rgba(10,12,18,.8)';
@@ -189,7 +189,7 @@ function lmClock(ctx, LM, t, END) {
   let lab = LMV.pre ? '00:00' : t >= END ? 'FINALE' : half ? 'INTERVALLO' : String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0');
   if (LM.M.tl && !LMV.pre && t < END) { const tp = Math.min(2, Math.floor(k / 30)), sec = (t / 60 - tp * 30) / 30 * LM.M.tl * 60; lab = (tp + 1) + '°T ' + String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(Math.floor(sec % 60)).padStart(2, '0'); }
   if (LM.M.tl && !LMV.pre) { const T = lmTempi(LM.M, t >= END ? null : k); st[0] = Object.assign({}, st[0], { g: T.pts[0] }); st[1] = Object.assign({}, st[1], { g: T.pts[1] }); }
-  const cl = [lmClub(LM.h), lmClub(LM.a)], K = [clubKits(cl[0]), clubKits(cl[1])], ab = c => (c.name.split(/\s+/)[0] || '').slice(0, 3).toUpperCase();
+  const cl = [lmClub(LM.h, LM), lmClub(LM.a, LM)], K = [clubKits(cl[0]), clubKits(cl[1])], ab = c => (c.name.split(/\s+/)[0] || '').slice(0, 3).toUpperCase();
   ctx.save();
   const w = 330, x = L2W / 2 - w / 2, y = 4;
   ctx.fillStyle = 'rgba(10,12,18,.82)'; lmRound(ctx, x, y, w, 34, 10); ctx.fill();

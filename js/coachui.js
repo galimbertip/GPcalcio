@@ -170,7 +170,9 @@ CVIEWS.squadraOld = () => {
   const ros = t.roster.slice().sort((a, b) => order[a.ruolo] - order[b.ruolo] || b.ovr - a.ovr);
   const lu = { fmt: Object.assign({}, f, { mod: f.n === 11 ? t.mod : f.mod }), starters: (base ? ros.filter(x => !x.inj).slice(0, f.n) : xi).map(x => ({ id: x.id, n: x.cognome, r: x.ruolo })), bench: [] };
   const sel = t.xi ? t.xi.length : 0;
+  const sqH = typeof sqHTML === 'function' ? sqHTML() : '';
   return `<div class="grid">
+   ${sqH}
    <div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">${esc(teamLabel(j.clubId, j.team))} · ${f.n} contro ${f.n}</h3>
      <span class="mute">${capo ? 'Decidi tu modulo e titolari' : 'Formazione del mister ' + esc(j.npc)}</span></div>
      ${capo && f.n === 11 ? `<select id="mod" style="width:auto">${MODULI.map(m => `<option ${t.mod === m ? 'selected' : ''}>${m}</option>`).join('')}</select>` : ''}</div>

@@ -185,7 +185,7 @@ const EVENTS = [
   { k: 'amico', once: 2, from: c => 'Il tuo amico', when: c => c.age >= 9 && c.age <= 17 && c.hasClub && c.youth && c.summer,
     prep: c => { const p = S.player, me = myClub(), a = evMate(x => x.amico) || evMate(); if (!a) return null;
       const af = ageFloat(), cur = youthStrAt(me, af);
-      const x = shuffle(itc().filter(z => z.id !== me.id && cityDist(z, p) < (c.age >= 14 ? 20 : 9) && youthStrAt(z, af) > cur - 2 && youthStrAt(z, af) < cur + 8))[0];
+      const x = shuffle(ytc().filter(z => z.id !== me.id && cityDist(z, p) < (c.age >= 14 ? 20 : 9) && youthStrAt(z, af) > cur - 2 && youthStrAt(z, af) < cur + 8))[0];
       return x ? { id: a.id, name: mateName(a), club: x.id, cname: x.name } : null; },
     t: (c, d) => d.name + ' cambia squadra',
     b: (c, d) => { const x = club(d.club), y = catNextSeason(x), me = myClub(), cmp = youthStrAt(x, ageFloat()) - youthStrAt(me, ageFloat());

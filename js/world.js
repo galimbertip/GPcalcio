@@ -135,7 +135,7 @@ function refFor(LM) {
   LM.ref = { n: a.n, sez, k: nat + ':' + lv, i: ia, crew: md.crew,
     as: ['var', 'quarto', 'terna'].includes(md.crew) ? cr.slice(0, 2) : null,
     q: md.crew === 'var' || md.crew === 'quarto' ? cr[2] : null, var: md.crew === 'var' ? cr[3] : null, avar: md.crew === 'var' ? cr[4] : null };
-  if (md.crew === 'dirigente' || md.crew === 'auto') { const h = lmClub(LM.h); LM.ref.n = md.crew === 'dirigente' ? NOMI[Math.floor(rng() * NOMI.length)] + ' ' + COGNOMI[Math.floor(rng() * COGNOMI.length)] : null; LM.ref.casa = h.name; }
+  if (md.crew === 'dirigente' || md.crew === 'auto') { const h = lmClub(LM.h, LM); LM.ref.n = md.crew === 'dirigente' ? NOMI[Math.floor(rng() * NOMI.length)] + ' ' + COGNOMI[Math.floor(rng() * COGNOMI.length)] : null; LM.ref.casa = h.name; }
   return LM.ref;
 }
 function refLine(LM) {
