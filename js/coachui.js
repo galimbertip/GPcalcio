@@ -75,6 +75,7 @@ CVIEWS.lavoro = () => {
    ${j ? `<div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Incarico attuale</h3>
      ${esc(RUOLI_T[j.role])} · ${esc(teamLabel(j.clubId, j.team))} · <b>${esc(club(j.clubId).name)}</b> (${lgName(club(j.clubId))})</div>
      <button class="no" id="bRes">Dimettiti…</button></div></div>` : ''}
+   ${typeof agPanelHTML === 'function' ? agPanelHTML() : ''}
    <div class="card"><h3>Panchine libere</h3>
     <p class="mute" style="font-size:.85rem;margin-top:0">Ci si candida fino a tre posti alla volta; la risposta arriva in una o due settimane. Senza la licenza richiesta dalla FIGC la società non può tesserarti.</p>
     ${list.length ? `<table class="stack"><tr><th></th><th>Società</th><th>Squadra</th><th>Ruolo</th><th>Licenza richiesta</th><th>Prestigio</th><th class="n">Distanza</th><th></th></tr>
@@ -93,6 +94,7 @@ CBIND.lavoro = () => {
     if (r.i === 1) { if (S.coach.job) closeJobSeason('Passato a dirigente'); initExec('coach'); saveLocal(); VIEW = 'lavoro'; render(); }
   };
   document.querySelectorAll('[data-ap]').forEach(b => b.onclick = () => { const e = applyJob(+b.dataset.ap); toast(e || 'Candidatura inviata'); saveLocal(); render(); });
+  if (typeof agPanelBind === 'function') agPanelBind();
   if ($('#bRes')) $('#bRes').onclick = async () => {
     const r = await modal('Dimettersi?', 'Lasci subito la squadra e rinunci al contratto.', [['Annulla'], ['Mi dimetto', 'no']]);
     if (r.i === 1) { resignJob(); saveLocal(); render(); }
@@ -276,7 +278,7 @@ CBIND.mondo = () => BIND.mondo();
 CVIEWS.carriera = () => {
   const co = S.coach, h = co.hist, ph = S.hist;
   const tot = ph.reduce((a, x) => ({ pres: a.pres + x.pres, gol: a.gol + x.gol }), { pres: 0, gol: 0 });
-  return `<div class="grid">${lifeCareerCard()}
+  return `<div class="grid">${lifeCareerCard()}${typeof exMatesHTML === 'function' ? exMatesHTML() : ''}
    <div class="card"><h3>Patentini</h3>${LIC_ORDER.map(l => `<div class="attr"><span>${LIC[l]}</span><b>${co.lic[l] ? seasonLabel(co.lic[l].season) : '—'}</b></div>`).join('')}</div>
    <div class="card"><h3>Da calciatore</h3>${ph.length ? `<div class="kv"><span>Stagioni</span><span>${ph.length}</span><span>Presenze</span><span>${tot.pres}</span><span>Gol</span><span>${tot.gol}</span><span>Trofei</span><span>${S.player.trofei.length}</span></div>` : `<p class="mute">${esc(PASSATO[co.from] ? PASSATO[co.from].n : '—')}</p>`}</div></div>`;
 };

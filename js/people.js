@@ -104,6 +104,34 @@ function exNote(k, title, body) {
   const key = k + ':' + S.season; S.exSeen = S.exSeen || []; if (S.exSeen.includes(key)) return; S.exSeen.push(key); if (S.exSeen.length > 300) S.exSeen.shift();
   addMsg('Spogliatoio', title, body);
 }
+// V.0.25.3: dove e in che ruoli siete stati insieme
+function myStintRoles() {
+  const m = new Map(), add = (lab, cid, r) => { if (cid == null || !lab) return; const k = +String(lab).slice(0, 4) + ':' + cid; if (!m.has(k)) m.set(k, r); };
+  (S.hist || []).forEach(h => add(h.stagione, h.clubId, 'calciatore'));
+  ((S.coach && S.coach.hist) || []).forEach(h => add(h.stagione, h.clubId, String(h.ruolo || 'allenatore').toLowerCase()));
+  ((S.exec && S.exec.hist) || []).forEach(h => add(h.stagione, h.clubId, String(h.ruolo || 'dirigente').toLowerCase()));
+  return m;
+}
+function exWhere(x, roles) {
+  roles = roles || myStintRoles();
+  const by = {};
+  (x.h || []).forEach(h => { const k = h[0] + ':' + h[1]; if (!roles.has(k)) return; const b = by[h[1]] || (by[h[1]] = { s: [], r: new Set() }); b.s.push(h[0]); b.r.add(roles.get(k)); });
+  const pos = typeof bestPos === 'function' && typeof PG !== 'undefined' ? (PG[bestPos(x)] || '').toLowerCase() : '';
+  return Object.entries(by).map(([cid, b]) => { const s = b.s.sort(), c = club(+cid);
+    return `${c ? c.name : '?'} (${s[0]}${s.length > 1 ? '–' + (s[s.length - 1] + 1) : '/' + String(s[0] + 1).slice(2)}): tu ${[...b.r].join(' e ')}, lui ${pos || 'giocatore'}`; }).join('; ');
+}
+function exMatesHTML() {
+  if (typeof DB === 'undefined' || !DB || !DB.pl) return '';
+  const roles = myStintRoles(); if (!roles.size) return '';
+  const set = new Set(roles.keys()), l = [];
+  for (const id in DB.pl) { const x = DB.pl[id], n = sharedSeasons(x, set); if (n >= 1) l.push([x, n]); }
+  if (!l.length) return '';
+  l.sort((a, b) => b[1] - a[1] || b[0].ovr - a[0].ovr);
+  const now = myClubNow();
+  return `<div class="card" style="grid-column:1/-1"><h3>Vecchie conoscenze (${l.length})</h3><table class="stack"><tr><th>Chi</th><th class="n">Stagioni insieme</th><th>Dove e in che ruoli</th><th>Oggi</th></tr>
+    ${l.slice(0, 40).map(([x, n]) => `<tr><td>${typeof mkPlLink === 'function' ? mkPlLink(x) : esc(x.nome + ' ' + x.cognome)}</td><td class="n">${n}</td><td style="font-size:.85rem">${esc(exWhere(x, roles))}</td><td>${x.cl >= 0 && club(x.cl) ? esc(club(x.cl).name) + (x.cl === now ? ' <span class="pill">con te</span>' : '') : x.cl === -2 ? 'ritirato' : 'svincolato'}</td></tr>`).join('')}</table>
+    <p class="mute" style="font-size:.78rem">Compagni, giocatori allenati e giocatori delle società dove hai lavorato, dalle stagioni concluse.</p></div>`;
+}
 const exRole = () => S.mode === 'coach' ? 'allenato' : S.mode === 'exec' ? 'avuto in squadra' : 'giocato insieme a';
 // prima di una partita: chi ritrovi nella squadra avversaria (giocatori e allenatore)
 function exMatch(oppId, ids) {
@@ -113,12 +141,12 @@ function exMatch(oppId, ids) {
   ids.forEach(id => { const x = typeof psDbOf === 'function' ? psDbOf(id) : null; if (!x) return; const n = sharedSeasons(x, set); if (n >= 2) out.push([x, n]); });
   const z = typeof coachOfClub === 'function' ? coachOfClub(oppId, 'S') : null, zn = z ? (z.h || []).filter(h => h[2] && set.has(h[0] + ':' + h[1])).length : 0;
   if (out.length || zn >= 2) exNote('m' + oppId + ':' + S.week, 'Contro ' + club(oppId).name + ' ritrovi delle vecchie conoscenze',
-    (out.length ? out.map(([x, n]) => `${x.nome} ${x.cognome}: ${n} stagioni insieme`).join('\n') + '\n' : '') + (zn >= 2 ? `In panchina c'è ${z.name}: ${zn} stagioni nello stesso club.\n` : '') + '\nSarà una partita particolare.');
+    (out.length ? out.map(([x, n]) => `${x.nome} ${x.cognome}: ${n} stagioni insieme — ${exWhere(x)}`).join('\n') + '\n' : '') + (zn >= 2 ? `In panchina c'è ${z.name}: ${zn} stagioni nello stesso club.\n` : '') + '\nSarà una partita particolare.');
   return out.map(([x]) => x.id);
 }
 // un ex compagno arriva nella tua squadra
 function exArrive(x, to) {
   if (to == null || to < 0 || to !== myClubNow()) return;
   const n = sharedSeasons(x); if (n < 2) return;
-  exNote('a' + x.id, 'Ritrovi ' + x.nome + ' ' + x.cognome, `${x.nome} ${x.cognome} arriva da noi: avete passato ${n} stagioni nello stesso club. Una faccia amica nello spogliatoio.`);
+  exNote('a' + x.id, 'Ritrovi ' + x.nome + ' ' + x.cognome, `${x.nome} ${x.cognome} arriva da noi: avete passato ${n} stagioni nello stesso club (${exWhere(x)}). Una faccia amica nello spogliatoio.`);
 }

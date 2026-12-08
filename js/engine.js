@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.25.2', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.25.3', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -1137,6 +1137,7 @@ function calendarEvents() {
   if (p.status === 'free' && S.freeWeeks === 40)
     addMsg('Il tuo procuratore', 'Un anno senza squadra', 'È passato quasi un anno senza contratto. Puoi continuare ad allenarti da solo e sperare in una chiamata, oppure pensare al ritiro (lo trovi nel tuo profilo).');
   if (typeof pMarketWeek === 'function') pMarketWeek();
+  if (typeof agWeek === 'function' && S.player.status !== 'retired') agWeek();   // V.0.25.3: il mandato al procuratore
   if (typeof rqPlayerWeek === 'function') rqPlayerWeek();    // risposte alle tue richieste alla società
   if (typeof mktMonthly === 'function') mktMonthly();       // riepilogo mensile dei movimenti della società    // procuratore, prestiti, trattative del tuo contratto
   if (typeof dbOn === 'function' && dbOn()) {

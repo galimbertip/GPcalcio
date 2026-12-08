@@ -76,6 +76,7 @@ XVIEWS.lavoro = () => {
    <div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Tornare ad allenare?</h3><span class="mute">Puoi lasciare la scrivania e tornare in panchina: patentini, qualità e storico da allenatore restano tuoi${S.coach ? '' : ' (se non hai patentini, si parte dal corso propedeutico)'}.</span></div><button id="bToCoach">Torna in panchina…</button></div></div>
    ${presSaleCard()}
    ${j ? `<div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Incarico attuale</h3>${esc(EROLE[j.role])} · <b>${esc(club(j.clubId).name)}</b> (${lgName(club(j.clubId))})</div><button class="no" id="bRes">${j.role === 'pres' ? 'Vendi la società…' : 'Dimettiti…'}</button></div></div>` : ''}
+   ${typeof agPanelHTML === 'function' ? agPanelHTML() : ''}
    ${j && j.role === 'pres' ? '' : `<div class="card"><h3>Incarichi liberi</h3>
     <p class="mute" style="font-size:.85rem;margin-top:0">Osservatore e responsabile del settore giovanile non richiedono qualifiche. Il DS nei professionisti deve essere iscritto all'Elenco Speciale; il DT, nel gioco, deve avere un patentino alto da allenatore.</p>
     ${list.length ? `<table class="stack"><tr><th></th><th>Società</th><th>Pos.</th><th>Qualifica</th><th>Prestigio</th><th class="n">Distanza</th><th></th></tr>
@@ -91,6 +92,7 @@ XBIND.lavoro = () => {
     if (r.i === 1) { backToCoach(); saveLocal(); VIEW = 'lavoro'; render(); }
   };
   document.querySelectorAll('[data-ap]').forEach(b => b.onclick = () => { const er = execApply(+b.dataset.ap); toast(er || 'Candidatura inviata'); saveLocal(); render(); });
+  if (typeof agPanelBind === 'function') agPanelBind();
   if ($('#bRes')) $('#bRes').onclick = async () => {
     if (S.exec.job.role === 'pres') { const v = Math.round(clubValue(club(presCid())) * 0.85 / 1000) * 1000 + Math.min(0, P_().cash);
       const r = await modal('Vendere la società?', `Un acquirente si trova subito, ma al ribasso: circa ${eur(Math.max(0, v))} (valore delle quote meno i debiti).`, [['Annulla'], ['Vendo', 'no']]); if (r.i === 1) { toast(presSell(Math.max(0, v))); saveLocal(); render(); } return; }
@@ -372,7 +374,7 @@ XBIND.mondo = () => BIND.mondo();
 XVIEWS.carriera = () => {
   const e = S.exec, h = e.hist, ch = S.coach ? S.coach.hist : [], ph = S.hist;
   const tot = ph.reduce((a, x) => ({ pres: a.pres + x.pres, gol: a.gol + x.gol }), { pres: 0, gol: 0 });
-  return `<div class="grid">${lifeCareerCard()}
+  return `<div class="grid">${lifeCareerCard()}${typeof exMatesHTML === 'function' ? exMatesHTML() : ''}
    <div class="card"><h3>Da allenatore</h3>${ch.length ? `<div class="kv"><span>Stagioni</span><span>${ch.length}</span><span>Patentino più alto</span><span>${esc(bestLic())}</span></div>` : '<p class="mute">—</p>'}</div>
    <div class="card"><h3>Da calciatore</h3>${ph.length ? `<div class="kv"><span>Stagioni</span><span>${ph.length}</span><span>Presenze</span><span>${tot.pres}</span><span>Gol</span><span>${tot.gol}</span></div>` : `<p class="mute">${esc(PASSATO[e.from] ? PASSATO[e.from].n : '—')}</p>`}</div></div>`;
 };

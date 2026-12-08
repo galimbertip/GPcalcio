@@ -304,9 +304,10 @@ function scoutMeHTML() {
   const p = S.player, sc = p.scouts; if (!sc || !Object.keys(sc).length) return '';
   const a = typeof agentOf === 'function' && agentOf();
   const l = Object.entries(sc).map(([id, e]) => ({ c: club(+id), e })).filter(o => o.c).sort((a, b) => b.e.i - a.e.i).slice(0, 8);
-  const lab = i => i >= 75 ? 'pronti a fare un\'offerta' : i >= 50 ? 'molto interessati' : i >= 25 ? 'ti seguono' : 'ti hanno visto';
+  const lab = i => i >= 75 ? 'pronta a fare un\'offerta' : i >= 50 ? 'è venuta a vederti più volte' : i >= 25 ? 'si è informata su di te' : 'ti segue';   // V.0.25.3: livelli di interesse
   return `<div class="card"><h3>Chi ti segue</h3>${a ? '' : '<p class="mute" style="font-size:.82rem;margin-top:0">Senza procuratore sono solo voci: con un procuratore sapresti esattamente chi e quanto.</p>'}
-    <table>${l.map(o => `<tr><td>${crest(o.c)} <a class="lnk" data-lc="${o.c.id}">${esc(o.c.name)}</a> <span class="mute">${esc(lgName(o.c))}</span></td><td>${a ? confBar(o.e.i) : ''}</td><td class="mute">${lab(o.e.i)} · visto ${o.e.n} ${o.e.n > 1 ? 'volte' : 'volta'}</td></tr>`).join('')}</table></div>`;
+    <table>${l.map(o => `<tr><td>${crest(o.c)} <a class="lnk" data-lc="${o.c.id}">${esc(o.c.name)}</a> <span class="mute">${esc(lgName(o.c))}</span></td><td>${a ? starStr(o.e.i >= 75 ? 4 : o.e.i >= 50 ? 3 : o.e.i >= 25 ? 2 : 1) : ''}</td><td class="mute">${lab(o.e.i)}${o.e.n ? ` · i suoi osservatori ti hanno visto ${o.e.n} ${o.e.n > 1 ? 'volte' : 'volta'}` : ''}${o.e.ag ? ' · sentita dal tuo procuratore' : ''}</td></tr>`).join('')}</table>
+    <p class="mute" style="font-size:.78rem">Livelli: ti segue ★ · si è informata ★★ · è venuta a vederti più volte ★★★ · pronta a fare un'offerta ★★★★.</p></div>`;
 }
 
 /* ---------- il vivaio della tua società (Primavera / Juniores): promozioni e aggregazioni ---------- */

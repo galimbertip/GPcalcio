@@ -313,6 +313,7 @@ function execWeekly() {
   if (typeof stWeek === 'function') stWeek();   // staff tecnico del club (DS, direttore tecnico, presidente)
   const cr = e.course;
   if (cr) execCourseTick();
+  if (typeof agWeek === 'function') agWeek();   // V.0.25.3: il mandato al procuratore
 }
 function execEvents() {
   const e = E_(), w = S.week;

@@ -501,10 +501,10 @@ function pMarketCard() {
     ${p.loan ? `<span>Prestito</span><span>dal ${esc(club(p.loan.o).name)}: ${esc(lnDesc(p.loan))}${p.loan.c ? '' : ''}${p.loan.nc && p.loan.f !== 'pre' ? ` · se riscattato: ${p.loan.nc.years} anni a ${eur(p.loan.nc.salary)}` : ''}</span>` : ''}${p.rb && !p.loan ? `<span>Controriscatto</span><span>il ${esc(club(p.rb.o).name)} può riprenderti per ${eur(p.rb.v)} a fine stagione</span>` : ''}
     ${p.pre ? `<span>Precontratto</span><span>con ${esc(club(p.pre.clubId).name)}, dalla prossima stagione</span>` : ''}
     ${p.status === 'senior' ? `<span>Tua richiesta</span><span>${reqT}</span>` : ''}
-    <span>Procuratore</span><span>${a ? `<b>${esc(a.n)}</b> · bravura ${starStr(clamp(a.q / 4, 0.5, 5))} · prende il ${a.c}% del tuo ingaggio` : 'nessuno'}</span></div>
+    <span>Procuratore</span><span>${a ? `<b>${esc(a.n)}</b> · bravura ${starStr(clamp(a.q / 4, 0.5, 5))} · prende il ${a.c}% del tuo ingaggio${p.mand ? ' · <span class="gold">mandato: ' + esc(AG_MK[p.mand.k].toLowerCase()) + '</span>' : ''}` : 'nessuno'}</span></div>
     ${p.status === 'senior' && !p.loan ? `<div class="row" style="margin-top:10px;flex-wrap:wrap;gap:6px">${p.req ? '<button data-pq="none">Ritira la richiesta</button>' : '<button data-pq="cess">Chiedi la cessione</button><button data-pq="pres">Chiedi di andare in prestito</button>'}</div>` : ''}
     ${pReqHTML()}
-    ${a ? '<div class="row" style="margin-top:10px"><button class="no" id="bFireAg">Licenzia il procuratore</button></div>' : `<h3 style="margin-top:12px">Procuratori disponibili</h3><table><tr><th>Nome</th><th>Bravura</th><th class="n">Commissione</th><th></th></tr>${agentCands().map((g, i) => `<tr><td>${esc(g.n)}</td><td>${starStr(clamp(g.q / 4, 0.5, 5))}</td><td class="n">${g.c}%</td><td class="n"><button class="pri" data-ag="${i}">Affidati</button></td></tr>`).join('')}</table>`}
+  </div>${typeof agPanelHTML === 'function' ? agPanelHTML() : ''}<div class="card">
     <p class="mute" style="font-size:.8rem">Sotto contratto, chi ti vuole deve prima accordarsi con la tua società e solo nelle sessioni di mercato; con il contratto in scadenza, da gennaio puoi firmare un precontratto a parametro zero. Un procuratore bravo ti porta più offerte e tratta ingaggi migliori, ma prende una percentuale. Ogni offerta di contratto si può trattare (due volte al massimo).</p></div>`;
 }
 BIND.gioc = () => {
@@ -512,6 +512,7 @@ BIND.gioc = () => {
   document.querySelectorAll('[data-prq]').forEach(b => b.onclick = () => { toast(rqPlayerAsk(b.dataset.prq)); saveLocal(); render(); });
   document.querySelectorAll('[data-ag]').forEach(b => b.onclick = () => { toast(hireAgent(+b.dataset.ag)); saveLocal(); render(); });
   if ($('#bFireAg')) $('#bFireAg').onclick = () => { toast(fireAgent()); saveLocal(); render(); };
+  if (typeof agPanelBind === 'function') agPanelBind();
   if ($('#posSel')) $('#posSel').onchange = e => { const g = e.target.value, p = S.player; p.posN = g; p.lato = POSTI[{ DC: 'DC', MED: 'MED', CC: 'CC', MEZ: 'CC', TRQ: 'TRQ', PC: 'PC' }[g] || g] ? POSTI[{ DC: 'DC', MED: 'MED', CC: 'CC', MEZ: 'CC', TRQ: 'TRQ', PC: 'PC' }[g] || g].s : 'c'; p.latoTrial = null; p.ppK = null; saveLocal(); render(); toast('Posizione preferita: ' + PG[g].toLowerCase()); };
   $('#ruoloSel').onchange = e => { S.player.ruolo = e.target.value; S.player.trial = null; saveLocal(); render(); toast('Ruolo cambiato'); };
   $('#bRit').onclick = async () => {
@@ -520,6 +521,21 @@ BIND.gioc = () => {
   };
 };
 
+// V.0.25.3: che cosa migliora ogni extra
+function persWhat(k, short) {
+  const P = PERS[k]; if (!P) return '';
+  const an = Object.fromEntries(ATTRS.map(a => [a[0], a[1].toLowerCase()]));
+  const w = Object.entries(P.w || {}).sort((a, b) => b[1] - a[1]);
+  const t = (short ? w.slice(0, 2) : w).map(([a, v]) => short ? an[a] : `${an[a]} ${'●'.repeat(Math.max(1, Math.round(v)))}`);
+  if (P.rec) t.push(short ? 'recupero' : 'recupero della condizione' + (P.inj && P.inj < 1 ? ', meno infortuni' : ''));
+  if (!short && P.inj > 1) t.push('più rischio di infortuni');
+  if (!short && P.cost) t.push(P.cost + ' € a seduta');
+  return t.join(', ') || (short ? 'riposo' : 'solo riposo');
+}
+function persLegendHTML(pl) {
+  return `<div class="card"><h3>Cosa migliora ogni extra</h3><table class="stack">${pl.filter(k => k !== 'riposo').map(k => `<tr><td><b>${esc(PERS[k].s)}</b><br><span class="mute" style="font-size:.78rem">${esc(PERS[k].n)}</span></td><td style="font-size:.85rem">${esc(persWhat(k))}</td></tr>`).join('')}</table>
+    <p class="mute" style="font-size:.78rem">I pallini dicono quanto pesa l'extra su quella caratteristica. Gli extra si sbloccano con l'età.</p></div>`;
+}
 VIEWS.allen = () => {
   const p = S.player, c = myClub(), fid = p.fid, age = ageNow();
   const minW = Math.min(S.week + 1, 52);
@@ -527,7 +543,7 @@ VIEWS.allen = () => {
   const wk = SEL.wk, tw = trainingWeek(wk), ws = weekDate(S.season, wk), past = wk <= S.week;
   const pl = persList();
   const persOpts = (cur, prefix, light) => (light ? ['riposo', 'video', 'piscina', 'yoga', 'fisio', 'analisi', 'compiti'].filter(k => pl.includes(k)) : pl)
-    .map(k => `<option value="${k}" ${cur === k ? 'selected' : ''}>${prefix}${esc(PERS[k].n)}${PERS[k].cost ? ' (' + PERS[k].cost + ' €)' : ''}</option>`).join('');
+    .map(k => `<option value="${k}" ${cur === k ? 'selected' : ''} title="${esc(persWhat(k))}">${prefix}${esc(PERS[k].n)}${PERS[k].cost ? ' (' + PERS[k].cost + ' €)' : ''} — ${esc(persWhat(k, true))}</option>`).join('');
   const cellCls = (s) => s.kind === 'match' ? (s.v === 'nomatch' ? 's-skip' : 's-match') : s.kind === 'team' ? (s.v === 'team' ? 's-' + s.sess : s.v === 'skip' ? 's-skip' : 's-solo') : (s.v === 'riposo' || s.v === 'compiti' ? 'p-rest' : 's-solo');
   const slotSel = (s, i, k) => {
     let o;
@@ -579,6 +595,7 @@ VIEWS.allen = () => {
      <span>Lavoro scorsa stagione</span><span>${p.workLast == null ? '—' : p.workLast.toFixed(2) + (p.workLast >= 1.15 ? ' · stakanovista' : p.workLast < 0.9 ? ' · pigro' : ' · regolare')}</span>
      <span>Strutture</span><span>${starStr(c ? TIERS[c.tier].fac * 5 : 0.5)}</span></div></div>
    </div>
+   ${persLegendHTML(pl)}
    <div class="card">${calendarHTML(myWeekPlan, playerCalDecor)}</div></div>`;
 };
 function spBar(v) {
@@ -811,14 +828,14 @@ BIND.mondo = () => {
 VIEWS.carriera = () => {
   const h = S.hist, tot = h.reduce((a, x) => ({ pres: a.pres + x.pres, gol: a.gol + x.gol, ass: a.ass + x.ass }), { pres: 0, gol: 0, ass: 0 });
   const idols = Object.entries(S.clubStats).filter(([, v]) => v.pres > 0).sort((a, b) => b[1].pres - a[1].pres).slice(0, 5);
-  if (S.coach || S.exec) return `<div class="grid">${lifeCareerCard()}</div>`;
+  if (S.coach || S.exec) return `<div class="grid">${lifeCareerCard()}${typeof exMatesHTML === 'function' ? exMatesHTML() : ''}</div>`;
   return `<div class="grid"><div class="card" style="grid-column:1/-1"><h3>Storico stagioni</h3>
     ${h.length ? `<table><tr><th>Stagione</th><th>Età</th><th>Società</th><th class="hide-m">Squadra</th><th class="n">Pres</th><th class="n">Gol</th><th class="n hide-m">Ass</th><th class="n">Voto</th><th class="hide-m">Note</th></tr>
     ${h.map(x => `<tr><td>${x.stagione}</td><td>${x.eta}</td><td>${esc(x.club)}</td><td class="hide-m">${esc(x.squadra)}</td><td class="n">${x.pres}</td><td class="n">${x.gol}</td><td class="n hide-m">${x.ass}</td><td class="n">${x.voto ? x.voto.toFixed(2) : '—'}</td><td class="hide-m mute">${esc(x.note)}</td></tr>`).join('')}
     <tr><td colspan="4"><b>Totale</b></td><td class="n"><b>${tot.pres}</b></td><td class="n"><b>${tot.gol}</b></td><td class="n hide-m"><b>${tot.ass}</b></td><td colspan="2"></td></tr></table>` : '<p class="mute">La prima stagione si chiude a giugno.</p>'}</div>
    <div class="card"><h3>Trofei</h3>${S.player.trofei.length ? S.player.trofei.map(t => `<div>🏆 ${esc(t)}</div>`).join('') : '<p class="mute">Ancora nessuno</p>'}</div>
    <div class="card"><h3>Le tue maglie</h3>${idols.length ? `<table>${idols.map(([id, v]) => `<tr><td>${crest(S.clubs[id])}</td><td>${esc(S.clubs[id].name)}</td><td class="n">${v.pres} pres</td><td class="n">${v.gol} gol</td></tr>`).join('')}</table>` : '<p class="mute">—</p>'}
-    <p class="mute" style="font-size:.8rem">Dove diventi un idolo, un giorno potrebbero chiamarti come allenatore, dirigente… o presidente.</p></div>${typeof nazHTML === 'function' ? nazHTML() : ''}</div>`;
+    <p class="mute" style="font-size:.8rem">Dove diventi un idolo, un giorno potrebbero chiamarti come allenatore, dirigente… o presidente.</p></div>${typeof nazHTML === 'function' ? nazHTML() : ''}${typeof exMatesHTML === 'function' ? exMatesHTML() : ''}</div>`;
 };
 
 VIEWS.salva = () => `<div class="grid"><div class="card"><h3>Salvataggio</h3>

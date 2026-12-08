@@ -572,6 +572,7 @@ function coachWeekly() {
     if (j.role !== 'capo') staffWeek();
     if (typeof rqCoachWeek === 'function') rqCoachWeek();     // risposte alle richieste alla società
   }
+  if (typeof agWeek === 'function') agWeek();   // V.0.25.3: il mandato al procuratore
   const age = ageNow();
   if (age > 62 && R() < 0.003) CATTR.forEach(([k]) => co.attrs[k] = clamp(co.attrs[k] - 0.1, 1, 20));
   courseTick();

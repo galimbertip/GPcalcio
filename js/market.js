@@ -573,11 +573,11 @@ function agentCands() {
   const m = MK();
   if (!m.agC || m.agC.s !== S.season) {
     const rp = S.player.rep;
-    m.agC = { s: S.season, l: [0, 1, 2].map(i => { const q = Math.round(clamp(5 + rp / 8 + i * 3 + gauss() * 2, 3, 19)); return { n: pick(NOMI) + ' ' + pick(COGNOMI), q, c: clamp(Math.round(3 + q / 3 + rnd(-1, 1)), 3, 10) }; }) };
+    m.agC = { s: S.season, l: [0, 1, 2, 3].map(i => agMake(rp, i * 0.8, 'player')) };   // V.0.25.3: con agenzia, specialità, assistiti e recensioni
   }
   return m.agC.l;
 }
-function hireAgent(i) { const a = agentCands()[i]; if (!a) return ''; S.player.agent = Object.assign({}, a); return `${a.n} è il tuo procuratore`; }
+function hireAgent(i) { const a = agentCands()[i]; if (!a) return ''; S.player.agent = Object.assign({}, a); delete S.player.mand; return `${a.n} è il tuo procuratore`; }
 function fireAgent() { const a = agentOf(); S.player.agent = null; return a ? `Hai chiuso con ${a.n}` : ''; }
 function agentQ() { const a = agentOf(); return a ? a.q : 0; }
 // quanto conta il giocatore nella sua squadra (per la società, se arriva un'offerta)

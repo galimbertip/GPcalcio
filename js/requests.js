@@ -178,3 +178,233 @@ function rqPlayerWeek() {
     return false;
   });
 }
+
+/* ---------- V.0.25.3: procuratori veri e mandato al procuratore (calciatore, allenatore, dirigente) ----------
+   Ogni procuratore ha nome, età, agenzia, bravura, commissione, specialità, stile, assistiti e recensioni.
+   Il mandato: cambiare squadra, aumento, rinnovo, prestito (calciatore); in modo discreto o evidente, con paletti
+   (categoria minima, zona, stipendio minimo). Il procuratore lavora ogni settimana e manda i suoi resoconti. */
+const AG_SP = { estero: 'mercato estero', dil: 'dilettanti e Serie D', giov: 'giovani di talento', top: 'grandi club', rinn: 'rinnovi e contratti', panc: 'allenatori e dirigenti' };
+const AG_ST = { dipl: 'diplomatico', aggr: 'aggressivo', ris: 'riservato' };
+const AG_AGENZ = ['Sport Management', 'Football Consulting', 'Pro Players Agency', 'Calcio & Talenti', 'Global Soccer', 'Tricolore Sport', 'Gol Agency', 'Linea di Porta', 'Fuorigioco Management', 'Area Tecnica', 'Primo Palo', 'Panchina Lunga'];
+const AG_MK = { trasf: 'Cambiare squadra', stip: 'Aumento di stipendio', rinn: 'Rinnovo del contratto', prest: 'Andare in prestito per giocare' };
+const AG_MODE = { disc: 'Discreto: sonda il mercato senza clamore', evid: 'Evidente: fa uscire la notizia e mette pressione' };
+const AG_ZONE = { any: 'tutta Italia', nord: 'Nord Italia', centro: 'Centro Italia', sud: 'Sud e isole', estero: 'Italia ed estero' };
+function agHost() { return !S.mode || S.mode === 'player' ? S.player : S.mode === 'coach' ? S.coach : S.exec; }
+function agWho() { return !S.mode || S.mode === 'player' ? 'player' : S.mode === 'coach' ? 'coach' : 'exec'; }
+function agRep() { const h = agHost(); return (h && h.rep) || 0; }
+function agReview(q, st, sp, by) {
+  const good = q >= 12, mid = q >= 8;
+  const g = [`Mi ha trovato squadra in due settimane, sempre presente.`, `Ha tirato fuori un contratto migliore di quanto speravo.`, `Conosce tutti i direttori sportivi${sp === 'dil' ? ' dei dilettanti' : ''}: telefono sempre acceso.`, `Mi ha consigliato bene anche quando dicevo di no.`, sp === 'estero' ? 'Mi ha portato all\'estero e seguito anche lì.' : 'Serio e onesto, lo consiglio.'];
+  const m = [`Bravo, ma ha troppi assistiti: a volte sparisce.`, `Onesto, ma le offerte sono arrivate tardi.`, st === 'aggr' ? 'Ottimi risultati, ma con la società ha litigato.' : 'Tranquillo, forse troppo.', `Giusto per chi comincia.`];
+  const b = [`Promesse tante, offerte poche.`, `Ha messo in giro voci che mi hanno rovinato il rapporto con il mister.`, `Si è preso la commissione e poi non l'ho più sentito.`, `Mi ha proposto squadre che non volevo.`];
+  const pool = good ? (R() < 0.8 ? g : m) : mid ? (R() < 0.5 ? g : R() < 0.7 ? m : b) : (R() < 0.6 ? b : m);
+  const s = clamp(Math.round((good ? 4.2 : mid ? 3.2 : 2.2) + gauss() * 0.6), 1, 5);
+  return { s, t: pick(pool), by };
+}
+function agMake(rep, i, who) {
+  const q = Math.round(clamp(5 + rep / 8 + i * 3 + gauss() * 2, 3, 19)), st = pick(Object.keys(AG_ST));
+  const sp = who !== 'player' ? (R() < 0.6 ? 'panc' : pick(['top', 'dil', 'rinn'])) : pick(['estero', 'dil', 'giov', 'top', 'rinn', q >= 12 ? 'top' : 'dil']);
+  const cl = [];
+  if (who === 'player' && typeof DB !== 'undefined' && DB && DB.pl) { const ks = Object.keys(DB.pl); for (let k = 0; k < 30 && cl.length < 3; k++) { const x = DB.pl[pick(ks)]; if (x && x.cl >= 0 && club(x.cl) && x.ovr >= 30 + q * 2 - 10) cl.push(`${x.nome} ${x.cognome} (${club(x.cl).name})`); } }
+  const n = pick(NOMI) + ' ' + pick(COGNOMI);
+  const rv = []; for (let k = 0; k < 12 && rv.length < 3; k++) { const r = agReview(q, st, sp, pick(NOMI) + ' ' + pick(COGNOMI)[0] + '.'); if (!rv.some(z => z.t === r.t)) rv.push(r); }
+  return { n, q, c: clamp(Math.round(3 + q / 3 + rnd(-1, 1)), 3, 10), eta: rint(31, 66), ag: pick(AG_AGENZ), sp, st, cl, nAss: Math.round(4 + q * rnd(1, 3)), rv };
+}
+function agCands() {
+  const h = agHost(), who = agWho();
+  if (who === 'player') return agentCands();
+  if (!h.agC || h.agC.s !== S.season) h.agC = { s: S.season, l: [0, 1, 2, 3].map(i => agMake(agRep(), i * 0.8, who)) };
+  return h.agC.l;
+}
+function agOf() { if (agWho() === 'player') return agentOf(); const h = agHost(); return h && h.agent || null; }
+function agHire(i) { if (agWho() === 'player') return hireAgent(i); const a = agCands()[i]; if (!a) return ''; agHost().agent = Object.assign({}, a); return `${a.n} è il tuo procuratore`; }
+function agFire() { const h = agHost(), a = agOf(); if (agWho() === 'player') { delete S.player.mand; return fireAgent(); } h.agent = null; delete h.mand; return a ? `Hai chiuso con ${a.n}` : ''; }
+function agFill(a) {   // procuratori di prima della V.0.25.3: completa la scheda
+  if (!a || a.rv) return a;
+  Object.assign(a, { eta: rint(35, 60), ag: pick(AG_AGENZ), sp: pick(['dil', 'top', 'rinn', 'giov']), st: pick(Object.keys(AG_ST)), cl: [], nAss: Math.round(4 + a.q * 2), rv: [] }); for (let k = 0; k < 12 && a.rv.length < 3; k++) { const r = agReview(a.q, a.st, a.sp, pick(NOMI) + ' ' + pick(COGNOMI)[0] + '.'); if (!a.rv.some(z => z.t === r.t)) a.rv.push(r); }
+  return a;
+}
+function agStars(a) { return clamp(a.q / 4, 0.5, 5); }
+function agVoto(a) { agFill(a); return a.rv.reduce((s, r) => s + r.s, 0) / a.rv.length; }
+function agCardHTML(a, i, hired) {
+  agFill(a);
+  return `<div class="card" style="margin:8px 0;padding:10px"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px"><div><b>${esc(a.n)}</b> <span class="mute">${a.eta} anni · ${esc(a.ag)}</span><br>
+    <span style="font-size:.85rem">Bravura ${starStr(agStars(a))} · commissione ${a.c}% · specialità: ${esc(AG_SP[a.sp] || '—')} · stile ${esc(AG_ST[a.st] || '—')} · ${a.nAss} assistiti</span></div>
+    ${hired ? '' : `<button class="pri" data-ag="${i}">Scegli</button>`}</div>
+    ${a.cl && a.cl.length ? `<div class="mute" style="font-size:.8rem;margin-top:4px">Tra i suoi assistiti: ${a.cl.map(esc).join(', ')}</div>` : ''}
+    <div style="font-size:.8rem;margin-top:6px">Recensioni (${agVoto(a).toFixed(1)}/5): ${a.rv.map(r => `<div style="margin-top:3px">${'★'.repeat(r.s)}${'☆'.repeat(5 - r.s)} «${esc(r.t)}» <span class="mute">— ${esc(r.by)}</span></div>`).join('')}</div></div>`;
+}
+// che mandati si possono dare adesso
+function agKinds() {
+  const who = agWho(), h = agHost();
+  if (who === 'player') { const p = S.player; if (p.status === 'free') return ['trasf']; if (p.status !== 'senior' || !p.contract) return []; return p.loan ? ['trasf'] : ['trasf', 'stip', 'rinn', 'prest']; }
+  if (who === 'coach') return h.job ? ['trasf', 'stip', 'rinn'] : ['trasf'];
+  if (!h || (h.job && h.job.role === 'pres')) return [];
+  return h.job ? ['trasf', 'stip', 'rinn'] : ['trasf'];
+}
+function agStart(d) {
+  const a = agOf(), h = agHost(); if (!a) return 'Prima scegli un procuratore';
+  if (!agKinds().includes(d.k)) return 'Questo mandato ora non si può dare';
+  h.mand = { k: d.k, m: d.m === 'evid' ? 'evid' : 'disc', z: d.z || 'any', cat: d.cat != null ? +d.cat : 9, sal: +d.sal || 0, w: 0, s: S.season, ws: S.week, hits: [], c0: agClubNow(), log: [] };
+  return d.m === 'evid' ? `Mandato a ${a.n}: lo saprà presto anche la tua società` : `Mandato a ${a.n}: lavorerà in silenzio`;
+}
+function agStop(txt) { const h = agHost(); if (!h || !h.mand) return ''; const k = h.mand.k; delete h.mand; if (agWho() === 'player' && S.player.req === 'pres' && k === 'prest') S.player.req = null; if (txt) addMsg('Procuratore — ' + (agOf() || { n: '' }).n, 'Mandato concluso', txt); return 'Mandato ritirato'; }
+function agClubNow() { const w = agWho(), h = agHost(); return w === 'player' ? S.player.clubId : h.job ? h.job.clubId : null; }
+function agZoneOk(c, z) {
+  if (!c) return false;
+  if (z === 'estero') return true;
+  if (c.nat) return false;
+  const g = c.geo; return z === 'any' || (z === 'nord' && g <= 33) || (z === 'centro' && g > 33 && g <= 62) || (z === 'sud' && g > 62);
+}
+// i pesi della bravura, della specialità e dello stile
+function agPow(a, kind) {
+  let f = 0.5 + a.q / 25;
+  if (kind === 'trasf' && a.sp === 'estero') f *= 1.1; if ((kind === 'stip' || kind === 'rinn') && a.sp === 'rinn') f *= 1.25;
+  if (a.sp === 'panc' && agWho() !== 'player') f *= 1.25; if (a.sp === 'top' && kind === 'trasf') f *= 1.1;
+  return f;
+}
+// ogni settimana: il procuratore lavora
+function agWeek() {
+  const h = agHost(), a = agOf(); if (!h) return;
+  if (a && agWho() !== 'player' && h.job && h.job.salary) S.player.money -= h.job.salary / 52 * a.c / 100;   // la commissione
+  const M = h.mand; if (!M) return;
+  if (!a) { delete h.mand; return; }
+  agFill(a); M.w++;
+  const from = 'Procuratore — ' + a.n, who = agWho();
+  if (M.c0 != null && agClubNow() !== M.c0 && M.k === 'trasf') return agStop(`Abbiamo chiuso: sei ${who === 'player' ? 'in una nuova squadra' : 'nel nuovo incarico'}. Il mandato è concluso.`);
+  if (M.w > 26) return agStop('Sei mesi di lavoro: il mandato è scaduto. Se vuoi, me ne ridai un altro.');
+  if (!agKinds().includes(M.k)) return agStop('Le cose sono cambiate: il mandato non ha più senso, lo chiudiamo.');
+  const evid = M.m === 'evid';
+  // l'effetto del rumore
+  if (evid && M.w === 1) agNoise(true);
+  if (!evid && !M.leak && R() < (a.st === 'aggr' ? 0.05 : a.st === 'ris' ? 0.01 : 0.025)) { M.leak = 1; agNoise(false); }
+  if (evid) agPress(0.6);
+  if (M.k === 'trasf') return who === 'player' ? agTrasfPlayer(a, M, from) : agTrasfJob(a, M, from);
+  if (M.k === 'prest') { const p = S.player; if (p.loan) return agStop('Il prestito è fatto: buon lavoro.'); if (!p.req) p.req = 'pres'; if (M.w % 4 === 0) addMsg(from, 'Prestito: ci sto lavorando', `Ho sentito qualche società per un prestito: appena una si fa avanti con la tua società te lo dico.${evid ? ' Lo sanno tutti che vuoi giocare di più.' : ''}`); return; }
+  if (M.w < (evid ? 2 : 3)) return;
+  return agMoney(a, M, from);
+}
+function agNoise(open) {
+  const who = agWho(), h = agHost(), M = h.mand, a = agOf();
+  const what = { trasf: who === 'player' ? 'vuoi cambiare squadra' : 'ti guardi intorno', stip: 'vuoi un aumento', rinn: 'chiedi il rinnovo', prest: 'vuoi andare in prestito' }[M.k];
+  if (who === 'player') {
+    const c = myClub(); if (!c) return; const p = S.player;
+    p.fid = clamp(p.fid - (open ? 5 : 3), 0, 100); if (typeof spAdd === 'function') spAdd(-2);
+    addMsg('Direttore sportivo — ' + c.name, open ? 'Il tuo procuratore sui giornali' : 'Ci è arrivata una voce', open ? `Abbiamo letto che ${what}: il tuo procuratore, ${a.n}, ne parla con tutti. Il mister non l'ha presa bene.` : `Ci hanno detto che il tuo procuratore sta parlando di te in giro: sappiamo che ${what}. Potevi dircelo.`);
+    if (M.k === 'trasf' && open && !p.req) p.req = 'cess';
+  } else {
+    const j = h.job; if (!j) return; const c = club(j.clubId);
+    if (h.board) h.board.conf = clamp(h.board.conf - (open ? 6 : 4), 0, 100);
+    addMsg('Presidente — ' + c.name, open ? 'Le voci sui giornali' : 'Ci è arrivata una voce', open ? `Leggo che ${what}. Non mi piace saperlo dai giornali.` : `Mi dicono che il tuo procuratore si muove: so che ${what}.`);
+  }
+}
+function agPress(x) {
+  const who = agWho(), h = agHost();
+  if (who === 'player') { const p = S.player; p.fid = clamp(p.fid - x, 0, 100); if (typeof spAdd === 'function') spAdd(-x / 3); }
+  else if (h.board) h.board.conf = clamp(h.board.conf - x / 2, 0, 100);
+}
+// calciatore: il procuratore propone e sonda le società
+function agTrasfPlayer(a, M, from) {
+  const p = S.player, c = myClub(), o = ovr(), evid = M.m === 'evid';
+  const cur = c ? c.tier : 8, pool = S.clubs.filter(x => x.id !== p.clubId && (!p.loan || x.id !== p.loan.o) && !(x.parent != null) && x.tier <= Math.max(M.cat, 0) + 0 && agZoneOk(x, M.z)
+    && x.str <= o + 5 && x.str >= o - 7 && (!x.nat || ageNow() >= 18) && !M.hits.some(z => z.id === x.id && z.w > M.w - 8));
+  const nC = (evid ? 2 : 1) + (a.q >= 12 ? 1 : 0), sc = p.scouts || (p.scouts = {}), got = [];
+  for (let i = 0; i < nC && pool.length; i++) {
+    const x = pool.splice(rint(0, pool.length - 1), 1)[0];
+    const ok = R() < clamp(sig((o - x.str + 3) / 3) * agPow(a, 'trasf') * (evid ? 1.15 : 1) * (M.z === 'estero' && x.nat ? 1.1 : 1), 0.05, 0.92);
+    const e = sc[x.id] || (sc[x.id] = { i: 0, n: 0 }); e.ag = 1;
+    if (ok) e.i = clamp(e.i + rint(22, 40) * (evid ? 1.2 : 1), 0, 100);
+    M.hits.push({ id: x.id, w: M.w, ok: ok ? 1 : 0 }); got.push({ x, ok });
+  }
+  if (M.hits.length > 40) M.hits = M.hits.slice(-40);
+  if (got.length && (evid || M.w % 2 === 0)) addMsg(from, 'Resoconto: ho sentito ' + got.map(g => g.x.name).join(', '),
+    got.map(g => `${g.x.name} (${lgName(g.x)}): ${g.ok ? pick(['interessati, ti fanno seguire', 'ti conoscono e ti piacciono', 'mi hanno chiesto i tuoi numeri', 'vogliono vederti dal vivo']) : pick(['per ora no, sono coperti nel tuo ruolo', 'non è il profilo che cercano', 'non hanno budget', 'aspettano la fine della stagione'])}.`).join('\n') +
+    (c && pTied() ? `\n\nSei sotto contratto: ${mkSess(cur).open ? 'il mercato è aperto, chi ti vuole deve accordarsi con ' + c.name + '.' : 'le offerte possono arrivare solo quando si apre il mercato.'}` : ''));
+  // un'offerta da chi è più interessato (al massimo una ogni 3 settimane)
+  if (M.lastOff && M.w - M.lastOff < 3) return;
+  const best = Object.entries(sc).map(([id, e]) => ({ x: club(+id), e })).filter(o2 => o2.x && o2.e.ag && o2.e.i >= 60 && o2.x.id !== p.clubId && o2.x.tier <= M.cat && agZoneOk(o2.x, M.z)).sort((u, v) => v.e.i - u.e.i)[0];
+  if (!best || !(mkSess(best.x.tier).open || p.status === 'free')) return;
+  const x = best.x, years = ageNow() < 24 ? rint(2, 4) : rint(1, 3);
+  let sal = Math.round(salaryFor(Math.min(x.tier, 8), o) * (typeof fxSal === 'function' ? fxSal(x) : 1) * rnd(0.95, 1.15) * (1 + a.q / 120) / 100) * 100;
+  if (M.sal && sal < M.sal) { if (R() < a.q / 25 && sal >= M.sal * 0.85) sal = M.sal; else { best.e.i -= 15; addMsg(from, 'Offerta sotto la tua richiesta', `${x.name} offriva ${eur(sal)} a stagione: sotto i ${eur(M.sal)} che mi hai chiesto. Ho detto di no, continuo a cercare.`); M.lastOff = M.w; return; } }
+  best.e.i = 40; M.lastOff = M.w;
+  if (!(typeof pOfferRoute === 'function' && pOfferRoute(x, years, sal)))
+    addMsg('Direttore sportivo — ' + x.name, 'Offerta di contratto: ' + x.name, `Il tuo procuratore ci ha convinti: ${x.name} (${lgName(x)}) ti offre ${years} ${years > 1 ? 'anni' : 'anno'} a ${eur(sal)} a stagione.`, { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'senior', years, salary: sal }, exp: S.week + 3 });
+  else addMsg(from, 'C\'è un\'offerta: ' + x.name, `${x.name} ha deciso: tratta con la tua società per portarti da loro. Ti aggiorno.`);
+}
+// allenatore e dirigente: nuove panchine e nuove scrivanie
+function agTrasfJob(a, M, from) {
+  const h = agHost(), who = agWho(), evid = M.m === 'evid', rep = h.rep || 0;
+  if (M.lastOff && M.w - M.lastOff < 6) return;
+  const p = S.player, pool = itc().filter(c => c.id !== agClubNow() && c.parent == null && c.tier <= M.cat && agZoneOk(c, M.z) &&
+    (who === 'coach' ? qualified(c.id, 'S', 'capo') && Math.abs(prestige(c.id, 'S', 'capo') - rep) < 14 : execReq(c.id, h.job ? h.job.role : 'ds').ok && Math.abs(execPrestige(c.id, h.job ? h.job.role : 'ds') - rep) < 14));
+  if (!pool.length) { if (M.w % 4 === 0) addMsg(from, 'Per ora niente', 'Con i paletti che mi hai dato non trovo posti adatti: prova ad allargare la zona o la categoria.'); return; }
+  const ch = (0.07 + a.q / 160) * agPow(a, 'trasf') * (evid ? 1.6 : 1) * (S.week > END_WEEK || S.week < 6 ? 1.6 : 0.7);
+  if (R() > ch) { if (M.w % 3 === 0) addMsg(from, 'Resoconto della settimana', `Ho parlato con ${pick(pool).name} e ${pick(pool).name}: ti conoscono, ma per ora hanno ${pick(['già il loro uomo', 'altri profili in testa', 'deciso di aspettare'])}. Continuo.`); return; }
+  const x = pick(pool); M.lastOff = M.w;
+  if (who === 'coach') jobOffer(x.id, 'S', 'capo', `Ci ha chiamato il tuo procuratore, ${a.n}: ci ha convinti. Vorremmo te sulla nostra panchina.`);
+  else execOffer(x.id, h.job ? h.job.role : 'ds', `Il tuo procuratore, ${a.n}, ci ha parlato di te: il posto è tuo, se lo vuoi.`);
+}
+// aumento e rinnovo (tutte le modalità)
+function agMoney(a, M, from) {
+  const who = agWho(), h = agHost(), evid = M.m === 'evid', pow = agPow(a, M.k);
+  if (who === 'player') {
+    const p = S.player, c = myClub(); if (!c || !p.contract) return agStop('');
+    const vm = typeof rqAvgVoto === 'function' ? rqAvgVoto() : 6.1, rk = dbOn() ? pRank() : 'rot', worth = Math.round(salaryFor(c.tier, ovr()) / 100) * 100;
+    const ch = clamp((M.k === 'stip' ? (p.contract.salary < worth * 0.95 ? 0.5 : 0.18) : 0.45) * pow * (evid ? 1.3 : 1) * (vm >= 6.4 ? 1.3 : vm < 6 ? 0.6 : 1) * (rk === 'tit' ? 1.3 : rk === 'esu' ? 0.4 : 1) * (p.fid >= 50 ? 1.1 : 0.8), 0.04, 0.9);
+    const ds = 'Direttore sportivo — ' + c.name;
+    if (R() < ch) {
+      const sal = M.k === 'stip' ? Math.round(Math.max(p.contract.salary * (1.08 + a.q / 200), worth * rnd(0.95, 1.08)) / 100) * 100 : Math.round(p.contract.salary * rnd(1.04, 1.1) / 100) * 100, y = M.k === 'stip' ? 1 : rint(2, 3);
+      addMsg(ds, M.k === 'stip' ? 'Adeguamento: accordo con il tuo procuratore' : 'Rinnovo: accordo con il tuo procuratore', `Abbiamo parlato con ${a.n}. Ti proponiamo ${eur(sal)} a stagione e ${y} ${y > 1 ? 'stagioni' : 'stagione'} in più di contratto.`, { type: 'offer', state: 'open', offer: { clubId: c.id, kind: 'renew', years: y, salary: sal }, exp: S.week + 3 });
+      return agStop(`Ho chiuso con ${c.name}: trovi la proposta in Posta.`);
+    }
+    if (evid) { p.morale = clamp(p.morale - 4, 0, 100); p.fid = clamp(p.fid - 3, 0, 100); }
+    addMsg(ds, 'Al tuo procuratore abbiamo detto no', evid ? `Le pressioni sui giornali non servono: ${M.k === 'stip' ? 'lo stipendio resta questo' : 'del rinnovo si parla più avanti'}.` : `Abbiamo ascoltato ${a.n}: per ora ${M.k === 'stip' ? 'lo stipendio resta questo' : 'il contratto resta così'}.`);
+    return agStop(evid ? 'La società ha detto no. Se vuoi, posso cercarti una squadra che ti paghi quello che vali (mandato per cambiare squadra).' : 'Per ora è no. Riproviamo tra qualche mese, magari con qualche bella partita in più.');
+  }
+  const j = h.job; if (!j) return agStop('');
+  const c = club(j.clubId), conf = h.board ? h.board.conf : 55;
+  const ch = clamp(sig((conf - 55) / 10) * pow * (evid ? 1.25 : 1) * (M.k === 'stip' ? 0.8 : 1), 0.05, 0.9);
+  const from2 = 'Presidente — ' + c.name;
+  if (R() < ch) {
+    if (M.k === 'stip') { const old = j.salary; j.salary = Math.round(j.salary * rnd(1.08, 1.18 + a.q / 200) / 100) * 100; addMsg(from2, 'Aumento concesso', `Abbiamo trovato l'accordo con ${a.n}: lo stipendio passa da ${eur(old)} a ${eur(j.salary)} a stagione.`); }
+    else { const y = conf > 70 ? 2 : 1; j.years += y; j.salary = Math.round(j.salary * 1.06 / 100) * 100; if (j.fresh) {} addMsg(from2, 'Contratto prolungato', `Accordo con ${a.n}: ${y} ${y > 1 ? 'stagioni' : 'stagione'} in più, a ${eur(j.salary)} a stagione.`); }
+    return agStop('Fatto: l\'accordo è chiuso.');
+  }
+  if (evid && h.board) h.board.conf = clamp(h.board.conf - 3, 0, 100);
+  addMsg(from2, 'Niente da fare', `Al tuo procuratore ho detto no: ${M.k === 'stip' ? 'lo stipendio resta questo' : 'del contratto parliamo a fine stagione'}.`);
+  return agStop('Per ora è no. Riproviamo più avanti.');
+}
+// il riquadro del procuratore e del mandato (tutte le modalità)
+function agPanelHTML() {
+  const who = agWho(), h = agHost(); if (!h) return '';
+  if (who === 'exec' && h.job && h.job.role === 'pres') return '';
+  const a = agOf(), M = h.mand, ks = agKinds();
+  const catOpts = TIERS.map((t, i) => `<option value="${i}" ${i === Math.max(0, (club(agClubNow()) || { tier: 8 }).tier) ? 'selected' : ''}>almeno ${esc(t.name)}</option>`).join('') + '<option value="9">qualsiasi categoria</option>';
+  let html = `<div class="card"><h3>Il tuo procuratore</h3>`;
+  if (!a) {
+    html += `<p class="mute" style="font-size:.85rem;margin-top:0">Un procuratore ${who === 'player' ? 'ti porta offerte, tratta gli ingaggi' : 'ti propone alle società, tratta stipendio e contratto'} e puoi dargli un mandato preciso. Prende una percentuale del tuo stipendio. Leggi le recensioni: non sono tutti uguali.</p>` + agCands().map((g, i) => agCardHTML(g, i)).join('');
+    return html + '</div>';
+  }
+  html += agCardHTML(a, 0, true) + `<div class="row" style="margin-top:6px"><button class="no" id="bAgFire">Licenzia il procuratore</button></div>`;
+  if (M) html += `<h3 style="margin-top:12px">Mandato in corso</h3><div class="kv"><span>Obiettivo</span><span><b>${esc(AG_MK[M.k])}</b></span><span>Modo</span><span>${M.m === 'evid' ? 'evidente' : 'discreto'}${M.leak ? ' (la voce è uscita)' : ''}</span>
+     ${M.k === 'trasf' ? `<span>Paletti</span><span>${esc(AG_ZONE[M.z])} · ${M.cat >= 9 ? 'qualsiasi categoria' : 'almeno ' + esc(TIERS[M.cat].name)}${M.sal ? ' · almeno ' + eur(M.sal) + ' a stagione' : ''}</span>` : ''}
+     <span>Da</span><span>${M.w} ${M.w === 1 ? 'settimana' : 'settimane'} (dura al massimo 26)</span>
+     ${M.hits.length ? `<span>Società sentite</span><span>${[...new Set(M.hits.map(z => z.id))].slice(-10).map(id => { const z = M.hits.filter(q => q.id === id).pop(); return `${esc(club(id).name)} ${z.ok ? '<span class="ok-t">✔</span>' : '<span class="bad-t">✖</span>'}`; }).join(' · ')}</span>` : ''}</div>
+     <div class="row" style="margin-top:8px"><button class="no" id="bAgStop">Ritira il mandato</button></div>`;
+  else if (ks.length) html += `<h3 style="margin-top:12px">Dai un mandato</h3><div class="kv">
+     <span>Obiettivo</span><span><select id="agK" style="width:auto">${ks.map(k => `<option value="${k}">${esc(AG_MK[k])}</option>`).join('')}</select></span>
+     <span>Modo</span><span><select id="agM" style="width:auto">${Object.entries(AG_MODE).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></span>
+     <span>Zona (cambio squadra)</span><span><select id="agZ" style="width:auto">${Object.entries(AG_ZONE).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></span>
+     <span>Categoria (cambio squadra)</span><span><select id="agC" style="width:auto">${catOpts}</select></span>
+     ${who === 'player' ? `<span>Stipendio minimo (€ a stagione)</span><span><input id="agS" type="number" min="0" step="1000" value="0" style="width:140px"></span>` : ''}</div>
+     <p class="mute" style="font-size:.8rem">Discreto: meno contatti, nessun danno finché la voce non esce (un procuratore aggressivo si lascia scappare di più). Evidente: più società sentite e più pressione su ${who === 'player' ? 'la tua società, ma il mister e lo spogliatoio se la legano al dito' : 'chi deve decidere, ma la fiducia del presidente cala'}. Il procuratore ti manda i resoconti in Posta.</p>
+     <div class="row"><button class="pri" id="bAgGo">Dai il mandato</button></div>`;
+  return html + '</div>';
+}
+function agPanelBind() {
+  document.querySelectorAll('[data-ag]').forEach(b => b.onclick = () => { toast(agHire(+b.dataset.ag)); saveLocal(); render(); });
+  if ($('#bAgFire')) $('#bAgFire').onclick = () => { toast(agFire()); saveLocal(); render(); };
+  if ($('#bAgStop')) $('#bAgStop').onclick = () => { toast(agStop('')); saveLocal(); render(); };
+  if ($('#bAgGo')) $('#bAgGo').onclick = () => { toast(agStart({ k: $('#agK').value, m: $('#agM').value, z: $('#agZ').value, cat: +$('#agC').value, sal: $('#agS') ? +$('#agS').value : 0 })); saveLocal(); render(); };
+}
