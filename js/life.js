@@ -373,6 +373,7 @@ function coachSpogHTML() {
    cessione) lo spostano; le promesse vanno mantenute. L'umore di tutti pesa sul morale del gruppo. */
 const UM_T = { lode: 'Elogialo', crit: 'Critica le sue prestazioni', prom: 'Promettigli più spazio', imp: 'Chiedigli più impegno', via: 'Digli che può cercarsi un\'altra squadra' };
 function umExp(x, t) {   // quanto si aspetta di giocare: titolari 0,8, alternative 0,4, gli altri 0,15
+  if (x.ger && typeof GER !== 'undefined' && GER[x.ger]) return GER[x.ger][1];   // V.0.25.8: la gerarchia che hai dichiarato
   const same = t.roster.filter(y => y.ruolo === x.ruolo && !(y.rest > 0)).sort((a, b) => b.ovr - a.ovr), i = same.indexOf(x), n = (typeof XI_N !== 'undefined' && XI_N[x.ruolo]) || 3;
   return i < n ? 0.8 : i < n * 2 ? 0.4 : 0.15;
 }
@@ -425,13 +426,43 @@ function umHTML() {
   const co = S.coach, t = co.team; if (!co.job || co.job.role !== 'capo' || !t) return '';
   const now = S.season * 60 + S.week;
   const l = t.roster.slice().sort((a, b) => (a.um == null ? 62 : a.um) - (b.um == null ? 62 : b.um));
-  return `<div class="card" style="grid-column:1/-1"><h3>Colloqui: l'umore dei giocatori</h3>
-    <table class="stack"><tr><th>Giocatore</th><th>Umore</th><th class="n">Gioca</th><th class="n">Ultimi voti</th><th>Promessa</th><th>Colloquio</th></tr>
+  return `<div class="card" style="grid-column:1/-1"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Colloqui: l'umore dei giocatori</h3><button id="bStaffM" ${S.coach.smW === now ? 'disabled' : ''}>Riunione dello staff${S.coach.smW === now ? ' (fatta)' : ''}</button></div>
+    <table class="stack"><tr><th>Giocatore</th><th>Umore</th><th class="n">Gioca</th><th class="n">Ultimi voti</th><th>Ruolo nella squadra</th><th>Promessa</th><th>Colloquio</th></tr>
     ${l.map(x => { const v = x.um == null ? 62 : Math.round(x.um), cd = x.umCd && x.umCd > now;
       return `<tr><td><b>${esc(x.nome)} ${esc(x.cognome)}</b> <span class="mute">${esc(ROLES[x.ruolo] ? ROLES[x.ruolo].name.toLowerCase() : x.ruolo)}, ${x.eta} anni</span></td>
         <td style="white-space:nowrap">${umFace(v)} ${confBar(v)}</td><td class="n">${x.pl6 == null ? '—' : Math.round(x.pl6 * 100) + '%'}</td>
-        <td class="n">${x.vt && x.vt.length ? x.vt.map(z => z.toFixed(1)).join(' ') : '—'}</td><td>${x.prom ? `<span class="gold">più spazio (scade tra ${x.prom.w - now} sett.)</span>` : ''}</td>
+        <td class="n">${x.vt && x.vt.length ? x.vt.map(z => z.toFixed(1)).join(' ') : '—'}</td><td><select data-ger="${esc(String(x.id))}" style="width:auto">${Object.entries(GER).map(([k, g]) => `<option value="${k}" ${gerOf(x, t) === k ? 'selected' : ''}>${g[0]}</option>`).join('')}</select></td><td>${x.prom ? `<span class="gold">più spazio (scade tra ${x.prom.w - now} sett.)</span>` : ''}</td>
         <td>${cd ? `<span class="mute">tra ${x.umCd - now} sett.</span>` : `<select data-umk="${esc(String(x.id))}" style="width:auto"><option value="">Parla…</option>${Object.entries(UM_T).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select>`}</td></tr>`; }).join('')}</table>
-    <p class="mute" style="font-size:.8rem">«Gioca» è quanto ha giocato nelle ultime partite: un titolare si aspetta di giocare quasi sempre, una riserva meno. Chi gioca meno di quanto si aspetta perde umore; l'umore di tutti pesa sul morale della squadra. Le promesse vanno mantenute: se non lo fai lo sa tutto lo spogliatoio. Un allenatore bravo a motivare convince di più.</p></div>`;
+    <p class="mute" style="font-size:.8rem">«Gioca» è quanto ha giocato nelle ultime partite: un titolare si aspetta di giocare quasi sempre, una riserva meno. Chi gioca meno di quanto si aspetta perde umore; l'umore di tutti pesa sul morale della squadra. Le promesse vanno mantenute: se non lo fai lo sa tutto lo spogliatoio. Un allenatore bravo a motivare convince di più. «Ruolo nella squadra» è la gerarchia che dichiari: fissa quanto si aspetta di giocare (un indispensabile quasi sempre, un giovane da far crescere poco ma con pazienza, un esubero va sul mercato). Promuovere qualcuno lo rende felice, retrocederlo no. La riunione dello staff (una a settimana) ti dice chi è in forma, chi è stanco, chi è infortunato o scontento e quale giovane merita spazio.</p></div>`;
 }
-function umBind() { document.querySelectorAll('[data-umk]').forEach(s => s.onchange = () => { if (!s.value) return; toast(umTalk(s.dataset.umk, s.value)); saveLocal(); render(); }); }
+function umBind() { document.querySelectorAll('[data-ger]').forEach(s => s.onchange = () => { toast(gerSet(s.dataset.ger, s.value)); saveLocal(); render(); }); if ($('#bStaffM')) $('#bStaffM').onclick = () => { toast(staffMeeting()); saveLocal(); render(); }; document.querySelectorAll('[data-umk]').forEach(s => s.onchange = () => { if (!s.value) return; toast(umTalk(s.dataset.umk, s.value)); saveLocal(); render(); }); }
+
+/* ---------- V.0.25.8: gerarchie dichiarate e riunione di staff (allenatore) ---------- */
+const GER = { ind: ['Indispensabile', 0.92], tit: ['Titolare', 0.8], alt: ['Alternativa', 0.5], ris: ['Riserva', 0.25], gio: ['Giovane da far crescere', 0.3], esu: ['Esubero', 0.05] };
+function gerOf(x, t) { if (x.ger && GER[x.ger]) return x.ger; const e = umExp0(x, t); return e >= 0.8 ? 'tit' : e >= 0.4 ? 'alt' : 'ris'; }
+function umExp0(x, t) { const same = t.roster.filter(y => y.ruolo === x.ruolo && !(y.rest > 0)).sort((a, b) => b.ovr - a.ovr), i = same.indexOf(x), n = (typeof XI_N !== 'undefined' && XI_N[x.ruolo]) || 3; return i < n ? 0.8 : i < n * 2 ? 0.4 : 0.15; }
+function gerSet(id, k) {
+  const t = S.coach.team, x = t && t.roster.find(z => String(z.id) === String(id)); if (!x || !GER[k]) return '';
+  const old = GER[gerOf(x, t)][1], nw = GER[k][1]; x.ger = k; x.um = clamp((x.um == null ? 62 : x.um) + (nw - old) * 25 + (k === 'gio' && x.eta <= 21 ? 4 : 0) - (k === 'esu' ? 10 : 0), 0, 100);
+  if (k === 'esu' && typeof cmState === 'function') { const m = cmState(); if (m && m.marks) m.marks[x.id] = 'vendi'; }
+  return `${x.cognome}: ${GER[k][0].toLowerCase()}`;
+}
+function staffMeeting() {
+  const co = S.coach, t = co.team, j = co.job; if (!j || j.role !== 'capo' || !t) return '';
+  const now = S.season * 60 + S.week; if (co.smW === now) return 'La riunione di questa settimana l\'avete già fatta';
+  co.smW = now;
+  const avg = x => x.vt && x.vt.length ? x.vt.reduce((a, b) => a + b, 0) / x.vt.length : null;
+  const form = t.roster.filter(x => avg(x) != null).sort((a, b) => avg(b) - avg(a)), fat = typeof fatOf === 'function' ? t.roster.filter(x => x.inj === 0).sort((a, b) => fatOf(b) - fatOf(a)).filter(x => fatOf(x) >= 55) : [];
+  const sad = t.roster.filter(x => x.um != null && x.um < 40).sort((a, b) => a.um - b.um), inj = t.roster.filter(x => x.inj > 0);
+  const nm = x => x.nome + ' ' + x.cognome;
+  const L = [];
+  if (form.length) L.push('In forma: ' + form.slice(0, 3).map(x => `${nm(x)} (${avg(x).toFixed(1)})`).join(', ') + '. Da recuperare: ' + form.slice(-2).map(x => `${nm(x)} (${avg(x).toFixed(1)})`).join(', ') + '.');
+  L.push(fat.length ? 'Il preparatore: stanchi ' + fat.slice(0, 4).map(x => `${nm(x)} (${Math.round(fatOf(x))})`).join(', ') + ' — valuterei un turno di riposo.' : 'Il preparatore: nessuno è in riserva, si può spingere.');
+  if (inj.length) L.push('Il medico: fuori ' + inj.map(x => `${nm(x)} (${x.inj} sett.)`).join(', ') + '.');
+  L.push(sad.length ? 'Il vice: scontenti ' + sad.slice(0, 3).map(x => nm(x)).join(', ') + '. Un colloquio aiuterebbe.' : 'Il vice: nello spogliatoio l\'umore è buono.');
+  const young = t.roster.filter(x => x.eta <= 20 && x.pot && x.pot > x.ovr + 4).sort((a, b) => b.pot - a.pot)[0];
+  if (young) L.push(`Il collaboratore tecnico: ${nm(young)} (${young.eta} anni) sta crescendo bene, merita qualche minuto.`);
+  t.intesa = clamp(t.intesa + 1, 10, 100);
+  addMsg('Staff tecnico', 'Riunione dello staff', L.join('\n\n') + '\n\n(Staff allineato: intesa +1.)');
+  return 'Riunione fatta: il resoconto è in Posta';
+}

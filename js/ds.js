@@ -319,3 +319,47 @@ function plMsgBind() {
   document.querySelectorAll('.card [data-cma]').forEach(b => b.onclick = () => { toast(cmAsk(b.dataset.cma, 'acq')); saveLocal(); render(); });
   document.querySelectorAll('.card [data-cmp]').forEach(b => b.onclick = () => { toast(cmAsk(b.dataset.cmp, 'prest')); saveLocal(); render(); });
 }
+
+/* ---------- V.0.25.8: l'umore dei giocatori della rosa per DS e presidente, i colloqui e i rinnovi ----------
+   Umore = quanto gioca rispetto a quanto si aspetta (secondo il posto in rosa) più l'effetto dei colloqui, che si
+   attenua col tempo. Un giocatore scontento chiede di più per rinnovare, o non rinnova; uno felice fa uno sconto. */
+function dbUm(x) {
+  if (!x || x.cl == null || x.cl < 0) return null;
+  const ss = typeof psSeason === 'function' ? psSeason(x) : null, cp = typeof compOfClub === 'function' ? compOfClub(x.cl) : null, g = cp && cp.table && cp.table[x.cl] ? cp.table[x.cl].g || 0 : 0;
+  const rk = typeof plRank === 'function' ? plRank(x) : 'rot', exp = { tit: 0.8, rot: 0.45, esu: 0.15 }[rk] || 0.45;
+  let v = 62;
+  if (g >= 4) v += (Math.min(1, (ss ? ss[1] : 0) / g) - exp) * 60;
+  if (x.umB) { const wk = S.season * 60 + S.week - x.umB[1]; v += x.umB[0] * Math.pow(0.93, Math.max(0, wk)); }
+  if (x.umP && S.season * 60 + S.week > x.umP) { x.umB = [(x.umB ? x.umB[0] : 0) - 15, S.season * 60 + S.week]; delete x.umP; }   // la promessa del contratto non mantenuta
+  return clamp(Math.round(v), 0, 100);
+}
+function umAdd(x, d) { const now = S.season * 60 + S.week, cur = x.umB ? x.umB[0] * Math.pow(0.93, Math.max(0, now - x.umB[1])) : 0; x.umB = [Math.round((cur + d) * 10) / 10, now]; }
+const DSUM_T = { lode: 'Fagli i complimenti', spazio: 'Chiedi al mister più spazio per lui', contr: 'Prometti il rinnovo del contratto', pazienza: 'Chiedigli pazienza', via: 'Digli che è sul mercato' };
+function dsPlTalk(id, k) {
+  const x = DB.pl[id], mine = typeof mkMine === 'function' ? mkMine() : null; if (!x || x.cl !== mine || !DSUM_T[k]) return '';
+  const now = S.season * 60 + S.week; if (x.umC && x.umC > now) return `Con ${x.cognome} hai parlato da poco`;
+  x.umC = now + 4;
+  const e = S.exec, lea = e && e.attrs ? e.attrs.lea || 10 : 10, ok = R() < clamp(0.45 + lea / 40, 0.3, 0.95), u = dbUm(x);
+  let txt = '';
+  if (k === 'lode') { umAdd(x, 6); txt = '«Grazie direttore, fa piacere.» (umore +6)'; }
+  else if (k === 'spazio') { umAdd(x, 10); if (typeof dsRel === 'function') dsRel(-3); txt = 'Ne hai parlato con il mister: lui non l\'ha presa benissimo (rapporto con il mister -3), ma il giocatore si sente considerato (umore +10).'; }
+  else if (k === 'contr') { umAdd(x, 9); x.umP = now + 12; txt = `«Allora aspetto la proposta.» Hai 12 settimane per avviare il rinnovo (Rosa → Rinnova), altrimenti si sentirà preso in giro.`; }
+  else if (k === 'pazienza') { if (ok) { umAdd(x, 4); txt = '«Va bene, aspetto il mio momento.» (umore +4)'; } else { umAdd(x, -4); txt = '«Pazienza? È tutta la stagione che aspetto.» (umore -4)'; } }
+  else if (k === 'via') { umAdd(x, u != null && u < 35 ? 6 : -12); MK().sale[x.id] = 'v'; txt = u != null && u < 35 ? '«Meglio così, voglio giocare.» Ora è in vendita.' : '«Se non mi volete, me ne vado.» Ora è in vendita (umore in calo).'; }
+  addMsg('Spogliatoio', 'Colloquio con ' + x.nome + ' ' + x.cognome, txt);
+  return 'Colloquio fatto';
+}
+// il rinnovo promesso è partito: la promessa è mantenuta
+function dsUmRenewed(x) { if (x && x.umP) { delete x.umP; umAdd(x, 5); } }
+function dsUmHTML() {
+  const e = S.exec, j = e && e.job; if (!j || !['ds', 'dt'].includes(j.role)) return '';
+  const now = S.season * 60 + S.week, l = rosterOf(j.clubId).map(x => ({ x, u: dbUm(x) })).sort((a, b) => a.u - b.u);
+  const face = v => typeof umFace === 'function' ? umFace(v) : '';
+  return `<div class="card"><h3>Umore e colloqui</h3><table class="stack"><tr><th>Giocatore</th><th>Umore</th><th class="n">Presenze</th><th>Contratto</th><th>Colloquio</th></tr>
+    ${l.map(({ x, u }) => { const ss = typeof psSeason === 'function' ? psSeason(x) : null, cd = x.umC && x.umC > now;
+      return `<tr><td>${mkPlLink(x)} <span class="mute">${plEta(x)} anni</span></td><td style="white-space:nowrap">${face(u)} ${confBar(u)}</td><td class="n">${ss ? ss[1] : 0}</td>
+        <td>${x.ct <= 1 ? '<span class="bad-t">scade</span>' : x.ct + ' stag.'}${x.umP ? ' <span class="gold">rinnovo promesso</span>' : ''}</td>
+        <td>${cd ? `<span class="mute">tra ${x.umC - now} sett.</span>` : `<select data-dsum="${x.id}" style="width:auto"><option value="">Parla…</option>${Object.entries(DSUM_T).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select>`}</td></tr>`; }).join('')}</table>
+    <p class="mute" style="font-size:.8rem">L'umore dipende da quanto gioca rispetto al suo posto in rosa e dai colloqui. Chi è scontento chiede di più per rinnovare o non rinnova; chi è felice fa uno sconto. Le promesse vanno mantenute.</p></div>`;
+}
+function dsUmBind() { document.querySelectorAll('[data-dsum]').forEach(s => s.onchange = () => { if (!s.value) return; toast(dsPlTalk(+s.dataset.dsum, s.value)); saveLocal(); render(); }); }

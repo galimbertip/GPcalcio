@@ -266,6 +266,7 @@ function mkStart(pid, kind, t) {
     c: t.f === 'obc' ? (t.c || lnCondGen(x.ruolo, mine)) : null, dur: LN_LOANS.includes(t.f) && t.dur > 1 ? 2 : 1, rb: t.f && t.f !== 'def' && t.f !== 'pre' && t.rb ? t.rb : (t.f === 'def' ? t.rb || 0 : 0) };
   if (kind === 'ren' || n.f === 'sv' || n.f === 'pz') { n.st = 'pl'; n.want = mkWant(n); n.turn = 'me'; }
   m.neg.push(n);
+  if (kind === 'ren' && typeof dsUmRenewed === 'function') dsUmRenewed(x);
   if (n.st === 'pl') { mkPost(n, (kind === 'ren' ? 'Rinnovo di ' : 'Contatti con ') + mkNm(x), mkWantTxt(n), true); return ''; }
   mkPost(n, 'Offerta inviata per ' + mkNm(x), `Hai offerto a ${club(x.cl).name}: ${mkTermsTxt(n)}. La risposta arriva la settimana prossima.`, null);
   return '';
@@ -280,13 +281,15 @@ function mkWant(n) {
   if (LN_LOANS.includes(n.f)) f = Math.min(f, 1.05);
   let w = Math.max(salaryFor(b.tier, x.ovr) * f, x.cl >= 0 ? plWage(x) * (n.kind === 'ren' ? 1.05 : 1.08) : 0);
   if (n.kind === 'ren' && plRank(x) === 'esu') w = Math.min(w, plWage(x));
+  const um = n.kind === 'ren' && typeof dbUm === 'function' ? dbUm(x) : null;   // V.0.25.8: l'umore pesa sul rinnovo
+  if (um != null) w *= um < 45 ? 1.15 : um > 75 ? 0.95 : 1;
   const y = LN_LOANS.includes(n.f) ? (n.dur > 1 ? 2 : 1) : age < 23 ? 4 : age < 27 ? 3 : age < 31 ? 2 : 1;
-  const refuse = (n.kind === 'buy' && n.f !== 'sv' && down >= 2 && age < 29 && n.k > 1.0 && !LN_LOANS.includes(n.f)) || (n.f === 'sv' && !x.ext && down >= 3 && age < 31);   // uno svincolato forte non scende di tre categorie
+  const refuse = (um != null && um < 28 && plEta(x) < 33) || (n.kind === 'buy' && n.f !== 'sv' && down >= 2 && age < 29 && n.k > 1.0 && !LN_LOANS.includes(n.f)) || (n.f === 'sv' && !x.ext && down >= 3 && age < 31);   // uno svincolato forte non scende di tre categorie
   return { w: Math.round(w / 100) * 100, y, refuse, comm: b.tier <= 2 && n.kind !== 'ren' ? Math.round(w * 0.06 / 100) * 100 : 0 };
 }
 function mkWantTxt(n) {
   const x = DB.pl[n.pid], w = n.want;
-  if (w.refuse) return `${mkNm(x)} non vuole scendere di categoria: il procuratore fa sapere che non è interessato.`;
+  if (w.refuse) return n.kind === 'ren' ? `${mkNm(x)} è scontento: gioca poco e non vuole rinnovare. Il procuratore fa sapere che a fine contratto se ne andrà.` : `${mkNm(x)} non vuole scendere di categoria: il procuratore fa sapere che non è interessato.`;
   return `Il procuratore di ${mkNm(x)} chiede ${eur(w.w)} l'anno per ${w.y} ${w.y > 1 ? 'stagioni' : 'stagione'}` + (w.comm ? `, più una commissione di ${eur(w.comm)} per lui` : '') + '. Fai la tua proposta di contratto.' +
     (n.kind === 'ren' ? ' La durata vale dalla prossima stagione.' : '');
 }
