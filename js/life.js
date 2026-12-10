@@ -404,6 +404,10 @@ function umWeek() {
   });
   const avg = sum / t.roster.length;
   t.morale = clamp(t.morale + (avg - 60) * 0.02, 10, 100);   // l'umore di tutti pesa sul gruppo
+  // V.0.26.2: chi ti ha prestato un giocatore controlla che giochi
+  if (inSeason && S.week >= 8) t.roster.filter(x => x.loanIn && x.pl6 != null && x.pl6 < 0.35 && (!x.lwW || now - x.lwW >= 8)).forEach(x => { x.lwW = now;
+    const o = x.from != null && club(x.from) ? club(x.from) : null;
+    addMsg('Direttore sportivo' + (o ? ' — ' + o.name : ''), 'Fate giocare ' + x.cognome, `${x.nome} ${x.cognome} ve l'abbiamo dato in prestito per farlo giocare, e invece sta quasi sempre fuori. Se continua così, ci penseremo due volte prima di prestarvi altri giocatori.`); if (co.board) co.board.conf = clamp(co.board.conf - 1, 0, 100); });
 }
 function umTalk(id, k) {
   const co = S.coach, t = co.team, x = t && t.roster.find(z => String(z.id) === String(id)); if (!x || !UM_T[k]) return '';

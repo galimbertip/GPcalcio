@@ -317,6 +317,7 @@ function execWeekly() {
   if (typeof prmWeek === 'function') prmWeek();   // V.0.25.9: promesse all'acquisto
   if (typeof capWeek === 'function') capWeek();   // e il capitano
   if (typeof bondWeek === 'function') bondWeek();   // V.0.26.0: i legami
+  if (typeof lwExecWeek === 'function') lwExecWeek();   // V.0.26.2: controllo sui prestiti
 }
 function execEvents() {
   const e = E_(), w = S.week;

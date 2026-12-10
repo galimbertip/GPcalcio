@@ -507,7 +507,7 @@ function pMarketCard() {
   return `<div class="card"><h3>Mercato, società e procuratore</h3><div class="kv">
     ${c ? `<span>Sessione</span><span style="font-size:.85rem">${mkSessTxt(c.tier)}</span>` : ''}
     ${rk ? `<span>Nella tua squadra</span><span>${RANK_T[rk]}</span><span>Il tuo valore</span><span>${eur(pValue())}</span>` : ''}
-    ${p.loan ? `<span>Prestito</span><span>dal ${esc(club(p.loan.o).name)}: ${esc(lnDesc(p.loan))}${p.loan.c ? '' : ''}${p.loan.nc && p.loan.f !== 'pre' ? ` · se riscattato: ${p.loan.nc.years} anni a ${eur(p.loan.nc.salary)}` : ''}</span>` : ''}${p.rb && !p.loan ? `<span>Controriscatto</span><span>il ${esc(club(p.rb.o).name)} può riprenderti per ${eur(p.rb.v)} a fine stagione</span>` : ''}
+    ${p.loan ? `<span>Presenze</span><span>${(() => { const sh = typeof lwPlayerShare === 'function' ? lwPlayerShare() : null; return sh == null ? 'troppo presto per dirlo' : Math.round(sh * 100) + '% delle partite'; })()} <button id="bLwCall" style="margin-left:6px">Chiama la tua società</button></span>` : ''}${p.loan ? `<span>Prestito</span><span>dal ${esc(club(p.loan.o).name)}: ${esc(lnDesc(p.loan))}${p.loan.c ? '' : ''}${p.loan.nc && p.loan.f !== 'pre' ? ` · se riscattato: ${p.loan.nc.years} anni a ${eur(p.loan.nc.salary)}` : ''}</span>` : ''}${p.rb && !p.loan ? `<span>Controriscatto</span><span>il ${esc(club(p.rb.o).name)} può riprenderti per ${eur(p.rb.v)} a fine stagione</span>` : ''}
     ${p.pre ? `<span>Precontratto</span><span>con ${esc(club(p.pre.clubId).name)}, dalla prossima stagione</span>` : ''}
     ${p.status === 'senior' ? `<span>Tua richiesta</span><span>${reqT}</span>` : ''}
     <span>Procuratore</span><span>${a ? `<b>${esc(a.n)}</b> · bravura ${starStr(clamp(a.q / 4, 0.5, 5))} · prende il ${a.c}% del tuo ingaggio${p.mand ? ' · <span class="gold">mandato: ' + esc(AG_MK[p.mand.k].toLowerCase()) + '</span>' : ''}` : 'nessuno'}</span></div>
@@ -522,6 +522,7 @@ BIND.gioc = () => {
   document.querySelectorAll('[data-ag]').forEach(b => b.onclick = () => { toast(hireAgent(+b.dataset.ag)); saveLocal(); render(); });
   if ($('#bFireAg')) $('#bFireAg').onclick = () => { toast(fireAgent()); saveLocal(); render(); };
   if (typeof agPanelBind === 'function') agPanelBind();
+  if ($('#bLwCall')) $('#bLwCall').onclick = () => { toast(lwPlayerCall()); saveLocal(); render(); };
   if ($('#stySel')) $('#stySel').onchange = e => { S.player.sty = e.target.value; saveLocal(); render(); toast('Interpretazione: ' + e.target.value.split(':')[1]); };
   if ($('#posSel')) $('#posSel').onchange = e => { const g = e.target.value, p = S.player; p.posN = g; p.lato = POSTI[{ DC: 'DC', MED: 'MED', CC: 'CC', MEZ: 'CC', TRQ: 'TRQ', PC: 'PC' }[g] || g] ? POSTI[{ DC: 'DC', MED: 'MED', CC: 'CC', MEZ: 'CC', TRQ: 'TRQ', PC: 'PC' }[g] || g].s : 'c'; p.latoTrial = null; p.ppK = null; saveLocal(); render(); toast('Posizione preferita: ' + PG[g].toLowerCase()); };
   $('#ruoloSel').onchange = e => { S.player.ruolo = e.target.value; S.player.trial = null; saveLocal(); render(); toast('Ruolo cambiato'); };

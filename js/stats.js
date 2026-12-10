@@ -25,6 +25,8 @@ function psMatch(cid, gf, ga) {
     if (x.ruolo !== 'P' && R() < 0.12) { const b = bench.find(y => y.ruolo === x.ruolo && !used.has(y.id)); if (b) { used.add(b.id); return b; } }
     return x;
   });
+  const nowW = S.season * 60 + S.week, pushed = !forced ? ros.find(x => x.lnPush && x.lnPush >= nowW && !xi.includes(x) && x.ruolo !== 'P' && R() < 0.65) : null;   // V.0.26.2: la proprietaria ha chiamato
+  if (pushed) { const k = xi.findIndex(x => x.ruolo === pushed.ruolo); if (k >= 0) { xi[k] = pushed; used.add(pushed.id); } }
   if (forced && !xi.includes(forced) && forced.cl === cid) { const k = xi.findIndex(x => x.ruolo === forced.ruolo && x.ruolo !== 'P') ; xi[k >= 0 ? k : xi.length - 1] = forced; used.add(forced.id); }
   const subs = bench.filter(y => !used.has(y.id) && y.ruolo !== 'P').slice(0, 7).sort(() => R() - 0.5).slice(0, rint(2, 4));
   const on = xi.concat(subs), avg = xi.reduce((a, x) => a + x.ovr, 0) / xi.length;

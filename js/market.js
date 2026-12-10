@@ -255,6 +255,7 @@ function mkStart(pid, kind, t) {
   if (kind === 'buy') {
     if (x.ln) return 'È in prestito: se ne riparla a fine prestito';
     if (x.cl === -1) { if (!s.free) return 'Fino al 1° luglio non si possono tesserare svincolati'; t.f = 'sv'; }
+    else if (LN_LOANS.includes(t.f) && m.lwAngry && m.lwAngry[x.cl] >= S.season) return 'Dopo il richiamo di gennaio, ' + lwA(club(x.cl).name, 'il') + ' non ti presta giocatori fino alla prossima stagione';   // V.0.26.2
     else if (t.f === 'pz') { if (x.ct > 1 || S.week < 18 || S.week > END_WEEK) return 'Il precontratto si firma solo con chi ha il contratto in scadenza a giugno, da gennaio'; }
     else if (!s.open) t.wait = 1;   // a mercato chiuso l'offerta si prepara e parte all'apertura della finestra
     if (rosterOf(mine).length + m.neg.filter(n => n.kind === 'buy' && n.st === 'pl').length >= 30) return 'Rosa piena (massimo 30 giocatori)';
@@ -799,3 +800,79 @@ function mkFeas(x, val) {
 
 // stelle come testo (nei messaggi, dove l'HTML non si vede): ★★★½☆
 function starTxt5(n) { const f = Math.floor(n), h = n - f >= 0.5; return '★'.repeat(clamp(f, 0, 5)) + (h ? '½' : '') + '☆'.repeat(Math.max(0, 5 - f - (h ? 1 : 0))); }
+
+/* ---------- V.0.26.2: il controllo sui giocatori in prestito ----------
+   La società proprietaria del cartellino controlla che il giocatore giochi: se gioca poco chiama la società dove è in
+   prestito (che di solito gli dà più spazio), alla seconda volta lo richiama a gennaio (prestiti secchi o con diritto).
+   Da calciatore puoi chiamare tu la tua società. Da DS e allenatore vale per i tuoi prestati e per quelli che hai preso. */
+function lwA(n, p) { const v = /^[AEIOUaeiou]/.test(n); return ({ il: v ? "l'" : 'il ', Il: v ? "L'" : 'Il ', al: v ? "all'" : 'al ', dal: v ? "dall'" : 'dal ' })[p] + n; }   // al Monza, all'Alcione
+function lwGames(cid) { const cp = typeof compOfClub === 'function' ? compOfClub(cid) : null; return cp && cp.table && cp.table[cid] ? cp.table[cid].g || 0 : 0; }
+function lwJan() { const s = mkSess(1); return s && s.open && S.week >= 16 && S.week <= 24; }
+function lwRecallable(f) { return !f || f === 'pre' || f === 'dr'; }
+// calciatore in prestito
+function lwPlayerShare() { const p = S.player, g = lwGames(p.clubId); return g >= 4 ? Math.min(1, (S.ss && S.ss.pres || 0) / g) : null; }
+function lwPlayerWeek() {
+  const p = S.player, L = p.loan; if (!L || p.status !== 'senior' || S.week < 8 || S.week > END_WEEK) return;
+  const now = S.season * 60 + S.week; L.lw = L.lw || { n: 0, w: now };
+  if (now - L.lw.w < 6) return; L.lw.w = now;
+  const sh = lwPlayerShare(); if (sh == null) return;
+  const own = club(L.o), cur = myClub();
+  if (sh >= 0.45) return;
+  L.lw.n++;
+  if (L.lw.n >= 2 && lwJan() && lwRecallable(L.f)) return lwRecall(`Al ${cur.name} hai giocato ${Math.round(sh * 100)}% delle partite: non è quello che avevamo concordato. Ti richiamiamo: a gennaio torni da noi (o ti troviamo un'altra squadra).`);
+  if (R() < 0.6) { p.fid = clamp(p.fid + 10, 0, 100); addMsg('Direttore sportivo — ' + own.name, 'Abbiamo chiamato il ' + cur.name, `Ti seguiamo: hai giocato ${Math.round(sh * 100)}% delle partite. Abbiamo chiamato ${lwA(cur.name, 'il')}: il mister ci ha promesso più spazio (fiducia del mister +10).`); }
+  else addMsg('Direttore sportivo — ' + own.name, 'Stai giocando poco', `Hai giocato ${Math.round(sh * 100)}% delle partite ${lwA(cur.name, 'al')}. Abbiamo chiesto spiegazioni: ${L.lw.n >= 2 ? 'se non cambia, a gennaio ti richiamiamo.' : 'vediamo le prossime settimane.'}`);
+}
+function lwRecall(txt) {
+  const p = S.player, L = p.loan, own = club(L.o); if (!own) return;
+  addMsg('Direttore sportivo — ' + own.name, 'Ti richiamiamo dal prestito', txt);
+  p.loan = null; const ct = p.contract || { years: 1, salary: 0 };
+  moveTo(own.id, 'senior', { years: ct.years, salary: ct.salary }); p.req = 'pres';   // la società cercherà un'altra squadra dove farti giocare
+}
+// il calciatore chiama la sua società
+function lwPlayerCall() {
+  const p = S.player, L = p.loan; if (!L) return '';
+  const now = S.season * 60 + S.week; L.lwc = L.lwc || 0; if (now - L.lwc < 6) return 'Hai chiamato da poco: aspetta qualche settimana';
+  L.lwc = now; const sh = lwPlayerShare(), own = club(L.o), cur = myClub();
+  if (sh == null) return 'È presto: aspetta qualche partita';
+  if (sh >= 0.5) { if (R() < 0.3) { p.fid = clamp(p.fid - 4, 0, 100); addMsg('Mister ' + misterName(), 'Ho saputo della telefonata', 'Ho saputo che ti sei lamentato con la tua società. Giochi più di metà delle partite: pensa a lavorare.'); }
+    addMsg('Direttore sportivo — ' + own.name, 'Giochi, resta lì', `Hai giocato ${Math.round(sh * 100)}% delle partite ${lwA(cur.name, 'al')}: per noi va bene così. Continua a lavorare.`); return 'La tua società dice che va bene così'; }
+  if (lwJan() && lwRecallable(L.f) && R() < 0.55) { lwRecall(`Ci hai chiamato e hai ragione: ${lwA(cur.name, 'al')} non ti fanno giocare (${Math.round(sh * 100)}%). Torni da noi e ti troviamo una squadra dove giocare.`); return 'La tua società ti richiama'; }
+  p.fid = clamp(p.fid + 8, 0, 100);
+  addMsg('Direttore sportivo — ' + own.name, 'Abbiamo chiamato il ' + cur.name, `Hai fatto bene a chiamarci. Abbiamo parlato con ${lwA(cur.name, 'il')}: ti daranno più spazio (fiducia del mister +8).${lwRecallable(L.f) ? ' Se non cambia, a gennaio ti richiamiamo.' : ' Con l\'obbligo di riscatto non possiamo richiamarti, ma li teniamo d\'occhio.'}`);
+  return 'La tua società ha chiamato';
+}
+// DS: i tuoi prestati e quelli che hai preso in prestito
+function lwExecWeek() {
+  if (S.mode !== 'exec' || !S.exec || !S.exec.job || typeof DB === 'undefined' || !DB || S.week < 8 || S.week > END_WEEK) return;
+  const mine = mkMine(); if (mine == null) return;
+  const now = S.season * 60 + S.week, M = MK(); M.lw = M.lw || {};
+  Object.values(DB.pl).forEach(x => {
+    if (!x.ln || x.cl < 0) return;
+    const out = x.ln.o === mine && x.cl !== mine, inn = x.cl === mine && x.ln.o !== mine; if (!out && !inn) return;
+    const k = M.lw[x.id] || (M.lw[x.id] = { w: now, n: 0 }); if (now - k.w < 6) return; k.w = now;
+    const g = lwGames(x.cl); if (g < 5) return;
+    const ss = psSeason(x), sh = Math.min(1, (ss ? ss[1] : 0) / g), need = x.gm ? 0.6 : 0.4;
+    if (sh >= need) return;
+    k.n++;
+    if (out) addMsg('Osservatori', 'Prestito: ' + mkNm(x) + ' gioca poco', `${mkNm(x)} ${lwA(club(x.cl).name, 'al')} ha giocato ${Math.round(sh * 100)}% delle partite${x.gm ? ', nonostante il minutaggio garantito' : ''}. Dalla pagina Rosa e contratti (Prestiti) puoi chiamare la società${lwRecallable(lnForm(x.ln)) ? ' o, a gennaio, richiamarlo' : ''}.`);
+    else { const o = club(x.ln.o);
+      if (k.n >= 2 && lwJan() && lwRecallable(lnForm(x.ln))) { addMsg('Direttore sportivo — ' + o.name, 'Richiamiamo ' + mkNm(x), `Vi avevamo chiesto di farlo giocare: ${Math.round(sh * 100)}% delle partite non basta. Lo richiamiamo. E per i prossimi prestiti ci penseremo due volte.`); x.lnPush = 0; dbMove(x, o.id, 'fine prestito (richiamato)', 0); delete x.ln; M.lwAngry = M.lwAngry || {}; M.lwAngry[o.id] = S.season + 1; }
+      else addMsg('Direttore sportivo — ' + o.name, 'Fate giocare ' + mkNm(x), `${mkNm(x)} è nostro e da voi ha giocato ${Math.round(sh * 100)}% delle partite${x.gm ? ' (avevate garantito il minutaggio)' : ''}. ${k.n >= 2 ? 'Se non cambia, a gennaio lo richiamiamo.' : 'Contiamo su di voi.'} Puoi chiedere al mister di farlo giocare (Il mister → Fallo giocare).`); }
+  });
+}
+function lwExecCall(id) {
+  const x = DB.pl[id], mine = mkMine(); if (!x || !x.ln || x.ln.o !== mine || x.cl === mine) return '';
+  const now = S.season * 60 + S.week, M = MK(); M.lwc = M.lwc || {}; if (M.lwc[id] && now - M.lwc[id] < 6) return 'Hai chiamato da poco';
+  M.lwc[id] = now; const b = club(x.cl);
+  if (R() < (x.gm ? 0.85 : 0.6)) { x.lnPush = now + 6; addMsg('Direttore sportivo — ' + b.name, 'Avrà più spazio', `Abbiamo ricevuto la tua chiamata: ${mkNm(x)} giocherà di più nelle prossime settimane.`); return lwA(b.name, 'Il') + ' gli darà più spazio'; }
+  addMsg('Direttore sportivo — ' + b.name, 'Decide il mister', `Il mister fa le sue scelte: per ora ${mkNm(x)} parte dietro.`); return lwA(b.name, 'Il') + ' non promette niente';
+}
+function lwExecRecall(id) {
+  const x = DB.pl[id], mine = mkMine(); if (!x || !x.ln || x.ln.o !== mine || x.cl === mine) return '';
+  if (!lwJan()) return 'Si può richiamare solo nella sessione di gennaio';
+  if (!lwRecallable(lnForm(x.ln))) return 'Con l\'obbligo di riscatto non si può richiamare';
+  const from = club(x.cl); delete x.ln; dbMove(x, mine, 'rientro anticipato dal prestito', 0);
+  addMsg('Direttore sportivo — ' + from.name, 'Rientro di ' + mkNm(x), `Come richiesto, ${mkNm(x)} torna da voi a gennaio.`);
+  return mkNm(x) + ' rientra';
+}

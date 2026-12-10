@@ -165,7 +165,9 @@ function cmLoanWeek(m) {
   (m.out || []).forEach(x => {
     const l = x.ln; if (!l || S.week < 2 || S.week > END_WEEK - 1) return;
     const b = club(l.cl); if (!b) return;
-    const share = l.gm ? 0.92 : clamp(0.5 + (x.ovr - b.str) / 7, 0.06, 0.95);
+    const nowW = S.season * 60 + S.week, share = l.gm ? 0.92 : l.push && l.push >= nowW ? 0.85 : clamp(0.5 + (x.ovr - b.str) / 7, 0.06, 0.95);
+    l.wk = (l.wk || 0) + 1;
+    if (l.wk >= 6 && l.wk % 6 === 0 && l.p / l.wk < 0.4) addMsg('Osservatori', 'Prestito: ' + x.cognome + ' gioca poco', `${x.nome} ${x.cognome} ${lwA(b.name, 'al')} ha giocato ${l.p} partite su ${l.wk}${l.gm ? ', nonostante il minutaggio garantito' : ''}. Dal Mercato (prestiti) puoi chiamare la società.`);
     if (R() < share) {
       l.p++; const v = Math.round(clamp(6.1 + (x.ovr - b.str) / 12 + gauss() * 0.55, 4.5, 9) * 2) / 2; l.v.push(v); if (l.v.length > 40) l.v.shift();
       if (R() < { P: 0, D: 0.04, C: 0.1, A: 0.3 }[x.ruolo]) l.g++;
@@ -217,10 +219,10 @@ function cmBuyBack(i) {
 function cmOutHTML(m) {
   const aff = cmAffil(), out = (m.out || []), sold = (m.sold || []).filter(o => o.rb || o.so);
   const lo = out.map(x => { const l = x.ln || {}, avg = l.v && l.v.length ? (l.v.reduce((a, b) => a + b, 0) / l.v.length).toFixed(2) : '—', gr = x.ovr - (l.o0 || x.ovr);
-    return `<tr><td><b>${esc(x.cognome)}</b> <span class="mute">${x.eta} anni</span></td><td>${esc((club(l.cl) || {}).name || '?')}</td><td>${esc(lnDesc(Object.assign({}, l, { ws: null })))}${l.gm ? ' · minutaggio garantito' : ''}</td><td class="n">${l.ws != null ? l.ws + '%' : '—'}</td><td class="n">${l.p || 0}</td><td class="n">${avg}</td><td class="n ${gr > 0.3 ? 'ok-t' : ''}">${gr > 0.05 ? '+' + gr.toFixed(1) : '—'}</td></tr>`; }).join('');
+    return `<tr><td><b>${esc(x.cognome)}</b> <span class="mute">${x.eta} anni</span></td><td>${esc((club(l.cl) || {}).name || '?')}</td><td>${esc(lnDesc(Object.assign({}, l, { ws: null })))}${l.gm ? ' · minutaggio garantito' : ''}</td><td class="n">${l.ws != null ? l.ws + '%' : '—'}</td><td class="n">${l.p || 0}</td><td class="n">${avg}</td><td class="n ${gr > 0.3 ? 'ok-t' : ''}">${gr > 0.05 ? '+' + gr.toFixed(1) : '—'}</td><td>${l.push && l.push >= S.season * 60 + S.week ? '<span class="ok-t">più spazio</span>' : `<button data-cmlw="${esc(String(x.id))}">Chiama</button>`}</td></tr>`; }).join('');
   const so = sold.map((o, i) => `<tr><td><b>${esc(o.n)}</b></td><td>${esc(club(o.cl).name)}</td><td class="n">${o.rb ? eur(o.rbv || o.rb) : '—'}</td><td class="n">${o.so ? o.so + '%' : '—'}${o.resold ? ' (già incassata)' : ''}</td><td class="n">${o.rb ? `<button data-rb="${m.sold.indexOf(o)}">Esercita recompra</button>` : ''}</td></tr>`).join('');
   return `<div class="card"><h3>Società affiliate</h3>${aff.length ? aff.map(z => `<p style="margin:4px 0">${crest(z)} <a class="lnk" data-lc="${z.id}">${esc(z.name)}</a> · ${esc(lgName(z))} — accetta i tuoi giovani in prestito con minutaggio garantito</p>`).join('') : '<p class="mute">Nessuna affiliata. Puoi chiederne una alla società in «Richieste alla società».</p>'}</div>
-   ${lo ? `<div class="card"><h3>I nostri in prestito</h3><table><tr><th>Giocatore</th><th>Squadra</th><th>Formula</th><th class="n">Stipendio a loro</th><th class="n">Pres</th><th class="n">Media</th><th class="n">Crescita</th></tr>${lo}</table></div>` : ''}
+   ${lo ? `<div class="card"><h3>I nostri in prestito</h3><table><tr><th>Giocatore</th><th>Squadra</th><th>Formula</th><th class="n">Stipendio a loro</th><th class="n">Pres</th><th class="n">Media</th><th class="n">Crescita</th><th>Controllo</th></tr>${lo}</table></div>` : ''}
    ${so ? `<div class="card"><h3>Ceduti con recompra o percentuale</h3><table><tr><th>Giocatore</th><th>Oggi al</th><th class="n">Recompra</th><th class="n">% rivendita</th><th></th></tr>${so}</table></div>` : ''}`;
 }
 
@@ -341,3 +343,13 @@ function cmVivHTML(m) {
     ${v.map(x => `<tr><td><b>${esc(x.nome)} ${esc(x.cognome)}</b></td><td>${posLab(x)}</td><td class="n">${x.eta}</td><td class="n">${starStr(clamp((x.ovr - c.str) / 3.5 + 3, 0.5, 5))}${x.pot > x.ovr + 6 ? ' <span class="ok-t" title="Margini di crescita">↗</span>' : ''}</td><td>${starTxt(x.ovr, c)}</td>
       <td class="n" style="white-space:nowrap"><button data-vag="${x.id}">Aggrega</button> <button data-vpr="${x.id}" class="pri">Promuovi</button></td></tr>`).join('')}</table></div>`;
 }
+
+// V.0.26.2: l'allenatore chiama la società dove ha mandato un suo giocatore in prestito
+function cmLwCall(id) {
+  const m = cmState(), x = (m.out || []).find(z => String(z.id) === String(id)); if (!x || !x.ln) return '';
+  const now = S.season * 60 + S.week, b = club(x.ln.cl); if (x.ln.lwc && now - x.ln.lwc < 6) return 'Hai chiamato da poco';
+  x.ln.lwc = now;
+  if (R() < (x.ln.gm ? 0.85 : 0.6)) { x.ln.push = now + 6; addMsg('DS — ' + b.name, 'Avrà più spazio', `${x.nome} ${x.cognome} giocherà di più nelle prossime settimane.`); return lwA(b.name, 'Il') + ' gli darà più spazio'; }
+  addMsg('DS — ' + b.name, 'Decide il mister', `Il mister fa le sue scelte: per ora ${x.cognome} parte dietro.`); return lwA(b.name, 'Il') + ' non promette niente';
+}
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const b = e.target && e.target.closest && e.target.closest('[data-cmlw]'); if (!b) return; toast(cmLwCall(b.dataset.cmlw)); saveLocal(); render(); });
