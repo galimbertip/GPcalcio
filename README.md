@@ -1,4 +1,4 @@
-# GP Calcio · GPverse — V.0.25.10
+# GP Calcio · GPverse — V.0.26.0
 *(titolo provvisorio)*
 
 Una vita intera nel calcio: dai Piccoli Amici al ritiro. In futuro anche allenatore, dirigente e presidente.

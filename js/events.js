@@ -225,7 +225,7 @@ const EVENTS = [
     o: [['Firmo con lui', () => { S.player.agent = true; return { rep: 2, offers: 0.6 }; }, 'Ha già fatto qualche telefonata.'],
         ['Per ora faccio da solo', { morale: 1 }, 'Ti ha lasciato il suo biglietto da visita.']] },
   { k: 'lite', fit: 1, from: 'Spogliatoio', when: c => c.age >= 11 && c.hasClub && c.inSeason,
-    prep: () => { const x = evMate(z => !z.amico); return x ? { name: mateName(x) } : null; },
+    prep: () => { const x = evMate(z => !z.amico); return x ? { name: mateName(x), id: x.id } : null; },
     t: (c, d) => 'Lite con ' + d.name, b: (c, d) => `In allenamento ${d.name} ti ha steso con un\'entrata dura e poi ti ha insultato.`, def: 2,
     o: [['Chiarisco a fine allenamento', { morale: 2, fid: 2, sp: 2 }, 'Vi siete stretti la mano.'],
         ['Rispondo per le rime', () => R() < 0.5 ? { fid: -6, sp: -3, bench: 1, morale: -2, _r: 'È volata qualche spinta: il mister ti lascia fuori la prossima partita.' } : { fid: -3, sp: -1, morale: 1 }, 'Il mister vi ha separati.'],
@@ -336,6 +336,7 @@ function evLaterRun() {
     else if (x.k === 'campOfferta') { const z = club(x.d.id); if (z && S.player.status === 'youth' && S.player.clubId !== z.id) addMsg('Settore giovanile — ' + z.name, 'Ti abbiamo notato al camp', `I tecnici del ${clubTxt(z)} ti hanno visto al camp estivo e ti offrono un posto nel loro settore giovanile.`, { type: 'offer', state: 'open', offer: { clubId: z.id, kind: 'youth' }, exp: Math.min(52, S.week + 3) }); }
     else if (x.k === 'latoEsito') { if (S.player.latoTrial && S.player.latoTrial.lato === x.d.lato) spawnEvent(EVENTS.find(e => e.k === 'latoEsito'), x.d); }
     else if (x.k === 'ruoloEsito') { if (S.player.trial && S.player.trial.role === x.d.role) spawnEvent(EVENTS.find(e => e.k === 'ruoloEsito'), x.d); }
+    else if (typeof memLater === 'function' && x.k.startsWith('mem:')) memLater(x);
     else if (x.k === 'societa') { if (myClub() && S.player.status === 'youth') spawnEvent(EVENTS.find(e => e.k === 'societa'), x.d); }
   }
 }
@@ -421,6 +422,7 @@ function resolveEvent(id, i, auto) {
   const txt = (fx && fx._r) || o[2] || '';
   const eff = evFx(fx);
   m.state = 'done'; m.choice = idx; m.auto = !!auto;
+  if (typeof memOnChoice === 'function') memOnChoice(m.ev, idx, m.data);   // V.0.26.0: alcune scelte tornano dopo
   m.res = (auto ? 'Non hai deciso in tempo: «' + label + '». ' : '«' + label + '». ') + txt + (eff.length ? ' (' + eff.join(', ') + ')' : '');
   return m.res;
 }

@@ -579,6 +579,7 @@ function coachWeekly() {
     if (typeof capWeek === 'function') capWeek();             // V.0.25.9: il capitano parla per la squadra
   }
   if (typeof agWeek === 'function') agWeek();   // V.0.25.3: il mandato al procuratore
+  if (typeof bondWeek === 'function') bondWeek();   // V.0.26.0: i legami
   const age = ageNow();
   if (age > 62 && R() < 0.003) CATTR.forEach(([k]) => co.attrs[k] = clamp(co.attrs[k] - 0.1, 1, 20));
   courseTick();

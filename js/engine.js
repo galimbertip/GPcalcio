@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.25.10', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.26.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -821,6 +821,7 @@ function processPlayerMatch(pm) {
   const rec = { season: S.season, week: S.week, comp: r.comp, opp: S.clubs[r.opp].name, home: r.home, gf: r.gf, ga: r.ga,
     played: pm.played, mins: pm.mins, senior: pm.senior, g: 0, a: 0, voto: null, why: pm.why };
   if (S.lastLineup) S.lastLineup.res = { opp: rec.opp, home: r.home, gf: r.gf, ga: r.ga };
+  if (pm.senior && typeof bondMatch === 'function') bondMatch(r.opp, pm.played);   // V.0.26.0: contro un amico o un rivale
   if (pm.played) {
     const role = ROLES[p.ruolo], o = ovr(), share = pm.frac;
     const sf = !pm.base && typeof myStyleFx === 'function' ? myStyleFx() : [1, 1];   // V.0.25.6: l'interpretazione del ruolo (bomber, boa, falso nove…)
@@ -959,6 +960,11 @@ function addMsg(from, title, body, extra) {
   if (typeof figSign === 'function') from = figSign(from);   // V.0.25.4: la firma della persona (presidente, DS, segretario)
   // V.0.25.2: le seconde squadre (Under 23, Futuro) non hanno settore giovanile: il posto nelle giovanili è della prima squadra
   const of = extra && extra.offer;
+  // V.0.26.0: chi ti ha visto andare via male (un allenatore, un presidente) ti chiude la porta
+  if (of && of.clubId != null && extra && ((extra.type === 'offer' && of.kind === 'senior' && !of.renew && of.clubId !== (S.player && S.player.clubId)) || extra.type === 'joboffer' || extra.type === 'execjob') && typeof bondClubBlock === 'function') {
+    const bb = bondClubBlock(of.clubId);
+    if (bb && R() < 0.85) { if (typeof exNote === 'function') exNote('blk' + of.clubId, 'Una porta chiusa', `${S.clubs[of.clubId].name} stava pensando a te, ma lì c'è ${bb.n}: tra voi non era finita bene e non se n'è fatto niente.`); return null; }
+  }
   // V.0.25.2: in prestito il cartellino è della tua società: nessuna squadra può comprarti o tesserarti finché il prestito non finisce
   if (of && of.kind === 'senior' && !of.renew && S.player && S.player.loan && (!S.mode || S.mode === 'player') && of.clubId !== S.player.loan.o) {
     const x = S.clubs[of.clubId], M = S.mkLoanNote || -99, now = S.season * 60 + S.week;
@@ -1144,6 +1150,7 @@ function calendarEvents() {
     addMsg('Il tuo procuratore', 'Un anno senza squadra', 'È passato quasi un anno senza contratto. Puoi continuare ad allenarti da solo e sperare in una chiamata, oppure pensare al ritiro (lo trovi nel tuo profilo).');
   if (typeof pMarketWeek === 'function') pMarketWeek();
   if (typeof agWeek === 'function' && S.player.status !== 'retired') agWeek();   // V.0.25.3: il mandato al procuratore
+  if (typeof bondWeek === 'function' && S.player.status !== 'retired') bondWeek();   // V.0.26.0: i legami
   if (typeof rqPlayerWeek === 'function') rqPlayerWeek();    // risposte alle tue richieste alla società
   if (typeof mktMonthly === 'function') mktMonthly();       // riepilogo mensile dei movimenti della società    // procuratore, prestiti, trattative del tuo contratto
   if (typeof dbOn === 'function' && dbOn()) {

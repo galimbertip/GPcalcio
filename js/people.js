@@ -271,3 +271,220 @@ function figAct(r) {
 function figPresCar(cid) { const f = figsOf(cid).pres; return f ? f.car : null; }
 function figSackAt(cid) { const k = figPresCar(cid); return k === 'imp' ? 18 : k === 'paz' ? 7 : 12; }
 function figConfMul(cid) { const k = figPresCar(cid); return k === 'imp' ? 1.3 : k === 'paz' || k === 'cal' ? 0.8 : 1; }
+
+/* ---------- V.0.26.0: legami che durano negli anni e scelte che hanno conseguenze ----------
+   Legami: amici, rivali, mentori, allenatori, presidenti e DS con cui hai avuto un rapporto forte. Restano quando le strade
+   si dividono: si consumano se non li curi, si rinforzano se ti fai sentire. Portano conseguenze vere: un amico ti segnala
+   alla sua nuova società, il vecchio mister ti vuole, il presidente che ti stimava ti richiama; un rivale ti provoca,
+   l'allenatore con cui è finita male ti chiude la porta. Scelte: alcune decisioni lasciano un ricordo che torna dopo. */
+const BOND_T = { amico: ['Amico', '🤝'], rivale: ['Rivale', '⚡'], mentore: ['Mentore', '🎓'], mister: ['Allenatore', '📋'], pres: ['Presidente', '🏛'], ds: ['Direttore sportivo', '💼'], allievo: ['Giocatore che hai allenato', '⭐'] };
+function bonds() { return S.bond || (S.bond = {}); }
+function bondNow() { return S.season * 52 + S.week; }
+function bondSet(key, o, v) {
+  const B = bonds(), b = B[key] || (B[key] = Object.assign({ v: 0, s: S.season, lc: bondNow() }, o));
+  Object.assign(b, o, { k: key }); if (v != null) b.v = clamp(Math.round(v), -100, 100);
+  return b;
+}
+function bondAdd(key, d) { const b = bonds()[key]; if (!b) return null; b.v = clamp(Math.round(b.v + d), -100, 100); b.lc = bondNow(); return b; }
+function bondOfDb(id) { return bonds()['p' + id] || null; }
+function bondCoach(id) { return bonds()['c' + id] || null; }
+function bondClubBlock(cid) {   // chi ti chiude la porta: un allenatore o un presidente con cui è finita male
+  const B = bonds(); const z = typeof coachOfClub === 'function' && typeof dbOn === 'function' && dbOn() ? coachOfClub(cid, 'S') : null;
+  if (z && B['c' + z.id] && B['c' + z.id].v <= -40) return B['c' + z.id];
+  const pb = B['pres' + cid]; if (pb && pb.v <= -40) return pb;
+  return null;
+}
+// ogni settimana: nascono e si aggiornano i legami (calciatore, allenatore, dirigente)
+function bondWeek() {
+  const now = bondNow();
+  // il tempo consuma i legami che non curi (non con chi hai vicino)
+  Object.values(bonds()).forEach(b => { if (now - (b.lc || 0) > 8) b.v = Math.round(b.v * 0.996 * 10) / 10; });
+  for (const [k, b] of Object.entries(bonds())) if (Math.abs(b.v) < 8 && now - (b.lc || 0) > 104) delete bonds()[k];
+  const who = !S.mode || S.mode === 'player' ? 'player' : S.mode;
+  if (who === 'player') bondWeekPlayer(now); else if (who === 'coach') bondWeekCoach(now); else bondWeekExec(now);
+  bondConseq(now, who);
+}
+function bondWeekPlayer(now) {
+  const p = S.player, c = myClub(); if (!c || p.status === 'retired') return;
+  // compagni: amici e rivali (con il nome, la società, la stagione)
+  (typeof mates === 'function' ? mates() : []).forEach(x => {
+    const v = relOf(x), id = typeof x.id === 'number' && DB && DB.pl && DB.pl[x.id] ? x.id : x.db != null ? x.db : null, key = id != null ? 'p' + id : 'm' + x.id;
+    if (v >= 45 || v <= -35 || bonds()[key]) {
+      const tag = relTag(x)[0], t = v <= -35 ? 'rivale' : tag === 'mentore' ? 'mentore' : 'amico';
+      const b = bondSet(key, { n: x.nome + ' ' + x.cognome, t, c: c.id, db: id }); b.v = Math.round(v); b.lc = now;
+    }
+  });
+  // l'allenatore: com'è finita
+  const m = typeof myMister === 'function' ? myMister() : null, prev = S.bondMis;
+  if (prev && (!m || m.id !== prev.id || prev.club !== c.id)) {
+    if (prev.fid >= 72 || prev.fid <= 22) bondSet(prev.id != null ? 'c' + prev.id : 'cm' + prev.n, { n: prev.n, t: 'mister', c: prev.club, co: prev.id }, prev.fid >= 72 ? 45 + (prev.fid - 72) : -40 - (22 - prev.fid));
+    if (m) { const b = m.id != null ? bondCoach(m.id) : null;   // ritrovi un allenatore che conosci
+      if (b && Math.abs(b.v) >= 30) { p.fid = clamp(p.fid + (b.v > 0 ? 18 : -18), 0, 100); bondAdd(b.k, b.v > 0 ? 5 : -3);
+        addMsg('Mister ' + m.name, b.v > 0 ? 'Ci ritroviamo!' : 'Di nuovo insieme…', b.v > 0 ? `Il nuovo allenatore è ${m.name}: ti conosce e ti stima. Si riparte con la sua fiducia.` : `Il nuovo allenatore è ${m.name}: tra voi non era finita bene. Dovrai riconquistarlo.`); } }
+  }
+  if (m) S.bondMis = { id: m.id, n: m.name, fid: p.fid, club: c.id };
+}
+function bondWeekCoach(now) {
+  const co = S.coach, j = co && co.job, prev = S.bondJob;
+  if (prev && (!j || j.clubId !== prev.club)) {   // fine di un incarico: il presidente e i giocatori
+    if (prev.conf >= 72 || prev.conf <= 20) bondSet('pres' + prev.club, { n: prev.pres, t: 'pres', c: prev.club }, prev.conf >= 72 ? 50 : -50);
+    (prev.fans || []).forEach(f => bondSet('p' + f.db, { n: f.n, t: 'allievo', c: prev.club, db: f.db }, f.v));
+  }
+  if (j && co.team) {
+    const fans = co.team.roster.filter(x => x.db != null && x.um != null && (x.um >= 85 || x.um <= 12)).slice(0, 6).map(x => ({ db: x.db, n: x.nome + ' ' + x.cognome, v: x.um >= 85 ? 45 : -40 }));
+    S.bondJob = { club: j.clubId, conf: co.board ? co.board.conf : 55, pres: typeof figName === 'function' ? figName(j.clubId, 'pres') : 'il presidente', fans };
+  } else S.bondJob = null;
+}
+function bondWeekExec(now) {
+  const e = S.exec, j = e && e.job, prev = S.bondJob;
+  if (prev && (!j || j.clubId !== prev.club)) {
+    if (prev.rel >= 75 || prev.rel <= 25) bondSet(prev.co != null ? 'c' + prev.co : 'cm' + prev.mis, { n: prev.mis, t: 'mister', c: prev.club, co: prev.co }, prev.rel >= 75 ? 45 : -40);
+    if (prev.role !== 'pres' && (prev.conf >= 72 || prev.conf <= 20)) bondSet('pres' + prev.club, { n: prev.pres, t: 'pres', c: prev.club }, prev.conf >= 72 ? 50 : -50);
+  }
+  if (j && j.role !== 'pres') { const z = typeof coachOfClub === 'function' && dbOn() ? coachOfClub(j.clubId, 'S') : null, st = typeof dsSt === 'function' && e.cl ? dsSt() : null;
+    S.bondJob = { club: j.clubId, role: j.role, rel: st ? st.rel : 55, co: z ? z.id : null, mis: z ? z.name : 'l\'allenatore', conf: e.board ? e.board.conf : 55, pres: typeof figName === 'function' ? figName(j.clubId, 'pres') : 'il presidente' }; }
+  else S.bondJob = null;
+}
+// le conseguenze dei legami
+function bondConseq(now, who) {
+  const B = Object.values(bonds()); if (!B.length) return;
+  S.bondCd = S.bondCd || {};
+  const cd = (k, w) => { if (S.bondCd[k] && now - S.bondCd[k] < w) return false; S.bondCd[k] = now; return true; };
+  // 1) ci si sente (al massimo un contatto ogni 10 settimane)
+  if (R() < 0.12 && cd('contact', 10)) {
+    const far = B.filter(b => Math.abs(b.v) >= 35 && !bondIsNear(b) && now - (b.lc || 0) >= 12 && !(S.bondCd['k' + b.k] && now - S.bondCd['k' + b.k] < 30));
+    const b = far.length ? pick(far) : null;
+    const cn = b && b.c != null && club(b.c) ? club(b.c).name : '';
+    if (b) S.bondCd['k' + b.k] = now;
+    if (b && who === 'player' && typeof spawnEvent === 'function' && !S.msgs.some(m => m.type === 'event' && m.state === 'open')) spawnEvent(EVENTS.find(e => e.k === (b.v > 0 ? 'legame' : 'legameNeg')), { key: b.k, name: b.n, club: cn, t: b.t });
+    else if (b && who !== 'player') { bondAdd(b.k, b.v > 0 ? 4 : -2); addMsg(b.n, b.v > 0 ? 'Un saluto da ' + b.n : b.n + ' parla di te', b.v > 0 ? `${b.n}, che hai conosciuto al ${cn}, ti scrive per sapere come va. Se vuoi, rispondi dalla pagina Carriera (Legami).` : `In un'intervista ${b.n} (al ${cn} non era finita bene) ti tira una frecciata. Puoi provare a chiarire dalla pagina Carriera (Legami).`); }
+  }
+  // 2) un amico ti segnala alla sua società; il vecchio mister ti vuole (calciatore)
+  if (who === 'player' && S.player.status !== 'youth' && R() < 0.08 && cd('segnala', 16)) {
+    const l = B.filter(b => b.v >= 50 && ((b.db != null && DB && DB.pl && DB.pl[b.db] && DB.pl[b.db].cl >= 0 && DB.pl[b.db].cl !== S.player.clubId) || (b.co != null && coachById(b.co) && coachById(b.co).cl >= 0 && coachById(b.co).cl !== S.player.clubId)));
+    const b = l.length ? pick(l) : null;
+    if (b) { const cid = b.co != null ? coachById(b.co).cl : DB.pl[b.db].cl, x = club(cid);
+      if (x && !x.nat && Math.abs(x.str - ovr()) <= 7) { const sc = S.player.scouts || (S.player.scouts = {}), e = sc[cid] || (sc[cid] = { i: 0, n: 0 }); e.i = clamp(e.i + 30, 0, 100);
+        addMsg(b.n, b.t === 'mister' ? 'Il tuo vecchio mister ti vuole' : 'Ho parlato di te', b.t === 'mister' ? `Ciao, sono ${b.n}. Al ${x.name} cerchiamo uno come te: ho fatto il tuo nome alla società. Se si apre qualcosa, ci pensi?` : `Ehi! Qui al ${x.name} ho parlato bene di te al direttore sportivo: ti seguono. Sarebbe bello tornare a giocare insieme.`); bondAdd(b.k, 3); } }
+  }
+  // 3) allenatore e dirigente senza lavoro (o a fine stagione): il presidente che ti stimava ti richiama
+  if ((who === 'coach' || who === 'exec') && R() < 0.06 && cd('richiamo', 20)) {
+    const h = who === 'coach' ? S.coach : S.exec, free = !h.job;
+    const l = B.filter(b => b.t === 'pres' && b.v >= 45 && b.c != null && (!h.job || h.job.clubId !== b.c));
+    const b = l.length && (free || S.week > END_WEEK) ? pick(l) : null;
+    if (b) { const x = club(b.c), body = `Sono ${b.n}. Non ci siamo dimenticati di quello che hai fatto qui: vorremmo riaverti con noi.`;
+      if (who === 'coach' && typeof jobOffer === 'function' && typeof qualified === 'function' && qualified(x.id, 'S', 'capo')) jobOffer(x.id, 'S', 'capo', body);
+      else if (who === 'exec' && typeof execOffer === 'function') execOffer(x.id, (h.job && h.job.role !== 'pres') ? h.job.role : 'ds', body);
+      bondAdd(b.k, 4); }
+  }
+}
+function bondIsNear(b) {
+  if (b.db != null && typeof mates === 'function' && (!S.mode || S.mode === 'player')) return mates().some(x => x.id === b.db || x.db === b.db);
+  if (b.t === 'pres' || b.t === 'ds') { const h = S.mode === 'coach' ? S.coach : S.exec; return h && h.job && h.job.clubId === b.c; }
+  return false;
+}
+// partita contro un amico o un rivale (calciatore): chiamata dopo la partita
+function bondMatch(oppId, played) {
+  if (typeof oppId !== 'number' || !DB || !DB.pl) return;
+  const l = Object.values(bonds()).filter(b => b.db != null && DB.pl[b.db] && DB.pl[b.db].cl === oppId && Math.abs(b.v) >= 30);
+  if (!l.length) return; const b = pick(l), x = club(oppId);
+  if (b.v > 0) { bondAdd(b.k, 4); S.player.morale = clamp(S.player.morale + 2, 0, 100); exNote('bm' + b.k, 'Di nuovo contro ' + b.n, `A fine partita contro il ${x.name} vi siete abbracciati con ${b.n}: due battute, la promessa di una pizza. Certe amicizie non passano.`); }
+  else { bondAdd(b.k, -3); exNote('bm' + b.k, 'Il duello con ' + b.n, `Contro il ${x.name} c'era ${b.n}: ${played ? 'qualche scintilla in campo, nessuno dei due ha mollato un centimetro' : 'dalla panchina vi siete guardati storto'}.`); }
+}
+// i legami in Carriera (tutte le modalità)
+function bondsHTML() {
+  const l = Object.values(bonds()).filter(b => Math.abs(b.v) >= 15).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)); if (!l.length) return '';
+  const now = bondNow();
+  return `<div class="card" style="grid-column:1/-1"><h3>Legami (${l.length})</h3><table class="stack"><tr><th>Chi</th><th>Rapporto</th><th>Dove vi siete conosciuti</th><th>Oggi</th><th>Ultimo contatto</th><th></th></tr>
+    ${l.slice(0, 30).map(b => { const x = b.db != null && DB && DB.pl ? DB.pl[b.db] : null, z = b.co != null ? coachById(b.co) : null, oggi = x ? (x.cl >= 0 && club(x.cl) ? club(x.cl).name : x.cl === -2 ? 'ritirato' : 'svincolato') : z ? (z.cl >= 0 && club(z.cl) ? 'allena il ' + club(z.cl).name : 'senza panchina') : '';
+      const w = Math.round((now - (b.lc || now)) / 52 * 10) / 10, v = b.v;
+      return `<tr><td>${BOND_T[b.t] ? BOND_T[b.t][1] : ''} <b>${esc(b.n)}</b> <span class="mute">${esc(BOND_T[b.t] ? BOND_T[b.t][0].toLowerCase() : '')}</span></td>
+        <td style="white-space:nowrap"><div class="bar" style="width:90px;display:inline-block;vertical-align:middle"><i style="width:${Math.abs(v)}%;background:${v < 0 ? 'var(--bad)' : 'var(--ok)'}"></i></div> <span class="${v < 0 ? 'bad-t' : 'ok-t'}">${v > 0 ? (v >= 70 ? 'fortissimo' : v >= 45 ? 'forte' : 'buono') : (v <= -60 ? 'pessimo' : 'teso')}</span></td>
+        <td>${b.c != null && club(b.c) ? esc(club(b.c).name) : '—'}${b.s ? ', ' + b.s + '/' + String(b.s + 1).slice(2) : ''}</td><td>${esc(oggi)}</td><td class="mute">${w < 0.2 ? 'di recente' : w < 1 ? 'qualche mese fa' : w.toFixed(0) + (w >= 1.5 ? ' anni fa' : ' anno fa')}</td>
+        <td>${bondIsNear(b) ? '' : `<button data-bond="${esc(b.k)}">${v > 0 ? 'Fatti sentire' : 'Prova a chiarire'}</button>`}</td></tr>`; }).join('')}</table>
+    <p class="mute" style="font-size:.8rem">I legami restano quando le strade si dividono, ma si consumano se non li curi. Un amico può segnalarti alla sua società, il vecchio mister o il presidente che ti stimava possono richiamarti; un rivale o chi ti ha visto andare via male può chiuderti una porta.</p></div>`;
+}
+function bondCall(k) {
+  const b = bonds()[k]; if (!b) return '';
+  S.bondCd = S.bondCd || {}; const now = bondNow(); if (S.bondCd['call' + k] && now - S.bondCd['call' + k] < 6) return 'Vi siete sentiti da poco';
+  S.bondCd['call' + k] = now;
+  if (b.v > 0) { bondAdd(k, 6); return `${b.n} ti risponde subito: «Che piacere sentirti!»`; }
+  if (R() < 0.35) { bondAdd(k, 25); return `Con ${b.n} vi siete chiariti: acqua passata.`; }
+  bondAdd(k, -4); return `${b.n} non ha voglia di parlarti.`;
+}
+function bondBind() { document.querySelectorAll('[data-bond]').forEach(bt => bt.onclick = () => { toast(bondCall(bt.dataset.bond)); saveLocal(); render(); }); }
+
+/* ---------- le scelte lasciano un ricordo che torna ---------- */
+// [evento:scelta] → [settimane dopo (min, max), conseguenza]
+const MEMO = { 'lite:0': [4, 9, 'liteOk'], 'lite:1': [3, 8, 'liteKo'], 'intervista:1': [2, 5, 'giornalista'], 'intervista:0': [3, 6, 'misterGrato'],
+  'sponsor:0': [10, 20, 'sponsorEsito'], 'combine:0': [5, 10, 'combineEroe'], 'combine:2': [8, 20, 'combineIndagine'], 'tifosi:0': [2, 4, 'tifosiCoro'],
+  'cena:1': [3, 6, 'cenaEsclusione'], 'panchina:1': [4, 8, 'panchinaPremio'], 'serata:0': [1, 3, 'serataFoto'], 'derby:0': [1, 2, 'derbyRivale'], 'capitano:0': [6, 12, 'capitanoGruppo'] };
+function memOnChoice(evk, idx, d) {
+  const M = MEMO[evk + ':' + idx]; if (!M || typeof evLater !== 'function') return;
+  evLater(rint(M[0], M[1]), 'mem:' + M[2], Object.assign({}, d || {}));
+  if (evk === 'lite' && d && d.id != null && typeof mateById === 'function') { const x = mateById(d.id); if (x) relAdd(x, idx === 0 ? 12 : idx === 1 ? -25 : -5); }
+}
+function memLater(x) {
+  if (!x.k.startsWith('mem:')) return false;
+  const k = x.k.slice(4), d = x.d || {}, p = S.player, c = myClub(); if (!c && !['combineIndagine', 'sponsorEsito'].includes(k)) return true;
+  const mate = d.id != null && typeof mateById === 'function' ? mateById(d.id) : null;
+  const ev = EVENTS.find(e => e.k === 'mem_' + k);
+  if (ev) { if (k === 'liteKo' && !mate) return true; spawnEvent(ev, d); return true; }
+  return true;
+}
+// gli eventi dei legami e delle conseguenze (non escono a caso: li fanno partire i legami e le scelte)
+if (typeof EVENTS !== 'undefined') EVENTS.push(
+  { k: 'legame', once: 99, from: (c, d) => d.name, when: () => false, t: (c, d) => (d.t === 'mister' ? 'Il tuo vecchio mister' : d.t === 'pres' ? 'Una telefonata dal ' + (d.club || 'passato') : 'Ti scrive ' + d.name),
+    b: (c, d) => d.t === 'mister' ? `${d.name} ti chiama per sapere come va: «Ti seguo sempre, sai? Quando eravamo al ${d.club} eri uno dei miei.»` : d.t === 'pres' ? `${d.name}, che hai conosciuto al ${d.club}, ti chiama per un saluto e per sapere come stai.` : `${d.name} (eravate insieme al ${d.club}) ti scrive: «Quanto tempo! Ci vediamo una sera?»`, def: 1,
+    o: [['Ci vediamo di persona', (c, m) => { bondAdd(m.data.key, 12); return { morale: 3, money: -40 }; }, 'Una bella serata: sembra ieri.'],
+        ['Rispondo con un messaggio', (c, m) => { bondAdd(m.data.key, 3); return {}; }, 'Due battute e un «ci sentiamo».'],
+        ['Lascio stare', (c, m) => { bondAdd(m.data.key, -10); return {}; }, 'Non hai risposto: ci è rimasto male.']] },
+  { k: 'legameNeg', once: 99, from: (c, d) => d.name, when: () => false, t: (c, d) => d.name + ' parla di te',
+    b: (c, d) => d.t === 'mister' || d.t === 'pres' ? `In un'intervista ${d.name} (al ${d.club} non era finita bene tra voi) ti tira una frecciata: «Certi giocatori pensano solo a sé stessi.»` : `${d.name}, il tuo rivale ai tempi del ${d.club}, ti provoca sui social.`, def: 1,
+    o: [['Rispondo pubblicamente', (c, m) => { bondAdd(m.data.key, -10); return R() < 0.5 ? { rep: 2, morale: 2 } : { rep: -2, fid: -2, _r: 'La polemica è finita sui giornali: alla società non è piaciuto.' }; }, 'Botta e risposta: se ne parla.'],
+        ['Ignoro', (c, m) => { bondAdd(m.data.key, 2); return { attr: { det: 0.1 } }; }, 'Non ti abbassi: chi ti conosce apprezza.'],
+        ['Lo chiamo per chiarire', (c, m) => { if (R() < 0.4) { bondAdd(m.data.key, 40); return { morale: 4, _r: 'Una lunga telefonata: vi siete chiariti, finalmente.' }; } bondAdd(m.data.key, -5); return { morale: -2, _r: 'Non ha voluto sentire ragioni.' }; }, '']] },
+  { k: 'mem_liteOk', once: 99, from: (c, d) => d.name, when: () => false, t: (c, d) => d.name + ' è dalla tua parte',
+    b: (c, d) => `Ricordi la lite con ${d.name}? Da quando vi siete chiariti è cambiato tutto: oggi, quando un compagno ti ha criticato davanti a tutti, ti ha difeso lui.`, def: 0,
+    o: [['Lo ringrazio', (c, m) => { const x = mateById(m.data.id); if (x) relAdd(x, 10); return { sp: 3, morale: 3 }; }, 'Un\'amicizia vera, nata da una lite.'], ['Faccio da me', { sp: 1 }, 'Ognuno per la sua strada, ma con rispetto.']] },
+  { k: 'mem_liteKo', once: 99, from: 'Spogliatoio', when: () => false, t: (c, d) => d.name + ' non ha dimenticato',
+    b: (c, d) => `Dopo la lite, ${d.name} non ti passa più la palla in partitella e parla male di te con i compagni. Lo spogliatoio si sta dividendo.`, def: 1,
+    o: [['Lo affronto a quattr\'occhi', (c, m) => { const x = mateById(m.data.id); if (R() < 0.45) { if (x) relAdd(x, 30); return { sp: 3, _r: 'Vi siete detti tutto: da oggi si riparte.' }; } if (x) relAdd(x, -10); return { sp: -3, fid: -2, _r: 'È finita peggio: il mister ha dovuto separarvi.' }; }, ''],
+        ['Ne parlo con il capitano', { sp: 2, fid: 1 }, 'Il capitano media: la tensione cala.'], ['Lo ignoro', { sp: -2, morale: -2 }, 'Il clima resta pesante.']] },
+  { k: 'mem_giornalista', once: 99, from: 'Giornale locale', when: () => false, t: 'Il giornalista non ha dimenticato',
+    b: 'Dopo la tua intervista polemica, lo stesso giornalista scrive un pezzo durissimo su di te: «Tante parole, pochi fatti».', def: 1,
+    o: [['Replico sui social', () => R() < 0.4 ? { rep: 2, morale: 2 } : { rep: -3, fid: -3, _r: 'Peggio di prima: la società ti chiede di tacere.' }, 'Botta e risposta.'], ['Rispondo in campo', { attr: { det: 0.2 }, morale: -1 }, 'Niente parole: solo lavoro.']] },
+  { k: 'mem_misterGrato', once: 99, from: c => 'Mister ' + c.coach, when: () => false, t: 'Il mister si ricorda',
+    b: 'Il mister ha letto che, dopo la sconfitta, lo hai difeso davanti ai giornalisti: «Queste cose non si dimenticano.»', def: 0,
+    o: [['Ringrazio', { fid: 6, morale: 2 }, 'La prossima partita importante la giochi tu.']] },
+  { k: 'mem_sponsorEsito', once: 99, from: 'Lo sponsor', when: () => false, t: 'Lo sponsor fa il bilancio',
+    prep: (c, d) => Object.assign(d, { good: c.form >= 6.4 || c.rep >= 30 }),
+    b: (c, d) => d.good ? 'L\'azienda che ti sponsorizza è contentissima: le vendite vanno bene e vogliono rinnovare con un premio.' : 'L\'azienda che ti sponsorizza è delusa: poche partite, poca visibilità. Vogliono chiudere il contratto.', def: 0,
+    o: [[(c, d) => d.good ? 'Rinnovo' : 'Accetto la chiusura', (c, m) => m.data.good ? { money: Math.round(500 + c.rep * c.rep * 8), rep: 2 } : { morale: -3 }, ''], [(c, d) => d.good ? 'Chiedo di più' : 'Provo a convincerli', (c, m) => m.data.good ? (R() < 0.5 ? { money: Math.round(900 + c.rep * c.rep * 12), _r: 'Hanno accettato: premio raddoppiato.' } : { _r: 'Hanno preferito un altro testimonial.' }) : (R() < 0.3 ? { money: 200, _r: 'Ti danno un\'ultima possibilità.' } : { morale: -4, _r: 'Niente da fare.' }), '']] },
+  { k: 'mem_combineEroe', once: 99, from: 'Federazione', when: () => false, t: 'Grazie alla tua segnalazione',
+    b: 'La procura federale ha chiuso un\'inchiesta sulle partite truccate partita anche dalla tua segnalazione. I giornali ne parlano: sei un esempio.', def: 0,
+    o: [['Accetto l\'invito alla premiazione del fair play', { rep: 6, fid: 3, sp: 3 }, 'Un riconoscimento che conta.'], ['Preferisco restare in disparte', { rep: 2, sp: 2 }, 'Chi deve sapere, sa.']] },
+  { k: 'mem_combineIndagine', once: 99, from: 'Procura federale', when: () => false, t: 'Un\'indagine bussa alla tua porta',
+    b: 'La procura federale indaga su vecchie partite sospette. Il tuo nome è nei tabulati di quel numero sconosciuto.', def: 1,
+    o: [['Confesso e collaboro', { squal: 6, rep: -10, fid: -10, _r: 'Pena ridotta per la collaborazione, ma la tua immagine è rovinata.' }, ''], ['Nego tutto', () => R() < 0.5 ? { rep: -3, _r: 'Le prove non bastano: archiviato, ma qualcuno sospetta.' } : { squal: 12, rep: -20, fid: -25, sp: -20, _r: 'Le prove c\'erano: squalifica pesante.' }, '']] },
+  { k: 'mem_tifosiCoro', once: 99, from: 'Curva', when: () => false, t: 'La curva si ricorda',
+    b: 'Dopo che sei andato a parlare con loro a nome della squadra, alla partita di casa la curva ha intonato un coro con il tuo nome.', def: 0,
+    o: [['Vado sotto la curva a fine partita', { rep: 3, morale: 5 }, 'Pelle d\'oca.'], ['Un applauso da centrocampo', { rep: 1, morale: 3 }, 'Rispetto reciproco.']] },
+  { k: 'mem_cenaEsclusione', once: 99, from: 'Spogliatoio', when: () => false, t: 'Fuori dal giro',
+    b: 'Dalla cena di squadra che hai saltato si sono formati nuovi gruppi: nel gruppo WhatsApp si organizzano cose e tu lo scopri dopo.', def: 0,
+    o: [['Organizzo io la prossima', { sp: 4, money: -50 }, 'Ti rimetti al centro del gruppo.'], ['Pazienza', { sp: -2 }, 'Un po\' isolato.']] },
+  { k: 'mem_panchinaPremio', once: 99, from: c => 'Mister ' + c.coach, when: () => false, t: 'Il lavoro in silenzio paga',
+    b: 'Il mister ti prende da parte: «Ho visto come ti sei allenato in queste settimane senza lamentarti. Domenica tocca a te.»', def: 0,
+    o: [['Non la deluderò', { fid: 8, morale: 5 }, 'Ti sei guadagnato la maglia.']] },
+  { k: 'mem_serataFoto', once: 99, from: 'Social', when: () => false, t: 'La foto della serata',
+    b: 'Gira una tua foto della serata prima della partita. I tifosi la commentano dopo la prestazione.', def: 0,
+    o: [['Chiedo scusa pubblicamente', { rep: -1, fid: 1 }, 'Scuse accettate, a metà.'], ['Faccio finta di niente', { rep: -3, fid: -3 }, 'Il mister non è contento.']] },
+  { k: 'mem_derbyRivale', once: 99, from: 'Social', when: () => false, t: 'Quello dei social era in campo',
+    b: 'L\'avversario che ti aveva provocato sui social ti ha cercato per tutta la partita: entrate al limite e parole.', def: 0,
+    o: [['A fine partita gli stringo la mano', { rep: 2, sp: 1 }, 'Stile.'], ['Gliela faccio pagare al ritorno', { hot: 1, morale: 2 }, 'La rivalità continua.']] },
+  { k: 'mem_capitanoGruppo', once: 99, from: 'Spogliatoio', when: () => false, t: 'La fascia ti ha cambiato',
+    b: 'Da quando hai la fascia, i più giovani vengono da te per un consiglio. Ti chiedono di organizzare qualcosa per il gruppo.', def: 0,
+    o: [['Organizzo una cena', { sp: 5, money: -60, morale: 3 }, 'Il capitano c\'è.'], ['Do qualche consiglio in campo', { sp: 2, attr: { dec: 0.1 } }, 'Leader con l\'esempio.']] }
+);
+// i pulsanti dei legami valgono in ogni pagina (Carriera di tutte le modalità)
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const b = e.target && e.target.closest && e.target.closest('[data-bond]'); if (!b) return; toast(bondCall(b.dataset.bond)); saveLocal(); render(); });
