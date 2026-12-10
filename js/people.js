@@ -292,7 +292,7 @@ function bondClubBlock(cid) {   // chi ti chiude la porta: un allenatore o un pr
   const B = bonds(); const z = typeof coachOfClub === 'function' && typeof dbOn === 'function' && dbOn() ? coachOfClub(cid, 'S') : null;
   if (z && B['c' + z.id] && B['c' + z.id].v <= -40) return B['c' + z.id];
   const pb = B['pres' + cid]; if (pb && pb.v <= -40) return pb;
-  return null;
+  return typeof bondDsBlock === 'function' ? bondDsBlock(cid) : null;
 }
 // ogni settimana: nascono e si aggiornano i legami (calciatore, allenatore, dirigente)
 function bondWeek() {
@@ -303,6 +303,9 @@ function bondWeek() {
   const who = !S.mode || S.mode === 'player' ? 'player' : S.mode;
   if (who === 'player') bondWeekPlayer(now); else if (who === 'coach') bondWeekCoach(now); else bondWeekExec(now);
   bondConseq(now, who);
+  S.bondCd = S.bondCd || {};
+  if (typeof bondLife === 'function') bondLife(now, who);
+  if (typeof cMemRun === 'function') cMemRun(now, who);
 }
 function bondWeekPlayer(now) {
   const p = S.player, c = myClub(); if (!c || p.status === 'retired') return;
@@ -488,3 +491,75 @@ if (typeof EVENTS !== 'undefined') EVENTS.push(
 );
 // i pulsanti dei legami valgono in ogni pagina (Carriera di tutte le modalità)
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const b = e.target && e.target.closest && e.target.closest('[data-bond]'); if (!b) return; toast(bondCall(b.dataset.bond)); saveLocal(); render(); });
+
+/* ---------- V.0.26.1: matrimoni e testimoni, ex compagni che diventano direttori sportivi o allenatori,
+   conseguenze delle scelte anche per l'allenatore (conferenze stampa) e per il DS (cessioni) ---------- */
+function bondLife(now, who) {
+  const B = Object.values(bonds()), age = typeof ageNow === 'function' ? ageNow() : 30;
+  // 1) il matrimonio di un amico: invito o la richiesta di fare da testimone
+  const w = B.filter(b => b.v >= 50 && !b.wed && ['amico', 'mentore', 'allievo'].includes(b.t) && age >= 22);
+  if (w.length && R() < 0.02 && !(S.bondCd.wed && now - S.bondCd.wed < 30)) {
+    const b = pick(w); b.wed = now; S.bondCd.wed = now;
+    if (who === 'player' && typeof spawnEvent === 'function' && !S.msgs.some(m => m.type === 'event' && m.state === 'open')) spawnEvent(EVENTS.find(e => e.k === (b.v >= 75 ? 'testimone' : 'matrimonio')), { key: b.k, name: b.n });
+    else { bondAdd(b.k, b.v >= 75 ? 15 : 8); S.player.money -= b.v >= 75 ? 400 : 200; addMsg(b.n, b.v >= 75 ? 'Mi fai da testimone?' : 'Ci sposiamo!', b.v >= 75 ? `${b.n} si sposa e ha scelto te come testimone. Hai detto sì: discorso al pranzo, regalo importante (400 €) e un legame che non si scioglie più.` : `${b.n} si sposa e ti ha invitato: ci sei andato (regalo 200 €). Una giornata bellissima.`); }
+  }
+  // 2) un ex compagno smette di giocare… e dopo un po' diventa direttore sportivo o allenatore
+  B.forEach(b => {
+    if (b.db == null || !DB || !DB.pl) return; const x = DB.pl[b.db];
+    if (x && x.cl === -2 && !b.ret) { b.ret = now; b.next = now + rint(40, 110); if (Math.abs(b.v) >= 30) addMsg('Notizie', b.n + ' smette di giocare', `${b.n}${b.v > 0 ? ', il tuo amico' : ', il tuo vecchio rivale'}, ha appeso le scarpe al chiodo. ${b.v > 0 ? 'Ti ha mandato un messaggio: «Adesso tocca a me guardarti dalla tribuna.»' : ''}`); }
+    if (b.ret && !b.job && b.next && now >= b.next) {
+      const pool = itc().filter(c => c.parent == null && c.tier >= 2 && c.tier <= 7), c = pool.length ? pick(pool) : null; if (!c) { b.job = { t: 'nulla' }; return; }
+      if (R() < 0.55) { b.job = { t: 'ds', c: c.id }; c.dsN = b.n; c.dsQ = rint(6, 14); if (S.figs && S.figs[c.id] && S.figs[c.id].ds) S.figs[c.id].ds.n = b.n;
+        if (Math.abs(b.v) >= 30) addMsg('Notizie', b.n + ' è il nuovo DS del ' + c.name, `${b.n} ha fatto il corso a Coverciano e ora è il direttore sportivo del ${c.name} (${lgName(c)}).${b.v > 0 ? ' Un amico in una scrivania che conta.' : ' Meglio non incrociarlo al mercato.'}`); }
+      else { const t = c.tier <= 2 ? pick(['Primavera', 'Under 17', 'Under 15']) : pick(['Juniores', 'Allievi', 'Giovanissimi']); b.job = { t: 'all', c: c.id, team: t };
+        if (Math.abs(b.v) >= 30) addMsg('Notizie', b.n + ' allena', `${b.n} ha preso il patentino e ora allena la ${t} del ${c.name}.`); }
+    }
+  });
+  // 3) l'amico DS ti vuole (calciatore: la sua società ti segue; allenatore: ti offre la panchina)
+  const ds = B.filter(b => b.job && b.job.t === 'ds' && b.v >= 45 && club(b.job.c));
+  if (ds.length && R() < 0.05 && !(S.bondCd.dsf && now - S.bondCd.dsf < 26)) {
+    const b = pick(ds), c = club(b.job.c); S.bondCd.dsf = now;
+    if (who === 'player' && S.player.status === 'senior' && c.id !== S.player.clubId && Math.abs(c.str - ovr()) <= 8) { const sc = S.player.scouts || (S.player.scouts = {}), e = sc[c.id] || (sc[c.id] = { i: 0, n: 0 }); e.i = clamp(e.i + 40, 0, 100);
+      addMsg('DS ' + b.n + ' — ' + c.name, 'Il tuo amico ora fa il DS', `Ciao! Da direttore sportivo del ${c.name} ti seguo: appena si apre il mercato ne parliamo seriamente.`); }
+    else if (who === 'coach' && (!S.coach.job || S.week > END_WEEK) && typeof jobOffer === 'function' && (!S.coach.job || S.coach.job.clubId !== c.id)) jobOffer(c.id, 'S', typeof qualified === 'function' && qualified(c.id, 'S', 'capo') ? 'capo' : 'collab', `Sono ${b.n}, il direttore sportivo: ci conosciamo da una vita e ti voglio qui.`);
+  }
+}
+function bondDsBlock(cid) { return Object.values(bonds()).find(b => b.job && b.job.t === 'ds' && b.job.c === cid && b.v <= -40) || null; }
+// i ricordi dell'allenatore (conferenze stampa) e del DS (cessioni)
+function cMem(k, d) { (S.cmem = S.cmem || []).push(Object.assign({ k, at: bondNow() + rint(2, 5), w0: (S.myRes || []).length }, d || {})); }
+function cMemRun(now, who) {
+  const due = (S.cmem || []).filter(x => x.at <= now); if (!due.length) return;
+  S.cmem = S.cmem.filter(x => x.at > now);
+  due.forEach(x => {
+    if (who === 'coach') {
+      const co = S.coach, t = co && co.team, j = co && co.job; if (!t || !j) return;
+      const since = (S.myRes || []).slice(x.w0), wins = since.filter(r => r.gf > r.ga).length;
+      const top = t.roster.slice().sort((a, b) => b.ovr - a.ovr).slice(0, 3);
+      if (x.k === 'critica') {
+        if (wins >= 2) { t.morale = clamp(t.morale + 3, 10, 100); addMsg('Spogliatoio', 'La scossa ha funzionato', `Dopo le tue parole dure in conferenza la squadra ha reagito: ${wins} vittorie. Anche i più critici ti danno ragione.`); }
+        else { t.morale = clamp(t.morale - 3, 10, 100); top.forEach(z => { if (z.um != null) z.um = clamp(z.um - 6, 0, 100); }); addMsg('Spogliatoio', 'Lo sfogo pesa ancora', `Le critiche pubbliche dopo la sconfitta non sono andate giù: ${top.map(z => z.cognome).join(', ')} si sono sentiti tirati in mezzo. Il capitano ti chiede un chiarimento a porte chiuse.`); }
+      } else if (x.k === 'difesa') { t.roster.forEach(z => { if (z.um != null) z.um = clamp(z.um + 4, 0, 100); }); t.morale = clamp(t.morale + 2, 10, 100); addMsg('Spogliatoio', 'I ragazzi non dimenticano', 'Il capitano, a nome di tutti: «Mister, quando le cose andavano male ci ha difesi davanti ai giornalisti. Adesso tocca a noi.»'); }
+      else if (x.k === 'arbitro') { if (R() < 0.4) { S.player.money = Math.max(0, S.player.money - 3000); if (co.board) co.board.conf = clamp(co.board.conf - 2, 0, 100); addMsg('Giudice sportivo', 'Deferito per le tue parole', 'La procura federale ha esaminato le tue dichiarazioni sugli arbitri: multa di 3.000 € e un richiamo ufficiale. La società non è contenta.'); }
+        else addMsg('Ufficio stampa', 'Gli arbitri si ricordano', 'Dopo le tue polemiche, il designatore ha mandato per la prossima partita uno degli arbitri più severi della categoria. In tribuna stampa se ne parla.'); }
+      else if (x.k === 'promessa') { const pos = typeof teamPosition === 'function' ? teamPosition() : null, exp = co.board && co.board.exp;
+        if (pos && exp && pos > exp) { if (co.board) co.board.conf = clamp(co.board.conf - 4, 0, 100); addMsg('Presidente — ' + club(j.clubId).name, 'Avevi detto di puntare in alto', `Qualche settimana fa in conferenza hai detto che potevamo puntare in alto. Oggi siamo ${pos}°: i tifosi se lo ricordano, e anch'io.`); }
+        else if (pos) { if (co.board) co.board.conf = clamp(co.board.conf + 2, 0, 100); addMsg('Presidente — ' + club(j.clubId).name, 'Le tue parole erano giuste', `Avevi detto di puntare in alto, e siamo ${pos}°. Continuiamo così.`); } }
+      else if (x.k === 'resp') { if (co.board) co.board.conf = clamp(co.board.conf + 3, 0, 100); addMsg('Presidente — ' + club(j.clubId).name, 'Il presidente si ricorda', 'Quando le cose andavano male ti sei preso le responsabilità davanti a tutti, senza cercare alibi. Lo apprezzo: hai la mia fiducia.'); }
+    } else if (who === 'exec' && x.k === 'cessione') {
+      const e = S.exec; if (!e.job) return; if (e.board) e.board.conf = clamp(e.board.conf - (x.cap ? 4 : 2), 0, 100);
+      addMsg('Curva', 'La curva contesta la cessione di ' + x.n, `Striscione davanti alla sede: «${x.cap ? 'Il capitano non si vende' : x.n + ' era uno di noi'}». ${x.cap ? 'Il presidente ti chiede di spiegare la scelta ai tifosi.' : 'Qualche fischio alla prossima partita in casa.'}`);
+    }
+  });
+}
+if (typeof EVENTS !== 'undefined') EVENTS.push(
+  { k: 'matrimonio', once: 99, from: (c, d) => d.name, when: () => false, t: (c, d) => d.name + ' si sposa',
+    b: (c, d) => `${d.name} ti manda la partecipazione: si sposa a fine mese e ci tiene che tu ci sia.${c.matchSoon ? ' Il giorno dopo però hai la partita.' : ''}`, def: 0,
+    o: [['Ci vado, con un bel regalo', (c, m) => { bondAdd(m.data.key, 12); return Object.assign({ money: -200, morale: 4 }, c.matchSoon ? { cond: -6 } : {}); }, 'Pranzo infinito, balli fino a sera: una giornata bellissima.'],
+        ['Mando il regalo ma non vado', (c, m) => { bondAdd(m.data.key, -4); return { money: -150 }; }, 'Ti ha ringraziato, ma un po\' ci è rimasto male.'],
+        ['Non rispondo', (c, m) => { bondAdd(m.data.key, -15); return {}; }, 'Non l\'ha presa bene.']] },
+  { k: 'testimone', once: 99, from: (c, d) => d.name, when: () => false, t: (c, d) => d.name + ' ti chiede di fargli da testimone',
+    b: (c, d) => `${d.name} si sposa e ha pensato a te: «Sei come un fratello: mi fai da testimone?» Ci sono l'addio al celibato, il discorso al pranzo e un regalo importante.`, def: 0,
+    o: [['Sì, con onore', (c, m) => { bondAdd(m.data.key, 22); return Object.assign({ money: -400, morale: 8 }, c.matchSoon ? { cond: -8, fid: -2 } : {}); }, 'Il tuo discorso ha fatto piangere mezza sala. Un legame per la vita.'],
+        ['Sì, ma salto l\'addio al celibato (ho la partita)', (c, m) => { bondAdd(m.data.key, 12); return { money: -350, morale: 5, fid: 1 }; }, 'Capisce, e ti aspetta al pranzo.'],
+        ['Non me la sento', (c, m) => { bondAdd(m.data.key, -20); return { morale: -3 }; }, 'Ha chiesto a un altro. Qualcosa si è incrinato.']] }
+);

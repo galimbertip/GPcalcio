@@ -220,7 +220,7 @@ EVENTS.push(
     b: (c, d) => `Si gioca contro ${d.opp}${d.big ? ', una delle squadre più forti' : ''}. I giornalisti chiedono come la affronterete.`, def: 0,
     o: [['Calmo: rispetto per l\'avversario', () => sfx({ intesa: 1, rep: 0.5, _r: 'Nessun titolo, nessun problema.' }), ''],
         ['Deciso: "Giochiamo per vincere"', () => sfx({ tmor: 4, boost: 0.2, _r: 'La squadra ha letto le tue parole: carica.' }), ''],
-        ['Polemico con la Lega e gli arbitri', () => { if (R() < 0.3) { S.player.money = Math.max(0, S.player.money - 1500); cBoard(-3); return sfx({ tmor: 2, rep: 1, _r: 'Multa del giudice sportivo (1.500 €) e la società non gradisce.' }); } return sfx({ tmor: 3, rep: 1, _r: 'Fai quadrato attorno alla squadra.' }); }, ''],
+        ['Polemico con la Lega e gli arbitri', () => { if (typeof cMem === 'function') cMem('arbitro'); if (R() < 0.3) { S.player.money = Math.max(0, S.player.money - 1500); cBoard(-3); return sfx({ tmor: 2, rep: 1, _r: 'Multa del giudice sportivo (1.500 €) e la società non gradisce.' }); } return sfx({ tmor: 3, rep: 1, _r: 'Fai quadrato attorno alla squadra.' }); }, ''],
         ['Scherzoso, per togliere pressione', () => sfx({ tmor: 3, intesa: 1, _r: 'Sala stampa divertita, squadra serena.' }), '']] },
   { k: 'c_post', from: (c, d) => 'Ufficio stampa' + (d.gio ? ' · domanda di ' + d.gio : ''), when: () => false,
     t: (c, d) => (d.r === 'v' ? 'Conferenza stampa dopo la vittoria' : d.r === 'n' ? 'Conferenza stampa dopo il pareggio' : 'Conferenza stampa dopo la sconfitta') + (d.opp ? ' con ' + d.opp : ''),
@@ -283,6 +283,8 @@ function cPostMake(lr, cupName) {
 }
 function cPostFx(d, i) {
   const o = (d.a || CPOST.sconf.a)[i]; if (!o) return '';
+  const mk = { 'sconf:1': 'critica', 'pesante:1': 'critica', 'sconf:0': 'difesa', 'crisi:1': 'difesa', 'svolta:2': 'difesa', 'sconf:3': 'arbitro', 'pari:3': 'arbitro', 'larga:1': 'promessa', 'impresa:2': 'promessa', 'pesante:0': 'resp', 'sconf:2': 'resp', 'crisi:2': 'resp' }[d.tp + ':' + i];   // V.0.26.1: le parole tornano
+  if (mk && typeof cMem === 'function') cMem(mk, mk === 'promessa' ? { at: bondNow() + rint(8, 12) } : null);
   const f = Object.assign({}, o[1]);
   if (f.bd) cBoard(f.bd);
   if (f.exp && C_().board) C_().board.hype = (C_().board.hype || 0) + 1;

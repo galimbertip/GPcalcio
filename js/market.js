@@ -481,6 +481,7 @@ function mkSellAccept(n, x) {
   const bud = mkBudget(), ct = x.ct; let txt = '';
   bud.tr += n.fee;
   if (!loan && x.so && x.so[0] !== n.buyer && x.so[0] >= 0) { const q = Math.round(n.fee * x.so[1] / 100); bud.tr -= q; txt = ` Al ${club(x.so[0]).name} va il ${x.so[1]}% (${eur(q)}) per la clausola sulla rivendita.`; }
+  if (!loan && typeof cMem === 'function') { const cap = clubCaps(x.cl).cap === x.id, ss = typeof psSeason === 'function' ? psSeason(x) : null; if (cap || (ss && ss[2] >= 8) || plEta(x) >= 30 && x.wk >= 5) cMem('cessione', { n: mkNm(x), cap, at: bondNow() + rint(1, 2) }); }   // V.0.26.1: la curva non dimentica
   dbMove(x, n.buyer, loan ? 'prestito' : 'cessione', n.fee || 0);
   if (loan) { x.ct = ct; x.ln = { o: mine, u: lnEnd(n.dur), dr: n.risc, ob: n.f === 'ob' || n.f === 'obc' ? 1 : 0, ws: n.ws != null ? n.ws : 100 }; if (n.f === 'obc' && n.c) x.ln.c = n.c; if (n.dur > 1) x.ln.d = 2; if (n.rb && n.f !== 'pre') x.ln.rb = n.rb; if (n.gm) x.gm = 1; }
   else { delete x.so; delete x.cr; if (n.so) x.so = [mine, n.so]; if (n.rb) x.rb = { o: mine, v: n.rb }; }
