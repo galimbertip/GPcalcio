@@ -303,6 +303,7 @@ function bondWeek() {
   const who = !S.mode || S.mode === 'player' ? 'player' : S.mode;
   if (who === 'player') bondWeekPlayer(now); else if (who === 'coach') bondWeekCoach(now); else bondWeekExec(now);
   bondConseq(now, who);
+  if (typeof vitaWeek === 'function') vitaWeek();   // V.0.27.0: la vita fuori dal campo
   S.bondCd = S.bondCd || {};
   if (typeof bondLife === 'function') bondLife(now, who);
   if (typeof cMemRun === 'function') cMemRun(now, who);

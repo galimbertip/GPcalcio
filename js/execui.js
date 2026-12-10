@@ -379,7 +379,7 @@ XBIND.mondo = () => BIND.mondo();
 XVIEWS.carriera = () => {
   const e = S.exec, h = e.hist, ch = S.coach ? S.coach.hist : [], ph = S.hist;
   const tot = ph.reduce((a, x) => ({ pres: a.pres + x.pres, gol: a.gol + x.gol }), { pres: 0, gol: 0 });
-  return `<div class="grid">${lifeCareerCard()}${typeof exMatesHTML === 'function' ? exMatesHTML() : ''}${typeof bondsHTML === 'function' ? bondsHTML() : ''}
+  return `<div class="grid">${lifeCareerCard()}${typeof exMatesHTML === 'function' ? exMatesHTML() : ''}${typeof vitaHTML === 'function' ? vitaHTML() : ''}${typeof bondsHTML === 'function' ? bondsHTML() : ''}
    <div class="card"><h3>Da allenatore</h3>${ch.length ? `<div class="kv"><span>Stagioni</span><span>${ch.length}</span><span>Patentino più alto</span><span>${esc(bestLic())}</span></div>` : '<p class="mute">—</p>'}</div>
    <div class="card"><h3>Da calciatore</h3>${ph.length ? `<div class="kv"><span>Stagioni</span><span>${ph.length}</span><span>Presenze</span><span>${tot.pres}</span><span>Gol</span><span>${tot.gol}</span></div>` : `<p class="mute">${esc(PASSATO[e.from] ? PASSATO[e.from].n : '—')}</p>`}</div></div>`;
 };

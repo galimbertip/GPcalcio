@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.26.2', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.27.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -870,7 +870,7 @@ function weekly(pm) {
   const cur = ovr();
   let d;
   // crescita naturale (si cresce con l'età, come i compagni) + recupero verso il proprio potenziale
-  const q = trainQ * playQ * mor, slope = Math.max(0, p.pa * (interp(AGE_CURVE, age) - interp(AGE_CURVE, age - 1 / 52)));
+  const q = trainQ * playQ * mor * (typeof vitaGrowMul === 'function' ? vitaGrowMul() : 1), slope = Math.max(0, p.pa * (interp(AGE_CURVE, age) - interp(AGE_CURVE, age - 1 / 52)));
   if (target > cur) d = slope * clamp(q, 0.6, 1.3) + (target - cur) * 0.02 * q;
   else d = (target - cur) * 0.028 / Math.sqrt(tw.im.g);
   d += gauss() * 0.035;
@@ -884,7 +884,7 @@ function weekly(pm) {
 
   // condizione e morale
   if (pm && pm.played) p.cond = clamp(p.cond - pm.mins / 9, 40, 100);
-  p.cond = clamp(p.cond + 16 + tw.im.c + tw.rec - tw.load * 1.1 * tw.im.g, 30, 100);
+  p.cond = clamp(p.cond + 16 + tw.im.c + tw.rec - tw.load * 1.1 * tw.im.g - (typeof vitaCondCost === 'function' ? vitaCondCost() : 0), 30, 100);   // V.0.27.0: chi lavora arriva più stanco
   if (tw.cost) p.money = Math.max(0, p.money - tw.cost);
   if (pm) {
     if (pm.played) p.morale += pm.starter ? 2.5 : 1;
@@ -972,6 +972,8 @@ function addMsg(from, title, body, extra) {
       body: `${x.name} (${lgName(x)}) si è informata su di te. Giochi in prestito con ${club(S.player.clubId).name}, ma il cartellino appartiene a ${club(S.player.loan.o).name}: finché dura il prestito nessuno può trattare il tuo trasferimento. Se ne riparla a fine prestito.` }); }
     return null;
   }
+  // V.0.27.0: la famiglia nelle offerte
+  if (of && of.clubId != null && extra && (extra.type === 'offer' || extra.type === 'joboffer' || extra.type === 'execjob') && !of.renew && typeof vitaOfferNote === 'function') body = (body || '') + vitaOfferNote(of.clubId);
   if (of && of.kind === 'youth' && S.clubs[of.clubId] && S.clubs[of.clubId].parent != null) {
     const b = S.clubs[of.clubId], a = S.clubs[b.parent], fx = t => typeof t === 'string' ? t.split(b.name).join(a.name) : t;
     if (S.player && S.player.clubId === a.id) return null;

@@ -840,14 +840,14 @@ BIND.mondo = () => {
 VIEWS.carriera = () => {
   const h = S.hist, tot = h.reduce((a, x) => ({ pres: a.pres + x.pres, gol: a.gol + x.gol, ass: a.ass + x.ass }), { pres: 0, gol: 0, ass: 0 });
   const idols = Object.entries(S.clubStats).filter(([, v]) => v.pres > 0).sort((a, b) => b[1].pres - a[1].pres).slice(0, 5);
-  if (S.coach || S.exec) return `<div class="grid">${lifeCareerCard()}${typeof exMatesHTML === 'function' ? exMatesHTML() : ''}${typeof bondsHTML === 'function' ? bondsHTML() : ''}</div>`;
+  if (S.coach || S.exec) return `<div class="grid">${lifeCareerCard()}${typeof exMatesHTML === 'function' ? exMatesHTML() : ''}${typeof vitaHTML === 'function' ? vitaHTML() : ''}${typeof bondsHTML === 'function' ? bondsHTML() : ''}</div>`;
   return `<div class="grid"><div class="card" style="grid-column:1/-1"><h3>Storico stagioni</h3>
     ${h.length ? `<table><tr><th>Stagione</th><th>Età</th><th>Società</th><th class="hide-m">Squadra</th><th class="n">Pres</th><th class="n">Gol</th><th class="n hide-m">Ass</th><th class="n">Voto</th><th class="hide-m">Note</th></tr>
     ${h.map(x => `<tr><td>${x.stagione}</td><td>${x.eta}</td><td>${esc(x.club)}</td><td class="hide-m">${esc(x.squadra)}</td><td class="n">${x.pres}</td><td class="n">${x.gol}</td><td class="n hide-m">${x.ass}</td><td class="n">${x.voto ? x.voto.toFixed(2) : '—'}</td><td class="hide-m mute">${esc(x.note)}</td></tr>`).join('')}
     <tr><td colspan="4"><b>Totale</b></td><td class="n"><b>${tot.pres}</b></td><td class="n"><b>${tot.gol}</b></td><td class="n hide-m"><b>${tot.ass}</b></td><td colspan="2"></td></tr></table>` : '<p class="mute">La prima stagione si chiude a giugno.</p>'}</div>
    <div class="card"><h3>Trofei</h3>${S.player.trofei.length ? S.player.trofei.map(t => `<div>🏆 ${esc(t)}</div>`).join('') : '<p class="mute">Ancora nessuno</p>'}</div>
    <div class="card"><h3>Le tue maglie</h3>${idols.length ? `<table>${idols.map(([id, v]) => `<tr><td>${crest(S.clubs[id])}</td><td>${esc(S.clubs[id].name)}</td><td class="n">${v.pres} pres</td><td class="n">${v.gol} gol</td></tr>`).join('')}</table>` : '<p class="mute">—</p>'}
-    <p class="mute" style="font-size:.8rem">Dove diventi un idolo, un giorno potrebbero chiamarti come allenatore, dirigente… o presidente.</p></div>${typeof nazHTML === 'function' ? nazHTML() : ''}${typeof exMatesHTML === 'function' ? exMatesHTML() : ''}${typeof bondsHTML === 'function' ? bondsHTML() : ''}</div>`;
+    <p class="mute" style="font-size:.8rem">Dove diventi un idolo, un giorno potrebbero chiamarti come allenatore, dirigente… o presidente.</p></div>${typeof nazHTML === 'function' ? nazHTML() : ''}${typeof exMatesHTML === 'function' ? exMatesHTML() : ''}${typeof vitaHTML === 'function' ? vitaHTML() : ''}${typeof bondsHTML === 'function' ? bondsHTML() : ''}</div>`;
 };
 
 VIEWS.salva = () => `<div class="grid"><div class="card"><h3>Salvataggio</h3>

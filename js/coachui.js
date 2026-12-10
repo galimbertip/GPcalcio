@@ -283,7 +283,7 @@ CBIND.mondo = () => BIND.mondo();
 CVIEWS.carriera = () => {
   const co = S.coach, h = co.hist, ph = S.hist;
   const tot = ph.reduce((a, x) => ({ pres: a.pres + x.pres, gol: a.gol + x.gol }), { pres: 0, gol: 0 });
-  return `<div class="grid">${lifeCareerCard()}${typeof exMatesHTML === 'function' ? exMatesHTML() : ''}${typeof bondsHTML === 'function' ? bondsHTML() : ''}
+  return `<div class="grid">${lifeCareerCard()}${typeof exMatesHTML === 'function' ? exMatesHTML() : ''}${typeof vitaHTML === 'function' ? vitaHTML() : ''}${typeof bondsHTML === 'function' ? bondsHTML() : ''}
    <div class="card"><h3>Patentini</h3>${LIC_ORDER.map(l => `<div class="attr"><span>${LIC[l]}</span><b>${co.lic[l] ? seasonLabel(co.lic[l].season) : '—'}</b></div>`).join('')}</div>
    <div class="card"><h3>Da calciatore</h3>${ph.length ? `<div class="kv"><span>Stagioni</span><span>${ph.length}</span><span>Presenze</span><span>${tot.pres}</span><span>Gol</span><span>${tot.gol}</span><span>Trofei</span><span>${S.player.trofei.length}</span></div>` : `<p class="mute">${esc(PASSATO[co.from] ? PASSATO[co.from].n : '—')}</p>`}</div></div>`;
 };
