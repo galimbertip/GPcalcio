@@ -432,3 +432,76 @@ function presVisitHTML() {
     <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${wait ? `<span class="mute">Prossima visita tra ${wait} ${wait > 1 ? 'settimane' : 'settimana'}.</span>` : Object.entries(PRES_V).map(([k, n]) => `<button data-pv="${k}">${esc(n)}</button>`).join('')}</div>
     <p class="mute" style="font-size:.8rem">Una visita ogni sei settimane. Il premio partita costa (dipende dalla categoria) e dà un po' di forza per la prossima partita; la strigliata funziona solo dopo i passi falsi.</p></div>`;
 }
+
+/* ---------- V.0.27.1: le conferenze stampa del DS e del presidente ----------
+   La presentazione dei nuovi acquisti, il futuro del mister quando le cose vanno male, il bilancio a fine mercato,
+   gli obiettivi del presidente a inizio stagione. Le parole tornano qualche settimana dopo. */
+function xcRole() { const e = S.mode === 'exec' && S.exec, j = e && e.job; return j && (j.role === 'ds' || j.role === 'dt') ? 'ds' : j && j.role === 'pres' ? 'pres' : null; }
+function xcFans(d) { const e = S.exec; if (e.cl && e.cl.pres) e.cl.pres.fans = clamp(e.cl.pres.fans + d, 0, 100); }
+function xcConf(d) { const e = S.exec; if (e.board) e.board.conf = clamp(e.board.conf + d, 0, 100); }
+function xcRel(d) { if (xcRole() === 'ds' && S.exec.cl && S.exec.cl.ds) dsSt().rel = clamp(dsSt().rel + d, 0, 100); }
+function xcPos() { const cid = S.exec.job.clubId, cp = compOfClub(cid); if (!cp || !cp.table) return null; const t = sortedTable(cp); return { pos: t.findIndex(r => r.id === cid) + 1, n: t.length }; }
+function xcLater(k, w, d) { const e = S.exec; (e.xq = e.xq || []).push({ k, at: S.season * 60 + S.week + w, d: d || {}, cl: e.job.clubId }); }
+function xcFx(o) {   // effetti: tifosi (presidente), fiducia della società e rapporto con il mister (DS)
+  const r = xcRole(), t = [];
+  if (o.fans && r === 'pres') { xcFans(o.fans); t.push('umore dei tifosi ' + (o.fans > 0 ? '+' : '') + o.fans); }
+  if (o.conf && r === 'ds') { xcConf(o.conf); t.push('fiducia del presidente ' + (o.conf > 0 ? '+' : '') + o.conf); }
+  if (o.rel && r === 'ds') { xcRel(o.rel); t.push('rapporto con il mister ' + (o.rel > 0 ? '+' : '') + o.rel); }
+  if (o.rep) { S.exec.rep = clamp(S.exec.rep + o.rep, 0, 100); t.push('reputazione ' + (o.rep > 0 ? '+' : '') + o.rep); }
+  return { _r: (o._r || '') + (t.length ? ' (' + t.join(', ') + ')' : '') };
+}
+function xcWeek() {
+  const r = xcRole(), e = S.exec; if (!r) { if (e) e.xq = []; return; }
+  const cid = e.job.clubId, c = club(cid), now = S.season * 60 + S.week;
+  S.msgs.forEach(m => { if (m.type === 'event' && m.state === 'open' && /^x_/.test(m.ev || '') && (m.exp < S.week || (S.week === 1 && m.exp > 40))) resolveEvent(m.id, -1, true); });
+  // le parole che tornano
+  (e.xq || []).filter(q => q.at <= now && q.cl === cid).forEach(q => {
+    const p = xcPos(), exp = e.board && e.board.exp;
+    if (q.k === 'colpo') { const x = DB.pl[q.d.id]; if (!x || x.cl !== cid) return; const a = psAvg(x), ss = psSeason(x), pr = ss ? ss[1] : 0;
+      if (a != null && pr >= 4 && a < 6) { xcFans(-3); xcConf(-2); addMsg('Rassegna stampa', 'Il colpo che volevate?', `Alla presentazione avevi detto che ${mkNm(x)} era il colpo della stagione. Media voto ${a.toFixed(2)} in ${pr} partite: i giornali te lo ricordano e i tifosi mugugnano.`); }
+      else if (a != null && a >= 6.6) { xcFans(3); xcConf(2); addMsg('Rassegna stampa', 'Avevi ragione su ' + x.cognome, `Lo avevi presentato come il colpo della stagione e ${mkNm(x)} non ti sta smentendo: media voto ${a.toFixed(2)}. Applausi alla società.`); } }
+    else if (q.k === 'fiducia' && p) { const better = p.pos < q.d.pos;
+      if (better) { xcConf(3); xcFans(3); addMsg('Rassegna stampa', 'La fiducia ha pagato', `Quando tutti chiedevano la testa dell'allenatore lo hai confermato. Da ${q.d.pos}° a ${p.pos}°: la scelta si è rivelata giusta.`); }
+      else { xcConf(-4); xcFans(-3); addMsg('Rassegna stampa', 'Fiducia mal riposta?', `Avevi confermato l'allenatore senza se e senza ma. La squadra è ancora ${p.pos}°: ${r === 'pres' ? 'la piazza' : 'il presidente'} comincia a chiedere conto anche a te.`); } }
+    else if (q.k === 'mercato' && p && exp) { if (p.pos > exp + 2) { xcConf(-3); xcFans(-3); addMsg('Rassegna stampa', 'Il mercato da applausi', `A fine mercato avevi parlato di un mercato da applausi. Siamo ${p.pos}°, sotto l'obiettivo: i giornalisti rileggono le tue parole.`); } else if (p.pos <= exp) { xcConf(2); addMsg('Rassegna stampa', 'Il mercato ha funzionato', `Il mercato che avevi difeso in conferenza sta dando i suoi frutti: ${p.pos}° posto.`); } }
+    else if (q.k === 'obiettivo' && p) { if (q.d.alto && p.pos > Math.ceil(p.n / 3)) { xcFans(-8); addMsg('Curva', 'Avevate promesso di puntare in alto', `Il presidente a inizio stagione aveva promesso di puntare in alto: siamo ${p.pos}°. Striscione davanti alla sede.`); }
+      else if (q.d.alto) { xcFans(5); addMsg('Rassegna stampa', 'Promessa mantenuta', `Il presidente aveva detto di puntare in alto, ed eccoci: ${p.pos}°. La piazza sogna.`); }
+      else if (q.d.trans && p.pos <= Math.ceil(p.n / 2)) { xcFans(6); addMsg('Rassegna stampa', 'Altro che transizione', `Doveva essere un anno di transizione e invece siamo ${p.pos}°: i tifosi si divertono.`); } }
+  });
+  e.xq = (e.xq || []).filter(q => q.at > now && q.cl === cid);
+  if (S.msgs.some(m => m.type === 'event' && m.state === 'open')) return;
+  e.xcd = e.xcd || {}; const cd = (k, w) => !e.xcd[k] || now - e.xcd[k] >= w, go = (k, d) => { if (spawnEvent(EVENTS.find(v => v.k === k), d)) e.xcd[k] = now; };
+  // gli obiettivi del presidente
+  if (r === 'pres' && S.week >= 1 && S.week <= 4 && cd('x_obj', 40)) return go('x_obj', {});
+  // la presentazione dei nuovi acquisti
+  const q = (e.prQ || []).filter(id => DB.pl[id] && DB.pl[id].cl === cid); e.prQ = [];
+  if (q.length && cd('x_pres', 3)) { const x = q.map(id => DB.pl[id]).sort((a, b) => b.ovr - a.ovr)[0]; if (x.ovr >= c.str - 1 || R() < 0.4) return go('x_pres', { id: x.id, n: mkNm(x) }); }
+  // il futuro del mister
+  const tb = compOfClub(cid) && compOfClub(cid).table && compOfClub(cid).table[cid];
+  if (tb) { e.xh = (e.xh || []).filter(h => h.s === S.season).concat([{ s: S.season, g: tb.g, pt: tb.pt }]).slice(-10);
+    const old = e.xh.find(h => tb.g - h.g >= 4); if (old && tb.pt - old.pt <= 1 && S.week <= END_WEEK - 3 && cd('x_crisi', 10)) { const p = xcPos(); return go('x_crisi', { pos: p ? p.pos : 0 }); } }
+  // il bilancio del mercato, alla chiusura della finestra
+  const open = mkSess(c.tier).open; if (e.xmo && !open && cd('x_merc', 10)) { e.xmo = open; return go('x_merc', {}); } e.xmo = open;
+}
+if (typeof EVENTS !== 'undefined') EVENTS.push(
+  { k: 'x_pres', once: 999, from: 'Ufficio stampa', when: () => false, t: (c, d) => 'Presentazione di ' + d.n,
+    b: (c, d) => `Sala stampa piena per la presentazione di ${d.n}. La prima domanda è per te: «Che giocatore avete preso?»`, def: 1,
+    o: [['È il colpo che volevamo', (c, m) => { const x = DB.pl[m.data.id]; if (x) umAdd(x, 10); xcLater('colpo', 10, { id: m.data.id }); return xcFx({ fans: 3, conf: 1, _r: 'Titoloni sui giornali. Adesso però ci si aspetta molto da lui.' }); }],
+        ['Un giocatore utile, vedremo sul campo', (c, m) => { const x = DB.pl[m.data.id]; if (x) umAdd(x, 3); return xcFx({ _r: 'Parole equilibrate. Il giocatore si sente a suo agio.' }); }],
+        ['Parlerà il campo', (c, m) => { const x = DB.pl[m.data.id]; if (x) umAdd(x, -3); return xcFx({ fans: -1, _r: 'Freddezza in sala. Il giocatore si aspettava qualche parola in più.' }); }]] },
+  { k: 'x_crisi', once: 999, from: 'Ufficio stampa', when: () => false, t: 'Conferenza stampa: il futuro dell\'allenatore',
+    b: (c, d) => `Un punto nelle ultime quattro partite, ${d.pos ? d.pos + '° posto' : 'classifica che preoccupa'}. I giornalisti hanno una sola domanda: «L'allenatore è in discussione?»`, def: 1,
+    o: [['Il mister non è in discussione', (c, m) => { xcLater('fiducia', 6, { pos: m.data.pos || 99 }); return xcFx({ rel: 12, fans: -2, _r: 'Il mister ti ha chiamato per ringraziarti. Adesso però la squadra deve rispondere.' }); }],
+        ['Valutiamo tutto, a fine settimana decideremo', () => xcFx({ rel: -12, conf: 1, fans: 1, _r: 'L\'allenatore l\'ha letta sui giornali. Al centro sportivo il clima è gelido.' })],
+        ['Nessun commento', () => xcFx({ rel: -4, _r: 'Il silenzio fa più rumore delle parole.' })]] },
+  { k: 'x_merc', once: 999, from: 'Ufficio stampa', when: () => false, t: 'Conferenza stampa: il bilancio del mercato',
+    b: () => 'Il mercato si è chiuso. Conferenza stampa di fine sessione: «Siete soddisfatti delle operazioni?»', def: 1,
+    o: [['Un mercato da applausi', () => { xcLater('mercato', 10, {}); return xcFx({ fans: 3, conf: 1, _r: 'Entusiasmo tra i tifosi. Le tue parole verranno ricordate.' }); }],
+        ['Manca ancora qualcosa, lo ammetto', () => xcFx({ rel: 5, conf: -1, _r: 'L\'allenatore apprezza la sincerità.' })],
+        ['Colpa dei procuratori e dei prezzi folli', () => xcFx({ rep: -1, _r: 'Qualche agente non l\'ha presa bene. Ai tifosi non interessa.' })]] },
+  { k: 'x_obj', once: 999, from: 'Ufficio stampa', when: () => false, t: 'Il presidente presenta la stagione',
+    b: () => 'Conferenza stampa di inizio stagione. I giornalisti chiedono al presidente l\'obiettivo.', def: 1,
+    o: [['Puntiamo in alto', () => { xcLater('obiettivo', 22, { alto: 1 }); return xcFx({ fans: 6, _r: 'La piazza si accende. Adesso servono i risultati.' }); }],
+        ['Un obiettivo realistico, passo dopo passo', () => xcFx({ fans: 1, _r: 'Parole sensate.' })],
+        ['È un anno di transizione', () => { xcLater('obiettivo', 22, { trans: 1 }); return xcFx({ fans: -5, _r: 'I tifosi si aspettavano di più.' }); }]] }
+);

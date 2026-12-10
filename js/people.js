@@ -304,6 +304,7 @@ function bondWeek() {
   if (who === 'player') bondWeekPlayer(now); else if (who === 'coach') bondWeekCoach(now); else bondWeekExec(now);
   bondConseq(now, who);
   if (typeof vitaWeek === 'function') vitaWeek();   // V.0.27.0: la vita fuori dal campo
+  fwWeek();   // V.0.27.1: i saluti
   S.bondCd = S.bondCd || {};
   if (typeof bondLife === 'function') bondLife(now, who);
   if (typeof cMemRun === 'function') cMemRun(now, who);
@@ -564,3 +565,39 @@ if (typeof EVENTS !== 'undefined') EVENTS.push(
         ['Sì, ma salto l\'addio al celibato (ho la partita)', (c, m) => { bondAdd(m.data.key, 12); return { money: -350, morale: 5, fid: 1 }; }, 'Capisce, e ti aspetta al pranzo.'],
         ['Non me la sento', (c, m) => { bondAdd(m.data.key, -20); return { morale: -3 }; }, 'Ha chiesto a un altro. Qualcosa si è incrinato.']] }
 );
+
+/* ---------- V.0.27.1: i saluti ----------
+   A fine carriera da calciatore: la curva della società dove sei stato un idolo, la partita d'addio, gli amici e i
+   vecchi allenatori che ti scrivono, chi ti è stato vicino. Quando lasci una società dopo tante stagioni (calciatore,
+   allenatore, dirigente), ti salutano la curva, il capitano o il presidente. */
+function fwBondMsgs(mode) {
+  const L = Object.values(bonds()), out = [];
+  L.filter(b => b.v >= 40 && (b.t === 'amico' || b.t === 'mentore')).sort((a, b) => b.v - a.v).slice(0, 2).forEach(b => out.push([b.n, mode === 'player' ? 'Mi mancherai in campo' : 'Che carriera', mode === 'player' ? `${b.n}: «Ho saputo. Quante ne abbiamo passate insieme… Mi mancherai in campo. Ma adesso ci vediamo più spesso, promesso?»` : `${b.n}: «Che carriera, amico mio. Sono orgoglioso di averne fatto un pezzo con te.»`]));
+  L.filter(b => b.v >= 35 && (b.t === 'mister' || b.t === 'pres' || b.t === 'ds')).sort((a, b) => b.v - a.v).slice(0, 1).forEach(b => out.push([b.n, 'Grazie di tutto', `${b.n}: «Ho visto che hai smesso. È stato un piacere lavorare con te: persone così nel calcio ce ne sono poche.»`]));
+  L.filter(b => b.v <= -40 && b.t === 'rivale').sort((a, b) => a.v - b.v).slice(0, 1).forEach(b => out.push([b.n, 'Rispetto', `${b.n}: «Non ci siamo mai presi, lo sai. Ma in campo non ti tiravi mai indietro. Rispetto.»`]));
+  return out;
+}
+function fwPlayerRetire() {
+  const p = S.player, cs = Object.entries(S.clubStats || {}).sort((a, b) => b[1].pres - a[1].pres), tot = cs.reduce((a, [, v]) => ({ pres: a.pres + v.pres, gol: a.gol + v.gol }), { pres: 0, gol: 0 });
+  const top = cs[0] && S.clubs[cs[0][0]] ? { c: S.clubs[cs[0][0]], v: cs[0][1] } : null;
+  addMsg('GPverse', 'La tua carriera da calciatore', `${tot.pres} presenze e ${tot.gol} gol con ${cs.filter(([, v]) => v.pres > 0).length} società${(p.trofei || []).length ? ', ' + p.trofei.length + ' trofei' : ''}. ${top ? 'La maglia che hai indossato di più: ' + top.c.name + ' (' + top.v.pres + ' presenze).' : ''}`);
+  if (top && top.v.pres >= 80) { p.rep = clamp(p.rep + 2, 0, 100); addMsg('Curva — ' + top.c.name, 'Grazie, ' + p.cognome, `Domenica, prima della partita, la curva del ${top.c.name} ha srotolato uno striscione lungo tutto il settore: «${top.v.pres} volte con noi. Grazie ${p.nome}». Applausi da tutto lo stadio.`); }
+  if (top && (p.rep >= 55 || tot.pres >= 300)) addMsg('Presidente — ' + top.c.name, 'La tua partita d\'addio', `Il ${top.c.name} organizza la tua partita d'addio a fine stagione: i tuoi vecchi compagni contro le glorie del club, stadio aperto e incasso in beneficenza. Sei tu a scegliere chi invitare.`);
+  fwBondMsgs('player').forEach(([f, t, b]) => addMsg(f, t, b));
+  const v = S.vita; if (v && v.partner) addMsg(v.partner.n, 'Le domeniche sono nostre', `${v.partner.n}: «Sono ${v.partner.g === 'm' ? 'fiero' : 'fiera'} di te. E adesso le domeniche sono finalmente nostre.»${v.figli.length ? ' ' + v.figli.map(f => f.n).join(' e ') + ' ti hanno disegnato una coppa enorme.' : ''}`);
+}
+// lasciare una società dopo tante stagioni
+function fwWeek() {
+  const who = !S.mode || S.mode === 'player' ? 'player' : S.mode;
+  const cur = who === 'player' ? (S.player.status === 'senior' ? S.player.clubId : null) : who === 'coach' ? (S.coach && S.coach.job ? S.coach.job.clubId : null) : (S.exec && S.exec.job ? S.exec.job.clubId : null);
+  const f = S.fwJ;
+  if (!f || f.m !== who) { S.fwJ = cur != null ? { cl: cur, s0: S.season, m: who } : null; return; }
+  if (cur === f.cl) return;
+  const yrs = S.season - f.s0, c = S.clubs[f.cl];
+  if (c && yrs >= 3 && !(who === 'player' && S.player.status === 'retired')) {
+    if (who === 'player') addMsg('Curva — ' + c.name, 'Il saluto della curva', `Dopo ${yrs} stagioni con la maglia del ${c.name}, la curva ti saluta con un coro e uno striscione: «Ovunque andrai, qui sarai sempre a casa». Il capitano ti ha regalato la maglia firmata da tutti.`);
+    else if (who === 'coach') addMsg('Capitano — ' + c.name, 'Grazie, mister', `Il capitano, a nome di tutta la squadra: «${yrs} stagioni insieme. Ci ha insegnato tanto, mister. In bocca al lupo.» I tifosi ti hanno salutato con un applauso all'ultimo allenamento aperto.`);
+    else addMsg('Presidente — ' + c.name, 'Un saluto dalla società', `${yrs} stagioni insieme. Il presidente ti ha voluto salutare con una cena con tutta la società: «Qui la porta resta sempre aperta».`);
+  }
+  S.fwJ = cur != null ? { cl: cur, s0: S.season, m: who } : null;
+}

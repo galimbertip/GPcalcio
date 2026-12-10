@@ -373,6 +373,7 @@ function mkDone(n, x) {
   const rt = n.rate || 1, first = Math.round(n.fee / rt), extFee = n.f === 'sv' && x.ext ? x.ext.fee : 0, cost = first + (c.bf || 0) + (n.want.comm || 0) + extFee;   // dall'estero: il cartellino al club straniero
   if (n.kind !== 'ren' && cost > b.tr) { n.st = 'ko'; n.end = mkNow(); return mkPost(n, 'Operazione bloccata: ' + mkNm(x), `L'amministrazione blocca tutto: servono ${eur(cost)} e nel budget ne restano ${eur(Math.round(b.tr))}.`, false); }
   b.tr -= cost; n.st = 'ok'; n.end = mkNow();
+  if (n.kind === 'buy') (e.prQ = e.prQ || []).push(x.id);   // V.0.27.1: la presentazione
   if (rt > 1) { const mm = MK(); mm.inst = mm.inst || []; for (let i = 1; i < rt; i++) mm.inst[i - 1] = (mm.inst[i - 1] || 0) + Math.round((n.fee - first) / (rt - 1)); }
   if (n.cp != null && DB.pl[n.cp] && DB.pl[n.cp].cl === n.buyer && n.kind === 'buy') { const y = DB.pl[n.cp]; dbMove(y, n.seller, 'contropartita'); y.ct = Math.max(y.ct || 1, 2); n.cpDone = mkNm(y); }
   e.attrs.tra = clamp(e.attrs.tra + 0.08, 1, 20);

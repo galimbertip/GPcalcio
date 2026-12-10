@@ -318,6 +318,7 @@ function execWeekly() {
   if (typeof capWeek === 'function') capWeek();   // e il capitano
   if (typeof bondWeek === 'function') bondWeek();   // V.0.26.0: i legami
   if (typeof lwExecWeek === 'function') lwExecWeek();   // V.0.26.2: controllo sui prestiti
+  if (typeof xcWeek === 'function') xcWeek();   // V.0.27.1: conferenze stampa del DS e del presidente
 }
 function execEvents() {
   const e = E_(), w = S.week;

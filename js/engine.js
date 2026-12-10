@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.27.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.27.1', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -1443,6 +1443,7 @@ function retire(reason) {
   p.status = 'retired'; p.retired = { age: ageNow(), season: seasonLabel(S.season), reason };
   S.msgs.forEach(m => { if (m.state === 'open') m.state = 'expired'; });
   addMsg('GPverse', 'Fine della carriera da calciatore', `Ti sei ritirato a ${ageNow()} anni. La tua storia nel calcio però non è finita: dalla Panoramica puoi iniziare la carriera da allenatore, partendo dalla gavetta.`);
+  if (typeof fwPlayerRetire === 'function') fwPlayerRetire();   // V.0.27.1: i saluti
 }
 
 /* ---------- partita: creazione e avanzamento ---------- */
