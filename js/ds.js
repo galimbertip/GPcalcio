@@ -363,3 +363,72 @@ function dsUmHTML() {
     <p class="mute" style="font-size:.8rem">L'umore dipende da quanto gioca rispetto al suo posto in rosa e dai colloqui. Chi è scontento chiede di più per rinnovare o non rinnova; chi è felice fa uno sconto. Le promesse vanno mantenute.</p></div>`;
 }
 function dsUmBind() { document.querySelectorAll('[data-dsum]').forEach(s => s.onchange = () => { if (!s.value) return; toast(dsPlTalk(+s.dataset.dsum, s.value)); saveLocal(); render(); }); }
+
+/* ---------- V.0.25.9: promesse all'acquisto, il capitano voce dello spogliatoio, il presidente nello spogliatoio ---------- */
+// [nome, quanto deve giocare (quota di presenze), quanto convince nel contratto]
+const PRM_T = { tit: ['Sarà titolare', 0.65, 1.12], rot: ['Giocherà con continuità', 0.4, 1.06], gio: ['Spazio per crescere', 0.2, 1.03] };
+// ogni 8 settimane di stagione: la promessa viene verificata; dopo una stagione scade
+function prmWeek() {
+  if (typeof DB === 'undefined' || !DB || !DB.pl || S.week > END_WEEK || S.week < 10) return;
+  const mine = S.mode === 'exec' && typeof mkMine === 'function' ? mkMine() : null; if (mine == null) return;
+  const now = S.season * 60 + S.week;
+  rosterOf(mine).forEach(x => {
+    const P = x.prm; if (!P || !PRM_T[P.k]) return;
+    if (now - P.w > 60) { delete x.prm; return; }                 // dopo un anno la promessa è chiusa
+    if (now - P.w < 8 || (P.ch && now - P.ch < 8)) return;
+    P.ch = now;
+    const ss = psSeason(x), cp = compOfClub(mine), g = cp && cp.table && cp.table[mine] ? cp.table[mine].g || 0 : 0; if (g < 5) return;
+    const share = Math.min(1, (ss ? ss[1] : 0) / g), need = PRM_T[P.k][1];
+    if (share + 0.08 < need) {
+      umAdd(x, -12); P.ko = (P.ko || 0) + 1;
+      addMsg('Il procuratore di ' + x.cognome, 'Promessa non mantenuta: ' + x.nome + ' ' + x.cognome, `Al momento dell'acquisto gli avevate promesso: «${PRM_T[P.k][0].toLowerCase()}». Ha giocato ${Math.round(share * 100)}% delle partite. Così non va: ${P.ko >= 2 ? 'vuole andare via.' : 'parlatene con il mister.'}`);
+      if (P.ko >= 2) { MK().sale[x.id] = 'v'; delete x.prm; }
+    } else umAdd(x, 2);
+  });
+}
+// il capitano parla a nome della squadra (allenatore, DS, presidente)
+function capWeek() {
+  const now = S.season * 60 + S.week; if (S.week < 6 || S.week > END_WEEK) return;
+  if (S.mode === 'coach') {
+    const co = S.coach, t = co && co.team, j = co && co.job; if (!t || !j || j.role !== 'capo' || j.team !== 'S') return;
+    const caps = clubCaps(j.clubId), cap = t.roster.find(x => x.id === caps.cap); if (!cap) return;
+    const sad = t.roster.filter(x => x.um != null && x.um < 35), avg = t.roster.reduce((a, x) => a + (x.um == null ? 62 : x.um), 0) / t.roster.length;
+    if (cap.um != null && cap.um < 35) t.morale = clamp(t.morale - 1, 10, 100);   // un capitano scontento pesa su tutti
+    if (co.capW && now - co.capW < 8) return;
+    if (sad.length >= 4 || avg < 45 || t.morale < 40) {
+      co.capW = now;
+      addMsg('Il capitano ' + cap.nome + ' ' + cap.cognome, 'Il capitano parla per la squadra', `Mister, parlo a nome del gruppo. ${t.morale < 40 ? 'Lo spogliatoio è giù: servono una vittoria e qualche parola giusta.' : 'Diversi ragazzi sono scontenti.'}${sad.length ? ' In particolare ' + sad.slice(0, 3).map(x => x.cognome).join(', ') + ': giocano poco e iniziano a lamentarsi.' : ''} Un colloquio con loro, o una serata di squadra, aiuterebbe.`);
+    } else if (avg > 72 && t.morale > 70 && R() < 0.3) { co.capW = now; addMsg('Il capitano ' + cap.nome + ' ' + cap.cognome, 'Lo spogliatoio è con te', 'Mister, glielo dico a nome di tutti: il gruppo crede in quello che facciamo. Andiamo avanti così.'); t.morale = clamp(t.morale + 2, 10, 100); }
+    return;
+  }
+  if (S.mode === 'exec' && typeof mkMine === 'function' && S.exec.job) {
+    const mine = mkMine(); if (mine == null) return;
+    const ros = rosterOf(mine), caps = clubCaps(mine), cap = ros.find(x => x.id === caps.cap); if (!cap) return;
+    const st = S.exec.capW || 0; if (now - st < 10) return;
+    const sad = ros.filter(x => dbUm(x) < 35);
+    if (sad.length >= 5) { S.exec.capW = now;
+      addMsg('Il capitano ' + cap.nome + ' ' + cap.cognome, 'Il capitano viene in sede', `${S.exec.job.role === 'pres' ? 'Presidente' : 'Direttore'}, parlo a nome dello spogliatoio: ${sad.length} compagni giocano poco e sono scontenti (${sad.slice(0, 4).map(x => x.cognome).join(', ')}). ${S.exec.job.role === 'pres' ? 'Una sua visita nello spogliatoio farebbe bene.' : 'Ci parli, o li faccia giocare altrove.'}`); }
+  }
+}
+// il presidente nello spogliatoio (una visita ogni sei settimane) e il premio partita
+const PRES_V = { parla: 'Discorso alla squadra', premio: 'Premio partita per la prossima vittoria', cena: 'Cena con la squadra', strig: 'Strigliata dopo una sconfitta' };
+function presVisit(k) {
+  const cid = typeof presCid === 'function' ? presCid() : null; if (cid == null || !PRES_V[k]) return '';
+  const e = S.exec, now = S.season * 60 + S.week; if (e.pvW && now - e.pvW < 6) return 'Sei passato da poco: troppe visite tolgono effetto';
+  const c = club(cid), cp = compOfClub(cid), tab = cp && cp.table ? sortedTable(cp) : [], pos = tab.findIndex(r => r.id === cid) + 1, good = pos > 0 && pos <= Math.ceil(tab.length / 2);
+  const ros = rosterOf(cid); let txt = '';
+  if (k === 'parla') { ros.forEach(x => umAdd(x, good ? 3 : 2)); txt = good ? 'Applausi nello spogliatoio: la squadra sente la società vicina (umore della rosa in su).' : 'Hai parlato di unità e di fiducia: i ragazzi apprezzano (umore in su).'; }
+  else if (k === 'premio') { const cost = Math.round(Math.max(2000, (c.tier <= 1 ? 300000 : c.tier <= 2 ? 60000 : c.tier <= 4 ? 8000 : 2500)) / 500) * 500; c.pbo = { until: now + 1, v: 0.8 }; if (typeof presBook === 'function') presBook('ev', -cost); ros.forEach(x => umAdd(x, 2)); txt = `Premio di ${eur(cost)} se vincete la prossima: la squadra va in campo più carica (un po' di forza in più questa settimana).`; }
+  else if (k === 'cena') { ros.forEach(x => umAdd(x, 4)); txt = 'Una bella serata: si ride, si parla, il gruppo si unisce (umore della rosa in su).'; }
+  else if (k === 'strig') { if (good) { ros.forEach(x => umAdd(x, -4)); txt = 'Una strigliata mentre la squadra va bene? I giocatori non capiscono (umore in giù).'; } else { ros.forEach(x => umAdd(x, -2)); c.pbo = { until: now + 1, v: 0.5 }; txt = 'Parole dure. Qualcuno abbassa lo sguardo: in campo ci metteranno qualcosa in più, ma il clima è teso.'; } }
+  e.pvW = now;
+  addMsg('Spogliatoio — ' + c.name, PRES_V[k], txt);
+  return 'Fatto: il resoconto è in Posta';
+}
+function presVisitHTML() {
+  const e = S.exec, now = S.season * 60 + S.week, wait = e.pvW && now - e.pvW < 6 ? 6 - (now - e.pvW) : 0;
+  const cid = presCid(), ros = rosterOf(cid), um = ros.length ? Math.round(ros.reduce((a, x) => a + dbUm(x), 0) / ros.length) : 62, sad = ros.filter(x => dbUm(x) < 35);
+  return `<div class="card"><h3>Lo spogliatoio</h3><div class="kv"><span>Umore della rosa</span><span>${typeof umFace === 'function' ? umFace(um) : ''} ${confBar(um)}</span><span>Scontenti</span><span>${sad.length ? sad.slice(0, 6).map(x => esc(x.cognome)).join(', ') : 'nessuno'}</span></div>
+    <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${wait ? `<span class="mute">Prossima visita tra ${wait} ${wait > 1 ? 'settimane' : 'settimana'}.</span>` : Object.entries(PRES_V).map(([k, n]) => `<button data-pv="${k}">${esc(n)}</button>`).join('')}</div>
+    <p class="mute" style="font-size:.8rem">Una visita ogni sei settimane. Il premio partita costa (dipende dalla categoria) e dà un po' di forza per la prossima partita; la strigliata funziona solo dopo i passi falsi.</p></div>`;
+}

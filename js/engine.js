@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.25.8', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.25.9', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -235,7 +235,7 @@ function youthGrowth(comp) {
   const a = comp.age0 + Math.min(Math.max((comp.w0 || 1) - 1, 0), 39) / 52, w = Math.min(Math.max(S.week - (comp.w0 || 1), 0), 39 - Math.min((comp.w0 || 1) - 1, 39)) / 52;
   return interp(AGE_CURVE, a + w) / interp(AGE_CURVE, a);
 }
-function teamStr(comp, id) { return comp.kind === 'senior' ? S.clubs[id].str + (typeof clubCondMod === 'function' ? clubCondMod(id) : 0) : comp.str[id] * youthGrowth(comp); }   // stanchezza e stress di squadra
+function teamStr(comp, id) { return comp.kind === 'senior' ? S.clubs[id].str + (typeof clubCondMod === 'function' ? clubCondMod(id) : 0) + (S.clubs[id].pbo && S.clubs[id].pbo.until >= S.season * 60 + S.week ? S.clubs[id].pbo.v : 0) : comp.str[id] * youthGrowth(comp); }   // stanchezza e stress di squadra
 function sortedTable(comp) {
   return Object.entries(comp.table).map(([id, r]) => Object.assign({ id: +id }, r))
     .sort((a, b) => b.pt - a.pt || (b.gf - b.gs) - (a.gf - a.gs) || b.gf - a.gf || a.id - b.id);

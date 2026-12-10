@@ -236,7 +236,7 @@ function mkTermsTxt(n) {
   if (n.gm) t.push('minutaggio garantito');
   return t.join(' · ');
 }
-function mkContrTxt(c) { return c ? `${eur(c.w)} l'anno per ${c.y} ${c.y > 1 ? 'stagioni' : 'stagione'}${c.bf ? ' · bonus alla firma ' + eur(c.bf) : ''}${c.cr ? ' · clausola rescissoria ' + eur(c.cr) : ''}` : ''; }
+function mkContrTxt(c) { return c ? `${eur(c.w)} l'anno per ${c.y} ${c.y > 1 ? 'stagioni' : 'stagione'}${c.pr && PRM_T[c.pr] ? ' · promessa: ' + PRM_T[c.pr][0].toLowerCase() : ''}${c.bf ? ' · bonus alla firma ' + eur(c.bf) : ''}${c.cr ? ' · clausola rescissoria ' + eur(c.cr) : ''}` : ''; }
 // ogni passaggio della trattativa è un messaggio in Posta (e la trattativa resta visibile in Trattative)
 function mkPost(n, title, body, open) {
   S.msgs.forEach(m => { if (m.type === 'mkneg' && m.neg === n.id && m.state === 'open') m.state = 'closed'; });
@@ -357,6 +357,7 @@ function mkPlResp(n, x) {
   eff *= Math.pow(0.95, Math.max(0, Math.abs(c.y - w.y) - 1));
   if (c.cr && c.cr < Math.max(mkValue(x) * 1.5, 20000)) eff *= 1.04;
   if (c.cr && c.cr > mkValue(x) * 4) eff *= 0.97;
+  if (c.pr && PRM_T[c.pr]) eff *= PRM_T[c.pr][2];   // V.0.25.9: la promessa sul ruolo convince
   n.prnd++;
   if (eff >= w.w * n.k2) return mkDone(n, x);
   if (n.prnd < 3 && eff >= w.w * 0.7) {
@@ -381,7 +382,8 @@ function mkDone(n, x) {
   }
   if (n.f === 'pz') {
     x.pre = { c: n.buyer, w: c.w, y: c.y, cr: c.cr || 0 };
-    return mkPost(n, 'Precontratto firmato: ' + mkNm(x), `${mkNm(x)} ha firmato con ${me.name}: arriverà a parametro zero a fine stagione, quando scade il contratto con ${club(from).name}. ${mkContrTxt(c)}.`, false);
+    if (c.pr && PRM_T[c.pr]) { x.prm = { k: c.pr, s: S.season, w: S.season * 60 + S.week }; }   // V.0.25.9: la promessa fatta all'acquisto
+  return mkPost(n, 'Precontratto firmato: ' + mkNm(x), `${mkNm(x)} ha firmato con ${me.name}: arriverà a parametro zero a fine stagione, quando scade il contratto con ${club(from).name}. ${mkContrTxt(c)}.`, false);
   }
   const loan = LN_LOANS.includes(n.f), ct = x.ct;
   const extN = x.ext ? x.ext.n + ' (' + x.ext.paese + ')' : null; delete x.ext;
@@ -389,6 +391,7 @@ function mkDone(n, x) {
   if (loan) { x.ct = ct; x.ln = { o: from, u: lnEnd(n.dur), dr: n.risc || 0, ob: n.f === 'ob' || n.f === 'obc' ? 1 : 0, w0: x.w || 0 }; if (n.f === 'obc' && n.c) x.ln.c = n.c; if (n.dur > 1) x.ln.d = 2; if (n.rb && n.f !== 'pre') x.ln.rb = n.rb; }
   else { x.ct = c.y; if (c.cr) x.cr = c.cr; else delete x.cr; if (n.so && from >= 0) x.so = [from, n.so]; }
   x.w = c.w; MK().kn[x.id] = 100; MK().short = MK().short.filter(i => i !== x.id);
+  if (c.pr && PRM_T[c.pr]) x.prm = { k: c.pr, s: S.season, w: S.season * 60 + S.week };   // V.0.25.9: la promessa fatta all'acquisto
   mkPost(n, (loan ? 'In prestito: ' : 'Colpo di mercato: ') + mkNm(x),
     `${mkNm(x)} (${mkR(x)}, ${plEta(x)} anni) è un nuovo giocatore di ${me.name}` + (from >= 0 ? ` dal ${club(from).name}` : ' (era svincolato)') + `.\nFormula: ${mkTermsTxt(n)}.\nContratto: ${mkContrTxt(c)}.` +
     (n.want.comm ? `\nCommissione al procuratore: ${eur(n.want.comm)}.` : '') + (loan ? `\nIl prestito dura fino al 30 giugno ${x.ln.u + 1}${n.f === 'ob' ? ': poi il riscatto è obbligatorio' : n.f === 'obc' ? ': poi il riscatto è obbligatorio ' + lnCondTxt(n.c) : n.f === 'dr' ? ': poi potrai decidere se riscattarlo' : ''}.` : ''), false);
@@ -415,7 +418,7 @@ function mkAct(id, act, data) {
   if (n.st === 'pl') {
     if (act === 'acc') { n.offer = { w: n.want.w, y: n.want.y, bf: 0, cr: 0 }; return mkDone(n, x) || 'Firmato!'; }
     if (act === 'con') {
-      n.offer = { w: Math.max(0, Math.round(data.w / 100) * 100), y: clamp(data.y, 1, 5), bf: Math.max(0, data.bf || 0), cr: Math.max(0, data.cr || 0) };
+      n.offer = { w: Math.max(0, Math.round(data.w / 100) * 100), y: clamp(data.y, 1, 5), bf: Math.max(0, data.bf || 0), cr: Math.max(0, data.cr || 0), pr: data.pr && PRM_T[data.pr] ? data.pr : '' };
       n.turn = 'them'; n.due = mkNow() + 1;
       mkPost(n, 'Proposta di contratto a ' + mkNm(x), `Hai proposto ${mkContrTxt(n.offer)}. Risposta la settimana prossima.`, null); return 'Proposta inviata';
     }

@@ -576,6 +576,7 @@ function coachWeekly() {
     if (j.role !== 'capo') staffWeek();
     if (typeof rqCoachWeek === 'function') rqCoachWeek();     // risposte alle richieste alla società
     if (typeof umWeek === 'function') umWeek();               // V.0.25.5: umore dei giocatori e promesse
+    if (typeof capWeek === 'function') capWeek();             // V.0.25.9: il capitano parla per la squadra
   }
   if (typeof agWeek === 'function') agWeek();   // V.0.25.3: il mandato al procuratore
   const age = ageNow();

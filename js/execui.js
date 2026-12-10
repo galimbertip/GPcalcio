@@ -244,9 +244,10 @@ async function mkContractUI(n) {
     <label>Ingaggio annuo (€)</label><input id="cW" type="number" min="0" step="100" value="${Math.round(w.w * 0.93 / 100) * 100}" oninput="moneyHint(this)"><span class="money-hint"></span>
     <label>Durata${n.kind === 'ren' ? ' (dalla prossima stagione)' : ''}</label><select id="cY">${[1, 2, 3, 4, 5].map(k => `<option ${k === w.y ? 'selected' : ''}>${k}</option>`).join('')}</select>
     <label>Bonus alla firma (€, dal budget trasferimenti)</label><input id="cB" type="number" min="0" step="500" value="0" oninput="moneyHint(this)"><span class="money-hint"></span>
+    ${n.kind !== 'ren' ? `<label>Promessa sul ruolo (convince il giocatore, ma va mantenuta)</label><select id="cP"><option value="">nessuna promessa</option>${Object.entries(PRM_T).map(([k, v]) => `<option value="${k}">${esc(v[0])}</option>`).join('')}</select>` : ''}
     ${pro ? '<label>Clausola rescissoria (€, 0 = nessuna)</label><input id="cR" type="number" min="0" step="10000" value="0" oninput="moneyHint(this)"><span class="money-hint"></span>' : ''}
     <p class="mute" style="font-size:.8rem">Il bonus alla firma conta come ingaggio spalmato sugli anni. Una clausola bassa piace al giocatore (può liberarsi più facilmente), una molto alta no.</p>`,
-    [['Annulla'], ['Proponi', 'pri']], () => ({ w: +$('#cW').value || 0, y: +$('#cY').value || 1, bf: +$('#cB').value || 0, cr: $('#cR') ? +$('#cR').value || 0 : 0 }));
+    [['Annulla'], ['Proponi', 'pri']], () => ({ w: +$('#cW').value || 0, y: +$('#cY').value || 1, bf: +$('#cB').value || 0, cr: $('#cR') ? +$('#cR').value || 0 : 0, pr: $('#cP') ? $('#cP').value : '' }));
   if (r.i !== 1) return;
   toast(mkAct(n.id, 'con', r.data)); saveLocal(); render();
 }
@@ -496,11 +497,12 @@ XBIND.pstaff = () => {
 XVIEWS.psquadra = () => {
   const cid = presCid(), caps = typeof clubCaps === 'function' ? clubCaps(cid) : null, c = club(cid), ros = rosterOf(cid).slice().sort((a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo) || b.ovr - a.ovr), xi = new Set(dbBestXI(ros).map(x => x.id));
   const news = (DB.news || []).filter(n => n[2] === cid || n[3] === cid).slice(-12).reverse();
-  return `<div class="grid" style="grid-template-columns:minmax(0,1fr)"><div class="card"><h3>Rosa della prima squadra (${ros.length})</h3>
+  return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">${typeof presVisitHTML === 'function' ? presVisitHTML() : ''}<div class="card"><h3>Rosa della prima squadra (${ros.length})</h3>
    <table class="stack"><tr><th>Pos.</th><th>Giocatore</th><th class="n">Età</th><th>Livello</th><th class="n">Ingaggio</th><th class="n">Contratto</th><th class="n">Cond.</th><th>Stress</th>${typeof PS_TH !== 'undefined' ? PS_TH : ''}</tr>
    ${ros.map(x => `<tr><td>${posLab(x)}</td><td><a class="lnk" data-lq="${x.id}">${esc(x.nome)} ${esc(x.cognome)}</a>${typeof capTag === 'function' ? capTag(x, caps) : ''} ${typeof natTag === 'function' ? natTag(x) : ''}${xi.has(x.id) ? ' <span class="pill">titolare</span>' : ''}</td><td class="n">${plEta(x)}</td><td>${starStr(stars(x.ovr))}</td><td class="n">${eur(plWage(x))}</td><td class="n">${x.ln ? 'prestito' : x.ct + (x.ct > 1 ? ' stagioni' : ' stagione')}</td>${typeof condCells === 'function' ? condCells(x) : '<td></td><td></td>'}${typeof psCells === 'function' ? psCells(x) : ''}</tr>`).join('')}</table>
    <p class="mute" style="font-size:.8rem">La rosa la costruisce il tuo direttore sportivo, dentro il budget e il tetto ingaggi che decidi in Bilancio. I movimenti arrivano ogni mese in Posta.</p></div></div>`;
 };
+XBIND.psquadra = () => document.querySelectorAll('[data-pv]').forEach(b => b.onclick = () => { toast(presVisit(b.dataset.pv)); saveLocal(); render(); });
 // le scelte del presidente in Posta
 document.addEventListener('click', ev => {
   const a = ev.target.closest('[data-pc]'); if (!a || typeof S === 'undefined' || !S || S.mode !== 'exec') return;

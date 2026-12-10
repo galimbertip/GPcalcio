@@ -314,6 +314,8 @@ function execWeekly() {
   const cr = e.course;
   if (cr) execCourseTick();
   if (typeof agWeek === 'function') agWeek();   // V.0.25.3: il mandato al procuratore
+  if (typeof prmWeek === 'function') prmWeek();   // V.0.25.9: promesse all'acquisto
+  if (typeof capWeek === 'function') capWeek();   // e il capitano
 }
 function execEvents() {
   const e = E_(), w = S.week;
