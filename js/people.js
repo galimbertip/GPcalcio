@@ -137,7 +137,9 @@ function exWhere(x, roles) {
   (x.h || []).forEach(h => { const k = h[0] + ':' + h[1]; if (!roles.has(k)) return; const b = by[h[1]] || (by[h[1]] = { s: [], r: new Set() }); b.s.push(h[0]); b.r.add(roles.get(k)); });
   const pos = typeof bestPos === 'function' && typeof PG !== 'undefined' ? (PG[bestPos(x)] || '').toLowerCase() : '';
   return Object.entries(by).map(([cid, b]) => { const s = b.s.sort(), c = club(+cid);
-    return `${c ? c.name : '?'} (${s[0]}${s.length > 1 ? '–' + (s[s.length - 1] + 1) : '/' + String(s[0] + 1).slice(2)}): tu ${[...b.r].join(' e ')}, lui ${pos || 'giocatore'}`; }).join('; ');
+    const per = s[0] + (s.length > 1 ? '–' + (s[s.length - 1] + 1) : '/' + String(s[0] + 1).slice(2)), r = [...b.r];
+    const how = r.map(q => q === 'calciatore' ? 'compagni di squadra' : /allenator|vice|collaborator|tecnico|preparator|mister/.test(q) ? (/vice|collaborator|preparator/.test(q) ? `lo hai allenato da ${q}` : 'lo hai allenato') : `eri ${/^[aeiou]/.test(q) ? "l'" : 'il '}${q} della società`).filter((v, i, a) => a.indexOf(v) === i).join(', poi ');
+    return `${c ? c.name : '?'}, ${per}: ${how}${pos ? ` (lui ${pos})` : ''}`; }).join('; ');
 }
 function exMatesHTML() {
   if (typeof DB === 'undefined' || !DB || !DB.pl) return '';
