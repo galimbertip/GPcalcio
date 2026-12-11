@@ -400,3 +400,41 @@ function ambMul() { const l = ambLv(); return l >= 1 ? 1 : 0.97 + 0.03 * l; }
 
 // V.0.28.1: panchine nei settori giovanili esteri (U17 e U19 con le categorie del paese) nei club di prima e seconda divisione
 function fxYouthOk(c) { return !!(c && c.nat && typeof FX_YCAT !== 'undefined' && FX_YCAT[c.nat] && FXL[c.lg] && (FXL[c.lg].lv == null || FXL[c.lg].lv <= 1)); }
+
+/* ---------- V.0.28.2: il corso di lingua (tutte le modalità) ----------
+   Quando vivi in un paese che non è il tuo puoi iscriverti a un corso: base (due sere a settimana, 12 settimane) o
+   intensivo (ogni giorno dopo il lavoro, 6 settimane: impari molto più in fretta, ma costa di più e stanca). */
+const LANG_C = {
+  base: { n: 'Corso base', w: 12, cost: 40, gain: 1.6, d: 'due sere a settimana per 12 settimane' },
+  int: { n: 'Corso intensivo', w: 6, cost: 190, gain: 4.5, d: 'lezioni ogni giorno dopo il lavoro per 6 settimane: si impara in fretta, ma stanca' }
+};
+function langCtx() {
+  if (!S.mode || S.mode === 'player') { const p = S.player, n = typeof abroad === 'function' ? abroad() : null; if (!n || p.adapt == null || p.adaptNat !== n.nat) return null;
+    return { nat: n.nat, lingua: n.lingua, paese: n.paese, lv: p.adapt, add: g => { const was = p.adapt; p.adapt = clamp(p.adapt + g, 0, 100);
+      if (was < 40 && p.adapt >= 40) addMsg('Vita in ' + n.paese, 'Cominci a capire tutto', `Grazie anche al corso, ormai segui le riunioni tecniche in ${n.lingua} senza traduttore.`);
+      if (was < 85 && p.adapt >= 85) addMsg('Vita in ' + n.paese, 'Ti senti a casa', `Parli ${n.lingua} come uno del posto: ${n.paese} è casa tua.`); } }; }
+  const c = typeof ambJobClub === 'function' ? ambJobClub() : null; if (!c || !c.nat || !S.amb || S.amb.nat !== c.nat) return null;
+  const n = FXN[c.nat] || { paese: c.nat, lingua: 'la lingua del posto' };
+  return { nat: c.nat, lingua: n.lingua, paese: n.paese, lv: S.amb.lv * 100, add: g => { S.amb.lv = clamp(S.amb.lv + g / 100, 0, 1); } };
+}
+function langStart(k) {
+  const L = langCtx(), C = LANG_C[k]; if (!L || !C) return '';
+  if (S.lang && S.lang.nat === L.nat && bondNow() < S.lang.end) return 'Stai già frequentando un corso';
+  if (L.lv >= 100) return 'Parli già ' + L.lingua + ' come uno del posto';
+  S.lang = { nat: L.nat, k, end: bondNow() + C.w };
+  return `Iscritto: ${C.n.toLowerCase()} di ${L.lingua} (${C.d}, ${eur(C.cost)} a settimana)`;
+}
+function langWeek() {
+  const g = S.lang; if (!g) return;
+  const L = langCtx(), C = LANG_C[g.k];
+  if (!L || L.nat !== g.nat) { S.lang = null; return; }
+  if (bondNow() >= g.end || L.lv >= 100) { S.lang = null; addMsg('Scuola di lingue', 'Corso finito', `Hai finito il ${C.n.toLowerCase()} di ${L.lingua}. Livello attuale: ${Math.round(L.lv)}/100.`); return; }
+  L.add(C.gain); S.player.money = Math.max(0, S.player.money - C.cost);
+  if (g.k === 'int') { if (!S.mode || S.mode === 'player') S.player.cond = clamp(S.player.cond - 2.5, 30, 100); else if (S.vita) S.vita.ser = clamp(S.vita.ser - 1, 0, 100); }
+}
+function langHTML() {
+  const L = langCtx(); if (!L || L.lv >= 100) return '';
+  const g = S.lang && S.lang.nat === L.nat ? S.lang : null;
+  return `<span>Lingua</span><span>${esc(L.lingua)}: ${Math.round(L.lv)}/100 ${g ? `· <b>${LANG_C[g.k].n}</b> fino alla settimana ${((g.end - 1) % 52) + 1}` : `<button data-lang="base" style="margin-left:6px">Corso base</button> <button data-lang="int">Corso intensivo</button><br><span class="mute" style="font-size:.8rem">Base: ${LANG_C.base.d}, ${eur(LANG_C.base.cost)} a settimana. Intensivo: ${LANG_C.int.d}, ${eur(LANG_C.int.cost)} a settimana.</span>`}</span>`;
+}
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const b = e.target && e.target.closest && e.target.closest('[data-lang]'); if (!b) return; toast(langStart(b.dataset.lang)); saveLocal(); render(); });

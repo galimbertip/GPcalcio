@@ -414,7 +414,7 @@ function presSaleCard() {
   if (!l.length) return '';
   return `<div class="card"><h3>Società in vendita</h3><p class="mute" style="font-size:.85rem;margin-top:0">Il tuo patrimonio: <b>${eur(Math.round(p.money))}</b>. Il prezzo è quello delle quote; i debiti (o i soldi in cassa) passano a te. L'elenco cambia ogni tre mesi.</p>
    <table class="stack"><tr><th></th><th>Società</th><th>Categoria</th><th>Prezzo</th><th>Debiti</th><th>Bacino</th><th></th></tr>
-   ${l.map(o => { const c = club(o.id); return `<tr><td>${crest(c)}</td><td><a class="lnk" data-lc="${c.id}">${esc(c.name)}</a>${o.idol ? ' <span class="pill gold">qui eri un idolo</span>' : ''}<br><span class="mute" style="font-size:.78rem">${esc(c.city)}</span></td><td>${lgName(c)}</td>
+   ${l.map(o => { const c = club(o.id); return `<tr><td>${crest(c)}</td><td><a class="lnk" data-lc="${c.id}">${esc(c.name)}</a>${o.idol ? ' <span class="pill gold">qui eri un idolo</span>' : ''}<br><span class="mute" style="font-size:.78rem">${esc(c.city)}${c.nat && FXN[c.nat] ? ' · ' + esc(FXN[c.nat].paese) : ''}</span></td><td>${lgName(c)}</td>
      <td>${eur(o.price)}</td><td>${o.debt > 0 ? '<span class="bad-t">' + eur(o.debt) + '</span>' : 'in cassa ' + eur(-o.debt)}</td><td>${starStr(clamp(clubSize(c) * 2.5, 0.5, 5))}</td>
      <td class="n"><button class="pri" data-buy="${o.id}" ${p.money >= o.price ? '' : 'disabled'}>${p.money >= o.price ? 'Compra' : 'Troppo cara'}</button></td></tr>`; }).join('')}</table></div>`;
 }

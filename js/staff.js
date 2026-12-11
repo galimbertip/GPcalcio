@@ -51,15 +51,15 @@ function stCtx() {
   if (S.mode === 'exec') { const e = S.exec, j = e && e.job; return j && e.cl && ['ds', 'dt', 'pres'].includes(j.role) ? { k: j.role === 'pres' ? 'pres' : 'ds', cid: j.clubId, youth: false, o: e.cl } : null; }
   return null;
 }
-function stTier(x) { const c = club(x.cid); return c && !c.nat ? clamp(c.tier, 0, 8) : 0; }
+function stTier(x) { const c = club(x.cid); return c ? clamp(c.tier, 0, 8) : 0; }   // V.0.29.0: all'estero il livello equivalente del campionato (prima valeva sempre la Serie A)
 function stMax(x, r) { const i = ST_R.indexOf(r), plus = x.k === 'coach' && S.coach.team && S.coach.team.staffPlus && (r === 'coll' || r === 'anal') ? 1 : 0; return (x.youth ? ST_YMAX[i] : ST_MAX[stTier(x)][i]) + plus; }
 function stStd(x, r) { const i = ST_R.indexOf(r); return x.youth ? (stTier(x) <= 2 ? ST_YSTD[i] : i === 0 || i === 3 ? 1 : 0) : ST_STD[stTier(x)][i]; }
 function stQStd(x) { return ST_Q[stTier(x)] - (x.youth ? 1 : 0); }
 function stSal(tier, r, q, youth) { return Math.max(200, Math.round(ST_BASE[tier] * ST_RW[r] * Math.pow(1.12, q - 10) * (youth ? 0.5 : 1) / 100) * 100); }
-function stName() { return pick(NOMI) + ' ' + pick(COGNOMI); }
+function stName(x) { const c = x && club(x.cid), n = c && c.nat && typeof FXN !== 'undefined' ? FXN[c.nat] : null; return n && R() < 0.85 ? pick(n.nomi) + ' ' + pick(n.cogn) : pick(NOMI) + ' ' + pick(COGNOMI); }
 function stGen(x, r, q) {
   q = Math.round(clamp(q != null ? q : stQStd(x) + gauss() * 2.2, 2, 20));
-  return { id: 'st' + (++S.npcId), r, n: stName(), eta: rint(r === 'vice' || r === 'tm' ? 32 : 27, 64), q, sal: stSal(stTier(x), r, q, x.youth), ct: rint(1, 3), fed: false, bg: pick(ST_BG[r]), since: S.season };
+  return { id: 'st' + (++S.npcId), r, n: stName(x), eta: rint(r === 'vice' || r === 'tm' ? 32 : 27, 64), q, sal: stSal(stTier(x), r, q, x.youth), ct: rint(1, 3), fed: false, bg: pick(ST_BG[r]), since: S.season };
 }
 // lo staff del club: creato la prima volta (o quando cambi squadra), con i fedelissimi che ti seguono
 function stGet() {

@@ -585,6 +585,7 @@ function vitaHTML() {
   const jobOk = vitaPlayerJobOk(), c = who === 'player' ? myClub() : null, pro = c && c.tier <= 2;
   return `<div class="card" id="vitaCard"><h3>La tua vita</h3><div class="kv">
     <span>Casa</span><span>${esc(v.home.city)}</span>
+    ${typeof langHTML === 'function' ? langHTML() : ''}
     <span>Serenità</span><span>${bar(v.ser)} <span class="mute">${who === 'player' ? 'pesa sul morale' : who === 'coach' ? 'si sente nel gruppo' : 'pesa sulle scelte'}</span></span>
     <span>Situazione</span><span>${pa ? `${esc(pa.n)}, ${pa.eta + vitaAge(pa.since)} anni, ${esc(pa.job)} · ${vitaStato(pa)}` : 'single'}${pa && pa.wed && !pa.sp ? ' · <b>matrimonio fissato in estate</b>' : ''}</span>
     ${pa ? `<span>Rapporto</span><span>${bar(pa.v)} <button data-vita="sera" style="margin-left:6px">${pa.dist ? 'Vai a trovar' + g.la : 'Una serata insieme'}</button></span>` : `<span>Ti interessano</span><span><select id="vitaCerca"><option value="f"${v.cerca === 'f' ? ' selected' : ''}>le ragazze</option><option value="m"${v.cerca === 'm' ? ' selected' : ''}>i ragazzi</option></select></span>`}

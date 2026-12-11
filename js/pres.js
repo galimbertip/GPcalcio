@@ -25,8 +25,14 @@ function presCid() { const e = S.mode === 'exec' && S.exec; return e && e.job &&
 const prT = () => club(presCid()).tier;
 // quanto è "grande" una società nella sua categoria (bacino, storia, forza)
 function clubSize(c) { return clamp(1 + (c.str - TIERS[c.tier].base) / 14 + (c.real ? 0.15 : 0) + (c.trophies ? 0.1 : 0), 0.6, 1.9); }
-function presR(c) { return PR.R[c.tier] * clubSize(c); }
-function clubValue(c) { return Math.round(PR.val[c.tier] * Math.pow(clubSize(c), 1.4) / 1000) * 1000; }
+function presFx(c) {   // V.0.29.0: i ricavi del campionato estero, in proporzione agli stipendi veri della rosa (come una società italiana media)
+  if (!c || !c.nat) return 1;
+  if (c._pfx && c._pfx.s === S.season) return c._pfx.v;
+  const base = PR.R[c.tier] * clubSize(c), w = typeof rosterOf === 'function' ? rosterOf(c.id).reduce((a, x) => a + plWage(x), 0) : 0;
+  const v = Math.max(typeof fxSal === 'function' ? fxSal(c) : 1, w * 2 / base); c._pfx = { s: S.season, v }; return v;
+}
+function presR(c) { return PR.R[c.tier] * clubSize(c) * presFx(c); }
+function clubValue(c) { return Math.round(PR.val[c.tier] * Math.pow(clubSize(c), 1.4) * presFx(c) / 1000) * 1000; }
 function presWages() { const cid = presCid(); return rosterOf(cid).reduce((a, x) => a + plWage(x), 0); }
 function presCoach() { return coachOfClub(presCid(), 'S'); }
 function presCoachSal(z) { return z ? Math.round(coachSalaryNPC(club(presCid()).tier, clamp(coachQ(z), 3, 20)) / 100) * 100 : 0; }
@@ -40,8 +46,10 @@ function clubsForSale() {
   const e = S.exec; if (!e) return [];
   if (!e.forSale || e.forSale.s !== S.season || e.forSale.w + 13 < S.week) {
     const money = S.player.money, idol0 = typeof idolClub === 'function' ? idolClub() : null, idol = idol0 != null && club(idol0).parent == null ? idol0 : null;   // le seconde squadre non si vendono: il presidente è quello della prima
-    const pool = shuffle(itc().filter(c => clubValue(c) * 0.6 <= money * 1.3 && c.id !== presCid() && c.parent == null));
-    const l = pool.slice(0, 7).map(c => { const debt = Math.round(presR(c) * rnd(-0.05, 0.35) / 1000) * 1000; return { id: c.id, price: Math.max(1, Math.round(clubValue(c) * rnd(0.6, 1.15) / 1000) * 1000), debt }; });
+    const ok = c => clubValue(c) * 0.6 <= money * 1.3 && c.id !== presCid() && c.parent == null;
+    const fx = typeof fxJobClubs === 'function' ? shuffle(fxJobClubs().filter(ok)).slice(0, 2) : [];   // V.0.29.0: anche società estere
+    const pool = shuffle(itc().filter(ok)).slice(0, 7 - fx.length).concat(fx);
+    const l = pool.map(c => { const debt = Math.round(presR(c) * rnd(-0.05, 0.35) / 1000) * 1000; return { id: c.id, price: Math.max(1, Math.round(clubValue(c) * rnd(0.6, 1.15) / 1000) * 1000), debt }; });
     if (idol != null && !l.some(x => x.id === idol)) { const c = club(idol); l.unshift({ id: idol, price: Math.round(clubValue(c) * 0.8 / 1000) * 1000, debt: Math.round(presR(c) * 0.1 / 1000) * 1000, idol: 1 }); }
     e.forSale = { s: S.season, w: S.week, l };
   }
@@ -304,10 +312,10 @@ function presSell(v) {
 function presFail() {
   const e = S.exec, c = club(presCid());
   closeExecSeason('Società non iscritta');
-  // la società riparte dall'ultima categoria
-  c.tier = 8; c.str = TIERS[8].base; c.youth = Math.max(10, c.youth - 8);
+  // la società riparte dall'ultima categoria (all'estero passa a un'altra proprietà)
+  if (!c.nat) { c.tier = 8; c.str = TIERS[8].base; c.youth = Math.max(10, c.youth - 8); } else c.str = Math.max(1, c.str - 4);
   e.rep = clamp(e.rep - 15, 0, 100);
-  addMsg('GPverse', 'Fallimento', `${c.name} non si è iscritta al campionato: la società riparte dalla Terza Categoria con un'altra gestione. La tua reputazione ne soffre.`);
+  addMsg('GPverse', 'Fallimento', `${c.name} non si è iscritta al campionato: ${c.nat ? 'la società passa a un\'altra proprietà' : 'la società riparte dalla Terza Categoria con un\'altra gestione'}. La tua reputazione ne soffre.`);
   e.job = null; e.cl = null; e.board = null;
 }
 // offerta della presidenza (al posto di un incarico da dirigente): soci in cerca di un presidente
