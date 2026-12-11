@@ -50,6 +50,7 @@ function teamLabel(cid, team) {
   const c = club(cid);
   if (team === 'S') return 'Prima squadra';
   const ct = catByKey(team);
+  if (c.nat && typeof ytType === 'function' && ytType(c) === 'fx') return ytName(c, ytMapKey(c, team));   // V.0.30.0: il settore giovanile vero
   if (c.nat && typeof fxYouthCat === 'function') { const fy = fxYouthCat(c, ct.d); if (fy) return fy.name + ' (' + fy.u + ')'; }   // V.0.28.1: le categorie del paese
   return team === 'ju' ? (TIERS[c.tier].pro ? 'Primavera' : 'Juniores') : ct.name;
 }
@@ -148,7 +149,7 @@ function refreshVacancies(n) {
     let c = fxY && fxY.length ? pick(fxY) : fx && fx.length ? pick(fx) : pick(itc());
     if (near) { const l = itc().filter(x => cityDist(x, p) < 14); if (l.length) c = pick(l); }
     if (c.nat && !fxJobOk(c)) continue;
-    const team = c.nat ? (fxY && fxY.length ? pick(['al', 'ju']) : 'S') : pick(teams), role = c.nat ? pick(['capo', 'capo', 'vice']) : pick(['capo', 'capo', 'vice', 'collab']);
+    const team = c.nat ? (fxY && fxY.length ? pick(ytType(c) === 'fx' ? ['gi', 'al', 'ju'] : ['al', 'ju']) : 'S') : pick(teams), role = c.nat ? pick(['capo', 'capo', 'vice']) : pick(['capo', 'capo', 'vice', 'collab']);
     const pr = prestige(c.id, team, role);
     if (pr > co.rep + 14 + (near ? 0 : -6)) continue;            // fuori portata
     if (pr < co.rep - 30 && R() < 0.8) continue;                    // troppo poco per te
@@ -253,7 +254,7 @@ function coachYouthComp(c, team) {
   if (typeof ytUnlink === 'function') ytUnlink();
   S.youth = null; if (team === 'S') return;
   const cat = catByKey(team);
-  if (c.nat) { const fy = typeof fxYouthCat === 'function' ? fxYouthCat(c, cat.d) : null; S.youth = fy ? fxYouthComp(c, fy) : null; return; }   // V.0.28.1: giovanili estere
+  if (c.nat && !(typeof ytType === 'function' && ytType(c) === 'fx' && ytOn())) { const fy = typeof fxYouthCat === 'function' ? fxYouthCat(c, cat.d) : null; S.youth = fy ? fxYouthComp(c, fy) : null; return; }   // V.0.28.1: giovanili estere
   if (cat && !cat.base && typeof ytLinkYouth === 'function' && ytOn() && ytType(c)) { if (ytType(c) === 'dil') ytWake(c.id); const k = ytMapKey(c, team); if (k && ytLinkYouth(c.id, k)) return; }
   S.youth = youthCompFor(c, cat);
 }

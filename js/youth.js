@@ -16,11 +16,21 @@ const YT_DEF = {
   c: [['pri', 'Primavera', 17, 19], ['u17', 'Under 17', 16, 16], ['u16', 'Under 16', 15, 15], ['u15', 'Under 15', 14, 14]],
   dil: [['jun', 'Juniores', 17, 18], ['all', 'Allievi', 15, 16], ['gio', 'Giovanissimi', 13, 14]]
 };
-const YT_N = { pri: 24, jun: 22 };
+// V.0.30.0: i settori giovanili esteri (club di prima divisione dei campionati giocati), con le categorie del paese
+const YT_FX = {
+  ESP: [['x19', 'Juvenil', 17, 18], ['x17', 'Cadete', 15, 16], ['x15', 'Infantil', 13, 14]],
+  GER: [['x19', 'A-Jugend', 17, 18], ['x17', 'B-Jugend', 15, 16], ['x15', 'C-Jugend', 13, 14]],
+  FRA: [['x19', 'U19 Nationaux', 17, 18], ['x17', 'U17 Nationaux', 15, 16], ['x15', 'U15', 13, 14]],
+  POR: [['x19', 'Juniores', 17, 18], ['x17', 'Juvenis', 15, 16], ['x15', 'Iniciados', 13, 14]],
+  NED: [['x19', 'Onder 19', 17, 18], ['x17', 'Onder 17', 15, 16], ['x15', 'Onder 15', 13, 14]],
+  ENG: [['x19', 'Under 18 Premier League', 17, 18], ['x17', 'Under 16', 15, 16], ['x15', 'Under 14', 13, 14]]
+};
+const YT_N = { pri: 24, jun: 22, x19: 24 };
 const YT_TOP = { pri: 1, jun: 1 };
 function ytOn() { return typeof DB !== 'undefined' && !!DB && typeof dbOn === 'function' && dbOn(); }
-function ytType(c) { if (!c || c.nat || c.parent != null) return null; return c.tier <= 1 ? 'pro' : c.tier === 2 ? 'c' : 'dil'; }
-function ytCats(c) { const t = ytType(c); return t ? YT_DEF[t] : []; }
+function ytType(c) { if (!c || c.parent != null) return null;
+  if (c.nat) return YT_FX[c.nat] && typeof FXL !== 'undefined' && FXL[c.lg] && FXL[c.lg].lv === 0 && (typeof lgLive !== 'function' || lgLive(c)) ? 'fx' : null; return c.tier <= 1 ? 'pro' : c.tier === 2 ? 'c' : 'dil'; }
+function ytCats(c) { const t = ytType(c); return t === 'fx' ? YT_FX[c.nat] : t ? YT_DEF[t] : []; }
 function ytCat(c, k) { return ytCats(c).find(z => z[0] === k); }
 function ytLive(c) { return !!ytType(c) && (c.tier <= 2 || !!c.ytOn); }
 const ytBy = x => Math.floor(x.nato);                     // anno di nascita
@@ -66,7 +76,8 @@ function ytGen(c, roles) {
       const x = ytNewKid(c, k, rint(lo, hi)); n++;
       const miss = Object.keys(need).find(r => cnt[r] < need[r]); if (miss && x.ruolo !== miss) { x.ruolo = miss; x.ovr = plOvr(x); }
       cnt[x.ruolo]++;
-      if (typeof dbForeignize === 'function' && R() < 0.12) dbForeignize(x, c);
+      if (c.nat && typeof fxName === 'function' && FXN[c.nat]) { if (R() < 0.9) fxName(x, FXN[c.nat]); }   // ragazzi del paese (qualche straniero)
+      else if (typeof dbForeignize === 'function' && R() < 0.12) dbForeignize(x, c);
     }
   });
   if (n) ytDirty();
@@ -108,6 +119,9 @@ function ytBuild() {
   ['u17', 'u16', 'u15'].forEach(k => ytGroups(cc, 4).forEach((gr, i) => comps.push(ytComp('y' + k + 'C' + 'ABCD'[i], YT_CNAME[k] + ' Serie C — Girone ' + 'ABCD'[i], k, gr, { fin: 'C' }))));
   // dilettanti: i gironi delle società con i ragazzi veri (la tua) con le avversarie della zona
   S.clubs.filter(c => ytType(c) === 'dil' && c.ytOn).forEach(c => YT_DEF.dil.forEach(([k]) => comps.push(ytDilComp(c, k))));
+  // V.0.30.0: estero, un campionato nazionale per categoria (le società di prima divisione)
+  const fxc = {}; S.clubs.forEach(c => { if (ytType(c) === 'fx') (fxc[c.nat] = fxc[c.nat] || []).push(c.id); });
+  Object.entries(fxc).forEach(([n, ids]) => { if (ids.length < 4) return; YT_FX[n].forEach(([k, nm]) => comps.push(ytComp('yX' + n + k, nm + ' · ' + ((FXN[n] && FXN[n].paese) || n), k, ids, { fx: n }))); });
   S.yt = { s: S.season, comps, fin: [] };
 }
 const YT_LV = ['Provinciale', 'Regionale'];
@@ -161,6 +175,8 @@ function ytFinals() {
   const u18 = S.yt.comps.find(c => c.id === 'yU18'); if (u18) { const t = sortedTable(u18).map(r => r.id); ko('u18', t.slice(0, 4), 'Scudetto Under 18'); }
   ['u17', 'u16', 'u15', 'u14'].forEach(k => fin(k, 'AB', 'Scudetto ' + YT_CNAME[k] + ' Serie A e B'));
   ['u17', 'u16', 'u15'].forEach(k => fin(k, 'C', 'Scudetto ' + YT_CNAME[k] + ' Serie C'));
+  S.yt.comps.filter(c => c.fx).forEach(cp => { const w = sortedTable(cp)[0]; if (!w) return; const name = cp.name.split(' · ')[0] + ' (' + ((FXN[cp.fx] && FXN[cp.fx].paese) || cp.fx) + ')';   // V.0.30.0: i campioni esteri
+    S.yt.fin.push([name, w.id]); (club(w.id).trophies = club(w.id).trophies || []).push(seasonLabel(S.season) + ' — ' + name); ytTeam(w.id, cp.yk).forEach(x => (x.tro = x.tro || []).push(seasonLabel(S.season) + ' · ' + name)); });
   if (out.length) addMsg('Notizie', 'Giovanili: i titoli della stagione', out.join('\n\n'));
   if (my != null && S.yt.fin.some(f => f[1] === my)) addMsg('Settore giovanile — ' + club(my).name, 'Un titolo per il nostro vivaio!', S.yt.fin.filter(f => f[1] === my).map(f => '🏆 ' + f[0]).join('\n'));
 }
@@ -207,7 +223,7 @@ function ytSeasonEnd() {
     const good = c && ros.length + gradN[x.yc] < 30 && gradN[x.yc] < 4 && (x.ovr >= worst - 1.5 || (x.pa >= c.str + 2 && x.ovr >= c.str - 9));
     if (good) gradN[x.yc]++;
     delete x.yk; delete x.yc;
-    if (good) { x.cl = c.id; x.ct = rint(2, 3); x.js = nextS; x.w = Math.round(salaryFor(c.tier, x.ovr) * 0.5 / 100) * 100; dbNews(x, -3, c.id, 'vivaio'); if (c.id === my) myUp.push(x);
+    if (good) { x.cl = c.id; x.ct = rint(2, 3); x.js = nextS; x.w = Math.round(salaryFor(c.tier, x.ovr) * 0.5 * (c.nat && typeof fxSal === 'function' ? fxSal(c) : 1) / 100) * 100; dbNews(x, -3, c.id, 'vivaio'); if (c.id === my) myUp.push(x);
       if (c.id === ccid && S.coach && S.coach.team && typeof dbToCoach === 'function') { S.coach.team.roster.push(Object.assign(dbToCoach(x), { nuovo: nextS, viv: 1 }));
         const m = typeof cmState === 'function' ? cmState() : null; if (m) m.log.unshift({ s: S.season, w: S.week, t: 'in', n: x.nome + ' ' + x.cognome, r: x.ruolo, d: 'promosso dal vivaio', c: c.name + ' (giovanili)', f: 0 }); } }
     else { x.cl = -1; x.ct = 0; if (c && c.id === my) myOut.push(x); }
@@ -232,7 +248,8 @@ function ytSeasonEnd() {
 function ytMapKey(c, oldKey, d) {
   if (!ytLive(c)) return null;
   if (d != null) return ytKeyFor(c, d);
-  const t = ytType(c); return { gi: t === 'dil' ? 'gio' : 'u15', al: t === 'dil' ? 'all' : 'u17', ju: t === 'dil' ? 'jun' : 'pri' }[oldKey] || null;
+  const t = ytType(c); if (t === 'fx') return { gi: 'x15', al: 'x17', ju: 'x19' }[oldKey] || null;
+  return { gi: t === 'dil' ? 'gio' : 'u15', al: t === 'dil' ? 'all' : 'u17', ju: t === 'dil' ? 'jun' : 'pri' }[oldKey] || null;
 }
 // S.youth diventa il campionato vero (stesso oggetto: non salvato due volte)
 function ytLinkYouth(cid, k) {
