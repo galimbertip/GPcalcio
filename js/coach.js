@@ -50,6 +50,7 @@ function teamLabel(cid, team) {
   const c = club(cid);
   if (team === 'S') return 'Prima squadra';
   const ct = catByKey(team);
+  if (c.nat && typeof fxYouthCat === 'function') { const fy = fxYouthCat(c, ct.d); if (fy) return fy.name + ' (' + fy.u + ')'; }   // V.0.28.1: le categorie del paese
   return team === 'ju' ? (TIERS[c.tier].pro ? 'Primavera' : 'Juniores') : ct.name;
 }
 // tabella FIGC dell'obbligatorietà dei tecnici
@@ -143,10 +144,11 @@ function refreshVacancies(n) {
   let tries = 0;
   while (n > 0 && tries++ < 400) {
     const near = R() < 0.55, fx = !near && R() < 0.3 ? fxJobClubs() : null;   // V.0.28.0: panchine all'estero
-    let c = fx && fx.length ? pick(fx) : pick(itc());
+    const fxY = fx && R() < 0.4 ? fx.filter(fxYouthOk) : null;   // V.0.28.1: anche i settori giovanili esteri
+    let c = fxY && fxY.length ? pick(fxY) : fx && fx.length ? pick(fx) : pick(itc());
     if (near) { const l = itc().filter(x => cityDist(x, p) < 14); if (l.length) c = pick(l); }
     if (c.nat && !fxJobOk(c)) continue;
-    const team = c.nat ? 'S' : pick(teams), role = c.nat ? pick(['capo', 'capo', 'vice']) : pick(['capo', 'capo', 'vice', 'collab']);
+    const team = c.nat ? (fxY && fxY.length ? pick(['al', 'ju']) : 'S') : pick(teams), role = c.nat ? pick(['capo', 'capo', 'vice']) : pick(['capo', 'capo', 'vice', 'collab']);
     const pr = prestige(c.id, team, role);
     if (pr > co.rep + 14 + (near ? 0 : -6)) continue;            // fuori portata
     if (pr < co.rep - 30 && R() < 0.8) continue;                    // troppo poco per te
@@ -251,6 +253,7 @@ function coachYouthComp(c, team) {
   if (typeof ytUnlink === 'function') ytUnlink();
   S.youth = null; if (team === 'S') return;
   const cat = catByKey(team);
+  if (c.nat) { const fy = typeof fxYouthCat === 'function' ? fxYouthCat(c, cat.d) : null; S.youth = fy ? fxYouthComp(c, fy) : null; return; }   // V.0.28.1: giovanili estere
   if (cat && !cat.base && typeof ytLinkYouth === 'function' && ytOn() && ytType(c)) { if (ytType(c) === 'dil') ytWake(c.id); const k = ytMapKey(c, team); if (k && ytLinkYouth(c.id, k)) return; }
   S.youth = youthCompFor(c, cat);
 }
@@ -329,6 +332,8 @@ function genTeamRoster() {
     list.push({ id: 'n' + (++S.npcId), nome: pick(NOMI), cognome: pick(COGNOMI), ruolo: r, eta, ovr: o,
       pot: cat ? o / interp(AGE_CURVE, eta + 0.5) * rnd(0.85, 1.25) : o, inj: 0, pres: 0, gol: 0 });
   }
+  const fc = club(j.clubId); if (fc && fc.nat && typeof FXN !== 'undefined' && FXN[fc.nat]) { const ent = cat && typeof FX_YCAT !== 'undefined' && FX_YCAT[fc.nat] ? FX_YCAT[fc.nat].find(e => cat.d <= e[0]) : null;
+    list.forEach(x => { x.nome = pick(FXN[fc.nat].nomi); x.cognome = pick(FXN[fc.nat].cogn); x.naz = fc.nat; if (ent) x.eta = ent[0] - 1 - rint(0, 1); }); }   // V.0.28.1: ragazzi del paese
   return list;
 }
 // ruolo di ogni posto in campo, nell'ordine del modulo (portiere, difesa, centrocampo, attacco)

@@ -376,7 +376,7 @@ function fxJobOk(c) { return !!(c && c.nat && c.parent == null && (typeof lgLive
 function fxJobClubs() { const L = S.fxJobL && S.fxJobL.s === S.season && S.fxJobL.w + 4 > S.week ? S.fxJobL.l : null; if (L) return L.map(id => S.clubs[id]).filter(Boolean);
   const l = S.clubs.filter(c => c.nat && c.parent == null && (typeof lgLive !== 'function' || lgLive(c))).filter(fxJobOk); S.fxJobL = { s: S.season, w: S.week, l: l.map(c => c.id) }; return l; }
 const AMB_FAST = { ESP: 0.075, POR: 0.07, ARG: 0.075, BRA: 0.065, FRA: 0.06, MEX: 0.075, SUI: 0.06 };
-function ambJobClub() { const m = S.mode; if (m === 'coach') return S.coach && S.coach.job && S.coach.job.team === 'S' ? club(S.coach.job.clubId) : null; if (m === 'exec') return S.exec && S.exec.job ? club(S.exec.job.clubId) : null; return null; }
+function ambJobClub() { const m = S.mode; if (m === 'coach') return S.coach && S.coach.job ? club(S.coach.job.clubId) : null; if (m === 'exec') return S.exec && S.exec.job ? club(S.exec.job.clubId) : null; return null; }
 function ambLv() { const c = ambJobClub(); return c && c.nat && S.amb && S.amb.nat === c.nat ? S.amb.lv : 1; }
 function ambWeek() {
   const c = ambJobClub(); if (!c) return;
@@ -397,3 +397,6 @@ function ambWeek() {
 }
 // effetti: forza della squadra dell'allenatore e trattative del dirigente finché non capisci la lingua
 function ambMul() { const l = ambLv(); return l >= 1 ? 1 : 0.97 + 0.03 * l; }
+
+// V.0.28.1: panchine nei settori giovanili esteri (U17 e U19 con le categorie del paese) nei club di prima e seconda divisione
+function fxYouthOk(c) { return !!(c && c.nat && typeof FX_YCAT !== 'undefined' && FX_YCAT[c.nat] && FXL[c.lg] && (FXL[c.lg].lv == null || FXL[c.lg].lv <= 1)); }
