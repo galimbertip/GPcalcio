@@ -885,6 +885,19 @@ Le scelte degli imprevisti lasciano un segno che torna settimane dopo (come in V
   Per la Terza ci sono anche circa 350 club lombardi presi dagli organici di Seconda 2016/17, ognuno con il suo comune. Club veri raccolti finora: Promozione 705, Prima 714, Seconda 568, Terza 349. Il resto è generato.
 - **Limiti:** alcuni club hanno un comune approssimato, scelto nella regione giusta quando il nome non lo indica. I club lombardi di Terza vengono da un organico di qualche anno fa.
 
+## V.0.31.1 — Le persone in Posta sono link, le schede hanno le azioni (fatto)
+
+- **In Posta, in tutte le modalità, le persone sono link alla loro scheda:**
+  - i giocatori della tua rosa, quelli in prestito altrove, quelli delle trattative, della lista obiettivi e delle relazioni degli osservatori, quelli dei movimenti di mercato della tua società;
+  - gli allenatori delle squadre del tuo girone.
+  
+  Si riconoscono con nome e cognome, con «N. Cognome» o con il solo cognome quando non è ambiguo (es. «Chi delude: Garcia (6.00)»). Prima i link alle persone c'erano solo da calciatore.
+- **Le schede si usano:**
+  - **Direttore sportivo**, sui suoi giocatori: rinnova, rescindi, chiedi al mister di farlo giocare, colloquio (complimenti, più spazio, prometti il rinnovo, pazienza, è sul mercato), in vendita o da prestare.
+  - **Allenatore**, sui suoi giocatori: il ruolo nella squadra (indispensabile, titolare, alternativa, riserva, giovane, esubero), il colloquio, l'indicazione al DS (in vendita, da prestare, incedibile, da svincolare).
+  - Sui giocatori degli altri restano lista obiettivi, «Vai a vederlo», osservatore e «Tratta».
+- **Cognomi uguali a un club o a un luogo:** un club di una parola sola (Gallo, Noto, Chiari, Pavia…) non diventa più un link alla società quando nel testo è il cognome di qualcuno («Marco Gallo», «L. Gallo», «Chiari (6.00)»). Quando un nome può essere sia di una persona sia di un club, ha la precedenza la persona.
+
 ## Roadmap
 - **Le decisioni hanno conseguenze (richiesta del 10/12, fatto in V.0.26.0 per il calciatore, in V.0.26.1 per allenatore e DS, allargato in V.0.29.1):** oggi le scelte negli imprevisti, nei colloqui e nelle conferenze danno soprattutto punti (fiducia +5, morale -3…). Devono avere anche conseguenze vere, positive o negative, che arrivano dopo: un compagno che ti ricorda il favore e ti difende, un mister che ti fa giocare la partita importante, un giornalista che ti attacca alla prima occasione, una multa che diventa un caso, uno sponsor che arriva o se ne va, un infortunio per aver forzato. Catene di eventi che nascono dalle scelte, in tutte le modalità.
 - **Rapporti che durano negli anni (richiesta del 10/12, fatto in V.0.26.0 e V.0.26.1):** l'amicizia con un compagno (o la rivalità, o il rapporto con un allenatore o un dirigente) ha una forza che resta anche quando le strade si dividono: ci si sente, ci si rivede (partite da avversari, cene, matrimoni), l'amico ti segnala alla sua nuova società o ti chiama quando diventa allenatore o DS; un rivale o un allenatore con cui hai litigato può chiudertela. Il rapporto si consuma se non lo curi e si rinforza se lo coltivi. In tutte le modalità.

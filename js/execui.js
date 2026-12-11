@@ -405,6 +405,7 @@ document.addEventListener('click', async ev => {
   else if (k === 'bid') return mkBidUI(id);
   else if (k === 'ren') return mkRenewUI(id);
   else if (k === 'resc') return mkRescUI(id);
+  else if (k === 'play' && typeof dsPlay === 'function') toast(dsPlay(id, 'any'));
   saveLocal(); render();
 });
 

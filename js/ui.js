@@ -927,26 +927,50 @@ window.addEventListener('load', () => {
 /* ================= schede: società, allenatori, compagni ================= */
 function linkify(text) {
   let h = esc(text);
+  const key = S.season + '|' + S.week + '|' + (S.msgId || 0) + '|' + (S.mode || 'player') + '|' + S.clubs.length + '|' + (S.rosters ? Object.keys(S.rosters).length : 0);
+  if (!linkify.c || linkify.k !== key) { linkify.c = linkifyBuild(); linkify.k = key; }
+  const { map, re } = linkify.c;
+  return linkifyApply(h, map, re);
+}
+function linkifyBuild() {
   const p = S.player, items = [];
   S.clubs.forEach(c => items.push([esc(c.name), `data-lc="${c.id}"`]));
+  // V.0.31.1: le persone, in tutte le modalità (nome e cognome, «N. Cognome» e il cognome da solo se non è ambiguo)
+  const ppl = [], seen = new Set(), dbw = typeof dbOn === 'function' && dbOn() && DB && DB.pl;
+  const addP = (x, attr) => { if (!x || !x.cognome) return; const k = attr; if (seen.has(k)) return; seen.add(k); ppl.push({ n: x.nome || '', c: x.cognome, attr }); };
+  const addDb = id => { const x = dbw && DB.pl[id]; if (x) addP(x, `data-lq="${x.id}"`); };
+  const mine = S.mode === 'exec' && typeof mkMine === 'function' ? mkMine() : S.mode === 'coach' && S.coach && S.coach.job ? S.coach.job.clubId : (myClub() ? myClub().id : null);
   if (S.mode === 'player' || !S.mode) {
     if (S.mister) for (const k in S.mister) { const v = S.mister[k];
       if (typeof v === 'number') { const z = typeof coachById === 'function' && coachById(v); if (z) items.push([esc(z.name), `data-lk="${z.id}"`]); }
       else if (v && myClub() && k.startsWith(myClub().id + ':')) items.push([esc(v.name), `data-lm="${k}"`]); }
-    if (typeof dbOn === 'function' && dbOn() && myClub()) { const me = myClub().id;
-      DB.news.slice(-80).forEach(n => { if (n[3] !== me && n[4] !== me) return; const x = DB.pl[n[2]]; if (x) items.push([esc(x.nome + ' ' + x.cognome), `data-lq="${x.id}"`]); }); }
-    if (S.rosters) for (const k in S.rosters) { const r = S.rosters[k]; if (r && r.list) r.list.forEach(x => items.push([esc(x.nome + ' ' + x.cognome), `${r.db ? 'data-lq' : 'data-lp'}="${x.id}"`])); }
+    if (S.rosters) for (const k in S.rosters) { const r = S.rosters[k]; if (r && r.list) r.list.forEach(x => addP(x, `${r.db ? 'data-lq' : 'data-lp'}="${x.id}"`)); }
     if (S.friendAt) items.push([esc(S.friendAt.name), `data-lf="1"`]);
   }
-  const key = items.length + '|' + S.season + '|' + S.week + '|' + (S.msgId || 0);
-  if (!linkify.c || linkify.k !== key) {
-    items.sort((a, b) => b[0].length - a[0].length);
-    linkify.c = { map: new Map(items.map(([n, a]) => [n, a])),
-      re: new RegExp('(?<![A-Za-zÀ-ÿ])(' + items.map(([n]) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![A-Za-zÀ-ÿ])(?![^<]*>)', 'g') };
-    linkify.k = key;
+  if (S.mode === 'coach' && S.coach && S.coach.team) S.coach.team.roster.forEach(x => addP(x, x.db != null && dbw && DB.pl[x.db] ? `data-lq="${x.db}"` : `data-lr="${x.id}"`));
+  if (dbw && mine != null) {
+    rosterOf(mine).forEach(x => addDb(x.id));
+    DB.news.slice(-150).forEach(n => { if (n[3] === mine || n[4] === mine) addDb(n[2]); });
+    if (S.mode === 'exec' && typeof MK === 'function') { const m = MK(); (m.neg || []).forEach(n => addDb(n.pid)); (m.short || []).forEach(addDb); (m.sc || []).forEach(z => addDb(z.pid)); }
+    if (S.mode === 'exec' || S.mode === 'coach') for (const id in DB.pl) { const x = DB.pl[id]; if (x.ln && x.ln.o === mine) addDb(x.id); }
+    const cp = typeof compOfClub === 'function' ? compOfClub(mine) : null;
+    if (cp && typeof coachOfClub === 'function') cp.teams.forEach(t => { if (typeof t !== 'number') return; const z = coachOfClub(t, 'S'); if (z && z.name) items.push([esc(z.name), `data-lk="${z.id}"`]); });
   }
-  const { map, re } = linkify.c;
-  return h.replace(re, n => `<a class="lnk" ${map.get(n)}>${n}</a>`);
+  const sur = {}; ppl.forEach(q => { sur[q.c] = (sur[q.c] || 0) + 1; });
+  ppl.forEach(q => { if (q.n) items.push([esc(q.n + ' ' + q.c), q.attr]); if (q.n) items.push([esc(q.n[0] + '. ' + q.c), q.attr]); if (sur[q.c] === 1 && q.c.length >= 4) items.push([esc(q.c), q.attr + ' data-ls="1"']); });
+  {
+    items.sort((a, b) => b[0].length - a[0].length || (a[1].includes('data-lc') ? 1 : -1));   // a parità, la persona prima del club
+    const map = new Map(); items.forEach(([n, a]) => { if (!map.has(n)) map.set(n, a); });
+    return { map, re: new RegExp('(?<![A-Za-zÀ-ÿ])(' + [...map.keys()].map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![A-Za-zÀ-ÿ])(?![^<]*>)', 'g') };
+  }
+}
+function linkifyApply(h, map, re) {
+  return h.replace(re, (n, g1, off, str) => {
+    const a = map.get(n);
+    // V.0.31.1: un club di una parola sola (Gallo, Noto, Chiari…) non si linka quando è il cognome di qualcuno
+    if (a.startsWith('data-lc') && !n.includes(' ') && (/(?:[A-ZÀ-Ý][a-zà-ÿ'’]+|\b[A-Z]\.)\s$/.test(str.slice(Math.max(0, off - 30), off)) || /^\s?\(\d/.test(str.slice(off + n.length, off + n.length + 4)))) return n;
+    return `<a class="lnk" ${a}>${n}</a>`;
+  });
 }
 function ambition(c) {
   const comp = S.comps.find(cm => cm.kind === 'senior' && cm.teams.includes(c.id)); if (!comp) return '—';
@@ -1028,8 +1052,30 @@ function coachMateCard(id) {
     <span>Stagione</span><span>${x.pres} presenze · ${x.gol} gol</span>${x.tp ? `<span>Con te in totale</span><span>${x.tp + x.pres} presenze · ${x.tg + x.gol} gol</span>` : ''}
     ${x.inj ? `<span>Stato</span><span class="bad-t">infortunato, ${x.inj} sett.</span>` : ''}${x.nuovo === S.season ? '<span>In squadra</span><span>arrivato quest\'anno</span>' : ''}
     ${typeof idxOf === 'function' ? (() => { const i = idxOf(x, t, teamStr(jobComp(), S.coach.job.clubId)); return `<span>Andamento</span><span>${i.form != null ? i.form.toFixed(1) + ' (ultime ' + x.vt.length + ')' : '—'}</span><span>Affiatamento</span><span>${i.aff}/100</span><span>Adatto al tuo sistema</span><span>${i.sys}/100</span><span>Nella sua posizione</span><span>${idxTxt(i)}</span>`; })() : ''}</div>
-    ${attrGrid(x.at, x.ruolo)}${typeof posGridHTML === 'function' ? posGridHTML(x) : ''}`;
+    ${coachMateActs(x)}${attrGrid(x.at, x.ruolo)}${typeof posGridHTML === 'function' ? posGridHTML(x) : ''}`;
 }
+// V.0.31.1: dalla scheda si agisce: ruolo nella squadra, colloquio, indicazione al DS
+function coachMateActs(x) {
+  const t = S.coach && S.coach.team; if (!t || S.coach.job.role !== 'capo') return '';
+  const now = S.season * 60 + S.week, cd = x.umCd && x.umCd > now, m = typeof cmState === 'function' && S.coach.job.team === 'S' ? cmState() : null;
+  const sel = (attr, opts, cur, ph) => `<select ${attr} style="width:auto">${ph ? `<option value="">${ph}</option>` : ''}${opts.map(([k, n]) => `<option value="${k}" ${cur === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
+  return `<div class="row" style="gap:8px;flex-wrap:wrap;margin:10px 0 4px;align-items:center">
+    ${typeof GER !== 'undefined' ? `<label class="mute" style="font-size:.85rem">Ruolo nella squadra ${sel(`data-cga="${esc(String(x.id))}"`, Object.entries(GER).map(([k, v]) => [k, v[0]]), gerOf(x, t))}</label>` : ''}
+    ${typeof UM_T !== 'undefined' ? (cd ? `<span class="mute" style="font-size:.85rem">colloquio tra ${x.umCd - now} sett.</span>` : sel(`data-cta="${esc(String(x.id))}"`, Object.entries(UM_T), '', 'Parlagli…')) : ''}
+    ${m && !x.loanIn ? `<label class="mute" style="font-size:.85rem">Al DS ${sel(`data-cma="${esc(String(x.id))}"`, [['', 'nessuna indicazione'], ['vendi', 'in vendita'], ['prest', 'da prestare'], ['inc', 'incedibile'], ['svin', 'da svincolare']], m.marks[x.id] || '')}</label>` : ''}</div>`;
+}
+document.addEventListener('change', e => {
+  const s = e.target; if (!s || !s.dataset || !S) return;
+  let r = null;
+  if (s.dataset.cga != null && typeof gerSet === 'function') r = gerSet(s.dataset.cga, s.value);
+  else if (s.dataset.cta != null && s.value && typeof umTalk === 'function') r = umTalk(s.dataset.cta, s.value);
+  else if (s.dataset.cma != null && typeof cmState === 'function') { const m = cmState(); if (s.value) m.marks[s.dataset.cma] = s.value; else delete m.marks[s.dataset.cma]; r = 'Indicazione al DS: ' + (s.selectedOptions[0] ? s.selectedOptions[0].textContent : ''); }
+  else if (s.dataset.mkt != null && s.value && typeof dsPlTalk === 'function') r = dsPlTalk(+s.dataset.mkt, s.value);
+  else if (s.dataset.mks != null && typeof MK === 'function') { const m = MK(); if (s.value) m.sale[+s.dataset.mks] = s.value; else delete m.sale[+s.dataset.mks]; r = s.value === 'v' ? 'Ora è in vendita' : s.value === 'p' ? 'Ora è da prestare' : 'Non è in vendita'; }
+  else return;
+  const md = s.closest('.modal'); if (md) md.remove();
+  if (r) toast(r); saveLocal(); render();
+}, true);
 function clubTeamsCard(c) {
   const p = S.player, sc = compOfClub(c.id), t = sortedTable(sc), pos = t.findIndex(r => r.id === c.id) + 1;
   const myY = p.status === 'youth' && S.youth ? S.youth : null;
@@ -1048,6 +1094,7 @@ document.addEventListener('click', e => {
   if (a.dataset.lc != null) { const c = club(+a.dataset.lc); modal(esc(c.name), clubCard(c.id), [['Chiudi']]).then(() => saveLocal()); }
   else if (a.dataset.lm) { const v = S.mister[a.dataset.lm]; modal('Mister ' + esc(typeof v === 'number' ? coachById(v).name : v.name), misterCard(a.dataset.lm), [['Chiudi']]); }
   else if (a.dataset.lk) { const z = coachById(+a.dataset.lk); if (z) modal('Mister ' + esc(z.name), coachCard(z.id), [['Chiudi']]); }
+  else if (a.dataset.lq && S.mode === 'coach' && S.coach && S.coach.team && S.coach.team.roster.some(z => z.db === +a.dataset.lq)) { const z = S.coach.team.roster.find(y => y.db === +a.dataset.lq); modal(esc(z.nome + ' ' + z.cognome), coachMateCard(z.id), [['Chiudi']]).then(() => saveLocal()); }
   else if (a.dataset.lq) { const x = DB && DB.pl[+a.dataset.lq]; if (x) modal(esc(x.nome + ' ' + x.cognome), playerCard(x.id), [['Chiudi']]); else modal('Giocatore', '<p class="mute">Si è ritirato e non è più nell\'anagrafe.</p>', [['Chiudi']]); }
   else if (a.dataset.lr) modal(esc(a.textContent), coachMateCard(a.dataset.lr), [['Chiudi']]).then(() => saveLocal());
   else if (a.dataset.lp) modal(esc(a.textContent), mateCard(a.dataset.lp), [['Chiudi']]);
@@ -1084,7 +1131,11 @@ function dsPlayerCard(id) {
   const c = x.cl >= 0 ? club(x.cl) : null, age = plEta(x), mine = x.cl === mkMine(), kn = mkKn(x), m = MK(), n = mkOpenFor(x.id);
   const groups = {}; ATTRS.forEach(([k, nm, g]) => { if (g === 'Portiere' && x.ruolo !== 'P') return; (groups[g] = groups[g] || []).push([k, nm]); });
   const hist = x.h.slice().reverse();
-  const acts = x.cl === -2 ? '' : mine ? `<button data-mka="ren" data-id="${x.id}" ${n || x.ln ? 'disabled' : ''}>Rinnova</button> <button class="no" data-mka="resc" data-id="${x.id}" ${x.ln ? 'disabled' : ''}>Rescindi</button>` :
+  const nowU = S.season * 60 + S.week, dsr = S.exec && S.exec.job && ['ds', 'dt'].includes(S.exec.job.role);
+  const acts = x.cl === -2 ? '' : mine ? `<button data-mka="ren" data-id="${x.id}" ${n || x.ln ? 'disabled' : ''}>Rinnova</button> <button class="no" data-mka="resc" data-id="${x.id}" ${x.ln ? 'disabled' : ''}>Rescindi</button>`
+      + (dsr && typeof dsPlay === 'function' ? ` <button data-mka="play" data-id="${x.id}" title="Chiedi al mister di schierarlo nella prossima partita">Chiedi al mister di farlo giocare</button>` : '')
+      + (dsr && typeof DSUM_T !== 'undefined' ? (x.umC && x.umC > nowU ? ` <span class="mute" style="font-size:.85rem">colloquio tra ${x.umC - nowU} sett.</span>` : ` <select data-mkt="${x.id}" style="width:auto"><option value="">Parlagli…</option>${Object.entries(DSUM_T).map(([k, t]) => `<option value="${k}">${esc(t)}</option>`).join('')}</select>`) : '')
+      + (x.ln ? '' : ` <select data-mks="${x.id}" style="width:auto"><option value="">Non in vendita</option><option value="v" ${m.sale[x.id] === 'v' ? 'selected' : ''}>In vendita</option><option value="p" ${m.sale[x.id] === 'p' ? 'selected' : ''}>Da prestare</option></select>`) :
     `<button data-mka="sl" data-id="${x.id}">${m.short.includes(x.id) ? '★ Togli dagli obiettivi' : '☆ Lista obiettivi'}</button> <button data-mka="vis" data-id="${x.id}">Vai a vederlo</button> <button data-mka="oss" data-id="${x.id}" ${m.sc.some(z => z.pid === x.id) ? 'disabled' : ''}>Manda un osservatore</button> <button class="pri" data-mka="bid" data-id="${x.id}" ${n ? 'disabled' : ''}>${n ? 'Trattativa in corso' : 'Tratta'}</button>`;
   return `<div class="kv">
     <span>Squadra</span><span>${c ? `<a class="lnk" data-lc="${c.id}">${esc(c.name)}</a> (${lgName(c)}) · ${RANK_T[plRank(x)]}` : x.cl === -2 ? 'ritirato' : 'svincolato'}</span>
