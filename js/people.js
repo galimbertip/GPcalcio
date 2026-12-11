@@ -425,7 +425,13 @@ function bondBind() { document.querySelectorAll('[data-bond]').forEach(bt => bt.
 // [evento:scelta] → [settimane dopo (min, max), conseguenza]
 const MEMO = { 'lite:0': [4, 9, 'liteOk'], 'lite:1': [3, 8, 'liteKo'], 'intervista:1': [2, 5, 'giornalista'], 'intervista:0': [3, 6, 'misterGrato'],
   'sponsor:0': [10, 20, 'sponsorEsito'], 'combine:0': [5, 10, 'combineEroe'], 'combine:2': [8, 20, 'combineIndagine'], 'tifosi:0': [2, 4, 'tifosiCoro'],
-  'cena:1': [3, 6, 'cenaEsclusione'], 'panchina:1': [4, 8, 'panchinaPremio'], 'serata:0': [1, 3, 'serataFoto'], 'derby:0': [1, 2, 'derbyRivale'], 'capitano:0': [6, 12, 'capitanoGruppo'] };
+  'cena:1': [3, 6, 'cenaEsclusione'], 'panchina:1': [4, 8, 'panchinaPremio'], 'serata:0': [1, 3, 'serataFoto'], 'derby:0': [1, 2, 'derbyRivale'], 'capitano:0': [6, 12, 'capitanoGruppo'],
+  // V.0.29.1: altre scelte che tornano
+  'nuovo:0': [6, 12, 'nuovoAmico'], 'nuovo:1': [5, 10, 'nuovoSolo'], 'verifica:0': [6, 12, 'pagellaKo'], 'verifica:2': [6, 12, 'pagellaOk'],
+  'dolore:0': [3, 6, 'doloreTorna'], 'porta:0': [2, 5, 'portaGrato'], 'ritardo:1': [3, 6, 'multaCaso'], 'festa:1': [1, 2, 'festaPanchina'],
+  'diluvio:0': [1, 3, 'diluvioPremio'], 'preparatore:0': [4, 8, 'preparatoreForma'], 'papa:0': [3, 8, 'papaTribuna'],
+  'v_recita:1': [8, 16, 'vRecita'], 'v_suoceri:1': [10, 20, 'vSuoceri'], 'v_anniv:1': [2, 4, 'vAnniv'], 'v_lavlei:1': [15, 30, 'vLavlei'] };
+const MEMO_FREE = ['combineIndagine', 'sponsorEsito', 'vRecita', 'vSuoceri', 'vAnniv', 'vLavlei', 'pagellaKo', 'pagellaOk'];   // non serve una squadra
 function memOnChoice(evk, idx, d) {
   const M = MEMO[evk + ':' + idx]; if (!M || typeof evLater !== 'function') return;
   evLater(rint(M[0], M[1]), 'mem:' + M[2], Object.assign({}, d || {}));
@@ -433,7 +439,9 @@ function memOnChoice(evk, idx, d) {
 }
 function memLater(x) {
   if (!x.k.startsWith('mem:')) return false;
-  const k = x.k.slice(4), d = x.d || {}, p = S.player, c = myClub(); if (!c && !['combineIndagine', 'sponsorEsito'].includes(k)) return true;
+  const k = x.k.slice(4), d = x.d || {}, p = S.player, c = myClub(); if (!c && !MEMO_FREE.includes(k)) return true;
+  if (/^v[A-Z]/.test(k) && !(S.vita && S.vita.partner) && k !== 'vRecita') return true;   // la storia nel frattempo è finita
+  if (k === 'vRecita' && !(S.vita && S.vita.figli && S.vita.figli.length)) return true;
   const mate = d.id != null && typeof mateById === 'function' ? mateById(d.id) : null;
   const ev = EVENTS.find(e => e.k === 'mem_' + k);
   if (ev) { if (k === 'liteKo' && !mate) return true; spawnEvent(ev, d); return true; }
@@ -603,3 +611,57 @@ function fwWeek() {
   }
   S.fwJ = cur != null ? { cl: cur, s0: S.season, m: who } : null;
 }
+
+// V.0.29.1: le scelte che tornano, seconda parte (calciatore e vita fuori dal campo, in tutte le modalità)
+if (typeof EVENTS !== 'undefined') EVENTS.push(
+  { k: 'mem_nuovoAmico', once: 99, from: (c, d) => d.name, when: () => false, t: (c, d) => d.name + ' non ha dimenticato',
+    b: (c, d) => `Quando ${d.name} è arrivato non conosceva nessuno e tu sei stato il primo a fargli spazio. Oggi, dopo un tuo errore in partita, è stato il primo a correre da te: «Tranquillo, la prossima la sistemi tu.»`, def: 0,
+    o: [['Lo ringrazio', (c, m) => { const x = mateById(m.data.id); if (x) { relAdd(x, 15); x.amico = true; } return { sp: 3, morale: 4 }; }, 'Un amico vero, nato da un gesto semplice.']] },
+  { k: 'mem_nuovoSolo', once: 99, from: 'Spogliatoio', when: () => false, t: (c, d) => d.name + ' si è fatto il suo gruppo',
+    b: (c, d) => `${d.name}, il nuovo arrivato che nessuno considerava, adesso ha il suo giro di amici nello spogliatoio. Con te è cordiale, ma niente di più: ricorda chi gli ha dato una mano all'inizio e chi no.`, def: 0,
+    o: [['Provo a recuperare', (c, m) => { const x = mateById(m.data.id); if (x) relAdd(x, 8); return { sp: 1 }; }, 'Una chiacchierata: il ghiaccio si scioglie un po\'.'], ['Pazienza', { sp: -1 }, 'Ognuno per la sua strada.']] },
+  { k: 'mem_pagellaKo', once: 99, from: 'Mamma e papà', when: () => false, t: 'La pagella',
+    b: 'È arrivata la pagella: quella verifica è andata male e la media è scesa. I tuoi genitori sono arrabbiati: «Se non recuperi a scuola, il calcio si ferma.»', def: 0,
+    o: [['Prometto di recuperare', { morale: -2, cond: -4, attr: { det: 0.15 } }, 'Pomeriggi sui libri dopo l\'allenamento: stanco, ma i voti risalgono.'],
+        ['Mi lamento: il calcio è più importante', { morale: -4, bench: 1 }, 'Punizione: salti la partita della domenica.']] },
+  { k: 'mem_pagellaOk', once: 99, from: 'Mamma e papà', when: () => false, t: 'La pagella',
+    b: 'Pagella ottima: lo studio fino a tardi è servito. Papà è orgoglioso: «Allenamento e scuola, così si fa.»', def: 0,
+    o: [['Grazie!', { morale: 5, money: 60, _r: 'Per premio, scarpini nuovi.' }, '']] },
+  { k: 'mem_doloreTorna', once: 99, from: 'Staff medico', when: () => false, t: 'Il fastidio è tornato',
+    b: 'Quel fastidio alla coscia, su cui avevi stretto i denti, si fa sentire di nuovo. Il medico è chiaro: «Stavolta fermati.»', def: 1,
+    o: [['Gioco lo stesso', () => R() < 0.5 ? (injure(), { _r: 'Il muscolo ha ceduto: ' + S.player.injuryName + '. Dovevi ascoltare il medico.' }) : { cond: -8, fid: 1, _r: 'Hai retto ancora. Ma fino a quando?' }, ''],
+        ['Questa volta mi fermo', { bench: 1, cond: 18 }, 'Una settimana di terapia: il muscolo ringrazia.']] },
+  { k: 'mem_portaGrato', once: 99, from: c => 'Mister ' + c.coach, when: () => false, t: 'Il mister si ricorda',
+    b: 'Il mister, davanti a tutti: «Quando mancava il portiere uno solo si è offerto. Sono quelli come lui che fanno una squadra.»', def: 0,
+    o: [['Grazie, mister', { fid: 5, sp: 3 }, 'Ti sei guadagnato la sua fiducia.']] },
+  { k: 'mem_multaCaso', once: 99, from: 'Segreteria', when: () => false, t: 'La multa contestata',
+    b: 'Avevi contestato la multa per il ritardo. Il direttore ne fa una questione di principio e ti convoca: «Le regole valgono per tutti.»', def: 1,
+    o: [['Chiedo scusa e pago', { fid: 1, money: -150 }, 'Caso chiuso.'], ['Tengo il punto', () => R() < 0.35 ? { rep: 1, _r: 'Avevi ragione tu: la multa viene annullata.' } : { fid: -4, money: -300, _r: 'Multa raddoppiata e il mister ti tiene fuori dal gruppo per un giorno.' }, '']] },
+  { k: 'mem_festaPanchina', once: 99, from: c => 'Mister ' + c.coach, when: () => false, t: 'Il mister ha preso nota',
+    b: 'La settimana scorsa hai saltato la partita per la festa. Il mister non dice niente, ma nella lavagna della formazione il tuo nome è tra le riserve.', def: 0,
+    o: [['Chiedo scusa', { bench: 1, fid: 2 }, 'Il mister apprezza: dalla prossima si riparte alla pari.'], ['Ci resto male', { bench: 1, morale: -3 }, 'Una domenica in panchina.']] },
+  { k: 'mem_diluvioPremio', once: 99, from: c => 'Mister ' + c.coach, when: () => false, t: 'Sotto il diluvio',
+    b: 'Il mister racconta ai compagni dell\'allenamento sotto il diluvio: «Eravate in pochi, e lui c\'era.»', def: 0,
+    o: [['Sorrido', { fid: 5, sp: 2 }, 'Le piccole cose contano.']] },
+  { k: 'mem_preparatoreForma', once: 99, from: 'Preparatore atletico', when: () => false, t: 'Il lavoro extra paga',
+    b: 'I test atletici parlano chiaro: dopo il lavoro extra con il preparatore sei tra i più in forma della squadra.', def: 0,
+    o: [['Bene così', { cond: 10, attr: { res: 0.3, vel: 0.15 } }, 'Più fiato nei finali di partita.']] },
+  { k: 'mem_papaTribuna', once: 99, from: 'Papà', when: () => false, t: 'Papà in tribuna',
+    b: 'Dopo la vostra chiacchierata, papà in tribuna è un altro: niente urla all\'arbitro, solo applausi. A fine partita: «Mi sono divertito.»', def: 0,
+    o: [['Lo abbraccio', { morale: 5 }, 'Anche gli altri genitori l\'hanno notato.']] },
+  { k: 'mem_vRecita', once: 99, from: 'Famiglia', when: () => false, t: 'Un disegno sul frigo',
+    b: () => { const f = S.vita.figli[0]; return `Sul frigo c'è un disegno di ${f.n}: la recita, la maestra, i compagni… e una sedia vuota in prima fila. «Quella è la tua», ti spiega.`; }, def: 0,
+    o: [['Domenica siamo solo noi due', () => vitaFx({ ser: 8, money: -60, _r: 'Una giornata al parco, solo voi due.' }), ''],
+        ['Gli spiego che è il mio lavoro', () => vitaFx({ ser: -4, _r: 'Ha annuito. Ma ci pensa ancora.' }), '']] },
+  { k: 'mem_vSuoceri', once: 99, from: () => S.vita.partner.n, when: () => false, t: 'I miei se la sono presa',
+    b: () => `${S.vita.partner.n}: «Mio padre ancora parla di quel pranzo saltato. Ogni volta che ti nomina fa una smorfia.»`, def: 0,
+    o: [['Lo invito allo stadio, in tribuna', () => vitaFx({ v: 7, money: -80, _r: 'Tuo suocero ha cantato più dei tifosi. Pace fatta.' }), ''],
+        ['Gli passerà', () => vitaFx({ v: -4, _r: 'Non gli è passata.' }), '']] },
+  { k: 'mem_vAnniv', once: 99, from: () => S.vita.partner.n, when: () => false, t: 'La cena rimandata',
+    b: () => `${S.vita.partner.n}: «Avevamo detto che avremmo festeggiato dopo la partita. Sono passate settimane.»`, def: 0,
+    o: [['Weekend fuori, solo noi', () => vitaFx({ v: 10, money: -400, _r: 'Due giorni al lago. Recuperato tutto.' }), ''],
+        ['Sono pieno di impegni', () => vitaFx({ v: -8, ser: -3, _r: 'Silenzio a cena.' }), '']] },
+  { k: 'mem_vLavlei', once: 99, from: () => S.vita.partner.n, when: () => false, t: 'Quel lavoro',
+    b: () => `${S.vita.partner.n} ripensa all'offerta di lavoro che aveva rifiutato per restare con te: «A volte mi chiedo come sarebbe andata.»`, def: 0,
+    o: [['La prossima volta tocca a te', () => vitaFx({ v: 8, _r: 'Una promessa. Le sorride.' }), ''], ['Hai fatto la scelta giusta', () => vitaFx({ v: -5, _r: 'Non era quello che voleva sentirsi dire.' }), '']] }
+);

@@ -516,6 +516,10 @@ function vitaOpen() { return S.msgs.some(m => m.type === 'event' && m.state === 
 function vitaWeek() {
   const v = V(), p = S.player, who = vitaWho(), now = bondNow(), pa = v.partner, age = ageNow();
   if (p.status === 'retired' && who === 'player') return;
+  if (who !== 'player' && typeof memLater === 'function') {   // V.0.29.1: le scelte della vita privata tornano anche da allenatore e dirigente
+    const nw = bondNow(), due = (S.later || []).filter(x => x.at <= nw && /^mem:v[A-Z]/.test(x.k));
+    if (due.length) { S.later = S.later.filter(x => !due.includes(x)); due.forEach(x => memLater(x)); }
+  }
   if (who === 'exec') S.msgs.forEach(m => { if (m.type === 'event' && m.state === 'open' && /^v_/.test(m.ev || '') && (m.exp < S.week || (S.week === 1 && m.exp > 40))) resolveEvent(m.id, -1, true); });
   // trasferimenti: la famiglia
   const cl = vitaClubNow();
