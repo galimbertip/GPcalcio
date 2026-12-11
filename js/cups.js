@@ -112,7 +112,9 @@ function koTie(a, b, o) {
   const res = []; let ga = 0, gb = 0;
   o.tieA = a; o.tieB = b; o.tiePrev = [0, 0];
   if (o.legs === 2) {
-    const g1 = cupGame(b, a, o, 1); gb += g1[0]; ga += g1[1]; res.push([b, a, g1[0], g1[1]]);
+    const k1 = koKey(o, a, b), pre = o.useL1 && S.cupL1 && S.cupL1[k1];   // V.0.27.3: l'andata giocata davvero la settimana prima
+    if (pre) delete S.cupL1[k1];
+    const g1 = pre || cupGame(b, a, o, 1); gb += g1[0]; ga += g1[1]; res.push([b, a, g1[0], g1[1]]);
     o.tiePrev = [ga, gb];
     const g2 = cupGame(a, b, o, 2); ga += g2[0]; gb += g2[1]; res.push([a, b, g2[0], g2[1]]);
   } else {
@@ -134,6 +136,18 @@ function koTie(a, b, o) {
   if (S.weekMatches) S.weekMatches.forEach(L => { const r = L.cupRef; if (r && r.a === a && r.b === b && r.cup === o.cup && L.week === S.week) r.wOld = w; });
   if (S.lastMatch && S.lastMatch.cupRef && S.lastMatch.cupRef.a === a && S.lastMatch.cupRef.b === b) S.lastMatch.cupRef.wOld = w;
   return { w, l: w === a ? b : a, res, how, agg: [ga, gb] };
+}
+function koKey(o, a, b) { return (o.cup || o.comp) + '|' + a + '|' + b; }
+// V.0.27.3: andata e ritorno in due settimane diverse. Prima si giocano le andate (risultati salvati), al ritorno si chiude il turno
+function koPairing(list, seeded) {
+  const l = list.slice(), pairs = [];
+  if (!seeded) shuffle(l);
+  while (l.length > 1) { let a = l.shift(), b = l.pop(); if (!seeded && cupSeed(b) > cupSeed(a)) [a, b] = [b, a]; pairs.push([a, b]); }
+  return { pairs, left: l };
+}
+function koFirstLegs(pairs, o) {
+  S.cupL1 = S.cupL1 || {};
+  pairs.forEach(([a, b]) => { o.tieA = a; o.tieB = b; o.tiePrev = [0, 0]; S.cupL1[koKey(o, a, b)] = cupGame(b, a, o, 1); });
 }
 function koPairs(list, o, seeded) {
   // list ordinata dalla migliore: 1ª contro ultima, 2ª contro penultima...
@@ -170,9 +184,11 @@ function cupWeekOne(cup) {
   if (!rd.w.includes(S.week)) return;
   if (rd.w[0] === S.week) cup.cur = cupRoundStart(cup);
   const cur = cup.cur; if (!cur) return;
-  if (rd.legs === 2 && S.week === rd.w[0]) return;   // la doppia sfida si gioca intera al ritorno (andata e ritorno registrate)
   const o = { comp: cup.name, round: cur.name, cup: cup.id, legs: rd.legs || 1, neutral: !!rd.neutral, tie: cup.tie, big: cup.big, prize: cup.prize, drawHome: cup.drawHome };
-  const kp = koPairs(cur.playing, o, !!cup.seeded);
+  if (rd.legs === 2 && S.week === rd.w[0]) { cur.pr = koPairing(cur.playing, !!cup.seeded); koFirstLegs(cur.pr.pairs, o); return; }   // V.0.27.3: l'andata
+  let kp;
+  if (rd.legs === 2 && cur.pr) { o.useL1 = 1; const ties = cur.pr.pairs.map(([a, b]) => koTie(a, b, o)); kp = { ties, wins: ties.map(t => t.w).concat(cur.pr.left) }; }
+  else kp = koPairs(cur.playing, o, !!cup.seeded);
   cup.log.push({ n: cur.name, w: S.week, t: kp.ties.map(t => [t.res.map(x => x.slice()), t.w, t.how]) });
   cup.alive = cur.bye.concat(kp.wins);
   cup.r++; cup.cur = null;
@@ -266,14 +282,18 @@ function euroWeek(e) {
   }
   if (e.phase !== 'ko') return;
   o.lp = false;
-  const kw = e.ko[e.kr]; if (!kw || kw[kw.length - 1] !== S.week) return;
+  const kw = e.ko[e.kr]; if (!kw || !kw.includes(S.week)) return;
   o.legs = kw.length; o.neutral = kw.length === 1;
   const names = ['Spareggi', 'Ottavi di finale', 'Quarti di finale', 'Semifinali', 'Finale'];
   o.round = names[e.kr];
-  let pairs = [];
-  if (e.kr === 0) { const p = e.alive.po; for (let i = 0; i < 8; i++) pairs.push([p[i], p[15 - i]]); }
-  else if (e.kr === 1) { const t = e.alive.top, w = e.alive.cur; for (let i = 0; i < 8; i++) pairs.push([t[i], w[7 - i]]); }
-  else { const l = shuffle(e.alive.cur.slice()); for (let i = 0; i < l.length; i += 2) pairs.push(cupSeed(l[i]) >= cupSeed(l[i + 1]) ? [l[i], l[i + 1]] : [l[i + 1], l[i]]); }
+  let pairs = e.kp || [];
+  if (!pairs.length) {
+    if (e.kr === 0) { const p = e.alive.po; for (let i = 0; i < 8; i++) pairs.push([p[i], p[15 - i]]); }
+    else if (e.kr === 1) { const t = e.alive.top, w = e.alive.cur; for (let i = 0; i < 8; i++) pairs.push([t[i], w[7 - i]]); }
+    else { const l = shuffle(e.alive.cur.slice()); for (let i = 0; i < l.length; i += 2) pairs.push(cupSeed(l[i]) >= cupSeed(l[i + 1]) ? [l[i], l[i + 1]] : [l[i + 1], l[i]]); }
+  }
+  if (kw.length === 2 && S.week === kw[0]) { e.kp = pairs; koFirstLegs(pairs, o); return; }   // V.0.27.3: l'andata, la settimana prima del ritorno
+  e.kp = null; if (kw.length === 2) o.useL1 = 1;
   const ties = pairs.map(([a, b]) => koTie(a, b, o));
   e.log.push({ n: o.round, w: S.week, t: ties.filter(t => !isF(t.w) || !isF(t.l)).map(t => [t.res, t.w, t.how]) });
   e.alive.cur = ties.map(t => t.w);
@@ -348,6 +368,7 @@ function cupWeek() {
     else { S.cups = { season: S.season, list: [], euro: [], late: 1 }; S.cupWin = {}; }   // partita caricata a stagione in corso: le coppe partono dalla prossima
   }
   S.cupLines = [];
+  postQRelease();
   if (S.week > END_WEEK) return;
   S.cups.list.forEach(c => { cupWeekOne(c); if (c.winner != null) S.cupWin[c.id] = { w: c.winner, r: c.runner }; });
   S.cups.euro.forEach(euroWeek);
@@ -526,9 +547,11 @@ function promoteRelegate() {
     rl.forEach(id => { S.clubs[id].tier = ti; moved.add(id); const h = S.clubs[id].hist; if (h && h.length) h[h.length - 1].e = 'R'; });
   }
   const me = cupMyClub() != null ? cupMyClub() : (S.player && S.player.clubId);
-  if (S.cupLines.length && me != null) addMsg('Segreteria — ' + S.clubs[me].name, 'Playoff e playout', S.cupLines.join('\n') + (notes[me] ? '\n\n' + notes[me] + '.' : ''));
+  const lastW = (S.postQ || []).filter(x => x.LM && x.s === S.season).reduce((m, x) => Math.max(m, x.w), 0);
+  const say = (f, t, b) => lastW ? postQAdd({ s: S.season, w: lastW, msg: [f, t, b] }) : addMsg(f, t, b);   // V.0.27.3: il verdetto dopo l'ultima partita
+  if (S.cupLines.length && me != null) say('Segreteria — ' + S.clubs[me].name, 'Playoff e playout', S.cupLines.join('\n') + (notes[me] ? '\n\n' + notes[me] + '.' : ''));
   S.cupLines = [];
-  if (S.postLines.length) addMsg('Notizie', 'Verdetti di fine stagione', S.postLines.join('\n'));
+  if (S.postLines.length) say('Notizie', 'Verdetti di fine stagione', S.postLines.join('\n'));
   if (typeof bFixTiers === 'function') bFixTiers();   // le seconde squadre restano sotto la prima
   fillWorld();
   const dbw = typeof dbOn === 'function' && dbOn();
@@ -573,3 +596,17 @@ function cupsCard(cid) {
   return `<table>${L.map(row).join('')}</table>${games.length ? `<table style="margin-top:8px">${games.slice(0, 10).map(g => g[1]).join('')}</table>` : ''}`;
 }
 function palmaresHTML(c) { return c.pal && c.pal.length ? c.pal.slice().reverse().map(x => `${seasonLabel(x.s)} ${esc(x.t)}`).join(' · ') : ''; }
+
+/* V.0.27.3: playoff e playout della tua squadra una settimana alla volta.
+   Gli spareggi si decidono tutti a fine campionato (servono per promozioni e retrocessioni), ma le partite della tua squadra
+   arrivano una per settimana, con la vigilia, la partita in 2D e il tabellino; il verdetto arriva dopo l'ultima. */
+function postQAdd(it) { (S.postQ = S.postQ || []).push(it); }
+function postQNext() { const q = (S.postQ || []).filter(x => x.LM && x.s === S.season); return Math.min(S.week + 1 + q.length, JULY_W - 1); }   // entro fine giugno
+function postQRelease() {
+  const q = S.postQ; if (!q || !q.length) return;
+  q.filter(x => x.s === S.season && x.w <= S.week || x.s < S.season).forEach(x => {
+    if (x.LM && x.s === S.season) { x.LM.week = S.week; if (x.LM.rec) x.LM.rec.week = S.week; lmPush(x.LM); }
+    else if (x.msg) addMsg(x.msg[0], x.msg[1], x.msg[2]);
+  });
+  S.postQ = q.filter(x => x.s === S.season && x.w > S.week);
+}

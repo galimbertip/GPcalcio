@@ -743,6 +743,7 @@ function lmCupBuild(h, a, o, leg, M, rec) {
   const LM = lmMake({ M, mine: me, opp: home ? a : h, home, comp: o.comp + ' · ' + o.round + (leg ? (leg === 1 ? ' (andata)' : ' (ritorno)') : ''), compId: null, rec, starter: rec ? rec.mins >= 85 || rec.starter : false, cupRef: ref, post: !!o.post });
   LM.cupH = h; LM.cupA = a;
   if (LM.mode === 'coach') lmCoachGoals(LM, 1, 0);
+  if (o.post && typeof postQAdd === 'function') { const w = postQNext(); LM.week = w; if (rec) rec.week = w; postQAdd({ s: S.season, w, LM }); return; }   // V.0.27.3: una partita a settimana
   lmPush(LM);
   if (ref) ref.idx = S.weekMatches.length - 1;
 }
@@ -756,7 +757,7 @@ function lmCupCommit(LM, old) {
     upd(old[0], old[1], e.table[LM.cupH], -1); upd(old[1], old[0], e.table[LM.cupA], -1); upd(nw[0], nw[1], e.table[LM.cupH], 1); upd(nw[1], nw[0], e.table[LM.cupA], 1);
     return;
   }
-  if (r.first) return;   // l'andata da sola non decide: conta il ritorno (giocato nella stessa settimana)
+  if (r.first) { const k = r.cup + '|' + r.a + '|' + r.b; if (S.cupL1 && S.cupL1[k]) S.cupL1[k] = nw; return; }   // V.0.27.3: l'andata cambiata dalla panchina vale per il ritorno, la settimana dopo
   const ga = r.prev[0] + (hIsA ? nw[0] : nw[1]), gb = r.prev[1] + (hIsA ? nw[1] : nw[0]);
   const gaO = r.prev[0] + (hIsA ? old[0] : old[1]), gbO = r.prev[1] + (hIsA ? old[1] : old[0]);
   const win = (x, y) => x > y ? r.a : y > x ? r.b : null;
