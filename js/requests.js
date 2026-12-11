@@ -237,7 +237,7 @@ function agCardHTML(a, i, hired) {
 // che mandati si possono dare adesso
 function agKinds() {
   const who = agWho(), h = agHost();
-  if (who === 'player') { const p = S.player; if (p.status === 'free') return ['trasf']; if (p.status !== 'senior' || !p.contract) return []; return p.loan ? ['trasf'] : ['trasf', 'stip', 'rinn', 'prest']; }
+  if (who === 'player') { const p = S.player; if (p.status === 'free') return ['trasf']; if (p.status === 'youth') return ageNow() >= 14 ? ['trasf'] : []; /* V.0.27.2: anche da minorenne */ if (p.status !== 'senior' || !p.contract) return []; return p.loan ? ['trasf'] : ['trasf', 'stip', 'rinn', 'prest']; }
   if (who === 'coach') return h.job ? ['trasf', 'stip', 'rinn'] : ['trasf'];
   if (!h || (h.job && h.job.role === 'pres')) return [];
   return h.job ? ['trasf', 'stip', 'rinn'] : ['trasf'];
@@ -279,7 +279,7 @@ function agWeek() {
   if (evid && M.w === 1) agNoise(true);
   if (!evid && !M.leak && R() < (a.st === 'aggr' ? 0.05 : a.st === 'ris' ? 0.01 : 0.025)) { M.leak = 1; agNoise(false); }
   if (evid) agPress(0.6);
-  if (M.k === 'trasf') return who === 'player' ? agTrasfPlayer(a, M, from) : agTrasfJob(a, M, from);
+  if (M.k === 'trasf') return who === 'player' ? (S.player.status === 'youth' ? agTrasfYouth(a, M, from) : agTrasfPlayer(a, M, from)) : agTrasfJob(a, M, from);
   if (M.k === 'prest') { const p = S.player; if (p.loan) return agStop('Il prestito è fatto: buon lavoro.'); if (!p.req) p.req = 'pres'; if (M.w % 4 === 0) addMsg(from, 'Prestito: ci sto lavorando', `Ho sentito qualche società per un prestito: appena una si fa avanti con la tua società te lo dico.${evid ? ' Lo sanno tutti che vuoi giocare di più.' : ''}`); return; }
   if (M.w < (evid ? 2 : 3)) return;
   return agMoney(a, M, from);
@@ -304,6 +304,27 @@ function agPress(x) {
   else if (h.board) h.board.conf = clamp(h.board.conf - x / 2, 0, 100);
 }
 // calciatore: il procuratore propone e sonda le società
+// V.0.27.2: da minorenne il procuratore cerca un altro settore giovanile (in Italia; all'estero dai 16 anni solo nell'Unione Europea, come per gli osservatori)
+function agTrasfYouth(a, M, from) {
+  const p = S.player, c = myClub(), age = ageFloat(), o = ovr(), evid = M.m === 'evid', cur = c ? youthStrAt(c, age) : 0;
+  const pool = ytc().filter(x => x.id !== p.clubId && x.tier <= Math.max(M.cat, 0) && agZoneOk(x, M.z === 'estero' ? 'any' : M.z) && youthStrAt(x, age) <= o + 3 && youthStrAt(x, age) >= Math.min(cur, o) - 6
+    && !M.hits.some(z => z.id === x.id && z.w > M.w - 8));
+  const nC = (evid ? 2 : 1) + (a.q >= 12 ? 1 : 0), got = [];
+  for (let i = 0; i < nC && pool.length; i++) {
+    const x = pool.splice(rint(0, pool.length - 1), 1)[0], ok = R() < clamp(sig((o - youthStrAt(x, age) + 2) / 2.5) * agPow(a, 'trasf') * (evid ? 1.15 : 1), 0.05, 0.9);
+    M.hits.push({ id: x.id, w: M.w, ok: ok ? 1 : 0 }); got.push({ x, ok });
+  }
+  if (M.hits.length > 40) M.hits = M.hits.slice(-40);
+  if (got.length && (evid || M.w % 2 === 0)) addMsg(from, 'Resoconto: ho sentito ' + got.map(g => g.x.name).join(', '),
+    got.map(g => `${g.x.name} (settore giovanile): ${g.ok ? pick(['ti fanno seguire dai loro osservatori', 'vogliono vederti in un provino', 'interessati, ne parlano con il responsabile del vivaio']) : pick(['per ora no, nella tua annata sono al completo', 'non ti conoscono abbastanza', 'cercano un altro ruolo'])}`).join('\n') +
+    '\n\nSei minorenne: ogni passaggio va firmato anche dai tuoi genitori.');
+  if (M.lastOff && M.w - M.lastOff < 3) return;
+  const yes = got.filter(g => g.ok).sort((u, v) => youthStrAt(v.x, age) - youthStrAt(u.x, age))[0];
+  if (!yes || R() > 0.6) return;
+  const x = yes.x, far = age >= 14 && cityDist(x, p) > 15; M.lastOff = M.w;
+  addMsg('Settore giovanile — ' + x.name, 'Proposta da ' + x.name, `Il tuo procuratore ci ha parlato di te e i nostri osservatori ti hanno visto: ${x.name} (${lgName(x)}) ti vuole nel suo settore giovanile.` + (far ? ' Vivresti nel convitto della società, lontano da casa.' : '') + ' Con il consenso dei tuoi genitori.',
+    { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'youth' }, exp: S.week + 4 });
+}
 function agTrasfPlayer(a, M, from) {
   const p = S.player, c = myClub(), o = ovr(), evid = M.m === 'evid';
   const cur = c ? c.tier : 8, pool = S.clubs.filter(x => x.id !== p.clubId && (!p.loan || x.id !== p.loan.o) && !(x.parent != null) && x.tier <= Math.max(M.cat, 0) + 0 && agZoneOk(x, M.z)
@@ -397,7 +418,7 @@ function agPanelHTML() {
      <span>Modo</span><span><select id="agM" style="width:auto">${Object.entries(AG_MODE).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></span>
      <span>Zona (cambio squadra)</span><span><select id="agZ" style="width:auto">${Object.entries(AG_ZONE).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></span>
      <span>Categoria (cambio squadra)</span><span><select id="agC" style="width:auto">${catOpts}</select></span>
-     ${who === 'player' ? `<span>Stipendio minimo (€ a stagione)</span><span><input id="agS" type="number" min="0" step="1000" value="0" style="width:140px"></span>` : ''}</div>
+     ${who === 'player' && S.player.status !== 'youth' ? `<span>Stipendio minimo (€ a stagione)</span><span><input id="agS" type="number" min="0" step="1000" value="0" style="width:140px"></span>` : ''}</div>
      <p class="mute" style="font-size:.8rem">Discreto: meno contatti, nessun danno finché la voce non esce (un procuratore aggressivo si lascia scappare di più). Evidente: più società sentite e più pressione su ${who === 'player' ? 'la tua società, ma il mister e lo spogliatoio se la legano al dito' : 'chi deve decidere, ma la fiducia del presidente cala'}. Il procuratore ti manda i resoconti in Posta.</p>
      <div class="row"><button class="pri" id="bAgGo">Dai il mandato</button></div>`;
   return html + '</div>';

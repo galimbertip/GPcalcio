@@ -210,7 +210,7 @@ function mtPreText(LM) {
   const side = s => { const l = LM.T[s].slice().sort((a, b) => ord[a.r] - ord[b.r]), bn = (LM.bn && LM.bn[s]) || [];
     const cap = typeof lmCaps === 'function' ? lmCaps(LM, s) : {}, tag = q => String(q.id) === String(cap.c) ? ' (C)' : String(q.id) === String(cap.v) ? ' (VC)' : '';
     return `${nm[s]} — ${lmHowPlays(LM, s)}\n${l.map(q => `${q.num}. ${q.me ? (S.player ? S.player.cognome : 'tu') + ' (tu)' : q.n}${tag(q)} · ${LM_RN[q.r] || q.r}`).join('\n')}` + (bn.length ? `\nPanchina: ${bn.map(x => x.n + (x.num ? ' (' + x.num + ')' : '')).join(', ')}` : ''); };
-  const r = LM.rec, me = LM.mode === 'player' && r ? (r.played ? (r.starter ? 'Sei tra i titolari.' : 'Parti dalla panchina.') : `Non giochi: ${r.why || 'non convocato'}.`) : '';
+  const r = LM.rec, me = LM.mode === 'player' && r ? (r.played ? (r.starter ? 'Sei tra i titolari.' : 'Parti dalla panchina.') : r.why === 'in panchina' ? 'Parti dalla panchina.' : `Non giochi: ${r.why || 'non convocato'}.`) : '';
   return `${LM.comp}${LM.mid ? ' · mercoledì, turno infrasettimanale' : ''}\n${nm[0]} – ${nm[1]}\n\n${side(0)}\n\n${side(1)}\n\n${mtStrip(typeof refLine === 'function' ? refLine(LM) : '')}` + (me ? `\n\n${me}` : '');
 }
 function mtPostText(LM) {
@@ -232,7 +232,7 @@ function mtPreMsgs() {
   const f = S.flow; if (!f) return;
   (S.weekMatches || []).filter(x => x.week === S.week && x.season === S.season).forEach((LM, i) => {
     const k = mtKey(LM); if (S.msgs.some(m => m.type === 'matchpre' && m.lmk === k)) return;
-    const out = LM.mode === 'player' && LM.rec && !LM.rec.played && /infortun|squalific|scelta del mister|panchina|non convocato/.test(LM.rec.why || '');
+    const out = LM.mode === 'player' && LM.rec && !LM.rec.played && /infortun|squalific|scelta del mister|non convocato/.test(LM.rec.why || '');
     const nm = mtTeams(LM), m = addMsg('Partita', `Si gioca: ${nm[0]} – ${nm[1]}`, mtPreText(LM), { type: 'matchpre', lmk: k, li: i, state: out ? 'open' : undefined, outWhy: out ? LM.rec.why : null, day: f.md });
     if (m) m.must = 0;
   });
