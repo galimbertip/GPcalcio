@@ -159,7 +159,7 @@ function showTitle() {
 /* ================= campionati da caricare (V.0.23.2, come in FM) ================= */
 const LG_LBL = { play: 'Giocato', top2: 'Prime due giocate', top: 'Prima divisione giocata', view: 'Solo risultati', off: 'Ignorato' };
 const LG_DEF = { ENG: 'top2', ESP: 'top2', GER: 'top2', FRA: 'top2', POR: 'top2', NED: 'top2', BEL: 'top', SCO: 'top', TUR: 'top', SUI: 'top', AUT: 'top', GRE: 'top' };
-function lgDefault() { const o = { ITA: {} }; TIERS.forEach((t, i) => o.ITA[i] = 'play'); FX.forEach(n => o[n.nat] = LG_DEF[n.nat] || 'view'); return o; }
+function lgDefault() { const o = { ITA: {} }; TIERS.forEach((t, i) => o.ITA[i] = i >= 6 ? 'view' : 'play'); /* V.0.31.0: Prima, Seconda e Terza solo risultati (sono migliaia di club) */ FX.forEach(n => o[n.nat] = LG_DEF[n.nat] || 'view'); return o; }
 function lgCount(n, m) { const lv = fxLevels(n); return lv.reduce((a, ls, i) => a + ((m === 'play' || (m === 'top2' && i <= 1) || (m === 'top' && i === 0)) ? ls.reduce((b, l) => b + l.size, 0) : 0), 0); }
 function lgPickHTML(c) {
   const L = c.lg || (c.lg = lgDefault()), sel = (id, v, opts) => `<select data-lg="${id}" style="width:auto">${opts.map(k => `<option value="${k}" ${v === k ? 'selected' : ''}>${LG_LBL[k]}</option>`).join('')}</select>`;
@@ -183,8 +183,8 @@ function lgPickBind(c) {
   document.querySelectorAll('[data-lg]').forEach(s => s.onchange = est);
   document.querySelectorAll('[data-lgp]').forEach(b => b.onclick = () => {
     const L = lgDefault(), k = b.dataset.lgp;
-    if (k === 'all') FX.forEach(n => L[n.nat] = 'play');
-    if (k === 'mid') { [6, 7, 8].forEach(i => L.ITA[i] = 'view'); }
+    if (k === 'all') { FX.forEach(n => L[n.nat] = 'play'); TIERS.forEach((t, i) => L.ITA[i] = 'play'); }
+    if (k === 'mid') { [5, 6, 7, 8].forEach(i => L.ITA[i] = 'view'); }
     if (k === 'light') { [5, 6, 7, 8].forEach(i => L.ITA[i] = 'view'); FX.forEach(n => L[n.nat] = ['ENG', 'ESP', 'GER', 'FRA'].includes(n.nat) ? 'top' : 'view'); }
     c.lg = L; document.querySelectorAll('[data-lg]').forEach(s => { const [a, x] = s.dataset.lg.split(':'); const v = x != null ? L.ITA[x] : L[a]; s.value = [...s.options].some(o => o.value === v) ? v : (v === 'top2' ? 'play' : 'view'); }); est(); });
   est();
@@ -297,7 +297,7 @@ function showClubChoice() {
 
 /* ================= gioco ================= */
 const MENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['gioc', 'Giocatore'], ['allen', 'Allenamento'], ['form', 'Formazione'], ['partita', 'Partita'], ['squadra', 'Squadra'], ['spog', 'Spogliatoio'],
-  ['comp', 'Competizione'], ['mondo', 'Campionati'], ['naz', 'Nazionali'], ['giov', 'Settore giovanile'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']];
+  ['comp', 'Competizione'], ['mondo', 'Campionati'], ['naz', 'Nazionali'], ['giov', 'Settore giovanile'], ['vita', 'Vita'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']];
 
 function bootGame() {
   if (S && S.lg && typeof lgWake === 'function' && typeof myClubNow === 'function') lgWake(myClubNow());
@@ -363,7 +363,9 @@ function cont() {
 }
 
 const VIEWS = {};
+VIEWS.vita = () => vitaPage(); const BIND_VITA = () => vitaPageBind();   // V.0.31.0: la pagina Vita
 const BIND = {};
+BIND.vita = BIND_VITA;
 
 VIEWS.naz = () => natView(); BIND.naz = () => natBind();
 VIEWS.giov = () => ytView(); BIND.giov = () => ytBind();
@@ -840,14 +842,14 @@ BIND.mondo = () => {
 VIEWS.carriera = () => {
   const h = S.hist, tot = h.reduce((a, x) => ({ pres: a.pres + x.pres, gol: a.gol + x.gol, ass: a.ass + x.ass }), { pres: 0, gol: 0, ass: 0 });
   const idols = Object.entries(S.clubStats).filter(([, v]) => v.pres > 0).sort((a, b) => b[1].pres - a[1].pres).slice(0, 5);
-  if (S.coach || S.exec) return `<div class="grid">${lifeCareerCard()}${typeof exMatesHTML === 'function' ? exMatesHTML() : ''}${typeof vitaHTML === 'function' ? vitaHTML() : ''}${typeof bondsHTML === 'function' ? bondsHTML() : ''}</div>`;
+  if (S.coach || S.exec) return `<div class="grid">${lifeCareerCard()}${typeof exMatesHTML === 'function' ? exMatesHTML() : ''}${typeof bondsHTML === 'function' ? bondsHTML() : ''}</div>`;
   return `<div class="grid"><div class="card" style="grid-column:1/-1"><h3>Storico stagioni</h3>
     ${h.length ? `<table><tr><th>Stagione</th><th>Età</th><th>Società</th><th class="hide-m">Squadra</th><th class="n">Pres</th><th class="n">Gol</th><th class="n hide-m">Ass</th><th class="n">Voto</th><th class="hide-m">Note</th></tr>
     ${h.map(x => `<tr><td>${x.stagione}</td><td>${x.eta}</td><td>${esc(x.club)}</td><td class="hide-m">${esc(x.squadra)}</td><td class="n">${x.pres}</td><td class="n">${x.gol}</td><td class="n hide-m">${x.ass}</td><td class="n">${x.voto ? x.voto.toFixed(2) : '—'}</td><td class="hide-m mute">${esc(x.note)}</td></tr>`).join('')}
     <tr><td colspan="4"><b>Totale</b></td><td class="n"><b>${tot.pres}</b></td><td class="n"><b>${tot.gol}</b></td><td class="n hide-m"><b>${tot.ass}</b></td><td colspan="2"></td></tr></table>` : '<p class="mute">La prima stagione si chiude a giugno.</p>'}</div>
    <div class="card"><h3>Trofei</h3>${S.player.trofei.length ? S.player.trofei.map(t => `<div>🏆 ${esc(t)}</div>`).join('') : '<p class="mute">Ancora nessuno</p>'}</div>
    <div class="card"><h3>Le tue maglie</h3>${idols.length ? `<table>${idols.map(([id, v]) => `<tr><td>${crest(S.clubs[id])}</td><td>${esc(S.clubs[id].name)}</td><td class="n">${v.pres} pres</td><td class="n">${v.gol} gol</td></tr>`).join('')}</table>` : '<p class="mute">—</p>'}
-    <p class="mute" style="font-size:.8rem">Dove diventi un idolo, un giorno potrebbero chiamarti come allenatore, dirigente… o presidente.</p></div>${typeof nazHTML === 'function' ? nazHTML() : ''}${typeof exMatesHTML === 'function' ? exMatesHTML() : ''}${typeof vitaHTML === 'function' ? vitaHTML() : ''}${typeof bondsHTML === 'function' ? bondsHTML() : ''}</div>`;
+    <p class="mute" style="font-size:.8rem">Dove diventi un idolo, un giorno potrebbero chiamarti come allenatore, dirigente… o presidente.</p></div>${typeof nazHTML === 'function' ? nazHTML() : ''}${typeof exMatesHTML === 'function' ? exMatesHTML() : ''}${typeof bondsHTML === 'function' ? bondsHTML() : ''}</div>`;
 };
 
 VIEWS.salva = () => `<div class="grid"><div class="card"><h3>Salvataggio</h3>

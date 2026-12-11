@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.30.3', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.31.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -156,14 +156,25 @@ function fillWorld() {
     const pool = amaPool(ti, used);
     for (let k = 0; k < need; k++) { S.clubs.push(makeAmaClub(S.clubs.length, ti, used, pool[k])); added++; }
   });
+  // V.0.31.0: i salvataggi di prima ricevono migliaia di club in più nelle categorie basse: «solo risultati» (chi ha già la rosa la tiene)
+  if (added > 500 && !S.lg) S.lg = { ITA: { 6: 'view', 7: 'view', 8: 'view' } };
   return added;
+}
+// V.0.31.0: gironi compatti come quelli veri: si divide l'Italia a metà (nord-sud o est-ovest, dove è più lunga) finché ogni parte è un girone
+function geoSplit(list, g) {
+  if (g <= 1 || list.length <= 1) return [list];
+  const y = c => c.geo, x = c => ((c.lon || 12) - 12) * 9;   // geo: 0-100 da nord a sud (circa 10 km per punto); lon in gradi
+  const span = f => { let a = Infinity, b = -Infinity; list.forEach(c => { const v = f(c); if (v < a) a = v; if (v > b) b = v; }); return b - a; };
+  const f = span(x) > span(y) ? x : y, s = list.slice().sort((a, b) => f(a) - f(b) || a.id - b.id);
+  const g1 = Math.floor(g / 2), cut = Math.round(s.length * g1 / g);
+  return geoSplit(s.slice(0, cut), g1).concat(geoSplit(s.slice(cut), g - g1));
 }
 // all'inizio i gironi di Serie C e Serie D sono quelli veri; dopo promozioni e retrocessioni si rifanno per geografia
 function assignGironi(all) {
   TIERS.forEach((t, ti) => {
     if (!all && (t.pro || ti === 3)) return;
-    const list = itc().filter(c => c.tier === ti).sort((a, b) => a.geo - b.geo);
-    list.forEach((c, i) => { c.girone = Math.min(t.gironi - 1, Math.floor(i / t.size)); });
+    const list = itc().filter(c => c.tier === ti);
+    geoSplit(list, t.gironi).forEach((part, g) => part.forEach(c => { c.girone = g; }));
   });
 }
 
@@ -207,6 +218,7 @@ function schedWeeks(n, a, b, skip) {
 function buildSeniorComps() {
   S.comps = [];
   if (!S.lg && typeof LG_NEW !== 'undefined' && LG_NEW) { S.lg = LG_NEW; LG_NEW = null; }   // V.0.25.2: campionati scelti all'avvio
+  if (!S.lg) S.lg = { ITA: { 6: 'view', 7: 'view', 8: 'view' } };   // V.0.31.0: senza scelta, Prima, Seconda e Terza solo risultati (chi ha già la rosa la tiene)
   TIERS.forEach((t, ti) => {
     for (let g = 0; g < t.gironi; g++) {
       const teams = itc().filter(c => c.tier === ti && c.girone === g).map(c => c.id);
