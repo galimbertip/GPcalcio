@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.30.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.30.1', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -125,7 +125,7 @@ function amaPool(ti, used) {
   return shuffle(src.filter(r => !used.has(r[0])));
 }
 function genWorld() {
-  const clubs = [], used = new Set();
+  const clubs = [], used = new Set(); let spill = [];   // V.0.30.1: i club reali in più di una categoria scendono a quella sotto
   TIERS.forEach((t, ti) => {
     const n = t.gironi * t.size;
     if (t.pro && REAL_CLUBS[ti]) {                    // squadre reali con nome modificato
@@ -139,8 +139,9 @@ function genWorld() {
       return;
     }
     // dilettanti: prima i club reali (Serie D: tutti, con i gironi veri), poi nomi generati
-    const pool = ti === 3 ? ((typeof AMA_CLUBS !== 'undefined' && AMA_CLUBS[3]) || []).filter(r => !used.has(r[0])) : amaPool(ti, used);
+    const pool = ti === 3 ? ((typeof AMA_CLUBS !== 'undefined' && AMA_CLUBS[3]) || []).filter(r => !used.has(r[0])) : amaPool(ti, used).concat(shuffle(spill.filter(r => !used.has(r[0]))));
     for (let k = 0; k < n; k++) clubs.push(makeAmaClub(clubs.length, ti, used, pool[k]));
+    spill = ti >= 4 ? pool.slice(n).filter(r => r && !used.has(r[0])) : [];
   });
   return clubs;
 }
