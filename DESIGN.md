@@ -845,6 +845,16 @@ Le scelte degli imprevisti lasciano un segno che torna settimane dopo (come in V
 - **Nelle nuove carriere** Eccellenza, Promozione e Prima Categoria sono ora tutte di club veri; i club veri in più di una categoria completano quella sotto (la Seconda Categoria è per tre quarti vera). Restano generate solo parte della Seconda e la Terza Categoria.
 - Nelle partite già iniziate le squadre restano quelle che ci sono.
 
+## V.0.30.2 — Altri club dilettanti reali
+
+- **AMA_CLUBS** si allarga di circa 260 club reali della stagione 2026/27:
+  - Promozione di **Sardegna** (gironi A e B) e **Marche** (gironi A e B);
+  - Prima Categoria di **Marche** (gironi A–D), **Puglia** (gironi A–C) e **Toscana** (gironi A, B, C, E e altre);
+  - Terza Categoria di Pesaro-Urbino (gironi A e B), usata come serbatoio per la Seconda.
+- Totali ora: Serie D 162, Eccellenza 465, Promozione 508, Prima 371, Seconda 84 (più il travaso dei livelli superiori).
+- **Effetto in partita:** grazie al travaso (spill) dei club in eccedenza, tutti i livelli dilettantistici generati (Eccellenza → Terza) sono composti da club reali; amatest: 0 città mancanti.
+- **Limiti:** i comuni di alcuni club sono assegnati in modo approssimato (sede della società o comune principale); la Terza Categoria resta alimentata dal travaso, non da elenchi propri completi.
+
 ## Roadmap
 - **Le decisioni hanno conseguenze (richiesta del 10/12, fatto in V.0.26.0 per il calciatore, in V.0.26.1 per allenatore e DS, allargato in V.0.29.1):** oggi le scelte negli imprevisti, nei colloqui e nelle conferenze danno soprattutto punti (fiducia +5, morale -3…). Devono avere anche conseguenze vere, positive o negative, che arrivano dopo: un compagno che ti ricorda il favore e ti difende, un mister che ti fa giocare la partita importante, un giornalista che ti attacca alla prima occasione, una multa che diventa un caso, uno sponsor che arriva o se ne va, un infortunio per aver forzato. Catene di eventi che nascono dalle scelte, in tutte le modalità.
 - **Rapporti che durano negli anni (richiesta del 10/12, fatto in V.0.26.0 e V.0.26.1):** l'amicizia con un compagno (o la rivalità, o il rapporto con un allenatore o un dirigente) ha una forza che resta anche quando le strade si dividono: ci si sente, ci si rivede (partite da avversari, cene, matrimoni), l'amico ti segnala alla sua nuova società o ti chiama quando diventa allenatore o DS; un rivale o un allenatore con cui hai litigato può chiudertela. Il rapporto si consuma se non lo curi e si rinforza se lo coltivi. In tutte le modalità.
