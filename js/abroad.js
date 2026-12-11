@@ -368,3 +368,32 @@ function natSurname(nat, rng) {
   if (rng() < 0.18) { const all = Object.values(NAT_COGN).concat(FX.map(n => n.cogn)); const l = all[Math.floor(rng() * all.length)]; return l[Math.floor(rng() * l.length)]; }
   return pool[Math.floor(rng() * pool.length)];
 }
+
+/* ---------- V.0.28.0: panchine e scrivanie all'estero ----------
+   Solo i campionati giocati (con le rose) e solo la prima squadra. Stipendi del campionato, lingua da imparare:
+   all'inizio il gruppo ti capisce a metà (allenatore) e le trattative sono più lente (dirigente). */
+function fxJobOk(c) { return !!(c && c.nat && c.parent == null && (typeof lgLive !== 'function' || lgLive(c)) && typeof rosterOf === 'function' && rosterOf(c.id).length >= 14); }
+function fxJobClubs() { const L = S.fxJobL && S.fxJobL.s === S.season && S.fxJobL.w + 4 > S.week ? S.fxJobL.l : null; if (L) return L.map(id => S.clubs[id]).filter(Boolean);
+  const l = S.clubs.filter(c => c.nat && c.parent == null && (typeof lgLive !== 'function' || lgLive(c))).filter(fxJobOk); S.fxJobL = { s: S.season, w: S.week, l: l.map(c => c.id) }; return l; }
+const AMB_FAST = { ESP: 0.075, POR: 0.07, ARG: 0.075, BRA: 0.065, FRA: 0.06, MEX: 0.075, SUI: 0.06 };
+function ambJobClub() { const m = S.mode; if (m === 'coach') return S.coach && S.coach.job && S.coach.job.team === 'S' ? club(S.coach.job.clubId) : null; if (m === 'exec') return S.exec && S.exec.job ? club(S.exec.job.clubId) : null; return null; }
+function ambLv() { const c = ambJobClub(); return c && c.nat && S.amb && S.amb.nat === c.nat ? S.amb.lv : 1; }
+function ambWeek() {
+  const c = ambJobClub(); if (!c) return;
+  if (!c.nat) { S.amb = null; return; }
+  const n = FXN[c.nat] || { paese: c.nat, lingua: 'la lingua del posto' };
+  if (!S.amb || S.amb.nat !== c.nat) {
+    const was = S.ambDone && S.ambDone[c.nat];
+    S.amb = { nat: c.nat, lv: was ? 0.85 : 0.08, m: was ? 2 : 0 };
+    addMsg('Ufficio stampa — ' + c.name, 'Benvenuto in ' + n.paese, was ? `Torni in ${n.paese}: la lingua la ricordi, ti rimetti in pari in fretta.` : `Prima conferenza stampa con l'interprete. In ${n.paese} si parla ${n.lingua}: all'inizio ${S.mode === 'coach' ? 'i giocatori capiscono metà di quello che dici e la squadra rende un po\' meno' : 'le trattative passano dall\'interprete e vanno più piano'}. Con le settimane migliorerà (corso di lingua, città, abitudini).`);
+    if (S.vita) S.vita.ser = clamp(S.vita.ser - 5, 0, 100);
+    return;
+  }
+  const a = S.amb; if (a.lv >= 1) return;
+  const age = typeof ageNow === 'function' ? ageNow() : 45;
+  a.lv = clamp(a.lv + (AMB_FAST[c.nat] || 0.045) * (age < 40 ? 1.15 : age > 58 ? 0.8 : 1), 0, 1);
+  if (a.m < 1 && a.lv >= 0.5) { a.m = 1; addMsg('Vita all\'estero', 'Cominci a capire tutto', `Ormai segui le conversazioni in ${n.lingua} e in ${S.mode === 'coach' ? 'allenamento parli senza interprete' : 'riunione non serve più l\'interprete'}.`); }
+  if (a.m < 2 && a.lv >= 1) { a.m = 2; (S.ambDone = S.ambDone || {})[c.nat] = 1; addMsg('Vita all\'estero', 'Ti senti a casa', `${n.paese} non è più "l'estero": parli ${n.lingua}, hai le tue abitudini e i tuoi posti in città.`); }
+}
+// effetti: forza della squadra dell'allenatore e trattative del dirigente finché non capisci la lingua
+function ambMul() { const l = ambLv(); return l >= 1 ? 1 : 0.97 + 0.03 * l; }

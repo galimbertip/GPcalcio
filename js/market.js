@@ -315,7 +315,7 @@ function mkTick() {
 }
 // la società che vende valuta la tua offerta
 function mkClubResp(n, x) {
-  const s = club(n.seller), me = club(n.buyer), rk = plRank(x), tf = 1 + (S.exec.attrs.tra - 10) * 0.012;
+  const s = club(n.seller), me = club(n.buyer), rk = plRank(x), tf = (1 + (S.exec.attrs.tra - 10) * 0.012) * (typeof ambMul === 'function' ? ambMul() : 1);
   // quanto chiedono: il valore, un po' di più per un titolare o il migliore, pesato sulle categorie di chi vende e di chi compra
   const base = mkValue(x);
   let V = base * (rk === 'tit' ? 1.15 : rk === 'rot' ? 1 : 0.8) * clamp(n.k, 0.92, 1.08);
@@ -353,7 +353,7 @@ function mkClubOk(n, x, txt) {
 }
 // il giocatore (procuratore) valuta il contratto
 function mkPlResp(n, x) {
-  const w = n.want, c = n.offer, tf = 1 + (S.exec.attrs.tra - 10) * 0.012 + (S.exec.attrs.ret - 10) * 0.005;
+  const w = n.want, c = n.offer, tf = (1 + (S.exec.attrs.tra - 10) * 0.012) * (typeof ambMul === 'function' ? ambMul() : 1) + (S.exec.attrs.ret - 10) * 0.005;
   let eff = (c.w + (c.bf || 0) / c.y) * tf;
   eff *= Math.pow(0.95, Math.max(0, Math.abs(c.y - w.y) - 1));
   if (c.cr && c.cr < Math.max(mkValue(x) * 1.5, 20000)) eff *= 1.04;

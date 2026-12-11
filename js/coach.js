@@ -87,6 +87,7 @@ function coachSalary(cid, team, role) {
   let s = [900000, 250000, 70000, 30000, 14000, 7000, 3500, 1800, 600][c.tier];
   if (team !== 'S') s *= TIERS[c.tier].pro ? 0.12 : 0.15;
   s *= role === 'capo' ? 1 : role === 'vice' ? 0.45 : 0.25;
+  if (c.nat && typeof fxSal === 'function') s *= fxSal(c);   // V.0.28.0: gli stipendi del campionato estero
   return Math.max(0, Math.round(s * (1 + C_().rep / 120) / 100) * 100);
 }
 
@@ -141,10 +142,11 @@ function refreshVacancies(n) {
   const teams = ['S', 'S', 'S', 'pa', 'pc', 'pu', 'es', 'gi', 'al', 'ju'];
   let tries = 0;
   while (n > 0 && tries++ < 400) {
-    const near = R() < 0.55;
-    let c = pick(S.clubs);
+    const near = R() < 0.55, fx = !near && R() < 0.3 ? fxJobClubs() : null;   // V.0.28.0: panchine all'estero
+    let c = fx && fx.length ? pick(fx) : pick(itc());
     if (near) { const l = itc().filter(x => cityDist(x, p) < 14); if (l.length) c = pick(l); }
-    const team = pick(teams), role = pick(['capo', 'capo', 'vice', 'collab']);
+    if (c.nat && !fxJobOk(c)) continue;
+    const team = c.nat ? 'S' : pick(teams), role = c.nat ? pick(['capo', 'capo', 'vice']) : pick(['capo', 'capo', 'vice', 'collab']);
     const pr = prestige(c.id, team, role);
     if (pr > co.rep + 14 + (near ? 0 : -6)) continue;            // fuori portata
     if (pr < co.rep - 30 && R() < 0.8) continue;                    // troppo poco per te
@@ -360,7 +362,7 @@ function coachTeamStr() {
   const co = C_(), t = co.team, a = co.attrs, comp = jobComp(), base = comp.kind === 'youth' && comp.base;
   const xi = base ? t.roster.filter(x => x.inj === 0) : availableXI(false);
   const avg = base ? xi.reduce((s, x) => s + x.ovr, 0) / Math.max(1, xi.length) : xiStrength(xi);
-  return avg + (t.forma - 70) / 12 + (t.intesa - 50) / 14 + (t.morale - 50) / 25 + (a.let - 10) / 6 + (a.mot - 10) / 10 + (typeof stFx === 'function' ? stFx().str : 0);
+  return avg + (t.forma - 70) / 12 + (t.intesa - 50) / 14 + (t.morale - 50) / 25 + (a.let - 10) / 6 + (a.mot - 10) / 10 + (typeof stFx === 'function' ? stFx().str : 0) - (typeof ambLv === 'function' ? (1 - ambLv()) * 1.8 : 0);   // V.0.28.0: la lingua
 }
 function teamPosition() {
   const comp = jobComp(); if (!comp || (comp.kind === 'youth' && comp.base)) return null;
@@ -580,6 +582,7 @@ function coachWeekly() {
   }
   if (typeof agWeek === 'function') agWeek();   // V.0.25.3: il mandato al procuratore
   if (typeof bondWeek === 'function') bondWeek();   // V.0.26.0: i legami
+  if (typeof ctWeek === 'function') ctWeek();   // V.0.28.0: commissario tecnico
   const age = ageNow();
   if (age > 62 && R() < 0.003) CATTR.forEach(([k]) => co.attrs[k] = clamp(co.attrs[k] - 0.1, 1, 20));
   courseTick();

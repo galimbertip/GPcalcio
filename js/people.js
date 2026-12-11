@@ -305,6 +305,7 @@ function bondWeek() {
   bondConseq(now, who);
   if (typeof vitaWeek === 'function') vitaWeek();   // V.0.27.0: la vita fuori dal campo
   fwWeek();   // V.0.27.1: i saluti
+  if (typeof ambWeek === 'function') ambWeek();   // V.0.28.0: la lingua all'estero (allenatore e dirigente)
   S.bondCd = S.bondCd || {};
   if (typeof bondLife === 'function') bondLife(now, who);
   if (typeof cMemRun === 'function') cMemRun(now, who);

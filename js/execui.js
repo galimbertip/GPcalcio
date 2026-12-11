@@ -83,7 +83,7 @@ XVIEWS.lavoro = () => {
     ${list.map(v => { const c = club(v.clubId), rq = execReq(v.clubId, v.role);
       return `<tr><td>${crest(c)}</td><td><b>${esc(c.name)}</b><br><span class="mute" style="font-size:.78rem">${lgName(c)}</span></td><td>${EROLE[v.role]}</td>
        <td>${esc(rq.txt)} ${rq.ok ? '<span class="ok-t">✔</span>' : '<span class="bad-t">✖</span>'}</td><td>${starStr(clamp(execPrestige(v.clubId, v.role) / 17, 0.5, 5))}</td>
-       <td class="n">${Math.round(cityDist(c, p) * 11)} km</td><td class="n">${pend.has(v.id) ? '<span class="pill">candidato</span>' : `<button class="pri" data-ap="${v.id}" ${rq.ok ? '' : 'disabled'}>Candidati</button>`}</td></tr>`; }).join('')}</table>`
+       <td class="n">${c.nat ? esc((FXN[c.nat] && FXN[c.nat].paese) || c.nat) : Math.round(cityDist(c, p) * 11) + ' km'}</td><td class="n">${pend.has(v.id) ? '<span class="pill">candidato</span>' : `<button class="pri" data-ap="${v.id}" ${rq.ok ? '' : 'disabled'}>Candidati</button>`}</td></tr>`; }).join('')}</table>`
       : '<p class="mute">Nessun incarico libero al momento.</p>'}</div>`}</div>`;
 };
 XBIND.lavoro = () => {

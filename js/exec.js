@@ -53,6 +53,7 @@ function initExec(from, bg) {
 /* ---------- requisiti e prestigio ---------- */
 function execReq(cid, role) {
   const t = club(cid).tier;
+  if (club(cid).nat && role === 'ds') return { ok: true, txt: 'Nessuna (all\'estero il diploma italiano non è richiesto)' };
   if (role === 'ds' && t <= 2) return { ok: !!E_().dip, txt: 'Diploma DS (Elenco Speciale)' };
   if (role === 'dt' && t <= 2) return { ok: coachHas('A'), txt: 'UEFA A o PRO' };
   if (role === 'dt' && t === 3) return { ok: coachHas('B'), txt: 'UEFA B' };
@@ -64,7 +65,7 @@ function execPrestige(cid, role) {
 }
 function execSalary(cid, role) {
   const s = [700000, 180000, 60000, 22000, 9000, 4000, 1800, 800, 300][club(cid).tier];
-  return Math.round(s * { oss: 0.12, rsg: 0.25, ds: 1, dt: 1.1 }[role] * (1 + E_().rep / 120) / 100) * 100;
+  return Math.round(s * { oss: 0.12, rsg: 0.25, ds: 1, dt: 1.1 }[role] * (1 + E_().rep / 120) * (typeof fxSal === 'function' ? fxSal(club(cid)) : 1) / 100) * 100;
 }
 
 /* ---------- mercato dei dirigenti ---------- */
@@ -75,10 +76,11 @@ function refreshExecVac(n) {
   if (e.job) have.add(e.job.clubId + e.job.role);
   let tries = 0;
   while (n > 0 && tries++ < 400) {
-    const near = R() < 0.5;
-    let c = pick(S.clubs);
+    const near = R() < 0.5, fx = !near && R() < 0.25 ? fxJobClubs() : null;   // V.0.28.0: scrivanie all'estero
+    let c = fx && fx.length ? pick(fx) : pick(itc());
     if (near) { const l = itc().filter(x => cityDist(x, p) < 14); if (l.length) c = pick(l); }
-    const role = pick(['oss', 'oss', 'rsg', 'rsg', 'ds', 'ds', 'dt']);
+    if (c.nat && !fxJobOk(c)) continue;
+    const role = c.nat ? pick(['oss', 'ds', 'ds', 'dt']) : pick(['oss', 'oss', 'rsg', 'rsg', 'ds', 'ds', 'dt']);   // all'estero niente settore giovanile
     if (role === 'dt' && c.tier > 4) continue;
     const pr = execPrestige(c.id, role);
     if (pr > e.rep + 14 || (pr < e.rep - 30 && R() < 0.8)) continue;

@@ -2,13 +2,13 @@
 'use strict';
 
 const CMENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['lavoro', 'Lavoro'], ['societa', 'Richieste alla società'], ['patentini', 'Patentini'], ['squadra', 'Squadra'], ['tattica', 'Tattica'], ['cmerc', 'Mercato'], ['oss', 'Osservatori'], ['staff', 'Staff'], ['spog', 'Spogliatoio'],
-  ['allen', 'Allenamento'], ['cal', 'Calendario'], ['partita', 'Partita'], ['comp', 'Competizione'], ['mondo', 'Campionati'], ['naz', 'Nazionali'], ['giov', 'Settore giovanile'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']];
+  ['allen', 'Allenamento'], ['cal', 'Calendario'], ['partita', 'Partita'], ['comp', 'Competizione'], ['mondo', 'Campionati'], ['naz', 'Nazionali'], ['ct', 'Nazionale (CT)'], ['giov', 'Settore giovanile'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']];
 const CVIEWS = {}, CBIND = {};
 
 function renderCoach() {
   const p = S.player, co = S.coach, j = co.job, c = j ? club(j.clubId) : null, unread = S.msgs.filter(m => !m.read).length;
   $('#top').innerHTML = `${logoHTML()}
-    <div class="club">${crest(c)}<div><b>Mister ${esc(p.cognome)}</b><br><span class="mute" style="font-size:.8rem">${j ? esc(RUOLI_T[j.role]) + ' · ' + esc(teamLabel(j.clubId, j.team)) + ' · ' + esc(c.name) : 'Senza squadra'}</span></div></div>
+    <div class="club">${crest(c)}<div><b>Mister ${esc(p.cognome)}</b><br><span class="mute" style="font-size:.8rem">${j ? esc(RUOLI_T[j.role]) + ' · ' + esc(teamLabel(j.clubId, j.team)) + ' · ' + esc(c.name) : co.ct && typeof ntName === 'function' ? 'Commissario tecnico · ' + esc(ntName(co.ct.c)) : 'Senza squadra'}</span></div></div>
     <div class="date">${fmtDate(flowDate())}<br><small>${seasonTop()}</small></div>
     ${contHTML()}`;
   $('#side').innerHTML = CMENU.map(([k, n]) => `<button data-v="${k}" class="${VIEW === k ? 'on' : ''}">${n}${k === 'posta' && unread ? `<span class="badge">${unread}</span>` : ''}</button>`).join('');
@@ -83,7 +83,7 @@ CVIEWS.lavoro = () => {
       const c = club(v.clubId), r = reqFor(v.clubId, v.team, v.role), q = qualified(v.clubId, v.team, v.role);
       return `<tr><td>${crest(c)}</td><td><b>${esc(c.name)}</b><br><span class="mute" style="font-size:.78rem">${lgName(c)}</span></td><td>${esc(teamLabel(v.clubId, v.team))}</td><td>${RUOLI_T[v.role]}</td>
        <td>${reqLabel(r)} ${q ? '<span class="ok-t">✔</span>' : '<span class="bad-t">✖</span>'}</td><td>${starStr(clamp(prestige(v.clubId, v.team, v.role) / 16, 0.5, 5))}</td>
-       <td class="n">${Math.round(cityDist(c, p) * 11)} km</td>
+       <td class="n">${c.nat ? esc((FXN[c.nat] && FXN[c.nat].paese) || c.nat) : Math.round(cityDist(c, p) * 11) + ' km'}</td>
        <td class="n">${pend.has(v.id) ? '<span class="pill">candidato</span>' : `<button class="pri" data-ap="${v.id}" ${q ? '' : 'disabled'}>Candidati</button>`}</td></tr>`;
     }).join('')}</table>` : '<p class="mute">Nessun posto libero al momento: riprova tra qualche settimana (il mercato si muove soprattutto d\'estate).</p>'}
    </div></div>`;
@@ -287,3 +287,6 @@ CVIEWS.carriera = () => {
    <div class="card"><h3>Patentini</h3>${LIC_ORDER.map(l => `<div class="attr"><span>${LIC[l]}</span><b>${co.lic[l] ? seasonLabel(co.lic[l].season) : '—'}</b></div>`).join('')}</div>
    <div class="card"><h3>Da calciatore</h3>${ph.length ? `<div class="kv"><span>Stagioni</span><span>${ph.length}</span><span>Presenze</span><span>${tot.pres}</span><span>Gol</span><span>${tot.gol}</span><span>Trofei</span><span>${S.player.trofei.length}</span></div>` : `<p class="mute">${esc(PASSATO[co.from] ? PASSATO[co.from].n : '—')}</p>`}</div></div>`;
 };
+
+CVIEWS.ct = () => ctView();
+CBIND.ct = () => ctBind();
