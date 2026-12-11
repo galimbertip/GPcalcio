@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.31.1', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.31.2', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -1379,7 +1379,8 @@ function myLabel() {
   const p = S.player, c = myClub();
   if (p.status === 'retired') return 'Ritirato';
   if (p.status === 'free') return 'Svincolato';
-  if (p.status === 'youth') { const yc = youthCat(c); return (yc ? yc.name : 'Giovanili') + (S.ss.presPS ? ' + prima squadra' : ''); }
+  if (p.status === 'youth') { const yc = youthCat(c), y = S.youth, yn = y && y.name ? String(y.name).replace(/ — confronti senza classifica$/, '') : '';   // V.0.31.2: anche il campionato in cui gioca la squadra
+    return (yn || (yc ? yc.name : 'Giovanili')) + (S.ss.presPS && c ? ' + prima squadra (' + lgName(c) + ')' : ''); }
   return c ? 'Prima squadra (' + lgName(c) + ')' : '';
 }
 

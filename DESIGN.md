@@ -898,6 +898,23 @@ Le scelte degli imprevisti lasciano un segno che torna settimane dopo (come in V
   - Sui giocatori degli altri restano lista obiettivi, «Vai a vederlo», osservatore e «Tratta».
 - **Cognomi uguali a un club o a un luogo:** un club di una parola sola (Gallo, Noto, Chiari, Pavia…) non diventa più un link alla società quando nel testo è il cognome di qualcuno («Marco Gallo», «L. Gallo», «Chiari (6.00)»). Quando un nome può essere sia di una persona sia di un club, ha la precedenza la persona.
 
+## V.0.31.2 — Nomi e lavori credibili, il campionato delle giovanili in Carriera, l'esonero e il DS del presidente (fatto)
+
+- **Persone credibili nella Vita:**
+  - Prima chi incontravi poteva avere 60 anni ed essere «studentessa universitaria». Ora il lavoro segue l'età: studenti fino ai 26 anni, pensionati dai 67. Anche il partner e gli amici cambiano lavoro con gli anni.
+  - I nomi seguono la generazione: chi ha più di 45 anni si chiama Patrizia, Paola, Massimo, Claudio…; i genitori hanno nomi della loro generazione.
+  - All'estero 7 volte su 10 conosci persone del paese (Camille, Léa… in Francia).
+  - Nessun nome si ripete con chi c'è già nella tua vita: partner, ex, persone già incontrate, famiglia, amici. Prima Sara poteva ripresentarsi più volte.
+  - Le persone sono più vicine alla tua età. Ci si può innamorare anche dopo i 45 anni, più di rado.
+- **Carriera da calciatore:** nelle stagioni nelle giovanili la colonna Squadra dice anche il campionato in cui gioca la squadra (es. «Giovanissimi Provinciale — girone di Urgnano», «Juniores Nazionale — girone di Bergamo», «Primi Calci U8/U9 · Attività di base»). Se sei stato aggregato, dice anche in che categoria gioca la prima squadra. Vale dalle stagioni che si chiudono da ora in poi.
+- **L'esonero del presidente:**
+  - la lista degli allenatori liberi non è mai vuota: se mancano allenatori del livello giusto si prendono i più vicini;
+  - si può esonerare e affidare la squadra a un **traghettatore** (l'allenatore delle giovanili della società o il vice), poi scegliere il nuovo allenatore quando si vuole.
+- **Il DS del presidente:**
+  - in «Allenatore e DS» c'è cosa fa il DS: il mercato lo fa lui, dentro budget, tetto ingaggi e linea che decidi tu;
+  - le linee sono equilibrata, vincere subito, puntare sui giovani (fino a 23 anni), giocatori d'esperienza (dai 26), risparmio (metà del budget e monte ingaggi basso);
+  - a fine sessione il DS manda il resoconto: arrivi, partenze, budget e monte ingaggi.
+
 ## Roadmap
 - **Le decisioni hanno conseguenze (richiesta del 10/12, fatto in V.0.26.0 per il calciatore, in V.0.26.1 per allenatore e DS, allargato in V.0.29.1):** oggi le scelte negli imprevisti, nei colloqui e nelle conferenze danno soprattutto punti (fiducia +5, morale -3…). Devono avere anche conseguenze vere, positive o negative, che arrivano dopo: un compagno che ti ricorda il favore e ti difende, un mister che ti fa giocare la partita importante, un giornalista che ti attacca alla prima occasione, una multa che diventa un caso, uno sponsor che arriva o se ne va, un infortunio per aver forzato. Catene di eventi che nascono dalle scelte, in tutte le modalità.
 - **Rapporti che durano negli anni (richiesta del 10/12, fatto in V.0.26.0 e V.0.26.1):** l'amicizia con un compagno (o la rivalità, o il rapporto con un allenatore o un dirigente) ha una forza che resta anche quando le strade si dividono: ci si sente, ci si rivede (partite da avversari, cene, matrimoni), l'amico ti segnala alla sua nuova società o ti chiama quando diventa allenatore o DS; un rivale o un allenatore con cui hai litigato può chiudertela. Il rapporto si consuma se non lo curi e si rinforza se lo coltivi. In tutte le modalità.

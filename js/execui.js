@@ -484,11 +484,15 @@ XVIEWS.pstaff = () => {
   const p = P_(), z = presCoach(), cands = presCoachCands(), ds = presDSCands();
   return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">
    <div class="card"><h3>Allenatore</h3>${z ? `<div class="kv"><span>Nome</span><span><a class="lnk" data-lk="${z.id}">${esc(z.name)}</a></span><span>Qualità</span><span>${starsOf(coachQ(z) * 5)}</span><span>Stile e modulo</span><span>${{ tat: 'tattico', tec: 'tecnico', fis: 'atletico' }[z.style]} · ${z.mod}</span><span>Ingaggio</span><span>${eur(presCoachSal(z))}</span><span>In panchina dal</span><span>${seasonLabel(z.since)}</span></div>` : '<p class="bad-t">Nessun allenatore!</p>'}
-    ${p.sack ? '<p class="gold">Hai deciso l\'esonero: scegli il sostituto qui sotto.</p>' : ''}
+    ${p.sack ? '<p class="gold">Hai deciso l\'esonero: scegli il sostituto qui sotto, oppure affida la squadra a un traghettatore.</p>' : ''}
+    ${z ? `<div class="row" style="gap:6px;margin-top:8px"><button data-tragh="1" ${p.sack ? 'class="pri"' : ''}>Esonera e affida la squadra a un traghettatore</button></div>` : ''}${p.tragh && z && z.id === p.tragh ? '<p class="mute" style="font-size:.85rem">In panchina c\'è il traghettatore: puoi sempre scegliere un allenatore qui sotto.</p>' : ''}
     <h3 style="margin-top:14px">Allenatori liberi</h3><table class="stack"><tr><th>Nome</th><th class="n">Età</th><th>Qualità</th><th>Stile</th><th>Modulo</th><th class="n">Ingaggio</th><th></th></tr>
     ${cands.map(x => `<tr><td><a class="lnk" data-lk="${x.id}">${esc(x.name)}</a></td><td class="n">${ageAtNato(x.nato)}</td><td>${starsOf(coachQ(x) * 5)}</td><td>${{ tat: 'tattico', tec: 'tecnico', fis: 'atletico' }[x.style]}</td><td>${x.mod}</td><td class="n">${eur(presCoachSal(x))}</td><td class="n"><button class="pri" data-hc="${x.id}">${z ? 'Esonera e prendi' : 'Prendi'}</button></td></tr>`).join('') || '<tr><td colspan="7" class="mute">Nessuno disponibile.</td></tr>'}</table>
     <p class="mute" style="font-size:.8rem">Esonerare costa metà dell'ingaggio dell'allenatore (un quarto a stagione finita).</p></div>
    <div class="card"><h3>Direttore sportivo</h3><div class="kv"><span>Nome</span><span>${esc(p.ds.nome)}</span><span>Qualità</span><span>${starsOf(p.ds.q * 5)}</span><span>Ingaggio</span><span>${eur(p.ds.sal)}</span></div>
+    <h3 style="margin-top:12px">Cosa fa il DS</h3><p style="font-size:.9rem;margin-top:0">Il mercato lo fa lui: compra, vende, firma gli svincolati e rinnova, dentro i limiti che gli dai tu: il <b>budget per i trasferimenti</b> e il <b>tetto ingaggi</b> (Bilancio), e la <b>linea</b> qui sotto. A fine sessione ti manda il resoconto; tutti i movimenti sono in «Mercato della società».</p>
+    <div class="kv"><span>Linea di mercato</span><span><select id="dsLinea" style="width:auto">${Object.entries(DS_LINEA).map(([k, v]) => `<option value="${k}" ${presDSLinea() === k ? 'selected' : ''}>${v[0]}</option>`).join('')}</select><br><span class="mute" style="font-size:.8rem">${DS_LINEA[presDSLinea()][1]}</span></span>
+      <span>Budget trasferimenti</span><span>${eur(Math.round(p.mb))}</span><span>Monte ingaggi</span><span>${eur(Math.round(presWages()))} su ${eur(Math.round(p.tetto * p.R))}</span></div>
     <p class="mute" style="font-size:.8rem">Un DS bravo trova giocatori migliori con gli stessi soldi.</p>
     <table class="stack"><tr><th>Candidato</th><th>Qualità</th><th class="n">Ingaggio</th><th></th></tr>${ds.map((d, i) => `<tr><td>${esc(d.nome)}</td><td>${starsOf(d.q * 5)}</td><td class="n">${eur(d.sal)}</td><td class="n"><button data-hd="${i}">Assumi</button></td></tr>`).join('')}</table></div></div>${typeof staffView === 'function' ? staffView() : ''}`;
 };
@@ -496,6 +500,8 @@ XBIND.pstaff = () => {
   if (typeof staffBind === 'function') staffBind();
   document.querySelectorAll('[data-hc]').forEach(b => b.onclick = async () => { const r = await modal('Cambiare allenatore?', 'Il nuovo allenatore arriva subito.', [['Annulla'], ['Confermo', 'pri']]); if (r.i === 1) { toast(presHireCoach(+b.dataset.hc) || 'Fatto'); saveLocal(); render(); } });
   document.querySelectorAll('[data-hd]').forEach(b => b.onclick = () => { toast(presHireDS(+b.dataset.hd)); saveLocal(); render(); });
+  const tg = document.querySelector('[data-tragh]'); if (tg) tg.onclick = async () => { const r = await modal('Esonero', 'Esoneri l\'allenatore e la squadra passa a un traghettatore (l\'allenatore delle giovanili o il vice). Potrai scegliere il nuovo allenatore quando vuoi.', [['Annulla'], ['Confermo', 'pri']]); if (r.i === 1) { toast(presCaretaker()); saveLocal(); render(); } };
+  const dl = $('#dsLinea'); if (dl) dl.onchange = () => { P_().dsL = dl.value; toast('Linea del DS: ' + DS_LINEA[dl.value][0]); saveLocal(); render(); };
 };
 XVIEWS.psquadra = () => {
   const cid = presCid(), caps = typeof clubCaps === 'function' ? clubCaps(cid) : null, c = club(cid), ros = rosterOf(cid).slice().sort((a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo) || b.ovr - a.ovr), xi = new Set(dbBestXI(ros).map(x => x.id));

@@ -487,6 +487,29 @@ const VITA_LAV = {
   part: { n: 'Lavoro part-time', pay: 170, c: 1.8, g: 0.96, d: 'Mezza giornata al lavoro: entrano soldi, ma arrivi agli allenamenti un po\' più stanco.' },
   full: { n: 'Lavoro a tempo pieno', pay: 330, c: 4, g: 0.9, d: 'Otto ore al giorno e poi il campo: soldi veri, ma stanchezza, meno crescita e qualche allenamento saltato per i turni.' }
 };
+// V.0.31.2: nomi secondo la generazione (e del paese, se vivi all'estero), mai lo stesso nome di chi c'è già nella tua vita; lavori secondo l'età
+const VITA_NF_OLD = ['Maria', 'Anna', 'Rosa', 'Patrizia', 'Paola', 'Cinzia', 'Daniela', 'Antonella', 'Roberta', 'Monica', 'Barbara', 'Cristina', 'Simona', 'Stefania', 'Manuela', 'Lucia', 'Tiziana', 'Raffaella', 'Loredana', 'Gabriella', 'Rita', 'Teresa', 'Carla', 'Franca', 'Donatella', 'Marina', 'Sabrina', 'Elisabetta', 'Nadia', 'Ornella'];
+const VITA_NM_OLD = ['Giuseppe', 'Antonio', 'Mario', 'Franco', 'Roberto', 'Massimo', 'Maurizio', 'Claudio', 'Paolo', 'Sergio', 'Giorgio', 'Fabio', 'Gianni', 'Bruno', 'Luigi', 'Enzo', 'Walter', 'Renato', 'Carlo', 'Vittorio', 'Alberto', 'Gianluca', 'Fabrizio', 'Stefano', 'Daniele', 'Marcello'];
+const VITA_NF_MORE = ['Viola', 'Nicole', 'Rebecca', 'Bianca', 'Matilde', 'Anna', 'Ludovica', 'Vittoria', 'Gaia', 'Irene', 'Caterina', 'Benedetta', 'Rachele', 'Asia', 'Carlotta', 'Lucia', 'Agnese', 'Margherita', 'Angelica', 'Cecilia', 'Debora', 'Veronica', 'Claudia', 'Roberta', 'Jessica', 'Erika'];
+const VITA_NM_MORE = ['Gabriele', 'Christian', 'Samuele', 'Diego', 'Emanuele', 'Jacopo', 'Filippo', 'Michele', 'Alessio', 'Daniele', 'Manuel', 'Cristian', 'Paolo', 'Fabio', 'Valerio', 'Enrico', 'Giacomo', 'Antonio', 'Raffaele', 'Vincenzo'];
+const VITA_FX_F = { ENG: ['Emily', 'Olivia', 'Sophie', 'Charlotte', 'Amelia', 'Grace', 'Lucy', 'Hannah', 'Jessica', 'Ellie', 'Chloe', 'Megan'], ESP: ['Lucía', 'María', 'Carmen', 'Paula', 'Laura', 'Marta', 'Elena', 'Nerea', 'Alba', 'Irene', 'Cristina', 'Ainhoa'],
+  GER: ['Anna', 'Lena', 'Hannah', 'Lea', 'Laura', 'Julia', 'Sarah', 'Katharina', 'Johanna', 'Mia', 'Lisa', 'Sophie'], FRA: ['Camille', 'Léa', 'Chloé', 'Manon', 'Inès', 'Juliette', 'Louise', 'Clara', 'Margaux', 'Pauline', 'Élodie', 'Mathilde'],
+  POR: ['Beatriz', 'Mariana', 'Inês', 'Ana', 'Carolina', 'Joana', 'Rita', 'Leonor', 'Sofia', 'Catarina', 'Matilde', 'Marta'], NED: ['Emma', 'Sanne', 'Lotte', 'Anouk', 'Fleur', 'Iris', 'Femke', 'Eva', 'Lieke', 'Noor', 'Sophie', 'Julia'] };
+function vitaUsedNames() { const v = S.vita || {}; return new Set([].concat(v.partner ? [v.partner.n] : [], (v.ex || []).map(x => x.n), v.metN || [], v.figli || [], v.amici || [], v.fam ? v.fam.gen.concat(v.fam.fr) : []).map(x => typeof x === 'string' ? x : x.n).concat(S.player ? [S.player.nome] : [])); }
+function vitaName(g, age, local) {
+  const used = vitaUsedNames(), cid = typeof vitaClubNow === 'function' ? vitaClubNow() : null, c = cid != null && S.clubs[cid], nat = local !== false && c && c.nat;
+  let pool;
+  if (nat && R() < 0.7) pool = g === 'f' ? VITA_FX_F[nat] : (typeof FXN !== 'undefined' && FXN[nat] && FXN[nat].nomi);
+  if (!pool || !pool.length) pool = age >= 45 ? (g === 'f' ? VITA_NF_OLD : VITA_NM_OLD) : (g === 'f' ? VITA_NF.concat(VITA_NF_MORE) : VITA_NM.concat(VITA_NM_MORE));
+  const ok = [...new Set(pool)].filter(x => !used.has(x));
+  return pick(ok.length ? ok : pool);
+}
+function vitaJob(g, age) {
+  if (age < 19) return g === 'f' ? 'studentessa' : 'studente';
+  if (age >= 67) return g === 'f' ? 'pensionata' : 'pensionato';
+  const l = (g === 'f' ? VITA_JOBS : VITA_JOBS_M).filter(j => age <= 26 || !/student/.test(j));
+  return pick(l);
+}
 function vitaWho() { return !S.mode || S.mode === 'player' ? 'player' : S.mode; }
 function V() {
   if (!S.vita) { const p = S.player; S.vita = { home: { city: p.citta, geo: p.geo, lon: p.lon }, ser: 60, job: 'calcio', cerca: 'f', partner: null, figli: [], cd: {}, last: -99, cl: vitaClubNow() }; }
@@ -556,7 +579,7 @@ function vitaWeek() {
   }
   if (pa && pa.dist && pa.lav && now - pa.lav > 40 && R() < 0.03) { pa.dist = false; pa.lav = 0; vitaFx({ v: 8, ser: 6 }); addMsg(pa.n, 'Torno a casa', `${pa.n}: «Ho trovato un lavoro vicino a te. Basta treni del venerdì sera!»`); }
   // nascite
-  if (v.att && now >= v.att.due) { const a = v.att; v.att = null; const g = R() < 0.5 ? 'm' : 'f', n = pick(g === 'm' ? VITA_NM : VITA_NF);
+  if (v.att && now >= v.att.due) { const a = v.att; v.att = null; const g = R() < 0.5 ? 'm' : 'f', n = vitaName(g, 0, false);
     v.figli.push({ n, g, b: now }); v.nott = now + 8; vitaSpawn('v_nascita', { n, g }); return; }
   // le nozze
   if (pa && pa.wed && now >= pa.wed && !pa.sp) { if (!vitaOpen()) vitaSpawn('v_nozze', {}); return; }
@@ -564,7 +587,7 @@ function vitaWeek() {
   if (age < 17 || vitaOpen() || now - (v.last || -99) < 5 || R() > 0.08) return;
   const cdOk = (k, w) => !v.cd[k] || now - v.cd[k] >= (w || 30), matchSoon = typeof evCtx === 'function' && who === 'player' ? evCtx().matchSoon : inSeason();
   const L = [];
-  if (!pa && age <= 45 && cdOk('v_incontro', 20)) L.push('v_incontro');
+  if (!pa && (age <= 45 || (age <= 75 && R() < 0.4)) && cdOk('v_incontro', 20)) L.push('v_incontro');
   if (pa && !pa.conv && now - pa.since >= 40 && pa.v >= 60 && age >= 20 && cdOk('v_conv')) L.push('v_conv');
   if (pa && pa.conv && !pa.sp && !pa.wed && now - pa.since >= 90 && pa.v >= 65 && age >= 22 && cdOk('v_proposta', 40)) L.push('v_proposta');
   if (pa && (pa.sp || (pa.conv && now - pa.since >= 120)) && !v.att && v.figli.length < 3 && age >= 23 && age <= 45 && pa.v >= 55 && cdOk('v_figlio', 52)) L.push('v_figlio');
@@ -618,10 +641,10 @@ function vitaCondCost() { const v = S.vita; return v && vitaWho() === 'player' &
 
 if (typeof EVENTS !== 'undefined') EVENTS.push(
   { k: 'v_incontro', once: 99, from: 'Vita', when: () => false,
-    prep: (c, d) => { const v = V(), g = v.cerca || 'f', n = pick(g === 'f' ? VITA_NF : VITA_NM); return Object.assign(d, { g, n, eta: clamp(ageNow() + rint(-3, 2), 17, 60), job: pick(g === 'f' ? VITA_JOBS : VITA_JOBS_M), how: pick(VITA_HOW) }); },
+    prep: (c, d) => { const v = V(), g = v.cerca || 'f', a = ageNow(), eta = clamp(a + (a < 25 ? rint(-3, 2) : rint(-7, 2)), 17, 88), n = vitaName(g, eta); v.metN = (v.metN || []).concat([n]).slice(-12); return Object.assign(d, { g, n, eta, job: vitaJob(g, eta), how: pick(VITA_HOW) }); },
     t: (c, d) => 'Una persona speciale: ' + d.n,
     b: (c, d) => `${d.n}, ${d.eta} anni, ${d.job}: ${d.how}. Avete parlato tutta la sera e vi siete scambiati il numero.`, def: 1,
-    o: [[(c, d) => `Scrivo ${aCity(d.n)} e ${d.g === 'f' ? 'la' : 'lo'} invito a uscire`, (c, m) => { const d = m.data; V().partner = { n: d.n, g: d.g, eta: d.eta, job: d.job, since: bondNow(), v: 48 }; return vitaFx({ ser: 6, money: -50, _r: 'Prima cena, poi un\'altra. State insieme.' }); }],
+    o: [[(c, d) => `Scrivo ${aCity(d.n)} e ${d.g === 'f' ? 'la' : 'lo'} invito a uscire`, (c, m) => { const d = m.data; V().partner = { n: d.n, g: d.g, eta: d.eta, job: (d.eta >= 27 && /student/.test(d.job)) || d.eta >= 67 ? vitaJob(d.g, d.eta) : d.job, since: bondNow(), v: 48 }; return vitaFx({ ser: 6, money: -50, _r: 'Prima cena, poi un\'altra. State insieme.' }); }],
         ['Adesso penso solo al calcio', () => vitaFx({ _r: 'Il numero resta lì. Magari un altro momento.' })]] },
   { k: 'v_conv', once: 99, from: () => V().partner ? V().partner.n : 'Vita', when: () => false, t: 'Andiamo a vivere insieme?',
     b: () => { const pa = V().partner; return `${pa.n}: «Stiamo bene, no? Ho visto un appartamento non lontano dal campo. Andiamo a vivere insieme?» Servono i mobili e l'affitto si divide.`; }, def: 0,
@@ -693,9 +716,9 @@ function vaHowG(h, g) { return g !== 'f' ? h : h.replace(/^compagno/, 'compagna'
 function vaSur() { return S.player && S.player.cognome || pick(typeof COGNOMI !== 'undefined' ? COGNOMI : ['Rossi']); }
 function vaNewFriend(how, g) {
   g = g || (R() < 0.75 ? 'm' : 'f'); const age = ageNow(), v0 = S.vita || {}, used = new Set([].concat(v0.amici || [], v0.fam ? v0.fam.gen.concat(v0.fam.fr) : [], v0.partner ? [v0.partner] : []).map(x => x.n));
-  const nl = (g === 'm' ? VITA_NM : VITA_NF).filter(x => !used.has(x));
-  return { id: 'a' + Math.floor(R() * 1e9).toString(36), n: pick(nl.length ? nl : (g === 'm' ? VITA_NM : VITA_NF)), c: pick(typeof COGNOMI !== 'undefined' ? COGNOMI : ['Bianchi']), g,
-    eta: clamp(age + rint(-2, 2), 5, 90), b: bondNow(), how: how || pick(age < 14 ? VA_HOW_KID : VA_HOW), job: age < 19 ? (age < 14 ? '' : 'studente') : pick(g === 'm' ? VA_JOB : VA_JOB_F),
+  const eta0 = clamp(age + rint(-2, 2), 5, 90);
+  return { id: 'a' + Math.floor(R() * 1e9).toString(36), n: vitaName(g, eta0, false), c: pick(typeof COGNOMI !== 'undefined' ? COGNOMI : ['Bianchi']), g,
+    eta: eta0, b: bondNow(), how: how || pick(age < 14 ? VA_HOW_KID : VA_HOW), job: eta0 < 19 ? (eta0 < 14 ? '' : (g === 'f' ? 'studentessa' : 'studente')) : eta0 >= 67 ? (g === 'f' ? 'pensionata' : 'pensionato') : pick((g === 'm' ? VA_JOB : VA_JOB_F).filter(j => eta0 <= 26 || !/student/.test(j))),
     city: V().home.city, v: rint(55, 80), lc: bondNow() };
 }
 function VF() {   // famiglia e amici: si creano la prima volta che servono (anche nei salvataggi di prima)
@@ -703,11 +726,11 @@ function VF() {   // famiglia e amici: si creano la prima volta che servono (anc
   if (!v.fam) {
     const age = ageNow(), sur = vaSur(), city = v.home.city, f = { gen: [], fr: [] };
     const pa = age + rint(26, 34), ma = age + rint(24, 32);
-    if (pa < 92) f.gen.push({ id: 'pa', r: 'papà', n: pick(VITA_NM.filter(x => x !== (S.player && S.player.nome))), c: sur, nato: bondNow() - pa * 52, job: pick(VA_PAR_JOB), v: rint(60, 82), lc: bondNow(), city });
-    if (ma < 94) f.gen.push({ id: 'ma', r: 'mamma', n: pick(VITA_NF), c: sur, nato: bondNow() - ma * 52, job: pick(VA_MOM_JOB), v: rint(65, 88), lc: bondNow(), city });
+    if (pa < 92) f.gen.push({ id: 'pa', r: 'papà', n: pick(VITA_NM_OLD.filter(x => x !== (S.player && S.player.nome))), c: sur, nato: bondNow() - pa * 52, job: pick(VA_PAR_JOB), v: rint(60, 82), lc: bondNow(), city });
+    if (ma < 94) f.gen.push({ id: 'ma', r: 'mamma', n: pick(VITA_NF_OLD), c: sur, nato: bondNow() - ma * 52, job: pick(VA_MOM_JOB), v: rint(65, 88), lc: bondNow(), city });
     const nf = R() < 0.25 ? 0 : R() < 0.7 ? 1 : 2;
     for (let i = 0; i < nf; i++) { const g = R() < 0.5 ? 'm' : 'f', d = rint(-8, 8) || 2;
-      const taken = f.gen.concat(f.fr).map(x => x.n).concat([S.player && S.player.nome]), nl = (g === 'm' ? VITA_NM : VITA_NF).filter(x => !taken.includes(x));
+      const taken = f.gen.concat(f.fr).map(x => x.n).concat([S.player && S.player.nome]), sa = age + d, nl = (sa >= 45 ? (g === 'm' ? VITA_NM_OLD : VITA_NF_OLD) : (g === 'm' ? VITA_NM : VITA_NF)).filter(x => !taken.includes(x));
       f.fr.push({ id: 'fr' + i, r: g === 'm' ? (d > 0 ? 'fratello maggiore' : 'fratello minore') : (d > 0 ? 'sorella maggiore' : 'sorella minore'), g, n: pick(nl), c: sur, nato: bondNow() - Math.max(1, age + d) * 52, job: '', v: rint(50, 85), lc: bondNow(), city }); }
     v.fam = f;
   }
@@ -748,6 +771,8 @@ function vaAct(id, k) {
 // ogni settimana: i rapporti si consumano piano, la serenità ne risente, le persone si fanno vive
 function vaWeek() {
   const v = VF(), now = bondNow(), age = ageNow();
+  if (S.week === 1) v.amici.forEach(a => { const e = a.eta + Math.floor((now - a.b) / 52); if (e >= 67 && !/pension/.test(a.job)) a.job = a.g === 'f' ? 'pensionata' : 'pensionato'; else if (e >= 23 && /^student/.test(a.job || '')) a.job = pick((a.g === 'f' ? VA_JOB_F : VA_JOB).filter(j => !/student/.test(j))); });
+  if (v.partner) { const pa = v.partner, e = pa.eta + vitaAge(pa.since); if (e >= 27 && /student/.test(pa.job)) pa.job = vitaJob(pa.g, e); else if (e >= 67 && !/pension/.test(pa.job)) pa.job = vitaJob(pa.g, e); }
   vaAll().forEach(p => { const far = p.lontano ? 0.08 : 0; p.v = clamp(p.v - (p.id === 'ma' || p.id === 'pa' ? 0.06 : 0.14) - far, 5, 100); });
   const good = v.amici.filter(a => a.v >= 60).length, fam = v.fam.gen.concat(v.fam.fr), favg = fam.length ? fam.reduce((s, x) => s + x.v, 0) / fam.length : 60;
   v.ser = clamp(v.ser + ((Math.min(good, 4) - 2) * 0.6 + (favg - 60) * 0.03) * 0.25, 0, 100);

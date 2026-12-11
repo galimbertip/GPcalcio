@@ -98,8 +98,10 @@ function presBook(k, v) { const p = P_(); p.cash += v; p.led[k] = (p.led[k] || 0
 function presCanBuy(x, t) {
   const p = P_(); if (!p) return true;
   const c = club(presCid()), wnew = salaryFor(c.tier, x.ovr), wb = presWages();
-  if (wb + wnew > p.tetto * p.R) return false;
-  if (t === 'acquisto') { const fee = mkValue(x); if (fee > p.mb) return false; }
+  const l = presDSLinea();
+  if (wb + wnew > p.tetto * p.R * (l === 'ris' ? 0.9 : 1)) return false;
+  if (!presDSAge(x)) return false;
+  if (t === 'acquisto') { const fee = mkValue(x); if (fee > p.mb * (l === 'ris' ? 0.5 : 1)) return false; }
   return true;
 }
 function presOnMove(x, from, to, t) {   // incassi e spese dei trasferimenti della tua società
@@ -107,11 +109,26 @@ function presOnMove(x, from, to, t) {   // incassi e spese dei trasferimenti del
   if (to === cid && from >= 0) { const fee = mkValue(x, club(from).tier); P_().mb -= fee; presBook('ac', -fee); }
   else if (from === cid && to >= 0) { const fee = mkValue(x, club(cid).tier); presBook('ce', fee); }
 }
-function presTargetAdj() { const p = P_(); if (!p) return 0; return (p.ds.q - 10) / 5 + clamp(p.mb / (p.R * 0.1) - 1, -1, 2); }
+function presTargetAdj() { const p = P_(); if (!p) return 0; const l = presDSLinea(); return (p.ds.q - 10) / 5 + clamp(p.mb / (p.R * 0.1) - 1, -1, 2) + (l === 'vin' ? 1 : l === 'ris' ? -0.6 : l === 'gio' ? -0.4 : 0); }
 
+// V.0.31.2: il DS racconta la sessione di mercato quando si chiude
+function presDSReport(p) {
+  const cid = presCid(), c = club(cid); if (cid == null || typeof mkSess !== 'function' || !DB || !DB.news) return;
+  const open = !!mkSess(c.tier).open;
+  if (open && !p.dsW) { p.dsW = { s: S.season, w: S.week, mb: Math.round(p.mb) }; return; }
+  if (!open && p.dsW) {
+    const st = p.dsW; p.dsW = null;
+    const l = DB.news.filter(n => (n[0] > st.s || (n[0] === st.s && n[1] >= st.w)) && (n[3] === cid || n[4] === cid));
+    const nm = id => { const x = DB.pl[id]; return x ? x.nome + ' ' + x.cognome : '?'; };
+    const ins = l.filter(n => n[4] === cid).map(n => nm(n[2]) + (n[3] >= 0 && club(n[3]) ? ' da ' + club(n[3]).name : ' (svincolato)'));
+    const outs = l.filter(n => n[3] === cid).map(n => nm(n[2]) + (n[4] >= 0 && club(n[4]) ? ' al ' + club(n[4]).name : ' (svincolato)'));
+    addMsg('DS ' + p.ds.nome + ' — ' + c.name, 'Il mercato è chiuso: com\'è andata', `Presidente, la sessione è chiusa. Linea seguita: ${DS_LINEA[presDSLinea()][0].toLowerCase()}.\n\nArrivi: ${ins.length ? ins.join(', ') : 'nessuno'}.\nPartenze: ${outs.length ? outs.join(', ') : 'nessuna'}.\n\nBudget per i trasferimenti: ${eur(st.mb)} all'apertura, ${eur(Math.round(p.mb))} adesso. Monte ingaggi: ${eur(Math.round(presWages()))} su un tetto di ${eur(Math.round(p.tetto * p.R))}.`);
+  }
+}
 /* ---------- la settimana ---------- */
 function presWeek() {
   const p = P_(); if (!p) return;
+  presDSReport(p);
   const e = S.exec, c = club(presCid()), t = c.tier, mix = PR_MIX(t), R = p.R, eco = e.attrs.eco, w = S.week;
   // entrate e uscite fisse (a rate settimanali)
   const tvF = t <= 2 ? 1 + (presExpPos() - posNow()) / 60 : 1;
@@ -186,7 +203,7 @@ function presEvents(w) {
   if (w >= 8 && w <= 34 && !p.crisi && S.myRes.length >= 4 && S.myRes.slice(-4).every(x => x.gf <= x.ga) && posNow() > presExpPos() + 3) {
     p.crisi = w;
     opts('Crisi di risultati', `Quattro partite senza vittorie, ${posNow()}° posto: giornali e tifosi chiedono la testa di ${presCoach() ? presCoach().name : 'dell\'allenatore'}.`,
-      [['Esonero l\'allenatore (poi scegli il sostituto in Staff)', 'eso'], ['Conferma pubblica: fiducia al mister', 'conf'], ['Ritiro punitivo della squadra', 'rit']]);
+      [['Esonero l\'allenatore (poi scegli il sostituto o un traghettatore in «Allenatore e DS»)', 'eso'], ['Conferma pubblica: fiducia al mister', 'conf'], ['Ritiro punitivo della squadra', 'rit']]);
   }
   if (p.crisi && w - p.crisi > 6) p.crisi = 0;
   // contestazione
@@ -220,7 +237,7 @@ function presChoice(mid, k) {
     case 'rinf': p.mb += RV * 0.08; presBook('ev', 0); return say('Budget di mercato aumentato: il DS si muove a gennaio.');
     case 'rinf2': p.mb += RV * 0.04; return say('Metà del budget richiesto: il DS farà il possibile.');
     case 'no_r': p.fans = clamp(p.fans - 2, 0, 100); return '';
-    case 'eso': p.sack = 1; if (typeof VIEW !== 'undefined') VIEW = 'pstaff'; return 'Scegli il nuovo allenatore in Staff';
+    case 'eso': p.sack = 1; if (typeof VIEW !== 'undefined') VIEW = 'pstaff'; return 'Scegli il nuovo allenatore o un traghettatore';
     case 'conf': p.fans = clamp(p.fans - 3, 0, 100); return '';
     case 'rit': p.fans = clamp(p.fans + 2, 0, 100); presBook('ev', -RV * 0.004); return say('Squadra in ritiro: il messaggio è arrivato.');
     case 'meet': { const ok = R() < 0.4 + e.attrs.lea / 40; p.fans = clamp(p.fans + (ok ? 10 : -4), 0, 100); return say(ok ? 'L\'incontro è andato bene: la tensione cala.' : 'L\'incontro è finito tra i fischi.'); }
@@ -257,6 +274,7 @@ function presWork(k) {
 function presCoachCands() {
   const t = prT(), lv = coachLevel(t);
   const l = freeCoaches().filter(z => coachQ(z) > lv - 4 && coachQ(z) < lv + 5).sort((a, b) => coachQ(b) - coachQ(a));
+  if (l.length < 6) { const all = freeCoaches().filter(z => !l.includes(z)).sort((a, b) => Math.abs(coachQ(a) - lv) - Math.abs(coachQ(b) - lv)); l.push(...all.slice(0, 10 - l.length)); l.sort((a, b) => coachQ(b) - coachQ(a)); }   // V.0.31.2: mai una lista vuota
   if (l.length <= 14) return l;
   return Array.from({ length: 14 }, (_, i) => l[Math.round(i * (l.length - 1) / 13)]);     // dai più bravi (e cari) ai più economici
 }
@@ -269,6 +287,23 @@ function presHireCoach(id) {
   addMsg('Segreteria — ' + c.name, 'Nuovo allenatore', `${z.name} è il nuovo allenatore (stile ${z.style === 'tat' ? 'tattico' : z.style === 'tec' ? 'tecnico' : 'atletico'}, ${z.mod}).` + (old ? ` ${old.name} esonerato: buonuscita ${eur(cost)}.` : ''));
   return '';
 }
+// V.0.31.2: il traghettatore: l'allenatore della Primavera/Juniores (o il vice) guida la squadra finché non scegli il nuovo
+function presCaretaker() {
+  const p = P_(), cid = presCid(), c = club(cid), old = presCoach(); if (!old) return 'Non c\'è un allenatore da esonerare';
+  let z = Object.values(DB.co).find(y => y.cl === cid && y.job && y.job !== 'S'), from = 'l\'allenatore delle giovanili';
+  if (!z) { z = dbNewCoach({ level: coachLevel(c.tier) - 1.5, cl: cid, job: 'S' }); from = 'il vice'; }
+  const cost = Math.round(presCoachSal(old) * (S.week <= END_WEEK ? 0.5 : 0.25));
+  releaseCoach(old); presBook('st', -cost);
+  z.cl = cid; z.job = 'S'; z.since = S.season; c.coach = z.name; c.style = z.style; c.mod = z.mod; dbTouch();
+  p.sack = 0; p.tragh = z.id;
+  addMsg('Segreteria — ' + c.name, 'Traghettatore', `${old.name} esonerato (buonuscita ${eur(cost)}). La squadra passa a ${z.name}, ${from}: guiderà la squadra finché non scegli il nuovo allenatore (Allenatore e DS), o fino a fine stagione.`);
+  return `${z.name} è il traghettatore`;
+}
+const DS_LINEA = { equ: ['Equilibrata', 'Il DS cerca il miglior rapporto tra qualità e prezzo.'], vin: ['Vincere subito', 'Giocatori pronti e più forti: spende di più e riempie il monte ingaggi.'],
+  gio: ['Puntare sui giovani', 'Cerca soprattutto under 24 con margini di crescita: costano meno, rendono un po\' meno subito.'], esp: ['Giocatori d\'esperienza', 'Cerca giocatori fatti, dai 26 anni in su.'],
+  ris: ['Risparmio', 'Spende al massimo metà del budget e tiene basso il monte ingaggi.'] };
+function presDSLinea() { const p = P_(); return (p && p.dsL) || 'equ'; }
+function presDSAge(x) { const l = presDSLinea(), a = ageAtNato(x.nato); return l === 'gio' ? a <= 23 : l === 'esp' ? a >= 26 : true; }
 function presDSCands() {
   const p = P_(), t = prT();
   if (!p.dsC || p.dsC.w !== S.season * 100 + Math.floor(S.week / 8)) p.dsC = { w: S.season * 100 + Math.floor(S.week / 8), l: [0, 1, 2, 3].map(() => { const q = Math.round(clamp(7 + (8 - t) * 0.7 + gauss() * 3, 3, 19) * 10) / 10; return { nome: pick(NOMI) + ' ' + pick(COGNOMI), q, sal: presDSsal(q) }; }) };
