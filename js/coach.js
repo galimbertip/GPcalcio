@@ -612,7 +612,7 @@ function coachEvents() {
   if (w === 38 && co.job) staffSeasonEnd();
   if (typeof lifeCoachWeek === 'function') lifeCoachWeek();   // conferenze stampa
   if (typeof cmWeek === 'function') cmWeek();                 // mercato: risposte del DS e offerte per i tuoi
-  if (typeof tacWeek === 'function') { tacWeek(); amWeek(); }  // intesa con il sistema, amichevoli
+  if (typeof tacWeek === 'function') { tacWeek(); amWeek(); if (typeof smMonthly === 'function') smMonthly(); }  // intesa con il sistema, amichevoli
   if (typeof condWeek === 'function') condWeek();             // stanchezza e stress
   if (typeof growthWeek === 'function') growthWeek();         // crescita, allenamento individuale, affiatamento
   if (typeof dbOn === 'function' && dbOn()) {                  // il mondo dell'anagrafe: mercato delle altre squadre, forza, la tua rosa allineata

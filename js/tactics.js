@@ -160,14 +160,16 @@ function tacStrength(t, xi) {
   if (!xi[0] || posFit(xi[0], 'P') < 9) s *= 0.85;                    // senza un portiere vero!
   const prep = t.prep && t.prep.w === S.week ? t.prep.b : 0;   // relazione dell'osservatore sull'avversario
   const chem = typeof chemBonus === 'function' ? chemBonus(t, xi) : 0;   // affiatamento tra compagni vicini
-  return n ? s / 11 + (famOf(t) - 50) / 25 + spBonus(t, xi) + prep + chem : 0;
+  const eff = typeof effBonus === 'function' ? effBonus(t, xi) : 0;   // V.0.33.0: adesione dei giocatori e settimana tipo
+  return n ? s / 11 + (famOf(t) - 50) / 25 + spBonus(t, xi) + prep + chem + eff : 0;
 }
 // calci piazzati: chi li batte conta (un po')
 function spBonus(t, xi) {
   const sp = tacOf(t).sp || {}, at = x => x ? cmAt(x) : null, by = id => xi.find(x => x && x.id === id);
   const rig = at(by(sp.rig)), pun = at(by(sp.pun)), ang = at(by(sp.ang));
   let b = 0; if (rig) b += (rig.tir + rig.det - 20) / 60; if (pun) b += (pun.tir + pun.tec - 20) / 70; if (ang) b += (ang.pas + ang.tec - 20) / 80;
-  return clamp(b, -0.4, 0.5);
+  const fp = typeof weekFocus === 'function' ? Math.min(2, weekFocus().pal || 0) : 0;   /* V.0.33.0: palle inattive in settimana */
+  return clamp(b * (1 + fp * 0.25), -0.4, 0.7);
 }
 // attributi dei giocatori della rosa dell'allenatore (stabili, seguono il livello)
 function cmAt(x) {
@@ -353,6 +355,7 @@ function tacticView() {
      <h3 style="margin-top:12px">Riserve e indisponibili</h3><table>${res.map(x => row(x, 'r')).join('') || '<tr><td class="mute">nessuno</td></tr>'}</table></div>
    <div class="card"><h3>Calci piazzati e fascia</h3><div class="kv">${spSel('cap', 'Capitano')}${spSel('vic', 'Vice capitano')}${spSel('rig', 'Rigori')}${spSel('pun', 'Punizioni')}${spSel('ang', 'Calci d\'angolo')}</div>
      <p class="mute" style="font-size:.82rem">Un buon rigorista e un buon tiratore di punizioni valgono qualche gol a stagione.</p></div>
+   ${typeof effHTML === 'function' ? effHTML(t) : ''}
    ${typeof chemHTML === 'function' ? chemHTML(t) : ''}
    ${typeof amHTML === 'function' ? amHTML() : ''}</div>`;
 }
@@ -409,3 +412,104 @@ function tacBind() {
 }
 // il tuo modo di allenare: la qualità più alta tra tattica, tecnica e preparazione fisica
 function coachStyleOf() { const a = (S.coach && S.coach.attrs) || {}; return ['tat', 'tec', 'fis'].sort((p, q) => (a[q] || 0) - (a[p] || 0))[0]; }
+
+/* ================= V.0.33.0: efficacia tattica (i quattro pilastri, come in FM27) e settimana tipo =================
+   La settimana tipo è il programma di allenamento che c'è già: le sedute specifiche (video, palle inattive, pressing,
+   fase difensiva, schemi, transizioni) ora pesano anche sulla partita di quella settimana. Nessun processo nuovo in parallelo. */
+let WF_C = null;
+function weekFocus() {
+  const co = S.coach, t = co && co.team; if (!t || !co.job || co.job.role !== 'capo') return { vid: 0, pal: 0, pre: 0, dif: 0, sch: 0, tra: 0 };
+  const key = S.season * 60 + S.week + '|' + JSON.stringify(t.plan && t.plan.d);
+  if (WF_C && WF_C.k === key) return WF_C.v;
+  const f = { vid: 0, pal: 0, pre: 0, dif: 0, sch: 0, tra: 0 };
+  try { coachWeekPlan(S.week).days.forEach(d => d.s.forEach(k => { if (k === 'rif') f.pal += 0.5; else if (f[k] != null) f[k]++; })); } catch (e) { }
+  WF_C = { k: key, v: f }; return f;
+}
+function effPillars(t, xi) {
+  xi = xi || tacXI(t, false);
+  const sl = tacSlots(t), xl = xi.filter(Boolean), f = weekFocus();
+  const und = famOf(t);
+  const qual = xl.length ? clamp(sl.reduce((a, q, i) => a + (xi[i] ? slotFit(xi[i], q) : 0), 0) / xl.length * 5, 0, 100) : 0;
+  const adh = xl.length ? clamp(xl.reduce((a, x) => a + (x.um == null ? 62 : x.um), 0) / xl.length * 0.7 + (t.morale || 60) * 0.3, 0, 100) : 50;
+  const info = clamp(20 + (t.prep && t.prep.w === S.week ? 40 : 0) + Math.min(2, f.vid) * 15 + (typeof stFx === 'function' && stFx().rate ? 5 : 0), 0, 100);
+  const tot = und * 0.3 + qual * 0.3 + adh * 0.25 + info * 0.15;
+  return { und, qual, adh, info, tot, f };
+}
+// quello che le pilastre aggiungono alla forza (comprensione e qualità c'erano già: intesa con il sistema e adattamento al posto)
+function effBonus(t, xi) {
+  const p = effPillars(t, xi), f = p.f;
+  const adhB = clamp((p.adh - 60) / 50, -0.5, 0.3);
+  const foc = Math.min(0.25, f.dif * 0.06 + f.sch * 0.06 + f.tra * 0.04) + Math.min(0.3, f.pre * 0.1) + Math.min(2, f.vid) * 0.05;
+  return adhB + foc;
+}
+function effBar(v) { const c = v >= 70 ? '#16a34a' : v >= 45 ? '#f59e0b' : '#dc2626'; return `<span class="cbar" style="display:inline-block;width:110px;vertical-align:middle"><i style="width:${Math.round(v)}%;background:${c}"></i></span> <b>${Math.round(v)}</b>`; }
+function effHTML(t) {
+  if (jobFormat().n !== 11) return '';
+  const xi = tacXI(t, false), p = effPillars(t, xi), f = p.f, low = xi.filter(x => x && x.um != null && x.um < 40);
+  const fs = [f.vid && 'video sull\'avversario', f.pal && 'palle inattive', f.pre && 'pressing', f.dif && 'fase difensiva', f.sch && 'schemi offensivi', f.tra && 'transizioni'].filter(Boolean);
+  const tip = p.und < 50 ? 'Tieni le stesse disposizioni e allena la tattica: la comprensione sale ogni settimana.' : p.qual < 60 ? 'Qualche titolare è fuori posizione: prova la formazione automatica o un modulo più adatto alla rosa.' : p.adh < 55 ? 'I titolari non credono nel progetto: colloqui, gerarchie chiare e qualche vittoria.' : p.info < 50 ? 'Manda un osservatore sul prossimo avversario o metti una seduta video prima della partita.' : 'La squadra è pronta: non cambiare troppo.';
+  return `<div class="card"><h3>Efficacia tattica ${effBar(p.tot)}</h3><div class="kv">
+    <span title="Quanto la squadra conosce le tue disposizioni">Comprensione tattica</span><span>${effBar(p.und)}</span>
+    <span title="Quanto i titolari sono adatti ai posti in cui giocano">Giocatori adatti</span><span>${effBar(p.qual)}</span>
+    <span title="Umore dei titolari e morale del gruppo">Adesione dei giocatori</span><span>${effBar(p.adh)}</span>
+    <span title="Osservatori, match analyst e sedute video sul prossimo avversario">Prossimo avversario</span><span>${effBar(p.info)}</span></div>
+    <p class="mute" style="font-size:.82rem;margin:8px 0 0">${tip}</p>
+    <p class="mute" style="font-size:.8rem;margin:6px 0 0"><b>Settimana tipo</b>: ${fs.length ? 'questa settimana alleni ' + fs.join(', ') + ', e si vedrà in partita' : 'nessuna seduta specifica: aggiungi in Allenamento video, palle inattive, pressing, fase difensiva, schemi o transizioni per preparare la partita'}.${low.length ? ' Non credono nel sistema: ' + low.map(x => esc(x.cognome)).join(', ') + '.' : ''}</p></div>`;
+}
+
+/* ---------- la riunione mensile dello staff: suggerimenti che si accettano con un clic ---------- */
+function smMonthly() {
+  const co = S.coach, t = co && co.team, j = co && co.job; if (!t || !j || j.role !== 'capo' || jobFormat().n !== 11) return;
+  const d = curDate(); if (d.getDate() > 7 || S.week > END_WEEK || co.smM === S.season * 100 + d.getMonth()) return;
+  co.smM = S.season * 100 + d.getMonth(); co.smW = S.season * 60 + S.week;
+  const sug = [], nm = x => x.nome + ' ' + x.cognome, xi = tacXI(t, false), sl = tacSlots(t), f = weekFocus();
+  const tired = typeof fatOf === 'function' ? t.roster.filter(x => x.inj === 0 && !x.rest && fatOf(x) >= 62).sort((a, b) => fatOf(b) - fatOf(a))[0] : null;
+  if (tired) sug.push({ t: `Il preparatore: ${nm(tired)} è in riserva (${Math.round(fatOf(tired))}). Due giorni senza allenamento, senza perdere la partita.`, a: ['rest', tired.id] });
+  const sad = t.roster.filter(x => x.um != null && x.um < 40).sort((a, b) => a.um - b.um)[0];
+  if (sad) sug.push({ t: `Il vice: ${nm(sad)} è giù di morale. Un elogio davanti al gruppo lo rimetterebbe in carreggiata.`, a: ['talk', sad.id] });
+  const bad = sl.findIndex((q, i) => xi[i] && slotFit(xi[i], q) < 10);
+  if (bad >= 0) sug.push({ t: `Il collaboratore tecnico: ${nm(xi[bad])} gioca fuori posizione. Rifacciamo la formazione mettendo ognuno dove rende di più.`, a: ['auto', 0] });
+  if (!f.vid && t.plan && t.plan.d) sug.push({ t: 'Il match analyst: una seduta video il giorno prima della partita, per preparare l\'avversario.', a: ['vid', 0] });
+  const young = t.roster.filter(x => x.eta <= 21 && x.pot && x.pot > x.ovr + 4 && (x.ger || 'ris') !== 'alt' && (x.ger || '') !== 'tit').sort((a, b) => b.pot - a.pot)[0];
+  if (young) sug.push({ t: `Il responsabile del vivaio: ${nm(young)} (${young.eta} anni) è pronto per più minuti. Lo promuoviamo ad alternativa?`, a: ['young', young.id] });
+  if (!sug.length) return;
+  addMsg('Staff tecnico', 'Riunione mensile dello staff', 'Ecco cosa propone lo staff per questo mese. Puoi accettare ogni suggerimento con un clic.', { type: 'smsug', sug });
+}
+function smDo(mid, i) {
+  const m = S.msgs.find(z => z.id === mid), s = m && m.sug && m.sug[i]; if (!s || s.done) return '';
+  const t = S.coach.team, x = id => t.roster.find(z => z.id === id); let r = '';
+  if (s.a[0] === 'rest' && x(s.a[1])) r = condRest(x(s.a[1]), 2);
+  else if (s.a[0] === 'talk' && x(s.a[1])) r = umTalk(s.a[1], 'lode');
+  else if (s.a[0] === 'young' && x(s.a[1])) r = gerSet(s.a[1], 'alt');
+  else if (s.a[0] === 'auto') { t.xi = tacXI(t, true).map(z => z && z.id); r = 'Formazione rifatta'; }
+  else if (s.a[0] === 'vid') { const md = t.plan.md, k = String(Math.max(0, md - 1)), day = t.plan.d[k] || (t.plan.d[k] = []); if (day.filter(Boolean).length < 3) { day.push('vid'); r = 'Seduta video aggiunta il giorno prima della partita'; } else r = 'Quel giorno è già pieno: aggiungila a mano in Allenamento'; }
+  s.done = true; return r || 'Fatto';
+}
+function smsugBox(m) {
+  return `<div style="margin-top:12px">${m.sug.map((s, i) => `<div class="row" style="gap:8px;align-items:flex-start;margin-bottom:8px"><div style="flex:1">${esc(s.t)}</div>${s.done ? '<span class="ok-t">✓ fatto</span>' : `<button class="pri" data-sms="${m.id}:${i}">Fai</button>`}</div>`).join('')}</div>`;
+}
+
+/* ---------- per il DS e il presidente: l'efficacia del loro allenatore (stima) ---------- */
+function effExecHTML(cid) {
+  if (cid == null || typeof coachOfClub !== 'function') return '';
+  const z = coachOfClub(cid, 'S'); if (!z) return '';
+  const since = typeof z.since === 'number' ? z.since : S.season, wk = Math.max(0, (S.season - since) * 40 + S.week);
+  const und = clamp(35 + wk * 2.2, 0, 100), ros = typeof rosterOf === 'function' ? rosterOf(cid).filter(x => x.cl === cid) : [];
+  const adh = ros.length ? clamp(ros.reduce((a, x) => a + (x.um == null ? 62 : x.um), 0) / ros.length, 0, 100) : 60;
+  const q = z.a ? clamp(((z.a.tat || 10) + (z.a.mot || 10) + (z.a.let || 10)) / 3 * 5, 0, 100) : 50;
+  return `<div class="card"><h3>Efficacia tattica dell'allenatore <span class="mute" style="font-size:.8rem">(stima dello staff)</span></h3><div class="kv">
+    <span>Comprensione del suo sistema</span><span>${effBar(und)}</span><span>Adesione dei giocatori</span><span>${effBar(adh)}</span><span>Qualità dell'allenatore</span><span>${effBar(q)}</span></div>
+    <p class="mute" style="font-size:.8rem;margin:6px 0 0">La comprensione cresce con le settimane passate con lo stesso allenatore: cambiarlo spesso la fa ripartire. L'adesione segue l'umore della rosa.</p></div>`;
+}
+
+/* ---------- da calciatore: quanto capisci il sistema del tuo mister ---------- */
+function sysWeek() {
+  const p = S.player; if (!p || !(p.status === 'senior' || p.status === 'youth') || !myClub()) return;
+  const m = typeof myMister === 'function' ? myMister() : null, key = p.clubId + '|' + p.status + '|' + (m ? m.name : '');
+  if (p.sysK !== key) { const keepish = p.sysK && p.sysK.split('|')[0] === String(p.clubId) && p.sysU != null; p.sysK = key; p.sysU = keepish ? Math.max(30, p.sysU * 0.5) : 30; }
+  const dec = (p.attrs && p.attrs.dec) || 10, inj = p.injury > 0;
+  p.sysU = clamp(p.sysU + (inj ? 0.4 : 1.6 + (dec - 10) / 8), 0, 100);
+  if (!p.sysMsg && p.sysU >= 75) { p.sysMsg = key; addMsg(m ? 'Mister ' + m.name : 'Il mister', 'Hai capito come giochiamo', 'In allenamento ormai sai sempre dove metterti, senza che te lo dica. Si vede anche in partita.'); }
+  if (p.sysMsg && p.sysMsg !== key && p.sysU < 75) p.sysMsg = null;
+}
+function sysBonus() { const p = S.player; return p && p.sysU != null ? (p.sysU - 50) / 250 : 0; }

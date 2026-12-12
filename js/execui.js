@@ -519,3 +519,6 @@ document.addEventListener('click', ev => {
   const t = a.dataset.k === 'take' ? presTake(m) : a.dataset.k === 'no' ? (m.state = 'declined', '') : presChoice(m.id, a.dataset.k);
   if (t) toast(t); saveLocal(); render();
 });
+/* V.0.33.0: l'efficacia tattica dell'allenatore vista da DS e presidente */
+{ const _ps = XVIEWS.pstaff; XVIEWS.pstaff = () => _ps().replace(/<\/div>\s*$/, '') + (typeof effExecHTML === 'function' ? effExecHTML(presCid()) : '') + '</div>'; }
+{ const _mi = XVIEWS.mister; XVIEWS.mister = () => { const h = _mi(); return typeof dsOn === 'function' && dsOn() && typeof effExecHTML === 'function' ? h.replace(/<\/div>\s*$/, '') + effExecHTML(dsMine()) + '</div>' : h; }; }
