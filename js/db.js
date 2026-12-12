@@ -425,7 +425,7 @@ function dbSaveNow() {
   let j; try { j = dbEncode(); } catch (e) { return; }
   DB.dirty = false;
   // in localStorage serve compresso (lento con tante squadre); in IndexedDB va così com'è
-  const ls = () => { try { const t = lzwPack(j); localStorage.setItem(DB_KEY, t); IDB.cache = t; } catch (e) { if (typeof toast === 'function') toast('⚠ Spazio del browser pieno: esporta la partita da Salvataggi.'); } };
+  const ls = () => { try { const t = lzwPack(j); localStorage.setItem(DB_KEY, t); IDB.cache = t; } catch (e) { if (typeof toast === 'function') toast('⚠ Spazio del browser pieno: esporta la partita dal Menu.'); } };
   if (!IDB.ok) return ls();
   IDB.cache = j;
   idbPut(DB_KEY, j).then(ok => { if (ok) { try { localStorage.removeItem(DB_KEY); } catch (e) { } } else { IDB.ok = false; ls(); } });

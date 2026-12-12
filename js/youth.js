@@ -95,6 +95,12 @@ function ytGroups(ids, g) {                                // gironi per area ge
 function ytComp(id, name, k, teams, ex) {
   const str = {}; teams.forEach(t => str[t] = Math.round(ytStr(t, k) * 10) / 10);
   const c = makeComp(id, name, teams, 3, teams.length >= 16 ? 36 : 34, 'youth', Object.assign({ str, yk: k, yt: 1, season: S.season }, ex || {}));
+  // V.0.31.3: mai due giornate nella stessa settimana: con 18-20 squadre si allunga la stagione (settembre-maggio), oltre le 20 si gioca un girone solo d'andata
+  if (c.rounds.length > c.weeks.length || new Set(c.weeks).size < c.weeks.length) {
+    if (teams.length > 20) c.rounds = c.rounds.slice(0, teams.length - (teams.length % 2 ? 0 : 1));
+    c.weeks = spread(2, Math.min(END_WEEK - 1, Math.max(2 + c.rounds.length - 1, 36)), c.rounds.length);
+    if (new Set(c.weeks).size < c.weeks.length) c.weeks = c.rounds.map((r, i) => 2 + i);
+  }
   c.pi = 0; return c;
 }
 function ytPrimLevels() {                                  // Primavera 1-2-3-4: il livello resta alla società (c.ypl)

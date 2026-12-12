@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.31.2', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.32.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -1587,8 +1587,9 @@ function saveLocal() {
   if (SAVE_STALE) return;
   // V.0.25.2: con tanti campionati la partita può superare lo spazio di localStorage: allora va in IndexedDB (e localStorage tiene solo il segnaposto)
   let t = null; try { S.savedAt = Date.now(); t = JSON.stringify(S); if (t.length > SAVE_LS_MAX) throw 0; localStorage.setItem(GAME.saveKey, t); }
-  catch (e) { if (t && typeof IDB !== 'undefined' && IDB.ok) { IDB.scache = t; idbPut('S:' + GAME.saveKey, t); try { localStorage.setItem(GAME.saveKey, '@idb:' + S.savedAt); } catch (e2) { } if (typeof dbSaveSoon === 'function') dbSaveSoon(); return; } if (Date.now() - SAVE_WARNED > 60000 && typeof toast === 'function') { SAVE_WARNED = Date.now(); toast('⚠ Salvataggio non riuscito: lo spazio del browser è pieno. Esporta la partita da Salvataggi.'); } }
+  catch (e) { if (t && typeof IDB !== 'undefined' && IDB.ok) { IDB.scache = t; idbPut('S:' + GAME.saveKey, t); try { localStorage.setItem(GAME.saveKey, '@idb:' + S.savedAt); } catch (e2) { } if (typeof dbSaveSoon === 'function') dbSaveSoon(); if (typeof slotTouch === 'function') slotTouch(); return; } if (Date.now() - SAVE_WARNED > 60000 && typeof toast === 'function') { SAVE_WARNED = Date.now(); toast('⚠ Salvataggio non riuscito: lo spazio del browser è pieno. Esporta la partita da Salvataggi.'); } }
   if (typeof dbSaveSoon === 'function') dbSaveSoon();
+  if (typeof slotTouch === 'function') slotTouch();
 }
 function loadLocal() { try { let t = localStorage.getItem(GAME.saveKey); if (t && t.startsWith('@idb')) t = typeof IDB !== 'undefined' ? IDB.scache : null; if (t) { S = JSON.parse(t); migrate(); dbAfterLoad(); return true; } } catch (e) { } return false; }
 // l'anagrafe va con la partita: se manca (salvataggio di prima della V.0.6.2) si crea adesso

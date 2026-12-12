@@ -2,7 +2,7 @@
 'use strict';
 
 const CMENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['lavoro', 'Lavoro'], ['societa', 'Richieste alla società'], ['patentini', 'Patentini'], ['squadra', 'Squadra'], ['tattica', 'Tattica'], ['cmerc', 'Mercato'], ['oss', 'Osservatori'], ['staff', 'Staff'], ['spog', 'Spogliatoio'],
-  ['allen', 'Allenamento'], ['cal', 'Calendario'], ['partita', 'Partita'], ['comp', 'Competizione'], ['mondo', 'Campionati'], ['naz', 'Nazionali'], ['ct', 'Nazionale (CT)'], ['giov', 'Settore giovanile'], ['vita', 'Vita'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']];
+  ['allen', 'Allenamento'], ['cal', 'Calendario'], ['partita', 'Partita'], ['comp', 'Competizione'], ['mondo', 'Campionati'], ['naz', 'Nazionali'], ['ct', 'Nazionale (CT)'], ['giov', 'Settore giovanile'], ['vita', 'Vita'], ['carriera', 'Carriera'], ['salva', '☰ Menu']];
 const CVIEWS = {}, CBIND = {};
 
 function renderCoach() {

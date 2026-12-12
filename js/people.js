@@ -538,7 +538,7 @@ function bondLife(now, who) {
 }
 function bondDsBlock(cid) { return Object.values(bonds()).find(b => b.job && b.job.t === 'ds' && b.job.c === cid && b.v <= -40) || null; }
 // i ricordi dell'allenatore (conferenze stampa) e del DS (cessioni)
-function cMem(k, d) { (S.cmem = S.cmem || []).push(Object.assign({ k, at: bondNow() + rint(2, 5), w0: (S.myRes || []).length }, d || {})); }
+function cMem(k, d) { if ((S.cmem || []).some(x => x.k === k && k !== 'cessione')) return; /* V.0.32.0: un ricordo per tipo alla volta (niente doppioni nella stessa settimana) */ (S.cmem = S.cmem || []).push(Object.assign({ k, at: bondNow() + rint(2, 5), w0: (S.myRes || []).length }, d || {})); }
 function cMemRun(now, who) {
   const due = (S.cmem || []).filter(x => x.at <= now); if (!due.length) return;
   S.cmem = S.cmem.filter(x => x.at > now);

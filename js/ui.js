@@ -138,22 +138,27 @@ function logoHTML() { return `<div class="gp"><div class="logo">GP</div><div>GPv
 
 /* ================= schermata iniziale ================= */
 function showTitle() {
+  TITLE_ON = true;
+  const act = slotsGet().find(x => x.act), many = slotsAll().filter(x => x.loc || x.act || x.cl);
   document.body.innerHTML = `<div class="screen"><div class="hero">
     <div class="logo">GP</div>
     <h1>${GAME.name}</h1>
     <div class="mute">GPverse · ${GAME.version} · ${GAME.tag}</div>
     <p class="mute" style="max-width:520px;margin:18px auto">Una vita intera nel calcio: dal primo calcio a un pallone fino alla Serie A… o alla Terza Categoria. Decidi tu, il campo farà il resto.</p>
     <div class="row" style="justify-content:center;margin-top:22px">
-      ${hasLocal() ? '<button class="pri" id="bLoad">Continua la carriera</button>' : ''}
+      ${hasLocal() ? `<button class="pri" id="bLoad">Continua${act && act.nome ? ' — ' + esc(act.nome) : ' la carriera'}</button>` : ''}
       <button class="${hasLocal() ? '' : 'pri'}" id="bNew">Nuova carriera</button>
+      ${many.length ? '<button id="bSlots">Carica carriera</button>' : ''}
       <button id="bImp">Importa salvataggio</button>
-    </div></div></div>${verTag()}`;
-  if ($('#bLoad')) $('#bLoad').onclick = async () => { if (typeof DB_READY !== 'undefined') await DB_READY; loadLocal(); bootGame(); };   // l'anagrafe arriva da IndexedDB
-  $('#bNew').onclick = async () => {
-    if (hasLocal()) { const r = await modal('Nuova carriera', 'Il salvataggio automatico attuale verrà sostituito. Se vuoi tenerlo, esportalo prima dal menu Salvataggi.', [['Annulla'], ['Inizia', 'pri']]); if (r.i !== 1) return; }
-    showCreate();
-  };
-  $('#bImp').onclick = importSave;
+    </div>
+    <div id="tSlots" style="display:none;max-width:720px;margin:18px auto;text-align:left" class="card"><h3>Le tue carriere</h3><div id="slotBox">${slotsHTML()}</div></div>
+    <p class="mute" id="tCloud" style="max-width:560px;margin:14px auto;font-size:.8rem">${CLOUD.st === 'on' ? cloudStHTML() : ''}</p>
+    </div></div>${verTag()}`;
+  if ($('#bLoad')) $('#bLoad').onclick = async () => { if (typeof DB_READY !== 'undefined') await DB_READY; const a = slotsGet().find(x => x.act); if (a && CLOUD.idx && CLOUD.idx[a.gid]) return slotOpen(a.gid); loadLocal(); bootGame(); };   // l'anagrafe arriva da IndexedDB
+  $('#bNew').onclick = async () => { if (hasLocal() && !(await slotStash())) return; S = null; DB = null; showCreate(); };
+  if ($('#bSlots')) $('#bSlots').onclick = () => { const t = $('#tSlots'); t.style.display = t.style.display === 'none' ? '' : 'none'; };
+  slotsBind(showTitle);
+  $('#bImp').onclick = async () => { if (hasLocal() && !(await slotStash())) return; importSave(); };
 }
 
 /* ================= campionati da caricare (V.0.23.2, come in FM) ================= */
@@ -297,9 +302,10 @@ function showClubChoice() {
 
 /* ================= gioco ================= */
 const MENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['gioc', 'Giocatore'], ['allen', 'Allenamento'], ['form', 'Formazione'], ['partita', 'Partita'], ['squadra', 'Squadra'], ['spog', 'Spogliatoio'],
-  ['comp', 'Competizione'], ['mondo', 'Campionati'], ['naz', 'Nazionali'], ['giov', 'Settore giovanile'], ['vita', 'Vita'], ['carriera', 'Carriera'], ['salva', 'Salvataggi']];
+  ['comp', 'Competizione'], ['mondo', 'Campionati'], ['naz', 'Nazionali'], ['giov', 'Settore giovanile'], ['vita', 'Vita'], ['carriera', 'Carriera'], ['salva', '☰ Menu']];
 
 function bootGame() {
+  TITLE_ON = false;
   if (S && S.lg && typeof lgWake === 'function' && typeof myClubNow === 'function') lgWake(myClubNow());
   if (S && typeof ytRelink === 'function') { ytFixB(); ytRelink(); }
   if (S && typeof fxCoachFix === 'function') fxCoachFix();   // V.0.25.7: allenatori del paese nei club esteri
@@ -852,13 +858,6 @@ VIEWS.carriera = () => {
     <p class="mute" style="font-size:.8rem">Dove diventi un idolo, un giorno potrebbero chiamarti come allenatore, dirigente… o presidente.</p></div>${typeof nazHTML === 'function' ? nazHTML() : ''}${typeof exMatesHTML === 'function' ? exMatesHTML() : ''}${typeof bondsHTML === 'function' ? bondsHTML() : ''}</div>`;
 };
 
-VIEWS.salva = () => `<div class="grid"><div class="card"><h3>Salvataggio</h3>
-   <p class="mute">La partita si salva da sola ogni settimana in questo dispositivo. Per giocare sia da PC sia da telefono, esporta il file e importalo sull'altro dispositivo.</p>
-   <div class="row"><button class="pri" id="bExp">Esporta salvataggio</button><button id="bImp2">Importa salvataggio</button></div></div>
-   <div class="card"><h3>Partita</h3><div class="row"><button id="bTitle">Torna al menu principale</button></div>
-   <p class="mute" style="margin-top:12px">${GAME.name} ${GAME.version} · GPverse</p></div></div>`;
-BIND.salva = () => { $('#bExp').onclick = exportSave; $('#bImp2').onclick = importSave; $('#bTitle').onclick = () => { saveLocal(); CREATE = null; showTitle(); }; };
-
 function retiredView() {
   const p = S.player, h = S.hist, tot = h.reduce((a, x) => ({ pres: a.pres + x.pres, gol: a.gol + x.gol }), { pres: 0, gol: 0 });
   const best = h.filter(x => x.squadra.startsWith('Prima')).map(x => x.club);
@@ -915,6 +914,192 @@ new MutationObserver(() => {
     const h = c.closest('table').rows[0].cells[i]; c.dataset.l = h ? h.textContent : '';
   }
 }).observe(document.documentElement, { childList: true, subtree: true });
+
+/* ================= V.0.32.0: più carriere salvate e la stessa carriera su più dispositivi ================= */
+// la carriera aperta vive nel salvataggio automatico di sempre; le altre in IndexedDB («slot:<id>»); l'elenco in localStorage.
+// Nel cloud (quando il gioco gira come artifact di Claude): ogni carriera compressa a pezzi nello spazio privato dell'utente.
+const SLOTS_KEY = 'gpverse_gpcalcio_slots';
+function slotsGet() { try { const l = JSON.parse(localStorage.getItem(SLOTS_KEY) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+function slotsPut(l) { try { localStorage.setItem(SLOTS_KEY, JSON.stringify(l)); } catch (e) { } }
+function devId() { try { let d = localStorage.getItem('gpverse_dev'); if (!d) { d = Date.now().toString(36) + Math.floor(Math.random() * 1e8).toString(36); localStorage.setItem('gpverse_dev', d); } return d; } catch (e) { return 'x'; } }
+function devName() { const u = (typeof navigator !== 'undefined' && navigator.userAgent) || ''; return /Android/i.test(u) ? 'Android' : /iPhone|iPad/i.test(u) ? 'iPhone/iPad' : /Windows/i.test(u) ? 'PC Windows' : /Mac/i.test(u) ? 'Mac' : /Linux/i.test(u) ? 'PC Linux' : 'dispositivo'; }
+function slotMeta() {
+  const m = S.mode || 'player', p = S.player || {};
+  const ruolo = m === 'coach' ? 'Allenatore' : m === 'exec' ? (S.exec && S.exec.job && S.exec.job.role === 'pres' ? 'Presidente' : 'Dirigente') : p.status === 'retired' ? 'Ex calciatore' : 'Calciatore';
+  const cid = typeof myClubNow === 'function' ? myClubNow() : null, c = cid != null && S.clubs ? S.clubs[cid] : null;
+  return { gid: S.gameId, nome: ((p.nome || '') + ' ' + (p.cognome || '')).trim(), ruolo, club: c ? c.name : '', season: S.season, week: S.week, at: S.savedAt || Date.now(), v: GAME.version };
+}
+function slotTouch() {          // dopo ogni salvataggio automatico: aggiorna l'elenco (la carriera aperta è «attiva»)
+  if (!S || !S.gameId) return;
+  const l = slotsGet().map(x => Object.assign(x, { act: x.gid === S.gameId })), i = l.findIndex(x => x.gid === S.gameId);
+  const m = Object.assign(i >= 0 ? l[i] : {}, slotMeta(), { act: true, loc: true });
+  if (i >= 0) l[i] = m; else l.unshift(m);
+  slotsPut(l);
+  if (CLOUD.st === 'on' && S.week % 4 === 0 && CLOUD.lastW !== S.season * 100 + S.week) { CLOUD.lastW = S.season * 100 + S.week; cloudSave({ quiet: true }); }
+}
+function slotParts() { return { s: JSON.stringify(S), d: DB && typeof dbEncode === 'function' ? dbEncode() : '' }; }
+// la carriera aperta va nel suo cassetto prima di aprirne un'altra (se in memoria non c'è, la si legge dal salvataggio automatico)
+async function slotStash() {
+  if (typeof DB_READY !== 'undefined') await DB_READY;
+  if (!S && hasLocal()) loadLocal();
+  if (!S || !S.gameId) return true;
+  saveLocal(); if (typeof dbSaveNow === 'function') dbSaveNow();
+  const ok = IDB.ok ? await idbPut('slot:' + S.gameId, slotParts()) : false;
+  const l = slotsGet(), x = l.find(z => z.gid === S.gameId); if (x) { x.loc = !!ok; x.act = false; slotsPut(l); }
+  if (!ok) { const r = await modal('Spazio non disponibile', 'Questo browser non riesce a tenere da parte la carriera attuale. Esportala prima (Menu → Esporta salvataggio), oppure continua e verrà sostituita.', [['Annulla'], ['Continua comunque', 'pri']]); return r.i === 1; }
+  return true;
+}
+function loadParts(sTxt, dbTxt, msg) {
+  S = JSON.parse(sTxt); migrate();
+  DB = null;
+  if (dbTxt && typeof dbDecode === 'function') { DB = dbDecode(dbTxt); DB.gid = S.gameId; DB.dirty = true; }
+  else if (typeof dbInit === 'function' && (S.mode === 'player' || !S.mode) && S.player.status !== 'retired') dbInit();
+  if (DB) dbSaveNow();
+  SAVE_STALE = false; saveLocal(); bootGame(); toast(msg || 'Carriera caricata');
+}
+async function slotOpen(gid) {
+  const l = slotsGet(), x = l.find(z => z.gid === gid), cl = CLOUD.idx && CLOUD.idx[gid];
+  const localAt = x ? x.at || 0 : 0;
+  if (cl && (!x || (cl.ver || 0) > localAt + 1000)) {            // nel cloud c'è una versione più nuova (o solo lì)
+    if (x && x.loc) { const r = await modal('Carica carriera', `Nel cloud c'è una versione più recente, salvata da ${esc(cl.devn || 'un altro dispositivo')} il ${new Date(cl.ver).toLocaleString('it-IT')} (${esc(seasonLabel(cl.season))}, settimana ${cl.week}). Quale apri?`, [['Annulla'], ['Quella di questo dispositivo'], ['Quella del cloud', 'pri']]); if (r.i === 0 || r.i < 0) return; if (r.i === 2) return cloudLoad(gid); }
+    else return cloudLoad(gid);
+  }
+  if (x && x.act && hasLocal()) { if (typeof DB_READY !== 'undefined') await DB_READY; if (S && S.gameId === gid) { bootGame(); return; } loadLocal(); bootGame(); return; }
+  if (!(await slotStash())) return;
+  const t = IDB.ok ? await idbGet('slot:' + gid) : null;
+  if (!t || !t.s) { toast('Questa carriera non è più su questo dispositivo'); return; }
+  loadParts(t.s, t.d);
+}
+async function slotDelete(gid) {
+  const l = slotsGet(), x = l.find(z => z.gid === gid), cl = CLOUD.idx && CLOUD.idx[gid];
+  const nm = x ? x.nome : cl ? cl.nome : '';
+  const r = await modal('Elimina carriera', `Eliminare per sempre la carriera di <b>${esc(nm)}</b>${cl ? ', anche dal cloud (da tutti i dispositivi)' : ''}?`, [['Annulla'], ['Elimina', 'danger']]);
+  if (r.i !== 1) return false;
+  if (x && x.act) { try { localStorage.removeItem(GAME.saveKey); } catch (e) { } if (S && S.gameId === gid) S = null; }
+  if (IDB.ok) idbPut('slot:' + gid, null);
+  slotsPut(l.filter(z => z.gid !== gid));
+  if (cl) await cloudDelete(gid);
+  return true;
+}
+function slotsAll() {           // carriere di questo dispositivo + quelle nel cloud
+  const m = {}; slotsGet().forEach(x => m[x.gid] = Object.assign({}, x));
+  Object.entries(CLOUD.idx || {}).forEach(([g, c]) => { const x = m[g]; m[g] = Object.assign(x || { gid: g, nome: c.nome, ruolo: c.ruolo, club: c.club, season: c.season, week: c.week, at: 0 }, { cl: c }); if (!x || (c.ver || 0) > (x.at || 0) + 1000) Object.assign(m[g], { nome: c.nome, ruolo: c.ruolo, club: c.club, season: c.season, week: c.week }); });
+  return Object.values(m).sort((a, b) => Math.max(b.at || 0, b.cl ? b.cl.ver : 0) - Math.max(a.at || 0, a.cl ? a.cl.ver : 0));
+}
+function slotsHTML() {
+  const l = slotsAll().filter(x => x.loc || x.act || x.cl);
+  if (!l.length) return '<p class="mute">Nessuna carriera salvata.</p>';
+  return `<table class="nosort stack"><tr><th>Carriera</th><th>Dove</th><th>Salvata</th><th></th></tr>${l.map(x => {
+    const cur = S && S.gameId === x.gid, newer = x.cl && x.cl.ver > (x.at || 0) + 1000;
+    const where = [(x.loc || x.act) ? '📱 qui' : '', x.cl ? '☁ cloud' + (newer && (x.loc || x.act) ? ' <b>(più recente)</b>' : '') : ''].filter(Boolean).join(' · ');
+    const at = Math.max(x.at || 0, x.cl ? x.cl.ver : 0);
+    return `<tr><td><b>${esc(x.nome || '—')}</b>${cur ? ' <span class="badge" style="position:static">in corso</span>' : ''}<div class="mute" style="font-size:.8rem">${esc(x.ruolo || '')}${x.club ? ' · ' + esc(x.club) : ''} · ${x.season ? esc(seasonLabel(x.season)) + ', sett. ' + x.week : ''}</div></td>
+      <td class="mute" style="font-size:.85rem">${where}</td><td class="mute" style="font-size:.85rem">${at ? new Date(at).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—'}</td>
+      <td style="white-space:nowrap">${cur && !newer && !TITLE_ON ? '' : `<button class="pri" data-slo="${esc(x.gid)}">Carica</button>`} <button data-sld="${esc(x.gid)}" title="Elimina">🗑</button></td></tr>`; }).join('')}</table>`;
+}
+function slotsBind(after) {
+  document.querySelectorAll('[data-slo]').forEach(b => b.onclick = async () => { if (S && S.gameId && S.gameId !== b.dataset.slo && !TITLE_ON) { saveLocal(); } await slotOpen(b.dataset.slo); });
+  document.querySelectorAll('[data-sld]').forEach(b => b.onclick = async () => { if (await slotDelete(b.dataset.sld)) after(); });
+}
+
+/* ---------- cloud ---------- */
+const CLOUD = { st: 'off', db: null, uid: null, idx: null, busy: false, lastW: 0, err: '' };
+function cloudInit() {
+  try {
+    if (typeof window === 'undefined' || !window.claude || !window.claude.use) return;
+    CLOUD.st = 'wait';
+    Promise.all([window.claude.use('db'), window.claude.use('user')]).then(async ([db, u]) => {
+      const id = db && u ? await u.id() : null;
+      if (!id) { CLOUD.st = 'off'; return; }
+      CLOUD.db = db; CLOUD.uid = id; CLOUD.st = 'on';
+      await cloudIndex(); cloudRefreshUI();
+    }, () => { CLOUD.st = 'off'; cloudRefreshUI(); });
+  } catch (e) { CLOUD.st = 'off'; }
+}
+const cIdxRef = () => CLOUD.db.doc('data/users/' + CLOUD.uid + '/idx');
+const cChunk = (gid, i) => CLOUD.db.doc('data/users/' + CLOUD.uid + '/s_' + gid).collection('c').doc(String(i));
+async function cloudIndex() { try { const d = await cIdxRef().get(); CLOUD.idx = d.exists ? Object.assign({}, (d.data() || {}).slots || {}) : {}; } catch (e) { CLOUD.idx = CLOUD.idx || {}; } return CLOUD.idx; }
+function cloudRefreshUI() { const t = document.getElementById('slotBox'); if (t) { t.innerHTML = slotsHTML(); slotsBind(cloudRefreshUI); } const c = document.getElementById('cloudSt'); if (c) c.innerHTML = cloudStHTML(); if (TITLE_ON && document.getElementById('tCloud')) showTitle(); }
+function cloudStHTML() {
+  if (CLOUD.st === 'on') return `☁ <b>Cloud attivo</b>: le carriere salvate qui le ritrovi su ogni dispositivo dove apri il gioco da Claude con il tuo account. Si sincronizza da solo ogni 4 settimane di gioco, quando premi Salva ed Esci.${CLOUD.busy ? ' <i>Sto caricando…</i>' : ''}${CLOUD.err ? '<br><span style="color:var(--bad)">' + esc(CLOUD.err) + '</span>' : ''}`;
+  if (CLOUD.st === 'wait') return '☁ Collegamento al cloud…';
+  return '☁ Cloud non disponibile qui: per giocare la stessa carriera su più dispositivi apri il gioco da Claude (artifact) con il tuo account, oppure usa Esporta/Importa.';
+}
+async function gzBytes(str) { const s = new Blob([str]).stream().pipeThrough(new CompressionStream('gzip')); return new Uint8Array(await new Response(s).arrayBuffer()); }
+async function gunzipText(bytes) { const s = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')); return await new Response(s).text(); }
+function b64of(u) { let s = ''; for (let i = 0; i < u.length; i += 8190) s += String.fromCharCode.apply(null, u.subarray(i, i + 8190)); return btoa(s); }
+function bytesOf(b) { const s = atob(b), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+const CHUNK = 180000;           // 240 KB in base64: sotto il limite di 256 KB per documento
+async function cloudSave(o) {
+  o = o || {};
+  if (CLOUD.st !== 'on' || CLOUD.busy || !S || !S.gameId) return false;
+  if (typeof CompressionStream === 'undefined') { CLOUD.err = 'Questo browser non sa comprimere i salvataggi: il cloud non funziona qui.'; return false; }
+  CLOUD.busy = true; CLOUD.err = ''; cloudRefreshUI();
+  try {
+    const gid = S.gameId, idx = await cloudIndex(), cur = idx[gid];
+    if (cur && (cur.ver || 0) > (S.cloudBase || 0) + 1000 && cur.dev !== devId()) {   // un altro dispositivo è andato avanti
+      if (o.quiet) { CLOUD.err = `Nel cloud c'è una versione più recente di questa carriera (${cur.devn || 'altro dispositivo'}): non l'ho sovrascritta. Usa Menu → Salva per scegliere.`; return false; }
+      CLOUD.busy = false;
+      const r = await modal('Conflitto di salvataggio', `Nel cloud questa carriera è più avanti: salvata da <b>${esc(cur.devn || 'un altro dispositivo')}</b> il ${new Date(cur.ver).toLocaleString('it-IT')} (${esc(seasonLabel(cur.season))}, settimana ${cur.week}). Tu sei a ${esc(seasonLabel(S.season))}, settimana ${S.week}.`, [['Annulla'], ['Carica quella del cloud'], ['Sovrascrivi il cloud', 'danger']]);
+      if (r.i === 1) { await cloudLoad(gid); return false; }
+      if (r.i !== 2) return false;
+      CLOUD.busy = true;
+    }
+    const ver = Date.now(); S.cloudBase = ver; saveLocal();
+    const p = slotParts(), bytes = await gzBytes(p.s + '\u0001' + p.d), n = Math.ceil(bytes.length / CHUNK);
+    for (let i = 0; i < n; i++) {
+      await cChunk(gid, i).set({ v: ver, d: b64of(bytes.subarray(i * CHUNK, (i + 1) * CHUNK)) });
+      if (!o.quiet && i % 4 === 3) toast(`Salvataggio nel cloud… ${Math.round((i + 1) * 100 / n)}%`);
+    }
+    for (let i = n; i < ((cur && cur.n) || 0); i++) { try { await cChunk(gid, i).delete(); } catch (e) { } }
+    const idx2 = await cloudIndex(); idx2[gid] = Object.assign(slotMeta(), { ver, n, dev: devId(), devn: devName(), kb: Math.round(bytes.length / 1024) });
+    await cIdxRef().set({ slots: idx2 }); CLOUD.idx = idx2;
+    if (!o.quiet) toast('Salvato anche nel cloud');
+    return true;
+  } catch (e) { CLOUD.err = 'Salvataggio nel cloud non riuscito' + (e && e.code === 'quota_exceeded' ? ': spazio esaurito, elimina qualche carriera vecchia.' : ', riprovo più tardi.'); return false; }
+  finally { CLOUD.busy = false; cloudRefreshUI(); }
+}
+async function cloudLoad(gid) {
+  if (CLOUD.st !== 'on') return;
+  const idx = await cloudIndex(), m = idx[gid];
+  if (!m) { toast('Carriera non trovata nel cloud'); return; }
+  toast('Scarico la carriera dal cloud…');
+  try {
+    const parts = []; for (let i = 0; i < m.n; i += 6) { const g = await Promise.all(Array.from({ length: Math.min(6, m.n - i) }, (_, k) => cChunk(gid, i + k).get())); parts.push(...g); }
+    if (parts.some(d => !d.exists || d.data().v !== m.ver)) { toast('Il cloud sta ancora salvando questa carriera: riprova tra poco'); return; }
+    const bs = parts.map(d => bytesOf(d.data().d)), tot = new Uint8Array(bs.reduce((a, b) => a + b.length, 0)); let o = 0; bs.forEach(b => { tot.set(b, o); o += b.length; });
+    const txt = await gunzipText(tot), k = txt.indexOf('\u0001');
+    if (S && S.gameId && S.gameId !== gid) { if (!(await slotStash())) return; }
+    loadParts(txt.slice(0, k), txt.slice(k + 1), 'Carriera caricata dal cloud');
+    S.cloudBase = m.ver; saveLocal();
+  } catch (e) { toast('Download dal cloud non riuscito'); }
+}
+async function cloudDelete(gid) {
+  try { const idx = await cloudIndex(), m = idx[gid]; if (!m) return; for (let i = 0; i < (m.n || 0); i++) { try { await cChunk(gid, i).delete(); } catch (e) { } } delete idx[gid]; await cIdxRef().set({ slots: idx }); CLOUD.idx = idx; } catch (e) { toast('Eliminazione dal cloud non riuscita'); }
+}
+if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('load', cloudInit);
+
+/* ---------- il menu di gioco ---------- */
+let TITLE_ON = false;
+async function gameSave(quiet) { saveLocal(); if (typeof dbSaveNow === 'function') dbSaveNow(); if (CLOUD.st === 'on') { if (!quiet) toast('Salvato su questo dispositivo, ora nel cloud…'); return cloudSave({}); } if (!quiet) toast('Partita salvata'); return true; }
+VIEWS.salva = () => `<div class="grid"><div class="card"><h3>Menu</h3>
+   <div class="row" style="flex-direction:column;align-items:stretch;gap:8px;max-width:340px">
+    <button class="pri" id="gmSave">💾 Salva</button><button id="gmNew">➕ Nuova carriera</button><button id="gmLoad">📂 Carica carriera</button><button id="gmExit">🚪 Esci</button></div>
+   <p class="mute" style="font-size:.82rem;margin-top:12px">Il gioco salva da solo ogni settimana su questo dispositivo. Nuova carriera e Carica non cancellano quella in corso: la ritrovi nell'elenco.</p></div>
+   <div class="card"><h3>Le tue carriere</h3><div id="slotBox">${slotsHTML()}</div><p class="mute" style="font-size:.82rem;margin-top:10px" id="cloudSt">${cloudStHTML()}</p></div>
+   <div class="card"><h3>File</h3><p class="mute">Per portare la carriera dove il cloud non c'è (o tenerne una copia), esporta il file e importalo sull'altro dispositivo.</p>
+   <div class="row"><button id="bExp">Esporta salvataggio</button><button id="bImp2">Importa salvataggio</button></div>
+   <p class="mute" style="margin-top:12px">${GAME.name} ${GAME.version} · GPverse</p></div></div>`;
+BIND.salva = () => {
+  $('#bExp').onclick = exportSave; $('#bImp2').onclick = async () => { if (await slotStash()) importSave(); };
+  $('#gmSave').onclick = () => gameSave();
+  $('#gmNew').onclick = async () => { const r = await modal('Nuova carriera', 'La carriera in corso resta salvata: la ritrovi in Carica carriera.', [['Annulla'], ['Inizia', 'pri']]); if (r.i !== 1) return; await gameSave(true); if (!(await slotStash())) return; S = null; DB = null; CREATE = null; showCreate(); };
+  $('#gmLoad').onclick = () => { const b = $('#slotBox'); if (b) b.scrollIntoView({ behavior: 'smooth' }); CLOUD.st === 'on' ? cloudIndex().then(cloudRefreshUI) : null; };
+  $('#gmExit').onclick = async () => { await gameSave(true); CREATE = null; showTitle(); };
+  slotsBind(() => { if (S) render(); else showTitle(); });
+};
+// il logo in alto apre il menu
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const g = e.target.closest && e.target.closest('#top .gp'); if (g && S && typeof render === 'function') { VIEW = 'salva'; SEL = {}; render(); } });
 
 /* ================= avvio ================= */
 window.addEventListener('load', () => {
