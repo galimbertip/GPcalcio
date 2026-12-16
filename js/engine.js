@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.34.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.35.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -326,8 +326,12 @@ function midPass(mk, proc) {
 function baseTempo(comp) { const k = comp.catKey; return k === 'pa' ? 10 : k === 'pc' ? 12 : k === 'pu' ? 15 : 20; }   // minuti di ogni tempo (Piccoli Amici … Esordienti)
 function simRound(comp, wk, pm) {
   const r = comp.weeks.indexOf(wk); if (r < 0) return;
-  comp.last = { r: r + 1, w: wk, res: [] };   // i risultati dell'ultima giornata (Campionati)
-  for (const [h, a] of comp.rounds[r]) {
+  comp.last = { r: r + 1, w: wk, res: [], rec: !!(comp.ppx && comp.ppx[r]) };   // i risultati dell'ultima giornata (Campionati)
+  const ppOut = [];
+  for (const pair of comp.rounds[r]) {
+    const [h, a] = pair;
+    const wxp = typeof wxPostpone === 'function' ? wxPostpone(comp, h, a, wk) : false;   // V.0.35.0: campo impraticabile
+    if (wxp) { const due = wxRecover(comp, h, a, wk, wxp); if (due) { ppOut.push(pair); comp.last.res.push([h, a, null, null, 'rinv']); wxNote(comp, h, a, wk, wxp, due); continue; } }
     let sh = teamStr(comp, h), sa = teamStr(comp, a);
     const mine = pm && pm.compId === comp.id && (h === pm.clubId || a === pm.clubId);
     if (mine) { if (h === pm.clubId) sh += pm.boost; else sa += pm.boost; }
@@ -351,6 +355,7 @@ function simRound(comp, wk, pm) {
       if (tg) { pm.result.tempi = tg.tg.map(g => home ? g : [g[1], g[0]]); pm.result.gol = home ? tg.gol : [tg.gol[1], tg.gol[0]]; }
     }
   }
+  if (ppOut.length) comp.rounds[r] = comp.rounds[r].filter(p => !ppOut.includes(p));   // la partita rinviata passa al turno di recupero
 }
 
 /* ---------- allenamento: lo decide il mister ---------- */

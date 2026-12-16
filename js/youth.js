@@ -158,7 +158,7 @@ function ytWeek() {
 }
 // presenze e gol dei ragazzi veri (chi gioca: i migliori, con un po' di turnover)
 function ytStats(cp) {
-  (cp.last && cp.last.res || []).forEach(([h, a, gh, ga]) => [[h, gh], [a, ga]].forEach(([t, g]) => {
+  (cp.last && cp.last.res || []).filter(x => x[2] != null).forEach(([h, a, gh, ga]) => [[h, gh], [a, ga]].forEach(([t, g]) => {
     const l = ytTeam(t, cp.yk); if (l.length < 11) return;
     const xi = l.filter(x => R() < 0.9).slice(0, 11), sub = l.filter(x => !xi.includes(x)).slice(0, 3);
     xi.concat(sub).forEach(x => { if (!x.ys || x.ys[0] !== S.season) x.ys = [S.season, 0, 0]; x.ys[1]++; });

@@ -610,3 +610,65 @@ function postQRelease() {
   });
   S.postQ = q.filter(x => x.s === S.season && x.w > S.week);
 }
+
+/* ================= V.0.35.0: meteo, campi impraticabili, rinvii e recuperi =================
+   Ogni settimana il tempo per zona (Nord, Centro, Sud). Con la pioggia forte o la neve i campi in erba dei dilettanti
+   diventano impraticabili: la partita è rinviata e si recupera di mercoledì qualche settimana dopo (un turno
+   infrasettimanale vero, che passa dalla solita strada: formazione, 2D, tabellino). I campi in sintetico non si fermano
+   per la pioggia; con la neve a volte sì. In Serie A e B quasi mai. */
+const WX_T = { sole: ['☀️', 'sereno'], nuv: ['⛅', 'nuvoloso'], piog: ['🌧️', 'pioggia'], forte: ['⛈️', 'pioggia battente'], neve: ['❄️', 'neve'], neb: ['🌫️', 'nebbia'], caldo: ['🔥', 'caldo'] };
+const WX_PP = [0.004, 0.01, 0.04, 0.10, 0.17, 0.22, 0.27, 0.32, 0.35];   // rinvio con pioggia battente su erba, per categoria
+function wxZone(c) { const g = c && c.geo != null ? c.geo : 40; return g <= 33 ? 'n' : g <= 62 ? 'c' : 's'; }
+function wxMonth() { return curDate().getMonth(); }
+function wxWeek() {
+  if (S.wx && S.wx.w === S.season * 60 + S.week) return S.wx;
+  const m = wxMonth(), z = {};
+  for (const k of ['n', 'c', 's']) {
+    const wet = [0.08, 0.1, 0.12, 0.13, 0.1, 0.05, 0.03, 0.04, 0.08, 0.16, 0.2, 0.14][m] * (k === 's' ? 0.8 : 1);
+    const snow = [0.1, 0.08, 0.03, 0, 0, 0, 0, 0, 0, 0, 0.02, 0.07][m] * (k === 'n' ? 1 : k === 'c' ? 0.6 : 0.25);
+    const r = R();
+    z[k] = r < snow ? 'neve' : r < snow + wet ? 'forte' : r < snow + wet * 2.5 ? 'piog' : (m >= 5 && m <= 7 && R() < 0.4) ? 'caldo' : (m >= 10 || m <= 1) && k === 'n' && R() < 0.25 ? 'neb' : R() < 0.45 ? 'nuv' : 'sole';
+  }
+  S.wx = { w: S.season * 60 + S.week, z }; return S.wx;
+}
+// il tempo su un campo (la zona, con un po' di variabilità locale)
+function wxAt(c) { const W = wxWeek(), t = W.z[wxZone(c)]; if ((t === 'forte' || t === 'neve') && ((c.id * 2654435761 + S.week) >>> 0) % 10 >= 7) return 'piog'; return t; }
+function wxLine(c) { if (!c || c.nat) return ''; const t = WX_T[wxAt(c)]; return t ? `${t[0]} Meteo a ${c.city}: ${t[1]} · campo in ${clubField(c) === 'sint' ? 'sintetico' : 'erba'}` : ''; }
+// il tipo di campo: stabile per ogni club (in Serie A e B erba; nei dilettanti tanti sintetici)
+function clubField(c) {
+  if (!c) return 'erba'; if (c.fld) return c.fld;
+  const pct = [0, 0, 0.1, 0.25, 0.45, 0.45, 0.35, 0.3, 0.25][c.tier] || 0, h = ((c.id * 2246822519) >>> 0) % 1000 / 1000;
+  return h < pct ? 'sint' : 'erba';
+}
+function wxPostpone(comp, h, a, wk) {
+  if (comp.kind !== 'senior' || S._mid || wk !== Math.floor(wk)) return false;
+  const c = S.clubs[h]; if (!c || c.nat) return false;
+  const t = wxAt(c); if (t !== 'forte' && t !== 'neve') return false;
+  const last = Math.max(...comp.weeks.filter(x => x > 0)); if (wk > last - 2 || wk >= END_WEEK - 2) return false;   // a fine campionato si gioca comunque
+  let p = WX_PP[c.tier] || 0.3; if (clubField(c) === 'sint') p = t === 'neve' ? p * 0.5 : 0; else if (t === 'neve') p = Math.min(0.9, p * 1.6 + (c.tier <= 1 ? 0.03 : 0));
+  return R() < p ? t : false;
+}
+// il recupero: un mercoledì libero, 2-5 settimane dopo, senza altri turni infrasettimanali del campionato
+function wxRecover(comp, h, a, wk, t) {
+  const last = Math.max(...comp.weeks.filter(x => x > 0));
+  comp.ppx = comp.ppx || {};
+  for (let d = 2; d <= 8; d++) {
+    const due = wk + d; if (due > last) break;
+    const w5 = due - 0.5, i = comp.weeks.indexOf(w5);
+    if (i >= 0 && !comp.ppx[i]) continue;   // c'è già un turno infrasettimanale del calendario
+    if (i >= 0 && comp.rounds[i].some(([x, y]) => x === h || x === a || y === h || y === a)) continue;
+    (comp.ppd = comp.ppd || {})[wk + '|' + h + '|' + a] = due;
+    if (i >= 0) comp.rounds[i].push([h, a]); else { comp.rounds.push([[h, a]]); comp.weeks.push(w5); comp.ppx[comp.rounds.length - 1] = 1; }
+    return due;
+  }
+  return null;
+}
+function wxNote(comp, h, a, wk, t, due) {
+  const me = cupMyClub(); if (me !== h && me !== a) return;
+  const H = S.clubs[h], A = S.clubs[a], dt = weekDate(S.season, due); dt.setDate(dt.getDate() - 4);
+  const who = H.tier >= 4 ? 'Comitato regionale LND' : H.tier === 3 ? 'Dipartimento Interregionale' : 'Lega';
+  addMsg(who, `Rinviata: ${H.name} – ${A.name}`, `${t === 'neve' ? 'La neve ha coperto il campo' : 'Dopo il sopralluogo dell\'arbitro con i due capitani il terreno di gioco è stato giudicato impraticabile: il pallone non rimbalza e in diverse zone c\'è acqua'} (${H.city}). La partita è rinviata.\n\nSi recupera mercoledì ${dt.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' })}, in notturna.`);
+}
+
+// nell'intestazione: il tempo dove giochi (o dove vivi)
+function wxTop() { try { const id = cupMyClub(), c = id != null ? S.clubs[id] : (S.player && S.player.clubId != null ? S.clubs[S.player.clubId] : null); if (!c || c.nat) return ''; const t = WX_T[wxAt(c)]; return t ? ` <span title="${t[1]} a ${c.city}">${t[0]}</span>` : ''; } catch (e) { return ''; } }

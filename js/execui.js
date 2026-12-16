@@ -16,7 +16,7 @@ function renderExec() {
   if (!menu.some(([k]) => k === VIEW)) VIEW = 'home';
   $('#top').innerHTML = `${logoHTML()}
     <div class="club">${crest(c)}<div><b>${esc(p.nome)} ${esc(p.cognome)}</b><br><span class="mute" style="font-size:.8rem">${j ? esc(EROLE[j.role]) + ' · ' + esc(c.name) : 'Dirigente senza incarico'}</span></div></div>
-    <div class="date">${fmtDate(flowDate())}<br><small>${seasonTop()}${mkMine() != null && mkSess(club(mkMine()).tier).open ? ' · mercato aperto' : ''}</small></div>
+    <div class="date">${fmtDate(flowDate())}${typeof wxTop === 'function' ? wxTop() : ''}<br><small>${seasonTop()}${mkMine() != null && mkSess(club(mkMine()).tier).open ? ' · mercato aperto' : ''}</small></div>
     ${contHTML()}`;
   $('#side').innerHTML = menu.map(([k, n]) => `<button data-v="${k}" class="${VIEW === k ? 'on' : ''}">${n}${k === 'posta' && unread ? `<span class="badge">${unread}</span>` : ''}</button>`).join('');
   document.querySelectorAll('#side button').forEach(b => b.onclick = () => { VIEW = b.dataset.v; SEL = {}; render(); });
@@ -475,7 +475,7 @@ XVIEWS.stadio = () => {
    <div class="card"><h3>Lo stadio</h3><div class="kv"><span>Capienza</span><span>${p.cap} posti</span><span>Comfort</span><span>${starStr(p.comf)}</span>
     <span>Spettatori medi</span><span>${avg || '—'}${avg ? ' (' + Math.round(avg / p.cap * 100) + '% di riempimento)' : ''}</span><span>Abbonati</span><span>${p.abb || '—'}</span>
     <span>Lavori</span><span>${p.works ? `${WORKS[p.works.k].n}: finiscono tra ${p.works.end - mkNow()} settimane` : 'nessuno'}</span></div>
-    <h3 style="margin-top:14px">Investimenti</h3>${Object.entries(WORKS).map(([k, W]) => `<div class="row" style="justify-content:space-between;margin:6px 0"><span>${W.n}<br><span class="mute" style="font-size:.8rem">${eur(Math.round(p.R * W.f / 1000) * 1000)} · ${W.d} settimane</span></span><button data-work="${k}" ${p.works ? 'disabled' : ''}>Avvia</button></div>`).join('')}</div>
+    <h3 style="margin-top:14px">Investimenti</h3>${Object.entries(WORKS).map(([k, W]) => `<div class="row" style="justify-content:space-between;margin:6px 0"><span>${W.n}<br><span class="mute" style="font-size:.8rem">${eur(presWorkCost(k))}${W.fix && club(presCid()).tier >= 3 ? ' (il resto lo mettono il comune e il bando regionale)' : ''} · ${W.d} settimane</span></span><button data-work="${k}" ${p.works ? 'disabled' : ''}>Avvia</button></div>`).join('')}</div>
    <div class="card"><h3>I tifosi</h3><div class="kv"><span>Umore</span><span>${fansBar(p.fans)}</span><span>Cosa si aspettano</span><span>${OBJ_L[p.obj]}</span><span>Ultime presenze</span><span>${p.att.slice(-6).join(' · ') || '—'}</span></div>
     <p class="mute" style="font-size:.8rem">L'umore sale con le vittorie e con i risultati sopra le attese, scende con le sconfitte e con le promesse non mantenute. Conta per gli spettatori, il merchandising, gli sponsor e per le contestazioni.</p></div></div>`;
 };

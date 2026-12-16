@@ -327,7 +327,7 @@ function render() {
   const d = flowDate();
   $('#top').innerHTML = `${logoHTML()}
     <div class="club">${crest(c)}<div><b>${esc(p.nome)} ${esc(p.cognome)}</b><br><span class="mute" style="font-size:.8rem">${c ? esc(c.name) + ' · ' + esc(myLabel()) : esc(myLabel())}</span></div></div>
-    <div class="date">${fmtDate(d)}<br><small>${seasonTop()}</small></div>
+    <div class="date">${fmtDate(d)}${typeof wxTop === 'function' ? wxTop() : ''}<br><small>${seasonTop()}</small></div>
     ${contHTML(p.status === 'retired')}`;
   $('#side').innerHTML = MENU.map(([k, n]) => `<button data-v="${k}" class="${VIEW === k ? 'on' : ''}">${n}${k === 'posta' && unread ? `<span class="badge">${unread}</span>` : ''}</button>`).join('');
   document.querySelectorAll('#side button').forEach(b => b.onclick = () => { VIEW = b.dataset.v; SEL = {}; render(); });
@@ -835,7 +835,7 @@ VIEWS.mondo = () => {
     ${!fx && t.gironi > 1 ? `<select id="wGir" style="width:auto">${comps.map((c, i) => `<option value="${i}" ${i === g ? 'selected' : ''}>Girone ${GIRONI[i]}</option>`).join('')}</select>` : ''}
     <span class="mute">${fx ? FXL[fx.lg].paese + ' · ' + fx.teams.length + ' squadre' : 'Italia · ' + itc().length + ' società'}${fxl.length ? ' · ' + fxl.length + ' paesi esteri' : ''}</span></div></div>
     <div style="margin-top:14px">${tableCard(cur, my ? my.id : null)}</div>
-    ${lr && lr.res.length ? `<div class="card" style="margin-top:14px"><h3>Risultati della ${lr.r}ª giornata</h3><table class="nosort">${lr.res.map(([h, a, gh, ga]) => `<tr${my && (h === my.id || a === my.id) ? ' class="me"' : ''}><td style="text-align:right">${esc(club(h).name)}</td><td class="n"><b>${gh} - ${ga}</b></td><td>${esc(club(a).name)}</td></tr>`).join('')}</table></div>` : ''}
+    ${lr && lr.res.length ? `<div class="card" style="margin-top:14px"><h3>${lr.rec ? 'Recuperi' : 'Risultati della ' + lr.r + 'ª giornata'}</h3><table class="nosort">${lr.res.map(([h, a, gh, ga]) => `<tr${my && (h === my.id || a === my.id) ? ' class="me"' : ''}><td style="text-align:right">${esc(club(h).name)}</td><td class="n">${gh == null ? '<span class="mute">rinviata</span>' : `<b>${gh} - ${ga}</b>`}</td><td>${esc(club(a).name)}</td></tr>`).join('')}</table></div>` : ''}
     ${typeof rankHTML === 'function' ? rankHTML(cur) : ''}
     <div class="card" style="margin-top:14px"><h3>Coppe della stagione</h3>${cupsOverview()}</div>${typeof awardsHTML === 'function' ? awardsHTML() : ''}`;
 };
@@ -1426,6 +1426,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
+  ['V.0.35.0', ['Il meteo di ogni settimana, nell\'intestazione e nel messaggio della partita', 'Campi impraticabili: nei dilettanti con la pioggia battente e la neve le partite si rinviano', 'I recuperi di mercoledì, con la partita vera e il comunicato del comitato', 'Presidente: il campo in sintetico come investimento']],
   ['V.0.34.0', ['Eventi e imprevisti adatti all\'età (bambini, ragazzi, adulti); a casa con i genitori fino ai 21-27 anni', 'Nei dilettanti si gioca vicino a casa: niente acquisti da mezza Italia in Terza Categoria', 'Dopo la firma le offerte si fermano; arrivano anche le richieste di prestito', 'Procuratore: vicino a casa, solo estero, paesi scelti e fino a 3 squadre preferite', 'Vita di coppia: azioni secondo la fase, nozze e figli con tutte le tappe, il lavoro lontano di chi ti sta accanto', 'Partite: niente più domanda «come la vivi» da titolare, niente doppi ingressi, riepilogo di stagione dopo l\'ultima partita']],
   ['V.0.33.0', ['Efficacia tattica (4 pilastri), settimana tipo, riunione mensile dello staff', 'Il sistema del mister per il calciatore; stima per DS e presidente']],
   ['V.0.32.0', ['Menu di gioco: Salva, Nuova carriera, Carica carriera, Esci', 'Più carriere salvate e la stessa carriera su più dispositivi (cloud)']]

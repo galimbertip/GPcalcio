@@ -134,9 +134,11 @@ function calRows() {
   const { cid, comp } = cc, ss = cc.next ? S.season + 1 : S.season, out = [], arch = cc.next ? [] : (S.arch || []).filter(a => a.s === S.season && (a.h === cid || a.a === cid));
   comp.weeks.forEach(w => {
     const m = matchOfWeek(comp, cid, w); if (!m) return;
-    const a = arch.find(x => x.w === w && !x.cup);
-    out.push({ s: ss, w: Math.ceil(w), day: w % 1 ? 2 : 6, comp: comp.name + (w % 1 ? ' (turno infrasettimanale)' : ''), h: m.home ? cid : m.opp, a: m.home ? m.opp : cid, played: !cc.next && (w < S.week || (w === S.week && (!flowCur() || flowCur().done))), arc: a, gh: a ? a.gh : null, ga: a ? a.ga : null });
+    const a = arch.find(x => x.w === w && !x.cup), hh = m.home ? cid : m.opp, aa = m.home ? m.opp : cid, pp = comp.ppd && comp.ppd[w + '|' + hh + '|' + aa], ri = comp.weeks.indexOf(w), rec = comp.ppx && comp.ppx[ri];   // V.0.35.0: rinvii e recuperi
+    out.push({ s: ss, w: Math.ceil(w), day: w % 1 ? 2 : 6, comp: comp.name + (rec ? ' (recupero, mercoledì)' : w % 1 ? ' (turno infrasettimanale)' : ''), h: m.home ? cid : m.opp, a: m.home ? m.opp : cid, played: !cc.next && (w < S.week || (w === S.week && (!flowCur() || flowCur().done))), arc: a, gh: a ? a.gh : null, ga: a ? a.ga : null });
   });
+  Object.entries(comp.ppd || {}).forEach(([k, due]) => { const [w, h, a] = k.split('|').map(Number); if (h !== cid && a !== cid) return; const d = weekDate(ss, due); d.setDate(d.getDate() - 4);   // V.0.35.0: le partite rinviate
+    out.push({ s: ss, w, day: 6, comp: comp.name + ' · rinviata (campo impraticabile), si recupera mercoledì ' + d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' }), h, a, played: false }); });
   arch.filter(a => a.cup).forEach(a => out.push({ w: a.w, day: 2, comp: a.comp, h: a.h, a: a.a, played: a.w < S.week || !flowCur() || flowCur().done, arc: a, gh: a.gh, ga: a.ga }));
   // amichevoli organizzate e non ancora giocate
   if (typeof amList === 'function') amList().filter(a => a.cid === cid && !a.done && a.s === S.season).forEach(a => out.push({ w: a.w, day: 3, comp: 'Amichevole', h: a.home ? cid : a.opp, a: a.home ? a.opp : cid, played: false }));
@@ -211,7 +213,8 @@ function mtPreText(LM) {
     const cap = typeof lmCaps === 'function' ? lmCaps(LM, s) : {}, tag = q => String(q.id) === String(cap.c) ? ' (C)' : String(q.id) === String(cap.v) ? ' (VC)' : '';
     return `${nm[s]} — ${lmHowPlays(LM, s)}\n${l.map(q => `${q.num}. ${q.me ? (S.player ? S.player.cognome : 'tu') + ' (tu)' : q.n}${tag(q)} · ${LM_RN[q.r] || q.r}`).join('\n')}` + (bn.length ? `\nPanchina: ${bn.map(x => x.n + (x.num ? ' (' + x.num + ')' : '')).join(', ')}` : ''); };
   const r = LM.rec, xiMe = [0, 1].some(s => (LM.T[s] || []).some(q => q.me)), me = LM.mode === 'player' && r ? (xiMe ? 'Sei tra i titolari.' : r.played ? (r.starter ? 'Sei tra i titolari.' : 'Parti dalla panchina.') : r.why === 'in panchina' ? 'Parti dalla panchina.' : `Non giochi: ${r.why || 'non convocato'}.`) : '';
-  return `${LM.comp}${LM.mid ? ' · mercoledì, turno infrasettimanale' : ''}\n${nm[0]} – ${nm[1]}\n\n${side(0)}\n\n${side(1)}\n\n${mtStrip(typeof refLine === 'function' ? refLine(LM) : '')}` + (me ? `\n\n${me}` : '');
+  const wl = typeof wxLine === 'function' ? wxLine(lmClub(LM.h, LM)) : '';
+  return `${LM.comp}${LM.mid ? ' · mercoledì, turno infrasettimanale' : ''}\n${nm[0]} – ${nm[1]}${wl ? '\n' + wl : ''}\n\n${side(0)}\n\n${side(1)}\n\n${mtStrip(typeof refLine === 'function' ? refLine(LM) : '')}` + (me ? `\n\n${me}` : '');
 }
 function mtPostText(LM) {
   const nm = mtTeams(LM), F = lmFinal(LM), st = lmStats(LM, LM.M.len), ml = k => lmMinLab(LM.M, k), T = LM.M.tl ? lmTempi(LM.M, null) : null;

@@ -9,7 +9,7 @@ function renderCoach() {
   const p = S.player, co = S.coach, j = co.job, c = j ? club(j.clubId) : null, unread = S.msgs.filter(m => !m.read).length;
   $('#top').innerHTML = `${logoHTML()}
     <div class="club">${crest(c)}<div><b>Mister ${esc(p.cognome)}</b><br><span class="mute" style="font-size:.8rem">${j ? esc(RUOLI_T[j.role]) + ' · ' + esc(teamLabel(j.clubId, j.team)) + ' · ' + esc(c.name) : co.ct && typeof ntName === 'function' ? 'Commissario tecnico · ' + esc(ntName(co.ct.c)) : 'Senza squadra'}</span></div></div>
-    <div class="date">${fmtDate(flowDate())}<br><small>${seasonTop()}</small></div>
+    <div class="date">${fmtDate(flowDate())}${typeof wxTop === 'function' ? wxTop() : ''}<br><small>${seasonTop()}</small></div>
     ${contHTML()}`;
   $('#side').innerHTML = CMENU.map(([k, n]) => `<button data-v="${k}" class="${VIEW === k ? 'on' : ''}">${n}${k === 'posta' && unread ? `<span class="badge">${unread}</span>` : ''}</button>`).join('');
   document.querySelectorAll('#side button').forEach(b => b.onclick = () => { VIEW = b.dataset.v; SEL = {}; render(); });

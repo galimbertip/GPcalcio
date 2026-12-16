@@ -135,6 +135,7 @@ function presWeek() {
   presBook('tv', R * mix.tv * tvF / 52);
   presBook('sp', (p.spons ? p.spons.amt : 0) / 52);
   presBook('co', R * mix.co * (0.6 + p.fans / 125) / 52);
+  if (c.fld === 'sint' && c.tier >= 2) presBook('co', (c.tier >= 3 ? 450 : 800));   /* V.0.35.0: affitto del sintetico */
   presBook('ct', R * mix.ct * (0.7 + e.attrs.ret / 35) / 52);
   presBook('in', -presWages() / 52);
   presBook('st', -presStaff() / 52);
@@ -148,8 +149,8 @@ function presWeek() {
   // la forza: rosa e allenatore
   const z = presCoach(); if (z && dbOn()) c.str = Math.round((clubStrDB(c.id) + (coachQ(z) - 10) / 4 + (typeof stFx === 'function' ? stFx().str : 0)) * 10) / 10;
   // lavori allo stadio
-  if (p.works && mkNow() >= p.works.end) { const k = p.works.k; if (k === 'amp') p.cap = Math.round(p.cap * 1.25 / 50) * 50; if (k === 'ris') p.comf = Math.min(5, p.comf + 1); if (k === 'cen') c.youth = clamp(c.youth + 3, 5, 95);
-    addMsg('Segreteria — ' + c.name, 'Lavori finiti', { amp: `Lo stadio ora ha ${p.cap} posti.`, ris: 'Stadio rinnovato: più comodo, più gente e più incassi.', cen: 'Il nuovo centro sportivo è pronto: il settore giovanile ne guadagnerà.' }[k]); p.works = null; }
+  if (p.works && mkNow() >= p.works.end) { const k = p.works.k; if (k === 'amp') p.cap = Math.round(p.cap * 1.25 / 50) * 50; if (k === 'ris') p.comf = Math.min(5, p.comf + 1); if (k === 'sint') c.fld = 'sint'; if (k === 'cen') c.youth = clamp(c.youth + 3, 5, 95);
+    addMsg('Segreteria — ' + c.name, 'Lavori finiti', { amp: `Lo stadio ora ha ${p.cap} posti.`, ris: 'Stadio rinnovato: più comodo, più gente e più incassi.', cen: 'Il nuovo centro sportivo è pronto: il settore giovanile ne guadagnerà.', sint: 'Il nuovo campo in sintetico è pronto: niente più rinvii per la pioggia, e la sera lo affittiamo alle squadre amatoriali e alla scuola calcio.' }[k]); p.works = null; }
   presEvents(w);
 }
 function posNow() { return sortedTable(compOfClub(presCid())).findIndex(r => r.id === presCid()) + 1; }
@@ -264,11 +265,14 @@ function presChoice(mid, k) {
 function presSet(k, v) { const p = P_(); if (!p) return; if (k === 'price_l' || k === 'yinv') p[k] = v; if (k === 'tetto') p.tetto = clamp(+v, 0.4, 1); if (k === 'obj') { p.obj = +v; S.exec.board.label = OBJ_L[p.obj]; } if (k === 'mb') p.mb = Math.max(0, +v); }
 function presRecap(v) { const p = P_(); v = Math.round(v); if (v <= 0) return ''; if (S.player.money < v) return 'Non hai abbastanza denaro'; S.player.money -= v; p.cash += v; return `Versati ${eur(v)} nelle casse della società`; }
 function presRepay(v) { const p = P_(); v = Math.min(Math.round(v), p.loan); if (v <= 0) return ''; if (p.cash < v) return 'In cassa non ci sono abbastanza soldi'; p.cash -= v; p.loan -= v; return `Restituiti ${eur(v)} alla banca`; }
-const WORKS = { amp: { n: 'Ampliamento dello stadio (+25% posti)', f: 0.25, d: 30 }, ris: { n: 'Ristrutturazione (più comodo: più spettatori)', f: 0.12, d: 16 }, cen: { n: 'Centro sportivo per il vivaio', f: 0.18, d: 24 } };
+const WORKS = { sint: { n: 'Campo in sintetico (niente rinvii per la pioggia, affitto del campo)', f: 0, fix: 1, d: 8 }, amp: { n: 'Ampliamento dello stadio (+25% posti)', f: 0.25, d: 30 }, ris: { n: 'Ristrutturazione (più comodo: più spettatori)', f: 0.12, d: 16 }, cen: { n: 'Centro sportivo per il vivaio', f: 0.18, d: 24 } };
+// V.0.35.0: il sintetico costa uguale a tutti (circa 450.000 €); nei dilettanti il comune ne copre di solito metà
+function presWorkCost(k) { const p = P_(), W = WORKS[k]; if (!W.fix) return Math.round(p.R * W.f / 1000) * 1000; const c = club(presCid()); return c.tier >= 4 ? 120000 : c.tier === 3 ? 225000 : 450000; }
 function presWork(k) {
   const p = P_(), W = WORKS[k]; if (!W || p.works) return 'Ci sono già lavori in corso';
   if (k === 'ris' && p.comf >= 5) return 'Lo stadio è già al massimo';
-  const cost = Math.round(p.R * W.f / 1000) * 1000; if (p.cash - cost < -0.15 * p.R) return 'Non ci sono i soldi (' + eur(cost) + ')';
+  if (k === 'sint') { const c = club(presCid()); if (c.tier <= 1) return 'In Serie A e B si gioca su erba naturale'; if (clubField(c) === 'sint') return 'Il campo è già in sintetico'; }
+  const cost = presWorkCost(k); if (p.cash - cost < -0.15 * p.R) return 'Non ci sono i soldi (' + eur(cost) + ')';
   presBook('la', -cost); p.works = { k, end: mkNow() + W.d }; return `Lavori avviati: ${W.d} settimane`;
 }
 function presCoachCands() {
