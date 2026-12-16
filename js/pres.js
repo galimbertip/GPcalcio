@@ -99,6 +99,7 @@ function presCanBuy(x, t) {
   const p = P_(); if (!p) return true;
   const c = club(presCid()), wnew = salaryFor(c.tier, x.ovr), wb = presWages();
   const l = presDSLinea();
+  if (p.block) return false;   // V.0.38.0: mercato bloccato per i debiti
   if (wb + wnew > p.tetto * p.R * (l === 'ris' ? 0.9 : 1)) return false;
   if (!presDSAge(x)) return false;
   if (t === 'acquisto') { const fee = mkValue(x); if (fee > p.mb * (l === 'ris' ? 0.5 : 1)) return false; }
@@ -149,6 +150,18 @@ function presWeek() {
   // la forza: rosa e allenatore
   const z = presCoach(); if (z && dbOn()) c.str = Math.round((clubStrDB(c.id) + (coachQ(z) - 10) / 4 + (typeof stFx === 'function' ? stFx().str : 0)) * 10) / 10;
   // lavori allo stadio
+  if (p.works && p.works.perm && mkNow() >= p.works.end) {   // V.0.38.0: prima i permessi del comune
+    const k = p.works.k, W = WORKS[k], r = rnd(0, 1);
+    if (r < 0.78) { p.works = { k, end: mkNow() + W.d }; addMsg('Comune di ' + c.city, 'Permessi approvati', `Il comune ha dato i permessi per: ${W.n.toLowerCase()}. I lavori partono adesso: ${W.d} settimane.`); }
+    else if (r < 0.95) { p.works.end = mkNow() + 3; addMsg('Comune di ' + c.city, 'Il comune chiede modifiche al progetto', `L'ufficio tecnico chiede delle varianti (${pick(['parcheggi', 'impatto acustico', 'vie di fuga', 'barriere architettoniche'])}): altre 3 settimane di attesa.`); }
+    else { const back = Math.round((p.works.cost || 0) * 0.8); presBook('la', back); p.works = null; addMsg('Comune di ' + c.city, 'Permessi negati', `Il comune ha bocciato il progetto (${pick(['vincolo paesaggistico', 'ricorso dei residenti', 'area a rischio idrogeologico'])}). Ti tornano ${eur(back)} della spesa.`); }
+  }
+  if (p.works && !p.works.perm && mkNow() >= p.works.end) { const k = p.works.k; (p.done = p.done || {})[k] = 1;
+    if (k === 'trib') { p.comf = Math.min(5, p.comf + 1); p.cap = Math.round(p.cap * 1.1 / 50) * 50; } if (k === 'luci' || k === 'spog') p.fans = clamp(p.fans + 3, 0, 100); if (k === 'spog') c.youth = clamp(c.youth + 1, 5, 95);
+    if (k === 'luci' || k === 'spog' || k === 'bar' || k === 'trib') { addMsg('Segreteria — ' + c.name, 'Lavori finiti', { luci: 'Le luci sono accese: si gioca e ci si allena anche la sera, e il campo si affitta per gli eventi.', spog: 'Spogliatoi nuovi: la squadra e i ragazzi del vivaio ringraziano.', bar: 'Il bar del campo è aperto: un incasso in più ogni settimana.', trib: 'La tribuna coperta è pronta: più comfort e più posti.' }[k]); p.works = null; }
+  }
+  if (p.done) { if (p.done.bar) presBook('co', R * (c.tier >= 3 ? 0.012 : 0.004) * (0.6 + p.fans / 125) / 52 * 10); if (p.done.luci) presBook('co', R * 0.003); }
+  if (typeof presClubWeek === 'function') presClubWeek(p, c, R);
   if (p.works && mkNow() >= p.works.end) { const k = p.works.k; if (k === 'amp') p.cap = Math.round(p.cap * 1.25 / 50) * 50; if (k === 'ris') p.comf = Math.min(5, p.comf + 1); if (k === 'sint') c.fld = 'sint'; if (k === 'cen') c.youth = clamp(c.youth + 3, 5, 95);
     addMsg('Segreteria — ' + c.name, 'Lavori finiti', { amp: `Lo stadio ora ha ${p.cap} posti.`, ris: 'Stadio rinnovato: più comodo, più gente e più incassi.', cen: 'Il nuovo centro sportivo è pronto: il settore giovanile ne guadagnerà.', sint: 'Il nuovo campo in sintetico è pronto: niente più rinvii per la pioggia, e la sera lo affittiamo alle squadre amatoriali e alla scuola calcio.' }[k]); p.works = null; }
   presEvents(w);
@@ -177,7 +190,7 @@ function presEvents(w) {
   // iscrizione al prossimo campionato
   if (w === 43) {
     const fee = PR.iscr[c.tier];
-    if (p.cash - fee < -0.15 * RV) opts('Iscrizione a rischio', `Per iscriverci al prossimo campionato servono ${eur(fee)} e i conti in ordine: in cassa abbiamo ${fmtK(p.cash)} (la banca ci concede uno scoperto fino a ${eur(Math.round(0.15 * RV))}). Entro due settimane va trovata una soluzione, altrimenti la società non viene iscritta.`,
+    if (p.cash - fee < (p.debtW ? 0 : -0.15 * RV)) opts('Iscrizione a rischio', `Per iscriverci al prossimo campionato servono ${eur(fee)} e i conti in ordine: in cassa abbiamo ${fmtK(p.cash)} (la banca ci concede uno scoperto fino a ${eur(Math.round(0.15 * RV))}). Entro due settimane va trovata una soluzione, altrimenti la società non viene iscritta.`,
       [['Ricapitalizzo con i miei soldi', 'recap'], ['Chiedo un prestito alla banca', 'loan'], ['Non iscrivo la società', 'fail']]);
     else { presBook('is', -fee); addMsg('Segreteria — ' + c.name, 'Iscrizione fatta', `Società iscritta al prossimo campionato${fee ? ' (' + eur(fee) + ')' : ''}.`); }
   }
@@ -227,6 +240,7 @@ function presChoice(mid, k) {
   const m = S.msgs.find(x => x.id === mid); if (!m || m.state !== 'open') return '';
   const p = P_(), e = S.exec, c = club(presCid()), RV = p.R; m.state = 'accepted'; m.pick = k;
   const say = t => { addMsg('Segreteria — ' + c.name, m.title + ': deciso', t); return t; };
+  if (/^(ls|vo)\d/.test(k) && typeof presChoiceX === 'function') return presChoiceX(m, k, say);
   switch (k) {
     case 'recap': { const need = Math.max(0, -(p.cash - PR.iscr[c.tier]) + RV * 0.05); if (S.player.money < need) { m.state = 'open'; return `Ti servono ${eur(Math.round(need))} e ne hai ${eur(Math.round(S.player.money))}`; }
       S.player.money -= need; p.cash += need; presBook('is', -PR.iscr[c.tier]); return say(`Hai versato ${eur(Math.round(need))}: società iscritta.`); }
@@ -265,15 +279,21 @@ function presChoice(mid, k) {
 function presSet(k, v) { const p = P_(); if (!p) return; if (k === 'price_l' || k === 'yinv') p[k] = v; if (k === 'tetto') p.tetto = clamp(+v, 0.4, 1); if (k === 'obj') { p.obj = +v; S.exec.board.label = OBJ_L[p.obj]; } if (k === 'mb') p.mb = Math.max(0, +v); }
 function presRecap(v) { const p = P_(); v = Math.round(v); if (v <= 0) return ''; if (S.player.money < v) return 'Non hai abbastanza denaro'; S.player.money -= v; p.cash += v; return `Versati ${eur(v)} nelle casse della società`; }
 function presRepay(v) { const p = P_(); v = Math.min(Math.round(v), p.loan); if (v <= 0) return ''; if (p.cash < v) return 'In cassa non ci sono abbastanza soldi'; p.cash -= v; p.loan -= v; return `Restituiti ${eur(v)} alla banca`; }
-const WORKS = { sint: { n: 'Campo in sintetico (niente rinvii per la pioggia, affitto del campo)', f: 0, fix: 1, d: 8 }, amp: { n: 'Ampliamento dello stadio (+25% posti)', f: 0.25, d: 30 }, ris: { n: 'Ristrutturazione (più comodo: più spettatori)', f: 0.12, d: 16 }, cen: { n: 'Centro sportivo per il vivaio', f: 0.18, d: 24 } };
+const WORKS = { sint: { n: 'Campo in sintetico (niente rinvii per la pioggia, affitto del campo)', f: 0, fix: 1, d: 8, one: 1 },
+  luci: { n: 'Impianto di illuminazione (partite e allenamenti la sera, eventi)', c: [0, 0, 260000, 90000, 60000, 45000, 35000, 30000, 25000], d: 6, one: 1 },
+  spog: { n: 'Spogliatoi nuovi (squadra e settore giovanile)', c: [0, 0, 300000, 120000, 70000, 50000, 40000, 30000, 25000], d: 10, one: 1 },
+  bar: { n: 'Bar e punto ristoro (incassi ogni settimana)', c: [0, 0, 150000, 50000, 30000, 22000, 18000, 15000, 12000], d: 6, one: 1 },
+  trib: { n: 'Tribuna coperta (più comfort e posti)', c: [0, 0, 900000, 350000, 220000, 160000, 120000, 90000, 70000], d: 20, one: 1 }, amp: { n: 'Ampliamento dello stadio (+25% posti)', f: 0.25, d: 30 }, ris: { n: 'Ristrutturazione (più comodo: più spettatori)', f: 0.12, d: 16 }, cen: { n: 'Centro sportivo per il vivaio', f: 0.18, d: 24 } };
 // V.0.35.0: il sintetico costa uguale a tutti (circa 450.000 €); nei dilettanti il comune ne copre di solito metà
-function presWorkCost(k) { const p = P_(), W = WORKS[k]; if (!W.fix) return Math.round(p.R * W.f / 1000) * 1000; const c = club(presCid()); return c.tier >= 4 ? 120000 : c.tier === 3 ? 225000 : 450000; }
+function presWorkCost(k) { const p = P_(), W = WORKS[k]; if (W.c) { const t = club(presCid()).tier; return W.c[t] || Math.round(p.R * 0.2 / 1000) * 1000; } if (!W.fix) return Math.round(p.R * W.f / 1000) * 1000; const c = club(presCid()); return c.tier >= 4 ? 120000 : c.tier === 3 ? 225000 : 450000; }
 function presWork(k) {
   const p = P_(), W = WORKS[k]; if (!W || p.works) return 'Ci sono già lavori in corso';
   if (k === 'ris' && p.comf >= 5) return 'Lo stadio è già al massimo';
+  if (W.one && (p.done || {})[k]) return 'Questo lavoro è già fatto';
+  if (W.c && club(presCid()).tier <= 1) return 'In Serie A e B queste strutture ci sono già';
   if (k === 'sint') { const c = club(presCid()); if (c.tier <= 1) return 'In Serie A e B si gioca su erba naturale'; if (clubField(c) === 'sint') return 'Il campo è già in sintetico'; }
   const cost = presWorkCost(k); if (p.cash - cost < -0.15 * p.R) return 'Non ci sono i soldi (' + eur(cost) + ')';
-  presBook('la', -cost); p.works = { k, end: mkNow() + W.d }; return `Lavori avviati: ${W.d} settimane`;
+  presBook('la', -cost); p.works = { k, end: mkNow() + rint(2, 5), perm: 1, cost }; return `Progetto presentato in comune: si aspettano i permessi (2-5 settimane), poi ${W.d} settimane di lavori`;
 }
 function presCoachCands() {
   const t = prT(), lv = coachLevel(t);
@@ -381,3 +401,68 @@ function newPresGame(cfg) {
   S.msgs = S.msgs.filter(m => m.type !== 'execjob');
   addMsg('GPverse', 'Compra una società', `Hai un patrimonio di ${eur(S.player.money)}. In Lavoro trovi le società in vendita: il prezzo è quello delle quote, a cui si aggiungono gli eventuali debiti da coprire. Poi decidi tutto tu: allenatore, direttore sportivo, budget, prezzi, stadio.`);
 }
+
+/* ================= V.0.38.0: il club e il paese — debiti con conseguenze, sponsor di paese, volontari, cena sociale ================= */
+const LOC_SP = ['Bar Sport', 'Pizzeria Da Gino', 'Carrozzeria Rossi', 'Macelleria Bianchi', 'Banca di Credito Cooperativo', 'Impresa Edile Colombo', 'Ferramenta Moretti', 'Panificio Ferrari', 'Agriturismo Il Poggio', 'Autoscuola Centrale', 'Studio Dentistico Sala', 'Farmacia Comunale'];
+const LOC_REQ = { figlio: 'che suo figlio entri in prima squadra', cart: 'un cartellone a bordo campo e il logo sui social', cena: 'che la cena sociale si faccia da lui', foto: 'una foto con la squadra per il negozio' };
+function volNeed(c) { return c.tier >= 3 ? [0, 0, 0, 10, 12, 12, 10, 8, 8][c.tier] : 0; }
+function presClubWeek(p, c, RV) {
+  const now = mkNow(), lim = -0.15 * RV;
+  // i debiti hanno conseguenze
+  if (p.cash < lim) {
+    p.debtW = (p.debtW || 0) + 1;
+    if (p.debtW === 1) { p.fans = clamp(p.fans - 3, 0, 100); addMsg('Segreteria — ' + c.name, 'Stipendi in ritardo', `In cassa ci sono ${eur(Math.round(-p.cash))} di debiti, oltre lo scoperto concesso dalla banca. Questo mese gli stipendi sono in ritardo: i giocatori sono preoccupati e in paese se ne parla. Ricapitalizza (Bilancio) o vendi qualcuno.`); }
+    if (p.debtW === 4 && !p.block) { p.block = true; addMsg(c.tier <= 2 ? 'Co.Vi.So.C.' : 'Comitato regionale LND', 'Mercato bloccato', `Per i debiti non pagati la società non può tesserare nessuno finché la situazione non si sistema. Il DS è fermo.`); }
+    if (p.debtW % 8 === 0 && p.debtW > 0 && S.week <= END_WEEK && (p.pen || 0) < 3) { const cm = compOfClub(c.id), d = c.tier <= 2 ? 3 : 2; if (cm && cm.table[c.id]) { cm.table[c.id].pt -= d; p.pen = (p.pen || 0) + 1; p.fans = clamp(p.fans - 6, 0, 100); addMsg('Giudice sportivo', `Penalizzazione: -${d} punti`, `Per i mancati pagamenti (stipendi, contributi, fornitori) ${c.name} è penalizzata di ${d} punti in classifica. Se i debiti restano, ne arriveranno altre.`); } }
+  } else if (p.debtW) { const was = p.block; p.debtW = 0; p.block = false; if (was) addMsg('Segreteria — ' + c.name, 'Mercato sbloccato', 'I conti sono tornati dentro i limiti: il mercato è di nuovo aperto e gli stipendi sono in regola.'); }
+  if (S.week === 1) p.pen = 0;
+  if (c.tier < 3) return;
+  // i volontari (dilettanti)
+  const need = volNeed(c); if (p.vol == null) { p.vol = need; p.volM = 70; }
+  p.volM = clamp(p.volM - 0.35 + (p.fans - 50) / 200, 0, 100);
+  if (p.volM < 40 && p.vol > 2 && R() < 0.06 && !S.msgs.some(m => m.state === 'open' && /^vo/.test((m.opts || [[0, '']])[0][1] || ''))) {
+    p.vol--; addMsg('Segreteria — ' + c.name, 'Un volontario lascia', `${pick(['Il magazziniere', 'Il custode del campo', 'Chi segnava il campo', 'La signora del bar', 'Il dirigente accompagnatore'])} ha detto basta: «Dopo ${rint(6, 25)} anni, sono stanco. Nessuno dice mai grazie.»`, { type: 'pres', state: 'open', exp: S.week + 2, opts: [['Una cena per tutti i volontari (' + eur(400) + ')', 'vo0'], ['Un rimborso spese mensile (' + eur(150) + ' al mese)', 'vo1'], ['Ci arrangiamo', 'vo2']] });
+  }
+  if (p.vol < need) { presBook('co', -RV * 0.002 * (need - p.vol)); if (R() < 0.03 * (need - p.vol)) { const f = rint(2, 5) * 100; presBook('ge', -f); addMsg('Giudice sportivo', 'Multa alla società', `Ammenda di ${eur(f)}: ${pick(['campo segnato male', 'mancava il dirigente addetto all\'arbitro', 'spogliatoio dell\'arbitro senza acqua calda', 'ritardo nella consegna della distinta'])}. Mancano volontari.`); } }
+  if (p.volPay) presBook('st', -150 / 4.3);
+  // gli sponsor di paese
+  (p.locSp || []).forEach(z => presBook('sp', z.amt / 52));
+  if (S.week === 1) p.locSp = (p.locSp || []).filter(z => --z.y > 0);
+  if (inSeason() && (p.locSp || []).length < 6 && now - (p.locW || -99) >= 8 && R() < 0.2 && !S.msgs.some(m => m.state === 'open' && /^ls/.test((m.opts || [[0, '']])[0][1] || ''))) {
+    p.locW = now; const n = pick(LOC_SP.filter(x => !(p.locSp || []).some(z => z.n === x))), req = pick(Object.keys(LOC_REQ)), amt = Math.round([0, 0, 0, 8000, 5000, 3500, 2500, 1800, 1200][c.tier] * rnd(0.7, 1.5) / 100) * 100;
+    addMsg(n, 'Uno sponsor di paese', `${n}: «Presidente, vorrei dare una mano alla squadra: ${eur(amt)} a stagione per due stagioni. Ti chiedo solo ${LOC_REQ[req]}.»`, { type: 'pres', state: 'open', exp: S.week + 3, data: { n, req, amt }, opts: [['Accetto, anche la richiesta', 'ls0'], ['Accetto i soldi, ma senza favori', 'ls1'], ['No, grazie', 'ls2']] });
+  }
+}
+function presChoiceX(m, k, say) {
+  const p = P_(), c = club(presCid()), d = m.data || {};
+  if (k === 'ls0') { (p.locSp = p.locSp || []).push({ n: d.n, amt: d.amt, y: 2 }); let t = `${d.n} è dei nostri: ${eur(d.amt)} a stagione.`;
+    if (d.req === 'figlio') { c.str = Math.round((c.str - 0.3) * 10) / 10; p.fans = clamp(p.fans - 2, 0, 100); t += ' Il figlio dello sponsor si allena con la prima squadra: il mister storce il naso e nello spogliatoio qualcuno mormora.'; }
+    if (d.req === 'cena') { p.cenaLoc = d.n; t += ' La cena sociale sarà da lui (e costerà meno).'; }
+    if (d.req === 'cart' || d.req === 'foto') t += ' Il cartellone è montato, la foto è appesa in negozio.';
+    return say(t); }
+  if (k === 'ls1') { if (R() < 0.5 || d.req === 'cart' || d.req === 'foto') { (p.locSp = p.locSp || []).push({ n: d.n, amt: Math.round(d.amt * 0.7 / 100) * 100, y: 1 }); return say(`${d.n} accetta lo stesso, ma per meno: ${eur(Math.round(d.amt * 0.7 / 100) * 100)} per una stagione.`); } return say(`${d.n} si è offeso: «Allora niente.»`); }
+  if (k === 'ls2') return say('Ringrazi e declini.');
+  if (k === 'vo0') { presBook('ge', -400); p.volM = clamp(p.volM + 18, 0, 100); if (R() < 0.7) p.vol++; return say('Cena per tutti i volontari: si sentono considerati. ' + (R() < 0.7 ? 'E chi voleva lasciare ci ripensa.' : '')); }
+  if (k === 'vo1') { p.volPay = 1; p.vol++; p.volM = clamp(p.volM + 8, 0, 100); return say('Da questo mese i volontari hanno un piccolo rimborso spese: torna anche chi voleva lasciare.'); }
+  if (k === 'vo2') { p.volM = clamp(p.volM - 5, 0, 100); return say('Ci si arrangia: qualcuno fa due lavori, qualcosa resta indietro.'); }
+  return '';
+}
+// la cena sociale (una a stagione)
+function presCena() {
+  const p = P_(), c = club(presCid()); if (!p) return '';
+  if (p.cenaS === S.season) return 'Quest\'anno la cena sociale l\'avete già fatta';
+  p.cenaS = S.season; const pro = c.tier <= 2, cost = Math.round((pro ? p.R * 0.004 : 1500) * (p.cenaLoc ? 0.6 : 1) / 100) * 100, people = pro ? rint(300, 700) : rint(80, 220), inc = people * (pro ? 60 : 30);
+  presBook('ge', -cost); presBook('ct', inc); p.fans = clamp(p.fans + 4, 0, 100); if (p.vol != null) p.volM = clamp(p.volM + 12, 0, 100);
+  return `${pro ? 'Il gala della società' : 'La cena sociale'}${p.cenaLoc ? ' da ' + p.cenaLoc : ''}: ${people} persone, ${pro ? 'sponsor, ex glorie e la squadra' : 'soci, famiglie, sponsor e la squadra'}. Spese ${eur(cost)}, incasso ${eur(inc)}. Tifosi +4.`;
+}
+function presClubHTML() {
+  const p = P_(), c = club(presCid()); if (!p) return '';
+  const need = volNeed(c), lim = -0.15 * p.R;
+  return `<div class="card"><h3>Il club e il paese</h3><div class="kv">
+    <span>Conti</span><span>${p.cash < lim ? `<span class="bad-t">debiti oltre lo scoperto da ${p.debtW || 0} settimane</span>${p.block ? ' · <b class="bad-t">mercato bloccato</b>' : ''}${p.pen ? ' · penalizzazioni: ' + p.pen : ''}` : '<span class="ok-t">in regola</span>'}</span>
+    ${need ? `<span>Volontari</span><span>${p.vol != null ? p.vol : need} su ${need} · morale ${Math.round(p.volM != null ? p.volM : 70)}/100${p.volPay ? ' · con rimborso spese' : ''}</span>` : ''}
+    ${(p.locSp || []).length ? `<span>Sponsor di paese</span><span>${p.locSp.map(z => esc(z.n) + ' (' + eur(z.amt) + ')').join(', ')}</span>` : ''}
+    <span>${c.tier <= 2 ? 'Gala della società' : 'Cena sociale'}</span><span>${p.cenaS === S.season ? 'fatta quest\'anno' : `<button data-cena="1">Organizza</button>`}</span></div>
+    <p class="mute" style="font-size:.8rem">Con i debiti oltre lo scoperto: stipendi in ritardo, dopo 4 settimane il mercato si blocca, ogni 8 settimane in campionato una penalizzazione in classifica, e senza conti in ordine non ci si iscrive al prossimo campionato.${need ? ' Senza abbastanza volontari si incassa meno e arrivano le multe.' : ''}</p></div>`;
+}
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-cena]'); if (!b) return; toast(presCena()); saveLocal(); render(); });

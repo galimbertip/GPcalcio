@@ -474,11 +474,12 @@ XVIEWS.stadio = () => {
   return `<div class="grid">
    <div class="card"><h3>Lo stadio</h3><div class="kv"><span>Capienza</span><span>${p.cap} posti</span><span>Comfort</span><span>${starStr(p.comf)}</span>
     <span>Spettatori medi</span><span>${avg || '—'}${avg ? ' (' + Math.round(avg / p.cap * 100) + '% di riempimento)' : ''}</span><span>Abbonati</span><span>${p.abb || '—'}</span>
-    <span>Lavori</span><span>${p.works ? `${WORKS[p.works.k].n}: finiscono tra ${p.works.end - mkNow()} settimane` : 'nessuno'}</span></div>
-    <h3 style="margin-top:14px">Investimenti</h3>${Object.entries(WORKS).map(([k, W]) => `<div class="row" style="justify-content:space-between;margin:6px 0"><span>${W.n}<br><span class="mute" style="font-size:.8rem">${eur(presWorkCost(k))}${W.fix && club(presCid()).tier >= 3 ? ' (il resto lo mettono il comune e il bando regionale)' : ''} · ${W.d} settimane</span></span><button data-work="${k}" ${p.works ? 'disabled' : ''}>Avvia</button></div>`).join('')}</div>
+    <span>Lavori</span><span>${p.works ? `${WORKS[p.works.k].n}: ${p.works.perm ? 'si aspettano i permessi del comune' : 'finiscono tra ' + (p.works.end - mkNow()) + ' settimane'}` : 'nessuno'}</span></div>
+    <h3 style="margin-top:14px">Investimenti</h3>${Object.entries(WORKS).filter(([k, W]) => !(W.one && (p.done || {})[k]) && !(W.c && c.tier <= 1) && !(k === 'sint' && (c.tier <= 1 || clubField(c) === 'sint'))).map(([k, W]) => `<div class="row" style="justify-content:space-between;margin:6px 0"><span>${W.n}<br><span class="mute" style="font-size:.8rem">${eur(presWorkCost(k))}${W.fix && club(presCid()).tier >= 3 ? ' (il resto lo mettono il comune e il bando regionale)' : ''} · ${W.d} settimane</span></span><button data-work="${k}" ${p.works ? 'disabled' : ''}>Avvia</button></div>`).join('')}</div>
    <div class="card"><h3>I tifosi</h3><div class="kv"><span>Umore</span><span>${fansBar(p.fans)}</span><span>Cosa si aspettano</span><span>${OBJ_L[p.obj]}</span><span>Ultime presenze</span><span>${p.att.slice(-6).join(' · ') || '—'}</span></div>
     <p class="mute" style="font-size:.8rem">L'umore sale con le vittorie e con i risultati sopra le attese, scende con le sconfitte e con le promesse non mantenute. Conta per gli spettatori, il merchandising, gli sponsor e per le contestazioni.</p></div></div>`;
 };
+{ const _st = XVIEWS.stadio; XVIEWS.stadio = () => _st().replace(/<\/div>\s*$/, '') + (typeof presClubHTML === 'function' ? presClubHTML() : '') + '</div>'; }
 XBIND.stadio = () => document.querySelectorAll('[data-work]').forEach(b => b.onclick = () => { toast(presWork(b.dataset.work) || ''); saveLocal(); render(); });
 XVIEWS.pstaff = () => {
   const p = P_(), z = presCoach(), cands = presCoachCands(), ds = presDSCands();
