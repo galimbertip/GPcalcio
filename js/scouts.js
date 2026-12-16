@@ -293,6 +293,10 @@ function scoutMeWeek() {
     e.i >= 60 ? `${x.name} (${lgName(x)}${x.nat && typeof natOf === 'function' && natOf(x) ? ', ' + natOf(x).paese : ''}) ti ha fatto osservare più volte: il loro osservatore ha scritto relazioni molto buone. ${a ? 'Mi hanno chiamato: se continui così, alla prossima finestra di mercato arriva l\'offerta.' : 'Si dice che possa arrivare un\'offerta.'}`
       : `${a ? 'Ti segnalo che' : 'Pare che'} domenica in tribuna ci fosse un osservatore di ${x.name} (${lgName(x)}${x.nat && typeof natOf === 'function' && natOf(x) ? ', ' + natOf(x).paese : ''}). ${rec.voto >= 6.5 ? 'Hai fatto una bella partita: ha preso appunti.' : 'Non è stata la tua partita migliore.'}`);
   // interesse alto + mercato aperto: arriva l'offerta
+  scOfferNow(x, e);
+}
+function scOfferNow(x, e) {
+  const p = S.player, o = ovr(), age = ageFloat(), youth = p.status === 'youth';
   if (e.i >= 75 && !e.off && typeof mkSess === 'function' && (mkSess(x.tier).open || p.status === 'free')) {
     e.off = 1; e.i = 45;
     if (youth) addMsg('Osservatori — ' + x.name, 'Ti vogliono nel loro settore giovanile', `Dopo averti seguito per settimane, ${x.name} ti offre un posto nel suo settore giovanile.`, { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'youth' }, exp: S.week + 4 });
@@ -309,8 +313,8 @@ function scoutMeHTML() {
   const l = Object.entries(sc).map(([id, e]) => ({ c: club(+id), e })).filter(o => o.c).sort((a, b) => b.e.i - a.e.i).slice(0, 8);
   const lab = i => i >= 75 ? 'pronta a fare un\'offerta' : i >= 50 ? 'è venuta a vederti più volte' : i >= 25 ? 'si è informata su di te' : 'ti segue';   // V.0.25.3: livelli di interesse
   return `<div class="card"><h3>Chi ti segue</h3>${a ? '' : '<p class="mute" style="font-size:.82rem;margin-top:0">Senza procuratore sono solo voci: con un procuratore sapresti esattamente chi e quanto.</p>'}
-    <table>${l.map(o => `<tr><td>${crest(o.c)} <a class="lnk" data-lc="${o.c.id}">${esc(o.c.name)}</a> <span class="mute">${esc(lgName(o.c))}${o.c.nat && typeof natOf === 'function' && natOf(o.c) ? ' · ' + esc(natOf(o.c).paese) : ''}</span></td><td>${a ? starStr(o.e.i >= 75 ? 4 : o.e.i >= 50 ? 3 : o.e.i >= 25 ? 2 : 1) : ''}</td><td class="mute">${lab(o.e.i)}${o.e.n ? ` · i suoi osservatori ti hanno visto ${o.e.n} ${o.e.n > 1 ? 'volte' : 'volta'}` : ''}${o.e.ag ? ' · sentita dal tuo procuratore' : ''}</td></tr>`).join('')}</table>
-    <p class="mute" style="font-size:.78rem">Livelli: ti segue ★ · si è informata ★★ · è venuta a vederti più volte ★★★ · pronta a fare un'offerta ★★★★.</p></div>`;
+    <table>${l.map(o => `<tr><td>${crest(o.c)} <a class="lnk" data-lc="${o.c.id}">${esc(o.c.name)}</a> <span class="mute">${esc(lgName(o.c))}${o.c.nat && typeof natOf === 'function' && natOf(o.c) ? ' · ' + esc(natOf(o.c).paese) : ''}</span></td><td>${a ? starStr(o.e.i >= 75 ? 4 : o.e.i >= 50 ? 3 : o.e.i >= 25 ? 2 : 1) : ''}</td><td class="mute">${lab(o.e.i)}${o.e.n ? ` · i suoi osservatori ti hanno visto ${o.e.n} ${o.e.n > 1 ? 'volte' : 'volta'}` : ''}${o.e.ag ? ' · sentita dal tuo procuratore' : ''}</td><td style="white-space:nowrap">${ageNow() >= 16 && o.c.id !== p.clubId ? `<button data-scx="${o.c.id}:vel" title="In modo discreto">Fatti sentire</button> <button data-scx="${o.c.id}:esp" title="In modo esplicito">Contattali</button>` : ''}</td></tr>`).join('')}</table>
+    <p class="mute" style="font-size:.78rem">«Fatti sentire»: un like, un messaggio a un ex compagno che gioca lì, ti fai vedere a una loro partita (discreto). «Contattali»: chiami tu il direttore sportivo (o lo fa il procuratore): l'interesse sale di più, ma la tua società può venirlo a sapere.<br>Livelli: ti segue ★ · si è informata ★★ · è venuta a vederti più volte ★★★ · pronta a fare un'offerta ★★★★.</p></div>`;
 }
 
 /* ---------- il vivaio della tua società (Primavera / Juniores): promozioni e aggregazioni ---------- */
@@ -353,3 +357,23 @@ function cmLwCall(id) {
   addMsg('DS — ' + b.name, 'Decide il mister', `Il mister fa le sue scelte: per ora ${x.cognome} parte dietro.`); return lwA(b.name, 'Il') + ' non promette niente';
 }
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const b = e.target && e.target.closest && e.target.closest('[data-cmlw]'); if (!b) return; toast(cmLwCall(b.dataset.cmlw)); saveLocal(); render(); });
+
+/* V.0.37.0: il calciatore cerca la società che lo segue, in modo velato o esplicito */
+function scContact(id, how) {
+  const p = S.player, sc = p.scouts || {}, e = sc[id], x = club(id), now = bondNow(), a = typeof agentOf === 'function' && agentOf(), c = myClub(); if (!e || !x) return '';
+  if (e.cc && now - e.cc < 8) return 'Ti sei già fatto sentire da poco: aspetta qualche settimana';
+  e.cc = now;
+  if (how === 'vel') {
+    e.i = clamp(e.i + rint(6, 14), 0, 100);
+    const leak = c && R() < 0.12; if (leak) { p.fid = clamp(p.fid - 2, 0, 100); addMsg('Voci di spogliatoio', 'Qualcuno ha notato', `In società hanno notato che metti like ai post di ${x.name}. Nessuno ti ha detto niente, ma il mister ti guarda storto.`); }
+    return pick([`Un messaggio a un ex compagno che gioca nel ${x.name}: «Parlate bene di me».`, `Domenica sei andato a vedere il ${x.name} in tribuna: qualcuno ti ha riconosciuto.`, `Un like qua, un commento là: al ${x.name} se ne sono accorti.`]) + ' (interesse in crescita)';
+  }
+  const warm = e.i >= 25, open = mkSess(x.tier).open || p.status === 'free';
+  e.i = clamp(e.i + (warm ? rint(18, 30) : rint(4, 10)), 0, 100);
+  let r = a ? `${a.n} ha chiamato il direttore sportivo del ${x.name}` : `Hai chiamato tu il direttore sportivo del ${x.name}`;
+  r += warm ? ': «Ci interessa, ne parliamo presto».' : ': «Grazie, ti terremo presente». Non sembra una priorità.';
+  if (c && p.status === 'senior' && R() < (a ? 0.3 : 0.5)) { p.fid = clamp(p.fid - 5, 0, 100); if (typeof spAdd === 'function') spAdd(-2); addMsg('Direttore sportivo — ' + c.name, 'Abbiamo saputo della telefonata', `Ci è arrivata voce che hai contattato il ${x.name}. Sei sotto contratto con noi: queste cose si fanno parlando prima con la società. Il mister non l'ha presa bene.`); r += ' La tua società lo è venuta a sapere.'; }
+  if (open) scOfferNow(x, e); else if (e.i >= 75) r += ' L\'offerta può arrivare quando si apre il mercato.';
+  return r;
+}
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', ev => { const b = ev.target.closest && ev.target.closest('[data-scx]'); if (!b) return; const [id, how] = b.dataset.scx.split(':'); toast(scContact(+id, how)); saveLocal(); render(); });

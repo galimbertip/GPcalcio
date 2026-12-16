@@ -540,6 +540,7 @@ function vitaWeek() {
   const v = V(), p = S.player, who = vitaWho(), now = bondNow(), pa = v.partner, age = ageNow();
   if (p.status === 'retired' && who === 'player') return;
   if (typeof socWeek === 'function') socWeek();   // V.0.36.0: social, stampa locale, curva
+  if (typeof ddWeek === 'function') { ddWeek(); midReport(); }   // V.0.37.0: Deadline Day e report di metà stagione
   if (typeof vaWeek === 'function') { vaDebWeek(); vaWeek(); }   // V.0.31.0: famiglia e amici
   if (who !== 'player' && typeof memLater === 'function') {   // V.0.29.1: le scelte della vita privata tornano anche da allenatore e dirigente
     const nw = bondNow(), due = (S.later || []).filter(x => x.at <= nw && /^mem:v[A-Z]/.test(x.k));
@@ -902,7 +903,7 @@ function vitaPage() {
       ${v.seek ? `<span>Cerchi ${vitaWho() === 'player' ? 'squadra' : 'lavoro'}</span><span>vicino a ${esc(v.seek.city)}, dove vive la famiglia</span>` : ''}
       <span>Insieme da</span><span>${(w => w < 52 ? Math.max(1, Math.round(w / 4.3)) + ' mesi' : Math.floor(w / 52) + (w >= 104 ? ' anni' : ' anno'))(now - pa.since)}</span>
       <span>Rapporto</span><span>${vaBar(pa.v)}</span></div>
-      <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px"><button data-vita="sera">${pa.dist ? 'Vai a trovar' + g.la : 'Una serata insieme'}</button><button data-vp="regalo">Un regalo (${eur(120)})</button>${!pa.dist ? `<button data-vp="weekend">Un weekend fuori (${eur(450)})</button>` : ''}${vpButtons(pa)}${pa.v < 45 ? '<button data-vp="parla">Parlate di come va</button>' : ''}</div>`
+      <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px"><button data-vita="sera">${pa.dist ? 'Vai a trovar' + g.la : 'Una serata insieme'}</button><button data-vp="regalo">Un regalo (${eur(120)})</button>${!pa.dist ? `<button data-vp="weekend">Un weekend fuori (${eur(450)})</button>` : ''}${vpButtons(pa)}${pa.v < 45 ? '<button data-vp="parla">Parlate di come va</button>' : ''}</div>${vpPropHTML(pa)}`
      : `<p>${age < 16 ? 'Sei ancora piccolo: per adesso ci sono la scuola, gli amici e il pallone.' : 'Single.'}</p>${age >= 16 ? `<div class="kv"><span>Ti interessano</span><span><select id="vitaCerca"><option value="f"${v.cerca === 'f' ? ' selected' : ''}>le ragazze</option><option value="m"${v.cerca === 'm' ? ' selected' : ''}>i ragazzi</option></select></span></div>
       <div class="row" style="gap:6px;margin-top:8px"><button data-vp="esci">Esci con gli amici per conoscere gente (${eur(40)})</button></div>` : ''}`}
      ${(v.ex || []).length ? `<p class="mute" style="font-size:.8rem;margin-top:8px">Storie passate: ${v.ex.slice(-4).map(x => esc(x.n) + ' (' + seasonLabel(x.s) + ')').join(', ')}</p>` : ''}</div>
@@ -1019,3 +1020,43 @@ if (typeof EVENTS !== 'undefined') EVENTS.push(
     o: [['Cameretta nuova, la montiamo insieme', () => vitaFx({ v: 8, ser: 4, money: -900, _r: 'Due sabati di brugole, ma è bellissima.' })],
         ['Quella usata dei cugini', () => vitaFx({ v: 3, money: -100, _r: 'Una mano di vernice ed è come nuova.' })]] }
 );
+
+/* V.0.37.0: le tue proposte a chi ti sta accanto (prima proponeva solo l'altro) */
+const VP_PROP = {
+  conv: { n: 'Andiamo a vivere insieme?', ok: pa => !pa.conv && bondNow() - pa.since >= 16 && ageNow() >= 18 },
+  sposa: { n: 'Sposiamoci', ok: pa => !pa.sp && !pa.wed && bondNow() - pa.since >= 40 && ageNow() >= 20 },
+  figlio: { n: 'Facciamo un figlio?', ok: (pa, v) => (pa.conv || pa.sp) && !v.att && v.figli.length < 4 && ageNow() >= 20 && ageNow() <= 52 },
+  casa: { n: 'Cambiamo casa', ok: pa => pa.conv && !pa.dist },
+  cane: { n: 'Prendiamo un cane?', ok: (pa, v) => pa.conv && !v.cane },
+  viaggio: { n: 'Un grande viaggio insieme', ok: pa => !pa.dist },
+  vicino: { n: 'Vieni a vivere vicino a me', ok: pa => pa.dist },
+  pausa: { n: 'Prendiamoci una pausa', ok: pa => pa.v < 45 && !pa.sp },
+  lascia: { n: 'Lasciamoci', ok: () => true }
+};
+function vpPropHTML(pa) {
+  const v = V(), l = Object.entries(VP_PROP).filter(([k, x]) => x.ok(pa, v));
+  return l.length ? `<h3 style="margin-top:12px">Le tue proposte</h3><div class="row" style="gap:6px;flex-wrap:wrap">${l.map(([k, x]) => `<button data-vprop="${k}"${k === 'lascia' ? ' class="no"' : ''}>${x.n}</button>`).join('')}</div>` : '';
+}
+function vfxT(o) { return vitaFx(o)._r || ''; }
+async function vpPropose(k) {
+  const v = V(), pa = v.partner, now = bondNow(), P = VP_PROP[k]; if (!pa || !P || !P.ok(pa, v)) return '';
+  v.cd = v.cd || {}; if (v.cd['pr' + k] && now - v.cd['pr' + k] < 8) return 'Ne avete parlato da poco: lascia passare qualche settimana';
+  v.cd['pr' + k] = now;
+  const g = vitaPn(pa.g), yes = th => R() < clamp((pa.v - 30) / 50, 0.05, 0.95) * th, n = pa.n, cl = vitaClubNow(), c = cl != null ? S.clubs[cl] : null;
+  if (k === 'conv') { if (yes(1.1)) { pa.conv = true; pa.home = null; if (c && !c.nat && vitaKm(cl) > 60) v.home = { city: c.city, geo: c.geo, lon: c.lon }; return `${n}: «Sì! Non aspettavo altro.» ` + vfxT({ v: 10, ser: 6, money: -1500 }); } return `${n}: «Forse è ancora presto. Aspettiamo un po'.» ` + vfxT({ v: -2 }); }
+  if (k === 'sposa') { if (yes(1)) { pa.wed = S.season * 52 + (S.week < 38 ? 46 : 98); pa.wm = {}; return `In ginocchio, con l'anello: ${n} ha detto sì! Le nozze saranno in estate. ` + vfxT({ v: 12, ser: 8, money: -2000 }); } return `${n} si è commoss${g.o}, ma ha chiesto tempo: «Non adesso.» ` + vfxT({ v: -5, money: -2000 }); }
+  if (k === 'figlio') { if (yes(1)) { v.att = { due: now + rint(42, 70) }; return `${n}: «Sì. Ci pensavo anch'io.» Qualche mese dopo il test è positivo. ` + vfxT({ v: 10, ser: 5 }); } return `${n}: «Non ora: ho appena ${pick(['cambiato lavoro', 'cominciato un progetto importante', 'bisogno di stare tranquill' + g.o + ' per un po\''])}.» ` + vfxT({ v: -3 }); }
+  if (k === 'casa') { const r = await modal('Cambiamo casa', `Che casa cercate? ${c && !c.nat && vitaKm(cl) > 60 ? 'Adesso vivete a ' + esc(v.home.city) + ', a ' + vitaKm(cl) + ' km dal campo.' : ''}`, [['Annulla'], ['Più grande (+ 300 € al mese)'], ['Vicino al campo'], ['Vicino ai tuoi genitori']]);
+    if (r.i <= 0) { delete v.cd.prcasa; return ''; } if (!yes(1.3)) return `${n}: «Adesso no, stiamo bene qui.» ` + vfxT({ v: -1 });
+    if (r.i === 1) return 'Trasloco in una casa più grande: una stanza in più e un balcone. ' + vfxT({ v: 6, ser: 6, money: -3000 });
+    if (r.i === 2 && c && !c.nat) { v.home = { city: c.city, geo: c.geo, lon: c.lon }; return `Nuova casa a ${c.city}, a due passi dal campo. ` + vfxT({ v: 3, ser: 4, money: -2500 }); }
+    const pc = VF().fam.gen.length ? S.player : null; if (pc && pc.citta) { v.home = vitaCityObj(pc.citta) || v.home; } return `Casa nuova vicino ai tuoi, a ${v.home.city}: i nonni sono felici. ` + vfxT({ v: 2, ser: 6, money: -2500 }); }
+  if (k === 'cane') { if (yes(1.4)) { v.cane = pick(['Rocky', 'Luna', 'Birba', 'Pepe', 'Kira', 'Otto']); return `Benvenuto ${v.cane}! Passeggiate al mattino presto e divano conteso. ` + vfxT({ v: 6, ser: 6, money: -400 }); } return `${n}: «Un cane? Con i tuoi orari? Ne riparliamo.» ` + vfxT({}); }
+  if (k === 'viaggio') { const sum = S.week >= 40 || S.week <= 2 || S.week === 17 || S.week === 18; if (!sum) { delete v.cd.prviaggio; return 'Un viaggio vero si fa in estate o nella sosta di Natale: proponilo allora.'; } return `${pick(['Due settimane in Giappone', 'Un viaggio in Islanda', 'New York a Natale', 'Il giro della Scozia in macchina'])}: un ricordo per sempre. ` + vfxT({ v: 14, ser: 10, money: -4000 }); }
+  if (k === 'vicino') { if (yes(0.8)) { pa.dist = false; pa.lav = 0; pa.home = null; return `${n}: «Va bene, cerco qualcosa vicino a te.» Fine dei treni del venerdì. ` + vfxT({ v: 8, ser: 8 }); } return `${n}: «Non posso lasciare tutto adesso.» ` + vfxT({ v: -4 }); }
+  if (k === 'pausa') { return `Avete deciso di prendervi qualche settimana per pensare. ` + vfxT({ v: R() < 0.5 ? 10 : -8, ser: -4 }); }
+  if (k === 'lascia') { const r = await modal('Lasciarsi', `Vuoi davvero chiudere la storia con ${esc(n)}?`, [['No'], ['Sì, è finita', 'danger']]); if (r.i !== 1) { delete v.cd.prlascia; return ''; }
+    v.ex = (v.ex || []).concat([{ n, s: S.season }]); v.partner = null; v.att = null; return `È finita con ${n}. Fa male, ma era la cosa giusta. ` + vfxT({ ser: -12 }); }
+  return '';
+}
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', async e => { const b = e.target && e.target.closest && e.target.closest('[data-vprop]'); if (!b) return; const r = await vpPropose(b.dataset.vprop); if (r) toast(r); saveLocal(); render(); });

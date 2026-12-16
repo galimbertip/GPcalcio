@@ -217,6 +217,10 @@ function fxAdaptMul() { const p = S.player; return p.adapt == null ? 1 : 0.94 + 
 /* ---------- nazionale italiana ---------- */
 const NAZ_W = [1, 6, 11, 30, 41];                  // soste FIFA: settembre, ottobre, novembre, marzo, giugno (settimane)
 const NAZ_OPP = ['Spagna', 'Germania', 'Francia', 'Inghilterra', 'Portogallo', 'Olanda', 'Belgio', 'Croazia', 'Svizzera', 'Austria', 'Polonia', 'Danimarca', 'Svezia', 'Norvegia', 'Serbia', 'Turchia', 'Ucraina', 'Repubblica Ceca', 'Scozia', 'Galles', 'Grecia', 'Ungheria', 'Romania', 'Slovenia', 'Slovacchia', 'Albania', 'Georgia', 'Islanda', 'Irlanda', 'Finlandia', 'Bosnia', 'Macedonia del Nord', 'Montenegro', 'Lituania', 'Lettonia', 'Estonia', 'Cipro', 'Malta', 'San Marino', 'Liechtenstein'];
+// V.0.37.0: l'Under 21 va per anno di nascita, come per l'Europeo di categoria: per il ciclo che finisce con l'Europeo
+// dell'anno F (dispari) giocano i nati dal 1° gennaio F-23 in poi. A 22 anni (a volte a 23) si può ancora essere convocati.
+function u21Cycle() { const d = curDate(), y = d.getFullYear(), m = d.getMonth(); const F = y % 2 ? (m <= 5 ? y : y + 2) : y + 1; return { F, born: F - 23 }; }
+function nazCatNow() { const age = ageFloat(), c = nazCat(age); if (c !== 'U21' && c !== 'A') return c; const by = +String(S.player.nascita || '').slice(0, 4); if (!by) return c; return age >= 20 && by >= u21Cycle().born ? 'U21' : age < 21 ? c : 'A'; }
 function nazCat(age) { return age < 15 ? null : age < 16 ? 'U15' : age < 17 ? 'U16' : age < 18 ? 'U17' : age < 19 ? 'U18' : age < 20 ? 'U19' : age < 21 ? 'U20' : age < 23 ? 'U21' : 'A'; }
 const NAZ_NAME = { U15: 'Under 15', U16: 'Under 16', U17: 'Under 17', U18: 'Under 18', U19: 'Under 19', U20: 'Under 20', U21: 'Under 21', A: 'Nazionale maggiore' };
 // il livello che serve per essere tra i migliori italiani della tua età
@@ -228,7 +232,7 @@ function nazNeed(age) {
 }
 function nazWeek() {
   const p = S.player; if (!p || p.status === 'retired' || !NAZ_W.includes(S.week)) return;
-  const age = ageFloat(), cat = nazCat(age); if (!cat) return;
+  const age = ageFloat(), cat = nazCatNow(); if (!cat) return;
   if (cat === 'A' && typeof natWeekAll === 'function') return;   // V.0.23.1: la Nazionale maggiore gioca le partite vere (nations.js)
   const N = p.azz || (p.azz = {}), r = N[cat] || (N[cat] = { pres: 0, gol: 0, conv: 0 });
   if (p.injury > 1) return;
@@ -248,14 +252,14 @@ function nazWeek() {
   r.pres += pres; r.gol += gol;
   p.rep = clamp(p.rep + (cat === 'A' ? 3 : 1) + gol, 0, 100);
   p.morale = clamp(p.morale + 6, 0, 100);
-  addMsg('FIGC — ' + NAZ_NAME[cat], first ? 'Convocato in Nazionale!' : 'Convocato: ' + NAZ_NAME[cat], `${first ? 'Prima convocazione con l\'' + NAZ_NAME[cat] + '! ' : ''}Il commissario tecnico ti ha chiamato per la sosta.\n${lines.join('\n')}${first && pres ? '\n\nEsordio in azzurro: una maglia da incorniciare.' : ''}\n\nIn azzurro: ${r.pres} presenze, ${r.gol} gol con l'${NAZ_NAME[cat]}.`);
+  addMsg('FIGC — ' + NAZ_NAME[cat], first ? 'Convocato in Nazionale!' : 'Convocato: ' + NAZ_NAME[cat], `${first ? 'Prima convocazione con l\'' + NAZ_NAME[cat] + '! ' : ''}Il commissario tecnico ti ha chiamato per la sosta.${cat === 'U21' && age >= 21 ? ` (Per l'Europeo Under 21 del ${u21Cycle().F} possono giocare i nati dal ${u21Cycle().born} in poi: a ${Math.floor(age)} anni sei ancora in età.)` : ''}\n${lines.join('\n')}${first && pres ? '\n\nEsordio in azzurro: una maglia da incorniciare.' : ''}\n\nIn azzurro: ${r.pres} presenze, ${r.gol} gol con l'${NAZ_NAME[cat]}.`);
 }
 // Europei e Mondiali d'estate (anni pari): ci vai se sei nel giro della Nazionale maggiore
 function nazTournament() {
   if (typeof natWeekAll === 'function') return;   // V.0.23.1: i tornei veri sono in nations.js
   const p = S.player; if (!p || p.status === 'retired' || S.week !== 43) return;
   const yr = S.season + 1, kind = yr % 4 === 0 ? 'Europeo' : yr % 4 === 2 ? 'Mondiale' : null; if (!kind) return;
-  const r = p.azz && p.azz.A; if (!r || r.conv < 2 || nazCat(ageFloat()) !== 'A') return;
+  const r = p.azz && p.azz.A; if (!r || r.conv < 2 || nazCatNow() !== 'A') return;
   const host = kind === 'Mondiale' ? { 2026: 'Stati Uniti, Canada e Messico', 2030: 'Spagna, Portogallo e Marocco', 2034: 'Arabia Saudita' }[yr] || 'da definire' : { 2028: 'Regno Unito e Irlanda', 2032: 'Italia e Turchia' }[yr] || 'da definire';
   const opp = shuffle(NAZ_OPP.slice(0, 20).concat(kind === 'Mondiale' ? ['Brasile', 'Argentina', 'Uruguay', 'Messico', 'Stati Uniti', 'Giappone', 'Marocco', 'Senegal', 'Corea del Sud', 'Colombia'] : []));
   const lines = [], g = [0, 0]; let pts = 0, out = false, ko = 0, myP = 0, myG = 0;

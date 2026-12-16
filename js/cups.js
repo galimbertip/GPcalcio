@@ -151,13 +151,15 @@ function koFirstLegs(pairs, o) {
 }
 function koPairs(list, o, seeded) {
   // list ordinata dalla migliore: 1ª contro ultima, 2ª contro penultima...
-  const l = list.slice(), out = [], wins = [];
+  const l = list.slice(), out = [], wins = [], pairs = [];
   if (!seeded) shuffle(l);
   while (l.length > 1) {
     let a = l.shift(), b = l.pop();
     if (!seeded && cupSeed(b) > cupSeed(a)) [a, b] = [b, a];
-    const t = koTie(a, b, o); out.push(t); wins.push(t.w);
+    pairs.push([a, b]);
   }
+  cupDrawNote(o, pairs, seeded);   // V.0.37.0: il sorteggio, prima delle partite
+  pairs.forEach(([a, b]) => { const t = koTie(a, b, o); out.push(t); wins.push(t.w); });
   if (l.length) wins.push(l[0]);
   return { ties: out, wins };
 }
@@ -185,7 +187,7 @@ function cupWeekOne(cup) {
   if (rd.w[0] === S.week) cup.cur = cupRoundStart(cup);
   const cur = cup.cur; if (!cur) return;
   const o = { comp: cup.name, round: cur.name, cup: cup.id, legs: rd.legs || 1, neutral: !!rd.neutral, tie: cup.tie, big: cup.big, prize: cup.prize, drawHome: cup.drawHome };
-  if (rd.legs === 2 && S.week === rd.w[0]) { cur.pr = koPairing(cur.playing, !!cup.seeded); koFirstLegs(cur.pr.pairs, o); return; }   // V.0.27.3: l'andata
+  if (rd.legs === 2 && S.week === rd.w[0]) { cur.pr = koPairing(cur.playing, !!cup.seeded); cupDrawNote(o, cur.pr.pairs, !!cup.seeded); koFirstLegs(cur.pr.pairs, o); return; }   // V.0.27.3: l'andata
   let kp;
   if (rd.legs === 2 && cur.pr) { o.useL1 = 1; const ties = cur.pr.pairs.map(([a, b]) => koTie(a, b, o)); kp = { ties, wins: ties.map(t => t.w).concat(cur.pr.left) }; }
   else kp = koPairs(cur.playing, o, !!cup.seeded);
@@ -291,6 +293,7 @@ function euroWeek(e) {
     if (e.kr === 0) { const p = e.alive.po; for (let i = 0; i < 8; i++) pairs.push([p[i], p[15 - i]]); }
     else if (e.kr === 1) { const t = e.alive.top, w = e.alive.cur; for (let i = 0; i < 8; i++) pairs.push([t[i], w[7 - i]]); }
     else { const l = shuffle(e.alive.cur.slice()); for (let i = 0; i < l.length; i += 2) pairs.push(cupSeed(l[i]) >= cupSeed(l[i + 1]) ? [l[i], l[i + 1]] : [l[i + 1], l[i]]); }
+    cupDrawNote(o, pairs, e.kr <= 1);
   }
   if (kw.length === 2 && S.week === kw[0]) { e.kp = pairs; koFirstLegs(pairs, o); return; }   // V.0.27.3: l'andata, la settimana prima del ritorno
   e.kp = null; if (kw.length === 2) o.useL1 = 1;
@@ -672,3 +675,26 @@ function wxNote(comp, h, a, wk, t, due) {
 
 // nell'intestazione: il tempo dove giochi (o dove vivi)
 function wxTop() { try { const id = cupMyClub(), c = id != null ? S.clubs[id] : (S.player && S.player.clubId != null ? S.clubs[S.player.clubId] : null); if (!c || c.nat) return ''; const t = WX_T[wxAt(c)]; return t ? ` <span title="${t[1]} a ${c.city}">${t[0]}</span>` : ''; } catch (e) { return ''; } }
+
+/* V.0.37.0: il sorteggio della tua coppa, da guardare con le palline */
+function cupDrawNote(o, pairs, seeded) {
+  const me = cupMyClub(); if (me == null || !pairs || pairs.length < 2 || !pairs.some(p => p.includes(me))) return;
+  const mine = pairs.find(p => p.includes(me)), opp = mine[0] === me ? mine[1] : mine[0];
+  addMsg(o.comp, `Sorteggio: ${o.comp} — ${o.round}`, `${seeded ? 'Accoppiamenti secondo il tabellone.' : 'Sorteggio integrale.'} Per la tua squadra: ${cupName(mine[0])} – ${cupName(mine[1])}${o.legs === 2 ? ' (andata e ritorno)' : ''}.\n\nTutti gli accoppiamenti:\n${pairs.map(p => cupName(p[0]) + ' – ' + cupName(p[1])).join('\n')}`,
+    { type: 'draw', dp: pairs.map(p => p.map(String)), dn: o.comp + ' · ' + o.round, dme: String(me) });
+  if (typeof socAdd === 'function') socAdd('club', '@' + socSlug(S.clubs[me].name), `🎱 ${o.comp}, ${o.round}: sarà ${cupName(mine[0])} – ${cupName(mine[1])}!`);
+}
+function drawShow(m) {
+  const pairs = m.dp, nm = id => cupName(isNaN(+id) ? id : +id), me = m.dme;
+  const box = document.createElement('div'); box.className = 'modal';
+  box.innerHTML = `<div class="card" style="max-width:560px"><h3>🎱 ${esc(m.dn)}</h3><div id="drUrn" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0">${pairs.flat().map(() => '<span class="pill" style="background:#e5e7eb;color:#111;border-radius:50%;width:26px;height:26px;display:inline-grid;place-items:center">⚽</span>').join('')}</div><div id="drOut" style="min-height:120px"></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button id="drSkip">Salta</button><button class="pri" id="drClose">Chiudi</button></div></div>`;
+  document.body.appendChild(box);
+  const out = box.querySelector('#drOut'), urn = box.querySelector('#drUrn'); let i = 0, t = null, fast = false;
+  const step = () => { if (i >= pairs.length) return; const [a, b] = pairs[i++]; [0, 1].forEach(() => { if (urn.firstChild) urn.removeChild(urn.firstChild); });
+    const mine = a === me || b === me, d = document.createElement('div'); d.style.cssText = 'padding:6px 8px;border-radius:6px;margin:3px 0;' + (mine ? 'background:var(--acc);color:#fff;font-weight:700' : 'background:var(--panel2)');
+    d.textContent = nm(a) + '  –  ' + nm(b); out.appendChild(d); t = setTimeout(step, fast ? 60 : (mine ? 1600 : 900)); };
+  t = setTimeout(step, 700);
+  box.querySelector('#drSkip').onclick = () => { fast = true; clearTimeout(t); step(); };
+  box.querySelector('#drClose').onclick = () => { clearTimeout(t); box.remove(); };
+}
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-draw]'); if (!b) return; const m = S.msgs.find(z => z.id === +b.dataset.draw); if (m) drawShow(m); });

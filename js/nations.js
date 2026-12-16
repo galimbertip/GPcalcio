@@ -217,7 +217,7 @@ function ntNews(lines, w) {
 }
 // da calciatore: la Nazionale maggiore gioca le partite vere dell'Italia
 function ntUserPlays(lines) {
-  const p = S.player; if (!p || (S.mode && S.mode !== 'player') || p.status === 'retired' || typeof nazCat !== 'function' || nazCat(ageFloat()) !== 'A') return false;
+  const p = S.player; if (!p || (S.mode && S.mode !== 'player') || p.status === 'retired' || typeof nazCatNow !== 'function' || nazCatNow() !== 'A') return false;
   const it = lines.filter(l => l[1] === 'ITA' || l[2] === 'ITA'); if (!it.length) return false;
   const sq = ntSquad('ITA'), same = sq.filter(x => x.ruolo === p.ruolo), cut = same.length ? same[same.length - 1].ovr : 0, o = ovr() + (perf() - 6.3) * 2;
   const N = p.azz || (p.azz = {}), r = N.A || (N.A = { pres: 0, gol: 0, conv: 0 });

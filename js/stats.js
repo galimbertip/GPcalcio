@@ -12,7 +12,7 @@ function psSeason(x) { return x.ss && x.ss[0] === S.season ? x.ss : null; }
 function psAvg(x) { const s = psSeason(x); return s && s[5] ? s[4] / 10 / s[5] : null; }
 function psAdd(x, o) {
   const s = psRec(x); s[1]++; if (o.tit) s[8]++; s[2] += o.g || 0; s[3] += o.a || 0; s[6] += o.y || 0; s[7] += o.r || 0;
-  if (o.v != null) { s[4] += Math.round(o.v * 10); s[5]++; x.vt = (x.vt || []).concat(o.v).slice(-5); }
+  if (o.v != null) { s[4] += Math.round(o.v * 10); s[5]++; x.vt = (x.vt || []).concat(o.v).slice(-5); x.vw = S.season * 60 + S.week; }
 }
 // una partita simulata: chi gioca, chi segna, i voti
 function psMatch(cid, gf, ga) {
@@ -115,3 +115,66 @@ function psHTML(x) {
 function psCells(x) { const s = psSeason(x), av = psAvg(x);
   return `<td style="white-space:nowrap">${vchips(x.vt)}</td><td class="n" data-k="${av || 0}">${av != null ? '<b>' + av.toFixed(2) + '</b>' : '—'}</td><td class="n">${s ? s[1] : 0}</td><td class="n">${s ? s[2] : 0}</td><td class="n">${s ? s[3] : 0}</td>`; }
 const PS_TH = '<th>Ultime 5</th><th class="n">Media</th><th class="n">Pres.</th><th class="n">Gol</th><th class="n">Ass.</th>';
+
+/* ================= V.0.37.0: Top 11 della giornata e della stagione, Top 50 giovani, report di metà stagione, Deadline Day ================= */
+const T11_F = { P: 1, D: 4, C: 3, A: 3 };
+function t11Pick(cands, score) {
+  const out = []; for (const r of ['P', 'D', 'C', 'A']) out.push(...cands.filter(x => x.ruolo === r).sort((a, b) => score(b) - score(a)).slice(0, T11_F[r]));
+  return out;
+}
+function t11Rows(l, val) { return l.map(x => `<tr><td>${esc(typeof LM_RN !== "undefined" && LM_RN[x.ruolo] ? LM_RN[x.ruolo] : x.ruolo)}</td><td><a class="lnk" data-lq="${x.id}">${esc(x.nome[0] + '. ' + x.cognome)}</a></td><td class="mute">${esc((S.clubs[x.cl] || { name: '' }).name)}</td><td class="n"><b>${val(x)}</b></td></tr>`).join(''); }
+function top11HTML(comp) {
+  if (!comp || !psOn() || comp.kind !== 'senior') return '';
+  const teams = new Set(comp.teams), pl = []; for (const id in DB.pl) { const x = DB.pl[id]; if (teams.has(x.cl)) pl.push(x); }
+  const nw = S.season * 60 + S.week, played = comp.last ? comp.last.w : null;
+  const day = pl.filter(x => x.vt && x.vt.length && x.vw && nw - x.vw <= 1);
+  const tab = comp.table ? Object.values(comp.table) : [], g = tab.length ? Math.max(...tab.map(t => t.g)) : 0, minP = Math.max(3, Math.round(g * 0.45));
+  const ss = pl.filter(x => { const s = psSeason(x); return s && s[5] >= minP; });
+  const d11 = day.length >= 11 ? t11Pick(day, x => x.vt[x.vt.length - 1] + (psSeason(x) ? psSeason(x)[2] * 0.01 : 0)) : [], s11 = ss.length >= 11 ? t11Pick(ss, x => psAvg(x) || 0) : [];
+  if (!d11.length && !s11.length) return '';
+  return `<div class="grid" style="margin-top:14px">${d11.length ? `<div class="card"><h3>Top 11 della giornata</h3><table class="nosort">${t11Rows(d11, x => x.vt[x.vt.length - 1].toFixed(1))}</table></div>` : ''}
+    ${s11.length ? `<div class="card"><h3>Top 11 della stagione</h3><table class="nosort">${t11Rows(s11, x => (psAvg(x) || 0).toFixed(2))}</table><p class="mute" style="font-size:.78rem">Media voto, almeno ${minP} partite con voto. Modulo 4-3-3.</p></div>` : ''}</div>`;
+}
+function top50HTML() {
+  if (!psOn()) return '';
+  const l = []; for (const id in DB.pl) { const x = DB.pl[id]; if (x.cl >= 0 && S.clubs[x.cl] && plEta(x) <= 21 && plEta(x) >= 16) l.push(x); }
+  const sc = x => x.ovr * 0.55 + (x.pa || x.ovr) * 0.45 + (psAvg(x) || 6) * 2;
+  const top = l.sort((a, b) => sc(b) - sc(a)).slice(0, 50);
+  if (!top.length) return '';
+  return `<div class="card" style="margin-top:14px"><h3>Top 50 giovani (under 21)</h3><table>${'<tr><th class="n">#</th><th>Giocatore</th><th class="n">Età</th><th>Ruolo</th><th>Società</th><th class="n">Livello</th></tr>' + top.map((x, i) => `<tr><td class="n">${i + 1}</td><td><a class="lnk" data-lq="${x.id}">${esc(x.nome + ' ' + x.cognome)}</a></td><td class="n">${plEta(x)}</td><td>${esc(x.ruolo)}</td><td>${esc(S.clubs[x.cl].name)} <span class="mute">${esc(lgName(S.clubs[x.cl]))}</span></td><td>${starStr(clamp(Math.round(x.ovr / 10) / 2, 0.5, 5))}</td></tr>`).join('')}</table><p class="mute" style="font-size:.78rem">I talenti che contano di più oggi e domani: livello, margini di crescita e rendimento della stagione.</p></div>`;
+}
+// il report di metà stagione (tutte le modalità), a metà gennaio
+function midReport() {
+  const id = typeof cupMyClub === 'function' ? cupMyClub() : null; if (id == null || S.week !== 20 || S.midRep === S.season) return; S.midRep = S.season;
+  const c = S.clubs[id], comp = compOfClub(id); if (!comp || !comp.table || !comp.table[id]) return;
+  const tb = sortedTable(comp), pos = tb.findIndex(t => t[0] === id || t.id === id) + 1, me = comp.table[id];
+  const L = [`${c.name} in ${comp.name}: ${pos ? pos + 'º posto' : ''} con ${me.pt} punti in ${me.g} partite (${me.v} vittorie, ${me.n} pareggi, ${me.p} sconfitte), gol fatti ${me.gf}, subiti ${me.gs}.`];
+  if (psOn()) {
+    const ros = rosterOf(id).filter(x => x.cl === id), sc = ros.map(x => [x, psSeason(x)]).filter(z => z[1]);
+    const top = sc.slice().sort((a, b) => b[1][2] - a[1][2])[0], best = sc.filter(z => z[1][5] >= 5).sort((a, b) => b[1][4] / b[1][5] - a[1][4] / a[1][5])[0];
+    if (top && top[1][2]) L.push(`Capocannoniere della squadra: ${top[0].nome} ${top[0].cognome} con ${top[1][2]} gol.`);
+    if (best) L.push(`Il migliore per media voto: ${best[0].nome} ${best[0].cognome} (${(best[1][4] / 10 / best[1][5]).toFixed(2)}).`);
+  }
+  const w = vitaWho();
+  if (w === 'player' && S.ss) L.push(`Tu: ${S.ss.pres} presenze su ${S.ss.team || 0}, ${S.ss.gol} gol, ${S.ss.ass} assist${S.ss.voti && S.ss.voti.length ? ', media voto ' + (S.ss.voti.reduce((a, b) => a + b, 0) / S.ss.voti.length).toFixed(2) : ''}.`);
+  if (w === 'coach' && S.coach.board) L.push(`La società: fiducia ${Math.round(S.coach.board.conf)}/100${S.coach.board.obj ? ', obiettivo: ' + S.coach.board.obj : ''}.`);
+  if (typeof SOC === 'function' && typeof socCurOn === 'function' && socCurOn()) L.push(`La curva: ${Math.round(SOC().cur)}/100.`);
+  L.push(pos && pos <= 3 ? 'Il girone di ritorno decide tutto: ora non si molla.' : pos && pos >= tb.length - 3 ? 'Serve una svolta nel girone di ritorno.' : 'A metà strada: c\'è ancora tutto da giocare.');
+  addMsg('Staff tecnico', 'Report di metà stagione', L.join('\n\n'));
+}
+// Deadline Day: l'ultima settimana della sessione di mercato
+function ddWeek() {
+  const id = typeof cupMyClub === 'function' ? cupMyClub() : null; if (id == null) return; const c = S.clubs[id]; if (!c || c.nat || typeof mkSess !== 'function') return;
+  const s = mkSess(c.tier); if (!s.open || !s.last || S.ddK === S.season * 100 + S.week) return; S.ddK = S.season * 100 + S.week;
+  const w = vitaWho(), L = [];
+  if (w === 'player' && S.player.status === 'senior') {
+    if (typeof genOffers === 'function') genOffers(2.5);
+    const sc = S.player.scouts || {}; Object.entries(sc).forEach(([k, e]) => { if (e.i >= 50 && !e.off) { e.i = Math.min(100, e.i + 25); if (typeof scOfferNow === 'function' && S.clubs[+k]) scOfferNow(S.clubs[+k], e); } });
+    const a = typeof agentOf === 'function' && agentOf(); L.push(a ? `${a.n}: «Oggi il telefono non smette di suonare. Se arriva qualcosa di serio te lo giro subito: c'è tempo fino a mezzanotte.»` : 'Ultimo giorno di mercato: tra i compagni girano voci, telefonate, visite mediche dell\'ultimo minuto.');
+  }
+  if (w === 'exec' && typeof dsOn === 'function' && dsOn() && typeof mkSellWeek === 'function') { mkSellWeek(); mkSellWeek(); L.push('Al telefono dalla mattina: le altre società provano gli ultimi colpi anche sui tuoi giocatori (guarda la Posta).'); }
+  if (w === 'coach') L.push('Il DS ti tiene aggiornato ogni ora: chi arriva e chi parte si decide entro mezzanotte.');
+  const tr = (typeof DB !== 'undefined' && DB && DB.tr || []).filter(r => S.season * 60 + r[1] >= S.season * 60 + S.week - 3 && r[9] > 0 && S.clubs[r[7]] && !S.clubs[r[7]].nat).sort((a, b) => b[9] - a[9]).slice(0, 5);
+  if (tr.length) L.push('I colpi degli ultimi giorni:\n' + tr.map(r => `${r[3]}: ${S.clubs[r[6]] ? S.clubs[r[6]].name : 'svincolato'} → ${S.clubs[r[7]].name} (${eur(r[9])})`).join('\n'));
+  addMsg('Calciomercato', `Deadline Day: chiude la ${s.open.n.toLowerCase()}`, L.join('\n\n') || 'Ultimo giorno di mercato.');
+}
