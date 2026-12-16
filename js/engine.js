@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.33.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.34.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -1013,6 +1013,10 @@ function genOffers(intensity) {
   if (p.injury >= 8) intensity *= 0.3;
   const agq = typeof agentQ === 'function' ? agentQ() : 0; intensity *= 1 + agq / 30;      // un buon procuratore ti propone in giro                          // chi è fermo a lungo interessa poco
   if (openOffers().filter(m => m.type === 'offer').length >= 3) return;
+  // V.0.34.0: appena firmato con una squadra nuova le offerte si fermano (per mezza stagione arrivano solo le occasioni molto grandi)
+  if (p.clubId !== p.lastCl) { p.lastCl = p.clubId; p.signW = bondNow(); }
+  const fresh = p.signW != null && bondNow() - p.signW < 20 && p.clubId != null;
+  if (fresh) intensity *= 0.08;
   const o = ovr(), age = ageFloat(), c = myClub();
   const pf = perf(), pfac = clamp(1 + (pf - 6.4) * 1.2, 0.3, 2.5);
   const nextD = yearsFromBirth() + (S.week >= END_WEEK ? 1 : 0);
@@ -1051,8 +1055,11 @@ function genOffers(intensity) {
   if (canSenior) {
     const lo = o - (p.status === 'free' ? 11 : 7), hi = o + 2;
     const curTier = c && p.status === 'senior' ? c.tier : 9;
-    const cands = itc().filter(x => (!c || x.id !== c.id) && !has(x.id) && x.str >= lo && x.str <= hi + underBonus(x.tier, age + 0.5) && x.tier <= curTier + 1)
+    const cands = itc().filter(x => (!c || x.id !== c.id) && !has(x.id) && x.str >= lo && x.str <= hi + underBonus(x.tier, age + 0.5) && x.tier <= curTier + 1 && (!fresh || x.tier < curTier))
       .sort((a, b) => b.str - a.str);
+    // V.0.34.0: la famiglia si è trasferita: prima le squadre vicino a casa nuova (anche una categoria o due più in basso)
+    const sk = S.vita && S.vita.seek, nearSk = x => sk && !x.nat && cityDist(x, sk) * 11 <= 60;
+    if (sk) { cands.push(...itc().filter(x => nearSk(x) && (!c || x.id !== c.id) && !has(x.id) && !cands.includes(x) && x.str <= hi + 2 && x.str >= lo - 6)); cands.sort((u, v) => (nearSk(v) ? 1 : 0) - (nearSk(u) ? 1 : 0)); }
     // in Terza e Seconda Categoria c'è posto per tutti, vicino a casa
     if (p.status !== 'senior' && cands.length < 2) cands.push(...shuffle(itc().filter(x => x.tier >= 7 && cityDist(x, p) < 8 && !has(x.id))).slice(0, 3));
     const repF = 1 + p.rep / 25;
@@ -1060,7 +1067,7 @@ function genOffers(intensity) {
     let made = 0;
     for (const x of cands.slice(0, 12)) {
       if (made >= 1) break;
-      if (R() < chance) {
+      if (R() < chance * (sk && nearSk(x) ? 4 : 1)) {
         made++;
         const years = age < 24 ? rint(2, 4) : age > 32 ? 1 : rint(1, 3);
         const sal = Math.round(salaryFor(x.tier, o) * rnd(0.85, 1.15) * (1 + agq * 0.004) / 100) * 100;
@@ -1325,6 +1332,8 @@ function firstTeamDecision() {
   }
 }
 
+// V.0.34.0: i riepiloghi di fine stagione arrivano dopo l'ultima partita (anche dopo playoff e playout della tua squadra)
+function seasonSay(f, t, b) { const lastW = (S.postQ || []).filter(x => x.LM && x.s === S.season).reduce((m, x) => Math.max(m, x.w), 0); if (lastW && typeof postQAdd === 'function') postQAdd({ s: S.season, w: lastW, msg: [f, t, b] }); else addMsg(f, t, b); }
 function seasonEnd() {
   const p = S.player, c = myClub(), s = S.ss;
   const label = myLabel();
@@ -1337,7 +1346,7 @@ function seasonEnd() {
   S.hist.push(entry);
   if (entry.note && /Campione|Promoss/.test(entry.note) && s.presPS >= 8) p.trofei.push(entry.stagione + ' — ' + entry.note + ' (' + c.name + ')');
   if (c) clubSeasonSummary(c, notes);
-  addMsg('Staff tecnico', 'Bilancio stagione ' + entry.stagione,
+  seasonSay('Staff tecnico', 'Bilancio stagione ' + entry.stagione,
     `${label} · ${s.pres} presenze, ${s.gol} gol, ${s.ass} assist` + (entry.voto ? `, voto medio ${entry.voto.toFixed(2)}` : '') + '.' + (entry.note ? ' ' + entry.note + '!' : ''));
   // il potenziale non è fisso: l'ambiente conta
   const age = ageFloat();
@@ -1374,7 +1383,7 @@ function clubSeasonSummary(c, notes) {
   lines.push('Le formazioni la prossima stagione — ' + nx.join(' · ') + '.');
   if (p.status === 'youth' && S.cut && S.cut.clubId === c.id) lines.push('Tu: la società non ti ha confermato per la prossima stagione. Scegli tra le proposte in Posta' + (S.cut.to != null ? ', altrimenti andrai al ' + club(S.cut.to).name : '') + '.');
   else if (p.status === 'youth') { const y = catIn(c, S.season + 1); if (y) lines.push(`Tu: la prossima stagione giochi negli ${y.name} (${y.u}) · ${ylvlName(c, y).toLowerCase()}.`.replace('negli Piccoli', 'nei Piccoli').replace('negli Primi', 'nei Primi').replace('negli Pulcini', 'nei Pulcini').replace('negli Giovanissimi', 'nei Giovanissimi').replace('negli Juniores', 'nella Juniores').replace('negli Primavera', 'nella Primavera')); else lines.push('Tu: hai finito il settore giovanile.'); }
-  addMsg('Segreteria — ' + c.name, 'Riepilogo della stagione ' + seasonLabel(S.season), lines.join('\n'));
+  seasonSay('Segreteria — ' + c.name, 'Riepilogo della stagione ' + seasonLabel(S.season), lines.join('\n'));
   S.lastSummary = { season: S.season, clubId: c.id, lines };
 }
 function myLabel() {

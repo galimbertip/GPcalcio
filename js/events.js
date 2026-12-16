@@ -143,7 +143,7 @@ const EVENTS = [
   { k: 'auto', once: 2, fit: 1, from: 'Papà', when: c => c.age >= 6 && c.age <= 17 && c.hasClub && c.inSeason, t: 'La macchina di papà si è rotta',
     b: 'La macchina è dal meccanico per tutta la settimana e papà non può accompagnarti agli allenamenti.', def: 2,
     o: [['Chiedo un passaggio a un compagno', { sp: 3, fid: 0.5 }, 'Il papà di un compagno passa a prenderti ogni volta: in macchina si ride un sacco.'],
-        [c => c.age >= 11 ? 'Vado in bici o con l\'autobus' : 'Mi accompagna il nonno', c => c.age >= 11 ? { cond: -4, fid: 2, attr: { det: 0.15 } } : { morale: 3 }, 'Ci metti il doppio, ma non salti niente.'],
+        [c => c.age >= 11 ? 'Vado in bici o con l\'autobus' : 'Chiedo al nonno se mi accompagna', c => c.age >= 11 ? { cond: -4, fid: 2, attr: { det: 0.15 }, _r: 'Ci metti il doppio, ma non salti niente.' } : R() < 0.7 ? { morale: 3, _r: pick(['Il nonno dice di sì, ma in cambio sabato lo aiuti nell\'orto.', 'Il nonno ti accompagna volentieri: in macchina ti racconta di quando giocava lui.', 'Il nonno ci sta, a patto che lo aiuti a lavare la macchina.']) } : { fid: -2, _r: 'Il nonno quella settimana ha le visite dal medico: un allenamento lo salti.' }, ''],
         ['Salto gli allenamenti della settimana', { fid: -4, cond: 4 }, 'Una settimana a casa: il mister ha chiesto dov\'eri.']] },
   { k: 'tardi', once: 1, from: 'Pediatra', when: c => c.age >= 11 && c.age <= 14, t: 'Crescerai più tardi',
     b: 'Alla visita il pediatra ti dice che sei tra quelli che crescono più tardi: per un paio d\'anni i compagni saranno più alti e più forti di te.', def: 0,

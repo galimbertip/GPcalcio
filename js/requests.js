@@ -188,7 +188,9 @@ const AG_ST = { dipl: 'diplomatico', aggr: 'aggressivo', ris: 'riservato' };
 const AG_AGENZ = ['Sport Management', 'Football Consulting', 'Pro Players Agency', 'Calcio & Talenti', 'Global Soccer', 'Tricolore Sport', 'Gol Agency', 'Linea di Porta', 'Fuorigioco Management', 'Area Tecnica', 'Primo Palo', 'Panchina Lunga'];
 const AG_MK = { trasf: 'Cambiare squadra', stip: 'Aumento di stipendio', rinn: 'Rinnovo del contratto', prest: 'Andare in prestito per giocare' };
 const AG_MODE = { disc: 'Discreto: sonda il mercato senza clamore', evid: 'Evidente: fa uscire la notizia e mette pressione' };
-const AG_ZONE = { any: 'tutta Italia', nord: 'Nord Italia', centro: 'Centro Italia', sud: 'Sud e isole', estero: 'Italia ed estero' };
+const AG_ZONE = { any: 'tutta Italia', casa: 'vicino a casa (entro 60 km)', nord: 'Nord Italia', centro: 'Centro Italia', sud: 'Sud e isole', estero: 'Italia ed estero', solo: 'solo all\'estero' };
+function agNatName(n) { const w = typeof WD !== 'undefined' && WD.find(x => x.nat === n); return w ? w.paese : n; }
+function agNats() { return [...new Set(S.clubs.filter(c => c.nat && c.parent == null).map(c => c.nat))].sort((a, b) => agNatName(a).localeCompare(agNatName(b))); }
 function agHost() { return !S.mode || S.mode === 'player' ? S.player : S.mode === 'coach' ? S.coach : S.exec; }
 function agWho() { return !S.mode || S.mode === 'player' ? 'player' : S.mode === 'coach' ? 'coach' : 'exec'; }
 function agRep() { const h = agHost(); return (h && h.rep) || 0; }
@@ -245,13 +247,20 @@ function agKinds() {
 function agStart(d) {
   const a = agOf(), h = agHost(); if (!a) return 'Prima scegli un procuratore';
   if (!agKinds().includes(d.k)) return 'Questo mandato ora non si può dare';
-  h.mand = { k: d.k, m: d.m === 'evid' ? 'evid' : 'disc', z: d.z || 'any', cat: d.cat != null ? +d.cat : 9, sal: +d.sal || 0, w: 0, s: S.season, ws: S.week, hits: [], c0: agClubNow(), log: [] };
+  h.mand = { k: d.k, m: d.m === 'evid' ? 'evid' : 'disc', z: d.z || 'any', naz: (d.naz || []).filter(Boolean), pref: (d.pref || []).filter(x => x != null && S.clubs[x]).slice(0, 3), cat: d.cat != null ? +d.cat : 9, sal: +d.sal || 0, w: 0, s: S.season, ws: S.week, hits: [], c0: agClubNow(), log: [] };
   return d.m === 'evid' ? `Mandato a ${a.n}: lo saprà presto anche la tua società` : `Mandato a ${a.n}: lavorerà in silenzio`;
 }
 function agStop(txt) { const h = agHost(); if (!h || !h.mand) return ''; const k = h.mand.k; delete h.mand; if (agWho() === 'player' && S.player.req === 'pres' && k === 'prest') S.player.req = null; if (txt) addMsg('Procuratore — ' + (agOf() || { n: '' }).n, 'Mandato concluso', txt); return 'Mandato ritirato'; }
 function agClubNow() { const w = agWho(), h = agHost(); return w === 'player' ? S.player.clubId : h.job ? h.job.clubId : null; }
 function agZoneOk(c, z) {
   if (!c) return false;
+  if (z && typeof z === 'object') {        // V.0.34.0: il mandato intero (zona, paesi scelti, casa)
+    const M = z; if (M.naz && M.naz.length && c.nat) return M.naz.includes(c.nat);
+    if (c.nat) return M.z === 'estero' || M.z === 'solo';
+    if (M.z === 'solo') return false;
+    if (M.z === 'casa') { const h = (S.vita && (S.vita.seek || S.vita.home)) || S.player; return h && h.geo != null && cityDist(c, h) * 11 <= 60; }
+    return agZoneOk(c, M.z === 'estero' ? 'any' : M.z);
+  }
   if (z === 'estero') return true;
   if (c.nat) return false;
   const g = c.geo; return z === 'any' || (z === 'nord' && g <= 33) || (z === 'centro' && g > 33 && g <= 62) || (z === 'sud' && g > 62);
@@ -307,7 +316,7 @@ function agPress(x) {
 // V.0.27.2: da minorenne il procuratore cerca un altro settore giovanile (in Italia; all'estero dai 16 anni solo nell'Unione Europea, come per gli osservatori)
 function agTrasfYouth(a, M, from) {
   const p = S.player, c = myClub(), age = ageFloat(), o = ovr(), evid = M.m === 'evid', cur = c ? youthStrAt(c, age) : 0;
-  const pool = ytc().filter(x => x.id !== p.clubId && x.tier <= Math.max(M.cat, 0) && agZoneOk(x, M.z === 'estero' ? 'any' : M.z) && youthStrAt(x, age) <= o + 3 && youthStrAt(x, age) >= Math.min(cur, o) - 6
+  const pool = ytc().filter(x => x.id !== p.clubId && x.tier <= Math.max(M.cat, 0) && agZoneOk(x, M.z === 'estero' || M.z === 'solo' ? 'any' : M.z) && youthStrAt(x, age) <= o + 3 && youthStrAt(x, age) >= Math.min(cur, o) - 6
     && !M.hits.some(z => z.id === x.id && z.w > M.w - 8));
   const nC = (evid ? 2 : 1) + (a.q >= 12 ? 1 : 0), got = [];
   for (let i = 0; i < nC && pool.length; i++) {
@@ -327,11 +336,12 @@ function agTrasfYouth(a, M, from) {
 }
 function agTrasfPlayer(a, M, from) {
   const p = S.player, c = myClub(), o = ovr(), evid = M.m === 'evid';
-  const cur = c ? c.tier : 8, pool = S.clubs.filter(x => x.id !== p.clubId && (!p.loan || x.id !== p.loan.o) && !(x.parent != null) && x.tier <= Math.max(M.cat, 0) + 0 && agZoneOk(x, M.z)
+  const cur = c ? c.tier : 8, pool = S.clubs.filter(x => x.id !== p.clubId && (!p.loan || x.id !== p.loan.o) && !(x.parent != null) && x.tier <= Math.max(M.cat, 0) + 0 && agZoneOk(x, M)
     && x.str <= o + 5 && x.str >= o - 7 && (!x.nat || ageNow() >= 18) && !M.hits.some(z => z.id === x.id && z.w > M.w - 8));
   const nC = (evid ? 2 : 1) + (a.q >= 12 ? 1 : 0), sc = p.scouts || (p.scouts = {}), got = [];
-  for (let i = 0; i < nC && pool.length; i++) {
-    const x = pool.splice(rint(0, pool.length - 1), 1)[0];
+  const prefs = (M.pref || []).map(id => club(id)).filter(x => x && x.id !== p.clubId && !M.hits.some(z => z.id === x.id && z.w > M.w - 6));   // V.0.34.0: le squadre che hai indicato, per prime
+  for (let i = 0; i < nC && (pool.length || prefs.length); i++) {
+    const x = prefs.length ? prefs.shift() : pool.splice(rint(0, pool.length - 1), 1)[0];
     const ok = R() < clamp(sig((o - x.str + 3) / 3) * agPow(a, 'trasf') * (evid ? 1.15 : 1) * (M.z === 'estero' && x.nat ? 1.1 : 1), 0.05, 0.92);
     const e = sc[x.id] || (sc[x.id] = { i: 0, n: 0 }); e.ag = 1;
     if (ok) e.i = clamp(e.i + rint(22, 40) * (evid ? 1.2 : 1), 0, 100);
@@ -343,7 +353,7 @@ function agTrasfPlayer(a, M, from) {
     (c && pTied() ? `\n\nSei sotto contratto: ${mkSess(cur).open ? 'il mercato è aperto, chi ti vuole deve accordarsi con ' + c.name + '.' : 'le offerte possono arrivare solo quando si apre il mercato.'}` : ''));
   // un'offerta da chi è più interessato (al massimo una ogni 3 settimane)
   if (M.lastOff && M.w - M.lastOff < 3) return;
-  const best = Object.entries(sc).map(([id, e]) => ({ x: club(+id), e })).filter(o2 => o2.x && o2.e.ag && o2.e.i >= 60 && o2.x.id !== p.clubId && o2.x.tier <= M.cat && agZoneOk(o2.x, M.z)).sort((u, v) => v.e.i - u.e.i)[0];
+  const best = Object.entries(sc).map(([id, e]) => ({ x: club(+id), e })).filter(o2 => o2.x && o2.e.ag && o2.e.i >= 60 && o2.x.id !== p.clubId && o2.x.tier <= M.cat && agZoneOk(o2.x, M)).sort((u, v) => v.e.i - u.e.i)[0];
   if (!best || !(mkSess(best.x.tier).open || p.status === 'free')) return;
   const x = best.x, years = ageNow() < 24 ? rint(2, 4) : rint(1, 3);
   let sal = Math.round(salaryFor(Math.min(x.tier, 8), o) * (typeof fxSal === 'function' ? fxSal(x) : 1) * rnd(0.95, 1.15) * (1 + a.q / 120) / 100) * 100;
@@ -357,7 +367,7 @@ function agTrasfPlayer(a, M, from) {
 function agTrasfJob(a, M, from) {
   const h = agHost(), who = agWho(), evid = M.m === 'evid', rep = h.rep || 0;
   if (M.lastOff && M.w - M.lastOff < 6) return;
-  const p = S.player, pool = itc().filter(c => c.id !== agClubNow() && c.parent == null && c.tier <= M.cat && agZoneOk(c, M.z) &&
+  const p = S.player, pool = itc().filter(c => c.id !== agClubNow() && c.parent == null && c.tier <= M.cat && agZoneOk(c, M) &&
     (who === 'coach' ? qualified(c.id, 'S', 'capo') && Math.abs(prestige(c.id, 'S', 'capo') - rep) < 14 : execReq(c.id, h.job ? h.job.role : 'ds').ok && Math.abs(execPrestige(c.id, h.job ? h.job.role : 'ds') - rep) < 14));
   if (!pool.length) { if (M.w % 4 === 0) addMsg(from, 'Per ora niente', 'Con i paletti che mi hai dato non trovo posti adatti: prova ad allargare la zona o la categoria.'); return; }
   const ch = (0.07 + a.q / 160) * agPow(a, 'trasf') * (evid ? 1.6 : 1) * (S.week > END_WEEK || S.week < 6 ? 1.6 : 0.7);
@@ -409,7 +419,7 @@ function agPanelHTML() {
   }
   html += agCardHTML(a, 0, true) + `<div class="row" style="margin-top:6px"><button class="no" id="bAgFire">Licenzia il procuratore</button></div>`;
   if (M) html += `<h3 style="margin-top:12px">Mandato in corso</h3><div class="kv"><span>Obiettivo</span><span><b>${esc(AG_MK[M.k])}</b></span><span>Modo</span><span>${M.m === 'evid' ? 'evidente' : 'discreto'}${M.leak ? ' (la voce è uscita)' : ''}</span>
-     ${M.k === 'trasf' ? `<span>Paletti</span><span>${esc(AG_ZONE[M.z])} · ${M.cat >= 9 ? 'qualsiasi categoria' : 'almeno ' + esc(TIERS[M.cat].name)}${M.sal ? ' · almeno ' + eur(M.sal) + ' a stagione' : ''}</span>` : ''}
+     ${M.k === 'trasf' ? `<span>Paletti</span><span>${esc(AG_ZONE[M.z] || M.z)}${M.naz && M.naz.length ? ' · paesi: ' + M.naz.map(n => esc(agNatName(n))).join(', ') : ''}${M.pref && M.pref.length ? ' · squadre preferite: ' + M.pref.map(id => esc(club(id).name)).join(', ') : ''} · ${M.cat >= 9 ? 'qualsiasi categoria' : 'almeno ' + esc(TIERS[M.cat].name)}${M.sal ? ' · almeno ' + eur(M.sal) + ' a stagione' : ''}</span>` : ''}
      <span>Da</span><span>${M.w} ${M.w === 1 ? 'settimana' : 'settimane'} (dura al massimo 26)</span>
      ${M.hits.length ? `<span>Società sentite</span><span>${[...new Set(M.hits.map(z => z.id))].slice(-10).map(id => { const z = M.hits.filter(q => q.id === id).pop(); return `${esc(club(id).name)} ${z.ok ? '<span class="ok-t">✔</span>' : '<span class="bad-t">✖</span>'}`; }).join(' · ')}</span>` : ''}</div>
      <div class="row" style="margin-top:8px"><button class="no" id="bAgStop">Ritira il mandato</button></div>`;
@@ -418,6 +428,8 @@ function agPanelHTML() {
      <span>Modo</span><span><select id="agM" style="width:auto">${Object.entries(AG_MODE).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></span>
      <span>Zona (cambio squadra)</span><span><select id="agZ" style="width:auto">${Object.entries(AG_ZONE).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></span>
      <span>Categoria (cambio squadra)</span><span><select id="agC" style="width:auto">${catOpts}</select></span>
+     ${agNats().length ? `<span>Paesi (se scegli l'estero)</span><span style="display:flex;flex-wrap:wrap;gap:4px 10px">${agNats().map(n => `<label style="white-space:nowrap;font-size:.85rem"><input type="checkbox" class="agN" value="${n}"> ${esc(agNatName(n))}</label>`).join('')}</span>` : ''}
+     <span>Squadre preferite (fino a 3)</span><span><input id="agP" list="agPL" placeholder="scrivi il nome, separa con la virgola" style="width:100%"><datalist id="agPL">${S.clubs.filter(c => c.parent == null && c.tier <= 6).slice(0, 2500).map(c => `<option value="${esc(c.name)}">`).join('')}</datalist></span>
      ${who === 'player' && S.player.status !== 'youth' ? `<span>Stipendio minimo (€ a stagione)</span><span><input id="agS" type="number" min="0" step="1000" value="0" style="width:140px"></span>` : ''}</div>
      <p class="mute" style="font-size:.8rem">Discreto: meno contatti, nessun danno finché la voce non esce (un procuratore aggressivo si lascia scappare di più). Evidente: più società sentite e più pressione su ${who === 'player' ? 'la tua società, ma il mister e lo spogliatoio se la legano al dito' : 'chi deve decidere, ma la fiducia del presidente cala'}. Il procuratore ti manda i resoconti in Posta.</p>
      <div class="row"><button class="pri" id="bAgGo">Dai il mandato</button></div>`;
@@ -427,5 +439,6 @@ function agPanelBind() {
   document.querySelectorAll('[data-ag]').forEach(b => b.onclick = () => { toast(agHire(+b.dataset.ag)); saveLocal(); render(); });
   if ($('#bAgFire')) $('#bAgFire').onclick = () => { toast(agFire()); saveLocal(); render(); };
   if ($('#bAgStop')) $('#bAgStop').onclick = () => { toast(agStop('')); saveLocal(); render(); };
-  if ($('#bAgGo')) $('#bAgGo').onclick = () => { toast(agStart({ k: $('#agK').value, m: $('#agM').value, z: $('#agZ').value, cat: +$('#agC').value, sal: $('#agS') ? +$('#agS').value : 0 })); saveLocal(); render(); };
+  if ($('#bAgGo')) $('#bAgGo').onclick = () => { const naz = [...document.querySelectorAll('.agN:checked')].map(x => x.value), pref = ($('#agP') ? $('#agP').value : '').split(',').map(t => t.trim().toLowerCase()).filter(Boolean).map(t => (S.clubs.find(c => c.parent == null && c.name.toLowerCase() === t) || {}).id).filter(x => x != null);
+    toast(agStart({ k: $('#agK').value, m: $('#agM').value, z: $('#agZ').value, cat: +$('#agC').value, sal: $('#agS') ? +$('#agS').value : 0, naz, pref })); saveLocal(); render(); };
 }

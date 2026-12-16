@@ -165,8 +165,9 @@ function lmMake(o) {
     const n = rint(2, 4), ks = Array.from({ length: n }, () => rint(55, 86)).sort((a, b) => a - b);
     ks.forEach((k, j) => {
       const cand = T[s].map((q, i) => i).filter(i => T[s][i].r !== 'P' && !slotAt(T[s][i], 999).me && !T[s][i].hist.length && !(s === mySide && T[s][i].me));
-      if (!cand.length || !benches[s].length) return;
-      const i = cand[Math.floor(rng() * cand.length)], q = T[s][i], b = benches[s].find(x => x.r === q.r) || benches[s][0];
+      const bs = benches[s].filter(x => !x.me);   // V.0.34.0: tu entri solo quando lo dice il tuo tabellino (prima potevi entrare due volte)
+      if (!cand.length || !bs.length) return;
+      const i = cand[Math.floor(rng() * cand.length)], q = T[s][i], b = bs.find(x => x.r === q.r) || bs[0];
       benches[s] = benches[s].filter(x => x !== b);
       const usedN = new Set(T[s].flatMap(z => [z.num].concat((z.hist || []).map(h => h.num)))); let nn = b.num && !usedN.has(b.num) ? b.num : 12; while (usedN.has(nn)) nn++;   // numeri di maglia diversi da chi è già in campo
       q.hist.push({ k, id: b.id, n: b.n, num: nn, r: q.r });

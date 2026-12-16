@@ -621,6 +621,8 @@ function pRequest(k) {
 // un club ti vuole ma sei sotto contratto: prima deve convincere la tua società
 function pTransferOffer(x, years, sal) {
   const p = S.player, c = myClub(), rk = pRank(), V = pValue(), fee = Math.round(V * rnd(0.7, 1.15) / 500) * 500;
+  // V.0.34.0: non solo acquisti: chi ti vuole può chiederti in prestito (più spesso se sei giovane o giochi poco)
+  if (!p.loan && !S.msgs.some(m => m.type === 'offer' && m.state === 'open' && m.offer.loan) && R() < (ageNow() <= 23 || rk === 'rot' || rk === 'esu' ? 0.45 : 0.15) && rk !== 'tit') { pLoanOffer(x, x.tier < c.tier, true); return; }
   const ok = p.req === 'cess' ? fee >= V * 0.55 : p.req === 'cessNo' ? fee >= V * 1.5 : rk === 'esu' ? fee >= V * 0.5 : rk === 'rot' ? fee >= V * 0.85 && R() < 0.75 : fee >= V * 1.25;
   if (!ok) {
     if (mkNow() - (MK().rejW || -99) < 6) return;          // non più di un avviso ogni sei settimane
@@ -656,9 +658,14 @@ function pLoanWeek() {
   // in categoria superiore (per mettersi in vetrina) o più in basso (per giocare)
   const o = ovr(), pool = itc().filter(x => x.id !== c.id && (up ? x.tier < c.tier && x.tier >= c.tier - 1 && x.str <= o + 5 && x.str >= o - 2 : x.tier >= c.tier && x.tier <= c.tier + 2 && x.str <= o + 1 && x.str >= o - 5) && mkSess(x.tier).open);
   if (!pool.length) return;
-  const x = pick(pool), t = lnGen(playerValue(o, ageNow(), c.tier), p.ruolo, x.id);
+  pLoanOffer(pick(pool), up, false);
+}
+// V.0.34.0: l'offerta di prestito (chiesta da te, o un club che ti vuole e propone il prestito alla tua società)
+function pLoanOffer(x, up, ask) {
+  const p = S.player, c = myClub(), o = ovr();
+  const t = lnGen(playerValue(o, ageNow(), c.tier), p.ruolo, x.id);
   t.nc = { years: rint(2, 4), salary: Math.round(Math.max(p.contract.salary, salaryFor(x.tier, o)) * rnd(1, 1.15) / 100) * 100 };   // il contratto se scatta il riscatto
-  addMsg('Direttore sportivo — ' + c.name, 'Prestito al ' + x.name, `${x.name} (${lgName(x)}) ti chiede in prestito: ${up ? 'è una categoria sopra la tua, la vetrina che cercavi' : 'lì giocheresti con continuità'}. La società è d'accordo, decidi tu.\n\n${pLoanTerms(t, c, x)}`,
+  addMsg('Direttore sportivo — ' + c.name, 'Prestito al ' + x.name, `${x.name} (${lgName(x)}) ${ask ? 'si è fatto avanti per te: non vuole comprarti, ma ti chiede in prestito' : 'ti chiede in prestito'}: ${up ? 'è una categoria sopra la tua, la vetrina che cercavi' : 'lì giocheresti con continuità'}. La società è d'accordo, decidi tu.\n\n${pLoanTerms(t, c, x)}`,
     { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'senior', loan: 1, up: up ? 1 : 0, dr: t.f !== 'pre' ? 1 : 0, lt: t, years: p.contract.years, salary: p.contract.salary }, exp: S.week + 2 });
 }
 // le condizioni del prestito, scritte per il calciatore

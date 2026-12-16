@@ -306,6 +306,15 @@ function dbMove(x, to, t, fee) {
   if (typeof exArrive === 'function') exArrive(x, to);             // un ex compagno arriva da noi
 }
 // le altre squadre comprano e firmano svincolati nelle sessioni vere della loro categoria (market.js)
+/* V.0.34.0: nei dilettanti si gioca vicino a casa. Chi arriva da lontano è un'eccezione (trasferito per lavoro o studio). */
+const AMA_KM = { 3: 500, 4: 140, 5: 80, 6: 50, 7: 35, 8: 35 };
+function amaFar(c, x) {
+  if (!c || c.nat || c.tier < 3 || !AMA_KM[c.tier]) return false;
+  const lc = x.cl >= 0 ? x.cl : (x.h && x.h.length ? x.h[x.h.length - 1][1] : null), z = lc != null && lc >= 0 ? S.clubs[lc] : null;
+  if (!z) return c.tier >= 5 && R() > 0.3;
+  if (z.nat) return R() > 0.03;
+  return cityDist(c, z) * 11 > AMA_KM[c.tier] && R() > 0.03;
+}
 function dbMarketWeek() {
   if (!dbOn()) return;
   if (S.week === 19 && typeof bSeasonMoves === 'function') bSeasonMoves(true);   // gennaio: la prima squadra pesca dalla seconda
@@ -335,13 +344,14 @@ function dbMarketWeek() {
         const need = cnt[r] < DB_TARGET[r] || (weak && weak.ovr < target - 2.5 && R() < 0.3);
         if (!need) continue;
         let cand = null, t = 'firma';
-        const fr = free[r]; for (let k = 0; k < fr.length; k++) { const x = fr[k]; if (x.cl !== -1) continue; if (x.ovr <= target + 2.5 && x.ovr >= target - 5) { cand = x; break; } }
+        const fr = free[r]; for (let k = 0; k < fr.length; k++) { const x = fr[k]; if (x.cl !== -1) continue; if (c.tier >= 3 && amaFar(c, x)) continue; if (x.ovr <= target + 2.5 && x.ovr >= target - 5) { cand = x; break; } }
         if (!cand && open && R() < 0.6) {
           const arr = byRole[r], from = lowIdx(arr, target - 1), to = lowIdx(arr, target + 3.5), pool = [];
           for (let k = from; k < to && pool.length < 8; k++) {
             const x = arr[(from + Math.floor(R() * (to - from)))]; if (!x || x.cl < 0 || x.cl === c.id || x.cl === mine || x.noSell || x.ln || x.pre) continue;
             const z = club(x.cl); if (z.str >= target - 0.5 || Math.abs(z.tier - c.tier) > 2 || !T[z.tier].open) continue;
             if (rosterOf(z.id).filter(y => y.ruolo === r).length <= XI_N[r] + 1) continue;
+            if (c.tier >= 3 && amaFar(c, x)) continue;
             pool.push(x);
           }
           if (pool.length) { cand = pool.sort((a, b) => b.ovr - a.ovr)[0]; t = 'acquisto'; }
@@ -357,7 +367,7 @@ function dbMarketWeek() {
   fx.sort((a, b) => b.ovr - a.ovr).slice(0, 25).forEach(x => {
     if (R() > 0.35) return;
     const opts = S.clubs.filter(c => !c.nat && c.id !== mine && c.parent == null && lgLive(c) && (T[c.tier].open || T[c.tier].free) && c.str >= x.ovr - 4 && c.str <= x.ovr + 3 && rosterOf(c.id).length < 28);
-    if (!opts.length) return; const c = pick(opts); dbMove(x, c.id, 'firma'); delete x.w; delete x.cr; touched.add(c.id);
+    const o2 = opts.filter(c => !(c.tier >= 3 && amaFar(c, x))); if (!o2.length) return; const c = pick(o2); dbMove(x, c.id, 'firma'); delete x.w; delete x.cr; touched.add(c.id);
   });
   if (S.week <= END_WEEK) touched.forEach(id => { if (id !== mine) club(id).str = Math.round(clubStrDB(id) * 10) / 10; });
 }
