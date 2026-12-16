@@ -614,7 +614,7 @@ function vitaOfferNote(cid) {
 // pannello
 function vitaHTML(compact) {
   const v = V(), pa = v.partner, who = vitaWho(), now = bondNow(), g = pa ? vitaPn(pa.g) : null;
-  const bar = x => `<span class="bar" style="display:inline-block;width:90px;height:7px;background:#333;border-radius:4px;vertical-align:middle"><span style="display:block;height:7px;width:${Math.round(x)}%;background:${x >= 60 ? '#4caf50' : x >= 35 ? '#e0b000' : '#d9534f'};border-radius:4px"></span></span> ${Math.round(x)}`;
+  const bar = x => uiBar(x, { w: 90, num: 1 });
   const jobOk = vitaPlayerJobOk(), c = who === 'player' ? myClub() : null, pro = c && c.tier <= 2;
   return `<div class="card" id="vitaCard"><h3>La tua vita</h3><div class="kv">
     <span>Casa</span><span>${esc(v.home.city)}</span>
@@ -884,7 +884,7 @@ function vaDebWeek() { const v = S.vita; if (!v || !v.debF || !v.debF.length) re
     return false; }); }
 
 // la pagina
-function vaBar(x) { return `<span style="display:inline-block;width:80px;height:7px;background:#333;border-radius:4px;vertical-align:middle"><span style="display:block;height:7px;width:${Math.round(x)}%;background:${x >= 60 ? '#4caf50' : x >= 35 ? '#e0b000' : '#d9534f'};border-radius:4px"></span></span> ${Math.round(x)}`; }
+function vaBar(x) { return uiBar(x, { w: 80, num: 1 }); }
 function vaLast(p) { const w = bondNow() - (p.lc || bondNow()); return w <= 1 ? 'di recente' : w < 5 ? w + ' settimane fa' : w < 52 ? Math.round(w / 4.3) + ' mesi fa' : 'più di un anno fa'; }
 function vaBtns(p, ks) { return ks.map(k => `<button data-va="${k}:${p.id}" style="margin:2px">${VA_ACT[k].n}${VA_ACT[k].cost && ageNow() >= 16 ? ' · ' + eur(VA_ACT[k].cost) : ''}</button>`).join(''); }
 function vitaPage() {

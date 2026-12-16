@@ -243,7 +243,7 @@ function dsMisterView() {
   const rl = dsRelTxt(st.rel), k = S.exec.cl.coach, rq = st.req && DB.pl[st.req.pid];
   return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">
    <div class="card"><h2>L'allenatore: ${esc(dsCoach())}</h2><div class="kv">
-    <span>Rapporto con te</span><span><span class="cbar" style="display:inline-block;width:120px;vertical-align:middle"><i style="width:${st.rel}%;background:${st.rel >= 55 ? '#16a34a' : st.rel >= 35 ? '#f59e0b' : '#dc2626'}"></i></span> <b class="${rl[1]}">${rl[0]}</b> (${Math.round(st.rel)})</span>
+    <span>Rapporto con te</span><span>${uiBar(st.rel, { w: 120 })} <b class="${rl[1]}">${rl[0]}</b> (${Math.round(st.rel)})</span>
     <span>Qualità</span><span>${starsOf(k.q * 5)}</span>
     <span>Le tue indicazioni</span><span>${DS_LINE[st.line]}</span>
     ${rq ? `<span>Gli hai chiesto</span><span>di far giocare <b>${esc(mkNm(rq))}</b> (${st.req.k === 'cup' ? 'in coppa' : st.req.k === 'any' ? 'la prossima partita' : 'in campionato'})${st.req.done ? ' — fatto, aspetta il suo giudizio' : ''}</span>` : ''}</div>

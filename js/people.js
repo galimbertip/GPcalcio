@@ -225,7 +225,7 @@ function figsHTML(cid, actions) {
 }
 function figRelBar(cid, r) {
   const v = figRel(cid, r); if (v == null) return '';
-  return `<div class="bar" style="width:90px;display:inline-block;vertical-align:middle" title="Rapporto con te: ${Math.round(v)}/100"><i style="width:${v}%;background:${v < 35 ? 'var(--bad)' : v < 60 ? 'var(--warn)' : 'var(--ok)'}"></i></div>`;
+  return uiBar(v, { w: 90, title: 'Rapporto con te: ' + Math.round(v) + '/100' });
 }
 function figRel(cid, r) {
   const co = S.coach; if (S.mode !== 'coach' || !co || !co.job || co.job.clubId !== cid) return null;

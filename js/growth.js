@@ -58,7 +58,7 @@ function growthWeek() {
 function chemHTML(t) {
   const xi = tacXI(t, false), P = chemPairs(t, xi).map(([a, b]) => [a, b, chemOf(t, a, b)]).sort((p, q) => q[2] - p[2]);
   if (!P.length) return '';
-  const bar = v => `<span class="cbar" title="${Math.round(v)}/100"><i style="width:${v}%;background:${v >= 70 ? '#22c55e' : v >= 45 ? '#a3e635' : v >= 30 ? '#f59e0b' : '#ef4444'}"></i></span>`;
+  const bar = v => uiBar(v, { w: 42, title: Math.round(v) + '/100' });
   const b = chemBonus(t, xi);
   return `<div class="card"><h3>Intesa in campo</h3><p class="mute" style="font-size:.85rem;margin-top:0">Le coppie di compagni vicini nella tua disposizione: più giocano insieme, più si intendono. Vale ${b >= 0 ? '+' : ''}${b.toFixed(2)} sulla forza della squadra.</p>
     <table class="nosort">${P.slice(0, 14).map(([x, y, v]) => `<tr><td>${esc(x.cognome)} – ${esc(y.cognome)}</td><td>${bar(v)}</td><td class="mute">${v >= 70 ? 'affiatati' : v >= 45 ? 'si conoscono' : v >= 30 ? 'da rodare' : 'quasi sconosciuti'}</td></tr>`).join('')}</table></div>`;

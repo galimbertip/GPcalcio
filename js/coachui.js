@@ -25,7 +25,7 @@ function licBadges() {
   const co = S.coach;
   return LIC_ORDER.map(l => `<span class="pill ${hasLic(l) ? 'lic-on' : 'lic-off'}">${LIC[l]}</span>`).join(' ');
 }
-function confBar(v) { return `<div class="bar"><i style="width:${v}%;background:${v < 25 ? 'var(--bad)' : v < 50 ? 'var(--warn)' : 'var(--ok)'}"></i></div>`; }
+function confBar(v) { return uiBar(v, { full: 1 }); }
 
 CVIEWS.home = () => {
   const p = S.player, co = S.coach, j = co.job, c = j ? club(j.clubId) : null;

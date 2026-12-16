@@ -30,7 +30,7 @@ function fatLab(f) { return f < 25 ? ['fresco', 'ok-t'] : f < 50 ? ['riposato', 
 function strLab(s) { return s < 30 ? ['sereno', 'ok-t'] : s < 55 ? ['normale', ''] : s < 75 ? ['teso', 'warn-t'] : ['sotto pressione', 'bad-t']; }
 function condBar(x) {
   const cond = Math.round(100 - fatOf(x)), r = resting(x, dayNow());
-  return `<span class="cbar" title="Condizione fisica ${cond}% · ${fatLab(100 - cond)[0]}${r ? ' · a riposo' : ''}"><i style="width:${cond}%;background:${cond > 75 ? '#22c55e' : cond > 50 ? '#a3e635' : cond > 28 ? '#f59e0b' : '#ef4444'}"></i></span>${r ? ' <span title="A riposo">💤</span>' : ''}`;
+  return `<span class="cbar" title="Condizione fisica ${cond}% · ${fatLab(100 - cond)[0]}${r ? ' · a riposo' : ''}"><i class="${cond > 75 ? 'tn5' : cond > 50 ? 'tn4' : cond > 28 ? 'tn3' : 'tn1'}" style="width:${cond}%"></i></span>${r ? ' <span title="A riposo">💤</span>' : ''}`;
 }
 function condCells(x) {
   const s = Math.round(strOf(x)), sl = strLab(s);

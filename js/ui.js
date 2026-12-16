@@ -122,7 +122,10 @@ function crest(c, big) {
   if (!c) return `<span class="crest${big ? ' big' : ''}" style="background:#333;color:#999">—</span>`;
   return `<span class="crest2${big ? ' big' : ''}" title="${esc(c.name)}">${crestSVG(c, big)}</span>`;
 }
-function starStr(n) { let s = ''; for (let i = 1; i <= 5; i++) s += n >= i ? '★' : n >= i - 0.5 ? '<span class="half">★</span>' : '<span class="empty">★</span>'; return `<span class="stars">${s}</span>`; }
+function starStr(n) { let s = ''; for (let i = 1; i <= 5; i++) s += `<i class="st${n >= i ? ' f' : n >= i - 0.5 ? ' h' : ''}"></i>`; return `<span class="stars" title="${n} su 5">${s}</span>`; }   // V.0.40.0: stelle disegnate, uguali su ogni dispositivo
+// V.0.40.0: la barra unica per i valori 0-100 (5 fasce di colore uguali in tutto il gioco)
+function uiTone(v) { return v >= 80 ? 'tn5' : v >= 65 ? 'tn4' : v >= 45 ? 'tn3' : v >= 30 ? 'tn2' : 'tn1'; }
+function uiBar(v, o) { o = o || {}; v = clamp(+v || 0, 0, 100); return `<span class="ubar${o.full ? ' full' : ''}"${o.w ? ` style="--w:${o.w}px"` : ''}${o.title ? ` title="${esc(o.title)}"` : ''}><i class="${uiTone(v)}" style="width:${Math.round(v)}%"></i></span>${o.num ? `<span class="unum">${Math.round(v)}</span>` : ''}`; }
 function aCls(v) { return v < 6 ? 'a1' : v < 11 ? 'a2' : v < 16 ? 'a3' : 'a4'; }
 function toast(t) { document.querySelectorAll('.toast').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
 function modal(title, body, buttons, getter) {
@@ -154,7 +157,7 @@ function showTitle() {
     <div id="tSlots" style="display:none;max-width:720px;margin:18px auto;text-align:left" class="card"><h3>Le tue carriere</h3><div id="slotBox">${slotsHTML()}</div></div>
     <p class="mute" id="tCloud" style="max-width:560px;margin:14px auto;font-size:.8rem">${CLOUD.st === 'on' ? cloudStHTML() : ''}</p>
     </div></div>${verTag()}`;
-  if ($('#bLoad')) $('#bLoad').onclick = async () => { if (typeof DB_READY !== 'undefined') await DB_READY; const a = slotsGet().find(x => x.act); if (a && CLOUD.idx && CLOUD.idx[a.gid]) return slotOpen(a.gid); loadLocal(); bootGame(); };   // l'anagrafe arriva da IndexedDB
+  if ($('#bLoad')) $('#bLoad').onclick = async () => { if (typeof DB_READY !== 'undefined') await dbReadyFresh(); const a = slotsGet().find(x => x.act); if (a && CLOUD.idx && CLOUD.idx[a.gid]) return slotOpen(a.gid); loadLocal(); bootGame(); };   // l'anagrafe arriva da IndexedDB
   $('#bNew').onclick = async () => { if (hasLocal() && !(await slotStash())) return; S = null; DB = null; showCreate(); };
   if ($('#bSlots')) $('#bSlots').onclick = () => { const t = $('#tSlots'); t.style.display = t.style.display === 'none' ? '' : 'none'; };
   slotsBind(showTitle);
@@ -392,7 +395,7 @@ VIEWS.home = () => {
       <span>Potenziale (stima)</span><span>${starStr(stars(pl))} – ${starStr(stars(ph))}</span>
       ${ageNow() < 20 ? `<span>Tra i coetanei</span><span>${peerLabel(o)}</span>` : `<span>Livello da</span><span>${levelLabel(o)}</span>`}
       <span>Morale</span><span>${moraleTxt(p.morale)}</span>
-      <span>Condizione</span><span><div class="bar"><i style="width:${p.cond}%"></i></div></span>
+      <span>Condizione</span><span>${uiBar(p.cond, { full: 1 })}</span>
       ${p.injury ? `<span>Infortunio</span><span class="bad-t">${esc(p.injuryName)} · ${p.injury} sett.</span>` : ''}
       ${p.squal > 0 ? `<span>Squalifica</span><span class="bad-t">${p.squal} ${p.squal > 1 ? 'partite' : 'partita'}</span>` : ''}
       ${p.benched > 0 ? `<span>Mister</span><span class="bad-t">fuori la prossima partita</span>` : ''}
@@ -609,7 +612,7 @@ VIEWS.allen = () => {
     <div class="card"><h3>Cosa alleni questa settimana</h3>${focus.map(([n, v]) => `<div class="attr"><span>${n}</span><span style="flex:1;margin-left:12px"><div class="bar"><i style="width:${v / fmax * 100}%"></i></div></span></div>`).join('')}</div>
     <div class="card"><h3>Mister, squadra e tu</h3><div class="kv">
      <span>Impegno</span><span><select id="tImp" style="width:auto">${Object.entries(IMPEGNO).map(([k, v]) => `<option value="${k}" ${p.train.imp === k ? 'selected' : ''}>${v.n}</option>`).join('')}</select></span>
-     <span>Fiducia del mister</span><span>${c ? `<div class="bar"><i style="width:${fid}%;background:${fid < 30 ? 'var(--bad)' : fid < 60 ? 'var(--warn)' : 'var(--ok)'}"></i></div>` : '—'}</span>
+     <span>Fiducia del mister</span><span>${c ? uiBar(fid, { full: 1 }) : '—'}</span>
      <span>Giudizio</span><span>${c ? fidTxt(fid) : 'Nessun allenatore'}</span>
      <span>Spogliatoio</span><span>${c ? spBar(p.sp) : '—'}</span>
      <span>Condizione</span><span>${Math.round(p.cond)}%</span>
@@ -622,7 +625,7 @@ VIEWS.allen = () => {
 function spBar(v) {
   v = v == null ? 50 : v;
   const t = v < 25 ? 'isolato' : v < 45 ? 'freddo' : v < 62 ? 'buono' : v < 80 ? 'ottimo' : 'leader';
-  return `<div class="row" style="gap:8px;flex-wrap:nowrap"><div class="bar" style="flex:1"><i style="width:${v}%;background:${v < 30 ? 'var(--bad)' : v < 55 ? 'var(--warn)' : 'var(--ok)'}"></i></div><span class="mute" style="font-size:.85rem">${t}</span></div>`;
+  return `<div class="row" style="gap:8px;flex-wrap:nowrap"><span style="flex:1">${uiBar(v, { full: 1 })}</span><span class="mute" style="font-size:.85rem">${t}</span></div>`;
 }
 function playerCalDecor(w, di) {
   if (w <= S.week) return null;
@@ -943,10 +946,10 @@ function slotTouch() {          // dopo ogni salvataggio automatico: aggiorna l'
 function slotParts() { return { s: JSON.stringify(S), d: DB && typeof dbEncode === 'function' ? dbEncode() : '' }; }
 // la carriera aperta va nel suo cassetto prima di aprirne un'altra (se in memoria non c'è, la si legge dal salvataggio automatico)
 async function slotStash() {
-  if (typeof DB_READY !== 'undefined') await DB_READY;
+  if (typeof DB_READY !== 'undefined') await dbReadyFresh();
   if (!S && hasLocal()) loadLocal();
   if (!S || !S.gameId) return true;
-  saveLocal(); if (typeof dbSaveNow === 'function') dbSaveNow();
+  saveLocalNow(); if (typeof dbSaveNow === 'function') dbSaveNow();
   const ok = IDB.ok ? await idbPut('slot:' + S.gameId, slotParts()) : false;
   const l = slotsGet(), x = l.find(z => z.gid === S.gameId); if (x) { x.loc = !!ok; x.act = false; slotsPut(l); }
   if (!ok) { const r = await modal('Spazio non disponibile', 'Questo browser non riesce a tenere da parte la carriera attuale. Esportala prima (Menu → Esporta salvataggio), oppure continua e verrà sostituita.', [['Annulla'], ['Continua comunque', 'pri']]); return r.i === 1; }
@@ -958,7 +961,7 @@ function loadParts(sTxt, dbTxt, msg) {
   if (dbTxt && typeof dbDecode === 'function') { DB = dbDecode(dbTxt); DB.gid = S.gameId; DB.dirty = true; }
   else if (typeof dbInit === 'function' && (S.mode === 'player' || !S.mode) && S.player.status !== 'retired') dbInit();
   if (DB) dbSaveNow();
-  SAVE_STALE = false; saveLocal(); bootGame(); toast(msg || 'Carriera caricata');
+  SAVE_STALE = false; saveLocalNow(); bootGame(); toast(msg || 'Carriera caricata');
 }
 async function slotOpen(gid) {
   const l = slotsGet(), x = l.find(z => z.gid === gid), cl = CLOUD.idx && CLOUD.idx[gid];
@@ -967,7 +970,7 @@ async function slotOpen(gid) {
     if (x && x.loc) { const r = await modal('Carica carriera', `Nel cloud c'è una versione più recente, salvata da ${esc(cl.devn || 'un altro dispositivo')} il ${new Date(cl.ver).toLocaleString('it-IT')} (${esc(seasonLabel(cl.season))}, settimana ${cl.week}). Quale apri?`, [['Annulla'], ['Quella di questo dispositivo'], ['Quella del cloud', 'pri']]); if (r.i === 0 || r.i < 0) return; if (r.i === 2) return cloudLoad(gid); }
     else return cloudLoad(gid);
   }
-  if (x && x.act && hasLocal()) { if (typeof DB_READY !== 'undefined') await DB_READY; if (S && S.gameId === gid) { bootGame(); return; } loadLocal(); bootGame(); return; }
+  if (x && x.act && hasLocal()) { if (typeof DB_READY !== 'undefined') await dbReadyFresh(); if (S && S.gameId === gid) { bootGame(); return; } loadLocal(); bootGame(); return; }
   if (!(await slotStash())) return;
   const t = IDB.ok ? await idbGet('slot:' + gid) : null;
   if (!t || !t.s) { toast('Questa carriera non è più su questo dispositivo'); return; }
@@ -1084,7 +1087,7 @@ if (typeof window !== 'undefined' && window.addEventListener) window.addEventLis
 
 /* ---------- il menu di gioco ---------- */
 let TITLE_ON = false;
-async function gameSave(quiet) { saveLocal(); if (typeof dbSaveNow === 'function') dbSaveNow(); if (CLOUD.st === 'on') { if (!quiet) toast('Salvato su questo dispositivo, ora nel cloud…'); return cloudSave({}); } if (!quiet) toast('Partita salvata'); return true; }
+async function gameSave(quiet) { saveLocalNow(); if (typeof dbSaveNow === 'function') dbSaveNow(); if (CLOUD.st === 'on') { if (!quiet) toast('Salvato su questo dispositivo, ora nel cloud…'); return cloudSave({}); } if (!quiet) toast('Partita salvata'); return true; }
 VIEWS.salva = () => `<div class="grid"><div class="card"><h3>Menu</h3>
    <div class="row" style="flex-direction:column;align-items:stretch;gap:8px;max-width:340px">
     <button class="pri" id="gmSave">💾 Salva</button><button id="gmNew">➕ Nuova carriera</button><button id="gmLoad">📂 Carica carriera</button><button id="gmExit">🚪 Esci</button></div>
@@ -1294,7 +1297,7 @@ function attrGrid(at, ruolo) {
   const groups = {}; ATTRS.forEach(([k, n, g]) => { if (g === 'Portiere' && ruolo !== 'P') return; (groups[g] = groups[g] || []).push([k, n]); });
   const col = v => v >= 15 ? 'ok-t' : v >= 10 ? '' : v >= 6 ? 'mute' : 'bad-t';
   return `<h3 style="margin-top:14px">Attributi</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">${Object.entries(groups).map(([g, l]) =>
-    `<div><div class="mute" style="font-size:.8rem;margin-bottom:4px">${g}</div>${l.map(([k, n]) => `<div class="row" style="justify-content:space-between;gap:6px"><span>${n}</span><b class="${col(at[k])}">${Math.round(at[k])}</b></div>`).join('')}</div>`).join('')}</div>`;
+    `<div><div class="mute" style="font-size:.8rem;margin-bottom:4px">${g}</div>${l.map(([k, n]) => `<div class="row" style="justify-content:space-between;gap:6px"><span>${n}</span><b class="atq ${aCls(at[k])}">${Math.round(at[k])}</b></div>`).join('')}</div>`).join('')}</div>`;
 }
 function playerCard(id) {
   if (S.mode === 'exec' && typeof mkMine === 'function' && mkMine() != null) return dsPlayerCard(id);
@@ -1429,6 +1432,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
+  ['V.0.40.0', ['Gioco molto più leggero: le settimane scorrono 5-6 volte più veloci, l\'estate e la fine stagione non bloccano più il browser', 'Salvataggio automatico a pezzi, senza scatti; meno della metà della memoria usata', 'Grafica: barre con 5 colori uguali in tutto il gioco, stelle disegnate, attributi a quadratini colorati, numeri allineati']],
   ['V.0.39.0', ['Nuova carriera: Procuratore, con la tua agenzia, gli assistiti, gli affari e i rivali', 'Allenatore: urla dalla panchina durante la partita', 'Protocollo commozione cerebrale', 'Editor nel Menu: nomi e colori delle società, il tuo nome, i nomi dei giocatori']],
   ['V.0.38.0', ['Presidente: luci, spogliatoi, bar e tribuna coperta, con i permessi del comune', 'Debiti con conseguenze: stipendi in ritardo, mercato bloccato, penalizzazioni, iscrizione a rischio', 'Sponsor di paese, volontari e cena sociale', 'Vita: le tue proposte si discutono in Posta (a volte ci vuole pensare)', 'Un figlio con i tempi giusti: si prova, il test positivo, 8 mesi di attesa']],
   ['V.0.37.0', ['Deadline Day: l\'ultima settimana di mercato', 'Sorteggi delle coppe da guardare con le palline', 'Report di metà stagione', 'Top 11 della giornata e della stagione, Top 50 giovani', 'Vita: proponi tu (convivenza, matrimonio, figli, casa, cane, viaggio…)', 'Contatta le società che ti seguono, in modo velato o esplicito', 'Under 21 per anno di nascita, come per l\'Europeo di categoria']],

@@ -42,7 +42,7 @@ function dbNewCoach(o) {
   const top = ['tat', 'tec', 'fis'].sort((p, q) => a[q] - a[p])[0];
   const x = { id, name: o.name || (pick(NOMI) + ' ' + pick(COGNOMI)), style: o.style || top, mod: o.mod || pick(MODULI), nato: Math.round((S.season + 0.67 - (o.age || rint(34, 64))) * 100) / 100,
     a, cl: o.cl == null ? -1 : o.cl, job: o.job || null, since: o.since || S.season, h: [] };
-  DB.co[id] = x; return x;
+  DB.co[id] = x; if (x.cl === -1) fcAdd(x); return x;
 }
 /* V.0.23.2 — campionati giocati, solo visualizzati o ignorati (scelti all'avvio, come in FM)
    S.lg = { ITA: { tier: 'play'|'view' }, ENG: 'play'|'view'|'off', ... }; senza S.lg (salvataggi di prima) si gioca tutto.
@@ -154,8 +154,25 @@ function dbSyncStr(first) {
 
 /* ---------- allenatori ---------- */
 function coachById(id) { return DB && DB.co[id]; }
-function coachOfClub(cid, job) { for (const id in DB.co) { const z = DB.co[id]; if (z.cl === cid && z.job === job) return z; } return null; }
-function freeCoaches() { return Object.values(DB.co).filter(z => z.cl === -1 && ageAtNato(z.nato) < 70); }
+// V.0.40.0: indice degli allenatori per società (prima si scorrevano tutti i 9.000 allenatori per ogni squadra). Si verifica a ogni uso: se è vecchio si rifà; se manca, ricerca completa
+let CO_IX = null, CO_IXD = null;
+function coIxBuild() { CO_IX = new Map(); CO_IXD = DB; for (const id in DB.co) { const z = DB.co[id]; if (z.cl != null && z.cl >= 0 && z.job) { const k = z.cl + ':' + z.job; if (!CO_IX.has(k)) CO_IX.set(k, z); } } }
+function coachOfClub(cid, job) {
+  if (!CO_IX || CO_IXD !== DB) coIxBuild();
+  const k = cid + ':' + job; let z = CO_IX.get(k);
+  if (z && z.cl === cid && z.job === job && DB.co[z.id] === z) return z;
+  if (z) { coIxBuild(); z = CO_IX.get(k); return z && z.cl === cid && z.job === job ? z : null; }
+  for (const id in DB.co) { const y = DB.co[id]; if (y.cl === cid && y.job === job) { CO_IX.set(k, y); return y; } }
+  return null;
+}
+// V.0.40.0: elenco degli allenatori liberi tenuto per la settimana (a fine stagione si assumono centinaia di allenatori)
+let FC_C = null;
+function freeCoaches() {
+  const k = S.season + ':' + S.week;
+  if (!FC_C || FC_C.d !== DB || FC_C.k !== k) { const o = []; for (const id in DB.co) { const z = DB.co[id]; if (z.cl === -1 && ageAtNato(z.nato) < 70) o.push(z); } FC_C = { d: DB, k, l: o }; }
+  FC_C.l = FC_C.l.filter(z => z.cl === -1); return FC_C.l.slice();
+}
+function fcAdd(z) { if (FC_C && FC_C.d === DB && z.cl === -1 && ageAtNato(z.nato) < 70 && !FC_C.l.includes(z)) FC_C.l.push(z); }
 function dbHireCoach(cid, job, youth) {
   const c = club(cid), lv = coachLevel(c.tier) - (youth ? 2.5 : 0);
   // mai richiamare chi è appena stato mandato via dallo stesso club (prima l'esonerato poteva tornare subito al suo posto)
@@ -164,12 +181,12 @@ function dbHireCoach(cid, job, youth) {
   const fxPool = c.nat ? pool.filter(z => z.naz === c.nat || (z.naz === 'ITA' && R() < 0.1)) : pool.filter(z => !z.naz || z.naz === 'ITA');   // V.0.25.7: all'estero allenatori del paese
   const z = fxPool.length ? pick(fxPool) : dbNewCoach({ level: lv, youth, name: c.nat && typeof natPerson === 'function' ? natPerson(c.nat) : null });
   z.naz = c.nat || 'ITA';
-  z.cl = cid; z.job = job; z.since = S.season;
+  z.cl = cid; z.job = job; z.since = S.season; if (CO_IX && CO_IXD === DB) CO_IX.set(cid + ':' + job, z);
   if (job === 'S') { c.coach = z.name; c.style = z.style; c.mod = z.mod; }
   dbTouch(); return z;
 }
 function coachQ(z) { return CAK.reduce((a, [k]) => a + z.a[k], 0) / CAK.length; }
-function releaseCoach(z) { if (!z) return; coachHist(z); z.cl = -1; z.job = null; dbTouch(); }
+function releaseCoach(z) { if (!z) return; coachHist(z); z.cl = -1; z.job = null; fcAdd(z); dbTouch(); }
 function coachHist(z) {
   if (z.cl < 0) return;
   const last = z.h[z.h.length - 1];
@@ -326,6 +343,7 @@ function dbMarketWeek() {
   const byRole = { P: [], D: [], C: [], A: [] }, free = { P: [], D: [], C: [], A: [] };
   for (const id in DB.pl) { const x = DB.pl[id]; if (busy.has(x.id)) continue; if (x.cl === -1) { if (ageAtNato(x.nato) <= 34 && !x.ext) free[x.ruolo].push(x); } else if (x.cl >= 0 && x.cl !== mine && !x.ln && !x.pre) byRole[x.ruolo].push(x); }
   for (const r in byRole) { byRole[r].sort((a, b) => a.ovr - b.ovr); free[r].sort((a, b) => b.ovr - a.ovr); }
+  const descIdx = (arr, v) => { let lo = 0, hi = arr.length; while (lo < hi) { const m = (lo + hi) >> 1; if (arr[m].ovr > v) lo = m + 1; else hi = m; } return lo; };   // lista decrescente: primo con ovr <= v
   const lowIdx = (arr, v) => { let lo = 0, hi = arr.length; while (lo < hi) { const m = (lo + hi) >> 1; if (arr[m].ovr < v) lo = m + 1; else hi = m; } return lo; };
   const touched = new Set();
   let clubs = shuffle(S.clubs.filter(c => c.id !== mine && (T[c.tier].open || T[c.tier].free) && lgLive(c)));
@@ -344,10 +362,10 @@ function dbMarketWeek() {
         const need = cnt[r] < DB_TARGET[r] || (weak && weak.ovr < target - 2.5 && R() < 0.3);
         if (!need) continue;
         let cand = null, t = 'firma';
-        const fr = free[r]; for (let k = 0; k < fr.length; k++) { const x = fr[k]; if (x.cl !== -1) continue; if (c.tier >= 3 && amaFar(c, x)) continue; if (x.ovr <= target + 2.5 && x.ovr >= target - 5) { cand = x; break; } }
+        const fr = free[r]; for (let k = descIdx(fr, target + 2.5); k < fr.length; k++) { const x = fr[k]; if (x.ovr < target - 5) break; if (x.cl !== -1) continue; if (c.tier >= 3 && amaFar(c, x)) continue; cand = x; break; }   // V.0.40.0: si parte dal livello giusto invece di scorrere tutti gli svincolati
         if (!cand && open && R() < 0.6) {
           const arr = byRole[r], from = lowIdx(arr, target - 1), to = lowIdx(arr, target + 3.5), pool = [];
-          for (let k = from; k < to && pool.length < 8; k++) {
+          for (let k = from, lim = from + Math.min(to - from, 60); k < lim && pool.length < 8; k++) {   // V.0.40.0: al massimo 60 tentativi a caso (prima anche decine di migliaia)
             const x = arr[(from + Math.floor(R() * (to - from)))]; if (!x || x.cl < 0 || x.cl === c.id || x.cl === mine || x.noSell || x.ln || x.pre) continue;
             const z = club(x.cl); if (z.str >= target - 0.5 || Math.abs(z.tier - c.tier) > 2 || !T[z.tier].open) continue;
             if (rosterOf(z.id).filter(y => y.ruolo === r).length <= XI_N[r] + 1) continue;
@@ -377,10 +395,25 @@ function atEnc(at, keys) { return keys.map(k => String.fromCharCode(40 + Math.ro
 function atDec(s, keys, q) { const o = {}; keys.forEach((k, i) => o[k] = (s.charCodeAt(i) - 40) / (q || 4)); return o; }
 // dati di mercato (V.0.7.0): ingaggio trattato, prestito, clausola rescissoria, percentuale sulla rivendita, precontratto
 function dbExt(x) { const o = {}; let n = 0; for (const k of ['w', 'ln', 'cr', 'so', 'pre', 'naz', 'gm', 'rb', 'fat', 'fd', 'str', 'ss', 'vt', 'vw', 'naz2', 'sty', 'hx', 'tro', 'ext', 'nc', 'away', 'yc', 'yk', 'ys']) if (x[k]) { o[k] = x[k]; n++; } return n ? o : 0; }
+function dbPlRow(x) { return [x.id, x.nome, x.cognome, x.ruolo, x.lato, Math.round(x.nato * 100), Math.round(x.pa * 10), atEnc(x.at, AK), x.cl, x.ct, x.js, x.h.flat(), (x.amico ? 1 : 0) | (x.mate ? 2 : 0), x.rit || 0, dbExt(x)]; }
+function dbCoRow(z) { return [z.id, z.name, z.style, z.mod, Math.round(z.nato * 100), CAK.map(([k]) => String.fromCharCode(40 + z.a[k] * 4)).join(''), z.cl, z.job, z.since, z.h.flat()]; }
+function dbHead() { return JSON.stringify({ g: DB.gid, n: DB.next, v: DB.v, tm: DB.tierMean, pl: 0, co: Object.values(DB.co).map(dbCoRow), nw: DB.news, tr: DB.tr || [] }); }
 function dbEncode() {
-  const pl = Object.values(DB.pl).map(x => [x.id, x.nome, x.cognome, x.ruolo, x.lato, Math.round(x.nato * 100), Math.round(x.pa * 10), atEnc(x.at, AK), x.cl, x.ct, x.js, x.h.flat(), (x.amico ? 1 : 0) | (x.mate ? 2 : 0), x.rit || 0, dbExt(x)]);
-  const co = Object.values(DB.co).map(z => [z.id, z.name, z.style, z.mod, Math.round(z.nato * 100), CAK.map(([k]) => String.fromCharCode(40 + z.a[k] * 4)).join(''), z.cl, z.job, z.since, z.h.flat()]);
-  return JSON.stringify({ g: DB.gid, n: DB.next, v: DB.v, tm: DB.tierMean, pl, co, nw: DB.news, tr: DB.tr || [] });
+  return dbHead().replace('"pl":0', '"pl":' + JSON.stringify(Object.values(DB.pl).map(dbPlRow)));
+}
+// V.0.40.0: lo stesso salvataggio a pezzi da 6.000 giocatori, uno per volta, così il gioco non si blocca. Se nel frattempo la partita cambia, si lascia perdere e si rifà dopo
+let DB_ASY = 0;
+function dbEncodeAsync(done) {
+  const tok = ++DB_ASY, d = DB, key = () => DB.v + ':' + DB.next + ':' + S.season + ':' + S.week, k0 = key(), ids = Object.keys(d.pl), parts = [];
+  let i = 0;
+  const step = () => {
+    if (tok !== DB_ASY || DB !== d || key() !== k0) return done(null);
+    const t0 = Date.now();
+    while (i < ids.length && Date.now() - t0 < 30) { const sl = ids.slice(i, i + 1500).map(id => d.pl[id]).filter(Boolean); i += 1500; if (sl.length) parts.push(JSON.stringify(sl.map(dbPlRow)).slice(1, -1)); }
+    if (i < ids.length) return setTimeout(step, 0);
+    done(dbHead().replace('"pl":0', '"pl":[' + parts.join(',') + ']'));
+  };
+  setTimeout(step, 0);
 }
 function dbDecode(json) {
   const o = JSON.parse(json), D = { gid: o.g, next: o.n, v: o.v || 1, tierMean: o.tm, pl: {}, co: {}, news: o.nw || [], tr: o.tr || [] };
@@ -429,18 +462,25 @@ function idbOpen() {
 }
 function idbGet(k) { return idbOpen().then(db => db ? new Promise(res => { try { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(undefined); } catch (e) { res(undefined); } }) : undefined); }
 function idbPut(k, v) { return idbOpen().then(db => db ? new Promise(res => { try { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = () => res(true); tx.onerror = () => res(false); tx.onabort = () => res(false); } catch (e) { res(false); } }) : false); }
+// V.0.40.0: le copie in memoria dei salvataggi (decine di MB) servono solo per aprire la partita: dopo si buttano e, se serve riaprire, si rileggono
+function dbReadyFresh() { return DB_READY.then(() => IDB.dropped && IDB.ok ? Promise.all([idbGet(DB_KEY).then(v => { IDB.cache = typeof v === 'string' ? v : null; }), idbGet('S:' + GAME.saveKey).then(v => { IDB.scache = typeof v === 'string' ? v : null; })]).then(() => { IDB.dropped = false; }).catch(() => { }) : null); }
+function idbDrop() { if (IDB.ok) { IDB.cache = null; IDB.scache = null; IDB.dropped = true; } }
 const DB_READY = IDB.ok ? Promise.all([idbGet(DB_KEY).then(v => { IDB.cache = typeof v === 'string' ? v : null; }), idbGet('S:' + GAME.saveKey).then(v => { IDB.scache = typeof v === 'string' ? v : null; })]).catch(() => { IDB.cache = null; }) : Promise.resolve();
-function dbSaveNow() {
+function dbSaveNow(pre) {
   if (!DB) return;
-  let j; try { j = dbEncode(); } catch (e) { return; }
+  let j = pre; if (j == null) { DB_ASY++; try { j = dbEncode(); } catch (e) { return; } }
   DB.dirty = false;
   // in localStorage serve compresso (lento con tante squadre); in IndexedDB va così com'è
   const ls = () => { try { const t = lzwPack(j); localStorage.setItem(DB_KEY, t); IDB.cache = t; } catch (e) { if (typeof toast === 'function') toast('⚠ Spazio del browser pieno: esporta la partita dal Menu.'); } };
   if (!IDB.ok) return ls();
-  IDB.cache = j;
+  if (!IDB.dropped) IDB.cache = j;
   idbPut(DB_KEY, j).then(ok => { if (ok) { try { localStorage.removeItem(DB_KEY); } catch (e) { } } else { IDB.ok = false; ls(); } });
 }
-function dbSaveSoon() { if (!DB || !DB.dirty) return; clearTimeout(dbSaveSoon.t); dbSaveSoon.t = setTimeout(dbSaveNow, 60); }
+function dbSaveSoon() {
+  if (!DB || !DB.dirty) return; clearTimeout(dbSaveSoon.t);
+  if (typeof window === 'undefined' || !IDB.ok) { dbSaveSoon.t = setTimeout(dbSaveNow, 60); return; }
+  dbSaveSoon.t = setTimeout(() => { dbSaveSoon.t = null; dbEncodeAsync(j => { if (j != null) dbSaveNow(j); else if (DB && DB.dirty) dbSaveSoon(); }); }, 60);
+}
 function dbLoad() {
   try { const t = IDB.cache != null ? IDB.cache : localStorage.getItem(DB_KEY); if (!t) return null; const D = dbDecode(t[0] === '{' ? t : lzwUnpack(t)); return D.gid === S.gameId ? D : null; } catch (e) { return null; }
 }

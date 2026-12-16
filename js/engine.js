@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.39.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.40.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -1605,15 +1605,25 @@ if (typeof window !== 'undefined' && window.addEventListener) window.addEventLis
   SAVE_STALE = true;
   if (typeof document !== 'undefined') { const b = document.createElement('div'); b.className = 'stale-bar'; b.innerHTML = 'Questa partita è stata salvata da un\'altra scheda o finestra. Qui non salvo più, per non cancellare i progressi fatti là. <button onclick="location.reload()">Ricarica la partita</button>'; document.body.appendChild(b); }
 });
+// V.0.40.0: salvataggio raggruppato. Prima ogni clic riscriveva tutta la partita (milioni di caratteri): ora si salva una volta, appena il gioco è fermo,
+// e comunque subito quando la pagina viene chiusa o nascosta
+let SAVE_T = null;
 function saveLocal() {
+  if (SAVE_STALE) return;
+  if (typeof window === 'undefined' || !window.setTimeout) return saveLocalNow();
+  if (SAVE_T) return; SAVE_T = setTimeout(() => { const go = () => { SAVE_T = null; saveLocalNow(); }; if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 2500 }); else go(); }, 1200);
+}
+function saveFlush() { if (SAVE_T) { clearTimeout(SAVE_T); SAVE_T = null; saveLocalNow(); } if (typeof DB !== "undefined" && DB && DB.dirty) { clearTimeout(dbSaveSoon.t); dbSaveSoon.t = null; dbSaveNow(); } }
+if (typeof window !== 'undefined' && window.addEventListener) { window.addEventListener('pagehide', saveFlush); window.addEventListener('beforeunload', saveFlush); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveFlush(); }); }
+function saveLocalNow() {
   if (SAVE_STALE) return;
   // V.0.25.2: con tanti campionati la partita può superare lo spazio di localStorage: allora va in IndexedDB (e localStorage tiene solo il segnaposto)
   let t = null; try { S.savedAt = Date.now(); t = JSON.stringify(S); if (t.length > SAVE_LS_MAX) throw 0; localStorage.setItem(GAME.saveKey, t); }
-  catch (e) { if (t && typeof IDB !== 'undefined' && IDB.ok) { IDB.scache = t; idbPut('S:' + GAME.saveKey, t); try { localStorage.setItem(GAME.saveKey, '@idb:' + S.savedAt); } catch (e2) { } if (typeof dbSaveSoon === 'function') dbSaveSoon(); if (typeof slotTouch === 'function') slotTouch(); return; } if (Date.now() - SAVE_WARNED > 60000 && typeof toast === 'function') { SAVE_WARNED = Date.now(); toast('⚠ Salvataggio non riuscito: lo spazio del browser è pieno. Esporta la partita da Salvataggi.'); } }
+  catch (e) { if (t && typeof IDB !== 'undefined' && IDB.ok) { if (!IDB.dropped) IDB.scache = t; idbPut('S:' + GAME.saveKey, t); try { localStorage.setItem(GAME.saveKey, '@idb:' + S.savedAt); } catch (e2) { } if (typeof dbSaveSoon === 'function') dbSaveSoon(); if (typeof slotTouch === 'function') slotTouch(); return; } if (Date.now() - SAVE_WARNED > 60000 && typeof toast === 'function') { SAVE_WARNED = Date.now(); toast('⚠ Salvataggio non riuscito: lo spazio del browser è pieno. Esporta la partita da Salvataggi.'); } }
   if (typeof dbSaveSoon === 'function') dbSaveSoon();
   if (typeof slotTouch === 'function') slotTouch();
 }
-function loadLocal() { try { let t = localStorage.getItem(GAME.saveKey); if (t && t.startsWith('@idb')) t = typeof IDB !== 'undefined' ? IDB.scache : null; if (t) { S = JSON.parse(t); migrate(); dbAfterLoad(); return true; } } catch (e) { } return false; }
+function loadLocal() { try { let t = localStorage.getItem(GAME.saveKey); if (t && t.startsWith('@idb')) t = typeof IDB !== 'undefined' ? IDB.scache : null; if (t) { S = JSON.parse(t); migrate(); dbAfterLoad(); if (typeof idbDrop === 'function') idbDrop(); return true; } } catch (e) { } return false; }
 // l'anagrafe va con la partita: se manca (salvataggio di prima della V.0.6.2) si crea adesso
 function dbAfterLoad() {
   if (typeof dbLoad !== 'function') return;

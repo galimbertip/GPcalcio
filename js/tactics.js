@@ -442,7 +442,7 @@ function effBonus(t, xi) {
   const foc = Math.min(0.25, f.dif * 0.06 + f.sch * 0.06 + f.tra * 0.04) + Math.min(0.3, f.pre * 0.1) + Math.min(2, f.vid) * 0.05;
   return adhB + foc;
 }
-function effBar(v) { const c = v >= 70 ? '#16a34a' : v >= 45 ? '#f59e0b' : '#dc2626'; return `<span class="cbar" style="display:inline-block;width:110px;vertical-align:middle"><i style="width:${Math.round(v)}%;background:${c}"></i></span> <b>${Math.round(v)}</b>`; }
+function effBar(v) { return uiBar(v, { w: 110, num: 1 }); }
 function effHTML(t) {
   if (jobFormat().n !== 11) return '';
   const xi = tacXI(t, false), p = effPillars(t, xi), f = p.f, low = xi.filter(x => x && x.um != null && x.um < 40);

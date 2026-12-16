@@ -61,10 +61,13 @@ function ytStr(cid, k) {
 function ytNewKid(c, k, d) {
   const r = pick(['P', 'D', 'D', 'D', 'C', 'C', 'C', 'A', 'A', 'D', 'C']), age = d + 0.45, cur = interp(AGE_CURVE, age);
   const o = Math.max(2, c.youth * cur * rnd(0.86, 1.1) + gauss() * 1.6);
+  const k0 = (DB.gid || '') + ':' + DB.next + ':' + YT_REV, ok0 = YT_IX && YT_IXK === k0;   // V.0.40.0: l'indice si aggiorna, non si ricostruisce a ogni ragazzo
   const x = dbNewPlayer({ ruolo: r, ovr: o, age, cl: -3, ct: 0 });
   x.nato = Math.round((S.season - d + 0.03 + R() * 0.94) * 100) / 100;
   x.pa = Math.round(clamp(x.ovr / interp(AGE_CURVE, Math.max(13, ageAtNato(x.nato))) * rnd(0.86, 1.22), x.ovr, 99) * 10) / 10;
-  x.yc = c.id; x.yk = k; delete x.js; return x;
+  x.yc = c.id; x.yk = k; delete x.js;
+  if (ok0) { const key = c.id + ':' + k; let l = YT_IX.get(key); if (!l) YT_IX.set(key, l = []); let i = l.findIndex(z => z.ovr < x.ovr); if (i < 0) i = l.length; l.splice(i, 0, x); YT_IXK = (DB.gid || '') + ':' + DB.next + ':' + YT_REV; }
+  return x;
 }
 function ytGen(c, roles) {
   if (!ytOn() || !ytLive(c)) return 0;
@@ -79,8 +82,8 @@ function ytGen(c, roles) {
       if (c.nat && typeof fxName === 'function' && FXN[c.nat]) { if (R() < 0.9) fxName(x, FXN[c.nat]); }   // ragazzi del paese (qualche straniero)
       else if (typeof dbForeignize === 'function' && R() < 0.12) dbForeignize(x, c);
     }
+    if (l.length < want) ytTeam(c.id, k).sort((a, b) => b.ovr - a.ovr);
   });
-  if (n) ytDirty();
   return n;
 }
 function ytWake(cid) { const c = club(cid); if (!c || !ytType(c) || ytLive(c) && ytAll(cid).length) return; c.ytOn = 1; ytGen(c); }
