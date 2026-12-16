@@ -302,7 +302,7 @@ function showClubChoice() {
 
 /* ================= gioco ================= */
 const MENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['gioc', 'Giocatore'], ['allen', 'Allenamento'], ['form', 'Formazione'], ['partita', 'Partita'], ['squadra', 'Squadra'], ['spog', 'Spogliatoio'],
-  ['comp', 'Competizione'], ['mondo', 'Campionati'], ['naz', 'Nazionali'], ['giov', 'Settore giovanile'], ['vita', 'Vita'], ['carriera', 'Carriera'], ['salva', '☰ Menu']];
+  ['comp', 'Competizione'], ['mondo', 'Campionati'], ['naz', 'Nazionali'], ['giov', 'Settore giovanile'], ['vita', 'Vita'], ['social', 'Social'], ['carriera', 'Carriera'], ['salva', '☰ Menu']];
 
 function bootGame() {
   TITLE_ON = false;
@@ -369,9 +369,10 @@ function cont() {
 }
 
 const VIEWS = {};
-VIEWS.vita = () => vitaPage(); const BIND_VITA = () => vitaPageBind();   // V.0.31.0: la pagina Vita
+VIEWS.vita = () => vitaPage(); const BIND_VITA = () => vitaPageBind();
+VIEWS.social = () => socView();   // V.0.31.0: la pagina Vita
 const BIND = {};
-BIND.vita = BIND_VITA;
+BIND.vita = BIND_VITA; BIND.social = () => socBind();
 
 VIEWS.naz = () => natView(); BIND.naz = () => natBind();
 VIEWS.giov = () => ytView(); BIND.giov = () => ytBind();
@@ -1426,6 +1427,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
+  ['V.0.36.0', ['Nuova pagina Social: la tua società, i tifosi, la stampa locale anche nei dilettanti, il mercato', 'Follower e post (dall\'allenamento ai post sponsorizzati)', 'La curva: striscioni, cori, contestazioni e l\'incontro con il direttivo', 'Il giornale locale ti intervista']],
   ['V.0.35.0', ['Il meteo di ogni settimana, nell\'intestazione e nel messaggio della partita', 'Campi impraticabili: nei dilettanti con la pioggia battente e la neve le partite si rinviano', 'I recuperi di mercoledì, con la partita vera e il comunicato del comitato', 'Presidente: il campo in sintetico come investimento']],
   ['V.0.34.0', ['Eventi e imprevisti adatti all\'età (bambini, ragazzi, adulti); a casa con i genitori fino ai 21-27 anni', 'Nei dilettanti si gioca vicino a casa: niente acquisti da mezza Italia in Terza Categoria', 'Dopo la firma le offerte si fermano; arrivano anche le richieste di prestito', 'Procuratore: vicino a casa, solo estero, paesi scelti e fino a 3 squadre preferite', 'Vita di coppia: azioni secondo la fase, nozze e figli con tutte le tappe, il lavoro lontano di chi ti sta accanto', 'Partite: niente più domanda «come la vivi» da titolare, niente doppi ingressi, riepilogo di stagione dopo l\'ultima partita']],
   ['V.0.33.0', ['Efficacia tattica (4 pilastri), settimana tipo, riunione mensile dello staff', 'Il sistema del mister per il calciatore; stima per DS e presidente']],

@@ -665,3 +665,111 @@ if (typeof EVENTS !== 'undefined') EVENTS.push(
     b: () => `${S.vita.partner.n} ripensa all'offerta di lavoro che aveva rifiutato per restare con te: «A volte mi chiedo come sarebbe andata.»`, def: 0,
     o: [['La prossima volta tocca a te', () => vitaFx({ v: 8, _r: 'Una promessa. Le sorride.' }), ''], ['Hai fatto la scelta giusta', () => vitaFx({ v: -5, _r: 'Non era quello che voleva sentirsi dire.' }), '']] }
 );
+
+/* ================= V.0.36.0: social, stampa locale, matchday, la curva =================
+   Un feed per tutte le modalità: il profilo della società (formazione, gol, risultato), i tifosi, la stampa locale
+   (anche nei dilettanti, con la pagella), gli ex compagni. Il calciatore e l'allenatore hanno i loro follower e pubblicano.
+   La curva: un rapporto da 0 a 100 (calciatore e allenatore; per il presidente è l'umore dei tifosi che c'era già). */
+const SOC_FN = ['marco', 'giuli', 'ale', 'fede', 'luca', 'sara', 'dave', 'chiara', 'mattia', 'ste', 'paolo', 'nico', 'franci', 'gabri', 'simo'];
+function SOC() { return S.soc || (S.soc = { feed: [], fol: 0, cur: 55, cd: {}, last: 0 }); }
+function socWho() { return vitaWho(); }
+function socClub() { const id = typeof cupMyClub === 'function' ? cupMyClub() : null; return id != null ? S.clubs[id] : (S.player && S.player.clubId != null ? S.clubs[S.player.clubId] : null); }
+function socSlug(t) { return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ''); }
+function socPress(c) { if (!c) return 'La Gazzetta'; if (c.nat) return 'Stampa locale'; return c.tier <= 2 ? 'Corriere di ' + c.city : c.tier === 3 ? 'Il Giornale di ' + c.city : 'Calcio' + c.city.replace(/[^A-Za-zÀ-ú]/g, '') + '.it'; }
+function socFan(c) { return '@' + pick(SOC_FN) + '_' + socSlug(c ? c.city : 'calcio').slice(0, 10) + (R() < 0.5 ? rint(70, 99) : ''); }
+function socAdd(k, a, t, o) { const s = SOC(); s.feed.unshift(Object.assign({ k, a, t, s: S.season, w: S.week, l: rint(3, 40) }, o || {})); if (s.feed.length > 150) s.feed.length = 150; }
+function socCurOn() { const w = socWho(), p = S.player; return (w === 'player' && p.status === 'senior' && ageNow() >= 16) || (w === 'coach' && S.coach.job && S.coach.job.role === 'capo'); }
+function socCur(d) { if (!socCurOn()) return; const s = SOC(); s.cur = clamp(s.cur + d, 0, 100); }
+function socFolTarget() { const c = socClub(), w = socWho(); if (!c) return 30; const rep = w === 'player' ? (S.player.rep || 0) : w === 'coach' ? (S.coach.rep || 0) : 0; return Math.round(40 * Math.pow(2.6, Math.max(0, 8 - Math.min(c.tier, 8))) * (1 + rep / 20) * (c.nat ? 1.4 : 1)); }
+function socWeek() {
+  const s = SOC(), c = socClub(), w = socWho(); if (!c) return;
+  if (w !== 'exec' && (w !== 'player' || ageNow() >= 14)) s.fol = Math.round(s.fol + (socFolTarget() - s.fol) * 0.04);
+  const mine = (S.weekMatches || []).filter(x => x.week === S.week && x.season === S.season && !x._soc);
+  mine.forEach(LM => { LM._soc = 1; try { socMatch(LM); } catch (e) { } });
+  // la curva pesa: sul morale del calciatore, sul gruppo e sulla società per l'allenatore
+  if (socCurOn()) { const d = (s.cur - 50) / 220; if (w === 'player') S.player.morale = clamp(S.player.morale + d, 0, 100); else { if (S.coach.team) S.coach.team.morale = clamp(S.coach.team.morale + d, 0, 100); if (S.coach.board) S.coach.board.conf = clamp(S.coach.board.conf + d / 2, 0, 100); } }
+  // la curva si fa sentire
+  const now = bondNow(), ok = (k, g) => !s.cd[k] || now - s.cd[k] >= g;
+  if (socCurOn() && inSeason()) {
+    if (s.cur < 30 && ok('cu_inc', 20) && R() < 0.2) { s.cd.cu_inc = now; spawnEvent(EVENTS.find(e => e.k === 'cu_inc'), {}); }
+    else if (s.cur >= 82 && ok('cu_str', 52) && R() < 0.15) { s.cd.cu_str = now; const who = w === 'player' ? S.player.cognome.toUpperCase() : 'MISTER ' + S.player.cognome.toUpperCase();
+      socAdd('curva', 'Curva ' + c.name, `Striscione in curva: «${pick([who + ' UNO DI NOI', who + ' NON MOLLARE MAI', 'GRAZIE ' + who, who + ' SEI LA NOSTRA BANDIERA'])}»`, { l: rint(300, 2000) });
+      addMsg('Curva — ' + c.name, 'Uno striscione per te', `Domenica in curva è comparso uno striscione per te. Ti hanno anche dedicato un coro a fine partita.`); if (w === 'player') S.player.morale = clamp(S.player.morale + 5, 0, 100); }
+    else if (s.cur <= 15 && ok('cu_contro', 30) && R() < 0.2) { s.cd.cu_contro = now; socAdd('curva', 'Curva ' + c.name, `Striscione fuori dal campo: «${w === 'player' ? S.player.cognome.toUpperCase() + ' MERCENARIO' : 'MISTER VATTENE'}». ${pick(['La società lo ha fatto rimuovere.', 'È rimasto lì tutta la mattina.'])}`);
+      addMsg('Curva — ' + c.name, 'Uno striscione contro di te', 'Fuori dal campo è comparso uno striscione contro di te. Si respira un\'aria pesante.'); if (w === 'player') S.player.morale = clamp(S.player.morale - 5, 0, 100); else if (S.coach.board) S.coach.board.conf = clamp(S.coach.board.conf - 3, 0, 100); }
+    else if (c.tier >= 3 && ok('gl_int', 14) && R() < 0.08 && (w !== 'player' || S.player.status === 'senior')) { s.cd.gl_int = now; spawnEvent(EVENTS.find(e => e.k === 'gl_int'), {}); }
+  }
+  // ogni tanto: notizie di mercato della tua società
+  if (typeof DB !== 'undefined' && DB && DB.tr) DB.tr.filter(r => r[1] === S.week && (r[7] === c.id || r[6] === c.id) && (r[0] === S.season || r[0] === S.season + 1)).slice(-3).forEach(r => {
+    const inn = r[7] === c.id; socAdd('club', '@' + socSlug(c.name), inn ? `✍️ UFFICIALE | ${r[3]} è un nuovo giocatore ${c.name.split(' ')[0] === c.name ? 'del ' + c.name : 'della ' + c.name}. Benvenuto!` : `👋 Grazie di tutto, ${r[3]}. In bocca al lupo per il futuro.`, { l: rint(40, 600) });
+    if (inn && R() < 0.5) socAdd('tifoso', socFan(c), pick(['Colpo! 🔥', 'Chi è? Mai sentito 😅', 'Finalmente un rinforzo', 'Speriamo bene...']));
+  });
+}
+function socMatch(LM) {
+  const c = socClub(); if (!c) return; const w = socWho(), side = LM.h === c.id ? 0 : LM.a === c.id ? 1 : -1; if (side < 0) return;
+  const st = lmStats(LM, LM.M.len), gf = st[side].g, ga = st[1 - side].g, opp = lmClub(side ? LM.h : LM.a, LM), res = gf > ga ? 'v' : gf < ga ? 'p' : 'n', hdl = '@' + socSlug(c.name);
+  const sc = LM.M.ev.filter(e => e.t === 'gol' && e.s === side).map(e => typeof lmPName === 'function' ? String(lmPName(LM, e.s, e.p, e.k)).replace(/<[^>]+>/g, '') : '').filter(Boolean);
+  const T = LM.T[side].map(q => q.me ? S.player.cognome : q.n);
+  socAdd('club', hdl, `📋 La formazione per ${side ? opp.name + ' – ' + c.name : c.name + ' – ' + opp.name}: ${T.join(', ')}. #ForzaRagazzi`, { pm: 1, l: rint(20, 300) });
+  socAdd('club', hdl, `${res === 'v' ? '✅' : res === 'p' ? '❌' : '🤝'} FINALE | ${side ? opp.name + ' ' + ga + '-' + gf + ' ' + c.name : c.name + ' ' + gf + '-' + ga + ' ' + opp.name}${sc.length ? ' · ⚽ ' + sc.join(', ') : ''}`, { pm: 1, l: rint(30, 900) });
+  const rec = w === 'player' ? LM.rec : null, me = rec && rec.played, v = me ? rec.voto : null, myG = me ? rec.g : 0;
+  const fanL = res === 'v' ? ['Grandi ragazzi! 💪', 'Tre punti d\'oro', 'Avanti così! 🔥', 'Che squadra ❤️'] : res === 'p' ? ['Così non va...', 'Svegliatevi!', 'Che delusione oggi', 'Testa alla prossima, ma serve di più'] : ['Un punto è un punto', 'Potevamo vincerla', 'Meglio di niente'];
+  shuffle(fanL.slice()).slice(0, rint(1, 3)).forEach(t => socAdd('tifoso', socFan(c), t, { pm: 1 }));
+  if (me && (myG || v >= 7.2)) socAdd('tifoso', socFan(c), myG ? pick([`${S.player.cognome} che gol!!! 🚀`, `${S.player.cognome} fenomeno`, `Con ${S.player.cognome} si vola`]) : `${S.player.cognome} oggi migliore in campo`, { pm: 1 });
+  if (me && v != null && v < 5.6) socAdd('tifoso', socFan(c), pick([`${S.player.cognome} oggi non pervenuto`, `Ma ${S.player.cognome} dov'era?`, `${S.player.cognome} in panchina la prossima`]), { pm: 1 });
+  // la stampa locale (anche nei dilettanti) con la pagella
+  const pv = v == null ? '' : v >= 7.5 ? 'trascinatore' : v >= 7 ? 'ottima prova' : v >= 6.5 ? 'buona partita' : v >= 6 ? 'sufficiente' : v >= 5.5 ? 'opaco' : 'da dimenticare';
+  const head = res === 'v' ? pick([`${c.name}, che vittoria`, `${c.name} corsara`, `Tre punti per ${c.name}`]) : res === 'p' ? pick([`${c.name}, passo falso`, `Ko per ${c.name}`, `${c.name}, serve una scossa`]) : pick([`${c.name}, pari con ${opp.name}`, 'Un punto a testa']);
+  socAdd('stampa', socPress(c), `📰 ${head}. ${sc.length ? 'In gol ' + sc.join(', ') + '.' : ''}${me ? ` Le pagelle: ${S.player.cognome} ${v.toFixed(1)}, ${pv}.` : w === 'coach' ? ` Il mister: ${res === 'v' ? 'scelte azzeccate' : res === 'p' ? 'qualche dubbio sulle scelte' : 'squadra ordinata'}.` : ''}`, { pm: 1, l: rint(10, 200) });
+  // curva e follower
+  socCur(res === 'v' ? 2 : res === 'p' ? -2.5 : 0); if (me) socCur((myG ? 2.5 * Math.min(2, myG) : 0) + (v >= 7 ? 1.5 : v < 5.6 ? -1.5 : 0));
+  const s = SOC(); if (me && w === 'player' && ageNow() >= 14) s.fol += Math.round((myG * 0.02 + (v >= 7.5 ? 0.02 : 0)) * Math.max(100, s.fol));
+}
+// i tuoi post (calciatore dai 14 anni e allenatore)
+const SOC_POST = {
+  allen: { n: 'Foto dall\'allenamento', cd: 2, t: () => pick(['Lavoro, sudore, ripeti. 💪', 'Un altro giorno al campo.', 'Si lavora per domenica.']), fx: { fol: 0.01 } },
+  grazie: { n: 'Grazie ai tifosi', cd: 3, t: () => pick(['Grazie per il sostegno, sempre! ❤️', 'Senza di voi non sarebbe lo stesso.', 'Che tifo oggi, grazie!']), fx: { cur: 3, fol: 0.005 } },
+  fam: { n: 'Una foto con famiglia o amici', cd: 3, t: () => pick(['La mia squadra più importante. ❤️', 'Domenica in famiglia.', 'Gli amici di sempre.']), fx: { ser: 2, fol: 0.008 } },
+  squadra: { n: 'Sostegno alla squadra', cd: 4, t: () => pick(['Uniti si vince. Avanti insieme. 🔥', 'Fiero di questo gruppo.', 'Testa alta, ragazzi.']), fx: { sp: 2, cur: 1 } },
+  critici: { n: 'Rispondi ai critici', cd: 6, t: () => pick(['Chi parla da fuori non sa cosa succede dentro.', 'Le critiche le leggo, le risposte le do in campo.', 'Rispetto per chi suda questa maglia.']), fx: { fol: 0.03, risk: 1 } },
+  sponsor: { n: 'Post sponsorizzato', cd: 6, t: () => pick(['Con le mie nuove scarpe da allenamento. #adv', 'Il mio integratore di fiducia. #adv', 'Pronto per la stagione con il mio sponsor. #adv']), fx: { money: 1 }, need: () => SOC().fol >= 3000 }
+};
+function socPostDo(k) {
+  const s = SOC(), P = SOC_POST[k], w = socWho(), now = bondNow(); if (!P || w === 'exec') return '';
+  if (w === 'player' && ageNow() < 14) return 'Sei ancora troppo piccolo per i social';
+  if (P.need && !P.need()) return 'Hai ancora pochi follower per uno sponsor';
+  if (s.cd['p' + k] && now - s.cd['p' + k] < P.cd) return 'Hai già pubblicato qualcosa del genere da poco';
+  s.cd['p' + k] = now; const t = P.t(), f = P.fx, me = '@' + socSlug(S.player.nome + S.player.cognome) + (w === 'coach' ? '_mister' : '');
+  socAdd('tu', me, t, { l: Math.round(Math.max(5, s.fol) * rnd(0.03, 0.12)) });
+  let r = 'Pubblicato.'; if (f.fol) s.fol = Math.round(s.fol * (1 + f.fol)); if (f.cur) socCur(f.cur);
+  if (f.ser && S.vita) S.vita.ser = clamp(S.vita.ser + f.ser, 0, 100);
+  if (f.sp && w === 'player' && typeof spAdd === 'function') spAdd(f.sp); if (f.sp && w === 'coach' && S.coach.team) S.coach.team.morale = clamp(S.coach.team.morale + f.sp, 0, 100);
+  if (f.money) { const m = Math.round(s.fol / 60 / 10) * 10; S.player.money += m; r += ` Lo sponsor ti paga ${eur(m)}.`; }
+  if (f.risk) { if (R() < 0.45) { if (w === 'player') S.player.fid = clamp(S.player.fid - 3, 0, 100); else if (S.coach.board) S.coach.board.conf = clamp(S.coach.board.conf - 3, 0, 100); socCur(-2); r += ' La società non ha gradito: ti chiedono più prudenza.'; socAdd('stampa', socPress(socClub()), `📰 Polemica social: ${S.player.cognome} risponde ai critici.`); } else { socCur(2); r += ' I tifosi sono con te.'; } }
+  return r;
+}
+if (typeof EVENTS !== 'undefined') EVENTS.push(
+  { k: 'cu_inc', once: 999, from: 'Curva', when: () => false, t: 'Il direttivo della curva vuole parlarti',
+    b: () => `Dopo le ultime partite in curva c'è malumore. I capi del tifo organizzato chiedono un incontro ${socWho() === 'coach' ? 'con il mister' : 'con te'}, fuori dal centro sportivo.`, def: 2,
+    o: [['Ci vado e ascolto, senza promettere niente', () => { socCur(10); return { morale: 1, _r: 'Un\'ora di discorsi duri, ma rispettosi. Ti hanno stretto la mano.' }; }],
+        ['Ci vado e dico come la penso', () => { if (R() < 0.5) { socCur(14); return { rep: 1, _r: 'Li hai convinti: «Così ci piaci».' }; } socCur(-8); return { morale: -3, _r: 'È finita male: urla e minacce. La società ti chiede di non farlo più.' }; }],
+        ['Non ci vado: parla il campo', () => { socCur(-5); return { _r: 'In curva l\'hanno presa come una mancanza di rispetto.' }; }]] },
+  { k: 'gl_int', once: 999, from: () => socPress(socClub()), when: () => false, t: 'Il giornale locale vuole intervistarti',
+    b: () => `${socPress(socClub())} vuole un'intervista: la stagione, la squadra, i tuoi obiettivi.`, def: 0,
+    o: [['Parlo della squadra e del gruppo', () => { socCur(3); socAdd('stampa', socPress(socClub()), `📰 Intervista a ${S.player.cognome}: «Questo gruppo può fare grandi cose».`); return { sp: 2, _r: 'Bell\'articolo: i compagni l\'hanno condiviso nel gruppo.' }; }],
+        ['Parlo di me e dei miei obiettivi', () => { SOC().fol = Math.round(SOC().fol * 1.05); socAdd('stampa', socPress(socClub()), `📰 ${S.player.cognome} si racconta: «Voglio arrivare in alto».`); return { rep: 2, sp: -1, _r: 'Articolo letto da tanti. Qualche compagno ha storto il naso.' }; }],
+        ['Preferisco di no', () => ({ _r: 'Il giornalista ha capito. Per ora.' })]] }
+);
+function socView() {
+  const s = SOC(), w = socWho(), c = socClub(), f = S.flow, hideNow = f && f.match && !f.done;
+  const feed = s.feed.filter(x => !(hideNow && x.pm && x.s === S.season && x.w === S.week)).slice(0, 60);
+  const ico = { club: '🛡️', tifoso: '💬', stampa: '📰', tu: '👤', curva: '🏳️', ex: '🤝' };
+  const prof = w === 'exec' ? (S.exec.job && S.exec.job.role === 'pres' && typeof P_ === 'function' && P_() ? `<div class="kv"><span>Umore dei tifosi</span><span>${typeof effBar === 'function' ? effBar(P_().fans) : Math.round(P_().fans)}</span></div>` : '<p class="mute">Il dirigente non ha un profilo pubblico: qui segui la società e i tifosi.</p>')
+    : w === 'player' && ageNow() < 14 ? '<p class="mute">Sei ancora piccolo per i social: qui vedi la pagina della tua squadra.</p>'
+    : `<div class="kv"><span>Follower</span><span><b>${s.fol.toLocaleString('it-IT')}</b></span>${socCurOn() ? `<span>La curva</span><span>${typeof effBar === 'function' ? effBar(s.cur) : Math.round(s.cur)} <span class="mute" style="font-size:.8rem">${s.cur >= 80 ? 'sei un idolo' : s.cur >= 60 ? 'ti vogliono bene' : s.cur >= 40 ? 'ti stanno a guardare' : s.cur >= 25 ? 'malumore' : 'contestazione'}</span></span>` : ''}</div>
+       <h3 style="margin-top:12px">Pubblica</h3><div class="row" style="gap:6px;flex-wrap:wrap">${Object.entries(SOC_POST).filter(([k, P]) => !(k === 'sponsor' && w !== 'player')).map(([k, P]) => `<button data-socp="${k}" ${P.need && !P.need() ? 'disabled title="Servono almeno 3.000 follower"' : ''}>${P.n}</button>`).join('')}</div>
+       <p class="mute" style="font-size:.8rem">I follower crescono con la categoria, la reputazione e i gol. La curva segue i risultati, le prestazioni e quello che dici: un idolo della curva gioca più sereno, una curva contro pesa.</p>`;
+  return `<div class="grid"><div class="card"><h3>${w === 'exec' ? 'La società sui social' : 'Il tuo profilo'}</h3>${prof}</div>
+    <div class="card" style="grid-column:1/-1"><h3>Il feed${c ? ' · ' + esc(c.name) : ''}</h3>${feed.length ? feed.map(x => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div style="font-size:.8rem" class="mute">${ico[x.k] || '•'} <b style="color:var(--txt)">${esc(x.a)}</b> · ${x.s === S.season && x.w === S.week ? 'questa settimana' : x.s === S.season ? (S.week - x.w) + ' sett. fa' : seasonLabel(x.s)}</div><div style="margin-top:3px">${esc(x.t)}</div><div class="mute" style="font-size:.75rem;margin-top:2px">♥ ${x.l}</div></div>`).join('') : '<p class="mute">Ancora niente: dopo la prossima partita qui trovi la società, i tifosi e il giornale.</p>'}${hideNow ? '<p class="mute" style="font-size:.8rem">I post sulla partita di questa settimana compaiono dopo averla giocata.</p>' : ''}</div></div>`;
+}
+function socBind() { document.querySelectorAll('[data-socp]').forEach(b => b.onclick = () => { toast(socPostDo(b.dataset.socp)); saveLocal(); render(); }); }

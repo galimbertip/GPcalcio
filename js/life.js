@@ -539,6 +539,7 @@ function vitaOpen() { return S.msgs.some(m => m.type === 'event' && m.state === 
 function vitaWeek() {
   const v = V(), p = S.player, who = vitaWho(), now = bondNow(), pa = v.partner, age = ageNow();
   if (p.status === 'retired' && who === 'player') return;
+  if (typeof socWeek === 'function') socWeek();   // V.0.36.0: social, stampa locale, curva
   if (typeof vaWeek === 'function') { vaDebWeek(); vaWeek(); }   // V.0.31.0: famiglia e amici
   if (who !== 'player' && typeof memLater === 'function') {   // V.0.29.1: le scelte della vita privata tornano anche da allenatore e dirigente
     const nw = bondNow(), due = (S.later || []).filter(x => x.at <= nw && /^mem:v[A-Z]/.test(x.k));
