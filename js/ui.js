@@ -201,7 +201,7 @@ function showCreate() {
     giorno: rint(1, 28), mese: rint(1, 12), eta: 5, etaAll: 35, piede: 'destro', altezza: 180, ruolo: 'C', numero: 10, destino: 'casuale', studio: 'diploma', passato: 'dilettante' };
   const c = CREATE;
   const modes = [['calciatore', 'Calciatore', 'Dai Piccoli Amici al ritiro', true], ['allenatore', 'Allenatore', 'Dalla gavetta alla panchina', true],
-    ['dirigente', 'Dirigente', 'Osservatore, DS, direttore tecnico', true], ['presidente', 'Presidente', 'Compri un club e lo guidi', true]];
+    ['dirigente', 'Dirigente', 'Osservatore, DS, direttore tecnico', true], ['presidente', 'Presidente', 'Compri un club e lo guidi', true], ['procuratore', 'Procuratore', 'Scopri talenti, li porti nei club, tratti i contratti', true]];
   const cityOpts = CITIES.map(x => x[0]).sort((a, b) => a.localeCompare(b, 'it')).map(n => `<option value="${esc(n)}">`).join('');   // V.0.25.2: tutti i comuni italiani
   const mesi = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
   document.body.innerHTML = `<div class="screen">
@@ -231,7 +231,7 @@ function showCreate() {
        <div><label>Altezza da adulto (cm)</label><input id="altezza" type="number" min="150" max="210" value="${c.altezza}"></div>
      </div>
    </div>
-   ${c.modo === 'allenatore' || c.modo === 'dirigente' || c.modo === 'presidente' ? `<div class="card" style="margin-top:14px"><h3>3 · Il tuo passato</h3>
+   ${c.modo === 'allenatore' || c.modo === 'dirigente' || c.modo === 'presidente' || c.modo === 'procuratore' ? `<div class="card" style="margin-top:14px"><h3>3 · Il tuo passato</h3>
      <div class="f3">
        <div><label>Età: <b id="etaL">${c.etaAll}</b> anni</label><input id="eta" type="range" min="18" max="70" value="${c.etaAll}"></div>
        <div><label>Da calciatore</label><select id="passato">${Object.entries(PASSATO).map(([k, v]) => `<option value="${k}" ${c.passato === k ? 'selected' : ''}>${v.n}</option>`).join('')}</select></div>
@@ -252,7 +252,7 @@ function showCreate() {
      <label>Titolo di studio (servirà se un giorno farai l'allenatore)</label><select id="studio" style="max-width:320px">${Object.entries(STUDIO).map(([k, v]) => `<option value="${k}" ${c.studio === k ? 'selected' : ''}>${v.n}</option>`).join('')}</select>
    </div>`}
    ${lgPickHTML(c)}
-   <div class="row" style="justify-content:flex-end;margin:16px 0 40px"><button class="pri" id="bGo">${c.modo === 'allenatore' ? 'Inizia da allenatore →' : c.modo === 'dirigente' ? 'Inizia da dirigente →' : c.modo === 'presidente' ? 'Inizia da presidente →' : 'Avanti: scegli la squadra →'}</button></div>
+   <div class="row" style="justify-content:flex-end;margin:16px 0 40px"><button class="pri" id="bGo">${c.modo === 'allenatore' ? 'Inizia da allenatore →' : c.modo === 'dirigente' ? 'Inizia da dirigente →' : c.modo === 'presidente' ? 'Inizia da presidente →' : c.modo === 'procuratore' ? 'Apri la tua agenzia →' : 'Avanti: scegli la squadra →'}</button></div>
   </div>${verTag()}`;
   const hint = () => {
     const e = +$('#eta').value; $('#etaL').textContent = e;
@@ -268,18 +268,19 @@ function showCreate() {
   $('#bGo').onclick = () => {
     for (const k of ['nome', 'cognome', 'sopr', 'citta', 'luogo', 'naz', 'piede', 'ruolo', 'destino', 'studio', 'passato', 'patr']) if ($('#' + k)) c[k] = $('#' + k).value.trim();
     for (const k of ['giorno', 'mese', 'numero', 'altezza']) c[k] = +$('#' + k).value;
-    if (c.modo === 'allenatore' || c.modo === 'dirigente' || c.modo === 'presidente') c.etaAll = +$('#eta').value; else c.eta = +$('#eta').value;
+    if (c.modo === 'allenatore' || c.modo === 'dirigente' || c.modo === 'presidente' || c.modo === 'procuratore') c.etaAll = +$('#eta').value; else c.eta = +$('#eta').value;
     if (!c.nome || !c.cognome) { toast('Inserisci nome e cognome'); return; }
     { const ct = cityOf(c.citta); if (!ct) { toast('Scegli il comune dall\'elenco: ' + (c.citta || 'vuoto') + ' non c\'è'); return; } c.citta = ct[0]; }
     c.giorno = clamp(c.giorno || 1, 1, 28);
     LG_NEW = lgPickRead(c);
     // anno di nascita: età compiuta al 1° settembre 2026
     const after = c.mese > 9 || (c.mese === 9 && c.giorno > 1);
-    const eta = c.modo === 'allenatore' || c.modo === 'dirigente' || c.modo === 'presidente' ? c.etaAll : c.eta;
+    const eta = c.modo === 'allenatore' || c.modo === 'dirigente' || c.modo === 'presidente' || c.modo === 'procuratore' ? c.etaAll : c.eta;
     const y = 2026 - eta - (after ? 1 : 0);
     const nascita = `${y}-${String(c.mese).padStart(2, '0')}-${String(c.giorno).padStart(2, '0')}`;
     if (c.modo === 'allenatore') { newCoachGame(Object.assign({}, c, { nascita, eta })); saveLocal(); bootGame(); return; }
     if (c.modo === 'dirigente') { newExecGame(Object.assign({}, c, { nascita, eta })); saveLocal(); bootGame(); return; }
+    if (c.modo === 'procuratore') { newExecGame(Object.assign({}, c, { nascita, eta })); agyInit(); saveLocal(); bootGame(); VIEW = 'agenzia'; render(); return; }
     if (c.modo === 'presidente') { newPresGame(Object.assign({}, c, { nascita, eta })); saveLocal(); VIEW = 'lavoro'; bootGame(); return; }
     newGame(Object.assign({}, c, { nascita }));
     showClubChoice();
@@ -1428,6 +1429,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
+  ['V.0.39.0', ['Nuova carriera: Procuratore, con la tua agenzia, gli assistiti, gli affari e i rivali', 'Allenatore: urla dalla panchina durante la partita', 'Protocollo commozione cerebrale', 'Editor nel Menu: nomi e colori delle società, il tuo nome, i nomi dei giocatori']],
   ['V.0.38.0', ['Presidente: luci, spogliatoi, bar e tribuna coperta, con i permessi del comune', 'Debiti con conseguenze: stipendi in ritardo, mercato bloccato, penalizzazioni, iscrizione a rischio', 'Sponsor di paese, volontari e cena sociale', 'Vita: le tue proposte si discutono in Posta (a volte ci vuole pensare)', 'Un figlio con i tempi giusti: si prova, il test positivo, 8 mesi di attesa']],
   ['V.0.37.0', ['Deadline Day: l\'ultima settimana di mercato', 'Sorteggi delle coppe da guardare con le palline', 'Report di metà stagione', 'Top 11 della giornata e della stagione, Top 50 giovani', 'Vita: proponi tu (convivenza, matrimonio, figli, casa, cane, viaggio…)', 'Contatta le società che ti seguono, in modo velato o esplicito', 'Under 21 per anno di nascita, come per l\'Europeo di categoria']],
   ['V.0.36.0', ['Nuova pagina Social: la tua società, i tifosi, la stampa locale anche nei dilettanti, il mercato', 'Follower e post (dall\'allenamento ai post sponsorizzati)', 'La curva: striscioni, cori, contestazioni e l\'incontro con il direttivo', 'Il giornale locale ti intervista']],
@@ -1446,3 +1448,28 @@ function gpNewsCheck() {
   } catch (e) { }
 }
 if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('load', () => setTimeout(gpNewsCheck, 600));
+/* V.0.39.0: l'editor leggero (dal Menu): nomi e colori delle società, il tuo nome, i nomi dei giocatori */
+function edClubByName(n) { n = String(n || '').trim().toLowerCase(); return S.clubs.find(c => c.name.toLowerCase() === n) || null; }
+function edHTML() {
+  if (!S) return '';
+  const c = SEL.edc != null ? S.clubs[SEL.edc] : null, q = (SEL.edq || '').trim().toLowerCase();
+  const pl = q.length >= 3 && typeof DB !== 'undefined' && DB ? Object.values(DB.pl).filter(x => (x.nome + ' ' + x.cognome).toLowerCase().includes(q)).slice(0, 8) : [];
+  return `<div class="card"><h3>Editor</h3>
+    <p class="mute" style="font-size:.82rem;margin-top:0">Cambia i nomi e i colori come preferisci: valgono solo per questa carriera.</p>
+    <div class="kv"><span>Società</span><span><input id="edC" list="edCL" placeholder="scrivi il nome della società" value="${c ? esc(c.name) : ''}"><datalist id="edCL">${S.clubs.filter(x => x.parent == null || true).slice(0, 4000).map(x => `<option value="${esc(x.name)}">`).join('')}</datalist></span></div>
+    ${c ? `<div class="kv" style="margin-top:6px"><span>Nome</span><span><input id="edN" value="${esc(c.name)}"></span><span>Colori sociali</span><span><input id="edK1" type="color" value="${esc(c.col[0])}" style="width:60px"> <input id="edK2" type="color" value="${esc(c.col[1])}" style="width:60px"> ${crest(c)}</span><span>Città</span><span><input id="edT" value="${esc(c.city || '')}"></span></div>
+      <div class="row" style="margin-top:6px"><button class="pri" id="edSave">Salva la società</button></div>` : ''}
+    <h3 style="margin-top:14px">Il tuo personaggio</h3><div class="kv"><span>Nome</span><span><input id="edPN" value="${esc(S.player.nome || '')}"></span><span>Cognome</span><span><input id="edPC" value="${esc(S.player.cognome || '')}"></span></div>
+    <div class="row" style="margin-top:6px"><button id="edPSave">Salva il nome</button></div>
+    ${typeof DB !== 'undefined' && DB ? `<h3 style="margin-top:14px">Giocatori</h3><div class="kv"><span>Cerca</span><span><input id="edQ" placeholder="almeno 3 lettere del nome o del cognome" value="${esc(SEL.edq || '')}"></span></div>
+    ${pl.map(x => `<div class="row" style="gap:6px;margin-top:4px"><input data-edpn="${x.id}" value="${esc(x.nome)}" style="width:130px"><input data-edpc="${x.id}" value="${esc(x.cognome)}" style="width:160px"><span class="mute" style="font-size:.8rem">${esc(x.ruolo)} · ${x.cl >= 0 && S.clubs[x.cl] ? esc(S.clubs[x.cl].name) : 'svincolato'}</span><button data-edps="${x.id}">Salva</button></div>`).join('')}` : ''}
+  </div>`;
+}
+function edBind() {
+  if ($('#edC')) $('#edC').onchange = e => { const c = edClubByName(e.target.value); SEL.edc = c ? c.id : null; render(); };
+  if ($('#edSave')) $('#edSave').onclick = () => { const c = S.clubs[SEL.edc]; if (!c) return; const n = $('#edN').value.trim(); if (n) c.name = n; c.col = [$('#edK1').value, $('#edK2').value]; const t = $('#edT').value.trim(); if (t) c.city = t; delete c.kits; delete c.kit; if (typeof CREST_CACHE !== 'undefined') CREST_CACHE.clear(); saveLocal(); toast('Società aggiornata'); render(); };
+  if ($('#edPSave')) $('#edPSave').onclick = () => { const n = $('#edPN').value.trim(), c = $('#edPC').value.trim(); if (n) S.player.nome = n; if (c) S.player.cognome = c; saveLocal(); toast('Nome aggiornato'); render(); };
+  if ($('#edQ')) $('#edQ').onchange = e => { SEL.edq = e.target.value; render(); };
+  document.querySelectorAll('[data-edps]').forEach(b => b.onclick = () => { const id = b.dataset.edps, x = DB.pl[id]; if (!x) return; const n = document.querySelector(`[data-edpn="${id}"]`).value.trim(), c = document.querySelector(`[data-edpc="${id}"]`).value.trim(); if (n) x.nome = n; if (c) x.cognome = c; DB.dirty = true; if (typeof dbSaveSoon === 'function') dbSaveSoon(); saveLocal(); toast('Giocatore aggiornato'); render(); });
+}
+{ const _sv = VIEWS.salva, _sb = BIND.salva; VIEWS.salva = () => _sv().replace(/<\/div>\s*$/, '') + edHTML() + '</div>'; BIND.salva = () => { _sb(); edBind(); }; }

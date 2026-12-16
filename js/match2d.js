@@ -387,6 +387,7 @@ function matchView() {
        <span>Ritmo</span><span><select id="lmRitmo" style="width:auto">${[['lento', 'Lento, gestiamo palla'], ['norm', 'Normale'], ['veloce', 'Alto, verticalizziamo']].map(([k, n]) => `<option value="${k}" ${(LM.ritmo || 'norm') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></span>
        <span>Cambio</span><span><select id="lmOut" style="width:auto">${LM.T[LM.mySide].map((q, i) => { const o = slotAt(q, 999); return `<option value="${i}">esce ${esc(o.n)} (${q.r})</option>`; }).join('')}</select>
        <select id="lmIn" style="width:auto">${bench.map(x => `<option value="${x.id}">entra ${esc(x.cognome)} (${x.ruolo}, ${Math.round(x.ovr)})</option>`).join('')}</select> <button id="lmSub" ${bench.length && used < 5 ? '' : 'disabled'}>Cambia (${used}/5)</button></span></div>
+       <div style="margin-top:8px"><b>Urla dalla panchina</b> <span class="mute" style="font-size:.8rem">(valgono dieci minuti; più efficaci se sai motivare; al massimo 5 a partita)</span><div class="row" style="gap:6px;flex-wrap:wrap;margin-top:4px">${Object.entries(LM_SHOUT).map(([k, v]) => `<button data-shout="${k}" ${LM.shK || (LM.shN || 0) >= 5 ? 'disabled' : ''}>${esc(v[2])}</button>`).join('')}</div>${LM.shK ? `<p class="gold" style="margin:4px 0 0">📣 «${esc(LM_SHOUT[LM.shK][2])}» fino al ${LM.shUntil}'</p>` : ''}</div>
        <p class="mute" style="font-size:.82rem;margin:6px 0 0">Le scelte valgono dal minuto in cui le fai: il resto della partita si rigioca${LM.cupRef ? ' (e può cambiare chi passa il turno)' : ''}.</p>`
        : LM.coach && LM.post ? '<p class="mute">Playoff e playout si giocano tutti insieme a fine stagione: qui li rivedi.</p>' : ''}
    </div></div>`;
@@ -426,6 +427,7 @@ function bindMatch() {
   if (lmPreKick(LM)) LMV.play = false;
   if ($('#lmEnd')) $('#lmEnd').onclick = () => { LMV.t = LM.M.len * 60; LM.seen = LMV.t; if (typeof flowMatchDone === 'function' && LM.week === S.week) flowMatchDone(); };
   if ($('#lmMent')) $('#lmMent').onchange = e => { lmCoachChange(LM, { ment: e.target.value }); render(); };
+  document.querySelectorAll('[data-shout]').forEach(b => b.onclick = () => { lmCoachChange(LM, { shout: b.dataset.shout }); render(); });
   if ($('#lmPress')) $('#lmPress').onchange = e => { lmCoachChange(LM, { press: e.target.value }); render(); };
   if ($('#lmRitmo')) $('#lmRitmo').onchange = e => { lmCoachChange(LM, { ritmo: e.target.value }); render(); };
   document.querySelectorAll('[data-talk]').forEach(b => b.onclick = () => { lmCoachChange(LM, { talk: b.dataset.talk }); toast({ calma: 'La squadra rientra concentrata.', car: 'La squadra rientra carica.', urla: LM.talkB[0] > 1 ? 'La sfuriata ha svegliato tutti.' : 'La sfuriata ha innervosito la squadra.' }[b.dataset.talk]); render(); });
@@ -449,6 +451,7 @@ function bindMatch() {
         else if (gap > 22) { sp = sb === 'same' ? 4 * sa : +sb * (gap > 60 ? 1.6 : 1); LMV.ff = sb === 'same' ? 0 : 0.4; }
         else { sp = (gap < 8 ? 1.6 : 4) * sa; LMV.ff = Math.max(0, (LMV.ff || 0) - dt); }
         LMV.t = Math.min(END, LMV.t + dt * sp);
+        if (LM.shUntil && LMV.t / 60 >= LM.shUntil && lmCanChange(LM)) { LM.shUntil = 0; lmCoachChange(LM, { unshout: 1 }); requestAnimationFrame(() => render()); }
         const hit = LMV.kf.find(f => f.t > t0 && f.t <= LMV.t && ['tiro', 'gol'].includes(f.f));
         if (hit && sa < 3) LMV.hold = (hit.f === 'gol' ? 2.2 : 0.9) / Math.max(1, sa);
         const HT = END / 2;
@@ -688,17 +691,20 @@ function lmDraw(ctx, LM, t) {
 }
 
 /* ---------- l'allenatore cambia la partita mentre la guarda ---------- */
+const LM_SHOUT = { spingi: [1.12, 1.06, 'Spingete! Andiamo a prenderla!'], calma: [0.95, 0.9, 'Calma! Palla a terra, giochiamo'], press: [1.07, 0.95, 'Pressate alti, non fateli respirare'], chiudi: [0.85, 0.8, 'Chiudetevi, stringete le linee'], conc: [1.03, 0.97, 'Concentrati! Ancora dieci minuti'] };
 function lmCoachChange(LM, o) {
   if (!lmCanChange(LM)) return;
   const k = Math.min(LM.M.len - 1, Math.floor((LMV.t || LM.seen || 0) / 60) + 1);
   const old = [LM.M.gh, LM.M.ga], mySide = LM.mySide;
   lmCoachGoals(LM, -1, k);
-  if (o.ment || o.press || o.ritmo || o.talk) {
+  if (o.shout && LM_SHOUT[o.shout]) { const q = (S.coach.attrs && S.coach.attrs.mot) || 10, f = 0.6 + q / 25, b = LM_SHOUT[o.shout]; LM.shB = [1 + (b[0] - 1) * f, 1 + (b[1] - 1) * f]; LM.shUntil = k + 10; LM.shN = (LM.shN || 0) + 1; LM.shK = o.shout; (LM.shLog = LM.shLog || []).push([k, o.shout]); }   // V.0.39.0: le urla dalla panchina, per dieci minuti
+  if (o.unshout) { LM.shB = null; LM.shK = null; }
+  if (o.ment || o.press || o.ritmo || o.talk || o.shout || o.unshout) {
     if (o.ment) LM.ment = o.ment; if (o.press) LM.press = o.press; if (o.ritmo) LM.ritmo = o.ritmo;
     if (o.talk && !LM.talk) { LM.talk = o.talk; const r = lmRng(LM.M.seed + 77)(); LM.talkB = { calma: [1, 0.94], car: [1.06, 1], urla: r < 0.6 ? [1.12, 1.02] : [0.94, 1] }[o.talk]; }
     const m = { dif: [0.75, 0.8], eq: [1, 1], off: [1.25, 1.2], all: [1.55, 1.5] }[LM.ment || 'eq'],
       p = { alto: [1.08, 0.97], med: [1, 1], basso: [0.92, 0.9] }[LM.press || 'med'], r = { lento: [0.88, 0.88], norm: [1, 1], veloce: [1.1, 1.08] }[LM.ritmo || 'norm'], tb = LM.talkB || [1, 1];
-    LM.M.mod[mySide] = m[0] * p[0] * r[0] * tb[0] * (LM.subB || 1); LM.M.mod[1 - mySide] = m[1] * p[1] * r[1] * tb[1];
+    const sh = LM.shB || [1, 1]; LM.M.mod[mySide] = m[0] * p[0] * r[0] * tb[0] * sh[0] * (LM.subB || 1); LM.M.mod[1 - mySide] = m[1] * p[1] * r[1] * tb[1] * sh[1];
   }
   if (o.inId != null) {
     const t = S.coach.team, x = t.roster.find(z => String(z.id) === String(o.inId)), q = LM.T[mySide][o.out]; if (!x || !q) return;

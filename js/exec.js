@@ -296,6 +296,7 @@ function execSacked() {
 }
 function execWeekly() {
   const e = E_(), j = e.job;
+  if (S.agency && typeof agyWeek === 'function') agyWeek();   // V.0.39.0: la modalità procuratore
   if (j && j.role === 'pres') { e.orgW++; e.rep = clamp(e.rep + 0.01, 0, 100); const k = pick(['eco', 'ret', 'lea']); e.attrs[k] = clamp(e.attrs[k] + 0.04, 1, 20); presWeek(); }
   else if (j) {
     S.player.money += j.salary / 52; e.orgW++;
@@ -326,7 +327,7 @@ function execEvents() {
   const e = E_(), w = S.week;
   S.msgs.forEach(m => { if (m.state === 'open' && m.exp && (m.exp < w || (w === 1 && m.exp > 40))) m.state = 'expired'; });
   execDecideApps();
-  if (typeof coachReturnOffer === 'function') coachReturnOffer();
+  if (!S.agency && typeof coachReturnOffer === 'function') coachReturnOffer();
   e.vac = e.vac.filter(v => v.exp >= nowAbs());
   const target = w >= 36 || w <= 4 ? 16 : 8;
   if (e.vac.length < target) refreshExecVac(Math.min(3, target - e.vac.length));
@@ -339,8 +340,8 @@ function execEvents() {
   }
   if (e.job && e.cl && e.cl.ds) mkExecWeek();
   if (typeof mktMonthly === 'function') mktMonthly();
-  if (typeof presOffer === 'function' && (!e.job || e.job.role !== 'pres') && (w >= 36 || w <= 4)) presOffer();
-  if ((!e.job || e.job.role !== 'pres') && R() < 0.02 + e.rep / 2500 && (w >= 36 || w <= 4 || !e.job)) {
+  if (!S.agency && typeof presOffer === 'function' && (!e.job || e.job.role !== 'pres') && (w >= 36 || w <= 4)) presOffer();
+  if (!S.agency && (!e.job || e.job.role !== 'pres') && R() < 0.02 + e.rep / 2500 && (w >= 36 || w <= 4 || !e.job)) {
     const l = e.vac.filter(v => execReq(v.clubId, v.role).ok && (!e.job || execPrestige(v.clubId, v.role) > execPrestige(e.job.clubId, e.job.role) + 2));
     if (l.length) { const v = pick(l); execOffer(v.clubId, v.role, `Ti seguiamo da tempo: ti vogliamo come ${EROLE[v.role].toLowerCase()}.`); e.vac = e.vac.filter(x => x !== v); }
   }
@@ -487,4 +488,105 @@ function newExecGame(cfg) {
   S.player.retired = { age: ageNow(), season: seasonLabel(S.season), reason: 'dirigente' };
   S.player.studio = cfg.studio;
   initExec('new', cfg.passato);
+}
+
+/* ================= V.0.39.0: la modalità procuratore =================
+   Una carriera da agente di calciatori: trovi i giocatori senza procuratore, li convinci a firmare con te,
+   li proponi alle società (una squadra migliore, una dove giocare, l'estero), tratti i rinnovi. Guadagni una
+   percentuale sull'ingaggio dei tuoi assistiti e una commissione sui trasferimenti. Se non giocano o li trascuri,
+   se ne vanno (e i procuratori rivali ci provano). Giocatori, società e mercato sono quelli veri del gioco. */
+function AGY() { return S.agency; }
+function agyInit() { S.agency = { cl: [], rep: 8, earn: 0, earnS: 0, deals: 0, cd: {}, pend: [], cands: null }; if (S.exec) { S.exec.job = null; S.exec.cl = null; } }
+function agyMax() { return 3 + Math.floor(AGY().rep / 7); }
+function agyPl(id) { return typeof DB !== 'undefined' && DB && DB.pl[id]; }
+function agyCands() {
+  const a = AGY(), now = bondNow(); if (a.cands && a.cands.w === now) return a.cands.l.map(agyPl).filter(Boolean);
+  const mine = new Set(a.cl.map(c => c.id)), cap = 34 + a.rep * 1.4, l = [];
+  for (const id in DB.pl) { const x = DB.pl[id], c = x.cl >= 0 ? S.clubs[x.cl] : null; if (!c || mine.has(x.id) || x.agy) continue; const e = plEta(x); if (e < 16 || e > 31 || x.ovr > cap + 6) continue; if (R() < 0.02) l.push(x); }
+  const sc = x => ((x.pa || x.ovr) - plEta(x)) * 0.5 + agyWill(x) * 40; l.sort((u, v) => sc(v) - sc(u));
+  a.cands = { w: now, l: l.slice(0, 10).map(x => x.id) }; return l.slice(0, 10);
+}
+function agyWill(x) { const a = AGY(); return clamp(sig((34 + a.rep * 1.4 - x.ovr) / 7) * (0.6 + a.rep / 100), 0.05, 0.9); }
+function agySign(id) {
+  const a = AGY(), x = agyPl(id), now = bondNow(); if (!x) return '';
+  if (a.cl.length >= agyMax()) return 'Hai già tutti gli assistiti che riesci a seguire: cresci di reputazione per prenderne altri';
+  if (a.cd['s' + id] && now - a.cd['s' + id] < 12) return 'Ci hai già parlato da poco';
+  a.cd['s' + id] = now;
+  if (R() < agyWill(x)) { a.cl.push({ id: x.id, since: now, pct: 5, y: 2, hap: 65 }); x.agy = 1; a.cands = null; addMsg('Agenzia', 'Nuovo assistito: ' + x.nome + ' ' + x.cognome, `${x.nome} ${x.cognome} (${plEta(x)} anni, ${x.ruolo}, ${S.clubs[x.cl] ? S.clubs[x.cl].name : 'svincolato'}) firma con te: mandato di due anni, il 5% del suo ingaggio.`); return 'Ha firmato con te!'; }
+  return pick([`${x.cognome}: «Ci penso, ho già parlato con un'altra agenzia».`, `${x.cognome} preferisce un procuratore più conosciuto.`, `Il padre di ${x.cognome}: «Grazie, per ora no».`]);
+}
+function agyPropose(id, mode) {
+  const a = AGY(), x = agyPl(id), now = bondNow(); if (!x) return '';
+  if (a.pend.some(p => p.id === id)) return 'Ci stai già lavorando';
+  if (a.cd['p' + id] && now - a.cd['p' + id] < 3) return 'Hai proposto il giocatore da poco';
+  a.cd['p' + id] = now; a.pend.push({ id, mode, at: now + rint(1, 2) });
+  return `Telefonate, video e relazioni: proponi ${x.cognome} ${mode === 'up' ? 'a squadre di livello più alto' : mode === 'play' ? 'a squadre dove giocherebbe titolare' : 'all\'estero'}. Le risposte arrivano in Posta.`;
+}
+function agyTry(p) {
+  const a = AGY(), x = agyPl(p.id), cl = a.cl.find(c => c.id === p.id); if (!x || !cl) return;
+  const cur = x.cl >= 0 ? S.clubs[x.cl] : null, ct = cur ? cur.tier : 8, o = x.ovr;
+  const pool = S.clubs.filter(c => c.id !== x.cl && c.parent == null && lgLive(c) && (p.mode === 'estero' ? c.nat && c.nat !== (cur && cur.nat) && plEta(x) >= 18 : (c.nat || '') === ((cur && cur.nat) || '') && !(typeof amaFar === 'function' && c.tier >= 3 && amaFar(c, x))) &&
+    (p.mode === 'up' ? c.tier <= ct && c.str >= o - 2 && c.str <= o + 6 : p.mode === 'play' ? c.str <= o + 1 && c.str >= o - 6 : c.str >= o - 3 && c.str <= o + 5));
+  const nm = x.nome + ' ' + x.cognome;
+  if (!pool.length) { addMsg('Agenzia', 'Nessuna risposta per ' + nm, 'Per il profilo che cerchi non ho trovato società interessate. Prova un\'altra strada.'); return; }
+  const tgt = pick(pool), sess = typeof mkSess === 'function' ? mkSess(tgt.tier) : { open: true };
+  const ok = R() < clamp(0.25 + a.rep / 120 + (o - tgt.str + 3) / 20, 0.08, 0.85);
+  if (!ok) { addMsg('Agenzia', `${tgt.name}: per ${x.cognome} no`, `${tgt.name} (${lgName(tgt)}) ringrazia ma ${pick(['è coperta nel ruolo', 'cerca un profilo diverso', 'non ha budget', 'vuole vederlo ancora'])}.`); cl.hap = clamp(cl.hap - 2, 0, 100); return; }
+  if (!sess.open && !(x.cl < 0)) { addMsg('Agenzia', `${tgt.name} vuole ${x.cognome}`, `${tgt.name} (${lgName(tgt)}) è interessata, ma il mercato è chiuso: se ne riparla all'apertura della sessione. Riproponilo allora.`); cl.hap = clamp(cl.hap + 3, 0, 100); return; }
+  const fee = x.cl >= 0 && (x.ct || 0) > 0 ? Math.round(mkValue(x) * rnd(0.9, 1.25) / 500) * 500 : 0, wage = Math.round(Math.max(plWage(x), salaryFor(Math.min(tgt.tier, 8), o)) * rnd(1.08, 1.35) / 100) * 100;
+  const sellerOk = !fee || R() < (x.ovr > (cur ? cur.str + 2 : 99) ? 0.45 : 0.8);
+  if (!sellerOk) { addMsg('Agenzia', `${cur.name} non lo lascia partire`, `${tgt.name} offriva ${eur(fee)} per ${nm}, ma ${cur.name} ha detto no: è troppo importante per loro.`); return; }
+  const from = cur ? cur.name : 'svincolato';
+  dbMove(x, tgt.id, fee ? 'acquisto' : 'firma', fee); x.w = wage; x.ct = rint(2, 4); delete x.ln;
+  const com = Math.round((fee * 0.05 + wage * 0.05) / 100) * 100; S.player.money += com; a.earn += com; a.earnS += com; a.deals++; a.rep = clamp(a.rep + 1 + (tgt.tier <= 1 ? 2 : 0) + (tgt.nat ? 1 : 0), 0, 100); cl.hap = clamp(cl.hap + 18, 0, 100);
+  addMsg('Agenzia', `Affare fatto: ${x.cognome} al ${tgt.name}`, `${nm} passa da ${from} a ${tgt.name} (${lgName(tgt)})${fee ? ' per ' + eur(fee) : ' a parametro zero'}: contratto di ${x.ct} anni a ${eur(wage)} a stagione.\n\nLa tua commissione: ${eur(com)}. ${x.cognome} ti ringrazia.`);
+  if (typeof socAdd === 'function') socAdd('stampa', 'Calciomercato.it', `📰 ${nm} al ${tgt.name}: decisivo il lavoro del suo procuratore, ${S.player.nome} ${S.player.cognome}.`);
+}
+function agyRenew(id) {
+  const a = AGY(), x = agyPl(id), cl = a.cl.find(c => c.id === id), now = bondNow(); if (!x || !cl || x.cl < 0) return '';
+  if ((x.ct || 0) > 1) return `Il contratto di ${x.cognome} scade tra ${x.ct} stagioni: è presto per il rinnovo`;
+  if (a.cd['r' + id] && now - a.cd['r' + id] < 8) return 'Ne avete parlato da poco';
+  a.cd['r' + id] = now; const c = S.clubs[x.cl], s = typeof psSeason === 'function' ? psSeason(x) : null, imp = x.ovr >= c.str - 1 || (s && s[8] >= 8);
+  if (R() < (imp ? 0.75 : 0.35) + a.rep / 300) { const w0 = plWage(x); x.w = Math.round(w0 * rnd(1.08, 1.3) / 100) * 100; x.ct = (x.ct || 0) + rint(2, 3); const com = Math.round(x.w * 0.05 / 100) * 100; S.player.money += com; a.earn += com; a.earnS += com; cl.hap = clamp(cl.hap + 10, 0, 100); a.rep = clamp(a.rep + 0.5, 0, 100);
+    return `Rinnovo fatto: ${x.cognome} resta al ${c.name} fino al ${S.season + x.ct}, a ${eur(x.w)} a stagione (prima ${eur(w0)}). Commissione: ${eur(com)}.`; }
+  cl.hap = clamp(cl.hap - 4, 0, 100); return `${c.name} non rinnova adesso: «Vediamo come chiude la stagione».`;
+}
+function agyRelease(id) { const a = AGY(), x = agyPl(id); a.cl = a.cl.filter(c => c.id !== id); if (x) delete x.agy; a.rep = clamp(a.rep - 1, 0, 100); return x ? `Hai chiuso il mandato con ${x.cognome}.` : ''; }
+function agyWeek() {
+  const a = AGY(); if (!a || !DB) return; const now = bondNow();
+  let inc = 0; a.cl.forEach(c => { const x = agyPl(c.id); if (x && x.cl >= 0) inc += plWage(x) * c.pct / 100 / 52; }); S.player.money += inc; a.earn += inc; a.earnS += inc;
+  a.pend.filter(p => now >= p.at).forEach(agyTry); a.pend = a.pend.filter(p => now < p.at);
+  a.cl.forEach(c => { const x = agyPl(c.id); if (!x) return; const s = typeof psSeason === 'function' ? psSeason(x) : null, gp = S.week > 6 && S.week <= END_WEEK ? (s ? s[1] : 0) / Math.max(1, S.week - 4) : 0.6;
+    c.hap = clamp(c.hap + (gp >= 0.6 ? 0.3 : gp < 0.3 ? -0.7 : 0) + (x.cl < 0 ? -0.8 : 0), 0, 100);
+    if (c.hap < 22 && R() < 0.15) { c.gone = 1; addMsg('Agenzia', x.cognome + ' ti lascia', `${x.nome} ${x.cognome}: «Mi sento trascurato. Ho firmato con un'altra agenzia.»`); a.rep = clamp(a.rep - 2, 0, 100); delete x.agy; } });
+  a.cl = a.cl.filter(c => !c.gone);
+  if (S.week === 1) { a.earnS = 0; a.cl.forEach(c => { c.y--; const x = agyPl(c.id); if (c.y <= 0) { if (c.hap >= 55) { c.y = 2; if (x) addMsg('Agenzia', 'Rinnovato il mandato: ' + x.cognome, `${x.cognome} rinnova con te per altri due anni.`); } else { c.gone = 1; if (x) { delete x.agy; addMsg('Agenzia', 'Mandato scaduto: ' + x.cognome, `${x.cognome} non rinnova il mandato con la tua agenzia.`); } } } }); a.cl = a.cl.filter(c => !c.gone); }
+  // i procuratori rivali
+  const top = a.cl.filter(c => { const x = agyPl(c.id); return x && x.ovr >= 45; });
+  if (top.length && R() < 0.04 && !S.msgs.some(m => m.state === 'open' && m.ev === 'agy_rival')) { const c = pick(top), x = agyPl(c.id); spawnEvent(EVENTS.find(e => e.k === 'agy_rival'), { id: c.id, n: x.nome + ' ' + x.cognome }); }
+}
+if (typeof EVENTS !== 'undefined') EVENTS.push({ k: 'agy_rival', once: 999, from: 'Agenzia', when: () => false, t: (c, d) => 'Un rivale corteggia ' + d.n,
+  b: (c, d) => `Ti arriva voce che un procuratore molto conosciuto sta corteggiando ${d.n}: gli promette un grande club e una commissione più bassa.`, def: 2,
+  o: [['Lo chiamo e gli abbasso la commissione al 3%', (c, m) => { const k = AGY().cl.find(z => z.id === m.data.id); if (k) { k.pct = 3; k.hap = clamp(k.hap + 15, 0, 100); } return { _r: 'Resta con te, a condizioni migliori per lui.' }; }],
+      ['Vado a trovarlo: cena e un piano per la carriera', (c, m) => { const k = AGY().cl.find(z => z.id === m.data.id); S.player.money -= 300; if (k) k.hap = clamp(k.hap + (R() < 0.7 ? 12 : -5), 0, 100); return { _r: 'Una lunga cena. Sembra convinto, per ora.' }; }],
+      ['Lascio perdere', (c, m) => { const k = AGY().cl.find(z => z.id === m.data.id); if (k) k.hap = clamp(k.hap - 15, 0, 100); return { _r: 'Se vuole andarsene, che vada.' }; }]] });
+function agyView() {
+  const a = AGY(); if (!a) return '<div class="card"><p class="mute">Non hai un\'agenzia.</p></div>';
+  const rows = a.cl.map(c => { const x = agyPl(c.id); if (!x) return ''; const cl = x.cl >= 0 ? S.clubs[x.cl] : null, s = typeof psSeason === 'function' ? psSeason(x) : null, pend = a.pend.some(p => p.id === c.id);
+    return `<tr><td><a class="lnk" data-lq="${x.id}">${esc(x.nome + ' ' + x.cognome)}</a><div class="mute" style="font-size:.78rem">${plEta(x)} anni · ${esc(x.ruolo)}</div></td><td>${cl ? esc(cl.name) + '<div class="mute" style="font-size:.78rem">' + esc(lgName(cl)) + '</div>' : '<span class="bad-t">svincolato</span>'}</td><td>${starStr(clamp(Math.round(x.ovr / 10) / 2, 0.5, 5))}</td><td class="n">${eur(plWage(x))}</td><td class="n">${x.cl >= 0 ? (x.ct || 0) + ' st.' : '—'}</td><td class="n">${s ? s[1] + ' pres, ' + s[2] + ' gol' : '—'}</td><td>${typeof effBar === 'function' ? effBar(c.hap) : Math.round(c.hap)}</td>
+      <td style="white-space:nowrap">${pend ? '<span class="mute">ci stai lavorando…</span>' : `<select data-agyp="${x.id}" style="width:auto"><option value="">Proponi…</option><option value="up">a una squadra migliore</option><option value="play">dove giochi titolare</option><option value="estero">all'estero</option></select>`} <button data-agyr="${x.id}">Rinnovo</button> <button class="no" data-agyx="${x.id}">Lascia</button></td></tr>`; }).join('');
+  const cands = agyCands();
+  return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">
+    <div class="card"><h2>La tua agenzia</h2><div class="kv"><span>Reputazione</span><span>${typeof effBar === 'function' ? effBar(a.rep) : Math.round(a.rep)}</span><span>Assistiti</span><span>${a.cl.length} su ${agyMax()}</span><span>Guadagni della stagione</span><span>${eur(Math.round(a.earnS))}</span><span>Guadagni totali</span><span>${eur(Math.round(a.earn))} · ${a.deals} trasferimenti chiusi</span></div>
+      <p class="mute" style="font-size:.8rem">Prendi il 5% dell'ingaggio dei tuoi assistiti (meno se l'hai abbassato per tenerli) e una commissione sui trasferimenti e sui rinnovi. La reputazione sale con gli affari, soprattutto nelle categorie alte e all'estero: più reputazione, più assistiti e più forti.</p></div>
+    <div class="card"><h3>I tuoi assistiti</h3>${rows ? `<table class="stack"><tr><th>Giocatore</th><th>Società</th><th>Livello</th><th class="n">Ingaggio</th><th class="n">Contratto</th><th class="n">Stagione</th><th>Umore</th><th></th></tr>${rows}</table>` : '<p class="mute">Ancora nessuno: comincia da qui sotto.</p>'}
+      <p class="mute" style="font-size:.8rem">Chi gioca poco o resta senza squadra si scontenta e può lasciarti; a fine mandato rinnova solo se è contento.</p></div>
+    <div class="card"><h3>Giocatori senza procuratore</h3><table class="stack"><tr><th>Giocatore</th><th>Società</th><th>Livello</th><th>Disponibilità</th><th></th></tr>${cands.map(x => `<tr><td><a class="lnk" data-lq="${x.id}">${esc(x.nome + ' ' + x.cognome)}</a><div class="mute" style="font-size:.78rem">${plEta(x)} anni · ${esc(x.ruolo)}</div></td><td>${x.cl >= 0 && S.clubs[x.cl] ? esc(S.clubs[x.cl].name) + ' <span class="mute">' + esc(lgName(S.clubs[x.cl])) + '</span>' : ''}</td><td>${starStr(clamp(Math.round(x.ovr / 10) / 2, 0.5, 5))}</td><td>${(w => w >= 0.6 ? '<span class="ok-t">alta</span>' : w >= 0.3 ? 'media' : '<span class="bad-t">bassa</span>')(agyWill(x))}</td><td><button data-agys="${x.id}">Proponigli di firmare</button></td></tr>`).join('')}</table>
+      <p class="mute" style="font-size:.8rem">La lista si rinnova ogni settimana. I giocatori forti vogliono un procuratore conosciuto.</p></div></div>`;
+}
+function agyBind() {
+  document.querySelectorAll('[data-agys]').forEach(b => b.onclick = () => { toast(agySign(+b.dataset.agys)); saveLocal(); render(); });
+  document.querySelectorAll('[data-agyp]').forEach(s => s.onchange = () => { if (!s.value) return; toast(agyPropose(+s.dataset.agyp, s.value)); saveLocal(); render(); });
+  document.querySelectorAll('[data-agyr]').forEach(b => b.onclick = () => { toast(agyRenew(+b.dataset.agyr)); saveLocal(); render(); });
+  document.querySelectorAll('[data-agyx]').forEach(b => b.onclick = async () => { const r = await modal('Lasciare l\'assistito', 'Vuoi davvero chiudere il mandato?', [['No'], ['Sì', 'danger']]); if (r.i === 1) { toast(agyRelease(+b.dataset.agyx)); saveLocal(); render(); } });
 }

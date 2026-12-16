@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.38.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.39.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -946,12 +946,18 @@ function weekly(pm) {
     if (p.injury === 0) addMsg('Staff medico', 'Recupero completato', 'Sei di nuovo a disposizione dopo: ' + p.injuryName + '.');
   } else {
     const risk = (0.0025 * tw.im.inj * tw.inj * (0.5 + tw.load * 0.08) + (pm && pm.played ? 0.011 * pm.frac : 0)) * (age > 31 ? 1.5 : age < 12 ? 0.4 : 1) * (1.3 - p.cond / 330);
-    if (R() < risk) injure();
+    if (pm && pm.played && !injuredIn(S.week) && R() < (p.ruolo === 'D' || p.ruolo === 'A' ? 0.007 : 0.004) * (age < 12 ? 0.3 : 1)) concussion();   // V.0.39.0: il protocollo commozione
+    else if (R() < risk) injure();
   }
   // stipendio
   if (p.contract && p.contract.salary) p.money += p.contract.salary / 52 * (1 - (p.agent && p.agent.c ? p.agent.c / 100 : 0));   // il procuratore prende la sua percentuale
 }
 
+// V.0.39.0: colpo alla testa in partita: si esce subito e si rientra per gradi (protocollo commozione cerebrale)
+function concussion() {
+  const p = S.player; p.injury = rint(1, 2); p.injuryName = 'commozione cerebrale (protocollo)'; p.cond = clamp(p.cond - 10, 30, 100);
+  addMsg('Staff medico', 'Protocollo commozione cerebrale', `In uno scontro di gioco hai preso un colpo alla testa. Come prevede il protocollo sei uscito subito (il cambio per commozione non conta tra i cambi) e il medico ti ha visitato a bordo campo.\n\nRientro per gradi, senza saltare passaggi:\n1. riposo completo, niente schermi;\n2. camminata e cyclette leggera;\n3. corsa e lavoro senza contatto;\n4. allenamento completo con la squadra;\n5. il via libera del medico e la partita.\n\nSe torna un sintomo si riparte dal passo prima. Stop previsto: ${p.injury} ${p.injury > 1 ? 'settimane' : 'settimana'}.`);
+}
 function injure() {
   const p = S.player, x = R();
   let w, nm;

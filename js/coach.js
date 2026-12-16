@@ -612,7 +612,7 @@ function coachEvents() {
   if (w === 38 && co.job) staffSeasonEnd();
   if (typeof lifeCoachWeek === 'function') lifeCoachWeek();   // conferenze stampa
   if (typeof cmWeek === 'function') cmWeek();                 // mercato: risposte del DS e offerte per i tuoi
-  if (typeof tacWeek === 'function') { tacWeek(); amWeek(); if (typeof smMonthly === 'function') smMonthly(); }  // intesa con il sistema, amichevoli
+  if (typeof tacWeek === 'function') { tacWeek(); amWeek(); if (typeof smMonthly === 'function') smMonthly(); coachConcussion(); }  // intesa con il sistema, amichevoli
   if (typeof condWeek === 'function') condWeek();             // stanchezza e stress
   if (typeof growthWeek === 'function') growthWeek();         // crescita, allenamento individuale, affiatamento
   if (typeof dbOn === 'function' && dbOn()) {                  // il mondo dell'anagrafe: mercato delle altre squadre, forza, la tua rosa allineata
@@ -762,6 +762,13 @@ EVENTS.push(
         ['Me ne vado con il vecchio mister', () => { const d = staffDismiss('Hai lasciato la società insieme al tuo mister.'); return { _r: 'Lealtà: lasci la squadra con lui.' }; }, '']] }
 );
 function staffGrow(id, d) { const x = C_().team.roster.find(z => z.id === id); if (x) x.ovr = Math.round((x.ovr + d) * 10) / 10; }
+// V.0.39.0: il protocollo commozione nella squadra che alleni
+function coachConcussion() {
+  const t = S.coach.team, j = S.coach.job; if (!t || !j || !(S.weekMatches || []).some(x => x.week === S.week && x.season === S.season)) return;
+  if (R() > 0.012) return; const xi = (t.xi || []).map(id => t.roster.find(z => z.id === id)).filter(x => x && !x.inj && x.ruolo !== 'P'); if (!xi.length) return;
+  const x = pick(xi); x.inj = rint(1, 2);
+  addMsg('Medico sociale', 'Protocollo commozione: ' + x.cognome, `${x.nome} ${x.cognome} ha preso un colpo alla testa in partita: è uscito subito per il protocollo (il cambio per commozione non conta tra i cambi). Rientro per gradi: riposo, lavoro leggero, corsa senza contatto, allenamento completo, poi il via libera. Fermo ${x.inj} ${x.inj > 1 ? 'settimane' : 'settimana'}.`);
+}
 function staffInjure() { const x = staffMate(); if (x) x.inj = rint(1, 3); }
 function staffSpawn(k, data) { const ev = EVENTS.find(e => e.k === k); return ev && spawnEvent(ev, data); }
 function staffDismiss(why) {

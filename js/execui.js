@@ -3,7 +3,7 @@
 
 const XVIEWS = {}, XBIND = {};
 function execMenu() {
-  const j = S.exec.job, r = j ? j.role : null, m = [['home', 'Panoramica'], ['posta', 'Posta'], ['lavoro', 'Lavoro'], ['diploma', 'Diploma DS']];
+  const j = S.exec.job, r = j ? j.role : null, m = S.agency ? [['home', 'Panoramica'], ['posta', 'Posta'], ['agenzia', 'Agenzia']] : [['home', 'Panoramica'], ['posta', 'Posta'], ['lavoro', 'Lavoro'], ['diploma', 'Diploma DS']];
   if (r === 'ds' || r === 'dt') m.push(['rosa', 'Rosa e contratti'], ['mercato', 'Cerca giocatori'], ['trattative', 'Trattative'], ['osservatori', 'Osservatori'], ['mister', 'Il mister'], ['staff', 'Staff tecnico'], ['mstor', 'Mercato della società']);
   if (r === 'rsg' || r === 'dt' || r === 'ds' || r === 'pres') m.push(['vivaio', 'Settore giovanile']);
   if (r === 'oss') m.push(['osserva', 'Osservazione']);
@@ -523,3 +523,5 @@ document.addEventListener('click', ev => {
 /* V.0.33.0: l'efficacia tattica dell'allenatore vista da DS e presidente */
 { const _ps = XVIEWS.pstaff; XVIEWS.pstaff = () => _ps().replace(/<\/div>\s*$/, '') + (typeof effExecHTML === 'function' ? effExecHTML(presCid()) : '') + '</div>'; }
 { const _mi = XVIEWS.mister; XVIEWS.mister = () => { const h = _mi(); return typeof dsOn === 'function' && dsOn() && typeof effExecHTML === 'function' ? h.replace(/<\/div>\s*$/, '') + effExecHTML(dsMine()) + '</div>' : h; }; }
+
+XVIEWS.agenzia = () => agyView(); XBIND.agenzia = () => agyBind();
