@@ -265,6 +265,7 @@ function setupTeam() {
   const days = {}; Object.entries(PLANS[lvl].d).forEach(([k, v]) => days[k] = v.slice());
   co.team = { season: S.season, mod: c.mod, plan: { md: PLANS[lvl].md, d: days }, lvl, key: j.clubId + ':' + j.team, forma: 70, intesa: 45, morale: 60, xi: null, roster: [] };
   co.team.ytk = S.youth && S.youth.yt ? S.youth.yk : null;
+  if (j.team === 'S' && typeof dbUnderFillClub === 'function' && typeof dbOn === 'function' && dbOn()) dbUnderFillClub(c);   // V.0.42.0
   co.team.roster = co.team.ytk ? ytCoachRoster(j.clubId, co.team.ytk) : j.team === 'S' && typeof dbOn === 'function' && dbOn() && typeof coachRosterFromDB === 'function' && rosterOf(j.clubId).length >= 16 ? coachRosterFromDB(j.clubId) : genTeamRoster();
   if (j.team === 'S' && typeof dbOn === 'function' && dbOn()) co.dbLinked = co.team.roster.some(x => x.db != null);
   co.board = boardObjective();

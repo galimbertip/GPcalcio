@@ -735,6 +735,7 @@ const REFORMS = [
 const FLAV_TXT = { varC: 'VAR anche in Serie C', blu: 'cartellino blu (10 minuti fuori) nei dilettanti', semi: 'fuorigioco semiautomatico in Serie B', eff: 'tempo effettivo nella Primavera', cam: 'arbitri di Serie A con la bodycam' };
 function rulesWeek() {
   const RR = RULES();
+  if (S.undFillS !== S.season && typeof dbUnderFill === 'function') { S.undFillS = S.season; dbUnderFill(); }   // V.0.42.0: gli under in rosa, una volta a stagione (e subito nei salvataggi vecchi)
   if (S.week === END_WEEK + 3 && RR.dec !== S.season) {
     RR.dec = S.season;
     const nAll = R() < 0.4 ? (R() < 0.25 ? 2 : 1) : 0, c = JSON.parse(JSON.stringify(RR.cur)), ids = [];

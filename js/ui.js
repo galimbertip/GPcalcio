@@ -16,6 +16,9 @@ const CREST_SHAPES = {
   tondo: 'M50 2a48 48 0 1 0 0.01 0z',
   ovale: 'M50 2c26 0 42 22 42 48S76 98 50 98 8 76 8 50 24 2 50 2z',
   quadro: 'M14 4h72a10 10 0 0 1 10 10v58c0 10-6 16-16 18L50 98 20 90C10 88 4 82 4 72V14A10 10 0 0 1 14 4z',
+  punta: 'M6 4h88l-3 38C89 70 70 88 50 98 30 88 11 70 9 42z',                          // V.0.42.0
+  inglese: 'M4 6c15 5 31 5 46-2 15 7 31 7 46 2v40c0 28-20 44-46 52C24 90 4 74 4 46z',
+  gotico: 'M50 2l44 10v28c0 32-20 48-44 58C26 88 6 72 6 40V12z',
 };
 const CREST_ICONS = {
   stella: 'M50 30l5.9 12 13.1 1.9-9.5 9.3 2.2 13.1L50 60.1l-11.7 6.2 2.2-13.1-9.5-9.3 13.1-1.9z',
@@ -28,15 +31,24 @@ const CREST_ICONS = {
   croce: 'M45 32h10v13h13v10H55v15H45V55H32V45h13z',
   giglio: 'M50 30c5 6 6 14 0 22-6-8-5-16 0-22zM36 44c6 0 10 5 11 12-7 0-11-5-11-12zM64 44c-6 0-10 5-11 12 7 0 11-5 11-12zM38 58h24v4H38zM47 62h6v8h-6z',
   aquila: 'M50 36c4 0 6 3 6 6l14-6-6 10 8 2-12 6 2 10-6-4-6 10-6-10-6 4 2-10-12-6 8-2-6-10 14 6c0-3 2-6 6-6z',
+  // V.0.42.0: simboli più disegnati
+  leone: 'M50 32l4 5 6-3 1 6 6 1-3 6 5 4-5 4 3 6-6 1-1 6-6-3-4 5-4-5-6 3-1-6-6-1 3-6-5-4 5-4-3-6 6-1 1-6 6 3zM44 49a2 2 0 1 0 .01 0zM56 49a2 2 0 1 0 .01 0zM46 56q4 4 8 0l-4 4z',
+  grifone: 'M38 68l4-14-8-6 10-2 2-12 6 6 4-8 2 8 10-2-6 8 8 4-10 2-4 8 6 8H52l-4-6-4 6z',
+  spiga: 'M50 72V34M50 40l-7-6M50 40l7-6M50 48l-8-6M50 48l8-6M50 56l-8-6M50 56l8-6M50 64l-7-6M50 64l7-6',
+  campanile: 'M44 70V42l6-10 6 10v28zM47 50h6v6h-6zM40 70h20v3H40zM50 26v6',
+  antico: 'M50 33a17 17 0 1 0 .01 0zM50 33v34M36 41c8 6 20 6 28 0M36 59c8-6 20-6 28 0M46 47h8M46 53h8',
+  ancora: 'M50 30a4 4 0 1 0 .01 0zM50 36v32M42 42h16M34 58c2 8 8 12 16 12s14-4 16-12l-5 3M34 58l5 3',
+  albero: 'M50 72V56M50 30c10 0 16 8 16 16 0 6-6 10-16 10s-16-4-16-10c0-8 6-16 16-16z',
 };
+const CREST_LINE = new Set(['sole', 'spiga', 'campanile', 'antico', 'ancora']);   // simboli disegnati a tratto
 function crestSVG(c, big) {
   const key = c.id + (big ? 'b' : 's') + c.col.join(); if (CREST_CACHE.has(key)) return CREST_CACHE.get(key);
   const r = crestRng(crestHash(c.name + '|' + (c.founded || 0))), pk = a => a[Math.floor(r() * a.length)];
-  const c1 = c.col[0], c2 = c.col[1], gold = '#d8b24a', pro = c.tier <= 2;
+  const c1 = c.col[0], c2 = c.col[1], gold = '#d8b24a', silver = '#c9d1dc', pro = c.tier <= 2, rim = c.tier <= 1 ? gold : c.tier <= 3 ? silver : null;   // V.0.42.0: cornice oro in A, argento in B e C
   const shape = pk(Object.keys(CREST_SHAPES)), round = shape === 'tondo' || shape === 'ovale';
   const pat = pk(['pieno', 'strisce', 'strisce', 'bande', 'diagonale', 'meta', 'quarti', 'cuneo', 'palo', 'croce', 'cerchi']);
   const coast = /mare|marina|porto|lido|riva|bari|napoli|genova|livorno|palermo|ancona|pescara|venezia|trieste|salerno|cagliari|rimini|catania|taranto|messina|siracusa|brindisi|savona/i.test(c.name + ' ' + (c.city || ''));
-  const icon = coast && r() < 0.6 ? 'onde' : c.geo < 22 && r() < 0.3 ? 'monti' : pk(Object.keys(CREST_ICONS));
+  const icon = coast && r() < 0.6 ? pk(['onde', 'ancora', 'onde']) : c.geo < 22 && r() < 0.3 ? 'monti' : /real|reggina|regia|reale/i.test(c.name) && r() < 0.5 ? 'corona' : pk(Object.keys(CREST_ICONS));
   const id = 'k' + c.id + (big ? 'b' : 's'), P = CREST_SHAPES[shape];
   let fill = '';
   const n = pk([3, 5, 7]), w = 100 / n;
@@ -52,13 +64,15 @@ function crestSVG(c, big) {
   if (pat === 'cerchi') fill = `<rect width="100" height="100" fill="${c1}"/><circle cx="50" cy="50" r="30" fill="${c2}"/><circle cx="50" cy="50" r="22" fill="${c1}"/>`;
   // il simbolo: sul colore che contrasta di più
   const iconCol = ['pieno', 'meta', 'quarti', 'diagonale'].includes(pat) ? c2 : pat === 'palo' || pat === 'croce' || pat === 'cerchi' ? (pro ? gold : '#fff') : '#fff';
-  const ic = CREST_ICONS[icon], stroke = icon === 'sole';
+  const ic = CREST_ICONS[icon], stroke = CREST_LINE.has(icon);
   const iconSvg = `<g transform="translate(50 ${big ? (round ? 42 : 37) : (round ? 48 : 44)}) scale(${big ? 0.82 : 1.15}) translate(-50 -50)">${stroke ? `<path d="${ic}" fill="none" stroke="${iconCol}" stroke-width="5" stroke-linecap="round"/>` : `<path d="${ic}" fill="${iconCol}" stroke="#0007" stroke-width="1.2"/>`}</g>`;
-  const ini = initials(c.name).slice(0, 3), border = pro ? gold : c2 === '#ffffff' || c2 === '#fff' ? '#0009' : c2;
+  const ini = initials(c.name).slice(0, 3), border = rim || (c2 === '#ffffff' || c2 === '#fff' ? '#0009' : c2);
   const band = big ? `<rect x="${round ? 14 : 8}" y="${round ? 64 : 58}" width="${round ? 72 : 84}" height="17" rx="3" fill="#000a"/><text x="50" y="${round ? 77 : 71}" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="12.5" fill="#fff" letter-spacing="1">${esc(ini)}</text>` : '';
-  const year = big && c.founded && !round ? `<text x="50" y="${shape === 'francese' ? 88 : 87}" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="700" font-size="7" fill="#fff" opacity=".85">${c.founded}</text>` : '';
+  const year = '';
+  // V.0.42.0: il nastro con l'anno di fondazione, sopra lo stemma grande
+  const ribbon = big && c.founded ? `<g><path d="M14 84h72l-5 6 5 6H14l5-6z" fill="${rim || '#20263a'}" stroke="#0008" stroke-width="1"/><text x="50" y="93.2" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="8.5" fill="${rim ? '#1b1405' : '#fff'}" letter-spacing=".5">${c.founded}</text></g>` : '';
   const svg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="${esc(c.name)}"><defs><clipPath id="${id}"><path d="${P}"/></clipPath><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>
-    <g clip-path="url(#${id})">${fill}${iconSvg}${band}${year}<rect width="100" height="100" fill="url(#${id}g)"/></g><path d="${P}" fill="none" stroke="${border}" stroke-width="${big ? 4 : 6}"/></svg>`;
+    <g clip-path="url(#${id})">${fill}${iconSvg}${band}${year}<rect width="100" height="100" fill="url(#${id}g)"/></g><path d="${P}" fill="none" stroke="${border}" stroke-width="${big ? 4 : 6}"/>${rim && big ? `<path d="${P}" fill="none" stroke="#0006" stroke-width="1" transform="translate(50 50) scale(.9) translate(-50 -50)"/>` : ''}${ribbon}</svg>`;
   CREST_CACHE.set(key, svg); return svg;
 }
 /* ---------- maglie (V.0.9.0): prima, seconda e terza per i giocatori, due per il portiere ---------- */
@@ -79,12 +93,23 @@ function clubKits(c) {
   const gkPal = ['#1aa34a', '#f2d10f', '#111318', '#e86a1a', '#7d8590', '#3b6fd8', '#d43f8d', '#7ed957', '#6a1fb8'];
   const g1 = farthest(gkPal, [home.b, away.b, third.b]), g2 = farthest(gkPal.filter(x => x !== g1), [home.b, away.b, g1]);
   const k = { home, away, third, gk1: { b: g1, s: lum(g1) > 0.5 ? '#111318' : white, p: pk(['tinta', 'maniche', 'fascia']) }, gk2: { b: g2, s: lum(g2) > 0.5 ? '#111318' : white, p: 'tinta' } };
+  // V.0.42.0: colletto, font dei numeri e sponsor, sempre gli stessi per lo stesso club
+  const cl = pk(['tondo', 'v', 'polo', 'tondo']), f = Math.floor(r() * KIT_FONTS.length);
+  ['home', 'away', 'third', 'gk1', 'gk2'].forEach(x => { k[x].cl = cl; k[x].f = f; });
+  k.sp = kitSponsor(c, r);
   KIT_CACHE.set(c.id + c.col.join(), k); return k;
+}
+const KIT_FONTS = ['system-ui,sans-serif', 'Georgia,serif', 'Impact,\'Arial Narrow\',sans-serif', 'Verdana,sans-serif', '\'Trebuchet MS\',sans-serif'];
+// sponsor inventati: nei dilettanti le attività del paese, nei professionisti un marchio
+function kitSponsor(c, r) {
+  const pk = a => a[Math.floor(r() * a.length)], town = String(c.city || c.name).split(/[ ,]/)[0];
+  if (c.tier >= 4) return pk(['Edil', 'Termo', 'Autofficina ', 'Idraulica ', 'Agri', 'Ferramenta ', 'Panificio ', 'Elettro', 'Mobilificio ', 'Trasporti ', 'Carrozzeria ', 'Pizzeria ']) + (r() < 0.5 ? town : pk(['Rossi', 'Bianchi', 'Colombo', 'Ferri', 'Galli', 'Moretti', 'Brambilla', 'Esposito', 'Ricci', 'Fontana']));
+  return pk(['Vel', 'Nor', 'Axi', 'Lum', 'Tral', 'Orb', 'Kor', 'Zef', 'Mar', 'Sil', 'Brev', 'Quan', 'Dor', 'Vit']) + pk(['ex', 'ia', 'on', 'ys', 'ara', 'um', 'ix', 'eo', 'ent']) + pk(['', '', ' Energia', ' Banca', ' Assicura', ' Group', ' Tech', ' Mobilità']);
 }
 const KIT_N = { home: 'Prima maglia', away: 'Seconda maglia', third: 'Terza maglia', gk1: 'Portiere (prima)', gk2: 'Portiere (seconda)' };
 let KIT_ID = 0;
 // il retro di una maglia, con il numero
-function kitSVG(k, num, size) {
+function kitSVG(k, num, size, name) {
   const id = 'kt' + (++KIT_ID), P = 'M20 4L25 2Q30 5 35 2L40 4L57 13L51 27L45 23L45 62L15 62L15 23L9 27L3 13Z';
   let fill = `<rect width="60" height="64" fill="${k.b}"/>`;
   if (k.p === 'strisce') fill += [17, 27, 37].map(x => `<rect x="${x}" width="6" height="64" fill="${k.s}"/>`).join('');
@@ -97,8 +122,9 @@ function kitSVG(k, num, size) {
   const nc = lum(k.p === 'meta' ? k.s : k.b) > 0.55 ? '#111' : '#fff', ns = nc === '#fff' ? '#0008' : '#fff8';
   return `<svg viewBox="0 0 60 64" width="${size || 34}" height="${Math.round((size || 34) * 64 / 60)}" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="${id}"><path d="${P}"/></clipPath></defs>
     <g clip-path="url(#${id})">${fill}<rect x="9" y="22" width="6" height="40" fill="#0002"/><rect x="45" y="22" width="6" height="40" fill="#0002"/></g>
-    <path d="M25 2Q30 6 35 2" fill="none" stroke="${k.s}" stroke-width="2"/><path d="${P}" fill="none" stroke="#000a" stroke-width="1.6"/>
-    ${num != null ? `<text x="30" y="47" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="${num > 9 ? 21 : 24}" fill="${nc}" stroke="${ns}" stroke-width=".8">${num}</text>` : ''}</svg>`;
+    ${k.cl === 'polo' ? `<path d="M23 3Q30 8 37 3l1 4Q30 11 22 7z" fill="${k.s}"/>` : `<path d="M25 2Q30 6 35 2" fill="none" stroke="${k.s}" stroke-width="2"/>`}<path d="${P}" fill="none" stroke="#000a" stroke-width="1.6"/>
+    ${name ? `<text x="30" y="20" text-anchor="middle" font-family="${KIT_FONTS[k.f || 0]}" font-weight="800" font-size="${Math.min(7, 70 / Math.max(5, name.length))}" fill="${nc}" stroke="${ns}" stroke-width="1.2" paint-order="stroke" letter-spacing=".4">${esc(name.toUpperCase())}</text>` : ''}
+    ${num != null ? `<text x="30" y="${name ? 50 : 47}" text-anchor="middle" font-family="${KIT_FONTS[k.f || 0]}" font-weight="900" font-size="${num > 9 ? 21 : 24}" fill="${nc}" stroke="${ns}" stroke-width=".8">${num}</text>` : ''}</svg>`;
 }
 // quale maglia: in casa la prima, fuori la seconda (la terza se si confonde con quella degli avversari)
 function kitFor(c, opp, home) {
@@ -114,9 +140,27 @@ function shirtNumbers(list) {
     n = (q.r === 'P' ? cand : cand.map((x, i) => cand[(i + h % cand.length) % cand.length])).find(x => !used.has(x)) || [...Array(99).keys()].map(i => i + 1).find(x => !used.has(x)); used.add(n); out[key] = n; });
   return out;
 }
+// V.0.42.0: il davanti della maglia, con colletto, stemma e sponsor
+function kitFrontSVG(k, c, size, sp) {
+  const id = 'kf' + (++KIT_ID), P = 'M20 4L25 2Q30 5 35 2L40 4L57 13L51 27L45 23L45 62L15 62L15 23L9 27L3 13Z', w = size || 40;
+  let fill = `<rect width="60" height="64" fill="${k.b}"/>`;
+  if (k.p === 'strisce') fill += [17, 27, 37].map(x => `<rect x="${x}" width="6" height="64" fill="${k.s}"/>`).join('');
+  if (k.p === 'righine') fill += [18, 24, 30, 36, 42].map(x => `<rect x="${x}" width="1.6" height="64" fill="${k.s}" opacity=".8"/>`).join('');
+  if (k.p === 'bande') fill += [24, 38, 52].map(y => `<rect y="${y}" width="60" height="6" fill="${k.s}"/>`).join('');
+  if (k.p === 'meta') fill += `<rect width="30" height="64" fill="${k.s}"/>`;
+  if (k.p === 'diagonale') fill += `<path d="M60 50L10 0h-12L60 62z" fill="${k.s}"/>`;
+  if (k.p === 'fascia') fill += `<rect y="28" width="60" height="9" fill="${k.s}"/>`;
+  if (k.p === 'maniche') fill += `<path d="M0 0h16v64H0zM44 0h16v64H44z" fill="${k.s}"/>`;
+  const collar = k.cl === 'v' ? `<path d="M25 2L30 10 35 2" fill="${k.s}" stroke="#0006" stroke-width=".8"/>` : k.cl === 'polo' ? `<path d="M23 2Q30 4 37 2l1 5-6 3-2-4-2 4-6-3z" fill="${k.s}" stroke="#0006" stroke-width=".8"/><path d="M30 6v7" stroke="#0006" stroke-width=".8"/>` : `<path d="M25 2Q30 7 35 2" fill="none" stroke="${k.s}" stroke-width="2.2"/>`;
+  const plate = lum(k.b) > 0.55 ? '#111' : '#fff', text = sp ? `<text x="30" y="36" text-anchor="middle" font-family="${KIT_FONTS[k.f || 0]}" font-weight="800" font-size="${Math.min(6.5, 64 / Math.max(6, sp.length))}" fill="${plate}" stroke="${plate === '#fff' ? '#000b' : '#fffb'}" stroke-width="1.1" paint-order="stroke" letter-spacing=".2">${esc(sp.toUpperCase())}</text>` : '';
+  const badge = c ? `<svg x="35.5" y="11" width="7" height="7" viewBox="0 0 100 100">${crestSVG(c, false).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')}</svg>` : '';
+  return `<svg viewBox="0 0 60 64" width="${w}" height="${Math.round(w * 64 / 60)}" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="${id}"><path d="${P}"/></clipPath><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
+    <g clip-path="url(#${id})">${fill}<rect x="9" y="22" width="6" height="40" fill="#0002"/><rect x="45" y="22" width="6" height="40" fill="#0002"/>${text}${badge}<rect width="60" height="64" fill="url(#${id}g)"/></g>${collar}<path d="${P}" fill="none" stroke="#000a" stroke-width="1.6"/></svg>`;
+}
 function kitsCard(c) {
   const k = clubKits(c);
-  return `<div class="kits">${['home', 'away', 'third', 'gk1', 'gk2'].map(x => `<div title="${KIT_N[x]}">${kitSVG(k[x], x.startsWith('gk') ? 1 : 10, 40)}<span>${KIT_N[x].replace('Portiere ', 'Port. ')}</span></div>`).join('')}</div>`;
+  return `<div class="kits">${['home', 'away', 'third', 'gk1', 'gk2'].map(x => `<div title="${KIT_N[x]}">${kitFrontSVG(k[x], c, 46, x.startsWith('gk') ? '' : k.sp)}<span>${KIT_N[x].replace('Portiere ', 'Port. ')}</span></div>`).join('')}
+    <div title="Il retro della prima maglia">${kitSVG(k.home, 10, 46, 'Rossi')}<span>Retro</span></div></div>${k.sp ? `<p class="mute" style="font-size:.78rem;margin-top:4px">Sponsor di maglia: ${esc(k.sp)}</p>` : ''}`;
 }
 function crest(c, big) {
   if (!c) return `<span class="crest${big ? ' big' : ''}" style="background:#333;color:#999">—</span>`;
@@ -483,7 +527,8 @@ VIEWS.gioc = () => {
   const p = S.player, groups = {};
   ATTRS.forEach(([k, n, g]) => (groups[g] = groups[g] || []).push([k, n]));
   const order = p.ruolo === 'P' ? ['Portiere', 'Mentali', 'Fisici', 'Tecnici', 'Difensivi'] : ['Tecnici', 'Difensivi', 'Mentali', 'Fisici', 'Portiere'];
-  return `<div class="grid">
+  const myc = p.status !== 'free' && p.clubId != null ? club(p.clubId) : null;   // V.0.42.0: intestazione stile FM
+  return `${plHero({ nome: p.nome, cognome: p.cognome, ruolo: p.ruolo, lato: p.lato, ovr: ovr(), at: p.attrs, naz: p.naz, naz2: p.naz2, me: 1 }, myc, { age: ageNow(), num: p.maglia || '' })}<div class="grid">
    <div class="card"><h3>Dati personali</h3><div class="kv">
      <span>Nome</span><span>${esc(p.nome)} ${esc(p.cognome)}</span>${p.sopr ? `<span>Soprannome</span><span>${esc(p.sopr)}</span>` : ''}
      <span>Nato il</span><span>${new Date(p.nascita).toLocaleDateString('it-IT')} a ${esc(p.luogo)}</span><span>Età</span><span>${ageNow()} anni</span>
@@ -1230,9 +1275,9 @@ function mateCard(id) {
   if (typeof x.id === 'number' && DB && DB.pl[x.id]) return playerCard(x.id);
   if (!x.at) { x.at = makeAttrs(x.ovr, x.ruolo); for (const k in x.at) x.at[k] = Math.round(x.at[k]); }
   const f11 = formatOfTeam(myKind()).n === 11;
-  return `<div class="kv"><span>Nazionalità</span><span>${typeof natTag === 'function' ? natTag(x) : ''}</span>${typeof styleOf === 'function' && styleOf(x) ? '<span>Stile di gioco</span><span>' + esc(styleOf(x).n) + '</span>' : ''}<span>Ruolo</span><span>${ROLES[x.ruolo].name}${f11 && x.lato && x.ruolo !== 'P' ? ' · ' + LATI[x.ruolo][x.lato].toLowerCase() : ''}</span><span>Età</span><span>${x.eta}</span>
+  return plHero(x, myClub(), { age: x.eta }) + `<div class="kv"><span>Nazionalità</span><span>${typeof natTag === 'function' ? natTag(x) : ''}</span>${typeof styleOf === 'function' && styleOf(x) ? '<span>Stile di gioco</span><span>' + esc(styleOf(x).n) + '</span>' : ''}<span>Ruolo</span><span>${ROLES[x.ruolo].name}${f11 && x.lato && x.ruolo !== 'P' ? ' · ' + LATI[x.ruolo][x.lato].toLowerCase() : ''}</span><span>Età</span><span>${x.eta}</span>
     <span>Livello</span><span>${starStr(stars(x.ovr))}</span>${x.amico ? '<span>Rapporto</span><span>🤝 amico</span>' : ''}${x.nuovo === S.season ? '<span>In squadra</span><span>arrivato quest\'anno</span>' : ''}${x.gone ? '<span>Stato</span><span>ha lasciato la squadra</span>' : ''}</div>
-    ${attrGrid(x.at, x.ruolo)}`;
+    ${plAttrPos(x, attrGrid(x.at, x.ruolo), f11)}`;
 }
 // giocatore della squadra che alleni
 function coachMateCard(id) {
@@ -1241,12 +1286,12 @@ function coachMateCard(id) {
   if (!x.at) { x.at = makeAttrs(x.ovr, x.ruolo); for (const k in x.at) x.at[k] = Math.round(x.at[k]); x.atO = x.ovr; }
   else if (x.atO != null && Math.abs(x.ovr - x.atO) >= 0.5) { const f = x.ovr / Math.max(1, x.atO); for (const k in x.at) x.at[k] = Math.round(clamp(x.at[k] * f, 1, 20)); x.atO = x.ovr; }
   const youth = S.coach.job.team !== 'S', pot = youth ? x.pot : null;
-  return `<div class="kv"><span>Nazionalità</span><span>${typeof natTag === 'function' ? natTag(x) : ''}</span>${typeof styleOf === 'function' && styleOf(x) ? '<span>Stile di gioco</span><span>' + esc(styleOf(x).n) + '</span>' : ''}<span>Ruolo</span><span>${ROLES[x.ruolo].name}</span><span>Età</span><span>${x.eta} anni</span>
+  return plHero(x, club(S.coach.job.clubId), { age: x.eta, num: x.num, pot: pot ? `${starStr(stars(Math.max(x.ovr, pot * 0.92)))} – ${starStr(stars(pot * 1.06))}` : '' }) + `<div class="kv"><span>Nazionalità</span><span>${typeof natTag === 'function' ? natTag(x) : ''}</span>${typeof styleOf === 'function' && styleOf(x) ? '<span>Stile di gioco</span><span>' + esc(styleOf(x).n) + '</span>' : ''}<span>Ruolo</span><span>${ROLES[x.ruolo].name}</span><span>Età</span><span>${x.eta} anni</span>
     <span>Livello</span><span>${starStr(stars(x.ovr))}</span>${pot ? `<span>Potenziale (stima)</span><span>${starStr(stars(Math.max(x.ovr, pot * 0.92)))} – ${starStr(stars(pot * 1.06))}</span>` : ''}
     <span>Stagione</span><span>${x.pres} presenze · ${x.gol} gol</span>${x.tp ? `<span>Con te in totale</span><span>${x.tp + x.pres} presenze · ${x.tg + x.gol} gol</span>` : ''}
     ${x.inj ? `<span>Stato</span><span class="bad-t">infortunato, ${x.inj} sett.</span>` : ''}${x.nuovo === S.season ? '<span>In squadra</span><span>arrivato quest\'anno</span>' : ''}
     ${typeof idxOf === 'function' ? (() => { const i = idxOf(x, t, teamStr(jobComp(), S.coach.job.clubId)); return `<span>Andamento</span><span>${i.form != null ? i.form.toFixed(1) + ' (ultime ' + x.vt.length + ')' : '—'}</span><span>Affiatamento</span><span>${i.aff}/100</span><span>Adatto al tuo sistema</span><span>${i.sys}/100</span><span>Nella sua posizione</span><span>${idxTxt(i)}</span>`; })() : ''}</div>
-    ${coachMateActs(x)}${attrGrid(x.at, x.ruolo)}${typeof posGridHTML === 'function' ? posGridHTML(x) : ''}`;
+    ${coachMateActs(x)}${plAttrPos(x, attrGrid(x.at, x.ruolo), jobFormat().n === 11)}`;
 }
 // V.0.31.1: dalla scheda si agisce: ruolo nella squadra, colloquio, indicazione al DS
 function coachMateActs(x) {
@@ -1302,12 +1347,30 @@ function attrGrid(at, ruolo) {
   return `<h3 style="margin-top:14px">Attributi</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">${Object.entries(groups).map(([g, l]) =>
     `<div><div class="mute" style="font-size:.8rem;margin-bottom:4px">${g}</div>${l.map(([k, n]) => `<div class="row" style="justify-content:space-between;gap:6px"><span>${n}</span><b class="atq ${aCls(at[k])}">${Math.round(at[k])}</b></div>`).join('')}</div>`).join('')}</div>`;
 }
+/* V.0.42.0 — scheda giocatore stile FM: intestazione con maglia, club, livello e medie per area; attributi e posizioni affiancati */
+function plHero(x, c, o) {
+  o = o || {}; const k = c ? clubKits(c) : null, num = o.num != null ? o.num : shirtNumbers([{ id: 'n' + (x.id != null ? x.id : x.cognome), r: x.ruolo }])['n' + (x.id != null ? x.id : x.cognome)];
+  const shirt = k ? kitSVG(x.ruolo === 'P' ? k.gk1 : k.home, num, 62, x.cognome) : kitSVG({ b: '#3a4256', s: '#8b93a7', p: 'tinta' }, num, 62, x.cognome);
+  const groups = {}; if (x.at && !o.noAvg) ATTRS.forEach(([kk, n, g]) => { if (g === 'Portiere' && x.ruolo !== 'P') return; if (x.at[kk] == null) return; (groups[g] = groups[g] || []).push(x.at[kk]); });
+  const avg = Object.entries(groups).map(([g, l]) => [g, l.reduce((a, b) => a + b, 0) / l.length]);
+  const bg = c ? `linear-gradient(100deg, ${c.col[0]}d0 0%, ${c.col[0]}70 14%, transparent 30%)` : 'none';
+  return `<div class="plhero" style="background-image:${bg}">
+    <div class="plh-kit">${shirt}</div>
+    <div class="plh-id"><div class="plh-n">${esc((x.nome || '') + ' ' + (x.cognome || ''))}</div>
+      <div class="plh-r">${ROLES[x.ruolo] ? ROLES[x.ruolo].name : x.ruolo}${x.ruolo !== 'P' && x.lato && LATI[x.ruolo] && LATI[x.ruolo][x.lato] ? ' · ' + LATI[x.ruolo][x.lato].toLowerCase() : ''}${o.age != null ? ' · ' + o.age + ' anni' : ''}</div>
+      <div class="plh-c">${c ? `${crest(c)} <a class="lnk" data-lc="${c.id}">${esc(c.name)}</a>` : `<span class="mute">${esc(o.noClub || 'senza squadra')}</span>`} ${typeof natTag === 'function' ? natTag(x) : ''}</div>
+      <div class="plh-s"><span class="mute">Livello</span> ${o.lvl || starStr(stars(x.ovr))}${o.pot ? ` <span class="mute" style="margin-left:8px">Potenziale</span> ${o.pot}` : ''}</div></div>
+    ${avg.length ? `<div class="plh-avg">${avg.map(([g, v]) => `<div><span>${g}</span>${uiBar(v * 5, { w: 70 })}<b class="atq ${aCls(v)}">${Math.round(v)}</b></div>`).join('')}</div>` : ''}
+  </div>`;
+}
+// attributi e posizioni uno accanto all'altro (le posizioni solo nel calcio a 11 e se c'è il campo)
+function plAttrPos(x, at, f11) { const pos = f11 !== false && typeof posGridHTML === 'function' && x.ruolo ? posGridHTML(x) : ''; return pos ? `<div class="fmgrid"><div>${at}</div><div>${pos}</div></div>` : at; }
 function playerCard(id) {
   if (S.mode === 'exec' && typeof mkMine === 'function' && mkMine() != null) return dsPlayerCard(id);
   const x = DB.pl[id], c = x.cl >= 0 ? club(x.cl) : null, age = plEta(x);
   const pot = x.pa, est = [Math.max(x.ovr, pot - 6 + (age > 24 ? 5 : 0)), pot + (age > 24 ? 1 : 5)];
   const hist = x.h.slice().reverse();
-  return `<div class="kv">
+  return plHero(x, c, { age, pot: `${starStr(stars(est[0]))} – ${starStr(stars(Math.min(99, est[1])))}`, noClub: x.cl === -2 ? 'ritirato' : 'svincolato' }) + `<div class="kv">
     <span>Squadra</span><span>${c ? `<a class="lnk" data-lc="${c.id}">${esc(c.name)}</a> (${lgName(c)})` : x.cl === -2 ? 'ritirato' + (x.rit ? ' nel ' + seasonLabel(x.rit) : '') : 'svincolato'}</span>
     <span>Nazionalità</span><span>${typeof natTag === 'function' ? natTag(x) : ''}</span>${typeof styleOf === 'function' && styleOf(x) ? '<span>Stile di gioco</span><span>' + esc(styleOf(x).n) + '</span>' : ''}<span>Ruolo</span><span>${ROLES[x.ruolo].name}${x.ruolo !== 'P' ? ' · ' + LATI[x.ruolo][x.lato || 'c'].toLowerCase() : ''}</span>
     <span>Età</span><span>${age} anni</span>
@@ -1315,7 +1378,7 @@ function playerCard(id) {
     <span>Potenziale (stima)</span><span>${starStr(stars(est[0]))} – ${starStr(stars(Math.min(99, est[1])))}</span>
     ${c ? `<span>Contratto</span><span>ancora ${x.ct} ${x.ct > 1 ? 'stagioni' : 'stagione'} · ${TIERS[c.tier].pro ? eur(salaryFor(c.tier, x.ovr)) + ' / stagione' : 'rimborso spese ' + eur(salaryFor(c.tier, x.ovr))}</span>` : ''}
     ${x.mate ? '<span>Con te</span><span>compagno di squadra' + (x.amico ? ' · 🤝 amico' : '') + '</span>' : ''}</div>
-    ${attrGrid(x.at, x.ruolo)}
+    ${plAttrPos(x, attrGrid(x.at, x.ruolo))}
     ${typeof psHTML === 'function' ? psHTML(x) : ''}
     ${typeof pcCareerHTML === 'function' ? pcCareerHTML(x) : ''}`;
 }
@@ -1331,7 +1394,7 @@ function dsPlayerCard(id) {
       + (dsr && typeof DSUM_T !== 'undefined' ? (x.umC && x.umC > nowU ? ` <span class="mute" style="font-size:.85rem">colloquio tra ${x.umC - nowU} sett.</span>` : ` <select data-mkt="${x.id}" style="width:auto"><option value="">Parlagli…</option>${Object.entries(DSUM_T).map(([k, t]) => `<option value="${k}">${esc(t)}</option>`).join('')}</select>`) : '')
       + (x.ln ? '' : ` <select data-mks="${x.id}" style="width:auto"><option value="">Non in vendita</option><option value="v" ${m.sale[x.id] === 'v' ? 'selected' : ''}>In vendita</option><option value="p" ${m.sale[x.id] === 'p' ? 'selected' : ''}>Da prestare</option></select>`) :
     `<button data-mka="sl" data-id="${x.id}">${m.short.includes(x.id) ? '★ Togli dagli obiettivi' : '☆ Lista obiettivi'}</button> <button data-mka="vis" data-id="${x.id}">Vai a vederlo</button> <button data-mka="oss" data-id="${x.id}" ${m.sc.some(z => z.pid === x.id) ? 'disabled' : ''}>Manda un osservatore</button> <button class="pri" data-mka="bid" data-id="${x.id}" ${n ? 'disabled' : ''}>${n ? 'Trattativa in corso' : 'Tratta'}</button>`;
-  return `<div class="kv">
+  return plHero(x, c, { age, lvl: mkStars(x), pot: rangeStars(...mkEstPot(x)), noAvg: kn < 60, noClub: x.cl === -2 ? 'ritirato' : 'svincolato' }) + `<div class="kv">
     <span>Squadra</span><span>${c ? `<a class="lnk" data-lc="${c.id}">${esc(c.name)}</a> (${lgName(c)}) · ${RANK_T[plRank(x)]}` : x.cl === -2 ? 'ritirato' : 'svincolato'}</span>
     <span>Nazionalità</span><span>${typeof natTag === 'function' ? natTag(x) : ''}</span>${typeof styleOf === 'function' && styleOf(x) ? '<span>Stile di gioco</span><span>' + esc(styleOf(x).n) + '</span>' : ''}<span>Ruolo</span><span>${ROLES[x.ruolo].name}${x.ruolo !== 'P' ? ' · ' + LATI[x.ruolo][x.lato || 'c'].toLowerCase() : ''}</span><span>Età</span><span>${age} anni</span>
     <span>Livello</span><span>${mkStars(x)}</span><span>Potenziale (stima)</span><span>${rangeStars(...mkEstPot(x))}</span>
@@ -1339,8 +1402,8 @@ function dsPlayerCard(id) {
     ${c ? `<span>Contratto</span><span>${x.ln ? 'in prestito dal ' + esc(club(x.ln.o).name) + ' fino a fine stagione' : 'ancora ' + x.ct + ' ' + (x.ct > 1 ? 'stagioni' : 'stagione')} · ${eur(plWage(x))} l'anno${x.cr ? ' · clausola ' + eur(x.cr) : ''}</span>
       <span>Valore stimato</span><span>${eur(mkValue(x))}</span>` : ''}${x.pre ? `<span>Precontratto</span><span>con ${esc(club(x.pre.c).name)}</span>` : ''}</div>
     ${acts ? `<div class="row" style="margin-top:10px;flex-wrap:wrap;gap:6px">${acts}</div>` : ''}
-    <h3 style="margin-top:14px">Attributi</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">${Object.entries(groups).map(([g, l]) =>
-      `<div><div class="mute" style="font-size:.8rem;margin-bottom:4px">${g}</div>${l.map(([k, nm]) => `<div class="row" style="justify-content:space-between;gap:6px"><span>${nm}</span><b>${mkAttrTxt(x, k)}</b></div>`).join('')}</div>`).join('')}</div>
+    ${plAttrPos(x, `<h3 style="margin-top:14px">Attributi</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">${Object.entries(groups).map(([g, l]) =>
+      `<div><div class="mute" style="font-size:.8rem;margin-bottom:4px">${g}</div>${l.map(([k, nm]) => `<div class="row" style="justify-content:space-between;gap:6px"><span>${nm}</span><b>${mkAttrTxt(x, k)}</b></div>`).join('')}</div>`).join('')}</div>`)}
     ${typeof psHTML === 'function' ? psHTML(x) : ''}
     ${typeof pcCareerHTML === 'function' ? pcCareerHTML(x) : ''}`;
 }
@@ -1435,6 +1498,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
+  ['V.0.42.0', ['Stemmi nuovi: più forme e simboli (leone, grifone, spiga, campanile, ancora, pallone antico…), cornice oro in Serie A e argento in B e C, nastro con l\'anno di fondazione', 'Maglie con colletto, sponsor, stemma e nome e numero con il font della squadra', 'Scheda giocatore stile FM: maglia con nome e numero, club, livello, medie per area; attributi e posizioni affiancati, anche nella tua pagina', 'Under: le società di C, D, Eccellenza e Promozione hanno in rosa gli under che servono e la formazione automatica li schiera']],
   ['V.0.41.1', ['Cambiando squadra la richiesta di cessione alla vecchia società decade, e il numero di maglia preferito va richiesto di nuovo (se è libero te lo danno subito)', 'La promessa di cercare squadra vicino alla famiglia è un impegno vero: scegli se senza scendere di categoria o anche scendendo; il procuratore riceve il mandato e la società ascolta le offerte di chi è vicino', 'Pallone d\'Oro e Golden Boy a votazione come nella realtà: 100 giornalisti, 10 nomi a testa, punti 15-12-10-8-7-5-4-3-2-1', 'Carriera: c\'è anche la stagione in corso', 'Pranzo della domenica solo se i tuoi sono vicini; da lontano li inviti o torni per un weekend', 'Mandato al procuratore: elenco dei paesi leggibile']],
   ['V.0.41.0', ['Riforme dei campionati: a fine stagione la Federazione può cambiare le regole (under, numero di cambi, rosa massima, VAR, cartellino blu…), in vigore dalla stagione dopo', 'In «Campionati» le regole della stagione e le riforme approvate', 'Allenatore: se non schieri gli under richiesti arriva la multa', 'Nuove icone nel menu, in Posta e nei tabellini; nuovo logo GPverse e nuova icona dell\'app']],
   ['V.0.40.0', ['Gioco molto più leggero: le settimane scorrono 5-6 volte più veloci, l\'estate e la fine stagione non bloccano più il browser', 'Salvataggio automatico a pezzi, senza scatti; meno della metà della memoria usata', 'Grafica: barre con 5 colori uguali in tutto il gioco, stelle disegnate, attributi a quadratini colorati, numeri allineati']],

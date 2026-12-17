@@ -138,13 +138,26 @@ function famOf(t) { const tc = tacOf(t); return tc.fam[famKey(t)] != null ? tc.f
 /* ---------- formazione dell'allenatore (calcio a 11) ---------- */
 function tacXI(t, auto) {
   const sl = tacSlots(t), fit = t.roster.filter(x => x.inj === 0 && !(x.sq > 0) && !(typeof resting === 'function' && resting(x))), used = new Set(), xi = new Array(sl.length).fill(null);   // chi è a riposo non gioca
+  const auto1 = new Set();
   if (!auto && t.xi) t.xi.forEach((id, i) => { if (i >= sl.length || id == null) return; const x = fit.find(z => z.id === id); if (x && !used.has(x)) { xi[i] = x; used.add(x); } });
   // i posti liberi: il migliore per quella casella (livello × adattamento)
   sl.map(s => s).sort((a, b) => (a.ca === 'P' ? -1 : 0) - (b.ca === 'P' ? -1 : 0)).forEach(s => {
     if (xi[s.i]) return;
     let best = null, bv = -1; fit.forEach(x => { if (used.has(x)) return; const v = (typeof condOvr === 'function' ? condOvr(x) : x.ovr) * fitMul(slotFit(x, s)); if (v > bv) { bv = v; best = x; } });
-    if (best) { xi[s.i] = best; used.add(best); }
+    if (best) { xi[s.i] = best; used.add(best); auto1.add(s.i); }
   });
+  // V.0.42.0: nella tua prima squadra le caselle scelte in automatico rispettano la regola degli under (le tue scelte a mano no: lì decidi tu)
+  const co = S.coach;
+  if (co && t === co.team && co.job && co.job.team === 'S' && typeof undNeed === 'function') {
+    const cl = club(co.job.clubId), need = cl ? undNeed(cl.tier) : 0, lim = need ? undRule(cl.tier)[1] : 0;
+    let have = xi.filter(x => x && x.eta < lim).length;
+    while (have < need) {
+      let bestSw = null, loss = Infinity;
+      sl.forEach(s => { const x = xi[s.i]; if (!x || !auto1.has(s.i) || x.eta < lim || s.ca === 'P') return;
+        fit.forEach(u => { if (used.has(u) || !(u.eta < lim)) return; const d = (x.ovr * fitMul(slotFit(x, s))) - (u.ovr * fitMul(slotFit(u, s))); if (d < loss) { loss = d; bestSw = [s.i, u]; } }); });
+      if (!bestSw) break; used.delete(xi[bestSw[0]]); xi[bestSw[0]] = bestSw[1]; used.add(bestSw[1]); have++;
+    }
+  }
   return xi;
 }
 function tacBench(t, xi) {

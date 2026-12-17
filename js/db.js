@@ -356,7 +356,8 @@ function dbMarketWeek() {
       const list = rosterOf(c.id), cnt = { P: 0, D: 0, C: 0, A: 0 }; list.forEach(x => cnt[x.ruolo]++);
       const pc = c.id === (typeof presCid === 'function' ? presCid() : null);
       const base = TIERS[c.tier].base, target = Math.min(c.str * 0.6 + base * 0.4, base + 3) + (pc ? presTargetAdj() : 0);   // chi sale si rinforza, ma senza strafare (il tuo DS segue budget e tetto ingaggi)
-      if (open && list.length > rulesRosa()) { const w = list.filter(x => !x.ln).sort((a, b) => a.ovr - b.ovr)[0]; if (w) { dbMove(w, -1, 'svincolato'); delete w.w; touched.add(c.id); } continue; }
+      if (open && list.length > rulesRosa()) { const ul = c.tier >= 3 && c.tier <= 6 && typeof undNeed === 'function' && undNeed(c.tier) ? undRule(c.tier)[1] : 0, nu = ul ? list.filter(x => ageAtNato(x.nato) < ul).length : 0, keepU = ul && nu <= undNeed(c.tier) + 2;   // V.0.42.0: gli under che servono non si svincolano
+        const w = list.filter(x => !x.ln && !(keepU && ageAtNato(x.nato) < ul)).sort((a, b) => a.ovr - b.ovr)[0]; if (w) { dbMove(w, -1, 'svincolato'); delete w.w; touched.add(c.id); } continue; }
       for (const r of shuffle(['P', 'D', 'C', 'A'])) {
         const mineR = list.filter(x => x.ruolo === r).sort((a, b) => b.ovr - a.ovr), weak = mineR[XI_N[r] - 1];
         const need = cnt[r] < DB_TARGET[r] || (weak && weak.ovr < target - 2.5 && R() < 0.3);
@@ -486,3 +487,31 @@ function dbLoad() {
 }
 function dbExport() { return DB ? lzwPack(dbEncode()) : null; }
 function dbImport(t) { DB = t ? dbDecode(lzwUnpack(t)) : null; if (DB) { DB.gid = S.gameId; DB.dirty = true; } }
+
+/* V.0.42.0: ogni società con l'obbligo degli under ne ha qualcuno in rosa (quelli richiesti più due).
+   Prima le rose generate non ne avevano quasi: la regola non si poteva rispettare. Si pesca dal vivaio della società; se non basta, si tessera un ragazzo nuovo */
+function dbUnderFillClub(c, idx, kmap) {
+  if (!c || c.nat || typeof undNeed !== 'function') return 0;
+  const need = undNeed(c.tier); if (!need) return 0;
+  const lim = undRule(c.tier)[1], list = (idx || dbIndex()).get(c.id) || [], want = need + 2;
+  let have = list.filter(x => ageAtNato(x.nato) < lim).length, n = 0;
+  if (have >= want || list.length < 11) return 0;
+  const lvl = list.reduce((a, x) => a + x.ovr, 0) / list.length;
+  let kids = [];
+  if (kmap) kids = (kmap.get(c.id) || []).filter(x => x.cl === -3 && ageAtNato(x.nato) < lim);
+  else for (const id in DB.pl) { const x = DB.pl[id]; if (x.cl === -3 && x.yc === c.id && ageAtNato(x.nato) >= 17 && ageAtNato(x.nato) < lim) kids.push(x); }
+  kids.sort((a, b) => b.ovr - a.ovr);
+  while (have < want && n < 6) {
+    const k = kids.shift();
+    if (k) { k.cl = c.id; k.ct = 2; delete k.yk; delete k.yc; if (typeof ytDirty === "function") ytDirty(); }
+    else dbNewPlayer({ ruolo: pick(['D', 'D', 'C', 'C', 'A', 'P']), ovr: Math.max(8, lvl - 7 + gauss() * 3), age: Math.min(lim - 0.6, 18 + Math.floor(R() * 2)), cl: c.id, ct: 2 });
+    have++; n++;
+  }
+  if (n) dbTouch();
+  return n;
+}
+function dbUnderFill() {
+  if (!dbOn()) return 0; const idx = dbIndex(), km = new Map(); let n = 0;
+  for (const id in DB.pl) { const x = DB.pl[id]; if (x.cl === -3 && x.yc != null && ageAtNato(x.nato) >= 17) { let l = km.get(x.yc); if (!l) km.set(x.yc, l = []); l.push(x); } }
+  S.clubs.forEach(c => { if (c.tier >= 3 && c.tier <= 6) n += dbUnderFillClub(c, idx, km); }); return n;
+}
