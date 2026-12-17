@@ -44,7 +44,7 @@ function myStyle() {
 function myStyleFx() { const s = myStyle(); return STY_FX[s.n] || [1, 1]; }
 function myStyleSel() {
   const p = S.player, s = myStyle(), g = s.g, auto = (() => { const q = p.sty; p.sty = null; const r = myStyle(); p.sty = q; return r.n; })();
-  return `<select id="stySel" style="width:auto">${STY[g].map(([n]) => `<option value="${g}:${esc(n)}" ${s.n === n ? 'selected' : ''}>${esc(n)}${n === auto ? ' (ti viene meglio)' : ''}</option>`).join('')}</select>`;
+  return `<select id="stySel" style="width:auto;max-width:100%">${STY[g].map(([n]) => `<option value="${g}:${esc(n)}" ${s.n === n ? 'selected' : ''}>${esc(n)}${n === auto ? ' (ti viene meglio)' : ''}</option>`).join('')}</select>`;
 }
 function styTag(x) { const s = styleOf(x); return s ? `<span class="mute" style="font-size:.75rem;font-style:italic">${esc(s.n)}</span>` : ''; }
 function styOptions(sel) { return Object.entries(STY).map(([g, l]) => `<optgroup label="${({ P: 'Portiere', DC: 'Difensore centrale', T: 'Terzino', MED: 'Mediano', CC: 'Centrocampista centrale', MEZ: 'Mezzala', TRQ: 'Trequartista', E: 'Esterno', A: 'Ala', PC: 'Punta' })[g]}">${l.map(s => `<option value="${g}:${s[0]}" ${sel === g + ':' + s[0] ? 'selected' : ''}>${s[0]}</option>`).join('')}</optgroup>`).join(''); }

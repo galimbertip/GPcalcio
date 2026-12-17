@@ -623,7 +623,7 @@ function pTransferOffer(x, years, sal) {
   const p = S.player, c = myClub(), rk = pRank(), V = pValue(), fee = Math.round(V * rnd(0.7, 1.15) / 500) * 500;
   // V.0.34.0: non solo acquisti: chi ti vuole può chiederti in prestito (più spesso se sei giovane o giochi poco)
   if (!p.loan && !S.msgs.some(m => m.type === 'offer' && m.state === 'open' && m.offer.loan) && R() < (ageNow() <= 23 || rk === 'rot' || rk === 'esu' ? 0.45 : 0.15) && rk !== 'tit') { pLoanOffer(x, x.tier < c.tier, true); return; }
-  const ok = p.req === 'cess' ? fee >= V * 0.55 : p.req === 'cessNo' ? fee >= V * 1.5 : rk === 'esu' ? fee >= V * 0.5 : rk === 'rot' ? fee >= V * 0.85 && R() < 0.75 : fee >= V * 1.25;
+  const ok = p.req === 'fam' && typeof vitaNearSeek === 'function' && vitaNearSeek(x) ? fee >= V * (rk === 'tit' ? 0.8 : 0.6) : p.req === 'cess' ? fee >= V * 0.55 : p.req === 'cessNo' ? fee >= V * 1.5 : rk === 'esu' ? fee >= V * 0.5 : rk === 'rot' ? fee >= V * 0.85 && R() < 0.75 : fee >= V * 1.25;
   if (!ok) {
     if (mkNow() - (MK().rejW || -99) < 6) return;          // non più di un avviso ogni sei settimane
     MK().rejW = mkNow();
@@ -743,7 +743,8 @@ function pMarketWeek() {
     const s = mkSess(c.tier), prev = MK().lastOpen;
     if (s.open && !prev && (p.req || agentOf())) addMsg(agentOf() ? 'Il tuo procuratore' : 'Lega', s.open.n + ' aperta', `Il mercato è aperto fino al ${mkD(s.open.b)}.` + (p.req === 'cess' ? ' Sei sulla lista dei cedibili: le offerte passano dalla società.' : ''));
     MK().lastOpen = !!s.open;
-    if (s.open && p.req === 'cess' && R() < 0.12 * (1 + agentQ() / 20)) genOffers(1.6);
+    if (s.open && p.req === 'fam' && R() < 0.3 * (1 + agentQ() / 20)) genOffers(2);          // V.0.41.1: la famiglia si è trasferita, chi è vicino si fa avanti
+    else if (s.open && p.req === 'cess' && R() < 0.12 * (1 + agentQ() / 20)) genOffers(1.6);
     else if (s.open && S.week <= END_WEEK && R() < 0.25) genOffers(0.6);          // mercato invernale
     else if (s.open && agentOf() && R() < agentQ() / 120) genOffers(1);
   }

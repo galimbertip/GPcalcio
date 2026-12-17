@@ -25,9 +25,24 @@ function rankHTML(comp) {
 
 /* ---------- premi di fine stagione ---------- */
 function lgBase(cid) { const c = club(cid); return c.nat && typeof FXL !== 'undefined' && FXL[c.lg] ? FXL[c.lg].base : TIERS[c.tier].base; }
-function awScore(o) {   // o: { lv, pres, gol, ass, avg, ruolo, team }
-  const rl = { P: 0.6, D: 0.8, C: 1, A: 1.1 }[o.ruolo] || 1;
-  return (o.lv - 50) * 1.6 + o.avg * 12 * Math.min(1, o.pres / 25) + o.gol * (o.ruolo === 'A' ? 1.1 : 1.4) + o.ass * 0.8 + (o.team || 0) * 6 + o.pres * 0.15 * rl;
+// V.0.41.1: il Pallone d'Oro non va a chi segna di più: come nel regolamento vero lo vota una giuria di giornalisti
+// (uno per ognuno dei primi 100 paesi del ranking FIFA). Ognuno sceglie 10 dei 30 candidati e dà 15, 12, 10, 8, 7, 5, 4, 3, 2, 1 punti.
+// Criteri, in ordine: 1) prestazioni individuali decisive, 2) risultati e trofei di squadra, 3) classe e fair play. Stagione agosto-luglio.
+// A parità di punti vince chi ha più primi posti (poi secondi, poi terzi).
+function awScore(o) {   // o: { lv, pres, gol, ass, avg, ruolo, team }  — il merito "oggettivo" che i giurati vedono, ognuno a modo suo
+  const lvF = clamp((o.lv - 40) / 40, 0.3, 1.15), rl = { P: 0.6, D: 0.8, C: 1, A: 1 }[o.ruolo] || 1;
+  const ind = (o.avg - 6) * 22 * Math.min(1, o.pres / 28) + (o.gol * (o.ruolo === 'A' ? 0.55 : 0.9) + o.ass * 0.45) * lvF + o.pres * 0.12 * rl;
+  return (o.lv - 50) * 1.3 + ind + (o.team || 0) * 9 * lvF + (o.fp || 0);
+}
+const AW_PTS = [15, 12, 10, 8, 7, 5, 4, 3, 2, 1];
+function awVote(list, jurors, pts, noise) {   // ogni giurato vede il merito con il suo occhio e ordina i suoi preferiti
+  list.forEach(c => { c.pts = 0; c.v1 = 0; c.v2 = 0; c.v3 = 0; });
+  for (let j = 0; j < jurors; j++) {
+    const taste = { A: gauss() * 2, C: gauss() * 2, D: gauss() * 2, P: gauss() * 2 }, team = 1 + gauss() * 0.25;   // c'è chi guarda i gol, chi i trofei, chi i difensori
+    list.map(c => ({ c, v: c.base + (c.team || 0) * 9 * (team - 1) + (taste[c.ruolo] || 0) + gauss() * noise })).sort((a, b) => b.v - a.v)
+      .slice(0, pts.length).forEach((o, i) => { o.c.pts += pts[i]; if (i === 0) o.c.v1++; else if (i === 1) o.c.v2++; else if (i === 2) o.c.v3++; });
+  }
+  return list.sort((a, b) => b.pts - a.pts || b.v1 - a.v1 || b.v2 - a.v2 || b.v3 - a.v3);
 }
 function seasonAwards() {
   if (typeof psOn !== 'function' || !psOn()) return;
@@ -43,15 +58,18 @@ function seasonAwards() {
     const v = S.ss.voti; cand.push({ me: 1, n: p.nome + ' ' + p.cognome, cid: p.clubId, age: ageNow(), ruolo: p.ruolo, lv: lgBase(p.clubId), pres: S.ss.pres, gol: S.ss.gol, ass: S.ss.ass, avg: v.length ? v.reduce((a, b) => a + b, 0) / v.length : 6, team: (p.trofei || []).filter(t => t.startsWith(lab)).length });
   }
   if (!cand.length) return;
-  cand.forEach(c => c.sc = awScore(c) + gauss() * 2);
-  const po = cand.slice().sort((a, b) => b.sc - a.sc).slice(0, 30), gb = cand.filter(c => c.age <= 21).sort((a, b) => b.sc - a.sc).slice(0, 10);
+  cand.forEach(c => { c.base = awScore(c); c.sc = c.base + gauss() * 3; });
+  // i 30 candidati li sceglie la redazione di France Football; poi votano i 100 giurati
+  const po = awVote(cand.slice().sort((a, b) => b.sc - a.sc).slice(0, 30).map(c => Object.assign({}, c)), 100, AW_PTS, 7);
+  // Golden Boy (Tuttosport): giornalisti europei, 5 nomi a testa (10, 7, 5, 3, 1 punti)
+  const gb = awVote(cand.filter(c => c.age <= 21).sort((a, b) => b.sc - a.sc).slice(0, 20).map(c => Object.assign({}, c)), 40, [10, 7, 5, 3, 1], 6).slice(0, 10);
   // capocannonieri: a fine campionato
   const cap = [];
   S.comps.filter(c => c.kind === 'senior' && (c.nat ? FXL[c.lg] && FXL[c.lg].eq === 0 : c.tier <= 3)).forEach(comp => {
     const L = compPlayers(comp).sort((a, b) => b[1][2] - a[1][2]); if (!L.length || !L[0][1][2]) return;
     const best = L[0]; (best[0].tro = best[0].tro || []).push(lab + ' · Capocannoniere ' + comp.name); cap.push([comp.name, best[0].nome + ' ' + best[0].cognome, club(best[2]).name, best[1][2]]);
   });
-  const row = c => ({ n: c.n, cl: club(c.cid).name, me: !!c.me, id: c.id || null, gol: c.gol, ass: c.ass, avg: Math.round(c.avg * 100) / 100 });
+  const row = c => ({ n: c.n, cl: club(c.cid).name, me: !!c.me, id: c.id || null, gol: c.gol, ass: c.ass, avg: Math.round(c.avg * 100) / 100, pts: c.pts, v1: c.v1 });
   const rec = { s: S.season, po: [], gb: [], cap };
   (S.awards = S.awards || []).push(rec); if (S.awards.length > 40) S.awards.shift();
   addMsg('Notizie', 'Capocannonieri ' + lab, `Capocannonieri della stagione ${lab}:\n${cap.map(c => `• ${c[0]}: ${c[1]} (${c[2]}), ${c[3]} gol`).join('\n')}`);
@@ -72,9 +90,9 @@ function awWeek() {
   if (A.st === 1 && now >= (A.s + 1) * 100 + 4) {
     A.st = 2; const myPos = A.po.findIndex(c => c.me); give(A.po[0], 'Pallone d\'Oro');
     if (rec) rec.po = A.po.slice(0, 10).map(c => [c.n, c.cl, c.me, c.id]);
-    addMsg('Notizie', 'Pallone d\'Oro ' + (A.s + 1) + ': vince ' + A.po[0].n, `Pallone d'Oro ${A.s + 1} (stagione ${A.lab}) — la cerimonia a Parigi\n${A.po.slice(0, 10).map((c, i) => `${i + 1}. ${nm(c)} — ${c.gol} gol, ${c.ass} assist, media ${c.avg.toFixed(2)}`).join('\n')}` + (myPos >= 10 ? `\n…\n${myPos + 1}. tu` : ''));
+    addMsg('Notizie', 'Pallone d\'Oro ' + (A.s + 1) + ': vince ' + A.po[0].n, `Pallone d'Oro ${A.s + 1} (stagione ${A.lab}) — la cerimonia a Parigi\n${A.po.slice(0, 10).map((c, i) => `${i + 1}. ${nm(c)} — ${c.pts != null ? c.pts + ' punti' + (c.v1 ? ' (' + c.v1 + (c.v1 > 1 ? ' primi posti' : ' primo posto') + ')' : '') + ' · ' : ''}${c.gol} gol, ${c.ass} assist, media ${c.avg.toFixed(2)}`).join('\n')}` + (myPos >= 10 ? `\n…\n${myPos + 1}. tu${A.po[myPos].pts != null ? ' — ' + A.po[myPos].pts + ' punti' : ''}` : '') + '\n\nVotano 100 giornalisti, uno per ognuno dei primi 100 paesi del ranking FIFA: 10 nomi a testa, da 15 punti al primo a 1 al decimo. Contano prima le prestazioni individuali, poi i trofei di squadra, poi classe e fair play.');
     if (myPos === 0) addMsg('France Football', 'Hai vinto il Pallone d\'Oro!', 'Sei il miglior giocatore della stagione. Il premio più importante della carriera.');
-    else if (myPos > 0) addMsg('France Football', 'Pallone d\'Oro: il tuo piazzamento', `Hai chiuso al ${myPos + 1}° posto nella votazione.`);
+    else if (myPos > 0) addMsg('France Football', 'Pallone d\'Oro: il tuo piazzamento', `Hai chiuso al ${myPos + 1}° posto nella votazione dei giornalisti${A.po[myPos].pts != null ? ', con ' + A.po[myPos].pts + ' punti' + (A.po[myPos].v1 ? ' e ' + A.po[myPos].v1 + (A.po[myPos].v1 > 1 ? ' voti' : ' voto') + ' da primo posto' : '') : ''}.`);
   }
   if (A.st === 2 && now >= (A.s + 1) * 100 + 12) {
     A.st = 3; give(A.gb[0], 'Golden Boy'); if (rec) rec.gb = A.gb.slice(0, 3).map(c => [c.n, c.cl, c.me, c.id]);

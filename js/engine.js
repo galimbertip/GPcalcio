@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.41.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.41.1', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -1070,7 +1070,7 @@ function genOffers(intensity) {
     const cands = itc().filter(x => (!c || x.id !== c.id) && !has(x.id) && x.str >= lo && x.str <= hi + underBonus(x.tier, age + 0.5) && x.tier <= curTier + 1 && (!fresh || x.tier < curTier))
       .sort((a, b) => b.str - a.str);
     // V.0.34.0: la famiglia si è trasferita: prima le squadre vicino a casa nuova (anche una categoria o due più in basso)
-    const sk = S.vita && S.vita.seek, nearSk = x => sk && !x.nat && cityDist(x, sk) * 11 <= 60;
+    const sk = S.vita && S.vita.seek, nearSk = x => typeof vitaNearSeek === 'function' ? vitaNearSeek(x) : sk && !x.nat && cityDist(x, sk) * 11 <= 60;
     if (sk) { cands.push(...itc().filter(x => nearSk(x) && (!c || x.id !== c.id) && !has(x.id) && !cands.includes(x) && x.str <= hi + 2 && x.str >= lo - 6)); cands.sort((u, v) => (nearSk(v) ? 1 : 0) - (nearSk(u) ? 1 : 0)); }
     // in Terza e Seconda Categoria c'è posto per tutti, vicino a casa
     if (p.status !== 'senior' && cands.length < 2) cands.push(...shuffle(itc().filter(x => x.tier >= 7 && cityDist(x, p) < 8 && !has(x.id))).slice(0, 3));
@@ -1136,6 +1136,14 @@ function moveTo(cid, status, contract) {
     (S.mktLog = S.mktLog || []).push({ n: 'Tu (' + p.nome + ' ' + p.cognome + ')', r: ROLES[p.ruolo].name.toLowerCase(), a: ageNow(), from: old ? old.id : -1, to: cid, t: p.loan ? 'prestito' : old ? (contract && contract.years ? 'acquisto' : 'firma') : 'firma', cat: cat || 'Prima squadra', d: S.week, me: 1 });
   }
   closeClubSpell();
+  // V.0.41.1: cambi squadra, si riparte da zero con la società nuova: niente richieste di cessione vecchie, e il numero di maglia va richiesto di nuovo
+  const changed = !old || old.id !== cid;
+  if (changed) { p.req = null; delete p.rb; if (p.rq) { p.rq.pend = []; p.rq.cd = {}; } }   // le richieste fatte alla vecchia società non valgono più
+  let numTxt = '';
+  if (changed && status === 'senior' && p.maglia != null) {
+    if (R() < clamp(0.3 + (p.rep || 0) / 200, 0.3, 0.75)) numTxt = ` Il ${p.maglia} è libero: la maglia con il tuo numero ti aspetta nello spogliatoio.`;
+    else { numTxt = ` Il ${p.maglia} qui ce l'ha già un compagno: per ora prendi un altro numero (puoi chiedere il tuo alla società).`; p.maglia = null; }
+  }
   p.clubId = cid; p.status = status; p.callUp = false; p.captain = false; p.benched = 0; p.fid = clamp(50 + p.rep / 5, 0, 80); S.rosters = {};
   p.sp = S.friendAt && S.friendAt.clubId === cid ? 62 : 45;              // compagni nuovi (o il tuo amico)
   p.contract = contract ? { years: contract.years, salary: contract.salary } : null;
@@ -1145,7 +1153,7 @@ function moveTo(cid, status, contract) {
   p.morale = clamp(p.morale + 10, 0, 100);
   addMsg('Segreteria — ' + x.name, 'Benvenuto a ' + x.name,
     (old ? 'Lasci ' + old.name + '. ' : '') + 'Da oggi sei un giocatore di ' + x.name + ' (' + lgName(x) + ').' +
-    (status === 'youth' ? ' Giocherai nel settore giovanile.' : ''));
+    (status === 'youth' ? ' Giocherai nel settore giovanile.' : '') + numTxt);
   if (status === 'youth') buildYouthComp(); else S.youth = null;
   S.torneo = null;
   // a metà stagione il bilancio della stagione resta unico
@@ -1574,6 +1582,13 @@ function scoutPotential() {
 /* ---------- salvataggi ---------- */
 function migrate() {
   const p = S.player;
+  // V.0.41.1: nei salvataggi di prima la richiesta di cessione e il numero di maglia restavano anche dopo il cambio di squadra
+  if (!S.mig0411 && p) {
+    S.mig0411 = 1; const mc = p.clubId != null && S.clubs ? S.clubs[p.clubId] : null, ms = S.msgs || [];
+    const fromOther = re => { const m = ms.find(z => re.test(z.title + ' ' + z.body)); return !!(m && mc && !String(m.from).includes(mc.name)); };
+    if (p.req && (!mc || fromOther(/Richiesta di cessione respinta|Sei sul mercato|Prestito: ci pensiamo noi|squadra di categoria superiore che ti prenda/i))) p.req = null;
+    if (p.maglia != null && (!mc || fromOther(/^Numero di maglia .*è tua/))) p.maglia = null;
+  }
   if (!p.train || !p.train.pres) p.train = { pres: 'sempre', imp: 'norm', extra: 'none' };
   if (p.fid == null) p.fid = 50;
   if (!S.rosters) S.rosters = {};

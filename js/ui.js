@@ -487,7 +487,7 @@ VIEWS.gioc = () => {
    <div class="card"><h3>Dati personali</h3><div class="kv">
      <span>Nome</span><span>${esc(p.nome)} ${esc(p.cognome)}</span>${p.sopr ? `<span>Soprannome</span><span>${esc(p.sopr)}</span>` : ''}
      <span>Nato il</span><span>${new Date(p.nascita).toLocaleDateString('it-IT')} a ${esc(p.luogo)}</span><span>Età</span><span>${ageNow()} anni</span>
-     <span>Nazionalità</span><span>${esc(p.naz)}</span><span>Vive a</span><span>${esc(p.citta)}</span>
+     <span>Nazionalità</span><span>${esc(p.naz)}</span><span>Vive a</span><span>${typeof vaWhere === 'function' && S.vita && vaWhere() && vaWhere() !== p.citta ? esc(vaWhere()) + ' <span class="mute">(i tuoi sono a ' + esc(p.citta) + ')</span>' : esc(p.citta)}</span>
      <span>Ruolo</span><span><select id="ruoloSel" style="width:auto">${Object.entries(ROLES).map(([k, r]) => `<option value="${k}" ${p.ruolo === k ? 'selected' : ''}>${r.name}</option>`).join('')}</select></span>
      ${p.ruolo !== 'P' ? `<span>Posizione preferita</span><span><select id="posSel" style="width:auto">${Object.keys(PG).filter(k => PG_R[k] === p.ruolo).map(k => `<option value="${k}" ${myNat() === k ? 'selected' : ''}>${PG[k]}</option>`).join('')}</select> <span class="mute" style="font-size:.8rem">dai Giovanissimi in su (calcio a 11)</span></span>` : ''}
      ${ageNow() >= 12 ? `<span>Interpretazione del ruolo</span><span>${typeof myStyleSel === 'function' ? myStyleSel() : ''} <span class="mute" style="font-size:.78rem">${(() => { const f = typeof myStyleFx === 'function' ? myStyleFx() : [1, 1]; return f[0] > 1.05 ? 'segni di più' : f[1] > 1.05 ? 'fai segnare di più' : 'equilibrato'; })()}</span></span>` : ''}
@@ -516,7 +516,7 @@ function pMarketCardFull() { return pMarketCard() + (typeof scoutMeHTML === 'fun
 function pMarketCard() {
   const p = S.player; if (!['senior', 'free'].includes(p.status) && !(p.status === 'youth' && ageNow() >= 14)) return '';
   const a = agentOf(), c = myClub(), rk = p.status === 'senior' && dbOn() ? pRank() : null;
-  const reqT = { cess: '<span class="gold">sei sul mercato</span>', cessNo: '<span class="bad-t">cessione rifiutata dalla società</span>', pres: '<span class="gold">la società ti cerca un prestito</span>', presUp: '<span class="gold">la società ti cerca un prestito in categoria superiore</span>' }[p.req] || 'nessuna';
+  const reqT = { cess: '<span class="gold">sei sul mercato</span>', cessNo: '<span class="bad-t">cessione rifiutata dalla società</span>', pres: '<span class="gold">la società ti cerca un prestito</span>', presUp: '<span class="gold">la società ti cerca un prestito in categoria superiore</span>', fam: '<span class="gold">la società ascolta le offerte vicino alla tua famiglia</span>' }[p.req] || 'nessuna';
   return `<div class="card"><h3>Mercato, società e procuratore</h3><div class="kv">
     ${c ? `<span>Sessione</span><span style="font-size:.85rem">${mkSessTxt(c.tier)}</span>` : ''}
     ${rk ? `<span>Nella tua squadra</span><span>${RANK_T[rk]}</span><span>Il tuo valore</span><span>${eur(pValue())}</span>` : ''}
@@ -852,12 +852,15 @@ BIND.mondo = () => {
 };
 
 VIEWS.carriera = () => {
-  const h = S.hist, tot = h.reduce((a, x) => ({ pres: a.pres + x.pres, gol: a.gol + x.gol, ass: a.ass + x.ass }), { pres: 0, gol: 0, ass: 0 });
+  // V.0.41.1: anche la stagione in corso, con i numeri fin qui
+  const p0 = S.player, c0 = myClub(), s0 = S.ss, live = p0 && p0.status !== 'retired' && s0 && (s0.pres > 0 || c0) && !S.hist.some(x => x.stagione === seasonLabel(S.season));
+  const cur = live ? { stagione: seasonLabel(S.season), eta: ageNow(), club: c0 ? c0.name : 'Svincolato', squadra: typeof myLabel === 'function' ? myLabel() : '', pres: s0.pres || 0, gol: s0.gol || 0, ass: s0.ass || 0, voto: s0.voti && s0.voti.length ? Math.round(perf() * 100) / 100 : null, note: 'in corso', live: 1 } : null;
+  const h = cur ? S.hist.concat([cur]) : S.hist, tot = h.reduce((a, x) => ({ pres: a.pres + x.pres, gol: a.gol + x.gol, ass: a.ass + x.ass }), { pres: 0, gol: 0, ass: 0 });
   const idols = Object.entries(S.clubStats).filter(([, v]) => v.pres > 0).sort((a, b) => b[1].pres - a[1].pres).slice(0, 5);
   if (S.coach || S.exec) return `<div class="grid">${lifeCareerCard()}${typeof exMatesHTML === 'function' ? exMatesHTML() : ''}${typeof bondsHTML === 'function' ? bondsHTML() : ''}</div>`;
   return `<div class="grid"><div class="card" style="grid-column:1/-1"><h3>Storico stagioni</h3>
     ${h.length ? `<table><tr><th>Stagione</th><th>Età</th><th>Società</th><th class="hide-m">Squadra</th><th class="n">Pres</th><th class="n">Gol</th><th class="n hide-m">Ass</th><th class="n">Voto</th><th class="hide-m">Note</th></tr>
-    ${h.map(x => `<tr><td>${x.stagione}</td><td>${x.eta}</td><td>${esc(x.club)}</td><td class="hide-m">${esc(x.squadra)}</td><td class="n">${x.pres}</td><td class="n">${x.gol}</td><td class="n hide-m">${x.ass}</td><td class="n">${x.voto ? x.voto.toFixed(2) : '—'}</td><td class="hide-m mute">${esc(x.note)}</td></tr>`).join('')}
+    ${h.map(x => `<tr${x.live ? ' class="hl"' : ''}><td>${x.stagione}${x.live ? ' <span class="gold" style="font-size:.78rem">(in corso)</span>' : ''}</td><td>${x.eta}</td><td>${esc(x.club)}</td><td class="hide-m">${esc(x.squadra)}</td><td class="n">${x.pres}</td><td class="n">${x.gol}</td><td class="n hide-m">${x.ass}</td><td class="n">${x.voto ? x.voto.toFixed(2) : '—'}</td><td class="hide-m mute">${x.live ? '' : esc(x.note)}</td></tr>`).join('')}
     <tr><td colspan="4"><b>Totale</b></td><td class="n"><b>${tot.pres}</b></td><td class="n"><b>${tot.gol}</b></td><td class="n hide-m"><b>${tot.ass}</b></td><td colspan="2"></td></tr></table>` : '<p class="mute">La prima stagione si chiude a giugno.</p>'}</div>
    <div class="card"><h3>Trofei</h3>${S.player.trofei.length ? S.player.trofei.map(t => `<div>🏆 ${esc(t)}</div>`).join('') : '<p class="mute">Ancora nessuno</p>'}</div>
    <div class="card"><h3>Le tue maglie</h3>${idols.length ? `<table>${idols.map(([id, v]) => `<tr><td>${crest(S.clubs[id])}</td><td>${esc(S.clubs[id].name)}</td><td class="n">${v.pres} pres</td><td class="n">${v.gol} gol</td></tr>`).join('')}</table>` : '<p class="mute">—</p>'}
@@ -1432,6 +1435,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
+  ['V.0.41.1', ['Cambiando squadra la richiesta di cessione alla vecchia società decade, e il numero di maglia preferito va richiesto di nuovo (se è libero te lo danno subito)', 'La promessa di cercare squadra vicino alla famiglia è un impegno vero: scegli se senza scendere di categoria o anche scendendo; il procuratore riceve il mandato e la società ascolta le offerte di chi è vicino', 'Pallone d\'Oro e Golden Boy a votazione come nella realtà: 100 giornalisti, 10 nomi a testa, punti 15-12-10-8-7-5-4-3-2-1', 'Carriera: c\'è anche la stagione in corso', 'Pranzo della domenica solo se i tuoi sono vicini; da lontano li inviti o torni per un weekend', 'Mandato al procuratore: elenco dei paesi leggibile']],
   ['V.0.41.0', ['Riforme dei campionati: a fine stagione la Federazione può cambiare le regole (under, numero di cambi, rosa massima, VAR, cartellino blu…), in vigore dalla stagione dopo', 'In «Campionati» le regole della stagione e le riforme approvate', 'Allenatore: se non schieri gli under richiesti arriva la multa', 'Nuove icone nel menu, in Posta e nei tabellini; nuovo logo GPverse e nuova icona dell\'app']],
   ['V.0.40.0', ['Gioco molto più leggero: le settimane scorrono 5-6 volte più veloci, l\'estate e la fine stagione non bloccano più il browser', 'Salvataggio automatico a pezzi, senza scatti; meno della metà della memoria usata', 'Grafica: barre con 5 colori uguali in tutto il gioco, stelle disegnate, attributi a quadratini colorati, numeri allineati']],
   ['V.0.39.0', ['Nuova carriera: Procuratore, con la tua agenzia, gli assistiti, gli affari e i rivali', 'Allenatore: urla dalla panchina durante la partita', 'Protocollo commozione cerebrale', 'Editor nel Menu: nomi e colori delle società, il tuo nome, i nomi dei giocatori']],
