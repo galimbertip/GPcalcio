@@ -157,7 +157,7 @@ function cmAnswer(m, q) {
   }
   if (wage > left.wage) { const cand = co.team.roster.filter(z => !z.loanIn).map(z => Object.assign({ w: salaryFor(c.tier, z.ovr) }, { z })).sort((a, b) => a.z.pres - b.z.pres || b.w - a.w).slice(0, 2);
     return say(`Mister, il problema non è il giocatore: è lo stipendio. ${who} chiede ${eur(wage)} l'anno e nel tetto ingaggi che ci ha dato la società restano ${eur(left.wage)}. Per farlo entrare dobbiamo liberare ingaggi: per esempio cedendo, prestando o svincolando ${cand.map(o => o.z.cognome + ' (' + eur(o.w) + ', ' + o.z.pres + ' presenze)').join(' o ')}. Lo trovi in Mercato, «In uscita».`); }
-  if (co.team.roster.length >= 30) return say(`Abbiamo già 30 giocatori in rosa: per prendere ${who} prima dobbiamo liberare un posto (cessione, prestito o svincolo, in Mercato → «In uscita»).`);
+  if (co.team.roster.length >= rulesRosa() + 2) return say(`Abbiamo già ${co.team.roster.length} giocatori in rosa (il tetto della Lega è ${rulesRosa()} più due giovani del vivaio): per prendere ${who} prima dobbiamo liberare un posto (cessione, prestito o svincolo, in Mercato → «In uscita»).`);
   const q_ = c.dsQ || 0.7;
   if (fromC && !loan && !x.list && x.ovr > fromC.str + 1.5 && R() > 0.4 + q_ * 0.3) return say(`Il ${fromC.name} non lo vende: per loro ${x.cognome} è un titolare. Ci ho provato, ma niente.`);
   if (fromC && loan && R() > 0.55 + q_ * 0.35) return say(`Il ${fromC.name} preferisce tenerlo o mandarlo altrove: prestito saltato.`);

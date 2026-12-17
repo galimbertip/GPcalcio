@@ -400,7 +400,7 @@ function umWeek() {
     }
     x.um = clamp(x.um, 0, 100); sum += x.um;
     if (x.um < 25 && (!x.umW || now - x.umW >= 10) && inSeason) { x.umW = now;
-      addMsg('Spogliatoio', x.cognome + ' è scontento', `${x.nome} ${x.cognome} (${ROLES[x.ruolo] ? ROLES[x.ruolo].name.toLowerCase() : x.ruolo}) gioca poco e non lo nasconde: musi lunghi in allenamento e qualche frecciata ai compagni. Un colloquio (Spogliatoio → Colloqui) potrebbe servire, o forse è meglio lasciarlo andare.`); }
+      addMsg('Spogliatoio', x.nome + ' ' + x.cognome + ' è scontento', `${x.nome} ${x.cognome} (${ROLES[x.ruolo] ? ROLES[x.ruolo].name.toLowerCase() : x.ruolo}) gioca poco e non lo nasconde: musi lunghi in allenamento e qualche frecciata ai compagni. Un colloquio (Spogliatoio → Colloqui) potrebbe servire, o forse è meglio lasciarlo andare.`); }
   });
   const avg = sum / t.roster.length;
   t.morale = clamp(t.morale + (avg - 60) * 0.02, 10, 100);   // l'umore di tutti pesa sul gruppo

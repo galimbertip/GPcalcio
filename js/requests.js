@@ -85,7 +85,7 @@ function rqCoachYes(k, c, co, j) {
       const fresh = genTeamRoster(), cnt = { P: 0, D: 0, C: 0, A: 0 }; t.roster.forEach(x => cnt[x.ruolo]++);
       const weak = ['D', 'C', 'A', 'P'].map(r => [r, t.roster.filter(x => x.ruolo === r).sort((a, b) => b.ovr - a.ovr).slice(0, 3).reduce((a, x) => a + x.ovr, 0) / 3]).sort((a, b) => a[1] - b[1]).slice(0, 2).map(x => x[0]);
       const add = weak.map(r => { const x = fresh.filter(y => y.ruolo === r).sort((a, b) => b.ovr - a.ovr)[0]; x.ovr = Math.round((x.ovr + 2 + R() * 2) * 10) / 10; x.nuovo = S.season; t.roster.push(x); return x; });
-      if (t.roster.length > 28) { const w = t.roster.slice().sort((a, b) => a.ovr - b.ovr).slice(0, t.roster.length - 28); t.roster = t.roster.filter(x => !w.includes(x)); }
+      if (t.roster.length > rulesRosa()) { const w = t.roster.slice().sort((a, b) => a.ovr - b.ovr).slice(0, t.roster.length - rulesRosa()); t.roster = t.roster.filter(x => !w.includes(x)); }
       return `Arrivano ${add.map(x => `${x.nome} ${x.cognome} (${ROLES[x.ruolo].name.toLowerCase()})`).join(' e ')}. Ora tocca a te farli rendere.`;
     }
     case 'strut': c.facW = rqNow() + 16; return 'Si parte con i lavori a campi, palestra e centro medico: pronti tra circa 16 settimane.';

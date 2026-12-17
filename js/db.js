@@ -356,7 +356,7 @@ function dbMarketWeek() {
       const list = rosterOf(c.id), cnt = { P: 0, D: 0, C: 0, A: 0 }; list.forEach(x => cnt[x.ruolo]++);
       const pc = c.id === (typeof presCid === 'function' ? presCid() : null);
       const base = TIERS[c.tier].base, target = Math.min(c.str * 0.6 + base * 0.4, base + 3) + (pc ? presTargetAdj() : 0);   // chi sale si rinforza, ma senza strafare (il tuo DS segue budget e tetto ingaggi)
-      if (open && list.length > 28) { const w = list.filter(x => !x.ln).sort((a, b) => a.ovr - b.ovr)[0]; if (w) { dbMove(w, -1, 'svincolato'); delete w.w; touched.add(c.id); } continue; }
+      if (open && list.length > rulesRosa()) { const w = list.filter(x => !x.ln).sort((a, b) => a.ovr - b.ovr)[0]; if (w) { dbMove(w, -1, 'svincolato'); delete w.w; touched.add(c.id); } continue; }
       for (const r of shuffle(['P', 'D', 'C', 'A'])) {
         const mineR = list.filter(x => x.ruolo === r).sort((a, b) => b.ovr - a.ovr), weak = mineR[XI_N[r] - 1];
         const need = cnt[r] < DB_TARGET[r] || (weak && weak.ovr < target - 2.5 && R() < 0.3);

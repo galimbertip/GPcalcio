@@ -137,14 +137,14 @@ function modal(title, body, buttons, getter) {
   });
 }
 function verTag() { return `<div class="ver">GPverse · ${GAME.name} ${GAME.version}</div>`; }
-function logoHTML() { return `<div class="gp"><div class="logo">GP</div><div>GPverse<small>${GAME.name} · ${GAME.version}</small></div></div>`; }
+function logoHTML() { return `<div class="gp">${gpMark(34)}<div>GPverse<small>${GAME.name} · ${GAME.version}</small></div></div>`; }
 
 /* ================= schermata iniziale ================= */
 function showTitle() {
   TITLE_ON = true;
   const act = slotsGet().find(x => x.act), many = slotsAll().filter(x => x.loc || x.act || x.cl);
   document.body.innerHTML = `<div class="screen"><div class="hero">
-    <div class="logo">GP</div>
+    <div class="herologo">${gpMark(96)}</div>
     <h1>${GAME.name}</h1>
     <div class="mute">GPverse · ${GAME.version} · ${GAME.tag}</div>
     <p class="mute" style="max-width:520px;margin:18px auto">Una vita intera nel calcio: dal primo calcio a un pallone fino alla Serie A… o alla Terza Categoria. Decidi tu, il campo farà il resto.</p>
@@ -333,7 +333,7 @@ function render() {
     <div class="club">${crest(c)}<div><b>${esc(p.nome)} ${esc(p.cognome)}</b><br><span class="mute" style="font-size:.8rem">${c ? esc(c.name) + ' · ' + esc(myLabel()) : esc(myLabel())}</span></div></div>
     <div class="date">${fmtDate(d)}${typeof wxTop === 'function' ? wxTop() : ''}<br><small>${seasonTop()}</small></div>
     ${contHTML(p.status === 'retired')}`;
-  $('#side').innerHTML = MENU.map(([k, n]) => `<button data-v="${k}" class="${VIEW === k ? 'on' : ''}">${n}${k === 'posta' && unread ? `<span class="badge">${unread}</span>` : ''}</button>`).join('');
+  $('#side').innerHTML = MENU.map(([k, n]) => sideBtn(k, n, unread)).join('');
   document.querySelectorAll('#side button').forEach(b => b.onclick = () => { VIEW = b.dataset.v; SEL = {}; render(); });
   $('#cont').onclick = cont;
   $('#view').innerHTML = (VIEWS[VIEW] || VIEWS.home)();
@@ -435,8 +435,8 @@ VIEWS.posta = () => {
   const sel = S.msgs.find(m => m.id === SEL.msg) || S.msgs[0];
   if (sel) sel.read = true;
   return `<div class="grid posta-grid" style="grid-template-columns:minmax(260px,1fr) 2fr">
-   <div class="card posta-list" style="padding:0;max-height:75vh;overflow:auto">${S.msgs.map(m => `<div class="msg ${m.read ? '' : 'unread'}" data-m="${m.id}" ${sel && m.id === sel.id ? 'style="background:#2c2550"' : ''}>
-     <div><div class="t">${esc(m.title)}</div><div class="f">${esc(m.from)} · ${seasonLabel(m.season)} sett. ${m.week}${m.state === 'open' ? ' · <span class="gold">da decidere</span>' : ''}</div></div></div>`).join('')}</div>
+   <div class="card posta-list" style="padding:0;max-height:75vh;overflow:auto">${S.msgs.map(m => `<div class="msg ${m.read ? '' : 'unread'}${m.state === 'open' ? ' dec' : ''}" data-m="${m.id}" ${sel && m.id === sel.id ? 'style="background:#2c2550"' : ''}>
+     <span class="mi">${uiIcon(msgIcon(m))}</span><div><div class="t">${esc(m.title)}</div><div class="f">${esc(m.from)} · ${seasonLabel(m.season)} sett. ${m.week}${m.state === 'open' ? ' · <span class="gold">da decidere</span>' : ''}</div></div></div>`).join('')}</div>
    <div class="card posta-det">${sel ? `<h2>${linkify(sel.title)}</h2><div class="mute" style="margin-bottom:12px">${linkify(sel.from)}</div>${sel.type === 'matchpre' && sel.body.split('\n\n').length >= 3 ? (() => { const b = sel.body.split('\n\n'); return `<div class="msgbody" style="white-space:pre-line">${linkify(b[0])}</div><div class="lm-pre-grid" style="margin-top:10px"><div class="msgbody" style="white-space:pre-line;font-size:.92rem">${linkify(b[1])}</div><div class="msgbody" style="white-space:pre-line;font-size:.92rem">${linkify(b[2])}</div></div><div class="msgbody mute" style="white-space:pre-line;margin-top:10px">${linkify(b.slice(3).join('\n\n'))}</div>`; })() : `<div class="msgbody" style="white-space:pre-line">${linkify(sel.body)}</div>`}${typeof plMsgBox === 'function' ? plMsgBox(sel) : ''}${typeof mtBox === 'function' ? mtBox(sel) : ''}
      ${sel.type === 'offer' && sel.offer ? offerBox(sel) : ''}${sel.type === 'joboffer' ? jobOfferBox(sel) : ''}${['execjob', 'sellofer', 'execswitch'].includes(sel.type) ? execOfferBox(sel) : ''}${sel.type === 'mkneg' && typeof mkNegBox === 'function' ? mkNegBox(mkNeg(sel.neg)) : ''}${sel.type === 'pres' && sel.state === 'open' ? `<div class="row" style="margin-top:14px;flex-wrap:wrap;gap:6px">${sel.opts.map(([t, k], i) => `<button class="${i === 0 ? 'pri' : ''}" data-pc="${sel.id}" data-k="${k}">${esc(t)}</button>`).join('')}</div>` : ''}${sel.type === 'mkrisc' && sel.state === 'open' ? `<div class="row" style="margin-top:14px"><button class="ok" data-acc="${sel.id}">Lo riscattiamo</button><button class="no" data-dec="${sel.id}">Torna alla sua società</button></div>` : ''}${sel.type === 'event' ? eventBox(sel) : ''}${sel.type === 'smsug' && typeof smsugBox === 'function' ? smsugBox(sel) : ''}${sel.type === 'draw' ? `<div class="row" style="margin-top:10px"><button class="pri" data-draw="${sel.id}">🎱 Guarda il sorteggio</button></div>` : ''}
      ${sel.type === 'career' && sel.state === 'open' ? `<div class="row" style="margin-top:16px"><button class="no" data-acc="${sel.id}">Mi ritiro</button><button class="ok" data-dec="${sel.id}">Ci provo comunque</button></div>` : ''}
@@ -1432,6 +1432,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
+  ['V.0.41.0', ['Riforme dei campionati: a fine stagione la Federazione può cambiare le regole (under, numero di cambi, rosa massima, VAR, cartellino blu…), in vigore dalla stagione dopo', 'In «Campionati» le regole della stagione e le riforme approvate', 'Allenatore: se non schieri gli under richiesti arriva la multa', 'Nuove icone nel menu, in Posta e nei tabellini; nuovo logo GPverse e nuova icona dell\'app']],
   ['V.0.40.0', ['Gioco molto più leggero: le settimane scorrono 5-6 volte più veloci, l\'estate e la fine stagione non bloccano più il browser', 'Salvataggio automatico a pezzi, senza scatti; meno della metà della memoria usata', 'Grafica: barre con 5 colori uguali in tutto il gioco, stelle disegnate, attributi a quadratini colorati, numeri allineati']],
   ['V.0.39.0', ['Nuova carriera: Procuratore, con la tua agenzia, gli assistiti, gli affari e i rivali', 'Allenatore: urla dalla panchina durante la partita', 'Protocollo commozione cerebrale', 'Editor nel Menu: nomi e colori delle società, il tuo nome, i nomi dei giocatori']],
   ['V.0.38.0', ['Presidente: luci, spogliatoi, bar e tribuna coperta, con i permessi del comune', 'Debiti con conseguenze: stipendi in ritardo, mercato bloccato, penalizzazioni, iscrizione a rischio', 'Sponsor di paese, volontari e cena sociale', 'Vita: le tue proposte si discutono in Posta (a volte ci vuole pensare)', 'Un figlio con i tempi giusti: si prova, il test positivo, 8 mesi di attesa']],
@@ -1477,3 +1478,31 @@ function edBind() {
   document.querySelectorAll('[data-edps]').forEach(b => b.onclick = () => { const id = b.dataset.edps, x = DB.pl[id]; if (!x) return; const n = document.querySelector(`[data-edpn="${id}"]`).value.trim(), c = document.querySelector(`[data-edpc="${id}"]`).value.trim(); if (n) x.nome = n; if (c) x.cognome = c; DB.dirty = true; if (typeof dbSaveSoon === 'function') dbSaveSoon(); saveLocal(); toast('Giocatore aggiornato'); render(); });
 }
 { const _sv = VIEWS.salva, _sb = BIND.salva; VIEWS.salva = () => _sv().replace(/<\/div>\s*$/, '') + edHTML() + '</div>'; BIND.salva = () => { _sb(); edBind(); }; }
+{ const _vm = VIEWS.mondo; VIEWS.mondo = () => _vm() + (typeof rulesCardHTML === 'function' ? rulesCardHTML() : ''); }   // V.0.41.0: regole della stagione
+
+/* ================= V.0.41.0 — grafica fase 2: icone SVG e logo GPverse =================
+   Icone a linea 24×24, stesso spessore, colore = colore del testo (currentColor). Sostituiscono le emoji nel menu, nella posta e nei tabellini. */
+const MENU_IC = { home: 'home', posta: 'mail', gioc: 'user', allen: 'dumbbell', form: 'board', tattica: 'board', partita: 'ball', squadra: 'users', psquadra: 'users', spog: 'door', comp: 'trophy', mondo: 'globe', naz: 'flag', ct: 'flag',
+  giov: 'sprout', vivaio: 'sprout', vita: 'heart', social: 'phone', carriera: 'path', salva: 'menu', lavoro: 'briefcase', societa: 'building', patentini: 'award', diploma: 'award', cmerc: 'cart', mercato: 'search', mstor: 'chart',
+  oss: 'eye', osservatori: 'eye', osserva: 'eye', staff: 'whistle', pstaff: 'whistle', mister: 'whistle', cal: 'calendar', rosa: 'shield', trattative: 'hands', bilancio: 'coin', stadio: 'stadium', agenzia: 'agent' };
+// una voce del menu laterale, uguale nelle tre modalità
+function sideBtn(k, n, unread) { return `<button data-v="${k}" class="${VIEW === k ? 'on' : ''}">${uiIcon(MENU_IC[k] || 'doc')}<span>${String(n).replace(/^☰\s*/, '')}</span>${k === 'posta' && unread ? `<span class="badge">${unread}</span>` : ''}</button>`; }
+// l'icona di un messaggio della posta, dal tipo e da chi lo manda
+function msgIcon(m) {
+  const s = (m.from || '') + ' ' + (m.title || ''), t = m.type || '';
+  if (m.state === 'open') return 'alert';
+  if (/offer|joboffer|execjob|sellofer|execswitch|mkneg/.test(t) || /contratt|offerta|rinnovo|proposta/i.test(s)) return 'doc';
+  if (/^match|draw/.test(t) || /partita|convocat|formazione|risultat|sorteggio|giornata|top 11/i.test(s)) return 'ball';
+  if (/medic|infortun|commozione/i.test(s)) return 'medical';
+  if (/federazione|lega|giudice|regol|riforma/i.test(s)) return 'gavel';
+  if (/procurator|agenzia|agent/i.test(s)) return 'agent';
+  if (/vita|mamma|papà|nonn|fidanzat|moglie|marito|compagn|figli|amic/i.test(s)) return 'heart';
+  if (/social|tifosi|stampa|giornal|curva/i.test(s)) return 'phone';
+  if (/bilancio|sponsor|budget|soldi|stipend|debit/i.test(s)) return 'coin';
+  if (/osservator|scout|chi ti segue/i.test(s)) return 'eye';
+  if (/stagione|riepilogo|report|deadline/i.test(s)) return 'chart';
+  if (/premio|pallone d|miglior|trofeo|coppa|scudetto|promoz/i.test(s)) return 'trophy';
+  return 'mail';
+}
+// il logo GPverse: monogramma GP oro su viola
+function gpMark(sz) { return `<svg class="gpmark" width="${sz}" height="${sz}" viewBox="0 0 64 64" aria-label="GPverse"><defs><linearGradient id="gpv${sz}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b1f7a"/><stop offset="1" stop-color="#140b2e"/></linearGradient><linearGradient id="gpg${sz}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d4a017"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#gpv${sz})" stroke="url(#gpg${sz})" stroke-width="3"/><path d="M27 20.5a11.5 11.5 0 1 0 0 23h1.5V33H22" fill="none" stroke="url(#gpg${sz})" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M37.5 43.5V20.5h6a6.5 6.5 0 0 1 0 13h-6" fill="none" stroke="url(#gpg${sz})" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="50" r="2.2" fill="#ffe08a"/></svg>`; }

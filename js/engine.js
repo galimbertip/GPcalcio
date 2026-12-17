@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.40.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.41.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -351,7 +351,7 @@ function simRound(comp, wk, pm) {
     if (gh > ga) { th.v++; ta.p++; th.pt += 3; } else if (gh < ga) { ta.v++; th.p++; ta.pt += 3; } else { th.n++; ta.n++; th.pt++; ta.pt++; }
     if (mine) {
       const home = h === pm.clubId;
-      pm.result = { home, opp: home ? a : h, gf: home ? gh : ga, ga: home ? ga : gh, round: r + 1, comp: comp.name, live };
+      pm.result = { home, opp: home ? a : h, gf: home ? gh : ga, ga: home ? ga : gh, round: r + 1, comp: comp.name, live, lg: comp.kind === 'senior' };
       if (tg) { pm.result.tempi = tg.tg.map(g => home ? g : [g[1], g[0]]); pm.result.gol = home ? tg.gol : [tg.gol[1], tg.gol[0]]; }
     }
   }
@@ -638,8 +638,9 @@ function spAdd(d) { const p = S.player; p.sp = clamp((p.sp == null ? 50 : p.sp) 
 // regola degli under: in Serie D e tra i dilettanti le squadre devono schierare dei giovani
 function underBonus(tier, age) {
   if (age == null) age = ageFloat();
-  const b = { 3: age < 21.5 ? 7 : 0, 4: age < 20.5 ? 6 : 0, 5: age < 20.5 ? 4 : 0, 6: age < 20.5 ? 2 : 0 }[tier];
-  return b || 0;
+  const u = typeof undRule === 'function' ? undRule(tier) : null;   // V.0.41.0: la regola può cambiare con le riforme
+  if (!u) { const b = { 3: age < 21.5 ? 7 : 0, 4: age < 20.5 ? 6 : 0, 5: age < 20.5 ? 4 : 0, 6: age < 20.5 ? 2 : 0 }[tier]; return b || 0; }
+  return age < u[1] ? Math.round(UND_PTS[tier] * Math.min(1.5, u[0]) * 10) / 10 : 0;
 }
 
 /* ---------- rosa e formazione ---------- */
@@ -1673,3 +1674,45 @@ function useNextComps() {
   if (S.dbEndDue) { S.dbEndDue = false; if (typeof dbOn === 'function' && dbOn()) { dbSeasonEnd(); if (typeof bSeasonMoves === 'function') bSeasonMoves(); } }
   if (S.nextComps && S.nextS === S.season) { S.comps = S.nextComps; delete S.nextComps; } else buildSeniorComps();
 }
+
+/* V.0.41.0 — set di icone SVG (qui perché serve anche alla partita e ai test) */
+const ICONS = {
+  home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+  users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.8c2 .8 3.2 2.6 3.7 5.2"/>',
+  dumbbell: '<path d="M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12"/>',
+  board: '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="1.6"/><circle cx="15" cy="15" r="1.6"/><path d="m10.5 10.5 3 3M15 7l2 2m0-2-2 2M7 15l2 2m0-2-2 2"/>',
+  ball: '<circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/><path d="M12 3v4M20.5 9.5 16 10M17.5 19.5l-3-5M6.5 19.5l3-5M3.5 9.5 8 10"/>',
+  door: '<path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17"/><path d="M3 21h18"/><circle cx="15" cy="12" r="1"/>',
+  trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8 21h8M9 17h6v4H9z"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/>',
+  flag: '<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',
+  sprout: '<path d="M12 21v-9"/><path d="M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 10c0-3.5 2.5-6 7-6 0 4-3 6-7 6z"/>',
+  heart: '<path d="M12 20s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.3 12 20 12 20z"/>',
+  phone: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+  path: '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h7"/>',
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+  building: '<path d="M4 21V5l8-2v18M12 8h7a1 1 0 0 1 1 1v12M2 21h20"/><path d="M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/>',
+  award: '<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>',
+  cart: '<path d="M3 4h2l2.4 11h10.8L21 7H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/>',
+  eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  whistle: '<circle cx="9" cy="14" r="5"/><path d="M12.5 10.5 20 6v4l-5 2.5"/><path d="M9 14h.01"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  shield: '<path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6z"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+  hands: '<path d="m11 17 2 2a1.5 1.5 0 0 0 2-2"/><path d="m14 14 2.5 2.5a1.5 1.5 0 0 0 2-2L15 11l-2 1.5a2 2 0 0 1-2.5-3L13.5 7h3l4 4M3 11l5-5 4 1"/><path d="m4 12 5.5 5.5a1.5 1.5 0 0 0 2-2"/>',
+  coin: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+  stadium: '<ellipse cx="12" cy="12" rx="10" ry="6"/><ellipse cx="12" cy="12" rx="5" ry="2.6"/><path d="M12 6v12"/>',
+  doc: '<path d="M6 2.5h8l4 4V21a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 21z"/><path d="M14 2.5v4h4M9 12h6M9 16h6"/>',
+  medical: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/>',
+  gavel: '<path d="m14 4 6 6M11 7l6 6M12.5 5.5l5 5-4 4-5-5z"/><path d="M10 11 3 18l2 2 7-7M14 21h7"/>',
+  star: '<path d="m12 3 2.8 5.8 6.2.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.1 1.2-6.2L3 9.6l6.2-.8z"/>',
+  alert: '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',
+  chart: '<path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/>',
+  swap: '<path d="M7 4v14M7 4 4 7M7 4l3 3M17 20V6M17 20l-3-3M17 20l3-3"/>',
+  agent: '<circle cx="12" cy="7" r="3.5"/><path d="M5 21c.8-4 3.5-6.5 7-6.5s6.2 2.5 7 6.5"/><path d="m12 14.5-1 2.5 1 4 1-4z"/>',
+  cloud: '<path d="M7 18h10a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.6-1.5A4.5 4.5 0 0 0 7 18z"/>'
+};
+function uiIcon(n, cls) { const p = ICONS[n] || ICONS.doc; return `<svg class="ic${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`; }

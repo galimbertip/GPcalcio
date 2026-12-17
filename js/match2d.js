@@ -162,7 +162,7 @@ function lmMake(o) {
   // cambi automatici: gli avversari sempre, la tua squadra solo se non sei tu l'allenatore
   for (let s = 0; s < 2; s++) {
     if (LM.base || (s === mySide && LM.mode === 'coach' && LM.coach)) continue;
-    const n = rint(2, 4), ks = Array.from({ length: n }, () => rint(55, 86)).sort((a, b) => a - b);
+    const n = Math.min(rint(2, 4), typeof rulesMaxSubs === 'function' ? rulesMaxSubs() : 5), ks = Array.from({ length: n }, () => rint(55, 86)).sort((a, b) => a - b);
     ks.forEach((k, j) => {
       const cand = T[s].map((q, i) => i).filter(i => T[s][i].r !== 'P' && !slotAt(T[s][i], 999).me && !T[s][i].hist.length && !(s === mySide && T[s][i].me));
       const bs = benches[s].filter(x => !x.me);   // V.0.34.0: tu entri solo quando lo dice il tuo tabellino (prima potevi entrare due volte)
@@ -349,7 +349,7 @@ function lmFeed(LM, k) {
     else if (e.t === 'ang') out.push([e.k, `🚩 <b>${ml}</b> calcio d'angolo per ${esc(team)}`, 0]);
   });
   const myN = S.player ? S.player.cognome : 'tu';
-  LM.subs.filter(x => x.k <= k).forEach(x => out.push([x.k, `🔁 <b>${lmMinLab(LM.M, x.k)}</b> ${esc(lmClub(x.s === 0 ? LM.h : LM.a, LM).name)}: entra ${x.inMe ? esc(myN) + ' (tu)' : esc(x.inN)}, esce ${x.outMe ? esc(myN) + ' (tu)' : esc(x.out || '')}`, 0]));
+  LM.subs.filter(x => x.k <= k).forEach(x => out.push([x.k, `<span class="ev-ic">${uiIcon('swap')}</span> <b>${lmMinLab(LM.M, x.k)}</b> ${esc(lmClub(x.s === 0 ? LM.h : LM.a, LM).name)}: entra ${x.inMe ? esc(myN) + ' (tu)' : esc(x.inN)}, esce ${x.outMe ? esc(myN) + ' (tu)' : esc(x.out || '')}`, 0]));
   if (LM.M.tl) { const T = lmTempi(LM.M, k); [30, 60, LM.M.len].forEach((b, t) => { if (k >= b - (t === 2 ? 1 : 0)) out.push([b - 0.01, `<span class="mute">⏸ Fine del ${t + 1}° tempo: ${T.tg[t][0]}-${T.tg[t][1]}</span>`, 0]); }); }
   else if (k >= 45 + LM.M.st[0]) out.push([45 + LM.M.st[0] - 0.01, `<span class="mute">⏸ Fine del primo tempo</span>`, 0]);
   return out.sort((a, b) => b[0] - a[0]).map(x => `<div class="${x[2] ? 'lm-g' : ''}">${x[1]}</div>`).join('');
@@ -386,7 +386,7 @@ function matchView() {
        <span>Pressing</span><span><select id="lmPress" style="width:auto">${[['alto', 'Alto'], ['med', 'Medio'], ['basso', 'Basso, aspettiamoli']].map(([k, n]) => `<option value="${k}" ${(LM.press || 'med') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></span>
        <span>Ritmo</span><span><select id="lmRitmo" style="width:auto">${[['lento', 'Lento, gestiamo palla'], ['norm', 'Normale'], ['veloce', 'Alto, verticalizziamo']].map(([k, n]) => `<option value="${k}" ${(LM.ritmo || 'norm') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></span>
        <span>Cambio</span><span><select id="lmOut" style="width:auto">${LM.T[LM.mySide].map((q, i) => { const o = slotAt(q, 999); return `<option value="${i}">esce ${esc(o.n)} (${q.r})</option>`; }).join('')}</select>
-       <select id="lmIn" style="width:auto">${bench.map(x => `<option value="${x.id}">entra ${esc(x.cognome)} (${x.ruolo}, ${Math.round(x.ovr)})</option>`).join('')}</select> <button id="lmSub" ${bench.length && used < 5 ? '' : 'disabled'}>Cambia (${used}/5)</button></span></div>
+       <select id="lmIn" style="width:auto">${bench.map(x => `<option value="${x.id}">entra ${esc(x.cognome)} (${x.ruolo}, ${Math.round(x.ovr)})</option>`).join('')}</select> <button id="lmSub" ${bench.length && used < rulesMaxSubs() ? '' : 'disabled'}>Cambia (${used}/${rulesMaxSubs()})</button></span></div>
        <div style="margin-top:8px"><b>Urla dalla panchina</b> <span class="mute" style="font-size:.8rem">(valgono dieci minuti; più efficaci se sai motivare; al massimo 5 a partita)</span><div class="row" style="gap:6px;flex-wrap:wrap;margin-top:4px">${Object.entries(LM_SHOUT).map(([k, v]) => `<button data-shout="${k}" ${LM.shK || (LM.shN || 0) >= 5 ? 'disabled' : ''}>${esc(v[2])}</button>`).join('')}</div>${LM.shK ? `<p class="gold" style="margin:4px 0 0">📣 «${esc(LM_SHOUT[LM.shK][2])}» fino al ${LM.shUntil}'</p>` : ''}</div>
        <p class="mute" style="font-size:.82rem;margin:6px 0 0">Le scelte valgono dal minuto in cui le fai: il resto della partita si rigioca${LM.cupRef ? ' (e può cambiare chi passa il turno)' : ''}.</p>`
        : LM.coach && LM.post ? '<p class="mute">Playoff e playout si giocano tutti insieme a fine stagione: qui li rivedi.</p>' : ''}
@@ -588,13 +588,13 @@ function lmPostHTML(LM) {
   const F = lmFinal(LM), st = lmStats(LM, LM.M.len), cl = [lmClub(LM.h, LM), lmClub(LM.a, LM)], ml = k => lmMinLab(LM.M, k);
   const all = F.flat(2), best = all.filter(p => !p.sv).sort((a, b) => b.v - a.v || b.g.length - a.g.length)[0];
   const list = (s, pick, ico) => { const l = F[s].flat().filter(p => pick(p).length).map(p => `${esc(p.n)} ${pick(p).map(ml).join(', ')}`); return l.length ? `${ico} ${l.join(' · ')}` : ''; };
-  const subs = s => LM.subs.filter(x => x.s === s).sort((a, b) => a.k - b.k).map(x => `<div>🔁 <b>${ml(x.k)}</b> ↑ ${x.inMe ? 'tu' : esc(x.inN)} ↓ ${x.outMe ? 'tu' : esc(x.out || '')}</div>`).join('');
+  const subs = s => LM.subs.filter(x => x.s === s).sort((a, b) => a.k - b.k).map(x => `<div><span class="ev-ic">${uiIcon('swap')}</span> <b>${ml(x.k)}</b> ↑ ${x.inMe ? 'tu' : esc(x.inN)} ↓ ${x.outMe ? 'tu' : esc(x.out || '')}</div>`).join('');
   const ast = s => { const l = F[s].flat().filter(p => p.a).map(p => esc(p.n) + (p.a > 1 ? ' ×' + p.a : '')); return l.length ? '🅰 Assist: ' + l.join(', ') : ''; };
   const row = p => `<tr class="${p.me ? 'me' : ''}${p.j ? ' lm-sub' : ''}"><td class="n mute">${p.num}</td><td>${p.j ? '↳ ' : ''}${esc(p.n)}${!p.j && typeof lmCapTag === 'function' ? lmCapTag(LM, p.s, p.id) : ''} <span class="mute">${LM_RN[p.r] || ''}</span>
-      ${'⚽'.repeat(p.g.length)}${p.a ? ' 🅰' + (p.a > 1 ? '×' + p.a : '') : ''}${p.y.length ? ' 🟨' : ''}${p.rd.length ? ' 🟥' : ''}${p.kin != null ? ` <span class="ok-t">↑${ml(p.kin)}</span>` : ''}${p.kout != null ? ` <span class="warn-t">↓${ml(p.kout)}</span>` : ''}${best && p === best ? ' ⭐' : ''}</td>
+      ${Array(p.g.length).fill('<span class="ev-ic">' + uiIcon('ball') + '</span>').join('')}${p.a ? ' 🅰' + (p.a > 1 ? '×' + p.a : '') : ''}${p.y.length ? ' <span class="cardy"></span>' : ''}${p.rd.length ? ' <span class="cardr"></span>' : ''}${p.kin != null ? ` <span class="ok-t">↑${ml(p.kin)}</span>` : ''}${p.kout != null ? ` <span class="warn-t">↓${ml(p.kout)}</span>` : ''}${best && p === best ? ' ⭐' : ''}</td>
       <td class="n">${p.sv ? '<span class="mute">s.v.</span>' : `<span class="vchip ${p.v >= 7 ? 'ok' : p.v < 6 ? 'ko' : ''}">${p.v.toFixed(1)}</span>`}</td></tr>`;
   const col = s => `<div><div class="lm-pre-t">${crest(cl[s])} <b>${esc(cl[s].name)}</b></div><div class="mute" style="font-size:.78rem">${esc(lmHowPlays(LM, s))}</div>
-      <div class="lm-post-ev">${[list(s, p => p.g, '⚽'), ast(s), list(s, p => p.y, '🟨'), list(s, p => p.rd, '🟥')].filter(Boolean).map(x => `<div>${x}</div>`).join('') || '<div class="mute">Nessun gol e nessun cartellino.</div>'}${subs(s)}</div>
+      <div class="lm-post-ev">${[list(s, p => p.g, '<span class="ev-ic">' + uiIcon('ball') + '</span>'), ast(s), list(s, p => p.y, '<span class="cardy"></span>'), list(s, p => p.rd, '<span class="cardr"></span>')].filter(Boolean).map(x => `<div>${x}</div>`).join('') || '<div class="mute">Nessun gol e nessun cartellino.</div>'}${subs(s)}</div>
       <table class="nosort">${F[s].map(ch => ch.map(row).join('')).join('')}</table></div>`;
   const poss = Math.round((LM.M.poss || 0.5) * 100);
   const cur = LM.week === S.week && LM.season === S.season;
@@ -707,6 +707,7 @@ function lmCoachChange(LM, o) {
     const sh = LM.shB || [1, 1]; LM.M.mod[mySide] = m[0] * p[0] * r[0] * tb[0] * sh[0] * (LM.subB || 1); LM.M.mod[1 - mySide] = m[1] * p[1] * r[1] * tb[1] * sh[1];
   }
   if (o.inId != null) {
+    if (LM.subs.filter(x => x.coach).length >= rulesMaxSubs()) return;   // V.0.41.0: cambi finiti
     const t = S.coach.team, x = t.roster.find(z => String(z.id) === String(o.inId)), q = LM.T[mySide][o.out]; if (!x || !q) return;
     const cur = slotAt(q, k), outObj = t.roster.find(z => z.id === cur.id), d = ((x.ovr - (outObj ? outObj.ovr : x.ovr)) / 9) * 0.25 + 0.03;   // gambe fresche
     LM.subB = (LM.subB || 1) * Math.exp(d); LM.M.mod[mySide] *= Math.exp(d);

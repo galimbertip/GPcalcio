@@ -542,6 +542,7 @@ function coachMatch(pm) {
   if (r.gf > r.ga) ss.v++; else if (r.gf < r.ga) ss.p++; else ss.n++;
   ss.g++; ss.gf += r.gf; ss.gs += r.ga;
   S.myRes.push(rec); if (S.myRes.length > 60) S.myRes.shift();
+  if (typeof rulesUnderCheck === 'function') rulesUnderCheck(co, j, r);   // V.0.41.0
   const comp = jobComp(), base = comp.kind === 'youth' && comp.base;
   const xi = j.role === 'capo' && !base ? availableXI(false) : (base && typeof sqRosterC === 'function' ? sqRosterC(t) : t.roster).filter(x => x.inj === 0).sort((a, b) => b.ovr - a.ovr).slice(0, base ? 99 : jobFormat().n);
   xi.forEach(x => x.pres++);

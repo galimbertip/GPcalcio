@@ -698,3 +698,90 @@ function drawShow(m) {
   box.querySelector('#drClose').onclick = () => { clearTimeout(t); box.remove(); };
 }
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-draw]'); if (!b) return; const m = S.msgs.find(z => z.id === +b.dataset.draw); if (m) drawShow(m); });
+
+/* ---------- V.0.41.0: riforme dei campionati ----------
+   Le regole valgono per tutte le modalità (calciatore, allenatore, dirigente, presidente, procuratore).
+   A fine stagione (settimana END_WEEK+3) la Federazione può approvare una riforma, che entra in vigore alla settimana 1 della stagione dopo.
+   und[tier] = [moltiplicatore dell'obbligo, età limite]: 1 = come oggi, 0 = obbligo abolito */
+const RULES0 = { subs: 5, rosa: 28, und: { 3: [1, 21.5], 4: [1, 20.5], 5: [1, 20.5], 6: [1, 20.5] }, flav: [] };
+const UND_N = { 3: 1, 4: 2, 5: 2, 6: 1 };            // quanti under in campo con l'obbligo «normale»
+const UND_PTS = { 3: 7, 4: 6, 5: 4, 6: 2 };          // quanto pesa per chi sceglie la formazione
+function RULES() { if (!S.rules) S.rules = { cur: JSON.parse(JSON.stringify(RULES0)), next: null, dec: null, log: [] }; return S.rules; }
+function rule(k) { return ((S && S.rules && S.rules.cur) || RULES0)[k]; }
+function undRule(tier) { const u = rule('und') || RULES0.und; return u[tier] || null; }
+function undNeed(tier) { const u = undRule(tier); return u ? Math.round(UND_N[tier] * u[0]) : 0; }
+function rulesMaxSubs() { return rule('subs') || 5; }
+function rulesRosa() { return rule('rosa') || 28; }
+const T_NAME = { 3: 'Serie C', 4: 'Serie D', 5: 'Eccellenza', 6: 'Promozione' };
+const REFORMS = [
+  { id: 'und_c_off', w: 1, ok: c => c.und[3][0] > 0, fx: c => { c.und[3][0] = 0; }, t: 'Serie C: via l\'obbligo dei giovani', b: 'La Lega Pro abolisce l\'obbligo di schierare un under: al suo posto i premi per il minutaggio dei giovani restano facoltativi. Ai giovani servirà più merito per giocare.' },
+  { id: 'und_c_on', w: 1.2, ok: c => c.und[3][0] === 0, fx: c => { c.und[3][0] = 1; }, t: 'Serie C: torna l\'obbligo dei giovani', b: 'La Lega Pro reintroduce l\'obbligo di un under 21 in campo, con i premi per il minutaggio.' },
+  { id: 'und_d_up', w: 1, ok: c => c.und[4][0] < 1.4, fx: c => { c.und[4][0] = 1.5; }, t: 'Serie D: un under in più', b: 'Dalla prossima stagione in Serie D gli under obbligatori in campo diventano tre.' },
+  { id: 'und_d_dn', w: 1, ok: c => c.und[4][0] > 0.6, fx: c => { c.und[4][0] = 0.5; }, t: 'Serie D: un solo under obbligatorio', b: 'La LND riduce l\'obbligo in Serie D a un solo under in campo: le società chiedevano più libertà.' },
+  { id: 'und_d_std', w: 0.8, ok: c => c.und[4][0] !== 1, fx: c => { c.und[4][0] = 1; }, t: 'Serie D: si torna a due under', b: 'In Serie D gli under obbligatori tornano due.' },
+  { id: 'und_age_up', w: 0.8, ok: c => c.und[5][1] < 21.5, fx: c => { c.und[5][1] = 21.5; c.und[6][1] = 21.5; }, t: 'Eccellenza e Promozione: under fino a 21 anni', b: 'Il comitato regionale alza l\'età degli under: in Eccellenza e Promozione contano come giovani anche i ventunenni.' },
+  { id: 'und_age_dn', w: 0.8, ok: c => c.und[5][1] > 20.5, fx: c => { c.und[5][1] = 20.5; c.und[6][1] = 20.5; }, t: 'Eccellenza e Promozione: under fino a 20 anni', b: 'Gli under in Eccellenza e Promozione tornano quelli fino a 20 anni.' },
+  { id: 'subs3', w: 0.25, ok: c => c.subs === 5, fx: c => { c.subs = 3; }, t: 'L\'IFAB riporta i cambi a tre', b: 'Dopo anni di prova, l\'IFAB torna alle tre sostituzioni a partita, in tutte le categorie.' },
+  { id: 'subs5', w: 1.5, ok: c => c.subs !== 5, fx: c => { c.subs = 5; }, t: 'Tornano i cinque cambi', b: 'L\'IFAB riapre alle cinque sostituzioni a partita.' },
+  { id: 'rosa25', w: 0.7, ok: c => c.rosa > 25, fx: c => { c.rosa = 25; }, t: 'Rose a 25 giocatori', b: 'Nuovo tetto: ogni società potrà tesserare al massimo 25 giocatori in prima squadra. Mercato più stretto, più spazio ai giovani del vivaio.' },
+  { id: 'rosa30', w: 0.6, ok: c => c.rosa < 30, fx: c => { c.rosa = 30; }, t: 'Rose allargate a 30 giocatori', b: 'Le società potranno tesserare fino a 30 giocatori in prima squadra.' },
+  { id: 'rosa28', w: 0.9, ok: c => c.rosa !== 28, fx: c => { c.rosa = 28; }, t: 'Rose di nuovo a 28', b: 'Il tetto alla rosa torna a 28 giocatori.' },
+  { id: 'varC', w: 0.7, ok: c => !c.flav.includes('varC'), fx: c => { c.flav.push('varC'); }, t: 'Il VAR arriva in Serie C', b: 'Dalla prossima stagione la tecnologia VAR sarà usata anche in Serie C (a chiamata degli allenatori).' },
+  { id: 'blu', w: 0.6, ok: c => !c.flav.includes('blu'), fx: c => { c.flav.push('blu'); }, t: 'Cartellino blu nei dilettanti', b: 'Sperimentazione nei campionati dilettanti: per proteste e falli tattici il cartellino blu manda il giocatore 10 minuti fuori.' },
+  { id: 'semi', w: 0.6, ok: c => !c.flav.includes('semi'), fx: c => { c.flav.push('semi'); }, t: 'Fuorigioco semiautomatico in Serie B', b: 'Anche la Serie B adotta il fuorigioco semiautomatico.' },
+  { id: 'eff', w: 0.5, ok: c => !c.flav.includes('eff'), fx: c => { c.flav.push('eff'); }, t: 'Tempo effettivo nel campionato Primavera', b: 'Prova del tempo effettivo (due tempi da 30 minuti a cronometro fermo) nel campionato Primavera.' },
+  { id: 'cam', w: 0.5, ok: c => !c.flav.includes('cam'), fx: c => { c.flav.push('cam'); }, t: 'Arbitri con la bodycam', b: 'Gli arbitri di Serie A indosseranno una telecamera: le immagini in tv dopo le partite.' }
+];
+const FLAV_TXT = { varC: 'VAR anche in Serie C', blu: 'cartellino blu (10 minuti fuori) nei dilettanti', semi: 'fuorigioco semiautomatico in Serie B', eff: 'tempo effettivo nella Primavera', cam: 'arbitri di Serie A con la bodycam' };
+function rulesWeek() {
+  const RR = RULES();
+  if (S.week === END_WEEK + 3 && RR.dec !== S.season) {
+    RR.dec = S.season;
+    const nAll = R() < 0.4 ? (R() < 0.25 ? 2 : 1) : 0, c = JSON.parse(JSON.stringify(RR.cur)), ids = [];
+    for (let n = 0; n < nAll; n++) {
+      const pool = REFORMS.filter(f => !ids.includes(f.id) && f.ok(c) && !(RR.log.length && RR.log[RR.log.length - 1].s === S.season && RR.log[RR.log.length - 1].ids.includes(f.id)));
+      if (!pool.length) break; let tot = pool.reduce((a, f) => a + f.w, 0), x = R() * tot, f = pool[0];
+      for (const z of pool) { x -= z.w; if (x <= 0) { f = z; break; } }
+      f.fx(c); ids.push(f.id);
+    }
+    if (ids.length) {
+      RR.next = { s: S.season + 1, ids };
+      const fs = ids.map(id => REFORMS.find(f => f.id === id));
+      addMsg('Federazione', ids.length > 1 ? `Approvate ${ids.length} riforme per il ${seasonLabel(S.season + 1)}` : `Riforma approvata: ${fs[0].t}`, fs.map(f => `<b>${esc(f.t)}</b><br>${esc(f.b)}`).join('<br><br>') + `<br><br><span class="mute">Entra in vigore dalla prossima stagione (${seasonLabel(S.season + 1)}). Le regole sono in «Campionati».</span>`);
+    }
+  }
+  if (S.week === 1 && RR.next && S.season >= RR.next.s) {
+    const fs = RR.next.ids.map(id => REFORMS.find(f => f.id === id)).filter(Boolean);
+    fs.forEach(f => f.fx(RR.cur)); RR.log.push({ s: S.season, ids: RR.next.ids }); if (RR.log.length > 40) RR.log.shift(); RR.next = null;
+    if (fs.length) addMsg('Federazione', 'Da oggi in vigore: ' + fs.map(f => f.t).join(' · '), `Comincia la stagione ${seasonLabel(S.season)} con le nuove regole.<br><br>` + rulesListHTML());
+  }
+}
+function rulesListHTML() {
+  const c = (S.rules && S.rules.cur) || RULES0, li = [];
+  li.push(`Sostituzioni per partita: <b>${c.subs}</b>`);
+  li.push(`Rosa della prima squadra: al massimo <b>${c.rosa}</b> giocatori`);
+  [3, 4, 5, 6].forEach(t => { const u = c.und[t]; if (!u) return; const n = Math.round(UND_N[t] * u[0]);
+    li.push(`${T_NAME[t]}: ${n ? `<b>${n}</b> under in campo (fino a ${Math.floor(u[1])} anni)${t === 3 ? ', con premi per il minutaggio' : ''}` : 'nessun obbligo di under'}`); });
+  if (c.flav.length) li.push('Novità: ' + c.flav.map(f => FLAV_TXT[f]).filter(Boolean).join(', '));
+  return '<ul style="margin:4px 0 0 18px;padding:0">' + li.map(x => `<li>${x}</li>`).join('') + '</ul>';
+}
+function rulesCardHTML() {
+  const RR = RULES(), nx = RR.next ? RR.next.ids.map(id => REFORMS.find(f => f.id === id)).filter(Boolean) : [];
+  let mine = '';
+  if (S.mode === 'coach' && S.coach && S.coach.team && S.coach.job && S.coach.job.team === 'S') { const cl = club(S.coach.job.clubId), need = cl ? undNeed(cl.tier) : 0;
+    if (need) { const lim = undRule(cl.tier)[1], xi = typeof availableXI === 'function' ? availableXI(false) : [], n = xi.filter(x => x.eta < lim).length;
+      mine = `<p>${n >= need ? '✅' : '⚠️'} La tua formazione: <b>${n}</b> under su <b>${need}</b> richiesti${n < need ? ' — se scendi in campo così la Lega ti multa e la società non gradisce.' : '.'}</p>`; } }
+  return `<div class="card"><h3>Regole della stagione ${seasonLabel(S.season)}</h3>${rulesListHTML()}${mine}
+    ${nx.length ? `<p style="margin-top:8px"><b>Già approvato per il ${seasonLabel(RR.next.s)}:</b> ${nx.map(f => esc(f.t)).join(' · ')}</p>` : ''}
+    ${RR.log.length ? `<p class="mute" style="margin-top:8px">Riforme passate: ${RR.log.slice(-6).reverse().map(l => seasonLabel(l.s) + ' ' + l.ids.map(id => (REFORMS.find(f => f.id === id) || {}).t).filter(Boolean).join(', ')).join(' · ')}</p>` : ''}</div>`;
+}
+// allenatore: chi non schiera gli under richiesti viene multato
+function rulesUnderCheck(co, j, r) {
+  if (!j || j.role !== 'capo' || j.team !== 'S') return; const cl = club(j.clubId); if (!cl) return;
+  const need = undNeed(cl.tier); if (!need || !r || !r.lg) return;
+  const lim = undRule(cl.tier)[1], n = (typeof availableXI === 'function' ? availableXI(false) : []).filter(x => x.eta < lim).length;
+  if (n >= need) return;
+  if (co.board && co.board.conf != null) co.board.conf = Math.max(0, co.board.conf - 2);
+  co.undF = co.undF || {}; const k = S.season; co.undF[k] = (co.undF[k] || 0) + 1;
+  if (co.undF[k] === 1 || co.undF[k] === 3) addMsg('Lega — giudice sportivo', 'Regola degli under non rispettata', `Contro ${esc(S.clubs[r.opp] ? S.clubs[r.opp].name : 'l\'avversario')} in campo c'erano ${n} under invece di ${need}. Ammenda alla società${co.undF[k] >= 3 ? ' e, alla prossima, il presidente vuole parlarti' : ''}. Controlla la formazione: le regole sono in «Campionati».`);
+}

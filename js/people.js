@@ -303,6 +303,7 @@ function bondWeek() {
   const who = !S.mode || S.mode === 'player' ? 'player' : S.mode;
   if (who === 'player') bondWeekPlayer(now); else if (who === 'coach') bondWeekCoach(now); else bondWeekExec(now);
   bondConseq(now, who);
+  if (typeof rulesWeek === 'function') rulesWeek();   // V.0.41.0: riforme dei campionati
   if (typeof vitaWeek === 'function') vitaWeek();   // V.0.27.0: la vita fuori dal campo
   fwWeek();   // V.0.27.1: i saluti
   if (typeof ambWeek === 'function') ambWeek();   // V.0.28.0: la lingua all'estero (allenatore e dirigente)
