@@ -525,3 +525,68 @@ document.addEventListener('click', ev => {
 { const _mi = XVIEWS.mister; XVIEWS.mister = () => { const h = _mi(); return typeof dsOn === 'function' && dsOn() && typeof effExecHTML === 'function' ? h.replace(/<\/div>\s*$/, '') + effExecHTML(dsMine()) + '</div>' : h; }; }
 
 XVIEWS.agenzia = () => agyView(); XBIND.agenzia = () => agyBind();
+
+/* ================= V.0.43.0 — grafica fase 4: Panoramica a cruscotto, telefono (menu in basso, tabelle a schede) ================= */
+// il contesto del cruscotto: squadra, campionato, i due indicatori che contano e l'obiettivo, per ogni modalità
+function dashCtx() {
+  try {
+    if (S.mode === 'coach') { const co = S.coach, j = co.job; if (!j || !co.team) return null;
+      return { cid: j.clubId, comp: jobComp(), mood: [['Fiducia della società', co.board ? co.board.conf : null], ['Morale della squadra', co.team.morale]], obj: co.board && co.board.label }; }
+    if (S.mode === 'exec') { const e = S.exec, j = e.job; if (!j) return null;
+      const pres = j.role === 'pres', p = pres && typeof P_ === 'function' ? P_() : null;
+      return { cid: j.clubId, comp: compOfClub(j.clubId), mood: pres ? [['Umore dei tifosi', p && p.fans != null ? p.fans : null]] : [['Fiducia del presidente', e.board && e.board.exp ? e.board.conf : null], ['Rapporto con il mister', e.cl && e.cl.dsr ? e.cl.dsr.rel : null]], obj: e.board && e.board.label }; }
+    const p = S.player; if (!p || p.status === 'retired') return null;
+    const c = myClub(); if (!c) return null;
+    const comp = p.status === 'youth' && S.youth ? S.youth : compOfClub(c.id);
+    return { cid: c.id, comp, mood: [['Fiducia del mister', p.fid], ['Morale', p.morale]], obj: null };
+  } catch (e) { return null; }
+}
+function dashNext(comp, cid) {
+  if (!comp || !comp.weeks) return null;
+  const done = typeof flowCur === 'function' && flowCur() && flowCur().done;
+  for (const w of comp.weeks) { if (w < S.week || (Math.ceil(w) === S.week && done)) continue; const m = matchOfWeek(comp, cid, w); if (!m) continue; const on = club(m.opp) ? club(m.opp).name : ''; if (S.myRes.some(r => r.season === S.season && r.week === Math.ceil(w) && r.opp === on)) continue; return Object.assign({ w }, m); }   // già giocata
+  return null;
+}
+function dashHTML() {
+  const x = dashCtx(); if (!x || !x.comp) return '';
+  const c = club(x.cid), comp = x.comp, nx = dashNext(comp, x.cid);
+  let tbl = null; try { if (!comp.base && comp.rounds) { const t = sortedTable(comp), i = t.findIndex(r => r.id === x.cid); if (i >= 0) tbl = { pos: i + 1, n: t.length, pts: t[i].pt, gap: t[0].pt - t[i].pt }; } } catch (e) { }
+  const form = S.myRes.filter(r => r.gf != null && r.played !== false).slice(-5);
+  const unread = S.msgs.filter(m => !m.read), dec = S.msgs.filter(m => m.state === 'open');
+  const oc = nx ? club(nx.opp) : null, dd = nx ? weekDate(S.season, Math.ceil(nx.w)) : null;
+  if (dd) dd.setDate(dd.getDate() + (nx.w % 1 ? 2 : 6));   // la domenica, o il mercoledì del turno infrasettimanale (come nel Calendario)
+  const tile = (t, body, go) => `<div class="dtile"${go ? ` data-go="${go}"` : ''}><div class="dt-h">${t}</div>${body}</div>`;
+  return `<div class="dash">
+    ${tile(uiIcon('ball') + ' Prossima partita', nx && oc ? `<div class="dt-m">${crest(c)}<span class="mute">${nx.home ? 'in casa' : 'fuori'}</span>${crest(oc)}</div><b>${esc(oc.name)}</b><div class="mute">${esc(nx.comp)}${dd ? ' · ' + dd.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' }) : ''}</div>` : '<div class="mute">Nessuna partita in calendario.</div>', S.mode === 'player' ? 'partita' : 'cal')}
+    ${tile(uiIcon('trophy') + ' Classifica', tbl ? `<div class="dt-big">${tbl.pos}°<small>/${tbl.n}</small></div><div>${tbl.pts} punti${tbl.gap ? ` · <span class="mute">−${tbl.gap} dalla prima</span>` : ' · <span class="ok-t">in testa</span>'}</div>` : `<div class="mute">${comp.base ? 'Attività di base: niente classifica' : 'Classifica non ancora disponibile'}</div>`, 'mondo')}
+    ${tile(uiIcon('chart') + ' Forma', form.length ? `<div class="dt-form">${form.map(r => { const k = r.gf > r.ga ? 'v' : r.gf < r.ga ? 'p' : 'n'; return `<span class="fr ${k}" title="${esc(r.opp || '')} ${r.gf}-${r.ga}">${k.toUpperCase()}</span>`; }).join('')}</div><div class="mute">ultime ${form.length}</div>` : '<div class="mute">Ancora nessuna partita.</div>')}
+    ${tile(uiIcon('heart') + ' Umore', x.mood.filter(m => m[1] != null).map(([n, v]) => `<div class="dt-bar"><span>${n}</span>${uiBar(v, { full: 1 })}</div>`).join('') || '<div class="mute">—</div>')}
+    ${tile(uiIcon('mail') + ' Posta', `<div class="dt-big">${unread.length}<small> da leggere</small></div>${dec.length ? `<div class="gold">${dec.length} ${dec.length > 1 ? 'decisioni' : 'decisione'} da prendere</div>` : ''}${unread.slice(0, 2).map(m => `<div class="dt-msg">${esc(m.title)}</div>`).join('')}`, 'posta')}
+    ${x.obj ? tile(uiIcon('flag') + ' Obiettivo', `<b>${esc(x.obj)}</b>`) : ''}
+  </div>`;
+}
+{ const wrap = (o, k) => { if (!o || !o[k]) return; const f = o[k]; o[k] = function () { return dashHTML() + f.apply(this, arguments); }; };
+  wrap(VIEWS, 'home'); wrap(CVIEWS, 'home'); wrap(XVIEWS, 'home'); }
+
+// dopo ogni disegno: menu in basso per il telefono, tabelle che diventano schede
+const BNAV_KEYS = [['posta'], ['squadra', 'psquadra', 'rosa', 'agenzia', 'societa'], ['partita'], ['vita'], ['home']];
+function uiAfter() {
+  const side = document.getElementById('side'); if (!side) return;
+  let bn = document.getElementById('bnav'); if (!bn) { bn = document.createElement('nav'); bn.id = 'bnav'; document.body.appendChild(bn); }
+  const btns = [...side.querySelectorAll('button[data-v]')], keys = btns.map(b => b.dataset.v), pick = [];
+  BNAV_KEYS.forEach(l => { const k = l.find(z => keys.includes(z)); if (k && !pick.includes(k)) pick.push(k); });
+  bn.innerHTML = pick.slice(0, 4).map(k => { const b = btns.find(z => z.dataset.v === k); return `<button data-bv="${k}" class="${VIEW === k ? 'on' : ''}">${b.innerHTML}</button>`; }).join('') + `<button data-bv="__more" class="${side.classList.contains('open') ? 'on' : ''}">${uiIcon('menu')}<span>Altro</span></button>`;
+  bn.querySelectorAll('button').forEach(b => b.onclick = () => { if (b.dataset.bv === '__more') { side.classList.toggle('open'); uiAfter(); return; } side.classList.remove('open'); VIEW = b.dataset.bv; SEL = {}; render(); window.scrollTo(0, 0); });
+  side.querySelectorAll('button').forEach(b => { const f = b.onclick; b.onclick = e => { side.classList.remove('open'); if (f) f.call(b, e); }; });
+  // tabelle: sotto i 600 px quelle con molte colonne diventano schede (le classifiche e le formazioni no: lì si scorre)
+  document.querySelectorAll('#view table').forEach(t => {
+    if (t.dataset.st || t.classList.contains('nostack') || t.closest('.lm-wrap,.pgrid,.week')) return; t.dataset.st = 1;
+    const hr = t.querySelector('tr'); if (!hr) return; const hs = [...hr.children]; if (hs.length < 5 || !hs.every(h => h.tagName === 'TH')) return;
+    if (/^(#|pos\.?)$/i.test(hs[0].textContent.trim()) && hs.some(h => /^(pt|punti)$/i.test(h.textContent.trim()))) return;   // classifica
+    const lab = hs.map(h => h.textContent.trim());
+    t.querySelectorAll('tr').forEach((r, i) => { if (!i) return; const cs = [...r.children]; if (cs.length !== lab.length) { r.classList.add('st-tot'); return; } cs.forEach((td, j) => { if (!td.dataset.l && lab[j]) td.dataset.l = lab[j]; }); });   // righe con celle unite (i totali): niente etichette
+    t.classList.add('stack2');
+  });
+}
+document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (!g || !S) return; VIEW = g.dataset.go; SEL = {}; render(); window.scrollTo(0, 0); });
+{ const _r = render; render = function () { const out = _r.apply(this, arguments); try { uiAfter(); } catch (e) { console.warn(e); } return out; }; }
