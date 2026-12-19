@@ -304,6 +304,7 @@ function bondWeek() {
   if (who === 'player') bondWeekPlayer(now); else if (who === 'coach') bondWeekCoach(now); else bondWeekExec(now);
   bondConseq(now, who);
   if (typeof rulesWeek === 'function') rulesWeek();   // V.0.41.0: riforme dei campionati
+  if (typeof ivWeek === 'function') ivWeek();   // V.0.46.0: le interviste
   if (typeof vitaWeek === 'function') vitaWeek();   // V.0.27.0: la vita fuori dal campo
   fwWeek();   // V.0.27.1: i saluti
   if (typeof ambWeek === 'function') ambWeek();   // V.0.28.0: la lingua all'estero (allenatore e dirigente)
@@ -774,3 +775,104 @@ function socView() {
     <div class="card" style="grid-column:1/-1"><h3>Il feed${c ? ' · ' + esc(c.name) : ''}</h3>${feed.length ? feed.map(x => `<div style="padding:8px 0;border-bottom:1px solid var(--line)"><div style="font-size:.8rem" class="mute">${ico[x.k] || '•'} <b style="color:var(--txt)">${esc(x.a)}</b> · ${x.s === S.season && x.w === S.week ? 'questa settimana' : x.s === S.season ? (S.week - x.w) + ' sett. fa' : seasonLabel(x.s)}</div><div style="margin-top:3px">${esc(x.t)}</div><div class="mute" style="font-size:.75rem;margin-top:2px">♥ ${x.l}</div></div>`).join('') : '<p class="mute">Ancora niente: dopo la prossima partita qui trovi la società, i tifosi e il giornale.</p>'}${hideNow ? '<p class="mute" style="font-size:.8rem">I post sulla partita di questa settimana compaiono dopo averla giocata.</p>' : ''}</div></div>`;
 }
 function socBind() { document.querySelectorAll('[data-socp]').forEach(b => b.onclick = () => { toast(socPostDo(b.dataset.socp)); saveLocal(); render(); }); }
+
+/* ================= V.0.46.0 — interviste vere =================
+   Domande che nascono da quello che succede (voci di mercato, panchina, Nazionale, rinnovo, fischi, derby, obiettivi, il futuro dell'allenatore).
+   Ogni risposta ha effetti subito e alcune tornano dopo (S.ivMem). Lo storico è nella pagina Social. */
+function ivPaper() { const w = socWho(), c = typeof socClub === 'function' ? socClub() : null; const r = typeof socPress === 'function' ? socPress(c) : 'La stampa'; return c && c.tier <= 2 && R() < 0.4 ? pick(['Sky Sport', 'DAZN', 'Il Corriere dello Sport', 'La Gazzetta dello Sport', 'Tuttosport']) : r; }
+function ivLog(t, a) { (S.ivLog = S.ivLog || []).unshift({ s: S.season, w: S.week, t, a, p: S._ivP || '' }); if (S.ivLog.length > 40) S.ivLog.pop(); }
+function ivMem(k, wk, d) { (S.ivMem = S.ivMem || []).push(Object.assign({ k, at: bondNow() + wk }, d || {})); }
+function ivCur(x) { const s = SOC(); s.cur = clamp((s.cur || 55) + x, 0, 100); }
+function ivOpt(lab, fx, log) { return [lab, (c, m) => { const r = typeof fx === 'function' ? fx(c, m) : Object.assign({}, fx); ivLog((m && m.title) || 'Intervista', typeof lab === 'function' ? lab(c, m && m.data) : lab); return r; }]; }
+const IV_FROM = (c, d) => (d && d.p) || 'Ufficio stampa';
+if (typeof EVENTS !== 'undefined') EVENTS.push(
+  { k: 'iv_merc', from: IV_FROM, when: () => false, t: 'Intervista: le voci di mercato', b: (c, d) => `${d.p}: «Si parla molto di te: ${d.cl ? 'il ' + d.cl + ' ti segue da settimane' : 'diverse società ti seguono'}. Resti o vai via?»`, def: 0,
+    o: [ivOpt('«Sto bene qui, penso solo alla squadra»', (c, m) => { const sc = S.player.scouts || {}; Object.values(sc).forEach(e => e.i = Math.max(0, e.i - 10)); ivCur(4); return { fid: 2, sp: 1, _r: 'I tifosi apprezzano. Chi ti seguiva rallenta un po\'.' }; }),
+        ivOpt('«Mai dire mai: nel calcio succede di tutto»', (c, m) => { const sc = S.player.scouts || {}; Object.values(sc).forEach(e => e.i = Math.min(100, e.i + 12)); ivCur(-5); return { fid: -3, rep: 1, _r: 'Il titolo fa il giro dei siti. Il mister non ha gradito, le altre società sì.' }; }),
+        ivOpt('«Parlate con il mio procuratore»', (c, m) => { const sc = S.player.scouts || {}; Object.values(sc).forEach(e => e.i = Math.min(100, e.i + 6)); ivCur(-2); return { fid: -1, rep: 1, _r: 'Risposta da professionista navigato.' }; })] },
+  { k: 'iv_mister', from: IV_FROM, when: () => false, t: 'Intervista: poco spazio', b: (c, d) => `${d.p}: «Ultimamente giochi poco. Sei deluso dalle scelte di ${c.coach || 'mister'}?»`, def: 0,
+    o: [ivOpt('«Rispetto le scelte, lavoro per farmi trovare pronto»', { fid: 4, sp: 2, _r: 'Il mister lo legge e lo apprezza.' }),
+        ivOpt('«Credo di meritare più spazio»', () => { ivMem('ivm', 4); return { fid: -6, morale: 2, rep: 1, _r: 'Il titolo è grosso. Vedremo come la prende il mister.' }; }),
+        ivOpt('«Ne parlerò con lui, non con i giornali»', { fid: 1, _r: 'Una risposta che chiude la questione.' })] },
+  { k: 'iv_naz', from: IV_FROM, when: () => false, t: 'Intervista: la Nazionale', b: (c, d) => `${d.p}: «Stai facendo una grande stagione. Pensi alla Nazionale?»`, def: 0,
+    o: [ivOpt('«È il sogno di ogni bambino. Lavoro per meritarla»', { morale: 2, rep: 1, _r: 'Parole giuste: in federazione le hanno lette.' }),
+        ivOpt('«Penso al club, il resto verrà»', { fid: 2, _r: 'Il mister apprezza.' }),
+        ivOpt('«Il CT dovrebbe guardare chi gioca davvero»', () => { const a = S.player.azz || (S.player.azz = {}); a.pol = S.season; return { rep: 2, _r: 'I tifosi ti danno ragione. A Coverciano un po\' meno.' }; })] },
+  { k: 'iv_rinn', from: IV_FROM, when: () => false, t: 'Intervista: il contratto in scadenza', b: (c, d) => `${d.p}: «Il tuo contratto scade a giugno. Rinnovi?»`, def: 0,
+    o: [ivOpt('«Vorrei restare: qui sto bene»', () => { ivCur(5); S.player.rinnOk = S.season; return { fid: 2, _r: 'La società ne prende nota: il rinnovo si avvicina.' }; }),
+        ivOpt('«Vedremo a fine stagione»', { _r: 'Nessun titolo, nessun problema.' }),
+        ivOpt('«Ascolterò tutte le offerte»', () => { ivCur(-6); return { fid: -2, offers: 1.5, _r: 'Il telefono del procuratore comincia a squillare. In società non sorridono.' }; })] },
+  { k: 'iv_tif', from: IV_FROM, when: () => false, t: 'Intervista: i fischi', b: (c, d) => `${d.p}: «Dopo le ultime sconfitte lo stadio ha fischiato. Cosa dici ai tifosi?»`, def: 0,
+    o: [ivOpt('«Hanno ragione: dobbiamo dare di più»', () => { ivCur(5); return { sp: -1, _r: 'La curva apprezza l\'onestà. Qualche compagno meno.' }; }),
+        ivOpt('«Ora serve il loro sostegno»', () => { ivCur(1); return { sp: 1, _r: 'Un appello che divide.' }; }),
+        ivOpt('«I fischi non aiutano nessuno»', () => { ivCur(-8); return { sp: 2, morale: -1, _r: 'Il gruppo è con te. La curva molto meno: alla prossima ti aspetta.' }; })] },
+  { k: 'iv_derby', from: IV_FROM, when: () => false, t: (c, d) => 'Intervista: verso il derby con il ' + d.opp, b: (c, d) => `${d.p}: «Domenica c'è il derby con il ${d.opp}. Che partita sarà?»`, def: 0,
+    o: [ivOpt('«Una partita come le altre: tre punti in palio»', { fid: 1, _r: 'Risposta prudente.' }),
+        ivOpt('«La vinciamo noi, e la città lo sa»', (c, m) => { ivCur(6); ivMem('derby', 1, { opp: m.data.oid }); return { morale: 3, _r: 'La curva canta il tuo nome. Adesso però bisogna vincerla.' }; }),
+        ivOpt('«Massimo rispetto per loro»', { rep: 1, _r: 'Fair play.' })] },
+  { k: 'iv_obj', from: IV_FROM, when: () => false, t: 'Intervista: gli obiettivi della stagione', b: (c, d) => `${d.p}: «Comincia la stagione. ${d.att ? 'Quanti gol ti dai come obiettivo?' : 'Che obiettivo ti dai?'}»`, def: 0,
+    o: [ivOpt((c, d) => d && d.att ? `«Almeno ${d.n} gol»` : '«Giocare tutte le partite e crescere»', (c, m) => { ivMem('obj', 18, { n: m.data.n, att: m.data.att, g0: S.ss.gol, p0: S.ss.pres }); return { morale: 2, _r: 'L\'obiettivo è scritto sul giornale: a metà stagione qualcuno farà i conti.' }; }),
+        ivOpt('«L\'obiettivo è quello della squadra»', { fid: 1, sp: 1, _r: 'Il mister approva.' })] },
+  // allenatore
+  { k: 'ic_fut', from: IV_FROM, when: () => false, t: 'Intervista: il tuo futuro', b: (c, d) => `${d.p}: «Si dice che ${d.cl ? 'il ' + d.cl : 'qualche società più grande'} abbia chiesto di te. Resti?»`, def: 0,
+    o: [ivOpt('«Sono felice qui, ho un progetto da finire»', () => { const b = S.coach.board; if (b) b.conf = clamp(b.conf + 4, 0, 100); ivCur(4); return { _r: 'Il presidente ti chiama per ringraziarti.' }; }),
+        ivOpt('«Nel calcio non si sa mai»', () => { const b = S.coach.board; if (b) b.conf = clamp(b.conf - 5, 0, 100); return { _r: 'In società non hanno gradito.' }; }),
+        ivOpt('«Penso solo alla prossima partita»', { _r: 'Nessun titolo.' })] },
+  { k: 'ic_giov', from: IV_FROM, when: () => false, t: 'Intervista: i giovani', b: (c, d) => `${d.p}: «Il settore giovanile sforna talenti. Quando li vedremo in campo?»`, def: 0,
+    o: [ivOpt('«Presto: chi merita gioca, a qualsiasi età»', () => { ivMem('giov', 8, { w0: S.week }); ivCur(3); return { _r: 'Promessa fatta: i giornali la ricorderanno.' }; }),
+        ivOpt('«Devono crescere con calma»', { _r: 'Risposta prudente.' }),
+        ivOpt('«Qui si gioca per vincere, non per fare esperimenti»', () => { ivCur(-2); return { _r: 'Il responsabile del vivaio storce il naso.' }; })] },
+  { k: 'ic_merc', from: IV_FROM, when: () => false, t: 'Intervista: cosa chiedi al mercato', b: (c, d) => `${d.p}: «Il mercato è aperto. Cosa manca alla tua squadra?»`, def: 0,
+    o: [ivOpt('«Questa rosa mi piace così»', () => { S.coach.team.morale = clamp(S.coach.team.morale + 3, 0, 100); return { _r: 'I giocatori apprezzano la fiducia.' }; }),
+        ivOpt('«Serve qualcosa in più, la società lo sa»', () => { const b = S.coach.board; if (b) b.conf = clamp(b.conf - 2, 0, 100); if (typeof cmState === 'function') { const st = cmState(); if (st && st.bud != null) st.bud = Math.round(st.bud * 1.08); } return { _r: 'Il presidente non ama le richieste pubbliche, ma qualche soldo in più per il mercato salta fuori.' }; }),
+        ivOpt('«Del mercato parla il direttore sportivo»', { _r: 'Diplomatico.' })] },
+  // Deadline Day: a fine giornata
+  { k: 'dd_int', from: IV_FROM, when: () => false, t: 'Deadline Day: l\'ultima domanda', b: (c, d) => d.who === 'coach' ? `${d.p}: «Il mercato è chiuso. Hai la squadra che volevi?»` : `${d.p}: «Il mercato è chiuso${d.hot ? ' e tu sei rimasto, nonostante l\'interesse di altre squadre' : ''}. Come la vivi?»`, def: 0,
+    o: [ivOpt((c, d) => d && d.who === 'coach' ? '«Sì: siamo pronti»' : '«Felice di restare, ora testa al campo»', (c, m) => { if (m.data.who === 'coach') { const b = S.coach.board; if (b) b.conf = clamp(b.conf + 3, 0, 100); ivMem('ddok', 10); } else ivCur(3); return m.data.who === 'coach' ? { _r: 'Il presidente apprezza. Fra qualche settimana si vedrà se avevi ragione.' } : { fid: 2, _r: 'Parole giuste.' }; }),
+        ivOpt((c, d) => d && d.who === 'coach' ? '«Ci manca qualcosa, ma lavoreremo con quello che abbiamo»' : '«Ci ho pensato, non lo nego»', (c, m) => m.data.who === 'coach' ? (S.coach.team.morale = clamp(S.coach.team.morale - 1, 0, 100), { _r: 'Sincero. Qualche giocatore si è sentito in discussione.' }) : { fid: -2, rep: 1, _r: 'Onesto, ma il mister non è contento.' }),
+        ivOpt('«Nessun commento»', { _r: 'Si chiude qui.' })] }
+);
+// i ricordi delle interviste: tornano dopo qualche settimana
+function ivMemRun() {
+  const now = bondNow(), due = (S.ivMem || []).filter(x => x.at <= now); if (!due.length) return; S.ivMem = S.ivMem.filter(x => x.at > now);
+  const P = ivPaper();
+  due.forEach(x => {
+    if (x.k === 'obj' && S.player && S.mode !== 'coach' && S.mode !== 'exec') { const g = S.ss.gol - (x.g0 || 0), pr = S.ss.pres - (x.p0 || 0);
+      if (x.att) { if (g >= x.n * 0.45) { S.player.rep = clamp(S.player.rep + 2, 0, 100); ivCur(4); addMsg(P, 'Sulla strada giusta', `A inizio stagione avevi detto «almeno ${x.n} gol». A metà strada sei a ${g}: il giornale ti dà ragione.`); } else { ivCur(-4); addMsg(P, 'L\'obiettivo si allontana', `Avevi promesso almeno ${x.n} gol: per ora sono ${g}. In curva qualcuno te lo ricorda.`); } }
+      else if (pr >= 12) addMsg(P, 'Promessa mantenuta', `Avevi detto di voler giocare tutte le partite: ${pr} presenze finora. Continuità.`); }
+    if (x.k === 'ivm' && S.player) { if ((S.player.fid || 0) < 40) { S.player.fid = clamp(S.player.fid - 3, 0, 100); addMsg('Spogliatoio', 'Il mister non ha dimenticato', 'Le tue parole sui giornali non gli sono piaciute: in allenamento il clima è freddo.'); } else addMsg('Spogliatoio', 'Chiarito tutto', 'Dopo l\'intervista vi siete parlati: tutto chiarito, si guarda avanti.'); }
+    if (x.k === 'derby') { const r = (S.myRes || []).slice(-2).find(z => z.opp && club(x.opp) && z.opp === club(x.opp).name); if (r) { if (r.gf > r.ga) { ivCur(8); addMsg('Social', 'Promessa mantenuta: derby vinto', 'Avevi detto «la vinciamo noi». L\'hai vinta: in città non si parla d\'altro.'); } else { ivCur(-8); addMsg('Social', 'Le parole del derby', 'Avevi detto «la vinciamo noi». Non è andata così: i tifosi avversari te lo ricordano sui social.'); } } }
+    if (x.k === 'giov' && S.coach && S.coach.team) { const yg = S.coach.team.roster.filter(z => z.eta <= 20 && (z.pres || 0) > 0).length; const b = S.coach.board;
+      if (yg >= 2) { ivCur(4); if (b) b.conf = clamp(b.conf + 2, 0, 100); addMsg(P, 'I giovani in campo', `Avevi promesso spazio ai giovani: ${yg} ragazzi hanno già esordito. Il vivaio ringrazia.`); } else { ivCur(-3); addMsg(P, 'E i giovani?', 'Avevi promesso spazio ai ragazzi del vivaio. Finora non se n\'è visto nessuno.'); } }
+    if (x.k === 'ddok' && S.coach && S.coach.board) { const pos = typeof teamPosition === 'function' ? teamPosition() : null, exp = S.coach.board.exp; if (pos && exp) { if (pos <= exp) { S.coach.board.conf = clamp(S.coach.board.conf + 2, 0, 100); addMsg(P, 'Avevi ragione', `Avevi detto che la squadra era pronta: oggi siete ${pos}°.`); } else { S.coach.board.conf = clamp(S.coach.board.conf - 3, 0, 100); addMsg(P, 'Pronta?', `A fine mercato avevi detto che la squadra era pronta. Oggi siete ${pos}°: il presidente se lo ricorda.`); } } }
+  });
+}
+function ivSpawn(k, d) { const ev = EVENTS.find(e => e.k === k); if (!ev) return false; S._ivP = d.p; const ok = spawnEvent(ev, d); if (ok) { S.ivCd = bondNow(); (S.ivK = S.ivK || {})[k] = bondNow(); } return ok; }
+function ivWeek() {
+  ivMemRun();
+  const now = bondNow(), w = socWho(); if (S.week < 2 || S.week >= END_WEEK || (S.ivCd && now - S.ivCd < 5) || S.msgs.some(m => m.type === 'event' && m.state === 'open')) return;
+  const cdk = (k, n) => !(S.ivK && S.ivK[k] && now - S.ivK[k] < n), p = S.player, d = { p: ivPaper() }, L = [];
+  if (w === 'player') {
+    const c = myClub(); if (!c || p.status !== 'senior' || ageNow() < 16) return;
+    const ctx = typeof evCtx === 'function' ? evCtx() : {};
+    if (S.week <= 6 && cdk('iv_obj', 40)) { const att = ['A', 'C'].includes(p.ruolo); L.push(['iv_obj', { att, n: att ? Math.max(3, Math.round((p.ruolo === 'A' ? 0.45 : 0.18) * 34 * (S.ss.team ? S.ss.pres / Math.max(1, S.ss.team) : 0.8))) : 0 }]); }
+    const sc = Object.entries(p.scouts || {}).filter(([id, e]) => e.i >= 50 && S.clubs[+id]).sort((a, b) => b[1].i - a[1].i)[0];
+    if (sc && cdk('iv_merc', 12)) L.push(['iv_merc', { cl: S.clubs[+sc[0]].name }]);
+    if ((ctx.benchRun >= 2 || p.fid < 35) && cdk('iv_mister', 10)) L.push(['iv_mister', {}]);
+    if (typeof nazCatNow === 'function' && nazCatNow() === 'A' && p.rep >= 55 && cdk('iv_naz', 20)) L.push(['iv_naz', {}]);
+    if (p.contract && p.contract.years <= 1 && S.week >= 18 && cdk('iv_rinn', 26)) L.push(['iv_rinn', {}]);
+    const lr = (S.myRes || []).slice(-3); if (lr.length === 3 && lr.filter(r => r.gf < r.ga).length >= 2 && cdk('iv_tif', 8)) L.push(['iv_tif', {}]);
+    const nx = typeof dashNext === 'function' ? dashNext(compOfClub(c.id), c.id) : null, oc = nx ? S.clubs[nx.opp] : null;
+    if (oc && c.geo != null && oc.geo != null && cityDist(c, oc) * 11 <= 30 && nx.w <= S.week + 1 && cdk('iv_derby', 15)) L.push(['iv_derby', { opp: oc.name, oid: oc.id }]);
+  } else if (w === 'coach') {
+    const co = S.coach, j = co.job; if (!j || j.role !== 'capo' || j.team !== 'S') return; const c = club(j.clubId);
+    if ((S.coach.rep || 0) >= 40 && cdk('ic_fut', 20)) { const big = S.clubs.filter(z => !z.nat && z.tier < c.tier && z.tier >= c.tier - 1); L.push(['ic_fut', { cl: big.length ? pick(big).name : null }]); }
+    if (S.week >= 6 && cdk('ic_giov', 30)) L.push(['ic_giov', {}]);
+    if (typeof mkSess === 'function' && mkSess(c.tier).open && cdk('ic_merc', 20)) L.push(['ic_merc', {}]);
+  } else return;
+  if (!L.length || R() > 0.4) return;
+  const [k, x] = pick(L); ivSpawn(k, Object.assign(d, x));
+}
+// lo storico nella pagina Social
+function ivLogHTML() { const l = S.ivLog || []; if (!l.length) return ''; return `<div class="card"><h3>Le tue interviste</h3><table class="nosort">${l.slice(0, 12).map(x => `<tr><td class="mute" style="white-space:nowrap">${seasonLabel(x.s)} · sett. ${x.w}</td><td>${esc(x.p || '')}</td><td>${esc(String(x.t).replace(/^Intervista: /, ''))}</td><td><i>${esc(x.a)}</i></td></tr>`).join('')}</table></div>`; }
+{ const _sv = socView; socView = function () { return _sv.apply(this, arguments) + ivLogHTML(); }; }

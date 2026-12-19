@@ -398,6 +398,8 @@ function teamWeek() {
     if (ar === 'tec' || k === 'pos' || k === 'par') tec++;
     if (ar === 'rec') rec += k === 'pvn' ? 0.7 : 1;
     if (k === 'pre' || k === 'ami') fis += 0.4;
+    if (k === 'mnt') t.morale = clamp(t.morale + 1.2, 0, 100);   // V.0.45.1: il mental coach
+    if (k === 'lib') { t.morale = clamp(t.morale + 0.6, 0, 100); rec += 0.6; }
   }));
   const off = plan.phase === 'vacanze' || plan.phase === 'sosta', iq = typeof tIntMul === 'function' && co.job.role === 'capo' ? tIntMul(t, S.week) : 1;   // V.0.45.0: l'intensità
   fis *= iq; tat *= iq; tec *= iq;   // il carico resta quello delle sedute: la fatica in più dell'intensità è a parte

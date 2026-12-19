@@ -423,7 +423,8 @@ function resolveEvent(id, i, auto) {
   const eff = evFx(fx);
   m.state = 'done'; m.choice = idx; m.auto = !!auto;
   if (typeof memOnChoice === 'function') memOnChoice(m.ev, idx, m.data);   // V.0.26.0: alcune scelte tornano dopo
-  m.res = (auto ? 'Non hai deciso in tempo: «' + label + '». ' : '«' + label + '». ') + txt + (eff.length ? ' (' + eff.join(', ') + ')' : '');
+  const q = /^«.*»$/.test(label.trim()) ? label + ' ' : '«' + label + '». ';   // V.0.46.0: le risposte già tra virgolette non si raddoppiano
+  m.res = (auto ? 'Non hai deciso in tempo: ' + q : q) + txt + (eff.length ? ' (' + eff.join(', ') + ')' : '');
   return m.res;
 }
 function playerEvents() {

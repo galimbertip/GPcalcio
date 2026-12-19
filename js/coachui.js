@@ -228,7 +228,7 @@ CBIND.squadraOld = () => {
 CVIEWS.allenOld = () => {
   const co = S.coach, j = co.job;
   if (!j) return `<div class="card"><p class="mute">Senza squadra non c'è un programma di allenamento.</p></div>`;
-  const capo = j.role === 'capo', plan = coachWeekPlan(S.week), t = co.team, opts = Object.keys(SESS);
+  const capo = j.role === 'capo', plan = coachWeekPlan(S.week), t = co.team, opts = Object.keys(SESS).filter(k => sessOk(k, t && t.lvl));
   const md = capo ? t.plan.md : PLANS[levelOf(j.clubId, j.team)].md;
   const cells = GIORNI.map((g, i) => {
     if (capo) {
@@ -296,13 +296,14 @@ CBIND.ct = () => ctBind();
    Il focus prepara le sedute intorno alle partite: recupero il giorno dopo, rifinitura il giorno prima; si possono cambiare una per una. */
 const TFOCUS = {
   tpl: { n: 'Settimana tipo' },
-  bal: { n: 'Equilibrato', l: ['tat', 'tec', 'fis', 'pos', 'dif', 'par'] },
-  inp: { n: 'Tattico · in possesso', l: ['pos', 'sch', 'tra', 'cro', 'tec', 'par'] },
-  oop: { n: 'Tattico · non possesso', l: ['dif', 'pre', 'tat', 'tra', 'pal', 'par'] },
-  fis: { n: 'Fisico', l: ['fis', 'aer', 'ric', 'pal2', 'par', 'pvn'] },
-  tec: { n: 'Tecnico', l: ['tec', 'dri', 'tir', 'cro', 'ind', 'gio'] },
-  avv: { n: 'Preparazione della partita', l: ['vid', 'tat', 'pal', 'dif', 'sch', 'rif'] },
-  rec: { n: 'Recupero', l: ['rec', 'pis', 'pvn', 'vid', 'ind'] }
+  bal: { n: 'Equilibrato', l: ['tat', 'tec', 'fis', 'tor', 'pos', 'dif', 'tem', 'par'] },
+  inp: { n: 'Tattico · in possesso', l: ['pos', 'cst', 'sch', 'tra', 'tor', 'cro', 'tem', 'par'] },
+  oop: { n: 'Tattico · non possesso', l: ['dif', 'pre', 'tat', 'dpz', 'tra', 'pal', 'par'] },
+  fis: { n: 'Fisico', l: ['fis', 'aer', 'ric', 'pal2', 'sab', 'gps', 'coo', 'par', 'pvn'] },
+  tec: { n: 'Tecnico', l: ['tec', 'dri', 'tor', 'tir', 'pdb', 'cro', 'ind', 'gio', 'coo'] },
+  avv: { n: 'Preparazione della partita', l: ['vid', 'tat', 'pal', 'dpz', 'dif', 'sch', 'rig', 'rif'] },
+  gio: { n: 'Crescita dei giovani', l: ['tec', 'coo', 'ruo', 'tor', 'pdb', 'gio', 'ind', 'tem'] },
+  rec: { n: 'Recupero', l: ['rec', 'pis', 'cri', 'pvn', 'mnt', 'vid', 'lib'] }
 };
 const TINT = ['Molto leggera', 'Leggera', 'Normale', 'Alta', 'Molto alta'];
 function tKey(w) { return S.season * 100 + w; }
@@ -323,7 +324,7 @@ function tGen(t, w, f) {
     if (md.has(i - 1) || (i === 0 && prevSun)) { if (trainDays.includes(i) || md.has(i - 1)) d[i] = per >= 2 ? ['rec', 'pis'] : ['rec']; continue; }
     if (!trainDays.includes(i)) continue;
     if (md.has(i + 1)) { d[i] = per >= 2 ? ['rif', 'vid'] : ['rif']; continue; }
-    d[i] = []; for (let n = 0; n < per; n++) d[i].push(F.l[k++ % F.l.length]);
+    const fl = F.l.filter(x => sessOk(x, t.lvl)); if (!fl.length) continue; d[i] = []; for (let n = 0; n < per; n++) d[i].push(fl[k++ % fl.length]);
   }
   return d;
 }
@@ -332,7 +333,7 @@ function tSet(t, w, o) { t.plan.wk = t.plan.wk || {}; const k = tKey(w); if (!o)
 function tEnsure(t, w) { const o = tOv(t, w); if (o && o.d) return o; const n = { f: o ? o.f : 'man', i: o ? o.i : 3, d: JSON.parse(JSON.stringify(t.plan.d)) }; tSet(t, w, n); return n; }
 CVIEWS.allen = () => {
   const co = S.coach, j = co.job; if (!j || j.role !== 'capo' || !co.team) return CVIEWS.allenOld();
-  const t = co.team, opts = Object.keys(SESS), now = curDate();
+  const t = co.team, opts = Object.keys(SESS).filter(k => sessOk(k, t.lvl)), now = curDate();
   if (!SEL.tm) SEL.tm = [now.getFullYear(), now.getMonth()];
   const [y, mo] = SEL.tm, mesi = ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'];
   const weeks = []; for (let w = 1; w <= SEASON_WEEKS; w++) { const d = weekDate(S.season, w), e = new Date(d); e.setDate(e.getDate() + 6); if ((d.getMonth() === mo && d.getFullYear() === y) || (e.getMonth() === mo && e.getFullYear() === y && d.getMonth() !== mo)) weeks.push(w); }

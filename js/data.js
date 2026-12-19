@@ -166,7 +166,26 @@ const SESS = {
   ind: { n: 'Lavoro individuale', s: 'Individuale', w: { tec: 1, tir: 1, dri: 1 }, f: 0.7, a: 'tec' },
   ami: { n: 'Amichevole o test in famiglia', s: 'Amichevole', w: { dec: 1, tec: 1, res: 1.5 }, f: 1.5, a: 'tat' },
   pis: { n: 'Piscina e scarico', s: 'Piscina', w: {}, f: 0.1, a: 'rec' },
+  // V.0.45.1: più sedute; lv = livelli di squadra dove si possono fare (vedi PLANS)
+  tor: { n: 'Torello e rondo', s: 'Torello', w: { pas: 2, tec: 1.5, dec: 1 }, f: 0.5, a: 'tec' },
+  pdb: { n: 'Piede debole', s: 'Piede debole', w: { tec: 2, pas: 1.5 }, f: 0.4, a: 'tec' },
+  rig: { n: 'Rigori', s: 'Rigori', w: { tir: 2, det: 1 }, f: 0.2, a: 'tec' },
+  coo: { n: 'Coordinazione e motricità', s: 'Coordinazione', w: { vel: 1.5, dri: 1.5, tec: 0.5 }, f: 0.5, a: 'fis', lv: ['baby', 'base', 'youthAma', 'youthPro'] },
+  ruo: { n: 'Giochi di ruolo e posizione (formato ridotto)', s: 'Gioco di posizione', w: { pos: 2, dec: 1.5, pas: 1 }, f: 0.6, a: 'tat', lv: ['base', 'youthAma', 'youthPro'] },
+  tem: { n: 'Partita a tema (due tocchi, superiorità)', s: 'Partita a tema', w: { dec: 2, pas: 1.5, tec: 1 }, f: 1, a: 'tat' },
+  cst: { n: 'Costruzione dal basso', s: 'Costruzione', w: { pas: 2, dec: 1.5, pos: 1 }, f: 0.7, a: 'tat', nolv: ['baby'] },
+  dpz: { n: 'Difesa sui calci piazzati', s: 'Difesa piazzati', w: { pos: 1.5, mar: 1.5, for: 0.5 }, f: 0.4, a: 'tat', nolv: ['baby', 'base'] },
+  sab: { n: 'Lavoro sulla sabbia', s: 'Sabbia', w: { res: 2.5, for: 1.5 }, f: 1.4, a: 'fis', lv: ['pro', 'semi'] },
+  gps: { n: 'Test atletici e dati GPS', s: 'Test GPS', w: { res: 1, vel: 1 }, f: 0.6, a: 'fis', lv: ['pro'] },
+  cri: { n: 'Crioterapia e vasca fredda', s: 'Crioterapia', w: {}, f: 0.05, a: 'rec', lv: ['pro', 'semi'] },
+  mnt: { n: 'Mental coach di gruppo', s: 'Mental coach', w: { det: 1 }, f: 0.05, a: 'rec', lv: ['pro', 'semi', 'youthPro'] },
+  lib: { n: 'Giorno libero', s: 'Libero', w: {}, f: 0, a: 'rec' },
 };
+// V.0.45.1: le sedute che una squadra può fare (palestra e sabbia non con i bambini, crioterapia e GPS solo dove ci sono le strutture)
+const SESS_NO = { pal2: ['baby', 'base'], aer: ['baby'], ric: ['baby'], gps: [], vid: ['baby'] };
+const SESS_ONLY = { baby: ['gio', 'tec', 'tir', 'par', 'coo', 'pdb', 'rec', 'lib'],   // scuola calcio: si gioca e ci si muove
+  base: ['gio', 'tec', 'tir', 'par', 'coo', 'pdb', 'dri', 'tor', 'ruo', 'pos', 'tem', 'rig', 'por', 'ind', 'cro', 'rec', 'lib', 'ami'] };   // attività di base: tecnica e gioco
+function sessOk(k, lvl) { const x = SESS[k]; if (!x) return false; if (SESS_ONLY[lvl] && !SESS_ONLY[lvl].includes(k)) return false; if (x.lv && lvl && !x.lv.includes(lvl)) return false; if (x.nolv && lvl && x.nolv.includes(lvl)) return false; if (SESS_NO[k] && lvl && SESS_NO[k].includes(lvl)) return false; return true; }
 // area di ogni seduta (per l'effetto sulla squadra e per il menu a tendina)
 const SESS_AREA = { gio: 'tec', tec: 'tec', tir: 'tec', fis: 'fis', tat: 'tat', dif: 'tat', pos: 'tat', par: 'tat', rif: 'tat', rec: 'rec' };
 for (const k in SESS) if (SESS[k].a) SESS_AREA[k] = SESS[k].a;
@@ -234,6 +253,23 @@ const PERS = {
   yoga:     { n: 'Stretching e yoga', s: 'Stretching', a: 16, w: {}, f: 0.2, rec: 5, inj: 0.85 },
   pt:       { n: 'Personal trainer', s: 'Personal trainer', a: 18, w: { for: 2, vel: 2, res: 2, tec: 0.5 }, f: 1.2, cost: 100 },
   fisio:    { n: 'Fisioterapista privato', s: 'Fisioterapia', a: 18, w: {}, f: 0, rec: 9, inj: 0.8, cost: 70 },
+  // V.0.45.1: più scelte, secondo l'età e la categoria (cat: 'pro' solo nei professionisti, 'ama' solo tra i dilettanti e nelle giovanili)
+  coord:    { n: 'Giochi di coordinazione (scaletta, cerchi, coni)', s: 'Coordinazione', a: 5, z: 12, w: { vel: 1.5, dri: 1.5, tec: 0.5 }, f: 0.5 },
+  debole:   { n: 'Il piede debole contro il muro', s: 'Piede debole', a: 8, w: { tec: 2, pas: 1.5, tir: 0.5 }, f: 0.5 },
+  freest:   { n: 'Freestyle e palleggi acrobatici', s: 'Freestyle', a: 9, z: 26, w: { tec: 2.5, dri: 1 }, f: 0.4 },
+  calcetto: { n: 'Calcetto con gli amici', s: 'Calcetto', a: 12, w: { dec: 1.5, tec: 1, res: 1, dri: 0.5 }, f: 1, inj: 1.1 },
+  testa:    { n: 'Colpo di testa e terzo tempo', s: 'Colpo di testa', a: 12, w: { tir: 1, for: 1, pos: 1 }, f: 0.7 },
+  punizioni:{ n: 'Punizioni e rigori dopo l\'allenamento', s: 'Punizioni', a: 12, w: { tir: 3, tec: 1, det: 0.5 }, f: 0.4 },
+  boxe:     { n: 'Boxe o arti marziali', s: 'Boxe', a: 14, w: { for: 1.5, vel: 1, res: 1, det: 1 }, f: 1.1, inj: 1.05 },
+  sabbia:   { n: 'Corsa sulla sabbia', s: 'Sabbia', a: 15, w: { res: 2.5, for: 1.5 }, f: 1.3, inj: 1.1 },
+  gkpriv:   { n: 'Preparatore dei portieri privato', s: 'Prep. portieri', a: 14, gk: true, w: { rif: 3, pre: 3, pos: 1 }, f: 0.8, cost: 50 },
+  mental:   { n: 'Mental coach', s: 'Mental coach', a: 16, w: { det: 2.5, dec: 1 }, f: 0, rec: 2, cost: 80 },
+  nutri:    { n: 'Visita dal nutrizionista', s: 'Nutrizionista', a: 16, w: { res: 0.5 }, f: 0, rec: 4, inj: 0.92, cost: 60 },
+  pilates:  { n: 'Pilates e core', s: 'Pilates', a: 17, w: { for: 0.5 }, f: 0.3, rec: 4, inj: 0.85 },
+  lavdopo:  { n: 'Corsetta dopo il lavoro', s: 'Corsetta', a: 18, cat: 'ama', w: { res: 2 }, f: 0.8 },
+  crio:     { n: 'Crioterapia e vasca fredda al centro sportivo', s: 'Crioterapia', a: 18, cat: 'pro', w: {}, f: 0, rec: 8, inj: 0.85 },
+  gps:      { n: 'Lavoro sui dati GPS con il match analyst', s: 'Dati GPS', a: 17, cat: 'pro', w: { res: 1, vel: 1, dec: 1 }, f: 0.3 },
+  extrafis: { n: 'Seduta extra con il preparatore atletico del club', s: 'Extra preparatore', a: 16, cat: 'pro', w: { vel: 2, res: 2, for: 1.5 }, f: 1.1 },
 };
 const PERS_GROUPS = [['Tecnica', ['tec', 'pas', 'dri']], ['Tiro', ['tir']], ['Difesa', ['mar', 'con']], ['Mentale', ['pos', 'dec', 'det']], ['Fisico', ['vel', 'res', 'for']], ['Portiere', ['rif', 'pre']]];
 const EXTRA_TO_PERS = { tec: 'muro', tir: 'tiri', fis: 'corsa', men: 'video', gk: 'parate' };

@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.45.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.46.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -431,6 +431,7 @@ function persAvailable(k) {
   const x = PERS[k], age = ageNow(), p = S.player;
   if (!x || age < x.a || (x.z && age > x.z)) return false;
   if (x.gk && p.ruolo !== 'P') return false;
+  if (x.cat) { const c = myClub(), pro = p.status === 'senior' && c && (c.tier <= 3 || (c.nat && c.tier <= 2)); if (x.cat === 'pro' ? !pro : pro) return false; }   // V.0.45.1: le strutture dei professionisti, la vita dei dilettanti
   return true;
 }
 function persList() { return Object.keys(PERS).filter(persAvailable); }

@@ -178,5 +178,36 @@ function ddWeek() {
   if (w === 'coach') L.push('Il DS ti tiene aggiornato ogni ora: chi arriva e chi parte si decide entro mezzanotte.');
   const tr = (typeof DB !== 'undefined' && DB && DB.tr || []).filter(r => S.season * 60 + r[1] >= S.season * 60 + S.week - 3 && r[9] > 0 && S.clubs[r[7]] && !S.clubs[r[7]].nat).sort((a, b) => b[9] - a[9]).slice(0, 5);
   if (tr.length) L.push('I colpi degli ultimi giorni:\n' + tr.map(r => `${r[3]}: ${S.clubs[r[6]] ? S.clubs[r[6]].name : 'svincolato'} → ${S.clubs[r[7]].name} (${eur(r[9])})`).join('\n'));
-  addMsg('Calciomercato', `Deadline Day: chiude la ${s.open.n.toLowerCase()}`, L.join('\n\n') || 'Ultimo giorno di mercato.');
+  // V.0.46.0: la diretta del Deadline Day, ora per ora, e l'ultima domanda dei giornalisti
+  const all = (typeof DB !== 'undefined' && DB && DB.tr || []).filter(r => S.season * 60 + r[1] >= S.season * 60 + S.week - 3 && S.clubs[r[7]] && !S.clubs[r[7]].nat && (r[6] === id || r[7] === id || S.clubs[r[7]].tier <= Math.max(2, c.tier + 1))).sort((a, b) => ((b[6] === id || b[7] === id) - (a[6] === id || a[7] === id)) || b[9] - a[9]).slice(0, 10);
+  const T = [], hh = n => `${String(n).padStart(2, '0')}:${pick(['00', '10', '20', '30', '40', '50'])}`, cl = x => S.clubs[x] ? S.clubs[x].name : 'svincolato';
+  const pro = c.tier <= 2, close = pro ? 20 : 23, src = pick(['il Mercatologo', 'Radio Mercato', 'Calciomercato Live', 'il nostro inviato']);
+  T.push([hh(9), `Si apre l'ultima giornata di mercato${pro ? ': l\'hotel di Milano è pieno di procuratori e direttori sportivi' : ''}. Si chiude alle ${close}:00.`, 0]);
+  all.forEach((r, i) => { const h = 10 + Math.floor(i * (close - 11) / Math.max(1, all.length)), mine = r[6] === id || r[7] === id;
+    if (r[9] > 0 && i % 2 === 0) T.push([hh(h), `Secondo ${src}: trattativa avanzata tra ${r[3]} e ${cl(r[7])}.`, mine]);
+    T.push([hh(Math.min(close - 1, h + 1)), `UFFICIALE: ${r[3]} firma per ${cl(r[7])}${r[6] != null && S.clubs[r[6]] ? ' (arriva da: ' + cl(r[6]) + ')' : ' (era svincolato)'}${r[9] > 0 ? ', ' + eur(r[9]) : ''}.`, mine]); });
+  if (typeof DB !== 'undefined' && DB && R() < 0.8) { const big = S.clubs.filter(z => !z.nat && z.tier <= Math.max(2, c.tier)), a1 = pick(big), a2 = pick(big), pl = a1 && rosterOf(a1.id).filter(x => x.cl === a1.id)[0];
+    if (pl && a2 && a1 !== a2) T.push([hh(close - 2), `Salta all'ultimo il passaggio di ${pl.nome} ${pl.cognome}: ${a1.name} → ${a2.name}, ${pick(['visite mediche non superate', 'manca l\'accordo sulle commissioni', 'il presidente ha cambiato idea', 'i documenti sono arrivati fuori tempo massimo'])}.`, a1.id === id || a2.id === id]); }
+  if (w === 'player' && S.player.status === 'senior') { const a = typeof agentOf === 'function' && agentOf(), hot = Object.values(S.player.scouts || {}).some(e => e.i >= 50);
+    T.push([hh(15), a ? `${a.n} ti chiama: «${hot ? 'Ci sono movimenti, tieni il telefono acceso.' : 'Tutto tranquillo: si resta.'}»` : `Tra i compagni girano voci${hot ? ' su di te' : ''}.`, 1]);
+    if (S.msgs.some(m => (m.type === 'offer' || m.type === 'joboffer') && m.state === 'open')) T.push([hh(close - 3), 'C\'è un\'offerta per te in Posta: hai tempo fino alla chiusura.', 1]); }
+  if (w === 'coach') T.push([hh(12), 'Il DS ti chiama: «Mister, se c\'è qualcosa da fare lo facciamo adesso.»', 1]);
+  T.sort((x, y) => x[0].localeCompare(y[0]));
+  { const paid = all.filter(r => r[9] > 0), tot = paid.reduce((x, r) => x + r[9], 0); T.push([`${close}:00`, `Il mercato è chiuso. ${all.length ? all.length + (all.length > 1 ? ' operazioni' : ' operazione') + ' negli ultimi giorni' + (tot ? ', ' + eur(tot) + ' di cartellini' : '') : 'Giornata tranquilla'}.`, 0]); }
+  const m = addMsg('Calciomercato', `Deadline Day: chiude la ${s.open.n.toLowerCase()}`, (L.join('\n\n') || 'Ultimo giorno di mercato.') + '\n\nSegui la diretta, ora per ora.', { type: 'dd' });
+  if (m) m.ddl = T.slice(0, 18);
+  if ((w === 'player' && S.player.status === 'senior' && ageNow() >= 16) || (w === 'coach' && S.coach.job && S.coach.job.role === 'capo' && S.coach.job.team === 'S'))
+    if (typeof ivSpawn === 'function' && !S.msgs.some(z => z.type === 'event' && z.state === 'open')) ivSpawn('dd_int', { p: typeof ivPaper === 'function' ? ivPaper() : 'La stampa', who: w, hot: w === 'player' && Object.values(S.player.scouts || {}).some(e => e.i >= 50) });
 }
+function ddShow(m) {
+  const it = m.ddl || [], box = document.createElement('div'); box.className = 'modal';
+  box.innerHTML = `<div class="card" style="max-width:640px"><h3>⏱️ ${esc(m.title)}</h3><div id="ddOut" style="max-height:60vh;overflow:auto"></div><div class="row" style="gap:8px;margin-top:10px"><button id="ddSkip">Salta</button><button id="ddClose" class="pri">Chiudi</button></div></div>`;
+  document.body.appendChild(box);
+  const out = box.querySelector('#ddOut'); let i = 0, t = null, fast = false;
+  const step = () => { if (i >= it.length) return; const x = it[i++], d = document.createElement('div'); d.className = 'dd-row' + (x[2] ? ' me' : '') + (/^UFFICIALE/.test(x[1]) ? ' off' : '');
+    d.innerHTML = `<b>${esc(x[0])}</b><span>${esc(x[1])}</span>`; out.appendChild(d); out.scrollTop = out.scrollHeight; t = setTimeout(step, fast ? 50 : 1100); };
+  t = setTimeout(step, 400);
+  box.querySelector('#ddSkip').onclick = () => { fast = true; clearTimeout(t); step(); };
+  box.querySelector('#ddClose').onclick = () => { clearTimeout(t); box.remove(); };
+}
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-dd]'); if (!b) return; const m = S.msgs.find(z => z.id === +b.dataset.dd); if (m) ddShow(m); });
