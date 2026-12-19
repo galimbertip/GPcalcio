@@ -591,3 +591,6 @@ function uiAfter() {
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (!g || !S) return; VIEW = g.dataset.go; SEL = {}; render(); window.scrollTo(0, 0); });
 { const _r = render; render = function () { const out = _r.apply(this, arguments); try { uiAfter(); } catch (e) { console.warn(e); } return out; }; }
 
+
+/* V.0.54.0 — l'agenda della settimana nella Panoramica (agendaHTML in pres.js) */
+{ const _dh = dashHTML; dashHTML = function () { let h = _dh.apply(this, arguments); try { const a = agendaHTML(); if (!a) return h; if (!h) return `<div class="dash">${a}</div>`; const k = h.lastIndexOf('</div>'); return h.slice(0, k) + a + h.slice(k); } catch (e) { return h; } }; }

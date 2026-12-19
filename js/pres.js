@@ -640,3 +640,94 @@ if (typeof document !== 'undefined' && document.addEventListener) {
   document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-tl]'); if (!t) return; tlSet(t.dataset.tl); toast('Tempo libero: ' + TL[t.dataset.tl].n.toLowerCase()); saveLocal(); render(); });
   document.addEventListener('change', e => { if (e.target && e.target.id === 'tlHob') { TLS().h = e.target.value; saveLocal(); } });
 }
+
+/* ================= V.0.54.0 — L'agenda della settimana, la casa, le attività in città ================= */
+// ---------- l'agenda: tutto quello che succede questa settimana, campo e fuori ----------
+function agendaItems() {
+  const L = [], v = V(), w = socWho(), now = bondNow(), add = (d, ico, t, go) => L.push([d, ico, t, go]);
+  try { const x = typeof dashCtx === 'function' ? dashCtx() : null; if (x && x.comp) { const nx = dashNext(x.comp, x.cid); if (nx && Math.ceil(nx.w) <= S.week + 1) { const oc = club(nx.opp); add(nx.w % 1 ? 'Mercoledì' : 'Domenica', 'ball', `${nx.home ? 'In casa' : 'In trasferta'} con ${oc ? oc.name : '?'}${nx.comp ? ' (' + nx.comp + ')' : ''}`, 'partita'); } } } catch (e) { }
+  if (w === 'player' && S.player.status === 'senior') add('Lun–Ven', 'run', 'Allenamenti' + (S.player.cond < 70 ? ' · sei stanco: dosa le forze' : ''), 'allen');
+  if (w === 'coach' && S.coach.job) add('Lun–Sab', 'run', 'Allenamenti della squadra', 'allen');
+  const bd = (b, who) => { if (b == null) return; const k = (now - Math.round(b)) % 52; if (k === 0) add('Questa settimana', 'cake', `Compleanno: ${who}`, 'vita'); };
+  v.figli.forEach(f => bd(f.b, `${f.n}, ${vitaAge(f.b) + (((now - Math.round(f.b)) % 52) === 0 ? 0 : 0)} anni`));
+  if (v.partner && v.partner.b != null) bd(v.partner.b, v.partner.n);
+  ((v.fam && v.fam.gen) || []).forEach(g => bd(g.nato, g.r));
+  const T = S.tl; if (T && T.k) add('Tempo libero', 'heart', TL[T.k].n + (T.k === 'hobby' && T.h ? ': ' + T.h : ''), 'vita');
+  if (S.sch && S.sch.st === 'open' && S.sch.w === S.week + 1) add('Entro sabato', 'ticket', 'La schedina della prossima giornata', 'vita');
+  if (S.sch && S.sch.st === 'played') add('Domenica', 'ticket', 'Si aspettano i risultati della schedina', 'vita');
+  const I = S.inv; if (I) { if (I.casa && I.casa.mut) add('Fine mese', 'home', `Rata del mutuo: ${eur(Math.round(I.casa.mut.rata * 4.33))} al mese`, 'vita'); I.att.forEach(a => add('Domenica', 'shop', `${a.n}: ${a.last >= 0 ? 'incasso' : 'perdita'} della settimana scorsa ${eur(Math.round(a.last || 0))}`, 'vita')); }
+  const dec = S.msgs.filter(m => m.state === 'open').length; if (dec) add('Da fare', 'mail', `${dec} ${dec > 1 ? 'decisioni' : 'decisione'} in Posta`, 'posta');
+  return L;
+}
+function agendaHTML() {
+  const L = agendaItems(); if (!L.length) return '';
+  const ic = { ball: '⚽', run: '🏃', cake: '🎂', heart: '⏳', ticket: '🎫', home: '🏠', shop: '🏪', mail: '✉️' };
+  return `<div class="dtile ag-t" style="grid-column:1/-1"><div class="dt-h">${typeof uiIcon === 'function' ? uiIcon('calendar') : ''} La tua settimana</div>${L.map(([d, i, t, go]) => `<div class="ag-r"${go ? ` data-go="${go}"` : ''}><span class="ag-d">${esc(d)}</span><span>${ic[i] || '•'} ${esc(t)}</span></div>`).join('')}</div>`;
+}
+
+// ---------- la casa e le attività ----------
+const INV_CITY = { Milano: 2.4, Roma: 2, Firenze: 1.8, Venezia: 1.9, Bologna: 1.6, Torino: 1.4, Napoli: 1.3, Genova: 1.2, Como: 1.5, Bergamo: 1.3, Monza: 1.4, Verona: 1.3, Londra: 3.5, Parigi: 3, Madrid: 2, Barcellona: 2.1, Monaco: 2.4, Amsterdam: 2.5 };
+const INV_ATT = {
+  bar: { n: 'Un bar', cap: 80000, mu: 0.06, sd: 0.25 }, rist: { n: 'Un ristorante', cap: 220000, mu: 0.08, sd: 0.3 }, neg: { n: 'Un negozio di articoli sportivi', cap: 120000, mu: 0.05, sd: 0.2 },
+  scuola: { n: 'Una scuola calcio con il tuo nome', cap: 60000, mu: 0.03, sd: 0.12 }, palestra: { n: 'Una palestra', cap: 160000, mu: 0.07, sd: 0.22 }, bnb: { n: 'Un bed and breakfast', cap: 180000, mu: 0.06, sd: 0.15 },
+  appart: { n: 'Un appartamento da affittare', cap: 200000, mu: 0.04, sd: 0.05 }
+};
+function INV() { return S.inv || (S.inv = { casa: null, att: [], log: [] }); }
+function invCity() { const v = V(); return (v.home && v.home.city) || S.player.citta || 'Milano'; }
+function invHousePrice(city) { return Math.round((210000 * (INV_CITY[city] || 1)) / 5000) * 5000; }
+function invLog(t) { const I = INV(); I.log.unshift({ s: S.season, w: S.week, t }); if (I.log.length > 16) I.log.pop(); }
+function invBuyHouse(mode) {
+  const I = INV(), p = S.player, city = invCity(), val = invHousePrice(city); if (ageNow() < 18) return 'Sei ancora minorenne';
+  if (I.casa && I.casa.city === city) return 'La casa qui ce l\'hai già';
+  if (mode === 'cash') { if (p.money < val) return 'Non hai abbastanza soldi'; p.money -= val; I.casa = { city, val, at: bondNow() }; }
+  else { const ant = Math.round(val * 0.2); if (p.money < ant) return `Per il mutuo serve un anticipo di ${eur(ant)}`; p.money -= ant; const res = val - ant; I.casa = { city, val, at: bondNow(), mut: { res, rata: Math.round(res * 0.0012), miss: 0 } }; }
+  V().ser = clamp(V().ser + 6, 0, 100); invLog(`Comprata casa a ${city} (${eur(val)}${mode === 'cash' ? '' : ', con il mutuo'}).`);
+  return `Casa tua, a ${city}${mode === 'cash' ? '' : ': mutuo di ' + eur(I.casa.mut.res) + ', rata ' + eur(Math.round(I.casa.mut.rata * 4.33)) + ' al mese'}.`;
+}
+function invSellHouse() { const I = INV(), c = I.casa; if (!c) return ''; const net = Math.round(c.val - (c.mut ? c.mut.res : 0)); S.player.money += net; I.casa = null; invLog(`Venduta la casa a ${c.city}: ${eur(net)} netti.`); return `Venduta: ti restano ${eur(net)}.`; }
+function invOpen(k) {
+  const A = INV_ATT[k], I = INV(), p = S.player; if (!A) return ''; if (ageNow() < 18) return 'Sei ancora minorenne'; if (I.att.length >= 4) return 'Hai già quattro attività: basta così';
+  if (p.money < A.cap) return `Serve un capitale di ${eur(A.cap)}`; p.money -= A.cap;
+  const city = invCity(); I.att.push({ k, n: A.n.replace(/^Un[ao]? |^Una /, '') + ' a ' + city, city, cap: A.cap, val: A.cap, tr: A.mu + (R() - 0.5) * 0.06, at: bondNow(), last: 0, tot: 0 });
+  invLog(`Aperto: ${A.n.toLowerCase()} a ${city} (${eur(A.cap)}).`); if (k === 'scuola') { if (socWho() === 'player') S.player.rep = clamp(S.player.rep + 2, 0, 100); }
+  return `${A.n} a ${city}: si parte!`;
+}
+function invSell(i) { const I = INV(), a = I.att[i]; if (!a) return ''; const g = Math.round(a.val * (0.85 + R() * 0.2)); S.player.money += g; I.att.splice(i, 1); invLog(`Venduto ${a.n}: ${eur(g)} (avevi investito ${eur(a.cap)}).`); return `Venduto per ${eur(g)}.`; }
+function invWeek() {
+  const I = S.inv; if (!I) return; const p = S.player, f = typeof tlFame === 'function' ? tlFame() : 30;
+  if (I.casa) { const c = I.casa; c.val = Math.round(c.val * (1 + (0.02 + (R() - 0.5) * 0.02) / 52)); V().ser = clamp(V().ser + 0.15, 0, 100);
+    if (c.mut) { if (p.money >= c.mut.rata) { p.money -= c.mut.rata; c.mut.res = Math.max(0, c.mut.res - c.mut.rata * 0.7); c.mut.miss = 0; if (c.mut.res <= 0) { c.mut = null; addMsg('Banca', 'Mutuo estinto', `L'ultima rata: la casa a ${c.city} è tutta tua.`); invLog('Mutuo estinto.'); } }
+      else { c.mut.miss++; V().ser = clamp(V().ser - 3, 0, 100); if (c.mut.miss === 1) addMsg('Banca', 'Rata non pagata', 'Non c\'erano soldi sul conto per la rata del mutuo. Rimedia presto.'); if (c.mut.miss >= 8) { const r = invSellHouse(); addMsg('Banca', 'La casa va all\'asta', 'Troppe rate non pagate: la banca vende la casa. ' + r); } } }
+    if (c.aff) p.money += c.val * 0.04 / 52;
+    if (!c.aff && V().home && V().home.city !== c.city && !c.ask) { c.ask = 1; const ev = EVENTS.find(e => e.k === 'inv_casa'); if (ev && !vitaOpen()) spawnEvent(ev, { city: c.city }); } }
+  I.att.forEach((a, i) => { const A = INV_ATT[a.k]; let r = a.tr + (R() - 0.5) * A.sd + (a.k !== 'appart' ? f / 2500 : 0); if (a.k === 'scuola' && f > 50) r += 0.02;
+    const g = Math.round(a.cap * r / 52); a.last = g; a.tot += g; p.money += g; a.val = Math.max(a.cap * 0.2, Math.round(a.val * (1 + (r - 0.04) / 52))); a.tr = clamp(a.tr + (R() - 0.5) * 0.01, -0.12, 0.2); });
+  if (I.att.length && !vitaOpen() && R() < 0.035) { const i = rint(0, I.att.length - 1), k = pick(['inv_guai', 'inv_offerta', 'inv_socio']), ev = EVENTS.find(e => e.k === k); if (ev) spawnEvent(ev, { i, n: I.att[i].n, val: I.att[i].val, cap: I.att[i].cap }); }
+}
+if (typeof EVENTS !== 'undefined') EVENTS.push(
+  { k: 'inv_casa', from: 'Agenzia immobiliare', when: () => false, t: (c, d) => 'La casa a ' + d.city, def: 1, b: (c, d) => `Non vivi più a ${d.city}, ma la casa è ancora lì. Venderla o affittarla?`,
+    o: [['La vendo', () => ({ _r: invSellHouse() })], ['La affitto', () => { INV().casa.aff = 1; invLog('Casa affittata.'); return { _r: 'Un affitto ogni mese: il mutuo si paga da solo, o quasi.' }; }], ['La tengo vuota: ci torneremo', () => ({ _r: 'Le radici restano lì.' })]] },
+  { k: 'inv_guai', from: 'Il tuo socio', when: () => false, t: (c, d) => 'Guai: ' + d.n, def: 0, b: (c, d) => { d.cost = Math.round(d.cap * (0.05 + R() * 0.1)); return `${pick(['Si è rotto l\'impianto di condizionamento', 'Un controllo sanitario chiede lavori urgenti', 'Un dipendente si licenzia nel periodo migliore', 'Una tubatura ha allagato il magazzino'])}. Servono ${eur(d.cost)}.`; },
+    o: [['Pago e si sistema', (c, m) => { S.player.money -= m.data.cost; invLog(`${m.data.n}: spese impreviste ${eur(m.data.cost)}.`); return { _r: 'Sistemato. Si riparte.' }; }], ['Tiriamo avanti così', (c, m) => { const a = INV().att[m.data.i]; if (a) a.tr -= 0.05; return { _r: 'Si risparmia oggi, si paga domani: gli incassi caleranno.' }; }]] },
+  { k: 'inv_offerta', from: 'Un imprenditore', when: () => false, t: (c, d) => 'Vogliono comprare: ' + d.n, def: 1, b: (c, d) => { d.off = Math.round(d.val * (1.15 + R() * 0.4)); return `Un imprenditore della zona offre ${eur(d.off)} per ${d.n} (ci avevi messo ${eur(d.cap)}).`; },
+    o: [['Accetto', (c, m) => { const I = INV(), i = I.att.findIndex(a => a.n === m.data.n); if (i >= 0) { I.att.splice(i, 1); S.player.money += m.data.off; invLog(`Venduto ${m.data.n}: ${eur(m.data.off)}.`); } return { _r: 'Stretta di mano, firma dal notaio. Un buon affare.' }; }], ['Non è in vendita', () => ({ _r: 'Ci credi ancora.' })]] },
+  { k: 'inv_socio', from: 'Il tuo socio', when: () => false, t: (c, d) => 'Allargarsi? ' + d.n, def: 1, b: (c, d) => { d.add = Math.round(d.cap * 0.5); return `Il socio vuole allargarsi (un locale accanto, più personale): servono ${eur(d.add)}. Può andare molto bene. O no.`; },
+    o: [['Ci sto', (c, m) => { const a = INV().att.find(z => z.n === m.data.n); if (!a) return { _r: '' }; if (S.player.money < m.data.add) return { _r: 'Non hai i soldi: niente da fare.' }; S.player.money -= m.data.add; a.cap += m.data.add; a.val += m.data.add; a.tr += (R() < 0.6 ? 0.04 : -0.04); invLog(`${a.n}: investiti altri ${eur(m.data.add)}.`); return { _r: 'Si allarga. Vedremo.' }; }], ['Restiamo come siamo', () => ({ _r: 'Meglio piccoli e sani.' })]] }
+);
+{ const _vw4 = vitaWeek; vitaWeek = function () { const r = _vw4.apply(this, arguments); try { invWeek(); } catch (e) { } return r; }; }
+function invHTML() {
+  if (ageNow() < 18) return ''; const I = INV(), city = invCity(), pr = invHousePrice(city), m = S.player.money;
+  const casa = I.casa ? `<p style="margin:4px 0">🏠 Casa tua a <b>${esc(I.casa.city)}</b>, vale ${eur(I.casa.val)}${I.casa.mut ? ` · mutuo da pagare ${eur(Math.round(I.casa.mut.res))}, rata ${eur(Math.round(I.casa.mut.rata * 4.33))} al mese` : ''}${I.casa.aff ? ' · affittata' : ''}. <button data-inv="sellhouse">Vendi</button></p>`
+    : `<p style="margin:4px 0">Vivi in affitto a ${esc(city)}. Una casa qui costa circa <b>${eur(pr)}</b>. <button data-inv="buy:cash">Compra in contanti</button> <button data-inv="buy:mut">Con il mutuo (anticipo ${eur(Math.round(pr * 0.2))})</button></p>`;
+  const att = I.att.map((a, i) => `<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--line);font-size:.88rem"><span>🏪 <b>${esc(a.n)}</b> <span class="mute">· vale ${eur(a.val)} · ultima settimana <span class="${a.last >= 0 ? 'ok-t' : 'bad-t'}">${a.last >= 0 ? '+' : ''}${eur(a.last)}</span> · in tutto ${a.tot >= 0 ? '+' : ''}${eur(Math.round(a.tot))}</span></span><button data-inv="sell:${i}">Vendi</button></div>`).join('');
+  const nuove = Object.entries(INV_ATT).filter(([k]) => !I.att.some(a => a.k === k && a.city === city)).map(([k, A]) => `<option value="${k}">${esc(A.n)} — ${eur(A.cap)}</option>`).join('');
+  return `<div class="card"><h3>🏦 Casa e investimenti</h3><p class="mute" style="font-size:.84rem;margin-top:0">Sul conto: ${eur(Math.round(m))}. La carriera finisce, i soldi devono durare.</p>${casa}${att}
+    ${I.att.length < 4 ? `<div style="margin-top:8px;font-size:.88rem">Apri un'attività a ${esc(city)}: <select id="invK" style="width:auto">${nuove}</select> <button data-inv="open">Apri</button></div>` : ''}
+    ${I.log.length ? `<div class="mute" style="font-size:.8rem;margin-top:8px">${I.log.slice(0, 4).map(x => seasonLabel(x.s) + ': ' + esc(x.t)).join('<br>')}</div>` : ''}</div>`;
+}
+{ const _vp5 = vitaPage; vitaPage = function () { let h = _vp5.apply(this, arguments); try { h += invHTML(); } catch (e) { } return h; }; }
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('[data-inv]'); if (!t) return; const [a, b] = t.dataset.inv.split(':'); let r = '';
+  if (a === 'buy') r = invBuyHouse(b); else if (a === 'sellhouse') r = invSellHouse(); else if (a === 'sell') r = invSell(+b); else if (a === 'open') { const s = document.getElementById('invK'); if (s) r = invOpen(s.value); }
+  if (r) toast(r); saveLocal(); render();
+});
