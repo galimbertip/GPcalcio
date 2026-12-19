@@ -478,3 +478,77 @@ function creaExtra(cfg) { try { const p = S.player; if (!p || !cfg) return;
   newCoachGame = function (cfg) { const r = b.apply(this, arguments); creaExtra(cfg); return r; };
   newExecGame = function (cfg) { const r = c.apply(this, arguments); creaExtra(cfg); return r; };
   newPresGame = function (cfg) { const r = d.apply(this, arguments); creaExtra(cfg); return r; }; }
+
+/* ================= V.0.51.0 — dallo studio di PC Calcio e Scudetto =================
+   1) La schedina (Totocalcio, dal Proquinielas di PC Calcio): ogni settimana 14 partite di Serie A e B, 1-X-2, doppie e triple;
+      il 14 paga il montepremi, il 13 e il 12 qualcosa. In tutte le modalità.
+   2) Il volto del gioco (da Michael Robinson): l'opinionista di una testata che ti segue firma il pronostico d'inizio stagione
+      del tuo campionato e, a fine stagione, il bilancio con il voto. */
+const SCH_COL = 1;
+function schComps() { return S.comps.filter(c => !c.nat && c.kind === 'senior' && c.tier <= 1).sort((a, b) => a.tier - b.tier); }
+function schOdds(comp, h, a) { const d = (teamStr(comp, h) + 2.5 - teamStr(comp, a)) / 9, p1 = clamp(0.42 + d * 0.32, 0.12, 0.8), p2 = clamp(0.3 - d * 0.3, 0.07, 0.7), px = Math.max(0.12, 1 - p1 - p2); const t = p1 + px + p2; return [p1 / t, px / t, p2 / t]; }
+function schNew() {
+  const W = S.week + 1, rows = [];
+  for (const c of schComps()) { const r = c.weeks.indexOf(W); if (r < 0) continue; for (const [h, a] of c.rounds[r]) { if (rows.length >= 14) break; rows.push([c.id, h, a]); } }
+  if (rows.length < 14) return null;
+  return { s: S.season, w: W, rows, pick: rows.map(() => ''), st: 'open', cost: 0 };
+}
+function schCols(sc) { return sc.pick.reduce((a, p) => a * Math.max(1, p.length), 1); }
+function schWeek() {
+  const sc = S.sch;
+  if (sc && sc.st === 'played') {   // i risultati
+    const res = sc.rows.map(([cid, h, a]) => { const c = compById(cid); const r = c && c.last && c.last.w === sc.w ? c.last.res.find(z => z[0] === h && z[1] === a) : null; return r && r[2] != null ? (r[2] > r[3] ? '1' : r[2] < r[3] ? '2' : 'X') : null; });
+    if (res.every(x => x != null) || S.week > sc.w + 1) {
+      const ok = res.map((r, i) => r != null && sc.pick[i].includes(r)), n = ok.filter(Boolean).length, sorpr = res.filter((r, i) => { const [cid, h, a] = sc.rows[i], c = compById(cid), o = c ? schOdds(c, h, a) : [0.4, 0.3, 0.3]; return r && o[{ 1: 0, X: 1, 2: 2 }[r]] < 0.25; }).length;
+      let win = 0; if (n === 14) win = Math.round(rint(250, 900) * 1000 * (1 + sorpr * 0.6)); else if (n === 13) win = Math.round(rint(3, 12) * 1000 * (1 + sorpr * 0.3)); else if (n === 12) win = rint(80, 600);
+      sc.res = res; sc.n = n; sc.win = win; sc.st = 'done'; if (win) S.player.money += win;
+      (S.schH = S.schH || []).unshift({ s: sc.s, w: sc.w, n, win, cost: sc.cost }); if (S.schH.length > 30) S.schH.pop();
+      const tot = S.schH.reduce((a, x) => a + x.win - x.cost, 0);
+      addMsg('Ricevitoria', n >= 12 ? (n === 14 ? '🎉 QUATTORDICI!' : `Hai fatto ${n}!`) : `Schedina: ${n} su 14`, n === 14 ? `Incredibile: 14 su 14, con ${sorpr} sorprese. Vinci ${eur(win)}. In ricevitoria ti chiedono l'autografo.` : n >= 12 ? `${n} risultati su 14: vinci ${eur(win)}.` : `${n} risultati su 14. Sarà per la prossima.${S.schH.length >= 5 ? ` Da quando giochi: ${tot >= 0 ? 'sei in attivo di ' : 'hai lasciato in ricevitoria '}${eur(Math.abs(Math.round(tot)))}.` : ''}`);
+    }
+  }
+  if (!S.sch || S.sch.st === 'done' || (S.sch.st === 'open' && S.sch.w <= S.week)) S.sch = schNew();
+}
+function schPick(i, s) { const sc = S.sch; if (!sc || sc.st !== 'open') return; const p = sc.pick[i]; sc.pick[i] = p.includes(s) ? p.replace(s, '') : ['1', 'X', '2'].filter(x => x === s || p.includes(x)).join(''); }
+function schTip() { const sc = S.sch; if (!sc || sc.st !== 'open') return; const L = sc.rows.map(([cid, h, a], i) => { const o = schOdds(compById(cid), h, a), k = o.indexOf(Math.max(...o)); return [i, o, k, Math.max(...o)]; });
+  L.forEach(([i, o, k]) => sc.pick[i] = ['1', 'X', '2'][k]); L.sort((x, y) => x[3] - y[3]).slice(0, 4).forEach(([i, o, k]) => { const s2 = [0, 1, 2].filter(z => z !== k).sort((x, y) => o[y] - o[x])[0]; sc.pick[i] = ['1', 'X', '2'].filter((x, j) => j === k || j === s2).join(''); }); }
+function schPlay() { const sc = S.sch; if (!sc || sc.st !== 'open') return 'Nessuna schedina aperta'; if (sc.pick.some(p => !p)) return 'Manca qualche segno'; const n = schCols(sc), cost = n * SCH_COL; if (n > 512) return 'Troppe colonne (massimo 512)'; if (S.player.money < cost) return 'Non hai abbastanza soldi'; S.player.money -= cost; sc.cost = cost; sc.st = 'played'; return `Giocata: ${n} colonn${n === 1 ? 'a' : 'e'}, ${eur(cost)}`; }
+function schHTML() {
+  const sc = S.sch; if (!sc) return `<div class="card"><h3>🎫 La schedina</h3><p class="mute">Questa settimana in Serie A e B non si gioca: niente schedina.</p></div>`;
+  const fw = id => club(id).name.split(' ')[0], cnt = {}; sc.rows.forEach(r => [r[1], r[2]].forEach(id => cnt[fw(id)] = (cnt[fw(id)] || new Set()).add(id))); const nm = id => esc(cnt[fw(id)].size > 1 || S.clubs.some(c => !c.nat && c.tier <= 1 && c.id !== id && fw(c.id) === fw(id)) ? club(id).name : fw(id)), lock = sc.st !== 'open';
+  const rows = sc.rows.map(([cid, h, a], i) => { const c = compById(cid), o = schOdds(c, h, a), r = sc.res && sc.res[i];
+    return `<tr><td class="mute">${i + 1}</td><td>${nm(h)} – ${nm(a)}</td>${['1', 'X', '2'].map((s, j) => `<td style="text-align:center">${lock ? `<span class="${sc.pick[i].includes(s) ? (r ? (r === s ? 'ok-t' : 'bad-t') : 'gold') : 'mute'}" style="font-weight:${sc.pick[i].includes(s) ? 700 : 400}">${s}</span>` : `<button class="sch-b${sc.pick[i].includes(s) ? ' on' : ''}" data-sch="${i}:${s}" title="${Math.round(o[j] * 100)}%">${s}</button>`}</td>`).join('')}<td class="mute" style="font-size:.78rem">${r ? 'esito ' + r : `${Math.round(o[0] * 100)}·${Math.round(o[1] * 100)}·${Math.round(o[2] * 100)}`}</td></tr>`; }).join('');
+  const n = schCols(sc), H = (S.schH || []).slice(0, 5);
+  return `<div class="card"><h3>🎫 La schedina</h3><p class="mute" style="font-size:.82rem;margin-top:0">14 partite di Serie A e B. Tocca 1, X o 2 (anche più segni: doppie e triple). Una colonna costa ${eur(SCH_COL)}. Il 14 vince il montepremi, il 13 e il 12 qualcosa.</p>
+    <table class="nosort sch-t"><tbody>${rows}</tbody></table>
+    <div class="row" style="gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">${sc.st === 'open' ? `<span>${n} colonn${n === 1 ? 'a' : 'e'} · ${eur(n * SCH_COL)}</span><button data-schtip="1">🧮 Il consiglio del ricevitore</button><button class="pri" data-schgo="1">Gioca la schedina</button>` : sc.st === 'played' ? `<span class="gold">Giocata (${eur(sc.cost)}): si aspettano i risultati.</span>` : `<b>${sc.n} su 14</b>${sc.win ? ` · vinti ${eur(sc.win)}` : ''}`}</div>
+    ${H.length ? `<div class="mute" style="font-size:.8rem;margin-top:8px">Ultime: ${H.map(x => `${x.n}${x.win ? ' (' + eur(x.win) + ')' : ''}`).join(' · ')}</div>` : ''}</div>`;
+}
+// il pronostico e il bilancio dell'opinionista
+function pronMyComp() { const id = typeof vitaClubNow === 'function' ? vitaClubNow() : null; if (id == null) return null; const c = club(id); if (!c || c.parent != null) return null; const cp = compOfClub(id); return cp && cp.kind === 'senior' ? [c, cp] : null; }
+function pronFirma() { const L = typeof pressFor === 'function' ? pressFor() : []; const T = L.find(t => t.tipo === 'q' && t.st.op) || L.find(t => t.st.op) || L[0]; if (!T) return null; const x = T.st.op || T.st.capo; return [x, T]; }
+function pronWeek() {
+  const z = pronMyComp(); if (!z) return; const [c, cp] = z, ids = Object.keys(cp.table).map(Number);
+  if (S.week === 2 && !(S.pron && S.pron.s === S.season)) {
+    const F = pronFirma(); if (!F) return; const pred = ids.map(id => [id, teamStr(cp, id) + (R() - 0.5) * 3]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+    const pos = pred.indexOf(c.id) + 1, n = pred.length; S.pron = { s: S.season, cid: cp.id, club: c.id, pred, pos, who: F[0].n, t: F[1].n };
+    const top = pred.slice(0, 3).map(id => club(id).name).join(', '), last = pred.slice(-3).map(id => club(id).name).join(', ');
+    const giud = pos <= 2 ? 'per me è la squadra da battere' : pos <= Math.ceil(n * 0.3) ? 'può stare lassù' : pos <= Math.ceil(n * 0.6) ? 'una stagione tranquilla, senza voli' : pos <= n - 4 ? 'dovrà soffrire' : 'la vedo dura: si salva solo con un miracolo';
+    addMsg(`${F[0].n} (${F[1].n})`, `Il pronostico: ${cp.name}`, `La mia classifica, come ogni anno, la scrivo adesso e la rileggiamo a maggio.\n\nIn alto: ${top}.\nIn fondo: ${last}.\n\n${c.name}: ${pos}° posto, ${giud}.`);
+  }
+  if (S.week === END_WEEK + 1 && S.pron && S.pron.s === S.season && !S.pron.done && S.pron.club === c.id && cp.id === S.pron.cid) {
+    const tb = sortedTable(cp), real = tb.findIndex(r => r.id === c.id) + 1, d = S.pron.pos - real, n = tb.length; S.pron.done = 1;
+    const voto = clamp(6.25 + d * 0.45 + (real === 1 ? 1 : 0), 3, 10), v = Math.round(voto * 2) / 2;
+    const txt = d >= 3 ? `Lo ammetto: mi ero sbagliato. Vi avevo messo ${S.pron.pos}°, avete chiuso ${real}°.` : d <= -3 ? `Vi avevo messo ${S.pron.pos}°: avete chiuso ${real}°. Peggio di quanto pensassi.` : `Vi avevo messo ${S.pron.pos}°, avete chiuso ${real}°: più o meno quello che valevate.`;
+    const w = socWho(), chi = w === 'player' ? 'A ' + S.player.cognome : w === 'coach' ? 'All\'allenatore' : 'Alla dirigenza';
+    addMsg(`${S.pron.who} (${S.pron.t})`, `Il bilancio: ${c.name}, voto ${String(v).replace('.', ',')}`, `${txt}\n\n${chi} do ${String(v).replace('.', ',')}. ${v >= 7.5 ? 'Una stagione da ricordare.' : v >= 6 ? 'Promosso.' : v >= 5 ? 'Rimandato a settembre.' : 'Bocciato, senza appello.'}`);
+  }
+}
+{ const _aw = advanceWeek; advanceWeek = function () { const r = _aw.apply(this, arguments); try { schWeek(); } catch (e) { } try { pronWeek(); } catch (e) { } return r; }; }
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('[data-sch],[data-schtip],[data-schgo]'); if (!t) return;
+  if (t.dataset.sch) { const [i, s] = t.dataset.sch.split(':'); schPick(+i, s); }
+  else if (t.dataset.schtip) schTip(); else if (t.dataset.schgo) toast(schPlay());
+  saveLocal(); render();
+});
+{ const _vp3 = vitaPage; vitaPage = function () { let h = _vp3.apply(this, arguments); try { h += schHTML(); } catch (e) { } return h; }; }
