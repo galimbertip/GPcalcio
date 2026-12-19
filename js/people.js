@@ -119,9 +119,9 @@ function myClubNow() {
   return S.player && S.player.clubId != null && S.player.status !== 'retired' ? S.player.clubId : null;
 }
 function sharedSeasons(x, set) { set = set || myStints(); return (x.h || []).filter(h => (h[2] == null || h[2] > 0 || h.length === 3) && set.has(h[0] + ':' + h[1])).length; }
-function exNote(k, title, body) {
+function exNote(k, title, body, pre) {
   const key = k + ':' + S.season; S.exSeen = S.exSeen || []; if (S.exSeen.includes(key)) return; S.exSeen.push(key); if (S.exSeen.length > 300) S.exSeen.shift();
-  addMsg('Spogliatoio', title, body);
+  const m = addMsg('Spogliatoio', title, body); if (m && pre) m.pre = 1;   // V.0.44.0: le notizie della vigilia arrivano prima della partita
 }
 // V.0.25.3: dove e in che ruoli siete stati insieme
 function myStintRoles() {
@@ -162,7 +162,7 @@ function exMatch(oppId, ids) {
   ids.forEach(id => { const x = typeof psDbOf === 'function' ? psDbOf(id) : null; if (!x) return; const n = sharedSeasons(x, set); if (n >= 2) out.push([x, n]); });
   const z = typeof coachOfClub === 'function' ? coachOfClub(oppId, 'S') : null, zn = z ? (z.h || []).filter(h => h[2] && set.has(h[0] + ':' + h[1])).length : 0;
   if (out.length || zn >= 2) exNote('m' + oppId + ':' + S.week, 'Contro ' + club(oppId).name + ' ritrovi delle vecchie conoscenze',
-    (out.length ? out.map(([x, n]) => `${x.nome} ${x.cognome}: ${n} stagioni insieme — ${exWhere(x)}`).join('\n') + '\n' : '') + (zn >= 2 ? `In panchina c'è ${z.name}: ${zn} stagioni nello stesso club.\n` : '') + '\nSarà una partita particolare.');
+    (out.length ? out.map(([x, n]) => `${x.nome} ${x.cognome}: ${n} stagioni insieme — ${exWhere(x)}`).join('\n') + '\n' : '') + (zn >= 2 ? `In panchina c'è ${z.name}: ${zn} stagioni nello stesso club.\n` : '') + '\nSarà una partita particolare.', 1);
   return out.map(([x]) => x.id);
 }
 // un ex compagno arriva nella tua squadra

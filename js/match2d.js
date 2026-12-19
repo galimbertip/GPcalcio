@@ -403,7 +403,7 @@ function lmCtlHTML(pre) {
       <label class="lm-sel" title="Dopo «Continua» la partita si apre dal vivo"><input type="checkbox" id="lmAuto" ${lmWatch() ? 'checked' : ''}> Guarda dal vivo</label>
       <button class="lm-btn" id="lmExit" title="Esci dalla partita e vai al risultato">✖ Esci</button></div>`;
 }
-function lmPreKick(LM) { const f = typeof flowCur === 'function' && flowCur(); return !!(f && f.match && !f.kick && !f.done && LM.week === S.week && LM.season === S.season); }
+function lmPreKick(LM) { const f = typeof flowCur === 'function' && flowCur(); if (!(f && f.match && !f.done && LM.week === S.week && LM.season === S.season)) return false; const k = mtKey(LM); return f.ms ? !(f.kk || []).includes(k) && !(f.mdone || []).includes(k) : !f.kick; }
 function lmKey(LM) { return LM.season + ':' + LM.week + ':' + LM.M.seed + ':' + LM.M.ev.length + ':' + LM.subs.length + ':' + LM.ment + ':' + LM.press + ':' + LM.ritmo + ':' + LM.talk + ':' + LM.comp; }
 function bindMatch() {
   document.querySelectorAll('[data-lms]').forEach(b => b.onclick = () => { lmSelect(+b.dataset.lms); render(); });
@@ -419,13 +419,13 @@ function bindMatch() {
   $('#lmSpB').onchange = e => { LMV.spB = e.target.value; try { localStorage.setItem('gpc_spB', LMV.spB); } catch (x) { } };
   if ($('#lmRestart')) $('#lmRestart').onclick = () => { LMV.ht = 0; LMV.t = 0; LMV.play = true; $('#lmPlay').textContent = '⏸ Pausa'; };
   $('#lmExit').onclick = () => lmExit();
-  if ($('#lmKick')) $('#lmKick').onclick = () => { S.flow.kick = true; LMV.play = true; LMV.t = 0; render(); };
+  if ($('#lmKick')) $('#lmKick').onclick = () => { S.flow.kick = true; S.flow.kk = (S.flow.kk || []).concat([mtKey(LM)]); LMV.play = true; LMV.t = 0; render(); };
   if ($('#lmPostCont')) $('#lmPostCont').onclick = () => { if (flowState().k === 'adv') VIEW = 'home'; const c = $('#cont'); if (c) c.click(); };
   if ($('#lmReplay')) $('#lmReplay').onclick = () => { LMV.ht = 0; LMV.t = 0; LMV.play = true; LMV.lastK = -1; window.scrollTo(0, 0); };
   LMV.pre = lmPreKick(LM);
   if (lmEnded(LM)) lmSyncVotes(LM);
   if (lmPreKick(LM)) LMV.play = false;
-  if ($('#lmEnd')) $('#lmEnd').onclick = () => { LMV.t = LM.M.len * 60; LM.seen = LMV.t; if (typeof flowMatchDone === 'function' && LM.week === S.week) flowMatchDone(); };
+  if ($('#lmEnd')) $('#lmEnd').onclick = () => { LMV.t = LM.M.len * 60; LM.seen = LMV.t; if (typeof flowMatchDone === 'function' && LM.week === S.week) flowMatchDone(mtKey(LM)); };
   if ($('#lmMent')) $('#lmMent').onchange = e => { lmCoachChange(LM, { ment: e.target.value }); render(); };
   document.querySelectorAll('[data-shout]').forEach(b => b.onclick = () => { lmCoachChange(LM, { shout: b.dataset.shout }); render(); });
   if ($('#lmPress')) $('#lmPress').onchange = e => { lmCoachChange(LM, { press: e.target.value }); render(); };
@@ -470,7 +470,7 @@ function bindMatch() {
     const k = Math.min(LM.M.len - 1, Math.floor(LMV.t / 60));
     if (k !== LMV.lastK || LMV.t >= END) {
       const was = LMV.lastK; LMV.lastK = k; lmPanel(LM, LMV.t >= END ? LM.M.len : k, LMV.t >= END);
-      if (LMV.t >= END && was !== -2) { LMV.lastK = -2; const f = typeof flowCur === 'function' && flowCur(); if (f && !f.done && LM.week === S.week) { flowMatchDone(); requestAnimationFrame(() => render()); return; } if ($('#lmSub') || !$('#lmPost')) { requestAnimationFrame(() => render()); return; } }   // a fine partita si chiude la panchina
+      if (LMV.t >= END && was !== -2) { LMV.lastK = -2; const f = typeof flowCur === 'function' && flowCur(); if (f && !f.done && LM.week === S.week) { flowMatchDone(mtKey(LM)); requestAnimationFrame(() => render()); return; } if ($('#lmSub') || !$('#lmPost')) { requestAnimationFrame(() => render()); return; } }   // a fine partita si chiude la panchina
     }
     LMV.raf = requestAnimationFrame(step);
   };

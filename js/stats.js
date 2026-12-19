@@ -152,11 +152,13 @@ function midReport() {
   if (psOn()) {
     const ros = rosterOf(id).filter(x => x.cl === id), sc = ros.map(x => [x, psSeason(x)]).filter(z => z[1]);
     const top = sc.slice().sort((a, b) => b[1][2] - a[1][2])[0], best = sc.filter(z => z[1][5] >= 5).sort((a, b) => b[1][4] / b[1][5] - a[1][4] / a[1][5])[0];
-    if (top && top[1][2]) L.push(`Capocannoniere della squadra: ${top[0].nome} ${top[0].cognome} con ${top[1][2]} gol.`);
+    const meG = vitaWho() === 'player' && S.ss && S.player.clubId === id ? S.ss.gol : -1;   // V.0.44.0: ci sei anche tu
+    if (meG > 0 && (!top || meG >= top[1][2])) L.push(`Capocannoniere della squadra: tu, con ${meG} gol in tutte le competizioni${top && top[1][2] ? ` (dietro di te ${top[0].nome} ${top[0].cognome} con ${top[1][2]})` : ''}.`);
+    else if (top && top[1][2]) L.push(`Capocannoniere della squadra: ${top[0].nome} ${top[0].cognome} con ${top[1][2]} gol in tutte le competizioni${meG > 0 ? ` (tu ne hai ${meG})` : ''}.`);
     if (best) L.push(`Il migliore per media voto: ${best[0].nome} ${best[0].cognome} (${(best[1][4] / 10 / best[1][5]).toFixed(2)}).`);
   }
   const w = vitaWho();
-  if (w === 'player' && S.ss) L.push(`Tu: ${S.ss.pres} presenze su ${S.ss.team || 0}, ${S.ss.gol} gol, ${S.ss.ass} assist${S.ss.voti && S.ss.voti.length ? ', media voto ' + (S.ss.voti.reduce((a, b) => a + b, 0) / S.ss.voti.length).toFixed(2) : ''}.`);
+  if (w === 'player' && S.ss) L.push(`Tu: in campionato ${S.ss.lp != null ? S.ss.lp : Math.min(S.ss.pres, S.ss.team || 0)} presenze su ${S.ss.team || 0} partite della squadra${S.ss.lg != null ? ' e ' + S.ss.lg + ' gol' : ''}; in tutte le competizioni ${S.ss.pres} presenze, ${S.ss.gol} gol, ${S.ss.ass} assist${S.ss.voti && S.ss.voti.length ? ', media voto ' + (S.ss.voti.reduce((a, b) => a + b, 0) / S.ss.voti.length).toFixed(2) : ''}.`);
   if (w === 'coach' && S.coach.board) L.push(`La società: fiducia ${Math.round(S.coach.board.conf)}/100${S.coach.board.obj ? ', obiettivo: ' + S.coach.board.obj : ''}.`);
   if (typeof SOC === 'function' && typeof socCurOn === 'function' && socCurOn()) L.push(`La curva: ${Math.round(SOC().cur)}/100.`);
   L.push(pos && pos <= 3 ? 'Il girone di ritorno decide tutto: ora non si molla.' : pos && pos >= tb.length - 3 ? 'Serve una svolta nel girone di ritorno.' : 'A metà strada: c\'è ancora tutto da giocare.');

@@ -21,24 +21,39 @@ function flowSetup() {
   f.wk = S.season * 60 + S.week;
   const mine = (S.weekMatches || []).filter(x => x.week === S.week && x.season === S.season);
   f.match = mine.length > 0 && (typeof lmWatch !== 'function' || lmWatch());
-  f.md = mine.length && mine.every(x => x.cupRef || x.compId == null) ? 2 : 6;   // coppe a metà settimana, campionato la domenica
+  // V.0.44.0: le partite della settimana una alla volta, ognuna nel suo giorno (mercoledì le coppe e i recuperi, domenica il campionato)
+  const dayOf = x => x.mid || x.cupRef || x.compId == null ? 2 : 6;
+  const ord = mine.map(x => [mtKey(x), dayOf(x)]).sort((a, b) => a[1] - b[1]);
+  f.ms = ord.map(x => x[0]); f.msd = ord.map(x => x[1]); f.mdone = []; f.kk = [];
+  f.md = ord.length ? ord[0][1] : 6;
   const nw = S.msgs.filter(m => m.id > f.a).reverse();
-  const isPost = m => (f.b0 != null && m.id > f.b0 && m.id <= (f.b1 != null ? f.b1 : f.b0)) || (m.ev && FLOW_POST_EV.includes(m.ev)) || FLOW_POST_RE.test(m.title || '');
+  const isPost = m => !m.pre && ((f.b0 != null && m.id > f.b0 && m.id <= (f.b1 != null ? f.b1 : f.b0)) || (m.ev && FLOW_POST_EV.includes(m.ev)) || FLOW_POST_RE.test(m.title || ''));
   const pre = nw.filter(m => !mine.length || !isPost(m)), post = mine.length ? nw.filter(isPost) : [];
   pre.forEach((m, i) => { m.day = mine.length ? Math.min(f.md - 1, Math.floor(i * f.md / Math.max(1, pre.length))) : Math.min(6, Math.floor(i * 7 / Math.max(1, pre.length))); });
-  post.forEach((m, i) => { m.day = Math.min(6, f.md + Math.floor(i * (7 - f.md) / Math.max(1, post.length))); });
+  const lastD = ord.length ? ord[ord.length - 1][1] : 6;
+  post.forEach((m, i) => { m.day = Math.min(6, lastD + Math.floor(i * (7 - lastD) / Math.max(1, post.length))); });
   f.news = nw.map(m => m.id);
   if (f.match) { f.held = post; S.msgs = S.msgs.filter(m => !post.includes(m)); mtPreMsgs(); }
   else { f.done = true; if (typeof lmSyncWeek === 'function') lmSyncWeek(); if (mine.length) mtPostMsgs(); }
   f.day = 0;
 }
-// la partita è finita (vista fino in fondo, saltata al risultato o abbandonata): arrivano le notizie del dopo
-function flowMatchDone() {
+// la prossima partita della settimana ancora da giocare (chiave e giorno)
+function flowNext(f) { f = f || flowCur(); if (!f || !f.match || f.done || !f.ms) return null; const i = f.ms.findIndex(k => !f.mdone.includes(k)); return i < 0 ? null : { k: f.ms[i], d: f.msd[i], i }; }
+function flowLMi(k) { return (S.weekMatches || []).findIndex(x => x.week === S.week && x.season === S.season && mtKey(x) === k); }
+// una partita è finita (vista fino in fondo, saltata al risultato o abbandonata): il suo tabellino; dopo l'ultima, le notizie del dopo
+function flowMatchDone(k) {
   const f = S.flow; if (!f || f.done) return;
-  f.done = true; f.kick = true; f.day = f.md;
-  if (typeof lmSyncWeek === 'function') lmSyncWeek();
-  if (f.held.length) { S.msgs = f.held.slice().reverse().concat(S.msgs).sort((a, b) => b.id - a.id); f.held = []; }
-  mtPostMsgs();
+  if (!f.ms) { f.ms = []; f.mdone = []; f.msd = []; }   // salvataggi di prima della V.0.44
+  const nx = flowNext(f); if (!k && nx) k = nx.k;
+  if (k && !f.mdone.includes(k)) f.mdone.push(k);
+  const i = f.ms.indexOf(k); f.day = i >= 0 ? f.msd[i] : f.md; f.kk = (f.kk || []).concat(k ? [k] : []);
+  mtPostMsgs(k);
+  if (!flowNext(f)) {
+    f.done = true; f.kick = true;
+    if (typeof lmSyncWeek === 'function') lmSyncWeek();
+    if (f.held.length) { S.msgs = f.held.slice().reverse().concat(S.msgs).sort((a, b) => b.id - a.id); f.held = []; }
+    mtPostMsgs();
+  } else mtPreMsgs();
   saveLocal();
 }
 function flowCur() { const f = S.flow; return f && f.wk === S.season * 60 + S.week ? f : null; }
@@ -50,10 +65,11 @@ function flowState() {
   if (dec) return { k: 'dec', m: dec, lab: '⚠ Decidi prima', sub: dec.title };
   const must = S.msgs.filter(m => m.must && !m.read && m.season === S.season).reverse()[0];
   const news = f ? S.msgs.filter(m => f.news.includes(m.id) && !m.read).sort((a, b) => (a.day || 0) - (b.day || 0) || a.id - b.id) : [];
-  const preNews = f && f.match && !f.done ? news.filter(m => (m.day || 0) < f.md) : news;
+  const nm = flowNext(f), mdNow = nm ? nm.d : (f ? f.md : 6);
+  const preNews = f && f.match && !f.done ? news.filter(m => (m.day || 0) < mdNow || (m.type === 'matchpost') ) : news;
   const nx = preNews[0] || (must && (!f || f.done || !f.match) ? must : null);
   if (nx) return { k: 'news', m: nx, lab: '📨 Prossima notizia', sub: (nx.day != null && f ? DAYS[nx.day] + ' · ' : '') + nx.title };
-  if (f && f.match && !f.done) return { k: 'match', lab: '⚽ La partita', sub: DAYS[f.md] + ' · ' + (S.weekMatches || []).filter(x => x.week === S.week).map(x => lmClub(x.h, x).name + ' – ' + lmClub(x.a, x).name)[0] };
+  if (f && f.match && !f.done && nm) { const LM = (S.weekMatches || [])[flowLMi(nm.k)]; return { k: 'match', lab: '⚽ La partita', sub: DAYS[nm.d] + ' · ' + (LM ? lmClub(LM.h, LM).name + ' – ' + lmClub(LM.a, LM).name : '') }; }
   return { k: 'adv', lab: 'Avanza ▶', sub: nextLabel() };
 }
 function contHTML(dis) { const st = flowState(); return `<button id="cont" class="${st.k === 'adv' ? '' : 'flow-' + st.k}" ${dis ? 'disabled' : ''} title="${esc(st.sub || '')}">${st.lab}<span class="k">${esc((st.sub || '').slice(0, 46))}</span></button>`; }
@@ -62,9 +78,9 @@ function flowCont() {
   const st = flowState();
   if (st.k === 'dec') { VIEW = 'posta'; SEL.msg = st.m.id; render(); toast('Prima devi rispondere: ' + st.m.title); return true; }
   if (st.k === 'news') { st.m.read = true; if (S.flow && st.m.day != null) S.flow.day = Math.max(S.flow.day || 0, st.m.day); VIEW = 'posta'; SEL.msg = st.m.id; saveLocal(); render(); return true; }
-  if (st.k === 'match') { const pm = S.msgs.find(m => m.type === 'matchpre' && m.season === S.season && m.week === S.week);
-    if (pm && VIEW !== 'posta' || pm && SEL.msg !== pm.id) { S.flow.day = S.flow.md; pm.read = true; VIEW = 'posta'; SEL.msg = pm.id; render(); return true; }   // V.0.25.2: prima l'annuncio con le formazioni
-    const i = (S.weekMatches || []).findIndex(x => x.week === S.week && x.season === S.season); if (i >= 0) lmSelect(i); S.flow.day = S.flow.md;
+  if (st.k === 'match') { const nm = flowNext(), pm = nm && S.msgs.find(m => m.type === 'matchpre' && m.lmk === nm.k);
+    if (pm && VIEW !== 'posta' || pm && SEL.msg !== pm.id) { S.flow.day = nm.d; pm.read = true; VIEW = 'posta'; SEL.msg = pm.id; render(); return true; }   // V.0.25.2: prima l'annuncio con le formazioni
+    const i = nm ? flowLMi(nm.k) : -1; if (i >= 0) lmSelect(i); S.flow.day = nm ? nm.d : S.flow.md;
     VIEW = 'partita'; LMV.t = 0; LMV.play = false; LMV.seenKey = ''; LMV.ht = 0; if (S.lastMatch) S.lastMatch.seen = 0; render(); return true; }
   return false;   // avanza
 }
@@ -123,8 +139,10 @@ function lmArchive(LM) {
 
 /* ---------- calendario della squadra: tutte le partite, risultati e marcatori ---------- */
 function calClub() {
-  const cid = S.mode === 'coach' ? (S.coach.job ? S.coach.job.clubId : null) : S.mode === 'exec' ? (S.exec.job ? S.exec.job.clubId : null) : null;
+  const pl = (!S.mode || S.mode === 'player') && S.player && S.player.status !== 'retired' ? myClub() : null;   // V.0.44.0: anche il calciatore
+  const cid = S.mode === 'coach' ? (S.coach.job ? S.coach.job.clubId : null) : S.mode === 'exec' ? (S.exec.job ? S.exec.job.clubId : null) : pl ? pl.id : null;
   if (cid == null) return null;
+  if (pl) { if (S.player.status === 'youth') return S.youth ? { cid, comp: S.youth, yth: 1 } : null; }
   // dopo il sorteggio di luglio il calendario è quello della stagione che sta per iniziare
   if (S.nextComps && S.nextS === S.season + 1 && (S.mode !== 'coach' || S.coach.job.team === 'S')) { const c = club(cid), nc = c.nat ? S.nextComps.find(x => x.lg === c.lg) : S.nextComps.find(x => x.tier === c.tier && x.girone === c.girone && !x.nat); if (nc) return { cid, comp: nc, next: 1 }; }
   return { cid, comp: S.mode === 'coach' ? jobComp() : compOfClub(cid) };
@@ -150,6 +168,8 @@ function calRows() {
     const inn = (cp.alive || []).includes(cid) || (rd.enter || []).includes(cid);
     if (inn && rd.w[0] > S.week) out.push({ w: rd.w[0], day: 2, comp: cp.name + ' · ' + (rd.name || 'prossimo turno'), tbd: 'sorteggio prima del turno' });
   });
+  // V.0.44.0: le soste per le nazionali (si fermano i campionati professionistici)
+  { const c = club(cid); if (!cc.yth && c && (c.tier <= 3 || c.nat) && typeof NT_WIN !== 'undefined') NT_WIN.forEach(w => { if (w < 2 || out.some(r => r.w === w && !r.tbd && r.comp && !/infrasettimanale|recupero/.test(r.comp))) return; out.push({ s: ss, w, day: 0, comp: 'Sosta per le nazionali', tbd: 'campionato fermo, partite delle nazionali', sosta: 1 }); }); }
   return out.sort((x, y) => x.w - y.w || x.day - y.day);
 }
 function calView() {
@@ -161,8 +181,8 @@ function calView() {
   const scorers = r => !r.played || !r.arc ? '' : r.arc.sc.map(([s, n, m]) => `<span class="${(s === 0 ? r.h : r.a) === cid ? '' : 'mute'}">${esc(n)} ${esc(m)}</span>`).join(', ');
   const nm = id => id == null ? '' : `${crest(lmClub(id))} ${esc(lmClub(id).name)}`;
   const body = rows.map(r => `<tr class="${r.w === S.week ? 'me' : ''}"><td class="mute" style="white-space:nowrap">${dt(r)}</td><td>${esc(r.comp)}</td><td>${r.tbd ? '' : nm(r.h) + ' – ' + nm(r.a)}</td><td class="n">${res(r)}</td><td style="font-size:.85rem">${scorers(r)}</td></tr>`).join('');
-  return `${typeof amHTML === 'function' ? amHTML() : ''}<div class="card"><h2>Calendario · ${esc(club(cid).name)} · ${seasonLabel(cc.next ? S.season + 1 : S.season)}</h2>${cc.next ? '<p class="ok-t" style="margin:0">Calendario della prossima stagione, sorteggiato a luglio.</p>' : ''}
-    <p class="mute" style="margin-top:0">Le partite vere della stagione: campionato (la domenica), coppe (a metà settimana) e amichevoli. Le amichevoli le organizzi qui sopra. I turni di coppa si conoscono dopo il sorteggio.</p>
+  return `${typeof amHTML === 'function' && S.mode && S.mode !== 'player' ? amHTML() : ''}<div class="card"><h2>Calendario · ${esc(club(cid).name)} · ${seasonLabel(cc.next ? S.season + 1 : S.season)}</h2>${cc.next ? '<p class="ok-t" style="margin:0">Calendario della prossima stagione, sorteggiato a luglio.</p>' : ''}
+    <p class="mute" style="margin-top:0">Le partite vere della stagione: campionato (la domenica), coppe (a metà settimana)${S.mode && S.mode !== 'player' ? ', amichevoli (le organizzi qui sopra)' : ''} e soste per le nazionali. I turni di coppa si conoscono dopo il sorteggio.</p>
     <table class="nosort"><tr><th>Data</th><th>Competizione</th><th>Partita</th><th class="n">Risultato</th><th>Marcatori</th></tr>${body || '<tr><td colspan="5" class="mute">Il calendario esce all\'inizio della stagione.</td></tr>'}</table></div>`;
 }
 // messaggio con il calendario appena pubblicato
@@ -232,27 +252,29 @@ function mtPostText(LM) {
 function mtKey(LM) { return LM.season + ':' + LM.week + ':' + LM.h + ':' + LM.a + ':' + (LM.mid ? 1 : 0); }
 // il messaggio della vigilia (uno per partita della settimana)
 function mtPreMsgs() {
-  const f = S.flow; if (!f) return;
-  (S.weekMatches || []).filter(x => x.week === S.week && x.season === S.season).forEach((LM, i) => {
-    const k = mtKey(LM); if (S.msgs.some(m => m.type === 'matchpre' && m.lmk === k)) return;
+  const f = S.flow; if (!f) return; const nx = flowNext(f);
+  (S.weekMatches || []).forEach((LM, i) => {
+    if (LM.week !== S.week || LM.season !== S.season) return;
+    const k = mtKey(LM); if (nx && k !== nx.k) return;   // V.0.44.0: l'annuncio arriva solo per la prossima partita
+    if (S.msgs.some(m => m.type === 'matchpre' && m.lmk === k)) return;
     const inXI = [0, 1].some(s => (LM.T[s] || []).some(q => q.me)), onB = [0, 1].some(s => ((LM.bn && LM.bn[s]) || []).some(q => q.me));   // V.0.34.0: se sei in formazione o in panchina non sei «fuori»
     const out = LM.mode === 'player' && LM.rec && !LM.rec.played && !inXI && !onB && /infortun|squalific|scelta del mister|non convocato/.test(LM.rec.why || '');
-    const nm = mtTeams(LM), m = addMsg('Partita', `Si gioca: ${nm[0]} – ${nm[1]}`, mtPreText(LM), { type: 'matchpre', lmk: k, li: i, state: out ? 'open' : undefined, outWhy: out ? LM.rec.why : null, day: f.md });
+    const nm = mtTeams(LM), m = addMsg('Partita', `Si gioca: ${nm[0]} – ${nm[1]}`, mtPreText(LM), { type: 'matchpre', lmk: k, li: i, state: out ? 'open' : undefined, outWhy: out ? LM.rec.why : null, day: nx ? nx.d : f.md });
     if (m) m.must = 0;
   });
 }
 // il tabellino (dopo la partita, vista o saltata)
-function mtPostMsgs() {
+function mtPostMsgs(only) {
   (S.weekMatches || []).filter(x => x.week === S.week && x.season === S.season).forEach(LM => {
-    const k = mtKey(LM); if (LM.tabDone || S.msgs.some(m => m.type === 'matchpost' && m.lmk === k)) return; LM.tabDone = 1;
+    const k = mtKey(LM); if (only && k !== only) return; if (LM.tabDone || S.msgs.some(m => m.type === 'matchpost' && m.lmk === k)) return; LM.tabDone = 1;
     const st = lmStats(LM, LM.M.len), nm = mtTeams(LM), T = LM.M.tl ? lmTempi(LM.M, null).pts : [st[0].g, st[1].g];
-    const m = addMsg('Partita', `Tabellino: ${nm[0]} ${T[0]}-${T[1]} ${nm[1]}`, mtPostText(LM), { type: 'matchpost', lmk: k, day: S.flow ? S.flow.md : 6 });
+    const fi = S.flow && S.flow.ms ? S.flow.ms.indexOf(k) : -1, m = addMsg('Partita', `Tabellino: ${nm[0]} ${T[0]}-${T[1]} ${nm[1]}`, mtPostText(LM), { type: 'matchpost', lmk: k, day: fi >= 0 ? S.flow.msd[fi] : S.flow ? S.flow.md : 6 });
     if (m) { m.read = false; if (S.flow && S.flow.news) S.flow.news.push(m.id); }
   });
 }
 function mtBox(m) {
   if (m.type === 'matchpre') {
-    const f = flowCur(), live = f && f.match && !f.done && S.msgs.indexOf(m) >= 0 && m.season === S.season;
+    const f = flowCur(), live = f && f.match && !f.done && S.msgs.indexOf(m) >= 0 && m.season === S.season && !(f.mdone || []).includes(m.lmk);
     const tab = S.msgs.find(z => z.type === 'matchpost' && z.lmk === m.lmk);
     const out = m.outWhy ? `<div class="card" style="margin-top:12px;background:var(--panel2)"><b>${esc(m.outWhy[0].toUpperCase() + m.outWhy.slice(1))}: come vivi la partita?</b>
       ${m.state === 'open' ? `<div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">${Object.entries(MT_OUT).map(([k, o]) => `<button data-mtr="${m.id}" data-k="${k}" style="text-align:left">${o[0]}</button>`).join('')}</div>` : `<p class="mute" style="margin:6px 0 0">${esc(m.res || '')}</p>`}</div>` : '';
@@ -266,10 +288,11 @@ function mtBind() {
   document.querySelectorAll('[data-mtr]').forEach(b => b.onclick = () => { const m = S.msgs.find(z => z.id === +b.dataset.mtr), o = MT_OUT[b.dataset.k]; if (!m || m.state !== 'open') return;
     m.state = 'done'; const eff = typeof evFx === 'function' ? evFx(o[1]) : []; m.res = o[2] + (eff.length ? ' (' + eff.join(', ') + ')' : ''); saveLocal(); render(); });
   document.querySelectorAll('[data-mgo]').forEach(b => b.onclick = () => { const m = S.msgs.find(z => z.type === 'matchpre' && z.state === 'open'); if (m) { toast('Prima scegli come vivi la partita'); return; }
-    lmSelect(+b.dataset.mgo); S.flow.day = S.flow.md; VIEW = 'partita'; LMV.t = 0; LMV.play = false; LMV.seenKey = ''; LMV.ht = 0; if (S.lastMatch) S.lastMatch.seen = 0; render(); });
+    const pm0 = S.msgs.find(z => z.type === 'matchpre' && z.li === +b.dataset.mgo && z.week === S.week); lmSelect(+b.dataset.mgo); S.flow.day = pm0 && S.flow.ms ? S.flow.msd[Math.max(0, S.flow.ms.indexOf(pm0.lmk))] : S.flow.md; VIEW = 'partita'; LMV.t = 0; LMV.play = false; LMV.seenKey = ''; LMV.ht = 0; if (S.lastMatch) S.lastMatch.seen = 0; render(); });
   document.querySelectorAll('[data-mres]').forEach(b => b.onclick = () => { const m = S.msgs.find(z => z.type === 'matchpre' && z.state === 'open'); if (m) { toast('Prima scegli come vivi la partita'); return; }
-    (S.weekMatches || []).forEach(LM => { if (LM.week === S.week && LM.season === S.season) LM.seen = LM.M.len * 60; }); LMV.t = (S.lastMatch ? S.lastMatch.M.len * 60 : 0);
-    flowMatchDone(); const t = S.msgs.find(z => z.type === 'matchpost' && z.season === S.season && z.week === S.week); if (t) { SEL.msg = t.id; t.read = true; } VIEW = 'posta'; saveLocal(); render(); });
+    const LM = (S.weekMatches || [])[+b.dataset.mres]; if (!LM) return; LM.seen = LM.M.len * 60; const k = mtKey(LM);   // V.0.44.0: solo questa partita
+    if (S.lastMatch === LM) LMV.t = LM.M.len * 60;
+    flowMatchDone(k); const t = S.msgs.find(z => z.type === 'matchpost' && z.lmk === k); if (t) { SEL.msg = t.id; t.read = true; } VIEW = 'posta'; saveLocal(); render(); });
   document.querySelectorAll('[data-msg]').forEach(b => b.onclick = () => { SEL.msg = +b.dataset.msg; render(); });
   document.querySelectorAll('[data-mview]').forEach(b => b.onclick = () => { VIEW = 'partita'; render(); });
 }

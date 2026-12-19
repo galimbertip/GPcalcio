@@ -1,7 +1,7 @@
 /* GPverse — GP Calcio — motore di gioco */
 'use strict';
 
-const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.43.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'GP Calcio', tag: 'titolo provvisorio', version: 'V.0.44.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -856,7 +856,7 @@ function processPlayerMatch(pm) {
     if (typeof sysBonus === 'function' && !pm.base) v += sysBonus();   /* V.0.33.0 */
     if (!pm.starter) v = 6 + (v - 6) * 0.6;
     rec.voto = Math.round(clamp(v, 4.5, 10) * 2) / 2;
-    const s = S.ss; s.pres++; s.min += pm.mins; s.gol += rec.g; s.ass += rec.a; s.voti.push(rec.voto);
+    const s = S.ss; s.pres++; s.min += pm.mins; s.gol += rec.g; s.ass += rec.a; s.voti.push(rec.voto);  s.lp = (s.lp || 0) + 1; s.lg = (s.lg || 0) + rec.g;   // V.0.44.0: le presenze e i gol del solo campionato
     if (pm.pos) { rec.pos = pm.pos; s.posti = s.posti || {}; s.posti[pm.pos] = (s.posti[pm.pos] || 0) + 1; }
     if (pm.senior) s.presPS++;
     const cs = S.clubStats[pm.clubId] || (S.clubStats[pm.clubId] = { pres: 0, gol: 0, stagioni: [] });

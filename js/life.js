@@ -550,8 +550,27 @@ function vitaSeekAccept(m, down) {
   const v = V(), pa = v.partner, d = m.data, k = { city: d.city, geo: d.geo, lon: d.lon }; v.home = k; pa.home = null; pa.conv = pa.conv || true;
   const cl = vitaClubNow(), far = cl != null && vitaKm(cl) > 80; pa.dist = far;
   const note = far ? vitaSeekStart(d, down) : (v.seek = null, '');
-  return vitaFx({ v: down ? 14 : 12, ser: far ? -4 : 4, _r: `${pa.n} accetta, felice: «Grazie, davvero.»${d.kids ? ' I bambini cambiano scuola.' : ''}${far ? ' Finché non trovi qualcosa lì, la famiglia la vedi nel weekend.' : ''}` + note });
+  v.moves = (v.moves || 0) + 1; const km = vitaKidsMove();
+  return vitaFx({ v: down ? 14 : 12, ser: (far ? -4 : 4) + km.ser, _r: `${pa.n} accetta, felice: «Grazie, davvero.»${km.t}${far ? ' Finché non trovi qualcosa lì, la famiglia la vedi nel weekend.' : ''}` + note });
 }
+// V.0.44.0: perché un lavoro porterebbe lontano (null: per quel mestiere non succede)
+function vitaJobMove(pa) {
+  if (!pa || !pa.job) return null; const j = pa.job;
+  if (/insegnant/.test(j)) return 'la cattedra di ruolo';
+  if (/infermier|fisioterapist/.test(j)) return 'il posto vinto al concorso dell\'ospedale';
+  if (/ingegner|architett|avvocat|commercialist|grafic|impiegat. in banca/.test(j)) return 'una promozione nella sede';
+  return null;
+}
+// cosa vuol dire un trasloco per i figli: una frase e quanto pesa sulla serenità
+function vitaKidsMove() {
+  const k = V().figli.map(f => [f, vitaAge(f.b)]).filter(z => z[1] <= 18); if (!k.length) return { t: '', ser: 0 };
+  const sc = k.filter(z => z[1] >= 6), teen = k.filter(z => z[1] >= 13);
+  const t = teen.length ? ` ${teen[0][0].n} (${teen[0][1]} anni) non ci voleva credere: lascia la squadra, gli amici, la scuola a metà. Per un po' a casa non ti parlerà.` : sc.length ? ` ${sc.map(z => z[0].n).join(' e ')} ${sc.length > 1 ? 'cambiano' : 'cambia'} scuola e ${sc.length > 1 ? 'salutano' : 'saluta'} gli amici: le prime settimane sono dure.` : ' I bambini sono piccoli: si adattano in fretta.';
+  return { t, ser: -(teen.length * 5 + (sc.length - teen.length) * 3 + 1) };
+}
+// la domenica c'è la partita? (calciatore e allenatore in stagione)
+function vitaSunBusy() { const w = vitaWho(); return (w === 'player' && S.player.status !== 'retired' && myClub() || w === 'coach' && S.coach.job) && S.week >= 2 && S.week < END_WEEK ? 1 : 0; }
+function vitaKidsTxt() { const k = V().figli.filter(f => vitaAge(f.b) <= 14); return !k.length ? '' : k.length === 1 ? k[0].n : k.length === 2 ? k[0].n + ' e ' + k[1].n : 'i bambini'; }
 function vitaPn(g) { return g === 'f' ? { a: 'lei', la: 'la', sua: 'sua', fid: 'la tua ragazza', con: 'compagna', sp: 'tua moglie', o: 'a' } : { a: 'lui', la: 'lo', sua: 'suo', fid: 'il tuo ragazzo', con: 'compagno', sp: 'tuo marito', o: 'o' }; }
 function vitaStato(pa) { if (!pa) return 'single'; const g = vitaPn(pa.g); return (pa.sp ? (pa.g === 'f' ? 'sposati: è tua moglie' : 'sposati: è tuo marito') : pa.conv ? 'convivete' : 'fidanzati') + (pa.dist ? ' · a distanza' : ''); }
 function vitaAge(b) { return Math.floor((bondNow() - b) / 52); }
@@ -631,13 +650,17 @@ function vitaWeek() {
   if (!pa && (age <= 45 || (age <= 75 && R() < 0.4)) && cdOk('v_incontro', 20)) L.push('v_incontro');
   if (pa && !pa.conv && now - pa.since >= 40 && pa.v >= 60 && age >= 20 && cdOk('v_conv')) L.push('v_conv');
   if (pa && pa.conv && !pa.sp && !pa.wed && now - pa.since >= 90 && pa.v >= 65 && age >= 22 && cdOk('v_proposta', 40)) L.push('v_proposta');
-  if (pa && (pa.sp || (pa.conv && now - pa.since >= 120)) && !v.att && !v.trying && v.figli.length < 3 && age >= 23 && age <= 45 && pa.v >= 55 && cdOk('v_figlio', 52)) L.push('v_figlio');
+  if (pa && (pa.sp || (pa.conv && now - pa.since >= 120)) && !v.att && !v.trying && v.figli.length < 3 && age >= 23 && age <= 45 && pa.v >= 55 && !v.figli.some(f => now - f.b < 78) && cdOk('v_figlio', 52 + v.figli.length * 52)) L.push('v_figlio');
   if (pa && pa.v < 32 && cdOk('v_crisi', 12)) L.push('v_crisi');
   if (pa && matchSoon && cdOk('v_anniv', 52)) L.push('v_anniv');
   if (pa && !pa.dist && cdOk('v_suoceri', 40)) L.push('v_suoceri');
-  if (pa && !pa.dist && now - pa.since >= 30 && cdOk('v_lavlei', 80)) L.push('v_lavlei');
+  { const why = vitaJobMove(pa), nk = v.figli.filter(f => vitaAge(f.b) <= 18).length;   // V.0.44.0: un lavoro lontano capita di rado, a chi fa un mestiere dove succede, e quasi mai con tanti figli piccoli
+    if (pa && !pa.dist && why && now - pa.since >= 52 && cdOk('v_lavlei', 260) && (v.moves || 0) < 2 && R() < (nk ? (nk >= 3 ? 0.12 : 0.35) : 1)) L.push('v_lavlei'); }
   if (v.figli.some(f => vitaAge(f.b) >= 4 && vitaAge(f.b) <= 11) && inSeason() && cdOk('v_recita', 40)) L.push('v_recita');
   if (v.figli.some(f => vitaAge(f.b) >= 5 && vitaAge(f.b) <= 14) && cdOk('v_figliocalcio', 100)) L.push('v_figliocalcio');
+  if (v.figli.some(f => vitaAge(f.b) <= 10) && cdOk('v_kfebbre', 30)) L.push('v_kfebbre');
+  if (v.figli.some(f => vitaAge(f.b) >= 2 && vitaAge(f.b) <= 12) && cdOk('v_kcompl', 40)) L.push('v_kcompl');
+  if (v.figli.some(f => vitaAge(f.b) >= 6 && vitaAge(f.b) <= 16) && inSeason() && cdOk('v_kscuola', 40)) L.push('v_kscuola');
   if (L.length) vitaSpawn(pick(L), {});
 }
 // nelle offerte: quanto è lontano da casa e cosa ne pensa la famiglia
@@ -703,8 +726,8 @@ if (typeof EVENTS !== 'undefined') EVENTS.push(
     o: [['Festa grande, con tutta la squadra', () => { const pa = V().partner; pa.sp = true; pa.wed = 0; if (typeof spAdd === 'function' && vitaWho() === 'player') spAdd(4); return vitaFx({ v: 12, ser: 14, money: -vitaWedCost().big, _r: 'Una festa che ricorderete per sempre, i compagni hanno ballato fino all\'alba. Poi il viaggio di nozze.' }); }],
         ['Cerimonia raccolta, solo i più cari', () => { const pa = V().partner; pa.sp = true; pa.wed = 0; return vitaFx({ v: 10, ser: 12, money: -vitaWedCost().small, _r: 'Poche persone, tanta emozione.' }); }],
         ['Solo in comune con i testimoni', () => { const pa = V().partner; pa.sp = true; pa.wed = 0; return vitaFx({ v: 4, ser: 8, money: -600, _r: 'Semplice e vostro. Qualche parente ci è rimasto male.' }); }]] },
-  { k: 'v_figlio', once: 99, from: () => V().partner.n, when: () => false, t: 'Pensiamo a un figlio?',
-    b: () => `${V().partner.n}: «Ci penso sempre più spesso. E tu? Vorresti un figlio?»`, def: 1,
+  { k: 'v_figlio', once: 99, from: () => V().partner.n, when: () => false, t: () => V().figli.length ? 'Pensiamo a un altro figlio?' : 'Pensiamo a un figlio?',
+    b: () => { const f = V().figli; return f.length ? `${V().partner.n}: «Guarda ${f.length > 1 ? 'i bambini' : f[0].n} come gioca${f.length > 1 ? 'no' : ''}… Ci penso da un po': e se ne facessimo un altro?»` : `${V().partner.n}: «Ci penso sempre più spesso. E tu? Vorresti un figlio?»`; }, def: 1,
     o: [['Sì, lo vorrei anch\'io', () => { V().trying = { at: bondNow() + rint(3, 30) }; return vitaFx({ v: 10, ser: 5, _r: 'Un abbraccio lunghissimo. Da adesso ci provate.' }); }],
         ['Più avanti', () => vitaFx({ v: -4, _r: '«Va bene, ne riparliamo.»' })]] },
   { k: 'v_nascita', once: 99, from: 'Famiglia', when: () => false, t: (c, d) => (d.g === 'm' ? 'È nato ' : 'È nata ') + d.n + '!',
@@ -716,16 +739,18 @@ if (typeof EVENTS !== 'undefined') EVENTS.push(
     o: [['Ceniamo fuori, ma torno presto', () => vitaFx({ v: 8, ser: 3, money: -90, cond: -3, _r: 'Una bella serata.' })],
         ['Festeggiamo dopo la partita', () => vitaFx({ v: -5, fid: 1, _r: 'Ha detto ok, ma il tono era quello.' })]] },
   { k: 'v_suoceri', once: 99, from: () => V().partner.n, when: () => false, t: 'Pranzo dai miei domenica?',
-    b: () => `${V().partner.n}: «I miei ci aspettano a pranzo. Mio padre vuole parlarti di calcio, mia madre ha fatto le lasagne.»`, def: 0,
-    o: [['Ci vado volentieri', () => vitaFx({ v: 6, ser: 2, _r: 'Il suocero ti ha spiegato tutta la tattica della sua squadra. Le lasagne erano ottime.' })],
-        ['Ho da fare, la prossima volta', () => vitaFx({ v: -5, _r: 'Non è piaciuto.' })]] },
+    prep: (c, d) => Object.assign(d, { busy: vitaSunBusy(), kids: vitaKidsTxt() }),
+    b: (c, d) => `${V().partner.n}: «I miei ci aspettano a pranzo. Mio padre vuole parlarti di calcio, mia madre ha fatto le lasagne.${d.kids ? ` E vogliono vedere ${d.kids}.` : ''}»${d.busy ? '\n\nDomenica però c\'è la partita.' : ''}`, def: 0,
+    o: [[(c, d) => d.busy ? 'Proponi la domenica sera, dopo la partita' : 'Ci vado volentieri', (c, m) => vitaFx({ v: m.data.busy ? 4 : 6, ser: 2, _r: m.data.busy ? 'Cena al posto del pranzo: il suocero ha commentato la partita boccone per boccone.' : 'Il suocero ti ha spiegato tutta la tattica della sua squadra. Le lasagne erano ottime.' })],
+        [(c, d) => d.busy ? 'La prima domenica di sosta' : 'Ho da fare, la prossima volta', (c, m) => vitaFx({ v: m.data.busy ? 2 : -5, _r: m.data.busy ? 'Segnato sul calendario della cucina: la prima domenica senza partita si va.' : 'Non è piaciuto.' })],
+        [(c, d) => d.busy ? 'La settimana che giochiamo di sabato' : 'Questa volta no', (c, m) => vitaFx({ v: m.data.busy ? 2 : -5, _r: m.data.busy ? 'Va bene a tutti: appena si gioca di sabato, la domenica è loro.' : 'Non è piaciuto.' })]] },
   { k: 'v_lavlei', once: 99, from: () => V().partner.n, when: () => false, t: 'Mi hanno offerto un lavoro lontano',
     prep: (c, d) => { const v = V(), pa = v.partner, h = vitaPaHome(pa) || v.home; return Object.assign(d, vitaFarCity(h), { fam: !!(pa.conv || pa.sp), kids: v.figli.filter(f => vitaAge(f.b) <= 18).length }); },
-    b: (c, d) => { const pa = V().partner; return `${pa.n} (${pa.job}) ha ricevuto un'offerta di lavoro importante a ${d.city}: «È l'occasione che aspettavo da anni.${d.kids ? ' Ma ci sono i bambini, la scuola, la casa…' : d.fam ? ' Ma vorrebbe dire cambiare città, o vederci solo nel weekend.' : ' Ma vorrebbe dire vederci solo nel weekend.'}»`; }, def: 0,
+    b: (c, d) => { const pa = V().partner, why = vitaJobMove(pa) || 'un\'offerta'; return `${pa.n} (${pa.job}): ${why} a ${d.city}. «È un'occasione che non so se ricapiterà.${d.kids ? ` Ma ci sono ${d.kids > 1 ? 'i bambini' : V().figli[0].n}, la scuola, i nonni qui vicino… Lo so che è tanto, decidiamo insieme.` : d.fam ? ' Ma vorrebbe dire cambiare città, o vederci solo nel weekend.' : ' Ma vorrebbe dire vederci solo nel weekend.'}»`; }, def: 3,
     o: [[(c, d) => vitaSeekLabel(d, 0), (c, m) => vitaSeekAccept(m, 0)],
         [(c, d) => vitaSeekLabel(d, 1), (c, m) => vitaSeekAccept(m, 1)],
         ['Accetta, proviamo a distanza', (c, m) => { const pa = V().partner; pa.dist = true; pa.lav = bondNow(); pa.home = { city: m.data.city, geo: m.data.geo, lon: m.data.lon }; return vitaFx({ v: 6, ser: m.data.kids ? -10 : -6, _r: m.data.kids ? 'I bambini restano con te durante la settimana: la nonna dà una mano. Il venerdì sera tutti in stazione.' : 'È felice e ti ringrazia. Il weekend diventa sacro.' }); }],
-        ['Ti chiedo di restare', (c, m) => vitaFx({ v: m.data.fam ? -15 : -12, ser: 2, _r: 'È rimast' + vitaPn(V().partner.g).o + '. Ma ci pensa ancora.' })]] },
+        ['Ti chiedo di restare', (c, m) => vitaFx({ v: m.data.kids ? -6 : m.data.fam ? -15 : -12, ser: 2, _r: m.data.kids ? 'Ne avete parlato tutta la sera. Alla fine ha deciso di restare: «Per i bambini è meglio così.»' : 'È rimast' + vitaPn(V().partner.g).o + '. Ma ci pensa ancora.' })]] },
   { k: 'v_seekq', once: 99, from: () => V().partner ? V().partner.n : 'Famiglia', when: () => false, t: () => 'Cerchiamo casa vicino a ' + ((V().seek || {}).city || 'casa'),
     b: () => `Avevi promesso di cercare ${vitaWho() === 'player' ? 'squadra' : 'lavoro'} vicino a ${(V().seek || {}).city}, dove adesso vive la famiglia. Come vuoi muoverti?`, def: 0,
     o: [['Cerco vicino, senza scendere di categoria', () => { const v = V(); if (!v.seek) return vitaFx({}); const n = vitaSeekStart(v.seek, 0); return vitaFx({ v: 2, _r: 'Promessa rinnovata.' + n }); }],
@@ -736,8 +761,8 @@ if (typeof EVENTS !== 'undefined') EVENTS.push(
         ['Prendiamoci una pausa', () => vitaFx({ v: -6, ser: -5, _r: 'Qualche settimana di silenzio.' })],
         ['Allora è meglio lasciarci', () => { const v = V(); v.ex = (v.ex || []).concat([{ n: v.partner.n, s: S.season }]); v.partner = null; return vitaFx({ ser: -12, _r: 'È finita. Le prime settimane sono dure.' }); }]] },
   { k: 'v_trasf', once: 99, from: () => V().partner.n, when: () => false, t: (c, d) => d.nat ? 'Ci trasferiamo all\'estero?' : 'Ci trasferiamo a ' + d.city + '?',
-    b: (c, d) => { const pa = V().partner; return `La nuova squadra (${d.cn}) è ${d.nat ? 'all\'estero' : 'a ' + d.km + ' km da casa'}. ${pa.n} lavora ${pa.job.startsWith('studente') ? 'e studia ' : ''}qui: «E noi? Vengo con te o ci vediamo nel weekend?»`; }, def: 1,
-    o: [['Vieni con me, ricominciamo insieme', (c, m) => { const v = V(), x = club(v.cl); v.home = { city: x.city, geo: x.geo, lon: x.lon }; return vitaFx({ v: (V().partner.sp ? 2 : -4), ser: -2, _r: 'Lascia il lavoro e viene con te. Le prime settimane tra scatoloni e una città nuova.' }); }],
+    b: (c, d) => { const pa = V().partner, k = V().figli.filter(f => vitaAge(f.b) <= 18); return `La nuova squadra (${d.cn}) è ${d.nat ? 'all\'estero' : 'a ' + d.km + ' km da casa'}. ${pa.n} lavora ${pa.job.startsWith('studente') ? 'e studia ' : ''}qui: «E noi? Vengo con te o ci vediamo nel weekend?»${k.length ? ` E ci sono ${k.length > 1 ? k.map(f => f.n).join(', ') : k[0].n}: ${k.some(f => vitaAge(f.b) >= 6) ? 'scuola, amici, la squadra di calcio…' : 'sono piccoli, ma la vita cambia anche per loro.'}` : ''}`; }, def: 1,
+    o: [['Vieni con me, ricominciamo insieme', (c, m) => { const v = V(), x = club(v.cl); v.home = { city: x.city, geo: x.geo, lon: x.lon }; v.moves = (v.moves || 0) + 1; const km = vitaKidsMove(); return vitaFx({ v: (V().partner.sp ? 2 : -4), ser: -2 + km.ser, _r: 'Lascia il lavoro e viene con te. Le prime settimane tra scatoloni e una città nuova.' + km.t }); }],
         ['Proviamo a distanza', () => { V().partner.dist = true; return vitaFx({ v: -5, ser: -5, _r: 'Treni, videochiamate e weekend contati.' }); }],
         ['Forse è meglio lasciarci', () => { const v = V(), x = club(v.cl); v.ex = (v.ex || []).concat([{ n: v.partner.n, s: S.season }]); v.partner = null; v.home = { city: x.city, geo: x.geo, lon: x.lon }; return vitaFx({ ser: -14, _r: 'Una nuova città, da solo.' }); }]] },
   { k: 'v_recita', once: 99, from: 'Famiglia', when: () => false, t: () => { const f = V().figli.find(x => vitaAge(x.b) >= 4 && vitaAge(x.b) <= 11) || V().figli[0]; return 'La recita di ' + f.n; },
@@ -746,8 +771,21 @@ if (typeof EVENTS !== 'undefined') EVENTS.push(
         ['Non posso, vado all\'allenamento', () => vitaFx({ ser: -6, v: -3, fid: 1, _r: 'Hai visto il video la sera. Non è la stessa cosa.' })]] },
   { k: 'v_figliocalcio', once: 99, from: 'Famiglia', when: () => false, t: () => { const f = V().figli.find(x => vitaAge(x.b) >= 5 && vitaAge(x.b) <= 14) || V().figli[0]; return f.n + ' vuole giocare a calcio'; },
     b: () => { const f = V().figli.find(x => vitaAge(x.b) >= 5 && vitaAge(x.b) <= 14) || V().figli[0]; return `${f.n} vuole iscriversi alla scuola calcio, come te. Ti chiede di accompagnar${f.g === 'f' ? 'la' : 'lo'} al primo allenamento.`; }, def: 0,
-    o: [['Lo accompagno io, che emozione', () => vitaFx({ ser: 10, money: -250, _r: 'Scarpini nuovi e la borsa più grande di lui. Dalla tribuna non riuscivi a stare seduto.' })],
-        ['Meglio un altro sport, il calcio lo conosco troppo', () => vitaFx({ ser: 2, _r: 'Prova con il basket. Ma la palla in cortile resta quella.' })]] }
+    o: [[() => { const f = V().figli.find(x => vitaAge(x.b) >= 5 && vitaAge(x.b) <= 14) || V().figli[0]; return (f.g === 'f' ? 'La' : 'Lo') + ' accompagno io, che emozione'; }, () => { const f = V().figli.find(x => vitaAge(x.b) >= 5 && vitaAge(x.b) <= 14) || V().figli[0]; return vitaFx({ ser: 10, money: -250, _r: `Scarpini nuovi e la borsa più grande di ${f.g === 'f' ? 'lei' : 'lui'}. Dalla tribuna non riuscivi a stare seduto.` }); }],
+        ['Meglio un altro sport, il calcio lo conosco troppo', () => { const f = V().figli.find(x => vitaAge(x.b) >= 5 && vitaAge(x.b) <= 14) || V().figli[0]; return vitaFx({ ser: 2, _r: `${f.n} prova con ${f.g === 'f' ? 'la pallavolo' : 'il basket'}. Ma la palla in cortile resta quella.` }); }]] },
+  // V.0.44.0: i figli nella vita di tutti i giorni
+  { k: 'v_kfebbre', once: 99, from: 'Famiglia', when: () => false, prep: (c, d) => { const f = pick(V().figli.filter(x => vitaAge(x.b) <= 10)); if (!f) return null; return Object.assign(d, { n: f.n, g: f.g, busy: vitaSunBusy() }); },
+    t: (c, d) => d.n + ' ha la febbre', b: (c, d) => `${d.n} ha la febbre alta da ieri sera e non ha chiuso occhio${d.busy ? ': domani c\'è la partita' : ''}. ${V().partner ? V().partner.n + ' ha un turno che non può saltare.' : 'Sei da solo.'}`, def: 1,
+    o: [[c => vitaWho() === 'player' ? 'Resto a casa: avviso il mister' : 'Resto a casa, l\'allenamento lo fa il vice', (c, m) => vitaFx({ ser: 6, v: 4, fid: -3, conf: -1, cond: 0, _r: `Notte sul divano con ${m.data.n} addosso. La mattina dopo la febbre era scesa.` })],
+        ['Chiamo i nonni', (c, m) => vitaFx({ ser: 2, cond: -3, _r: `I nonni arrivano in mezz'ora. Tu dormi poco lo stesso.` })]] },
+  { k: 'v_kcompl', once: 99, from: 'Famiglia', when: () => false, prep: (c, d) => { const f = pick(V().figli.filter(x => vitaAge(x.b) >= 2 && vitaAge(x.b) <= 12)); if (!f) return null; return Object.assign(d, { n: f.n, g: f.g, a: vitaAge(f.b) + 1 }); },
+    t: (c, d) => `${d.n} compie ${d.a} anni`, b: (c, d) => `Sabato la festa di ${d.n}: ${d.a} anni, mezza classe invitata, ${d.g === 'f' ? 'lei' : 'lui'} vorrebbe una torta a forma di pallone e te alla festa.`, def: 0,
+    o: [['Ci sono, e porto la torta', (c, m) => vitaFx({ ser: 8, v: 4, money: -120, cond: -2, _r: `Venti bambini urlanti, la torta a forma di pallone e ${m.data.n} che non ti ha mollato un attimo.` })],
+        ['Passo solo per spegnere le candeline', (c, m) => vitaFx({ ser: 2, _r: 'Le candeline sì, il resto della festa no.' })]] },
+  { k: 'v_kscuola', once: 99, from: 'Famiglia', when: () => false, prep: (c, d) => { const f = pick(V().figli.filter(x => vitaAge(x.b) >= 6 && vitaAge(x.b) <= 16)); if (!f) return null; return Object.assign(d, { n: f.n, g: f.g, ok: R() < 0.6 }); },
+    t: (c, d) => 'Colloquio con gli insegnanti di ' + d.n, b: (c, d) => `Gli insegnanti di ${d.n}: ${d.ok ? '«Va bene, è sveglio e ha tanti amici. Solo un po\' distratto quando si parla di sport.»'.replace('sveglio', d.g === 'f' ? 'sveglia' : 'sveglio') : '«Ultimamente fatica: in classe è stanc' + (d.g === 'f' ? 'a' : 'o') + ' e distratt' + (d.g === 'f' ? 'a' : 'o') + '. A casa come va?»'}`, def: 0,
+    o: [['Vado io al colloquio', (c, m) => vitaFx({ ser: m.data.ok ? 5 : 2, v: 3, fid: -1, _r: m.data.ok ? 'Torni a casa orgoglioso.' : 'Una sera a parlarne con calma. Si fanno i compiti insieme per un po\'.' })],
+        [() => V().partner ? 'Ci va ' + V().partner.n + ', io ho l\'allenamento' : 'Chiedo di spostarlo', (c, m) => vitaFx({ ser: m.data.ok ? 1 : -3, _r: 'Ti raccontano tutto la sera.' })]] }
 );
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('change', e => { const t = e.target; if (!t || (t.id !== 'vitaJob' && t.id !== 'vitaCerca')) return; if (t.id === 'vitaJob') { V().job = t.value; toast(VITA_LAV[t.value].n); } else V().cerca = t.value; saveLocal(); render(); });
 
@@ -863,7 +901,7 @@ function vaWeek() {
   if (am.length && age >= 20 && ok('va_aiuto', 30)) L.push('va_aiuto');
   if (am.some(a => a.v >= 55 && vaAge(now - a.eta * 52) >= 0) && age >= 24 && age <= 50 && ok('va_nozze', 52)) L.push('va_nozze');
   if (am.length >= 3 && age >= 20 && ok('va_parte', 80)) L.push('va_parte');
-  if (am.length && age >= 10 && ok('va_stadio', 30)) L.push('va_stadio');
+  if (am.length && age >= 10 && S.week >= 2 && S.week < END_WEEK - 1 && ok('va_stadio', 30)) L.push('va_stadio');   // V.0.44.0: solo a campionato in corso
   if (v.fam.gen.length && !vaAtHome() && ok('va_pranzo', 18) && !vaParFar()) L.push('va_pranzo');
   if (v.fam.gen.length && !vaAtHome() && ok('va_lontani', 26) && vaParFar()) L.push('va_lontani');
   if (v.fam.gen.length && ok('va_compgen', 40)) L.push('va_compgen');
@@ -909,9 +947,10 @@ if (typeof EVENTS !== 'undefined') EVENTS.push(
         [(c, d) => vitaWho() === 'player' && (S.player.status === 'youth' || ageNow() < 16) ? 'Va bene, ma non urlate troppo' : 'Vi mando i link per comprarli', (c, m) => vaFx(m.data.id, 2, { _r: 'Vengono lo stesso, e ti aspettano all\'uscita.' })],
         ['Meglio di no, mi mette ansia', (c, m) => vaFx(m.data.id, -5, { _r: 'Non insiste. Ma ci teneva.' })]] },
   { k: 'va_pranzo', once: 999, from: 'Mamma', when: () => false, t: 'Il pranzo della domenica',
-    b: () => `La mamma: «Domenica vieni a pranzo? È da un po' che non ti vediamo. Faccio le lasagne.»`, def: 0,
-    o: [['Ci vado, e porto il dolce', () => { VF().fam.gen.forEach(g => { g.v = clamp(g.v + 8, 0, 100); g.lc = bondNow(); }); return vitaFx({ ser: 4, money: -15, _r: 'Tre ore a tavola e il caffè sul divano. Torni a casa con le vaschette degli avanzi.' }); }],
-        ['Questa settimana non riesco', () => { VF().fam.gen.forEach(g => { g.v = clamp(g.v - 4, 0, 100); }); return vitaFx({ _r: '«Va bene, sarà per la prossima.» Il tono dice il contrario.' }); }]] },
+    prep: (c, d) => Object.assign(d, { busy: vitaSunBusy(), kids: vitaKidsTxt() }),
+    b: (c, d) => `La mamma: «Domenica vieni a pranzo? È da un po' che non ti vediamo. Faccio le lasagne.${d.kids ? ` E porta ${d.kids}, che i nonni non li vedono da settimane.` : ''}»${d.busy ? '\n\nDomenica però giochi.' : ''}`, def: 0,
+    o: [[(c, d) => d.busy ? 'Domenica sera, dopo la partita' : 'Ci vado, e porto il dolce', (c, m) => { VF().fam.gen.forEach(g => { g.v = clamp(g.v + (m.data.busy ? 6 : 8), 0, 100); g.lc = bondNow(); }); return vitaFx({ ser: 4, money: -15, _r: m.data.busy ? 'Cena dalla mamma dopo la partita: le lasagne riscaldate sono ancora più buone.' : 'Tre ore a tavola e il caffè sul divano. Torni a casa con le vaschette degli avanzi.' }); }],
+        [(c, d) => d.busy ? 'La prima domenica di sosta' : 'Questa settimana non riesco', (c, m) => { VF().fam.gen.forEach(g => { g.v = clamp(g.v + (m.data.busy ? 2 : -4), 0, 100); }); return vitaFx({ _r: m.data.busy ? '«Allora alla sosta. Segno sul calendario.»' : '«Va bene, sarà per la prossima.» Il tono dice il contrario.' }); }]] },
   { k: 'va_lontani', once: 999, from: 'Mamma', when: () => false, t: 'Quando torni a casa?',
     prep: (c, d) => Object.assign(d, { dove: vaWhere() || 'là', km: vaParKm() }),
     b: (c, d) => `La mamma, al telefono: «Ci manchi. ${d.km >= 1500 ? 'Papà dice che potremmo prendere un aereo e venire noi a ' + d.dove + ', se non disturbiamo.' : 'Papà dice che potremmo venire noi a ' + d.dove + ' per un weekend, se non disturbiamo.'} Oppure torni tu, quando hai un giorno libero?»`, def: 0,
@@ -1092,15 +1131,18 @@ const VP_PROP = {
 };
 function vpPropHTML(pa) {
   const v = V(), l = Object.entries(VP_PROP).filter(([k, x]) => x.ok(pa, v));
-  return l.length ? `<h3 style="margin-top:12px">Le tue proposte</h3><div class="row" style="gap:6px;flex-wrap:wrap">${l.map(([k, x]) => `<button data-vprop="${k}"${k === 'lascia' ? ' class="no"' : ''}>${x.n}</button>`).join('')}</div>` : '';
+  return l.length ? `<h3 style="margin-top:12px">Le tue proposte</h3><div class="row" style="gap:6px;flex-wrap:wrap">${l.map(([k, x]) => `<button data-vprop="${k}"${k === 'lascia' ? ' class="no"' : ''}>${k === 'figlio' && V().figli.length ? 'Facciamo un altro figlio?' : x.n}</button>`).join('')}</div>` : '';
 }
 function vfxT(o) { return vitaFx(o)._r || ''; }
 // l'esito di una proposta (subito o dopo che ci ha pensato): applica e racconta
 function vpOutcome(k, d) {
   const v = V(), pa = v.partner, now = bondNow(); if (!pa) return '';
-  const g = vitaPn(pa.g), n = pa.n, yes = th => R() < clamp((pa.v - 30) / 50, 0.05, 0.95) * th, cl = vitaClubNow(), c = cl != null ? S.clubs[cl] : null;
+  const g = vitaPn(pa.g), n = pa.n, yes = th => R() < clamp((pa.v - 30) / 50, 0.05, 0.85) * th, cl = vitaClubNow(), c = cl != null ? S.clubs[cl] : null;
   if (k === 'conv') { if (yes(1.1)) { pa.conv = true; pa.home = null; if (c && !c.nat && vitaKm(cl) > 60) v.home = { city: c.city, geo: c.geo, lon: c.lon }; return `${n}: «Sì! Non aspettavo altro.» Scatoloni, mobili da montare e la prima cena nella casa vostra a ${v.home.city}. ` + vfxT({ v: 10, ser: 6, money: -1500 }); } return `${n}: «Forse è ancora presto. Stiamo bene così, aspettiamo un po'.» ` + vfxT({ v: -2 }); }
   if (k === 'sposa') { if (yes(1)) { pa.wed = S.season * 52 + (S.week < 38 ? 46 : 98); pa.wm = {}; return `${n} ha detto sì! Le nozze saranno in estate, a campionato finito: dove farle lo decidete nei prossimi mesi. ` + vfxT({ v: 12, ser: 8 }); } return `${n} si è commoss${g.o}, ma ha chiesto tempo: «Non adesso, ti prego. Non è un no per sempre.» ` + vfxT({ v: -5 }); }
+  if (k === 'figlio') { const nf = v.figli.length, young = v.figli.some(f => now - f.b < 78), pAge = pa.eta + vitaAge(pa.since);   // V.0.44.0: con altri figli, uno appena nato o in là con gli anni il sì non è scontato
+    const th = (nf === 0 ? 0.9 : nf === 1 ? 0.65 : nf === 2 ? 0.4 : 0.2) * (young ? 0.35 : 1) * (pAge >= 42 ? 0.4 : pAge >= 38 ? 0.7 : 1);
+    if (!yes(th)) return `${n}: «${young ? 'Ma se ' + v.figli[v.figli.length - 1].n + ' è ancora piccolissim' + (v.figli[v.figli.length - 1].g === 'f' ? 'a' : 'o') + '! Dormiamo tre ore a notte.' : nf >= 2 ? 'Siamo già in ' + (nf + 2) + ': la casa, la macchina, i soldi… Io sto bene così.' : pAge >= 40 ? 'Ci ho pensato tanto. Credo che per me il momento sia passato.' : 'Non adesso. Ne riparliamo più avanti.'}» ` + vfxT({ v: -2 }); }
   if (k === 'figlio') { if (yes(1)) { v.trying = { at: now + rint(3, 30) }; return `${n}: «Sì. Ci pensavo anch'io.» Da adesso ci provate: può volerci qualche settimana o qualche mese. ` + vfxT({ v: 10, ser: 5 }); } return `${n}: «Non ora: ho appena ${pick(['cambiato lavoro', 'cominciato un progetto importante', 'bisogno di stare tranquill' + g.o + ' per un po\''])}. Riparliamone più avanti.» ` + vfxT({ v: -3 }); }
   if (k === 'casa') { if (!yes(1.3)) return `${n}: «Adesso no, stiamo bene qui.» ` + vfxT({ v: -1 });
     if (d === 1) return `${n} è d'accordo: trasloco in una casa più grande, con una stanza in più e un balcone. ` + vfxT({ v: 6, ser: 6, money: -3000 });
@@ -1120,7 +1162,7 @@ async function vpPropose(k) {
   if (k === 'casa') { const r = await modal('Cambiamo casa', `Che casa cercate? ${c && !c.nat && vitaKm(cl) > 60 ? 'Adesso vivete a ' + esc(v.home.city) + ', a ' + vitaKm(cl) + ' km dal campo.' : ''}`, [['Annulla'], ['Più grande'], ['Vicino al campo'], ['Vicino ai tuoi genitori']]); if (r.i <= 0) return ''; d = r.i; }
   if (k === 'lascia') { const r = await modal('Lasciarsi', `Vuoi davvero chiudere la storia con ${esc(n)}?`, [['No'], ['Sì, è finita', 'danger']]); if (r.i !== 1) return ''; }
   v.cd['pr' + k] = now;
-  const intro = { conv: `Stasera, a cena, gliel'hai chiesto: «E se andassimo a vivere insieme?»`, sposa: 'Una cena speciale, l\'anello in tasca, il cuore a mille. Ti sei inginocchiat' + (S.player.sesso === 'f' ? 'a' : 'o') + '.', figlio: 'Sul divano, a fine giornata, gliel\'hai detto: «Vorrei un figlio con te.»', casa: 'Gli hai proposto di cambiare casa.', vicino: '«Così non possiamo andare avanti: vieni a vivere vicino a me?»' }[k];
+  const intro = { conv: `Stasera, a cena, gliel'hai chiesto: «E se andassimo a vivere insieme?»`, sposa: 'Una cena speciale, l\'anello in tasca, il cuore a mille. Ti sei inginocchiat' + (S.player.sesso === 'f' ? 'a' : 'o') + '.', figlio: v.figli.length ? `Sul divano, con ${v.figli.length > 1 ? 'i bambini' : v.figli[0].n} che finalmente dorm${v.figli.length > 1 ? 'ono' : 'e'}: «E se ne facessimo un altro?»` : 'Sul divano, a fine giornata, gliel\'hai detto: «Vorrei un figlio con te.»', casa: 'Gli hai proposto di cambiare casa.', vicino: '«Così non possiamo andare avanti: vieni a vivere vicino a me?»' }[k];
   if (intro) {
     if (k === 'sposa') { S.player.money = Math.max(0, S.player.money - 2000); }
     if (['conv', 'sposa', 'figlio', 'casa', 'vicino'].includes(k) && R() < 0.35) { (v.pend = v.pend || []).push({ k, d, at: now + rint(1, 2) }); vpMsg(k, `${intro}\n\n${n} ti ha guardato a lungo: «Fammi pensare qualche giorno. È una cosa importante.»`); return `${n} ci vuole pensare: la risposta arriverà in Posta.`; }

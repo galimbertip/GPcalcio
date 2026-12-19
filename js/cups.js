@@ -680,9 +680,13 @@ function wxTop() { try { const id = cupMyClub(), c = id != null ? S.clubs[id] : 
 function cupDrawNote(o, pairs, seeded) {
   const me = cupMyClub(); if (me == null || !pairs || pairs.length < 2 || !pairs.some(p => p.includes(me))) return;
   const mine = pairs.find(p => p.includes(me)), opp = mine[0] === me ? mine[1] : mine[0];
-  addMsg(o.comp, `Sorteggio: ${o.comp} — ${o.round}`, `${seeded ? 'Accoppiamenti secondo il tabellone.' : 'Sorteggio integrale.'} Per la tua squadra: ${cupName(mine[0])} – ${cupName(mine[1])}${o.legs === 2 ? ' (andata e ritorno)' : ''}.\n\nTutti gli accoppiamenti:\n${pairs.map(p => cupName(p[0]) + ' – ' + cupName(p[1])).join('\n')}`,
+  const full = `${seeded ? 'Accoppiamenti secondo il tabellone.' : 'Sorteggio integrale.'} Per la tua squadra: ${cupName(mine[0])} – ${cupName(mine[1])}${o.legs === 2 ? ' (andata e ritorno)' : ''}.\n\nTutti gli accoppiamenti:\n${pairs.map(p => cupName(p[0]) + ' – ' + cupName(p[1])).join('\n')}`;
+  // V.0.44.0: niente spoiler: l'esito si scopre guardando il sorteggio (o subito, se si vuole)
+  const m = addMsg(o.comp, `Sorteggio: ${o.comp} — ${o.round}`, `Oggi il sorteggio di ${o.comp} (${o.round}). ${seeded ? 'Accoppiamenti secondo il tabellone.' : 'Sorteggio integrale: può capitare chiunque.'}\n\nGuardalo dal vivo, oppure scopri subito con chi giocherete.`,
     { type: 'draw', dp: pairs.map(p => p.map(String)), dn: o.comp + ' · ' + o.round, dme: String(me) });
-  if (typeof socAdd === 'function') socAdd('club', '@' + socSlug(S.clubs[me].name), `🎱 ${o.comp}, ${o.round}: sarà ${cupName(mine[0])} – ${cupName(mine[1])}!`);
+  if (m) { m.dfull = full; m.pre = 1; }   // arriva prima della partita, non dopo
+  const soc = ['@' + (typeof socSlug === 'function' ? socSlug(S.clubs[me].name) : 'club'), `🎱 ${o.comp}, ${o.round}: sarà ${cupName(mine[0])} – ${cupName(mine[1])}!`];
+  if (m) m.dsoc = soc; else if (typeof socAdd === 'function') socAdd('club', soc[0], soc[1]);   // il post del club arriva quando scopri il sorteggio
 }
 function drawShow(m) {
   const pairs = m.dp, nm = id => cupName(isNaN(+id) ? id : +id), me = m.dme;
@@ -697,7 +701,7 @@ function drawShow(m) {
   box.querySelector('#drSkip').onclick = () => { fast = true; clearTimeout(t); step(); };
   box.querySelector('#drClose').onclick = () => { clearTimeout(t); box.remove(); };
 }
-if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-draw]'); if (!b) return; const m = S.msgs.find(z => z.id === +b.dataset.draw); if (m) drawShow(m); });
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-draw]'); if (!b) return; const m = S.msgs.find(z => z.id === +b.dataset.draw); if (!m) return; if (m.dfull) { m.body = m.dfull; delete m.dfull; m.dseen = 1; if (m.dsoc && typeof socAdd === 'function') socAdd('club', m.dsoc[0], m.dsoc[1]); delete m.dsoc; saveLocal(); } if (b.dataset.now) render(); else { drawShow(m); render(); } });
 
 /* ---------- V.0.41.0: riforme dei campionati ----------
    Le regole valgono per tutte le modalità (calciatore, allenatore, dirigente, presidente, procuratore).
@@ -748,13 +752,13 @@ function rulesWeek() {
     if (ids.length) {
       RR.next = { s: S.season + 1, ids };
       const fs = ids.map(id => REFORMS.find(f => f.id === id));
-      addMsg('Federazione', ids.length > 1 ? `Approvate ${ids.length} riforme per il ${seasonLabel(S.season + 1)}` : `Riforma approvata: ${fs[0].t}`, fs.map(f => `<b>${esc(f.t)}</b><br>${esc(f.b)}`).join('<br><br>') + `<br><br><span class="mute">Entra in vigore dalla prossima stagione (${seasonLabel(S.season + 1)}). Le regole sono in «Campionati».</span>`);
+      addMsg('Federazione', ids.length > 1 ? `Approvate ${ids.length} riforme per il ${seasonLabel(S.season + 1)}` : `Riforma approvata: ${fs[0].t}`, fs.map(f => `${f.t.toUpperCase()}\n${f.b}`).join('\n\n') + `\n\nEntra in vigore dalla prossima stagione (${seasonLabel(S.season + 1)}). Le regole sono in «Campionati».`);   // V.0.44.0: la Posta è testo semplice
     }
   }
   if (S.week === 1 && RR.next && S.season >= RR.next.s) {
     const fs = RR.next.ids.map(id => REFORMS.find(f => f.id === id)).filter(Boolean);
     fs.forEach(f => f.fx(RR.cur)); RR.log.push({ s: S.season, ids: RR.next.ids }); if (RR.log.length > 40) RR.log.shift(); RR.next = null;
-    if (fs.length) addMsg('Federazione', 'Da oggi in vigore: ' + fs.map(f => f.t).join(' · '), `Comincia la stagione ${seasonLabel(S.season)} con le nuove regole.<br><br>` + rulesListHTML());
+    if (fs.length) addMsg('Federazione', 'Da oggi in vigore: ' + fs.map(f => f.t).join(' · '), `Comincia la stagione ${seasonLabel(S.season)} con le nuove regole:\n\n` + rulesListHTML().replace(/<li>/g, '• ').replace(/<\/li>/g, '\n').replace(/<[^>]+>/g, '').trim());
   }
 }
 function rulesListHTML() {
@@ -784,5 +788,5 @@ function rulesUnderCheck(co, j, r) {
   if (n >= need) return;
   if (co.board && co.board.conf != null) co.board.conf = Math.max(0, co.board.conf - 2);
   co.undF = co.undF || {}; const k = S.season; co.undF[k] = (co.undF[k] || 0) + 1;
-  if (co.undF[k] === 1 || co.undF[k] === 3) addMsg('Lega — giudice sportivo', 'Regola degli under non rispettata', `Contro ${esc(S.clubs[r.opp] ? S.clubs[r.opp].name : 'l\'avversario')} in campo c'erano ${n} under invece di ${need}. Ammenda alla società${co.undF[k] >= 3 ? ' e, alla prossima, il presidente vuole parlarti' : ''}. Controlla la formazione: le regole sono in «Campionati».`);
+  if (co.undF[k] === 1 || co.undF[k] === 3) addMsg('Lega — giudice sportivo', 'Regola degli under non rispettata', `Contro ${S.clubs[r.opp] ? S.clubs[r.opp].name : 'l\'avversario'} in campo c'erano ${n} under invece di ${need}. Ammenda alla società${co.undF[k] >= 3 ? ' e, alla prossima, il presidente vuole parlarti' : ''}. Controlla la formazione: le regole sono in «Campionati».`);
 }
