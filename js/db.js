@@ -1,4 +1,4 @@
-/* GPverse · GP Calcio — il mondo persistente (carriera da calciatore).
+/* GPverse · Novanta — il mondo persistente (carriera da calciatore).
    Ogni prima squadra ha una rosa vera di giocatori con nome, età, attributi, potenziale, contratto e storico;
    ogni squadra ha il suo allenatore con attributi e storico delle panchine. Le rose non si rifanno da zero:
    i giocatori crescono, invecchiano, si ritirano, scadono i contratti e c'è il calciomercato (estate e gennaio).

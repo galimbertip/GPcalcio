@@ -1,4 +1,4 @@
-/* GP Calcio — nomi e cognomi dei giocatori dei paesi aggiunti con la V.0.24.0 (i sei paesi di prima hanno i loro in abroad.js) */
+/* Novanta — nomi e cognomi dei giocatori dei paesi aggiunti con la V.0.24.0 (i sei paesi di prima hanno i loro in abroad.js) */
 const WN = {
   BEL: [['Lucas', 'Arthur', 'Louis', 'Noah', 'Jules', 'Victor', 'Jonas', 'Thibaut', 'Kevin', 'Romelu', 'Youri', 'Axel', 'Arne', 'Charles', 'Jérémy', 'Senne', 'Wout', 'Zeno'],
         ['Peeters', 'Janssens', 'Maes', 'Jacobs', 'Mertens', 'Willems', 'Claes', 'Goossens', 'Wouters', 'De Smet', 'Dubois', 'Lambert', 'Dupont', 'Vermeulen', 'De Bruyne', 'Hermans', 'Lemaire', 'Martens']],

@@ -1,4 +1,4 @@
-/* GP Calcio — vita di squadra e relazioni (V.0.11.0)
+/* Novanta — vita di squadra e relazioni (V.0.11.0)
    - Rapporti uno a uno con i compagni (amico, buon rapporto, freddo, rivale, mentore) e gruppi dello spogliatoio (veterani e giovani, il senatore).
    - Iniziative proposte da te (pizzata, cena, calcetto, serata Champions, grigliata, gita, compleanno, gruppo WhatsApp, scherzo,
      allenamento extra, discoteca, visita benefica): chi viene e chi no, costi, rischi, effetti.

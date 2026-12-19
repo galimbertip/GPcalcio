@@ -1,4 +1,4 @@
-/* GP Calcio — giocatori più ricchi (V.0.20.2)
+/* Novanta — giocatori più ricchi (V.0.20.2)
    - Stile di gioco oltre alla posizione (difensore che marca o che imposta, regista, incursore, punta di peso…),
      ricavato dagli attributi: in Cerca giocatori (anche come filtro), in Tattica, in Squadra, nelle schede.
    - Prima e seconda nazionalità, con la bandiera; stranieri nelle squadre italiane (soprattutto in Serie A e B).

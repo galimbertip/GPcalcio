@@ -1,4 +1,4 @@
-/* GPverse — GP Calcio — stile ispirato ai gestionali calcistici */
+/* GPverse — Novanta — stile ispirato ai gestionali calcistici */
 :root{
   --bg:#14161d; --panel:#1e222c; --panel2:#262b37; --line:#323848; --txt:#e6e8ee; --mute:#9097a8;
   --head1:#2a1458; --head2:#4a2596; --acc:#7c4dff; --gold:#d4af37; --ok:#3fb950; --bad:#f0524f; --warn:#e3a008;
@@ -410,3 +410,5 @@ tr.lm-sub td{background:rgba(127,127,127,.07)}
 .fam-v{padding:8px 0;border-bottom:1px solid var(--line)}.fam-h{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;margin-bottom:2px}
 .pl-tip{position:absolute;z-index:9999;display:none;min-width:200px;max-width:240px;padding:8px 10px;border-radius:10px;background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:.85rem;pointer-events:none;line-height:1.35}
 .sch-t td{padding:2px 6px}.sch-b{min-width:30px;padding:2px 8px;font-weight:700}.sch-b.on{background:var(--gold,#d4a017);color:#111;border-color:transparent}
+
+.gp .nvmark{flex:none;display:block}.herologo .nvmark{display:block;margin:0 auto}

@@ -1,4 +1,4 @@
-/* GP Calcio — osservatori e mercato in uscita (V.0.15.0)
+/* Novanta — osservatori e mercato in uscita (V.0.15.0)
    - Osservatori veri (allenatore): nome, bravura, zona. Tre incarichi: un giocatore, il prossimo avversario
      (relazione prima della partita, squadra preparata), una ricerca (ruolo, età, zona: Nord, Centro, Sud, estero).
    - Da calciatore: gli osservatori delle altre squadre vengono a vederti; se giochi bene l'interesse cresce

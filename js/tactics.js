@@ -1,4 +1,4 @@
-/* GP Calcio — posizioni, tattica e amichevoli (V.0.14.0)
+/* Novanta — posizioni, tattica e amichevoli (V.0.14.0)
    - Ogni giocatore ha una sua posizione naturale e un grado di adattamento alle altre (1-20): naturale, adatto,
      adattabile, fuori ruolo. Si impara giocando. Chi gioca fuori posizione rende meno.
    - Da allenatore: due disposizioni come in FM (in possesso e non possesso), più moduli, posizioni personalizzabili

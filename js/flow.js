@@ -1,4 +1,4 @@
-/* GP Calcio — la settimana a tappe (V.0.16.0)
+/* Novanta — la settimana a tappe (V.0.16.0)
    Il mondo si simula ancora settimana per settimana, ma la settimana si vive giorno per giorno:
    «Continua» diventa «Prossima notizia» finché ci sono notizie nuove, «Guarda la partita» il giorno della partita
    (che comincia solo quando premi «Via!»), poi le notizie del dopo partita, e solo alla fine «Avanza».

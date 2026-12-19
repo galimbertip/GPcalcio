@@ -1,4 +1,4 @@
-/* GPverse — GP Calcio — interfaccia */
+/* GPverse — Novanta — interfaccia */
 'use strict';
 
 const $ = s => document.querySelector(s);
@@ -181,16 +181,16 @@ function modal(title, body, buttons, getter) {
   });
 }
 function verTag() { return `<div class="ver">GPverse · ${GAME.name} ${GAME.version}</div>`; }
-function logoHTML() { return `<div class="gp">${gpMark(34)}<div>GPverse<small>${GAME.name} · ${GAME.version}</small></div></div>`; }
+function logoHTML() { return `<div class="gp">${nvMark(34)}<div>${GAME.name}<small>GPverse · ${GAME.version}</small></div></div>`; }
 
 /* ================= schermata iniziale ================= */
 function showTitle() {
   TITLE_ON = true;
   const act = slotsGet().find(x => x.act), many = slotsAll().filter(x => x.loc || x.act || x.cl);
   document.body.innerHTML = `<div class="screen"><div class="hero">
-    <div class="herologo">${gpMark(96)}</div>
+    <div class="herologo">${nvMark(110)}</div>
     <h1>${GAME.name}</h1>
-    <div class="mute">GPverse · ${GAME.version} · ${GAME.tag}</div>
+    <div class="mute">${GAME.tag} · GPverse ${gpMark(16)} · ${GAME.version}</div>
     <p class="mute" style="max-width:520px;margin:18px auto">Una vita intera nel calcio: dal primo calcio a un pallone fino alla Serie A… o alla Terza Categoria. Decidi tu, il campo farà il resto.</p>
     <div class="row" style="justify-content:center;margin-top:22px">
       ${hasLocal() ? `<button class="pri" id="bLoad">Continua${act && act.nome ? ' — ' + esc(act.nome) : ' la carriera'}</button>` : ''}
@@ -1504,6 +1504,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
+  ['V.0.52.0', ['Il gioco ha il suo nome: Novanta. E il suo logo, il cronometro dei 90 minuti', 'Le tue carriere restano dove le hai lasciate']],
   ['V.0.51.0', ['La schedina: ogni settimana 14 partite di Serie A e B, doppie e triple, il consiglio del ricevitore. Nella pagina Vita', 'Il pronostico d\'inizio stagione dell\'opinionista e, a fine stagione, il suo bilancio con il voto', 'Sul computer: passando il mouse sul nome di un giocatore compare la sua scheda rapida']],
   ['V.0.50.0', ['Alla creazione scegli chi ti piace (anche «lo scoprirò crescendo») e la squadra del cuore', 'L\'orientamento può cambiare negli anni; se ti piacciono ragazze e ragazzi, negli incontri capita l\'uno o l\'altra', 'Coppie di due uomini: unione civile, affido o adozione; e la scelta di dirlo (o no) in pubblico']],
   ['V.0.49.0', ['Le decisioni si prendono in famiglia: un\'offerta lontana, il lavoro del partner in un\'altra città, la voglia di provare l\'estero o un grande club. Ognuno dice la sua, ascolti, proponi un compromesso o insisti, poi decidete insieme', 'Cambiare ruolo: con l\'età il mister può farti arretrare (come Matthäus, Pirlo, Zambrotta) o puoi chiederlo tu; dieci settimane per impararlo. Da allenatore riconverti i tuoi giocatori', 'Rivalità e derby: le partite contro le rivali storiche contano di più', 'La squadra del cuore: le offerte delle rivali pesano, e puoi dire «con loro mai»']],
@@ -1588,6 +1589,7 @@ function msgIcon(m) {
   return 'mail';
 }
 // il logo GPverse: monogramma GP oro su viola
+function nvMark(sz) { const id = 'nv' + sz + Math.floor(Math.random() * 1e6); return `<svg class="nvmark" width="${sz}" height="${sz}" viewBox="0 0 64 64" aria-label="Novanta"><defs><linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b1f7a"/><stop offset="1" stop-color="#140b2e"/></linearGradient><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d4a017"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#${id}b)"/><circle cx="32" cy="32" r="24.5" fill="none" stroke="#ffffff22" stroke-width="4"/><circle cx="32" cy="32" r="24.5" fill="none" stroke="url(#${id}g)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="115.5 154" transform="rotate(-90 32 32)"/><rect x="29.5" y="1" width="5" height="4" rx="1" fill="url(#${id}g)"/><text x="32" y="39" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="19" fill="#f4efff">90'</text></svg>`; }
 function gpMark(sz) { return `<svg class="gpmark" width="${sz}" height="${sz}" viewBox="0 0 64 64" aria-label="GPverse"><defs><linearGradient id="gpv${sz}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b1f7a"/><stop offset="1" stop-color="#140b2e"/></linearGradient><linearGradient id="gpg${sz}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#d4a017"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#gpv${sz})" stroke="url(#gpg${sz})" stroke-width="3"/><path d="M27 20.5a11.5 11.5 0 1 0 0 23h1.5V33H22" fill="none" stroke="url(#gpg${sz})" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M37.5 43.5V20.5h6a6.5 6.5 0 0 1 0 13h-6" fill="none" stroke="url(#gpg${sz})" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="51" cy="50" r="2.2" fill="#ffe08a"/></svg>`; }
 
 VIEWS.cal = () => calView();   // V.0.44.0: il calendario anche da calciatore

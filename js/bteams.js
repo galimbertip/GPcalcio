@@ -1,4 +1,4 @@
-/* GP Calcio — prime e seconde squadre (V.0.17.3)
+/* Novanta — prime e seconde squadre (V.0.17.3)
    Le Under 23 di Serie C (es. Bergamo Nerazzurra Under 23) e Milan Futuro sono la seconda squadra di un club:
    - non possono giocare nella stessa categoria della prima squadra né sopra: se salgono troppo restano sotto
      (scambiando il posto con la migliore di quella categoria), se la prima squadra scende al loro livello scendono;

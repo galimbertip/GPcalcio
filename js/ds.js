@@ -1,4 +1,4 @@
-/* GP Calcio — il DS in stagione (V.0.20.1)
+/* Novanta — il DS in stagione (V.0.20.1)
    - Il rapporto con l'allenatore (0-100) e le riunioni: «fallo giocare» (campionato o coppa, per valutarlo),
      confronto sulla squadra, indicazioni sulla gestione (giovani, titolari, turnover).
    - Il mister ti cerca: rinforzi, giocatori scontenti, liti, procuratori che propongono i loro assistiti.

@@ -1,4 +1,4 @@
-/* GP Calcio — le nazionali di tutti i paesi (V.0.23.1)
+/* Novanta — le nazionali di tutti i paesi (V.0.23.1)
    - Circa 100 nazionali con la loro confederazione e una forza di base; la forza vera mescola la base con i migliori
      giocatori dell'anagrafe di quel paese (prima nazionalità). Ranking tipo Elo che si muove con i risultati.
    - Calendario a cicli, come nella realtà (stagione = estate dell'anno dopo):

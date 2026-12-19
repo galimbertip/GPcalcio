@@ -1,4 +1,4 @@
-/* GPverse — GP Calcio — interfaccia della carriera da allenatore (V.0.3.0) */
+/* GPverse — Novanta — interfaccia della carriera da allenatore (V.0.3.0) */
 'use strict';
 
 const CMENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['lavoro', 'Lavoro'], ['societa', 'Richieste alla società'], ['patentini', 'Patentini'], ['squadra', 'Squadra'], ['tattica', 'Tattica'], ['cmerc', 'Mercato'], ['oss', 'Osservatori'], ['staff', 'Staff'], ['spog', 'Spogliatoio'],

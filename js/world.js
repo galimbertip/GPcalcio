@@ -1,4 +1,4 @@
-/* GP Calcio — il mondo, prima parte (V.0.23.0)
+/* Novanta — il mondo, prima parte (V.0.23.0)
    - Classifiche dei singoli per ogni campionato: marcatori, assist, media voto (dalle statistiche vere).
    - Premi di fine stagione: Pallone d'Oro (tutti i campionati del gioco, anche tu da calciatore), Golden Boy (under 21),
      capocannoniere di ogni campionato. Albo d'oro.

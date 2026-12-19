@@ -1,4 +1,4 @@
-/* GP Calcio — altri paesi e nazionale (V.0.13.0)
+/* Novanta — altri paesi e nazionale (V.0.13.0)
    - Campionati esteri simulati settimana per settimana con le loro regole: Inghilterra (Premier League, Championship),
      Spagna (LaLiga, Segunda División), Germania (Bundesliga, 2. Bundesliga), Francia (Ligue 1, Ligue 2),
      Portogallo (Liga Portugal), Olanda (Eredivisie). Club con nomi di fantasia come quelli italiani, rose vere nell'anagrafe

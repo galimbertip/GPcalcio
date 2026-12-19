@@ -1,4 +1,4 @@
-/* GPverse — GP Calcio — dati di base
+/* GPverse — Novanta — dati di base
    (c) GPverse. Città reali, club e persone di fantasia. */
 'use strict';
 

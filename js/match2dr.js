@@ -1,4 +1,4 @@
-/* GP Calcio — partita 2D, movimento fluido e grafica nuova (V.0.21.0)
+/* Novanta — partita 2D, movimento fluido e grafica nuova (V.0.21.0)
    Il racconto della partita (azioni, passaggi, tiri, gol: lmBall in match2d.js) resta lo stesso: cambia come si vede.
    - I giocatori corrono davvero: ognuno ha una posizione che insegue il suo posto con una velocità massima
      (niente salti quando cambia il possesso); la squadra passa con gradualità dalla forma d'attacco a quella difensiva

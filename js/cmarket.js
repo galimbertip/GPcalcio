@@ -1,4 +1,4 @@
-/* GP Calcio — il mercato da allenatore (V.0.12.1)
+/* Novanta — il mercato da allenatore (V.0.12.1)
    In Italia l'allenatore non compra da solo: indica al direttore sportivo chi vuole e chi può partire.
    - Pagina Mercato (primo allenatore della prima squadra): sessioni vere, budget per i cartellini e spazio per gli ingaggi
      che la società ti mette a disposizione, ricerca con filtri e livello stimato (più preciso se sai leggere le partite).

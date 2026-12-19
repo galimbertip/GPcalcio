@@ -1,4 +1,4 @@
-/* GPverse — GP Calcio — carriera da presidente (V.0.8.0)
+/* GPverse — Novanta — carriera da presidente (V.0.8.0)
    Compri (o ti affidano) una società: bilancio, stadio, tifosi, sponsor, nomine di allenatore e DS.
    Il mercato lo fa il tuo DS (le regole delle altre squadre), dentro il budget e il tetto ingaggi che decidi tu. */
 'use strict';

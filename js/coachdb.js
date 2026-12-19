@@ -1,4 +1,4 @@
-/* GP Calcio — l'anagrafe anche per l'allenatore (V.0.17.2)
+/* Novanta — l'anagrafe anche per l'allenatore (V.0.17.2)
    La prima squadra che alleni è fatta dei giocatori veri dell'anagrafe (gli stessi che vedi nelle schede, nel
    mercato degli altri e nelle carriere): la rosa dell'allenatore è collegata giocatore per giocatore (x.db).
    Il mercato pesca dall'anagrafe: categorie vicine, svincolati, giovani delle serie inferiori, estero.

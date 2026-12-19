@@ -1,4 +1,4 @@
-/* GP Calcio — statistiche vere, partita per partita (V.0.20.0)
+/* Novanta — statistiche vere, partita per partita (V.0.20.0)
    Ogni partita delle prime squadre (campionati italiani ed esteri, coppe) assegna presenze, titolarità, gol, assist,
    pagelle e cartellini ai giocatori dell'anagrafe. La partita che guardi in 2D vale per quello che si è visto
    (riepilogo di fine partita); le altre si simulano con il risultato vero: gioca chi è più forte, con un po' di turnover.

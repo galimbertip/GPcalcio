@@ -1,4 +1,4 @@
-/* GP Calcio — coppe, playoff, playout e coppe europee (V.0.10.0)
+/* Novanta — coppe, playoff, playout e coppe europee (V.0.10.0)
    Regole 2026/27 (FIGC, Lega B, Lega Pro, LND, UEFA), adattate alle dimensioni del nostro mondo:
    - Serie A: retrocedono 18ª, 19ª e 20ª. 1ª-4ª Champions, 5ª Europa League, 6ª Conference; la vincitrice di Coppa Italia va in Europa League.
    - Serie B: 1ª e 2ª promosse, playoff 3ª-8ª (turno preliminare 5ª-8ª e 6ª-7ª, semifinali e finale andata/ritorno; niente playoff se la 3ª ha 14 punti

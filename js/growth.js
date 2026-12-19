@@ -1,4 +1,4 @@
-/* GP Calcio — crescita, allenamento individuale, affiatamento, numeri di maglia (allenatore, V.0.18.0)
+/* Novanta — crescita, allenamento individuale, affiatamento, numeri di maglia (allenatore, V.0.18.0)
    - Crescita settimanale: i giovani (fino a 24 anni) crescono verso il loro potenziale più in fretta se giocano
      e se li alleni bene; dai 31 anni chi gioca poco cala un po' prima.
    - Allenamento individuale: una posizione da imparare (l'adattamento sale settimana dopo settimana, giocandoci

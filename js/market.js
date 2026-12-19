@@ -1,4 +1,4 @@
-/* GPverse — GP Calcio — calciomercato (V.0.7.0)
+/* GPverse — Novanta — calciomercato (V.0.7.0)
    Sessioni reali FIGC/LND, trattative a più passaggi (società e poi giocatore), prestiti e formule,
    osservatori e ricerca, procuratore e richieste di cessione per il calciatore. */
 'use strict';

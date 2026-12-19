@@ -1,4 +1,4 @@
-/* GPverse — GP Calcio — carriera da dirigente (V.0.4.0)
+/* GPverse — Novanta — carriera da dirigente (V.0.4.0)
    Diploma di Direttore Sportivo secondo il bando FIGC 2026/27 (CU 22). */
 'use strict';
 

@@ -1,4 +1,4 @@
-/* GP Calcio — il settore giovanile vero, uguale per tutte le modalità (V.0.25.0)
+/* Novanta — il settore giovanile vero, uguale per tutte le modalità (V.0.25.0)
    I ragazzi delle giovanili sono nell'anagrafe come tutti gli altri giocatori (x.cl = -3, x.yc = società, x.yk = squadra):
    da calciatore sono i tuoi compagni, da allenatore la tua rosa (giovanili) o il vivaio da cui pescare (prima squadra),
    da DS e presidente il vivaio da promuovere. Stessi ragazzi, stesse squadre, stessi campionati, stesse regole.

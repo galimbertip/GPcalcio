@@ -1,4 +1,4 @@
-/* GPverse — GP Calcio — interfaccia della carriera da dirigente (V.0.4.0) */
+/* GPverse — Novanta — interfaccia della carriera da dirigente (V.0.4.0) */
 'use strict';
 
 const XVIEWS = {}, XBIND = {};

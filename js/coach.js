@@ -1,4 +1,4 @@
-/* GPverse — GP Calcio — carriera da allenatore (V.0.3.0)
+/* GPverse — Novanta — carriera da allenatore (V.0.3.0)
    Patentini e abilitazioni secondo i comunicati FIGC 2025/26 e 2026/27. */
 'use strict';
 

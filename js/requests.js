@@ -1,4 +1,4 @@
-/* GPverse — GP Calcio — richieste alla società (V.0.9.0)
+/* GPverse — Novanta — richieste alla società (V.0.9.0)
    Come in Football Manager l'allenatore chiede alla dirigenza (stipendio, contratto, strutture, vivaio, staff, stadio,
    rinforzi, ritiro, amichevoli, affiliazione, obiettivi, fiducia). E anche il calciatore ha le sue richieste:
    prestito in una categoria superiore per mettersi in vetrina, adeguamento e prolungamento del contratto,

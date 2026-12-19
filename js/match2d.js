@@ -1,4 +1,4 @@
-/* GP Calcio — la partita in 2D (V.0.12.0, V.0.12.1)
+/* Novanta — la partita in 2D (V.0.12.0, V.0.12.1)
    La tua partita (campionato, coppe, playoff e playout) si gioca minuto per minuto, con la stessa media gol di prima:
    tiri, parate, pali, angoli, falli, cartellini, cambi (anche degli avversari).
    Si guarda dal vivo dopo "Continua", prima di vedere il risultato, su un campo visto dall'alto; a velocità variabile o solo le azioni salienti.

@@ -1,4 +1,4 @@
-/* GP Calcio — lo staff tecnico (V.0.19.2)
+/* Novanta — lo staff tecnico (V.0.19.2)
    Persone vere (nome, età, qualità 1-20, ingaggio, contratto) intorno all'allenatore: vice, collaboratori tecnici,
    preparatore atletico, preparatore dei portieri, match analyst, medico, fisioterapisti, mental coach, nutrizionista,
    team manager. Quanti e quali dipende dalla categoria; la società dà un budget per gli ingaggi dello staff.

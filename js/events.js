@@ -1,4 +1,4 @@
-/* GPverse · GP Calcio — imprevisti, scelte, compagni e disciplina della carriera da calciatore.
+/* GPverse · Novanta — imprevisti, scelte, compagni e disciplina della carriera da calciatore.
    In Posta arrivano situazioni da gestire: si sceglie una risposta e le conseguenze toccano fiducia del mister,
    rapporto con lo spogliatoio, morale, reputazione, condizione, soldi e attributi. Alcune scelte hanno un seguito
    nelle settimane successive. Se non rispondi entro una settimana vale la risposta di default.

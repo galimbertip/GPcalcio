@@ -1,4 +1,4 @@
-/* GP Calcio — stanchezza e stress dei giocatori (V.0.17.1)
+/* Novanta — stanchezza e stress dei giocatori (V.0.17.1)
    Il recupero va a giorni, non a clic: la stanchezza sale nel giorno della partita e poi cala ogni giorno
    (più in fretta con le sedute di recupero, più piano con carichi pesanti e per i più anziani).
    Si vede scendere mentre scorri la settimana e alla partita successiva conta quanto è rimasto.
