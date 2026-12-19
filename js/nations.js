@@ -361,3 +361,212 @@ function ctBind() {
   if ($('#bCtAuto')) $('#bCtAuto').onclick = () => { t.sq = null; saveLocal(); render(); };
   if ($('#bCtQuit')) $('#bCtQuit').onclick = () => { ctEnd('Dimissioni'); addMsg('GPverse', 'Dimissioni', 'Hai lasciato la nazionale.'); saveLocal(); render(); };
 }
+
+/* ================= V.0.48.0 — la federazione e le nazionali in tutte le modalità =================
+   Ogni federazione ha il suo organigramma (presidente, vice, segretario generale, CT, CT dell'Under 21, coordinatore delle giovanili,
+   capo delegazione) che cambia: elezioni ogni quattro anni, CT esonerati dopo un torneo andato male o una qualificazione mancata.
+   Da presidente di club voti alle elezioni federali, puoi entrare nel consiglio federale (e votare le riforme) e candidarti alla presidenza. */
+const FED_ROLE = { pres: 'Presidente', vice: 'Vicepresidente vicario', seg: 'Segretario generale', ct: 'Commissario tecnico', ct21: 'CT Under 21', coord: 'Coordinatore delle nazionali giovanili', capo: 'Capo delegazione' };
+const FED_FIX = { ITA: 'FIGC', ENG: 'Football Association', ESP: 'Federación Española', GER: 'Deutscher Fußball-Bund', FRA: 'Fédération Française', POR: 'Federação Portuguesa', NED: 'KNVB', BRA: 'CBF', ARG: 'AFA' };
+function fedName(c) { return FED_FIX[c] || 'Federazione di ' + ntName(c); }
+function fedPName(c) {
+  const n = typeof FXN !== 'undefined' && FXN[c];
+  if (c === 'ITA' || !n) return pick(NOMI) + ' ' + pick(COGNOMI);
+  return pick(n.nomi) + ' ' + pick(n.cogn);
+}
+let FED_TMP = [];
+function fedMkP(c, a0, a1) {
+  const f = S.fed && S.fed[c], used = new Set(FED_TMP.concat(f ? Object.values(f.st).map(x => x.n).concat(f.cons.map(x => x.n)) : []));
+  let n = fedPName(c); for (let i = 0; i < 8 && used.has(n); i++) n = fedPName(c); FED_TMP.push(n); if (FED_TMP.length > 30) FED_TMP.shift();
+  return { n, eta: rint(a0, a1), since: S.season };
+}
+function FEDS() { return S.fed || (S.fed = {}); }
+function fedOf(c) {
+  const F = FEDS(); if (F[c]) return F[c];
+  const f = { c, st: { pres: fedMkP(c, 55, 72), vice: fedMkP(c, 50, 68), seg: fedMkP(c, 45, 62), ct: fedMkP(c, 48, 66), ct21: fedMkP(c, 40, 58), coord: fedMkP(c, 45, 65), capo: fedMkP(c, 50, 70) }, hist: [], el: fedNextEl(), cons: [] };
+  if (c === 'ITA') f.cons = Array.from({ length: 6 }, () => fedMkP(c, 45, 70));
+  return F[c] = f;
+}
+function fedNextEl() { let y = S.season; while (y % 4 !== 0) y++; return y; }   // elezioni nelle stagioni 2028, 2032... (luglio)
+function fedLog(f, t) { f.hist.unshift({ s: S.season, t }); if (f.hist.length > 30) f.hist.pop(); }
+// il CT che vedi: se sei tu, sei tu
+function fedCT(c) { const t = typeof ctOf === 'function' ? ctOf() : null; if (t && t.c === c) return (S.player.nome + ' ' + S.player.cognome) + ' (tu)'; return fedOf(c).st.ct.n; }
+function fedNewCT(c, why) {
+  const f = fedOf(c), old = f.st.ct.n;
+  if (typeof ctOf === 'function' && ctOf() && ctOf().c === c) return;   // il CT sei tu: decide la tua carriera da allenatore
+  let nn = null;
+  if (c === 'ITA' && typeof freeCoaches === 'function' && typeof DB !== 'undefined' && DB) { const l = freeCoaches().map(z => [z, Object.values(z.a || {}).reduce((a, b) => a + b, 0)]).sort((a, b) => b[1] - a[1]); if (l.length && R() < 0.7) nn = { n: pick(l.slice(0, 4))[0].name, eta: rint(48, 66), since: S.season }; }
+  if (!nn && R() < 0.35) { nn = { n: f.st.ct21.n, eta: f.st.ct21.eta, since: S.season }; f.st.ct21 = fedMkP(c, 40, 56); fedLog(f, `Nuovo CT dell'Under 21: ${f.st.ct21.n}.`); }
+  f.st.ct = nn || fedMkP(c, 46, 64);
+  fedLog(f, `${old} lascia la panchina (${why}): il nuovo commissario tecnico è ${f.st.ct.n}.`);
+  if (c === 'ITA' || c === fedMine()) addMsg('Notizie', `${ntName(c)}: cambia il commissario tecnico`, `${fedName(c)}: ${old} lascia (${why}). Il nuovo CT è ${f.st.ct.n}.`);
+  if (S.exec && S.exec.fedP && S.exec.fedP.c === c) return;
+}
+function fedMine() { const id = typeof myClubNow === 'function' ? myClubNow() : null, c = id != null && S.clubs[id]; return c && c.nat ? c.nat : 'ITA'; }
+function fedSt() { return S.exec || null; }
+/* ---------- la settimana della federazione ---------- */
+function fedWeek() {
+  if (!S.nat || !S.nat.comps) return;
+  const w = S.week, Fs = Object.keys(NT).filter(c => c === 'ITA' || FEDS()[c]);
+  // dopo le qualificazioni: chi resta fuori cambia spesso il CT
+  if (w === 42) {
+    const qs = (S.nat.comps || []).filter(c => c.slots), inT = new Set((S.nat.tour || []).filter(T => T.st === 'grp').flatMap(T => T.teams));
+    Fs.forEach(c => { if (qs.some(cp => cp.groups.some(g => g.teams.includes(c))) && !inT.has(c) && R() < 0.7) fedNewCT(c, 'mancata qualificazione'); });
+  }
+  // i tornei finiti
+  (S.nat.tour || []).filter(T => T.st === 'end').forEach(T => Fs.forEach(c => {
+    const f = fedOf(c); f.td = f.td || []; if (!T.teams.includes(c) || f.td.includes(T.name)) return; f.td.push(T.name); if (f.td.length > 20) f.td.shift();
+    if (T.winner === c) fedLog(f, `${T.name} vinto con ${fedCT(c)} in panchina.`);
+    else if (NT[c][2] >= 82 && T.big !== 0 && R() < 0.45) fedNewCT(c, 'il torneo è andato male');
+  }));
+  // una volta l'anno: si invecchia, qualcuno cambia
+  if (w === 2) Fs.forEach(c => { const f = fedOf(c); f.yr = f.yr || S.season; if (f.yr === S.season) return; f.yr = S.season;
+    Object.entries(f.st).forEach(([r, x]) => { x.eta++; if (r !== 'pres' && r !== 'ct' && (x.eta >= 72 || R() < 0.06)) { const o = x.n; f.st[r] = fedMkP(c, 40, 62); fedLog(f, `${FED_ROLE[r]}: ${o} lascia, arriva ${f.st[r].n}.`); } });
+    f.cons.forEach((x, i) => { x.eta++; if (!x.me && (x.eta >= 75 || R() < 0.05)) { f.cons[i] = fedMkP(c, 45, 68); fedLog(f, `Consiglio federale: entra ${f.cons[i].n} al posto di ${x.n}.`); } });
+    if (R() < 0.05) fedNewCT(c, 'dimissioni'); });
+  // le elezioni federali (Italia con te dentro; all'estero in automatico)
+  Fs.forEach(c => { const f = fedOf(c); if (S.season >= f.el && w === 47) fedElect(c); });
+  if (S.mode === 'exec') fedExecWeek();
+}
+function fedCands(c) {
+  const f = fedOf(c), inc = f.st.pres, ch = fedMkP(c, 48, 66);
+  const PROG = [['giovani', 'più spazio ai giovani italiani e alle seconde squadre'], ['liberta', 'meno obblighi per le società, più libertà sul mercato'], ['dilett', 'più risorse ai dilettanti e ai campi'], ['stadi', 'stadi nuovi e diritti tv divisi meglio']];
+  const [p1, p2] = [pick(PROG), pick(PROG)];
+  return [{ n: inc.n, inc: 1, pr: p1 }, { n: ch.n, eta: ch.eta, pr: p2[0] === p1[0] ? PROG.find(x => x[0] !== p1[0]) : p2 }];
+}
+function fedElect(c) {
+  const f = fedOf(c), e = S.exec, me = c === 'ITA' && e && e.fedC && e.fedC.s === S.season;
+  f.el = S.season + 4;
+  const cand = f.cand && f.cand.s === S.season ? f.cand.l : fedCands(c);
+  let pv = 0.6;   // chi c'è già parte avanti
+  if (c === 'ITA' && f.myVote != null && f.myVote.s === S.season) pv += f.myVote.i === 0 ? 0.04 : -0.04;
+  if (me) { // ti sei candidato: contro il presidente in carica
+    const rep = e.rep || 0, cons = e.fedCons ? 8 : 0, p = clamp(0.12 + (rep + cons - 60) / 60, 0.05, 0.85);
+    const win = R() < p; const old = f.st.pres.n;
+    if (win) { f.st.pres = { n: S.player.nome + ' ' + S.player.cognome, eta: 0, since: S.season, me: 1 }; fedLog(f, `Elezioni: vince ${f.st.pres.n}, ${old} non è rieletto.`); fedBecomePres(c); }
+    else { fedLog(f, `Elezioni: ${old} rieletto, battuto ${S.player.nome} ${S.player.cognome}.`); e.rep = clamp(e.rep - 3, 0, 100); addMsg(fedName(c), 'Elezioni federali: non ce l\'hai fatta', `L'assemblea ha rieletto ${old}. Hai preso ${Math.round(p * 100 * (0.6 + R() * 0.5))}% dei voti: un buon risultato per la prima volta, ma non basta.`); }
+    e.fedC = null; return;
+  }
+  if (f.st.pres.me) { // eri tu il presidente federale: ti ricandidi
+    const fp = e.fedP, p = clamp(0.35 + ((fp && fp.conf) || 50) / 120, 0.2, 0.9);
+    if (R() < p) { fedLog(f, `Elezioni: ${f.st.pres.n} rieletto presidente.`); addMsg(fedName(c), 'Rieletto!', 'L\'assemblea ti conferma presidente federale per altri quattro anni.'); f.st.pres.since = S.season; if (fp) fp.conf = clamp(fp.conf + 10, 0, 100); return; }
+    const nn = { n: cand[1].n, eta: cand[1].eta || 58, since: S.season }; fedLog(f, `Elezioni: vince ${nn.n}, ${f.st.pres.n} non è rieletto.`); f.st.pres = nn; fedEndPres('Non rieletto'); return;
+  }
+  const keep = R() < pv, old = f.st.pres.n;
+  if (keep) { f.st.pres.since = S.season; fedLog(f, `Elezioni: ${old} rieletto presidente.`); }
+  else { f.st.pres = { n: cand[1].n, eta: cand[1].eta || 58, since: S.season }; fedLog(f, `Elezioni: vince ${f.st.pres.n} (${cand[1].pr[1]}). ${old} lascia.`); if (R() < 0.5) fedNewCT(c, 'il nuovo presidente vuole un altro CT'); }
+  if (c === 'ITA') {
+    const won = keep ? 0 : 1, v = f.myVote && f.myVote.s === S.season ? f.myVote.i : null;
+    addMsg(fedName(c), 'Elezioni federali: il risultato', `${keep ? old + ' è rieletto' : f.st.pres.n + ' è il nuovo presidente federale'}.${v != null ? (v === won ? ' La tua società lo aveva votato.' : ' La tua società aveva votato l\'altro candidato.') : ''}`);
+    if (v != null && e) { e.fedRel = clamp((e.fedRel || 50) + (v === won ? 12 : -10), 0, 100); }
+    // il consiglio federale: chi ha votato il vincitore e ha un nome può entrarci
+    if (e && S.mode === 'exec' && !e.fedCons && e.job && e.job.role === 'pres' && v === won && (e.rep || 0) >= 45 && R() < 0.35 + (e.rep - 45) / 80) { const ev = EVENTS.find(z => z.k === 'fed_cons'); if (ev) spawnEvent(ev, { p: f.st.pres.n }); }
+  }
+  f.cand = null; f.myVote = null;
+}
+/* ---------- da dirigente/presidente ---------- */
+function fedExecWeek() {
+  const e = S.exec, f = fedOf('ITA'), w = S.week; if (!e) return;
+  const presIT = e.job && e.job.role === 'pres' && !club(e.job.clubId).nat;
+  // la campagna elettorale: i candidati a luglio, il voto delle società
+  if (S.season >= f.el && w === 44) {
+    f.cand = { s: S.season, l: fedCands('ITA') };
+    if (e.fedCons && !e.fedP && (e.rep || 0) >= 62) { const ev = EVENTS.find(z => z.k === 'fed_cand'); if (ev) spawnEvent(ev, { p: f.st.pres.n }); }
+    else if (presIT) { const ev = EVENTS.find(z => z.k === 'fed_vote'); if (ev) spawnEvent(ev, { a: f.cand.l[0], b: f.cand.l[1] }); }
+  }
+  // consigliere federale: si decade se lasci la presidenza del club
+  if (e.fedCons && !presIT && !e.fedP) { e.fedCons = null; const i = f.cons.findIndex(x => x.me); if (i >= 0) f.cons[i] = fedMkP('ITA', 45, 68); fedLog(f, `${S.player.nome} ${S.player.cognome} lascia il consiglio federale.`); addMsg(fedName('ITA'), 'Fuori dal consiglio federale', 'Non sei più presidente di un club: decadi dal consiglio federale.'); }
+  // le riforme: il consiglio vota prima della decisione (settimana END_WEEK + 2)
+  if ((e.fedCons || e.fedP) && w === END_WEEK + 2) fedReformVote();
+  // presidente federale: stipendio, fiducia, il CT
+  const fp = e.fedP; if (fp) {
+    S.player.money += 260000 / 52; e.rep = clamp(e.rep + 0.02, 0, 100);
+    if (fp.ctAsk) { fp.ctAsk = 0; const ev = EVENTS.find(z => z.k === 'fed_ct'); if (ev) spawnEvent(ev, fedCTOptions()); }
+  }
+}
+function fedReformVote() {
+  const RR = RULES(), c = JSON.parse(JSON.stringify(RR.cur));
+  const pool = REFORMS.filter(f => f.ok(c) && !(RR.log.length && RR.log[RR.log.length - 1].s === S.season && RR.log[RR.log.length - 1].ids.includes(f.id)));
+  if (!pool.length) return; const f = pick(pool);
+  RR.prop = { s: S.season, id: f.id, v: null }; const ev = EVENTS.find(z => z.k === 'fed_ref'); if (ev) spawnEvent(ev, { id: f.id, t: f.t, b: f.b });
+}
+// la proposta votata dal consiglio passa o no; le altre riforme restano casuali (rulesWeek)
+{ const _rw = rulesWeek; rulesWeek = function () {
+  const RR = RULES(), pr = RR.prop;
+  if (pr && pr.s === S.season && S.week === END_WEEK + 3 && RR.dec !== S.season) {
+    const e = S.exec, boss = e && e.fedP, p = pr.v == null ? 0.5 : boss ? (pr.v ? 0.9 : 0.05) : (pr.v ? 0.68 : 0.32), ok = R() < p, f = REFORMS.find(z => z.id === pr.id);
+    RR.prop = null;
+    if (f) addMsg(fedName('ITA'), `Consiglio federale: ${f.t}`, ok ? `La proposta passa${pr.v != null ? (pr.v ? ', anche con il tuo voto' : ', nonostante il tuo voto contrario') : ''}. Entra in vigore dalla prossima stagione.` : `La proposta è respinta${pr.v != null ? (pr.v ? ', nonostante il tuo voto favorevole' : ', anche con il tuo voto') : ''}.`);
+    if (ok && f) { RR.dec = S.season; const c = JSON.parse(JSON.stringify(RR.cur)); f.fx(c); RR.next = { s: S.season + 1, ids: [f.id] }; return; }
+    RR.dec = S.season; return;
+  }
+  return _rw.apply(this, arguments);
+}; }
+function fedBecomePres(c) {
+  const e = S.exec, cid = typeof presCid === 'function' ? presCid() : null;
+  let sold = '';
+  if (cid != null) { const v = clubValue(club(cid)), n = club(cid).name; presSell(v); sold = ` Per regola hai ceduto ${n} (${eur(v)}).`; }
+  e.fedCons = null; const f = fedOf(c), i = f.cons.findIndex(x => x.me); if (i >= 0) f.cons[i] = fedMkP(c, 45, 68);
+  e.fedP = { c, since: S.season, conf: 60 };
+  e.rep = clamp(e.rep + 8, 0, 100);
+  addMsg(fedName(c), 'Sei il presidente federale!', `L'assemblea ti ha eletto presidente della ${fedName(c)}.${sold} Ora decidi tu: il commissario tecnico, il voto sulle riforme in consiglio. Il mandato dura quattro anni; la fiducia sale e scende con i risultati della Nazionale.`);
+  if (R() < 0.6) e.fedP.ctAsk = 1;
+}
+function fedEndPres(why) {
+  const e = S.exec, fp = e && e.fedP; if (!fp) return;
+  (e.hist = e.hist || []); try { e.hist.push({ stagione: seasonLabel(S.season), club: fedName(fp.c), clubId: null, ruolo: 'Presidente federale', note: why }); } catch (x) { }
+  e.fedP = null; addMsg(fedName(fp.c), 'Fine del mandato', `${why}: lasci la presidenza federale. Puoi tornare a fare il dirigente o comprare una società.`);
+}
+function fedCTOptions() {
+  const L = typeof freeCoaches === 'function' && typeof DB !== 'undefined' && DB ? freeCoaches().map(z => [z, Object.values(z.a || {}).reduce((a, b) => a + b, 0) / Math.max(1, Object.keys(z.a || {}).length)]).sort((a, b) => b[1] - a[1]).slice(0, 8) : [];
+  const ps = L.length >= 3 ? [L[0], L[1 + rint(0, 2)], L[4 + rint(0, Math.min(3, L.length - 5))] || L[2]].map(([z, q]) => ({ n: z.name, q, st: z.style })) : [0, 1, 2].map(i => ({ n: fedPName('ITA'), q: 13 - i * 2 }));
+  ps.push({ n: fedOf('ITA').st.ct21.n, q: 9 + R() * 4, u21: 1 });
+  return { l: ps };
+}
+// la Nazionale giudica il presidente federale
+{ const _ch = ctMatchHook; ctMatchHook = function (h, a, gh, ga, o) {
+  _ch.apply(this, arguments);
+  const fp = S.exec && S.mode === 'exec' && S.exec.fedP; if (!fp || (h !== fp.c && a !== fp.c)) return;
+  const me = h === fp.c, gf = me ? gh : ga, gs = me ? ga : gh; fp.conf = clamp(fp.conf + (gf > gs ? 2 : gf < gs ? -3 : 0) * (o && o.big ? 2 : 1), 0, 100);
+  if (fp.conf < 15 && !fp.warn) { fp.warn = 1; addMsg(fedName(fp.c), 'Il consiglio è in subbuglio', 'I risultati della Nazionale sono pessimi: in consiglio si parla di sfiducia. Cambia qualcosa (il CT?) o alle elezioni non avrai scampo.'); fp.ctAsk = 1; }
+}; }
+if (typeof EVENTS !== 'undefined') EVENTS.push(
+  { k: 'fed_vote', from: () => fedName('ITA'), when: () => false, t: 'Elezioni federali: chi voti?', def: 0,
+    b: (c, d) => `A fine mese l'assemblea elegge il presidente federale. Le società votano.\n\n${d.a.n} (presidente in carica): ${d.a.pr[1]}.\n${d.b.n} (sfidante): ${d.b.pr[1]}.`,
+    o: [[(c, d) => 'Voto ' + d.a.n, (c, m) => { fedOf('ITA').myVote = { s: S.season, i: 0 }; return { _r: 'Il voto della tua società va al presidente in carica.' }; }],
+        [(c, d) => 'Voto ' + d.b.n, (c, m) => { fedOf('ITA').myVote = { s: S.season, i: 1 }; return { _r: 'Il voto della tua società va allo sfidante.' }; }],
+        ['Scheda bianca', () => ({ _r: 'Non ti schieri: nessuno se lo ricorderà, né in bene né in male.' })]] },
+  { k: 'fed_cons', from: () => fedName('ITA'), when: () => false, t: 'Ti vogliono nel consiglio federale', def: 0,
+    b: (c, d) => `${d.p} ti propone un posto nel consiglio federale, in quota alle società. Voteresti le riforme (giovani, rose, stranieri, calendari) prima che vengano decise. Da qui, fra quattro anni, potresti anche candidarti alla presidenza.`,
+    o: [['Accetto', () => { const e = S.exec, f = fedOf('ITA'); e.fedCons = { s: S.season }; e.rep = clamp(e.rep + 3, 0, 100); const i = rint(0, f.cons.length - 1), o = f.cons[i].n; f.cons[i] = { n: S.player.nome + ' ' + S.player.cognome, eta: 0, since: S.season, me: 1 }; fedLog(f, `Consiglio federale: entra ${f.cons[i].n} al posto di ${o}.`); return { _r: 'Sei consigliere federale.' }; }],
+        ['No, ho una società da mandare avanti', () => ({ _r: 'Hai ringraziato.' })]] },
+  { k: 'fed_cand', from: () => fedName('ITA'), when: () => false, t: 'Ti candidi alla presidenza federale?', def: 1,
+    b: (c, d) => `Si vota a fine mese. ${d.p} si ricandida; in consiglio qualcuno ti chiede di sfidarlo. Se vinci dovrai cedere la tua società (un presidente federale non può avere un club). Se perdi, qualcuno se lo ricorderà.`,
+    o: [['Mi candido', () => { S.exec.fedC = { s: S.season }; return { _r: 'La tua candidatura è ufficiale: ora contano il nome che ti sei fatto e chi ti sostiene in consiglio.' }; }],
+        ['Non è il momento', () => { const ev = EVENTS.find(z => z.k === 'fed_vote'), f = fedOf('ITA'); if (ev && f.cand) spawnEvent(ev, { a: f.cand.l[0], b: f.cand.l[1] }); return { _r: 'Resti in consiglio.' }; }]] },
+  { k: 'fed_ref', from: () => fedName('ITA'), when: () => false, t: (c, d) => 'Consiglio federale: ' + d.t, def: 0,
+    b: (c, d) => `Proposta in consiglio:\n${d.b}\n\n${S.exec && S.exec.fedP ? 'Sei il presidente: la tua parola pesa più di tutte.' : 'Il tuo è uno dei voti del consiglio.'}`,
+    o: [['Favorevole', () => { const RR = RULES(); if (RR.prop) RR.prop.v = 1; return { _r: 'Hai votato a favore.' }; }], ['Contrario', () => { const RR = RULES(); if (RR.prop) RR.prop.v = 0; return { _r: 'Hai votato contro.' }; }]] },
+  { k: 'fed_ct', from: () => fedName('ITA'), when: () => false, t: 'Chi allena la Nazionale?', def: 0,
+    b: (c, d) => `Il commissario tecnico è ${fedOf('ITA').st.ct.n}. Lo confermi o cambi? I nomi sul tavolo:\n${d.l.map(x => '• ' + x.n + (x.u21 ? ' (CT dell\'Under 21)' : '')).join('\n')}`,
+    o: [['Confermo il CT', () => ({ _r: 'Il CT resta al suo posto: la federazione è con lui.' })],
+        [(c, d) => 'Scelgo ' + d.l[0].n, (c, m) => fedPickCT(m.data.l[0])], [(c, d) => 'Scelgo ' + d.l[1].n, (c, m) => fedPickCT(m.data.l[1])], [(c, d) => 'Scelgo ' + d.l[d.l.length - 1].n, (c, m) => fedPickCT(m.data.l[m.data.l.length - 1])]] }
+);
+function fedPickCT(x) {
+  const f = fedOf('ITA'), old = f.st.ct.n; if (x.u21) f.st.ct21 = fedMkP('ITA', 40, 56);
+  f.st.ct = { n: x.n, eta: rint(46, 64), since: S.season }; fedLog(f, `Il presidente federale sceglie ${x.n} come commissario tecnico al posto di ${old}.`);
+  // un CT migliore pesa un po' sulla forza della Nazionale (come il CT bonus dell'allenatore)
+  f.ctQ = x.q || 10; return { _r: `${x.n} è il nuovo CT. La stampa divide l'Italia in due, come sempre.` };
+}
+// la scelta del CT pesa sulla forza dell'Italia
+{ const _s = ntStr; ntStr = function (c) { let v = _s.apply(this, arguments); const f = S.fed && S.fed[c]; if (f && f.ctQ) v += clamp((f.ctQ - 10) / 4, -1, 1.5); return v; }; }
+// la pagina: l'organigramma della federazione sotto la nazionale scelta
+function fedHTML(c) {
+  const f = fedOf(c), e = S.exec;
+  const rows = Object.entries(f.st).map(([r, x]) => `<tr><td class="mute">${FED_ROLE[r]}</td><td><b>${esc(r === 'ct' ? fedCT(c) : x.n)}</b>${x.me ? ' (tu)' : ''}</td><td class="mute">${x.me || (r === 'ct' && /\(tu\)$/.test(fedCT(c))) ? '' : x.eta + ' anni'}</td><td class="mute">dal ${seasonLabel(x.since)}</td></tr>`).join('');
+  const cons = f.cons.length ? `<h4 style="margin:10px 0 4px">Consiglio federale</h4><div style="font-size:.88rem">${f.cons.map(x => esc(x.n) + (x.me ? ' <b>(tu)</b>' : '')).join(' · ')}</div>` : '';
+  const me = c === 'ITA' && e && S.mode === 'exec' ? `<p class="mute" style="font-size:.85rem">${e.fedP ? 'Sei il presidente federale: fiducia ' + Math.round(e.fedP.conf) + '/100. Prossime elezioni: estate ' + f.el + '.' : e.fedCons ? 'Sei consigliere federale: voti le riforme. Alle prossime elezioni (estate ' + f.el + ') puoi candidarti alla presidenza.' : 'Da presidente di un club voti alle elezioni federali (estate ' + f.el + '); chi ha un nome può entrare in consiglio.'}</p>` : `<p class="mute" style="font-size:.85rem">Prossime elezioni: estate ${f.el}.</p>`;
+  return `<div class="card"><h3>${esc(fedName(c))} — l'organigramma</h3>${me}<table class="nosort">${rows}</table>${cons}${f.hist.length ? `<h4 style="margin:10px 0 4px">Cronologia</h4><div class="mute" style="font-size:.82rem">${f.hist.slice(0, 8).map(h => seasonLabel(h.s) + ': ' + esc(h.t)).join('<br>')}</div>` : ''}</div>`;
+}
+{ const _nv = natView; natView = function () { let h = _nv.apply(this, arguments); if (!S.nat || !S.nat.comps) return h; const c = NT[NTV.c] ? NTV.c : 'ITA'; try { const k = h.indexOf('<div class="card"><h3>Ranking'); const x = fedHTML(c); h = k >= 0 ? h.slice(0, k) + x + h.slice(k) : h + x; } catch (e) { } return h; }; }
+{ const _nw = natWeekAll; natWeekAll = function () { _nw.apply(this, arguments); try { fedWeek(); } catch (e) { if (typeof console !== 'undefined') console.warn('fedWeek', e && e.message); } }; }
