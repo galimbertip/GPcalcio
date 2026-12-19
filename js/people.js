@@ -1037,7 +1037,7 @@ function rivLevel(a, b) {
 function rivName(n) { return ['', 'sfida di campanile', 'rivalità', 'derby'][n] || ''; }
 // la squadra del cuore: scelta alla creazione o, nei salvataggi di prima, quella della tua città
 function cuoreId() {
-  const p = S.player; if (!p) return null; if (p.cuore != null && S.clubs[p.cuore]) return p.cuore;
+  const p = S.player; if (!p || p.noCuore) return null; if (p.cuore != null && S.clubs[p.cuore]) return p.cuore;
   const home = p.geo != null ? { geo: p.geo, lon: p.lon } : null; let best = null;
   const loc = S.clubs.find(c => !c.nat && c.parent == null && c.city === p.citta && c.tier <= 4); if (loc) best = rivMain(loc);
   if (!best && home) best = S.clubs.filter(c => !c.nat && c.parent == null && c.tier <= 1 && c.geo != null).sort((a, b) => cityDist(a, home) - cityDist(b, home))[0];

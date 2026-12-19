@@ -467,3 +467,14 @@ function presClubHTML() {
     <p class="mute" style="font-size:.8rem">Con i debiti oltre lo scoperto: stipendi in ritardo, dopo 4 settimane il mercato si blocca, ogni 8 settimane in campionato una penalizzazione in classifica, e senza conti in ordine non ci si iscrive al prossimo campionato.${need ? ' Senza abbastanza volontari si incassa meno e arrivano le multe.' : ''}</p></div>`;
 }
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-cena]'); if (!b) return; toast(presCena()); saveLocal(); render(); });
+
+/* V.0.50.0 — dalla creazione: orientamento e squadra del cuore (in tutte le modalità) */
+function creaExtra(cfg) { try { const p = S.player; if (!p || !cfg) return;
+  if (cfg.orient) { p.orient = cfg.orient; if (S.vita) S.vita.cerca = cfg.orient; }
+  if (cfg.cuore === '-') { p.noCuore = 1; p.cuore = null; }
+  else if (cfg.cuore) { const c = S.clubs.find(x => x.name === cfg.cuore); if (c) { p.cuore = c.id; p.cuoreAuto = 0; } } } catch (e) { } }
+{ const a = newGame, b = newCoachGame, c = newExecGame, d = newPresGame;
+  newGame = function (cfg) { const r = a.apply(this, arguments); creaExtra(cfg); return r; };
+  newCoachGame = function (cfg) { const r = b.apply(this, arguments); creaExtra(cfg); return r; };
+  newExecGame = function (cfg) { const r = c.apply(this, arguments); creaExtra(cfg); return r; };
+  newPresGame = function (cfg) { const r = d.apply(this, arguments); creaExtra(cfg); return r; }; }

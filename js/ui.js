@@ -277,6 +277,12 @@ function showCreate() {
        <div><label>Numero di maglia preferito</label><input id="numero" type="number" min="1" max="99" value="${c.numero}"></div>
        <div><label>Altezza da adulto (cm)</label><input id="altezza" type="number" min="150" max="210" value="${c.altezza}"></div>
      </div>
+     <div class="f2">
+       <div><label>Ti piacciono</label><select id="orient">${[['f', 'le ragazze'], ['m', 'i ragazzi'], ['b', 'le ragazze e i ragazzi'], ['?', 'lo scoprirò crescendo']].map(([k, n]) => `<option value="${k}" ${(c.orient || 'f') === k ? 'selected' : ''}>${n}</option>`).join('')}</select>
+         <div class="mute" style="font-size:.78rem;margin-top:4px">Conta per la vita sentimentale. Negli anni può cambiare.</div></div>
+       <div><label>Squadra del cuore</label><select id="cuore"><option value="">quella della mia città (o la più vicina)</option><option value="-" ${c.cuore === '-' ? 'selected' : ''}>nessuna in particolare</option>${[0, 1, 2].map(t => `<optgroup label="${TIERS[t].name}">${(REAL_CLUBS[t] || []).map(x => x[0]).filter(n => !/Under 23/.test(n)).sort().map(n => `<option ${c.cuore === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}</optgroup>`).join('')}</select>
+         <div class="mute" style="font-size:.78rem;margin-top:4px">Le sue rivali non ti amano, e tu non ami loro.</div></div>
+     </div>
    </div>
    ${c.modo === 'allenatore' || c.modo === 'dirigente' || c.modo === 'presidente' || c.modo === 'procuratore' ? `<div class="card" style="margin-top:14px"><h3>3 · Il tuo passato</h3>
      <div class="f3">
@@ -313,7 +319,7 @@ function showCreate() {
   document.querySelectorAll('.mode').forEach(b => b.onclick = () => { if (!b.disabled) { c.modo = b.dataset.m; showCreate(); } });
   $('#bBack').onclick = () => { CREATE = null; showTitle(); };
   $('#bGo').onclick = () => {
-    for (const k of ['nome', 'cognome', 'sopr', 'citta', 'luogo', 'naz', 'piede', 'ruolo', 'destino', 'studio', 'passato', 'patr']) if ($('#' + k)) c[k] = $('#' + k).value.trim();
+    for (const k of ['nome', 'cognome', 'sopr', 'citta', 'luogo', 'naz', 'piede', 'ruolo', 'destino', 'studio', 'passato', 'patr', 'orient', 'cuore']) if ($('#' + k)) c[k] = $('#' + k).value.trim();
     for (const k of ['giorno', 'mese', 'numero', 'altezza']) c[k] = +$('#' + k).value;
     if (c.modo === 'allenatore' || c.modo === 'dirigente' || c.modo === 'presidente' || c.modo === 'procuratore') c.etaAll = +$('#eta').value; else c.eta = +$('#eta').value;
     if (!c.nome || !c.cognome) { toast('Inserisci nome e cognome'); return; }
@@ -1498,6 +1504,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
+  ['V.0.50.0', ['Alla creazione scegli chi ti piace (anche «lo scoprirò crescendo») e la squadra del cuore', 'L\'orientamento può cambiare negli anni; se ti piacciono ragazze e ragazzi, negli incontri capita l\'uno o l\'altra', 'Coppie di due uomini: unione civile, affido o adozione; e la scelta di dirlo (o no) in pubblico']],
   ['V.0.49.0', ['Le decisioni si prendono in famiglia: un\'offerta lontana, il lavoro del partner in un\'altra città, la voglia di provare l\'estero o un grande club. Ognuno dice la sua, ascolti, proponi un compromesso o insisti, poi decidete insieme', 'Cambiare ruolo: con l\'età il mister può farti arretrare (come Matthäus, Pirlo, Zambrotta) o puoi chiederlo tu; dieci settimane per impararlo. Da allenatore riconverti i tuoi giocatori', 'Rivalità e derby: le partite contro le rivali storiche contano di più', 'La squadra del cuore: le offerte delle rivali pesano, e puoi dire «con loro mai»']],
   ['V.0.48.0', ['La federazione: in ogni nazionale l\'organigramma (presidente, segretario, CT, CT dell\'Under 21, giovanili, capo delegazione) e, in Italia, il consiglio federale. Nella pagina Nazionali', 'Le federazioni cambiano: CT esonerati dopo una qualificazione mancata o un torneo storto, elezioni ogni quattro anni', 'Da presidente di club: voti alle elezioni federali, puoi entrare nel consiglio federale e votare le riforme, poi candidarti alla presidenza', 'Da presidente federale: scegli il CT, decidi le riforme, rispondi dei risultati della Nazionale']],
   ['V.0.47.0', ['Le testate: in ogni paese i suoi giornali sportivi e la sua tv, in ogni città il giornale locale', 'Ogni redazione ha il suo organigramma (direttore, vice, caporedattore, inviati, opinionista) che cambia ogni stagione: pensioni, promozioni, giornalisti che cambiano testata', 'Le interviste le fa un giornalista vero, che si ricorda delle tue risposte: chi ti stima ti dedica un ritratto, chi non ti sopporta ti attacca', 'In Social: «Le redazioni che ti seguono», con il tuo rapporto con ciascuno']],

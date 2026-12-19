@@ -590,3 +590,4 @@ function uiAfter() {
 }
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (!g || !S) return; VIEW = g.dataset.go; SEL = {}; render(); window.scrollTo(0, 0); });
 { const _r = render; render = function () { const out = _r.apply(this, arguments); try { uiAfter(); } catch (e) { console.warn(e); } return out; }; }
+

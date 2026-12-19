@@ -512,7 +512,7 @@ function vitaJob(g, age) {
 }
 function vitaWho() { return !S.mode || S.mode === 'player' ? 'player' : S.mode; }
 function V() {
-  if (!S.vita) { const p = S.player; S.vita = { home: { city: p.citta, geo: p.geo, lon: p.lon }, ser: 60, job: 'calcio', cerca: 'f', partner: null, figli: [], cd: {}, last: -99, cl: vitaClubNow() }; }
+  if (!S.vita) { const p = S.player; S.vita = { home: { city: p.citta, geo: p.geo, lon: p.lon }, ser: 60, job: 'calcio', cerca: (p.orient && ['f', 'm', 'b', '?'].includes(p.orient)) ? p.orient : 'f', partner: null, figli: [], cd: {}, last: -99, cl: vitaClubNow() }; }
   return S.vita;
 }
 function vitaClubNow() { const w = vitaWho(); if (w === 'player') return S.player.clubId != null ? S.player.clubId : null; if (w === 'coach') return S.coach && S.coach.job ? S.coach.job.clubId : null; return S.exec && S.exec.job ? S.exec.job.clubId : null; }
@@ -681,7 +681,7 @@ function vitaHTML(compact) {
     ${typeof langHTML === 'function' ? langHTML() : ''}
     <span>Serenità</span><span>${bar(v.ser)} <span class="mute">${who === 'player' ? 'pesa sul morale' : who === 'coach' ? 'si sente nel gruppo' : 'pesa sulle scelte'}</span></span>
     ${compact ? '' : `<span>Situazione</span><span>${pa ? `${esc(pa.n)}, ${pa.eta + vitaAge(pa.since)} anni, ${esc(pa.job)} · ${vitaStato(pa)}` : 'single'}${pa && pa.wed && !pa.sp ? ' · <b>matrimonio fissato in estate</b>' : ''}</span>`}
-    ${compact ? '' : pa ? `<span>Rapporto</span><span>${bar(pa.v)} <button data-vita="sera" style="margin-left:6px">${pa.dist ? 'Vai a trovar' + g.la : 'Una serata insieme'}</button></span>` : `<span>Ti interessano</span><span><select id="vitaCerca"><option value="f"${v.cerca === 'f' ? ' selected' : ''}>le ragazze</option><option value="m"${v.cerca === 'm' ? ' selected' : ''}>i ragazzi</option></select></span>`}
+    ${compact ? '' : pa ? `<span>Rapporto</span><span>${bar(pa.v)} <button data-vita="sera" style="margin-left:6px">${pa.dist ? 'Vai a trovar' + g.la : 'Una serata insieme'}</button></span>` : `<span>Ti interessano</span><span><select id="vitaCerca"><option value="f"${v.cerca === 'f' ? ' selected' : ''}>le ragazze</option><option value="m"${v.cerca === 'm' ? ' selected' : ''}>i ragazzi</option><option value="b"${v.cerca === 'b' ? ' selected' : ''}>le ragazze e i ragazzi</option>${v.cerca === '?' ? '<option value="?" selected>non lo so ancora</option>' : ''}</select></span>`}
     ${!compact && (v.figli.length || v.att) ? `<span>Figli</span><span>${v.figli.map(f => esc(f.n) + ' (' + (vitaAge(f.b) < 1 ? Math.max(0, Math.round((now - f.b) / 4.3)) + ' mesi' : vitaAge(f.b) + ' anni') + ')').join(', ')}${v.att ? (v.figli.length ? ' · ' : '') + 'in arrivo' : ''}</span>` : ''}
     ${jobOk ? `<span>Lavoro o studio</span><span><select id="vitaJob" style="max-width:100%">${Object.entries(VITA_LAV).filter(([k]) => !pro || k === 'calcio' || k === 'studio').map(([k, L]) => `<option value="${k}"${v.job === k ? ' selected' : ''}>${L.n}${L.pay > 0 ? ' (+' + eur(L.pay * 4) + '/mese)' : ''}</option>`).join('')}</select><br><span class="mute" style="font-size:.8rem">${VITA_LAV[v.job].d}</span></span>` : ''}
     ${(v.ex || []).length ? `<span>Storie passate</span><span class="mute">${v.ex.slice(-3).map(x => esc(x.n) + ' (' + seasonLabel(x.s) + ')').join(', ')}</span>` : ''}
@@ -706,7 +706,7 @@ function vitaCondCost() { const v = S.vita; return v && vitaWho() === 'player' &
 
 if (typeof EVENTS !== 'undefined') EVENTS.push(
   { k: 'v_incontro', once: 99, from: 'Vita', when: () => false,
-    prep: (c, d) => { const v = V(), g = v.cerca || 'f', a = ageNow(), eta = clamp(a + (a < 25 ? rint(-3, 2) : rint(-7, 2)), 17, 88), n = vitaName(g, eta); v.metN = (v.metN || []).concat([n]).slice(-12); return Object.assign(d, { g, n, eta, job: vitaJob(g, eta), how: pick(VITA_HOW) }); },
+    prep: (c, d) => { const v = V(), g = v.cerca === 'b' ? (R() < 0.5 ? 'f' : 'm') : v.cerca === 'm' ? 'm' : 'f', a = ageNow(), eta = clamp(a + (a < 25 ? rint(-3, 2) : rint(-7, 2)), 17, 88), n = vitaName(g, eta); v.metN = (v.metN || []).concat([n]).slice(-12); return Object.assign(d, { g, n, eta, job: vitaJob(g, eta), how: pick(VITA_HOW) }); },
     t: (c, d) => 'Una persona speciale: ' + d.n,
     b: (c, d) => `${d.n}, ${d.eta} anni, ${d.job}: ${d.how}. Avete parlato tutta la sera e vi siete scambiati il numero.`, def: 1,
     o: [[(c, d) => `Scrivo ${aCity(d.n)} e ${d.g === 'f' ? 'la' : 'lo'} invito a uscire`, (c, m) => { const d = m.data; V().partner = { n: d.n, g: d.g, eta: d.eta, job: (d.eta >= 27 && /student/.test(d.job)) || d.eta >= 67 ? vitaJob(d.g, d.eta) : d.job, since: bondNow(), v: 48 }; return vitaFx({ ser: 6, money: -50, _r: 'Prima cena, poi un\'altra. State insieme.' }); }],
@@ -1028,7 +1028,7 @@ function vitaPage() {
       <span>Insieme da</span><span>${(w => w < 52 ? Math.max(1, Math.round(w / 4.3)) + ' mesi' : Math.floor(w / 52) + (w >= 104 ? ' anni' : ' anno'))(now - pa.since)}</span>
       <span>Rapporto</span><span>${vaBar(pa.v)}</span></div>
       <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px"><button data-vita="sera">${pa.dist ? 'Vai a trovar' + g.la : 'Una serata insieme'}</button><button data-vp="regalo">Un regalo (${eur(120)})</button>${!pa.dist ? `<button data-vp="weekend">Un weekend fuori (${eur(450)})</button>` : ''}${vpButtons(pa)}${pa.v < 45 ? '<button data-vp="parla">Parlate di come va</button>' : ''}</div>${vpPropHTML(pa)}`
-     : `<p>${age < 16 ? 'Sei ancora piccolo: per adesso ci sono la scuola, gli amici e il pallone.' : 'Single.'}</p>${age >= 16 ? `<div class="kv"><span>Ti interessano</span><span><select id="vitaCerca"><option value="f"${v.cerca === 'f' ? ' selected' : ''}>le ragazze</option><option value="m"${v.cerca === 'm' ? ' selected' : ''}>i ragazzi</option></select></span></div>
+     : `<p>${age < 16 ? 'Sei ancora piccolo: per adesso ci sono la scuola, gli amici e il pallone.' : 'Single.'}</p>${age >= 16 ? `<div class="kv"><span>Ti interessano</span><span><select id="vitaCerca"><option value="f"${v.cerca === 'f' ? ' selected' : ''}>le ragazze</option><option value="m"${v.cerca === 'm' ? ' selected' : ''}>i ragazzi</option><option value="b"${v.cerca === 'b' ? ' selected' : ''}>le ragazze e i ragazzi</option>${v.cerca === '?' ? '<option value="?" selected>non lo so ancora</option>' : ''}</select></span></div>
       <div class="row" style="gap:6px;margin-top:8px"><button data-vp="esci">Esci con gli amici per conoscere gente (${eur(40)})</button></div>` : ''}`}
      ${(v.ex || []).length ? `<p class="mute" style="font-size:.8rem;margin-top:8px">Storie passate: ${v.ex.slice(-4).map(x => esc(x.n) + ' (' + seasonLabel(x.s) + ')').join(', ')}</p>` : ''}</div>
    <div class="card" style="grid-column:1/-1"><h3>Famiglia</h3>${famRows || figli ? `<table class="stack"><tr><th>Chi</th><th class="n">Età</th><th>Cosa fa</th><th>Rapporto</th><th>Ultima volta</th><th></th></tr>${famRows}${figli}</table>` : '<p class="mute">I tuoi genitori non ci sono più; ti resta il loro ricordo.</p>'}</div>
@@ -1456,3 +1456,58 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
   else if (t.dataset.famprop) { if (Object.values(FD().L).some(d => !d.done && d.sub === t.dataset.famprop)) { toast('Ne state già parlando: è in Posta'); return; } const d = famFromProp(t.dataset.famprop); famOpen(d, 'Famiglia'); VIEW = 'posta'; SEL.msg = S.msgs[S.msgs.length - 1] && S.msgs.find(z => z.type === 'fam' && z.fid === d.id) ? S.msgs.find(z => z.type === 'fam' && z.fid === d.id).id : null; }
   saveLocal(); render();
 });
+
+/* ================= V.0.50.0 — l'orientamento del personaggio =================
+   Si sceglie alla creazione («le ragazze», «i ragazzi», entrambi, «lo scoprirò crescendo») e può cambiare negli anni.
+   Chi non lo sa ancora lo scopre da ragazzo; da adulto, ogni tanto, ci si accorge di qualcosa di nuovo.
+   Una coppia di due uomini diventa genitore con l'affido o l'adozione; un calciatore o un allenatore conosciuto decide
+   se, come e quando dirlo in pubblico. */
+function vitaSame() { const pa = V().partner; return !!(pa && pa.g === 'm'); }
+function vitaOrientTxt(k) { return { f: 'le ragazze', m: 'i ragazzi', b: 'le ragazze e i ragazzi', '?': 'non lo sai ancora' }[k] || 'le ragazze'; }
+if (typeof EVENTS !== 'undefined') EVENTS.push(
+  { k: 'v_orient', once: 99, from: 'Vita', when: () => false, t: 'Qualcuno a cui pensi spesso',
+    b: () => `Ultimamente c'è qualcuno a cui pensi più del dovuto: ${ageNow() < 16 ? 'a scuola, agli allenamenti, nel gruppo del sabato' : 'tra gli amici, all\'università, in palestra'}. Ti batte il cuore quando arriva. È…`, def: 0,
+    o: [['Una ragazza', () => { V().cerca = 'f'; return vitaFx({ ser: 4, _r: 'Le prime farfalle nello stomaco.' }); }],
+        ['Un ragazzo', () => { V().cerca = 'm'; return vitaFx({ ser: 3, _r: 'Le prime farfalle nello stomaco. Ci vuole un po\' per dirlo a te stesso, poi diventa semplice.' }); }],
+        ['Mi piacciono le ragazze e i ragazzi', () => { V().cerca = 'b'; return vitaFx({ ser: 3, _r: 'Non c\'è una sola risposta, e va bene così.' }); }]] },
+  { k: 'v_orient2', once: 99, from: 'Vita', when: () => false, t: 'Qualcosa sta cambiando',
+    b: () => { const c = V().cerca; return `Da qualche tempo ti accorgi di guardare ${c === 'm' ? 'anche le ragazze' : c === 'f' ? 'anche i ragazzi' : 'le persone in modo diverso'}. Non te l'aspettavi. Ci pensi su.`; }, def: 2,
+    o: [[() => V().cerca === 'b' ? 'In fondo mi piacciono soprattutto le ragazze' : 'Mi piacciono le ragazze e i ragazzi', () => { const v = V(); v.cerca = v.cerca === 'b' ? 'f' : 'b'; v.orH = (v.orH || []).concat([{ s: S.season, k: v.cerca }]); return vitaFx({ ser: 3, _r: 'Ti conosci un po\' meglio.' }); }],
+        [() => V().cerca === 'm' ? 'Mi piacciono le ragazze' : V().cerca === 'f' ? 'Mi piacciono i ragazzi' : 'In fondo mi piacciono soprattutto i ragazzi', () => { const v = V(); v.cerca = v.cerca === 'm' ? 'f' : v.cerca === 'f' ? 'm' : 'm'; v.orH = (v.orH || []).concat([{ s: S.season, k: v.cerca }]); return vitaFx({ ser: 2, _r: 'Una scoperta che ti cambia un po\' la vita. Gli amici veri ci sono.' }); }],
+        ['No, è stata solo un\'impressione', () => vitaFx({ _r: 'Tutto come prima.' })]] },
+  { k: 'v_out', once: 99, from: () => V().partner.n, when: () => false, t: 'Lo diciamo?',
+    b: () => { const pa = V().partner, w = vitaWho(); return `State insieme da un po'. ${pa.n}: «Non mi va più di nasconderci. Ma sei ${w === 'player' ? 'un calciatore' : w === 'coach' ? 'un allenatore' : 'un dirigente'}: tu come vuoi fare?» Nel calcio se ne parla ancora poco.`; }, def: 1,
+    o: [['Lo dico pubblicamente', () => { const v = V(), s = SOC(); v.out = 'pub'; s.fol = Math.round((s.fol || 0) * 1.12 + 300); const c = typeof socClub === 'function' ? socClub() : null;
+          if (c) { socAdd('club', '@' + socSlug(c.name), `Orgogliosi di te, sempre. ❤️ #UnoDiNoi`, { l: rint(800, 6000) }); socAdd('tifoso', socFan(c), 'Rispetto. In campo conta solo come giochi.', { l: rint(200, 900) }); socAdd('tifoso', socFan(c), 'Commento rimosso dai moderatori.', { l: 0 }); }
+          if (vitaWho() === 'player') S.player.rep = clamp(S.player.rep + 2, 0, 100); else if (vitaWho() === 'coach') S.coach.rep = clamp(S.coach.rep + 1, 0, 100);
+          if (typeof socCur === 'function') socCur(rint(-4, 4));
+          return vitaFx({ v: 12, ser: 8, _r: 'Un post semplice, una foto insieme. Arrivano migliaia di messaggi di sostegno, qualche insulto che la società denuncia, e una sensazione di leggerezza.' }); }],
+        ['Lo sanno la squadra e gli amici, non i giornali', () => { V().out = 'team'; return vitaFx({ v: 5, ser: 4, _r: 'Nello spogliatoio nessuno fa una piega. Il capitano: «E quindi? Domenica giochiamo.»' }); }],
+        ['Per ora teniamolo per noi', () => { V().out = 'priv'; return vitaFx({ v: -6, ser: -3, _r: `${V().partner.n} capisce, ma ci resta male.` }); }]] },
+  { k: 'v_adoz', once: 99, from: () => V().partner.n, when: () => false, t: () => V().figli.length ? 'Un altro bambino in casa?' : 'E se diventassimo genitori?',
+    b: () => `${V().partner.n}: «Ci penso da tanto. L'affido, l'adozione all'estero… è un percorso lungo, anche un paio d'anni. Ma io vorrei provarci. E tu?»`, def: 1,
+    o: [['Sì, cominciamo il percorso', () => { V().adoz = { at: bondNow() + rint(55, 120) }; return vitaFx({ v: 10, ser: 4, _r: 'Colloqui, carte, assistenti sociali. Un passo alla volta.' }); }],
+        ['Più avanti', () => vitaFx({ v: -4, _r: '«Va bene. Ma non troppo più avanti.»' })]] }
+);
+{ const _vs2 = vitaSpawn; vitaSpawn = function (k, d) {
+  const v = V();
+  if (k === 'v_incontro' && v.cerca === '?') return ageNow() >= 14 ? _vs2.call(this, 'v_orient', d) : false;
+  if (k === 'v_figlio' && vitaSame()) return v.adoz ? false : _vs2.call(this, 'v_adoz', d);
+  return _vs2.apply(this, arguments); }; }
+{ const _vw2 = vitaWeek; vitaWeek = function () {
+  const r = _vw2.apply(this, arguments);
+  try {
+    const v = V(), pa = v.partner, a = ageNow(), now = bondNow(), w = vitaWho(), cdOk = (k, n) => !(v.cd[k] && now - v.cd[k] < n);
+    if (!vitaOpen()) {
+      if (v.cerca === '?' && a >= 14 && a <= 21 && R() < 0.05) vitaSpawn('v_orient', {});
+      else if (!pa && v.cerca !== '?' && a >= 18 && a <= 60 && cdOk('v_orient2', 260) && R() < 0.003) vitaSpawn('v_orient2', {});
+      else if (pa && vitaSame() && !v.out && now - (pa.since || now) >= 20 && cdOk('v_out', 26) && ((w === 'player' && S.player.status === 'senior') || (w === 'coach' && S.coach.job) || (w === 'exec' && S.exec && S.exec.job)) && R() < 0.06) vitaSpawn('v_out', {});
+    }
+    if (v.adoz && now >= v.adoz.at) {   // arriva il bambino (in affido o in adozione): ha già qualche anno
+      const g = R() < 0.5 ? 'f' : 'm', age = rint(1, 6), n = vitaName(g, age, false); v.figli.push({ n, g, b: now - age * 52 - rint(0, 40), v: 75, ad: 1 }); v.adoz = null;
+      v.ser = clamp(v.ser + 12, 0, 100); if (pa) pa.v = clamp(pa.v + 10, 0, 100);
+      addMsg('Famiglia', `Benvenut${g === 'f' ? 'a' : 'o'}, ${n}`, `Dopo carte, attese e colloqui, ${n} (${age} anni) entra in casa vostra. Il primo giorno non lascia la mano di ${pa ? pa.n : 'nessuno'}; la sera vuole vedere il pallone.`);
+    }
+  } catch (e) { }
+  return r; }; }
+{ const _st = vitaStato; vitaStato = function (pa) { if (pa && pa.sp && pa.g === 'm') return 'uniti civilmente: è tuo marito' + (pa.dist ? ' · a distanza' : ''); return _st.apply(this, arguments); }; }
