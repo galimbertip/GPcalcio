@@ -485,3 +485,94 @@ function matchDiscipline(rec, pm) {
     }
   }
 }
+
+/* ================= V.0.49.0 — cambiare ruolo: con l'età, per scelta, per un'idea del mister =================
+   Matthäus da centrocampista a libero, Pirlo da trequartista a regista, Zambrotta da ala a terzino, il bomber che a 33 anni
+   fa la seconda punta. Una riconversione dura una decina di settimane: nella posizione nuova parti da quanto la conosci
+   e la impari in allenamento e giocando; alla fine si decide se restare o tornare indietro. */
+const RCV_TO = {
+  PC: [['TRQ', 'Dietro la punta: meno scatti, più testa. Fai segnare gli altri e ogni tanto segni tu.'], ['AS', 'Largo a sinistra: spazio per rientrare e tirare.'], ['AD', 'Largo a destra: spazio per rientrare e tirare.']],
+  AS: [['ES', 'Esterno di centrocampo: più lavoro, ma tocchi più palloni.'], ['TS', 'Terzino, come Zambrotta: la corsa ce l\'hai, il cross pure.'], ['PC', 'Punta centrale: in area, a fare gol.']],
+  AD: [['ED', 'Esterno di centrocampo: più lavoro, ma tocchi più palloni.'], ['TD', 'Terzino, come Zambrotta: la corsa ce l\'hai, il cross pure.'], ['PC', 'Punta centrale: in area, a fare gol.']],
+  TRQ: [['MED', 'Regista davanti alla difesa, come Pirlo: tutti i palloni passano da te.'], ['CC', 'Centrocampista centrale: più equilibrio, meno metri da fare in avanti.'], ['PC', 'Falso nove: parti da punta e vieni incontro.']],
+  MEZ: [['MED', 'Davanti alla difesa: meno campo da coprire, più geometria.'], ['CC', 'In mezzo al campo, centrale.'], ['ES', 'Più largo, a tutta fascia.'], ['ED', 'Più largo, a tutta fascia.']],
+  CC: [['MED', 'Davanti alla difesa: meno corsa, più posizione.'], ['DC', 'Centrale difensivo: la lettura conta più delle gambe.'], ['TRQ', 'Più vicino alla porta.']],
+  MED: [['DC', 'Libero, come Matthäus: comandi la difesa e imposti da dietro.'], ['CC', 'Un passo più avanti.']],
+  ES: [['TS', 'Terzino sinistro: stesse fasce, più copertura.'], ['AS', 'Ala: più vicino alla porta.'], ['MEZ', 'Mezzala: dentro al campo.']],
+  ED: [['TD', 'Terzino destro: stesse fasce, più copertura.'], ['AD', 'Ala: più vicino alla porta.'], ['MEZ', 'Mezzala: dentro al campo.']],
+  TS: [['DC', 'Centrale: la corsa conta meno, la lettura di più.'], ['ES', 'Più avanti, a spingere.']],
+  TD: [['DC', 'Centrale: la corsa conta meno, la lettura di più.'], ['ED', 'Più avanti, a spingere.']],
+  DC: [['MED', 'Un passo avanti, a schermare.'], ['TS', 'Terzino: se hai ancora gamba.'], ['TD', 'Terzino: se hai ancora gamba.']], P: []
+};
+const RCV_W = 10;
+// i ruoli "più indietro", quelli che servono quando le gambe non sono più quelle di prima
+const RCV_BACK = { PC: 'TRQ', AS: 'ES', AD: 'ED', TRQ: 'MED', MEZ: 'MED', CC: 'MED', MED: 'DC', ES: 'TS', ED: 'TD', TS: 'DC', TD: 'DC' };
+function rcvLocked() { const p = S.player; return p && (p.status === 'senior' || p.status === 'free' || p.status === 'retired') && ageNow() >= 16; }
+function rcvFrom() { return myNat(); }
+// quanto conviene (per il mister e per te): differenza di rendimento + l'età che pesa sui ruoli di corsa
+function rcvScore(to) {
+  const p = S.player, from = rcvFrom(), a = ageNow(), rNew = PG_R[to], rOld = p.ruolo;
+  const d = ovrOf(p.attrs, rNew) - ovrOf(p.attrs, rOld), back = RCV_BACK[from] === to ? 1 : 0, fam = (myPosMap()[to] || 1);
+  const gol = p.ruolo === 'A' && S.ss && (S.ss.pres || 0) >= 10 && (S.ss.gol || 0) / Math.max(1, S.ss.pres) < 0.15 ? 1.5 : 0;
+  return d + back * Math.max(0, a - 29) * 0.7 + gol + (fam - 9) / 6;
+}
+function rcvStart(to, by) {
+  const p = S.player, from = rcvFrom(), old = myPosMap(), f0 = old[to] || 1, oldNat = old[from];
+  p.rcv = { from, fromR: p.ruolo, fromL: p.lato, to, at: bondNow(), by, f0: Math.round(f0) };
+  p.ruolo = PG_R[to]; p.posN = to; p.trial = null;
+  if (['TS', 'ES', 'AS'].includes(to)) p.lato = 's'; else if (['TD', 'ED', 'AD'].includes(to)) p.lato = 'd'; else p.lato = 'c';
+  const m = myPosMap(); m[to] = Math.max(6, f0); m[from] = Math.max(m[from] || 0, oldNat || 18);
+  p.rcvH = (p.rcvH || []).concat([{ s: S.season, from, to, by }]).slice(-10);
+}
+function rcvBack() {
+  const p = S.player, r = p.rcv; if (!r) return; const m = myPosMap(), keep = Object.assign({}, m);
+  p.ruolo = r.fromR; p.posN = r.from; p.lato = r.fromL || p.lato; p.rcv = null;
+  const n = myPosMap(); Object.keys(keep).forEach(k => n[k] = Math.max(n[k] || 0, Math.min(17, keep[k])));
+}
+function rcvWeekly() {
+  const p = S.player; if (!p || (S.mode && S.mode !== 'player') || p.status !== 'senior') return;
+  const r = p.rcv;
+  if (r && !r.done) {   // in allenamento si impara la posizione nuova
+    const m = myPosMap(); m[r.to] = Math.min(17, Math.round(((m[r.to] || 1) + 0.55) * 100) / 100);
+    if (bondNow() - r.at >= RCV_W && !S.msgs.some(z => z.ev === 'rcv_esito' && z.state === 'open')) { r.done = 1; const ev = EVENTS.find(e => e.k === 'rcv_esito'); if (ev) spawnEvent(ev, { to: r.to, from: r.from }); }
+    return;
+  }
+  // il mister ci pensa (soprattutto quando passano gli anni)
+  if (!myClub() || !inSeason() || S.msgs.some(z => z.type === 'event' && z.state === 'open') || (p.rcvCd && bondNow() - p.rcvCd < 30)) return;
+  const a = ageNow(), from = rcvFrom(), L = (RCV_TO[from] || []).map(([to, t]) => [to, t, rcvScore(to)]).sort((x, y) => y[2] - x[2]); if (!L.length) return;
+  const [to, t, sc] = L[0], pr = a >= 30 ? (sc >= 0 ? 0.07 : 0) : a >= 20 ? (sc >= 1.5 ? 0.015 : 0) : 0;
+  if (R() < pr) { p.rcvCd = bondNow(); const ev = EVENTS.find(e => e.k === 'rcv_mister'); if (ev) spawnEvent(ev, { to, t, old: a >= 30 }); }
+}
+function rcvAsk(to) {
+  const p = S.player; if (!rcvLocked() || p.status !== 'senior' || !myClub()) return 'Serve una squadra';
+  if (p.rcv && !p.rcv.done) return 'Sei già in riconversione';
+  const opt = (RCV_TO[rcvFrom()] || []).find(x => x[0] === to); if (!opt) return 'Ruolo non disponibile';
+  if (p.rcvAsk && bondNow() - p.rcvAsk < 8) return 'Ne hai parlato da poco con il mister: aspetta qualche settimana';
+  p.rcvAsk = bondNow();
+  const sc = rcvScore(to), ok = (p.fid || 50) >= 40 && sc + (p.fid - 55) / 15 + (R() - 0.5) * 2 >= -1.5;
+  if (!ok) { addMsg('Mister ' + misterName(), 'Ne riparliamo', `«Da ${PG[to].toLowerCase()}? Per ora mi servi dove sei. Lavora, poi vediamo.»`); return 'Il mister per ora dice di no'; }
+  rcvStart(to, 'tu'); p.fid = clamp(p.fid + 1, 0, 100);
+  addMsg('Mister ' + misterName(), 'Proviamo', `«D'accordo: ti provo da ${PG[to].toLowerCase()}. ${opt[1]} Dieci settimane, poi tiriamo le somme.»`);
+  return 'Il mister ti prova da ' + PG[to].toLowerCase();
+}
+if (typeof EVENTS !== 'undefined') EVENTS.push(
+  { k: 'rcv_mister', from: c => 'Mister ' + c.coach, when: () => false, t: (c, d) => d.old ? 'Un ruolo nuovo per la seconda parte di carriera?' : 'Il mister ha un\'idea',
+    b: (c, d) => `${d.old ? `«Hai ${ageNow()} anni e il calcio lo leggi meglio di tutti. Le gambe non sono più quelle di dieci anni fa, è normale: ma da ${PG[d.to].toLowerCase()} puoi incidere ancora tanto.»` : `«Ti vedo da ${PG[d.to].toLowerCase()}. Fidati.»`}\n\n${d.t}\n\nSarebbero una decina di settimane per impararla: all'inizio renderai meno, poi si vede.`, def: 0,
+    o: [['Ci provo', (c, m) => { rcvStart(m.data.to, 'mister'); return { fid: 4, morale: 1, _r: `Da domani ti alleni da ${PG[m.data.to].toLowerCase()}.` }; }],
+        ['No, il mio ruolo è questo', (c, m) => ({ fid: m.data.old ? -2 : -3, morale: 1, _r: 'Il mister annuisce. «Come vuoi. Ma pensaci.»' })]] },
+  { k: 'rcv_esito', from: c => 'Mister ' + c.coach, when: () => false, t: 'Il nuovo ruolo: si resta o si torna indietro?',
+    b: (c, d) => { const m = myPosMap(), p = S.player, a = Math.round(ovrOf(p.attrs, PG_R[d.to])), b = Math.round(ovrOf(p.attrs, PG_R[d.from])); return `Dieci settimane da ${PG[d.to].toLowerCase()}: adattamento ${Math.round(m[d.to])}/20 (da ${PG[d.from].toLowerCase()} ${Math.round(m[d.from] || 0)}/20). Valutazione: ${a} da ${RUOLO(PG_R[d.to])}, ${b} da ${RUOLO(PG_R[d.from])}. Il mister: «${rcvScore(d.to) >= 0 ? 'Secondo me il tuo futuro è lì.' : 'Non sono convinto: decidi tu.'}»`; }, def: 0,
+    o: [[(c, d) => 'Resto ' + PG[d.to].toLowerCase(), (c, m) => { const p = S.player; p.rcv = null; p.rep = clamp(p.rep + 1, 0, 100); return { fid: rcvScore(m.data.to) >= 0 ? 3 : 0, morale: 2, _r: `Da oggi sei un ${PG[m.data.to].toLowerCase()}. Una seconda carriera comincia.` }; }],
+        [(c, d) => 'Torno ' + PG[d.from].toLowerCase(), (c, m) => { rcvBack(); return { fid: rcvScore(m.data.to) >= 0 ? -2 : 1, _r: 'Torni nella posizione di sempre. Qualcosa del nuovo ruolo ti resta.' }; }]] }
+);
+{ const _pe = playerEvents; playerEvents = function () { const r = _pe.apply(this, arguments); try { rcvWeekly(); } catch (e) { } return r; }; }
+function rcvRowHTML() {
+  const p = S.player, r = p.rcv, from = rcvFrom(), L = RCV_TO[from] || [];
+  return `<span>Ruolo</span><span>${esc(ROLES[p.ruolo].name)} · <b>${esc(PG[from] || '')}</b>${r && !r.done ? ` <span class="gold">in riconversione da ${esc(PG[r.from].toLowerCase())} (${Math.min(RCV_W, bondNow() - r.at)}/${RCV_W} sett.)</span>` : ''}</span>
+    ${p.status === 'senior' && L.length && !(r && !r.done) ? `<span>Cambiare ruolo</span><span><select id="rcvSel" style="width:auto">${L.map(([k, t]) => `<option value="${k}">${esc(PG[k])}</option>`).join('')}</select> <button id="bRcv">Ne parlo con il mister</button><br><span class="mute" style="font-size:.78rem">${esc(L[0][1])}</span></span>` : ''}
+    ${(p.rcvH || []).length ? `<span>I tuoi ruoli</span><span class="mute" style="font-size:.85rem">${p.rcvH.map(h => seasonLabel(h.s) + ': ' + PG[h.from].toLowerCase() + ' → ' + PG[h.to].toLowerCase()).join(' · ')}</span>` : ''}`;
+}
+if (typeof document !== 'undefined' && document.addEventListener) {
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#bRcv'); if (!b) return; const s = document.getElementById('rcvSel'); if (s) { toast(rcvAsk(s.value)); saveLocal(); render(); } });
+  document.addEventListener('change', e => { if (e.target && e.target.id === 'rcvSel') { const L = RCV_TO[rcvFrom()] || [], x = L.find(z => z[0] === e.target.value); const n = e.target.parentNode.querySelector('.mute'); if (x && n) n.textContent = x[1]; } });
+}

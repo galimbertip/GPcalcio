@@ -379,3 +379,32 @@ CBIND.allen = () => {
   const mv = d => { const [y, m] = SEL.tm; const n = new Date(y, m + d, 1); SEL.tm = [n.getFullYear(), n.getMonth()]; render(); };
   if ($('#tPrev')) { $('#tPrev').onclick = () => mv(-1); $('#tNext').onclick = () => mv(1); $('#tToday').onclick = () => { SEL.tm = null; render(); }; }
 };
+
+/* V.0.49.0 — da allenatore puoi riconvertire un tuo giocatore (come Ancelotti con Pirlo, Lippi con Zambrotta) */
+function crcStart(x, to) {
+  const t = S.coach && S.coach.team; if (!t || !x || x.rc) return 'È già in riconversione';
+  const m = posMap(x), from = bestPos(x), a = x.eta || 25, fit = m[to] || 1, oldR = x.ruolo, newR = PG_R[to];
+  const d = x.at ? ovrOf(x.at, newR) - ovrOf(x.at, oldR) : 0, back = RCV_BACK[from] === to;
+  // chi è giovane e titolare può non prenderla bene
+  if (a < 27 && !back && d < 0 && R() < 0.4) { x.mor = clamp((x.mor || 60) - 6, 0, 100); return `${x.cognome} non è convinto: «Io sono un ${PG[from].toLowerCase()}». Riprova più avanti.`; }
+  x.rc = { from, fromR: oldR, to, at: bondNow(), f0: Math.round(fit) };
+  x.ruolo = newR; x.posN = to; m[to] = Math.max(6, fit); x.ovr = Math.round((x.ovr + d) * 10) / 10;
+  if (typeof DB !== 'undefined' && DB && x.db != null && DB.pl[x.db]) { const z = DB.pl[x.db]; z.ruolo = newR; z.posN = to; z.pp = m; z.ovr = x.ovr; }
+  return `${x.nome} ${x.cognome} da ${PG[from].toLowerCase()} a ${PG[to].toLowerCase()}: dieci settimane per impararlo.`;
+}
+function crcWeek() {
+  const t = S.coach && S.coach.team; if (!t) return;
+  t.roster.forEach(x => { if (!x.rc) return; const m = posMap(x); m[x.rc.to] = Math.min(17, Math.round(((m[x.rc.to] || 1) + 0.6) * 100) / 100);
+    if (bondNow() - x.rc.at >= RCV_W) { const r = x.rc; x.rc = null; if (typeof DB !== 'undefined' && DB && x.db != null && DB.pl[x.db]) DB.pl[x.db].pp = m;
+      addMsg('Staff tecnico', `${x.cognome}: com'è andata la riconversione`, `Dieci settimane da ${PG[r.to].toLowerCase()}: adattamento ${Math.round(m[r.to])}/20 (prima ${r.f0}/20). ${m[r.to] >= 13 ? 'Ormai è adatto al ruolo nuovo.' : 'Gli serve ancora tempo: giocando migliora.'} Se vuoi riportarlo indietro, dalla sua scheda.`); } });
+}
+{ const _cma = coachMateActs; coachMateActs = function (x) {
+  let h = _cma.apply(this, arguments); const t = S.coach && S.coach.team; if (!t || S.coach.job.role !== 'capo' || !x || x.ruolo === 'P' || jobFormat().n !== 11) return h;
+  const from = bestPos(x), L = (RCV_TO[from] || []).filter(z => z[0] !== from);
+  const box = x.rc ? `<div class="mute" style="font-size:.85rem;margin:4px 0">In riconversione da ${esc(PG[x.rc.from].toLowerCase())} a ${esc(PG[x.rc.to].toLowerCase())} (${Math.min(RCV_W, bondNow() - x.rc.at)}/${RCV_W} sett.).</div>`
+    : L.length ? `<div class="row" style="gap:8px;align-items:center;margin:4px 0"><label class="mute" style="font-size:.85rem">Cambiagli ruolo <select data-crc="${esc(String(x.id))}" style="width:auto"><option value="">—</option>${L.map(([k, tt]) => `<option value="${k}" title="${esc(tt)}">${esc(PG[k])}${RCV_BACK[from] === k ? ' (più arretrato)' : ''}</option>`).join('')}</select></label></div>` : '';
+  return h + box; }; }
+{ const _cw = ctWeek; ctWeek = function () { const r = _cw.apply(this, arguments); try { crcWeek(); } catch (e) { } return r; }; }
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('change', e => {
+  const s = e.target && e.target.dataset && e.target.dataset.crc; if (s == null || !e.target.value) return;
+  const t = S.coach && S.coach.team, x = t && t.roster.find(z => String(z.id) === s); if (!x) return; toast(crcStart(x, e.target.value)); saveLocal(); render(); });

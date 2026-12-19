@@ -1001,3 +1001,96 @@ ivPaper = function () { const z = pressPick(); if (!z) return 'La stampa'; S._iv
   const iw = ivWeek; ivWeek = function () { try { pressWeek(); } catch (e) { } return iw(); };
   const sv = socView; socView = function () { let h = sv(); try { const x = pressHTML(), k = h.indexOf('<div class="card" style="grid-column:1/-1"><h3>Il feed'); h = k >= 0 ? h.slice(0, k) + x + h.slice(k) : h + x; } catch (e) { } return h; };
 })();
+
+/* ================= V.0.49.0 — rivalità, derby e la squadra del cuore =================
+   Ogni città ha i suoi nemici storici (Monza e Como, Pisa e Livorno, Verona e Vicenza…) e i suoi derby. Il personaggio ha una
+   squadra del cuore: un'offerta delle rivali pesa (in famiglia, sui tifosi, su di te) e puoi dire «mai con loro».
+   Le partite di rivalità valgono doppio per la curva, la società e il morale. */
+const RIV_IT = [
+  ['Monza', 'Como', 3], ['Pisa', 'Livorno', 3], ['Verona', 'Vicenza', 2], ['Bergamo', 'Brescia', 3], ['Bari', 'Lecce', 2], ['Catania', 'Palermo', 3], ['Messina', 'Reggio Calabria', 3],
+  ['Cosenza', 'Catanzaro', 3], ['Salerno', 'Avellino', 3], ['Modena', 'Reggio Emilia', 3], ['Parma', 'Reggio Emilia', 2], ['Modena', 'Bologna', 2], ['Cesena', 'Rimini', 3],
+  ['Ascoli Piceno', 'San Benedetto del Tronto', 3], ['Venezia', 'Padova', 2], ['Padova', 'Vicenza', 2], ['Udine', 'Trieste', 2], ['La Spezia', 'Carrara', 2], ['Lucca', 'Pisa', 2],
+  ['Terni', 'Perugia', 3], ['Cremona', 'Piacenza', 2], ['Mantova', 'Verona', 1], ['Taranto', 'Bari', 2], ['Taranto', 'Lecce', 2], ['Foggia', 'Bari', 2], ['Ancona', 'Ascoli Piceno', 2],
+  ['Pescara', 'Ascoli Piceno', 1], ['Firenze', 'Torino', 1], ['Firenze', 'Bologna', 2], ['Napoli', 'Roma', 2], ['Napoli', 'Verona', 1], ['Torino', 'Milano', 1], ['Novara', 'Vercelli', 3],
+  ['Alessandria', 'Asti', 2], ['Varese', 'Como', 2], ['Lecco', 'Como', 2], ['Empoli', 'Pisa', 1], ['Arezzo', 'Siena', 2], ['Siena', 'Firenze', 2], ['Cagliari', 'Sassari', 1],
+  ['Genova', 'La Spezia', 1], ['Brescia', 'Verona', 1], ['Sassuolo', 'Modena', 2], ['Frosinone', 'Latina', 2], ['Benevento', 'Avellino', 3], ['Crotone', 'Catanzaro', 2]
+];
+const RIV_FX = [['Madrid', 'Barcellona', 3], ['Liverpool', 'Manchester', 3], ['Dortmund', 'Gelsenkirchen', 3], ['Lisbona', 'Porto', 3], ['Amsterdam', 'Rotterdam', 3], ['Marsiglia', 'Parigi', 3],
+  ['Monaco di Baviera', 'Dortmund', 2], ['Atene', 'Pireo', 3], ['Rio de Janeiro', 'San Paolo', 1], ['Glasgow', 'Edimburgo', 1]];
+let RIV_M = null;
+function rivMain(c) {   // la squadra principale della città (quella storica, la più in alto)
+  if (!c) return null;
+  if (!RIV_M || RIV_M.s !== S.season || RIV_M.n !== S.clubs.length) { const m = {}; S.clubs.forEach(x => { if (x.parent != null) return; const k = (x.nat || 'ITA') + ':' + x.city, y = m[k]; if (!y || (x.nat ? x.str > y.str : x.tier < y.tier || (x.tier === y.tier && x.str > y.str))) m[k] = x; }); RIV_M = { s: S.season, n: S.clubs.length, m }; }
+  return RIV_M.m[(c.nat || 'ITA') + ':' + c.city] || null;
+}
+function rivPair(a, b, L) { for (const [x, y, n] of L) if ((a === x && b === y) || (a === y && b === x)) return n; return 0; }
+function rivTop(c) { return c.nat ? +(String(c.lg || '').replace(/\D/g, '').charAt(0) || 9) <= 2 : c.tier <= 4; }
+/** 0 nessuna, 1 sfida di campanile, 2 rivalità, 3 derby o odio storico */
+function rivLevel(a, b) {
+  if (!a || !b || a.id === b.id || (a.nat || 'ITA') !== (b.nat || 'ITA')) return 0;
+  if (a.city === b.city) return rivTop(a) && rivTop(b) ? 3 : 2;
+  const ma = rivMain(a) === a, mb = rivMain(b) === b;
+  if (ma && mb) { const n = rivPair(a.city, b.city, a.nat ? RIV_FX : RIV_IT); if (n) return n; }
+  if (!a.nat && a.geo != null && b.geo != null && cityDist(a, b) * 11 <= 25 && a.tier >= 3 && b.tier >= 3) return 1;
+  return 0;
+}
+function rivName(n) { return ['', 'sfida di campanile', 'rivalità', 'derby'][n] || ''; }
+// la squadra del cuore: scelta alla creazione o, nei salvataggi di prima, quella della tua città
+function cuoreId() {
+  const p = S.player; if (!p) return null; if (p.cuore != null && S.clubs[p.cuore]) return p.cuore;
+  const home = p.geo != null ? { geo: p.geo, lon: p.lon } : null; let best = null;
+  const loc = S.clubs.find(c => !c.nat && c.parent == null && c.city === p.citta && c.tier <= 4); if (loc) best = rivMain(loc);
+  if (!best && home) best = S.clubs.filter(c => !c.nat && c.parent == null && c.tier <= 1 && c.geo != null).sort((a, b) => cityDist(a, home) - cityDist(b, home))[0];
+  if (best) { p.cuore = best.id; p.cuoreAuto = 1; } return p.cuore != null ? p.cuore : null;
+}
+function cuoreClub() { const id = cuoreId(); return id != null ? S.clubs[id] : null; }
+function rivTag(c) {
+  const h = cuoreClub(); if (!c || !h) return null;
+  if (c.id === h.id || rivMain(c) === h && c.city === h.city && c.tier === h.tier) return { good: 1, txt: `${h.name}: la tua squadra del cuore` };
+  const n = rivLevel(c, h); if (n >= 2) return { good: 0, n, txt: `${c.name} è ${n >= 3 ? 'la nemica di sempre' : 'una rivale storica'} di ${h.name}, la tua squadra del cuore` };
+  return null;
+}
+// «mai con loro»: le offerte delle rivali non arrivano più (neanche dal procuratore)
+{ const _am = addMsg; addMsg = function (from, title, body, extra) {
+  try { const of = extra && extra.offer; if (of && of.clubId != null && ['offer', 'joboffer', 'execjob'].includes(extra.type) && S.player && S.player.noRiv && !of.renew) { const t = rivTag(S.clubs[of.clubId]); if (t && !t.good) return null; } } catch (e) { }
+  return _am.apply(this, arguments); }; }
+// il cambio di squadra: cosa dicono i tifosi
+function rivWeek() {
+  const cl = vitaClubNow(), prev = S.rivCl; if (cl === prev) return; S.rivCl = cl; if (cl == null || prev === undefined) return;
+  const c = club(cl), t = rivTag(c), w = socWho(); if (!t) return; const s = SOC(), h = cuoreClub();
+  if (t.good) { s.cur = Math.max(s.cur || 55, 78); if (w === 'player') S.player.morale = clamp(S.player.morale + 8, 0, 100); addMsg('Social', 'Il sogno di quando eri bambino', `${c.name}, la squadra per cui tifavi da bambino. La curva lo sa e ti ha già fatto lo striscione.`); socAdd('curva', 'Curva ' + c.name, `Bentornato a casa. Uno di noi.`, { l: rint(800, 3000) }); }
+  else { s.cur = Math.min(s.cur || 55, t.n >= 3 ? 22 : 34); if (w === 'player') S.player.morale = clamp(S.player.morale - 4, 0, 100); addMsg('Social', 'Traditore?', `Tutti sanno che tifi ${h.name}. Gli amici di sempre ti scrivono «traditore», i tifosi di ${c.name} non si fidano: dovrai conquistarli in campo.`); socAdd('curva', 'Curva ' + c.name, `Uno del ${h.name} con la nostra maglia? Vedremo.`, { l: rint(500, 2500) }); }
+}
+// le partite di rivalità: contano doppio
+{ const _sm = socMatch; socMatch = function (LM) {
+  _sm.apply(this, arguments);
+  try { const c = socClub(); if (!c) return; const side = LM.h === c.id ? 0 : LM.a === c.id ? 1 : -1; if (side < 0) return;
+    const opp = S.clubs[side ? LM.h : LM.a]; if (!opp) return; const n = rivLevel(c, opp), h = cuoreClub(), vsHeart = h && opp.id === h.id;
+    if (!n && !vsHeart) return;
+    const st = lmStats(LM, LM.M.len), gf = st[side].g, ga = st[1 - side].g, r = gf > ga ? 1 : gf < ga ? -1 : 0, w = socWho(), k = n >= 3 ? 1.6 : n >= 2 ? 1.2 : 0.6;
+    if (n) { socCur(r * 4 * k); socAdd('curva', 'Curva ' + c.name, r > 0 ? (n >= 3 ? `Il ${rivName(n)} è nostro! La città è nostra! 🔥` : `Battuti quelli di ${opp.city}: la settimana è bellissima.`) : r < 0 ? `Perdere con ${opp.name} no. Non si fa.` : `Pari con ${opp.name}: si poteva fare di più.`, { pm: 1, l: rint(400, 3000) });
+      if (w === 'player') S.player.morale = clamp(S.player.morale + r * 3 * k, 0, 100);
+      else if (w === 'coach' && S.coach.board) S.coach.board.conf = clamp(S.coach.board.conf + r * 3 * k, 0, 100);
+      else if (S.exec && S.exec.board) S.exec.board.conf = clamp(S.exec.board.conf + r * 2 * k, 0, 100);
+      S.rivRec = S.rivRec || {}; const key = opp.id, z = S.rivRec[key] || (S.rivRec[key] = { v: 0, n: 0, p: 0 }); z[r > 0 ? 'v' : r < 0 ? 'p' : 'n']++; }
+    if (vsHeart && w === 'player' && LM.rec && LM.rec.played && LM.rec.g) socAdd('tifoso', socFan(h), `${S.player.cognome} che segna al ${h.name}… lui che tifava per noi. Non ha esultato, almeno.`, { pm: 1 });
+  } catch (e) { } }; }
+{ const _iw = ivWeek; ivWeek = function () { try { rivWeek(); } catch (e) { } return _iw.apply(this, arguments); }; }
+// Vita: la squadra del cuore
+function rivVitaHTML() {
+  const h = cuoreClub(), p = S.player; if (!h) return '';
+  const rv = S.clubs.filter(c => c.parent == null && c.id !== h.id && rivLevel(c, h) >= 2 && rivMain(c) === c).slice(0, 6);
+  const big = S.clubs.filter(c => !c.nat && c.parent == null && c.tier <= 2 && rivMain(c) === c).sort((a, b) => a.name.localeCompare(b.name));
+  const rec = Object.entries(S.rivRec || {}).map(([id, z]) => [S.clubs[id], z]).filter(x => x[0]).slice(0, 5);
+  return `<div class="card"><h3>❤️ La squadra del cuore</h3><div class="row" style="align-items:center;gap:10px">${typeof crest === 'function' ? crest(h, true) : ''}<div><b>${esc(h.name)}</b><br><span class="mute">${esc(lgName(h))}</span></div></div>
+    ${rv.length ? `<p style="font-size:.88rem;margin:8px 0 4px">Le rivali: ${rv.map(c => `${esc(c.name)} <span class="mute">(${rivName(rivLevel(c, h))})</span>`).join(', ')}</p>` : ''}
+    <label style="display:flex;gap:6px;align-items:center;font-size:.9rem;margin-top:6px"><input type="checkbox" id="rivNo" ${p.noRiv ? 'checked' : ''}> Con le rivali mai: non accetto (e non ricevo) offerte da loro</label>
+    ${p.cuoreAuto ? `<div style="margin-top:8px;font-size:.85rem" class="mute">Tifi per un'altra squadra? <select id="cuoreSel" style="width:auto"><option value="">scegli…</option>${big.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select> (si sceglie una volta)</div>` : ''}
+    ${rec.length ? `<p class="mute" style="font-size:.82rem;margin-top:8px">Le tue sfide di rivalità: ${rec.map(([c, z]) => `${esc(c.name)} ${z.v}V ${z.n}N ${z.p}P`).join(' · ')}</p>` : ''}</div>`;
+}
+{ const _vp2 = vitaPage; vitaPage = function () { let h = _vp2.apply(this, arguments); try { const x = rivVitaHTML(); if (x) { const k = h.indexOf('<div class="card">'); h = k >= 0 ? h.slice(0, k) + x + h.slice(k) : x + h; } } catch (e) { } return h; }; }
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('change', e => {
+  const t = e.target; if (!t) return;
+  if (t.id === 'rivNo') { S.player.noRiv = t.checked; saveLocal(); toast(t.checked ? 'Con le rivali mai' : 'Valuterai ogni offerta'); }
+  if (t.id === 'cuoreSel' && t.value) { S.player.cuore = +t.value; S.player.cuoreAuto = 0; saveLocal(); render(); toast('Squadra del cuore: ' + club(+t.value).name); }
+});
