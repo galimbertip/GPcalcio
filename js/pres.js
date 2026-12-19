@@ -552,3 +552,91 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
   saveLocal(); render();
 });
 { const _vp3 = vitaPage; vitaPage = function () { let h = _vp3.apply(this, arguments); try { h += schHTML(); } catch (e) { } return h; }; }
+
+/* ================= V.0.53.0 — Fuori dal campo =================
+   Il gioco meno «partita-centrico»: ogni settimana hai del tempo libero e scegli come spenderlo (famiglia, amici e compagni,
+   riposo, un hobby, l'immagine, la beneficenza, lo studio). Ogni scelta ha effetti piccoli e costanti e le sue occasioni.
+   Chi ha un nome riceve proposte da sponsor, televisioni, editori, scuole. Tutto in tutte le modalità, nella pagina Vita. */
+const TL = {
+  fam: { n: 'Con la famiglia', d: 'Più serenità, più vicino a chi ami' },
+  amici: { n: 'Con gli amici e i compagni', d: 'Il gruppo si unisce, il morale sale' },
+  riposo: { n: 'Riposo', d: 'Recuperi meglio, arrivi fresco' },
+  hobby: { n: 'Un hobby', d: 'Staccare la testa; e ogni tanto conosci qualcuno' },
+  img: { n: 'L\'immagine', d: 'Social, eventi, sponsor: follower e qualche soldo, meno riposo' },
+  ben: { n: 'La beneficenza', d: 'Ospedali, scuole, associazioni: la gente ti vuole bene' },
+  studio: { n: 'Lo studio', d: 'Un titolo di studio in più: servirà dopo il calcio' }
+};
+const TL_HOB = ['pesca', 'padel', 'chitarra', 'cucina', 'golf', 'moto', 'lettura', 'videogiochi', 'fotografia', 'carte con gli amici del bar'];
+function TLS() { return S.tl || (S.tl = { k: null, h: null, st: 0, log: [] }); }
+function tlFame() { const w = socWho(); return w === 'player' ? (S.player.rep || 0) : w === 'coach' ? (S.coach.rep || 0) : (S.exec && S.exec.rep) || 0; }
+function tlBusy() { const w = socWho(); return w === 'player' ? S.player.status === 'senior' || S.player.status === 'youth' : w === 'coach' ? !!S.coach.job : !!(S.exec && S.exec.job); }
+function tlLog(t) { const T = TLS(); T.log.unshift({ s: S.season, w: S.week, t }); if (T.log.length > 16) T.log.pop(); }
+function tlSet(k, h) { const T = TLS(); if (!TL[k]) return; T.k = k; if (k === 'hobby') T.h = h || T.h || pick(TL_HOB); T.since = bondNow(); }
+function tlWeek() {
+  const T = TLS(), v = V(), w = socWho(), p = S.player, a = ageNow(); if (!T.k || a < 12) return;
+  const mor = d => { if (w === 'player') p.morale = clamp(p.morale + d, 0, 100); };
+  switch (T.k) {
+    case 'fam': v.ser = clamp(v.ser + 0.6, 0, 100); if (v.partner) v.partner.v = clamp(v.partner.v + 0.35, 0, 100); v.figli.forEach(f => f.v = clamp((f.v || 70) + 0.3, 0, 100)); break;
+    case 'amici': mor(0.5); v.ser = clamp(v.ser + 0.2, 0, 100); if (w === 'player' && S.mates) S.mates.forEach(m => { if (m.rel != null) m.rel = clamp(m.rel + 0.15, 0, 100); }); break;
+    case 'riposo': if (w === 'player') p.cond = clamp(p.cond + 2, 30, 100); v.ser = clamp(v.ser + 0.3, 0, 100); break;
+    case 'hobby': v.ser = clamp(v.ser + 0.5, 0, 100); mor(0.2); break;
+    case 'img': { const s = SOC(); s.fol = Math.round((s.fol || 0) * 1.012 + 3); mor(-0.1); if (w === 'player') p.cond = clamp(p.cond - 0.8, 30, 100); if (R() < 0.05 + tlFame() / 1500) { const g = Math.round((600 + tlFame() * tlFame() * 4) * (0.5 + R())); p.money += g; tlLog(`Un evento per uno sponsor: ${eur(g)}.`); } break; }
+    case 'ben': if (w === 'player') p.rep = clamp(p.rep + 0.04, 0, 100); else if (w === 'coach') S.coach.rep = clamp(S.coach.rep + 0.03, 0, 100); else if (S.exec) S.exec.rep = clamp(S.exec.rep + 0.03, 0, 100); v.ser = clamp(v.ser + 0.3, 0, 100); if (typeof socCur === 'function' && R() < 0.2) socCur(1); break;
+    case 'studio': { T.st++; const need = { media: 0, diploma: 0, laurea: 0, magistrale: 0 }, order = ['media', 'diploma', 'laurea', 'magistrale'], i = order.indexOf(p.studio || 'diploma'), wks = [60, 120, 90][i];
+      if (i < 3 && T.st >= wks) { p.studio = order[i + 1]; T.st = 0; tlLog(`Titolo di studio: ${STUDIO[p.studio].n}.`); addMsg('Segreteria', 'Ce l\'hai fatta: ' + STUDIO[p.studio].n, `Tra allenamenti, trasferte e sere sui libri: ${STUDIO[p.studio].n}. Servirà, un giorno, per i corsi da allenatore e per il dopo.`); v.ser = clamp(v.ser + 5, 0, 100); if (i + 1 >= 3) T.k = null; }
+      v.ser = clamp(v.ser - 0.1, 0, 100); if (w === 'player') p.cond = clamp(p.cond - 0.4, 30, 100); break; }
+  }
+  // le occasioni del tempo libero
+  if (!vitaOpen() && R() < 0.05 && !(T.cdE && bondNow() - T.cdE < 12)) { const ev = EVENTS.find(e => e.k === 'tl_' + T.k); if (ev) { T.cdE = bondNow(); spawnEvent(ev, { h: T.h }); } }
+  // chi ha un nome: sponsor, televisioni, editori, scuole
+  if (tlBusy() && !vitaOpen() && a >= 18 && R() < 0.025 + tlFame() / 1500) {
+    const f = tlFame(), L = ['md_spot', 'md_tv', 'md_scuola', 'md_inaug']; if (f >= 60 && a >= 30 && !TLS().libro) L.push('md_libro');
+    const k = pick(L), ev = EVENTS.find(e => e.k === k); if (ev && !(TLS()['cd_' + k] && bondNow() - TLS()['cd_' + k] < 20)) { TLS()['cd_' + k] = bondNow(); spawnEvent(ev, { f }); }
+  }
+}
+const MD_BRAND = ['scarpe da calcio', 'una pasta artigianale', 'un\'auto ibrida', 'un\'acqua minerale', 'una catena di occhiali', 'un\'app di scommesse sportive', 'un pastificio della tua città', 'un orologio svizzero'];
+if (typeof EVENTS !== 'undefined') EVENTS.push(
+  { k: 'tl_fam', from: 'Vita', when: () => false, t: 'Una domenica diversa', def: 0, b: () => { const v = V(); return v.figli.length ? `I ragazzi vogliono andare al parco avventura. ${v.partner ? v.partner.n + ' ha già preparato i panini.' : ''}` : v.partner ? `${v.partner.n} propone un weekend fuori, solo voi due.` : 'Tua madre ti invita a pranzo: «Non ti vedo mai.»'; },
+    o: [['Andiamo', () => vitaFx({ ser: 4, v: 3, _r: 'Una giornata semplice, di quelle che restano.' })], ['Sono stanco, un\'altra volta', () => vitaFx({ ser: -1, v: -2, _r: 'Un\'altra volta.' })]] },
+  { k: 'tl_amici', from: 'Spogliatoio', when: () => false, t: 'Cena di squadra', def: 0, b: () => socWho() === 'player' ? 'Il capitano organizza una cena: tutta la squadra, anche i ragazzi della Primavera aggregati.' : 'Una cena con lo staff e qualche amico di vecchia data.',
+    o: [['Ci sono', () => { if (socWho() === 'player') S.player.morale = clamp(S.player.morale + 4, 0, 100); tlLog('Cena di squadra: il gruppo è più unito.'); return vitaFx({ ser: 2, _r: 'Si ride fino all\'una. Il giorno dopo, all\'allenamento, si vede.' }); }], ['Passo', () => ({ _r: 'Ti racconteranno.' })]] },
+  { k: 'tl_riposo', from: 'Vita', when: () => false, t: 'Due giorni al mare (o in montagna)', def: 0, b: () => 'Hai due giorni liberi di fila. Il fisioterapista dice che ti farebbero bene.',
+    o: [['Vado', () => { if (socWho() === 'player') S.player.cond = clamp(S.player.cond + 8, 30, 100); return vitaFx({ ser: 3, _r: 'Torni come nuovo.' }); }], ['Resto a casa', () => vitaFx({ ser: 1, _r: 'Divano e serie tv: anche questo è riposo.' })]] },
+  { k: 'tl_hobby', from: 'Vita', when: () => false, t: (c, d) => 'La passione: ' + (d.h || 'il tuo hobby'), def: 0,
+    b: (c, d) => { const who = pick(['il presidente di una squadra della tua regione', 'un direttore sportivo in pensione', 'un vecchio allenatore che ti aveva visto da ragazzo', 'una persona simpatica che non conoscevi', 'un imprenditore della tua città']); d.who = who; return `Con la ${d.h || 'tua passione'} conosci ${who}. Vi scambiate i numeri.`; },
+    o: [['Teniamoci in contatto', (c, m) => { const T = TLS(); T.cont = (T.cont || 0) + 1; tlLog(`Conosciuto ${m.data.who} (${m.data.h}).`); if (/presidente|direttore/.test(m.data.who) && socWho() !== 'player') { if (S.coach) S.coach.rep = clamp((S.coach.rep || 0) + 1, 0, 100); } if (/persona simpatica/.test(m.data.who) && !V().partner && ageNow() >= 18) { V().cd.v_incontro = 0; } return vitaFx({ ser: 2, _r: 'Un contatto in più: non si sa mai.' }); }], ['Solo una chiacchierata', () => vitaFx({ ser: 1, _r: 'Bella giornata, comunque.' })]] },
+  { k: 'tl_img', from: 'Ufficio stampa', when: () => false, t: 'Un servizio fotografico', def: 0, b: () => 'Un magazine vuole un servizio fotografico a casa tua: «Il campione e la sua vita».',
+    o: [['Sì', () => { const s = SOC(); s.fol = Math.round(s.fol * 1.06 + 200); tlLog('Servizio fotografico: follower in crescita.'); return vitaFx({ ser: -1, _r: 'Tre ore di foto e un\'intervista. Il giorno dopo il telefono non smette di vibrare.' }); }], ['No, casa mia no', () => vitaFx({ v: 2, _r: 'La privacy prima di tutto.' })]] },
+  { k: 'tl_ben', from: 'Associazione', when: () => false, t: 'Un pomeriggio in pediatria', def: 0, b: () => 'L\'ospedale della città ti chiede di passare nel reparto di pediatria: magliette, foto, due tiri con la pallina di spugna.',
+    o: [['Ci vado', () => { tlLog('Visita in pediatria.'); if (typeof socCur === 'function') socCur(2); return vitaFx({ ser: 4, _r: 'Esci con gli occhi lucidi. Certe partite valgono più di un derby.' }); }], ['Non riesco questa settimana', () => ({ _r: 'Ti richiameranno.' })]] },
+  { k: 'tl_studio', from: 'Università', when: () => false, t: 'L\'esame', def: 0, b: () => 'C\'è un esame la settimana prossima, proprio il giorno dopo la partita.',
+    o: [['Studio di notte', () => { TLS().st += 4; if (socWho() === 'player') S.player.cond = clamp(S.player.cond - 5, 30, 100); return vitaFx({ ser: -1, _r: 'Passato, con un buon voto. Ma che fatica.' }); }], ['Lo sposto all\'appello dopo', () => ({ _r: 'Ci sarà tempo.' })]] },
+  { k: 'md_spot', from: 'Agenzia pubblicitaria', when: () => false, t: 'Uno spot', def: 0,
+    b: (c, d) => { d.br = pick(MD_BRAND); d.g = Math.round((1500 + (d.f || 20) ** 2 * 40) * (0.6 + R() * 0.8)); return `${d.br[0].toUpperCase() + d.br.slice(1)} ti vuole come testimonial: due giorni di riprese, ${eur(d.g)}.${/scommesse/.test(d.br) ? ' (Occhio: la tua società e la federazione non amano le scommesse.)' : ''}`; },
+    o: [['Firmo', (c, m) => { S.player.money += m.data.g; const s = SOC(); s.fol = Math.round(s.fol * 1.03 + 100); tlLog(`Testimonial per ${m.data.br}: ${eur(m.data.g)}.`); if (/scommesse/.test(m.data.br)) { if (socWho() === 'player') S.player.fid = clamp(S.player.fid - 5, 0, 100); return { _r: 'Soldi facili. In società però non sono contenti, e sui social qualcuno storce il naso.' }; } return { _r: 'Lo spot gira in tv per un mese. Ti fermano per strada.' }; }],
+        ['No, grazie', () => ({ _r: 'Non è roba per te.' })]] },
+  { k: 'md_tv', from: 'Televisione', when: () => false, t: 'Ospite in trasmissione', def: 1, b: () => 'Un programma sportivo della domenica sera ti invita in studio. Si parlerà anche delle polemiche della settimana.',
+    o: [['Vado e dico quello che penso', () => { const r = R(); const s = SOC(); s.fol = Math.round(s.fol * 1.05); tlLog('Ospite in tv: si parla di te.'); if (r < 0.35) { if (typeof socCur === 'function') socCur(-3); return { _r: 'Una frase sull\'arbitro diventa un caso. Il giorno dopo il presidente ti chiama.' }; } if (socWho() === 'player') S.player.rep = clamp(S.player.rep + 1, 0, 100); return { _r: 'Simpatico, diretto: piaci.' }; }],
+        ['Vado, ma tengo un profilo basso', () => { tlLog('Ospite in tv, profilo basso.'); return { _r: 'Niente titoli sui giornali, ma una bella figura.' }; }], ['Non vado', () => ({ _r: 'La domenica sera resti a casa.' })]] },
+  { k: 'md_scuola', from: 'Scuola', when: () => false, t: 'Una mattina a scuola', def: 0, b: () => 'Una scuola elementare ti invita a parlare di sport e di rispetto. I bambini hanno preparato i disegni.',
+    o: [['Ci vado', () => { tlLog('Mattina a scuola con i bambini.'); if (typeof socCur === 'function') socCur(1); return vitaFx({ ser: 3, _r: 'Domande impossibili («Quanto guadagni?») e un disegno che ti porti a casa.' }); }], ['Non ho tempo', () => ({ _r: 'Peccato.' })]] },
+  { k: 'md_inaug', from: 'Commercianti', when: () => false, t: 'Un\'inaugurazione', def: 0, b: (c, d) => { d.g = Math.round(500 + (d.f || 20) * 40); return `Un negozio nuovo in centro ti vuole al taglio del nastro: un'ora, ${eur(d.g)}.`; },
+    o: [['Va bene', (c, m) => { S.player.money += m.data.g; tlLog(`Inaugurazione in centro: ${eur(m.data.g)}.`); return { _r: 'Foto, sorrisi, un aperitivo.' }; }], ['No', () => ({ _r: 'Hai altro da fare.' })]] },
+  { k: 'md_libro', from: 'Casa editrice', when: () => false, t: 'La tua autobiografia', def: 0, b: () => 'Una casa editrice ti propone di raccontare la tua storia in un libro, con un giornalista che ti aiuta a scriverlo.',
+    o: [['Raccontiamola', () => { const g = rint(30, 120) * 1000; S.player.money += g; TLS().libro = S.season; tlLog(`Esce la tua autobiografia (${eur(g)} di anticipo).`); const s = SOC(); s.fol = Math.round(s.fol * 1.08); return vitaFx({ ser: 3, _r: `Mesi di racconti, ricordi, telefonate ai vecchi compagni. Il libro esce a Natale. Anticipo: ${eur(g)}.` }); }], ['È ancora presto', () => ({ _r: 'Prima c\'è ancora da scriverla, la storia.' })]] }
+);
+{ const _vw3 = vitaWeek; vitaWeek = function () { const r = _vw3.apply(this, arguments); try { tlWeek(); } catch (e) { } return r; }; }
+function tlHTML() {
+  const T = TLS(), a = ageNow(); if (a < 12) return '';
+  const opts = Object.entries(TL).filter(([k]) => !(k === 'studio' && (S.player.studio === 'magistrale')) && !(k === 'fam' && !famHas() && !(V().fam && V().fam.gen && V().fam.gen.length)));
+  return `<div class="card"><h3>⏳ Il tuo tempo libero</h3><p class="mute" style="font-size:.84rem;margin-top:0">Come passi le ore fuori dal campo, settimana dopo settimana. Puoi cambiare quando vuoi.</p>
+    <div class="tl-g">${opts.map(([k, o]) => `<button class="tl-o${T.k === k ? ' on' : ''}" data-tl="${k}"><b>${esc(o.n)}</b><span>${esc(o.d)}</span></button>`).join('')}</div>
+    ${T.k === 'hobby' ? `<div style="margin-top:8px;font-size:.88rem">La tua passione: <select id="tlHob" style="width:auto">${TL_HOB.map(h => `<option ${T.h === h ? 'selected' : ''}>${esc(h)}</option>`).join('')}</select></div>` : ''}
+    ${T.k === 'studio' ? `<div style="margin-top:8px;font-size:.88rem">Studi per: <b>${esc(STUDIO[['media', 'diploma', 'laurea', 'magistrale'][Math.min(3, ['media', 'diploma', 'laurea', 'magistrale'].indexOf(S.player.studio || 'diploma') + 1)]].n)}</b> · ${T.st} settimane di studio</div>` : ''}
+    ${T.log.length ? `<h4 style="margin:10px 0 4px">Fuori dal campo</h4><div class="mute" style="font-size:.84rem">${T.log.slice(0, 6).map(x => `${seasonLabel(x.s)}, sett. ${x.w}: ${esc(x.t)}`).join('<br>')}</div>` : ''}</div>`;
+}
+{ const _vp4 = vitaPage; vitaPage = function () { let h = _vp4.apply(this, arguments); try { const x = tlHTML(); if (x) { const k = h.indexOf('<div class="card">'); h = k >= 0 ? h.slice(0, k) + x + h.slice(k) : x + h; } } catch (e) { } return h; }; }
+if (typeof document !== 'undefined' && document.addEventListener) {
+  document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-tl]'); if (!t) return; tlSet(t.dataset.tl); toast('Tempo libero: ' + TL[t.dataset.tl].n.toLowerCase()); saveLocal(); render(); });
+  document.addEventListener('change', e => { if (e.target && e.target.id === 'tlHob') { TLS().h = e.target.value; saveLocal(); } });
+}
