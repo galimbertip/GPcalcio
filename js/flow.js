@@ -212,11 +212,40 @@ function clubLastXI(cid) {
 // a metà luglio: il sorteggio dei calendari della prossima stagione
 function calPublishNext() {
   const cc = calClub(); if (!cc || !cc.comp || !cc.next) return;
-  const rows = calRows().filter(r => !r.tbd).slice(0, 5);
+  const rows = calRows().filter(r => !r.tbd && !r.sosta), cid = cc.cid, me = club(cid);
   S.calPub = S.season + 1;
-  addMsg('Lega — ' + cc.comp.name, 'Sorteggio dei calendari: la prossima stagione', `Sorteggiati i calendari di ${cc.comp.name} ${seasonLabel(S.season + 1)}. Le prime giornate:\n` +
-    rows.map(r => { const d = weekDate(r.s, r.w); d.setDate(d.getDate() + r.day); return `• ${d.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' })}: ${lmClub(r.h).name} – ${lmClub(r.a).name}`; }).join('\n') + '\n\nTutto il calendario nella pagina Calendario.', { must: 1 });
+  // V.0.45.0: il sorteggio dei calendari come un evento: le giornate che contano si scoprono una alla volta
+  const fd = r => { const d = weekDate(r.s, r.w); d.setDate(d.getDate() + r.day); return d.toLocaleDateString('it-IT', { weekday: 'short', day: 'numeric', month: 'short' }); };
+  const opp = r => r.h === cid ? r.a : r.h, line = r => `${lmClub(r.h).name} – ${lmClub(r.a).name}`;
+  const lg = rows.filter(r => !/recupero/.test(r.comp)), n = lg.length, half = Math.ceil(n / 2), L = [];
+  if (!n) return;
+  L.push(['1ª giornata', lg[0]]);
+  const ds = me && me.geo != null ? lg.slice(0, half).map(r => [r, S.clubs[opp(r)]]).filter(z => z[1] && z[1].geo != null).sort((a, b) => cityDist(me, a[1]) - cityDist(me, b[1]))[0] : null;
+  if (ds && cityDist(me, ds[1]) * 11 <= 60) { L.push(['Il derby (andata)', ds[0]]); const rt = lg.slice(half).find(r => opp(r) === opp(ds[0])); if (rt) L.push(['Il derby (ritorno)', rt]); }
+  const big = lg.slice(0, half).map(r => [r, S.clubs[opp(r)]]).filter(z => z[1]).sort((a, b) => (b[1].str || 0) - (a[1].str || 0)).slice(0, 2);
+  big.forEach(([r, c]) => { if (!L.some(x => x[1] === r)) L.push(['Contro ' + c.name + ' (tra le favorite)', r]); });
+  const mid = lg.filter(r => /infrasettimanale/.test(r.comp)); if (mid.length) L.push([`Turno infrasettimanale${mid.length > 1 ? ' (' + mid.length + ' in stagione)' : ''}`, mid[0]]);
+  L.push(['Giro di boa: 1ª di ritorno', lg[half] || lg[n - 1]]);
+  L.push(['Ultima giornata', lg[n - 1]]);
+  const items = L.filter((x, i, a) => x[1] && a.findIndex(y => y[1] === x[1] && y[0] === x[0]) === i).map(([t, r]) => [t, fd(r), line(r), r.h === cid ? 'casa' : 'trasferta']);
+  const full = `Sorteggiati i calendari di ${cc.comp.name} ${seasonLabel(S.season + 1)}.\n\n` + items.map(x => `${x[0]}: ${x[2]} (${x[1]}, ${x[3]})`).join('\n') + `\n\nLe prime giornate:\n` + lg.slice(0, 5).map(r => `• ${fd(r)}: ${line(r)}`).join('\n') + '\n\nTutto il calendario nella pagina Calendario.';
+  const m = addMsg('Lega — ' + cc.comp.name, 'Sorteggio dei calendari: ' + cc.comp.name + ' ' + seasonLabel(S.season + 1), `Oggi in diretta il sorteggio dei calendari di ${cc.comp.name} ${seasonLabel(S.season + 1)}.\n\nGuardalo dal vivo, giornata per giornata, oppure scopri subito il calendario della tua squadra.`, { must: 1, type: 'caldraw' });
+  if (m) { m.dfull = full; m.cdl = items; }
 }
+// l'animazione: le giornate che contano escono una alla volta
+function calDrawShow(m) {
+  const it = m.cdl || [], box = document.createElement('div'); box.className = 'modal';
+  box.innerHTML = `<div class="card" style="max-width:600px"><h3>📅 ${esc(m.title.replace(/^Sorteggio dei calendari: /, ''))}</h3><p class="mute" style="margin-top:0">Il sorteggio dei calendari, in diretta.</p><div id="cdOut" style="min-height:120px"></div><div class="row" style="gap:8px;margin-top:10px"><button id="cdSkip">Salta</button><button id="cdClose" class="pri">Chiudi</button></div></div>`;
+  document.body.appendChild(box);
+  const out = box.querySelector('#cdOut'); let i = 0, t = null, fast = false;
+  const step = () => { if (i >= it.length) return; const x = it[i++], d = document.createElement('div'); d.className = 'cd-row';
+    d.innerHTML = `<span class="mute">${esc(x[0])}</span><b>${esc(x[2])}</b><span class="mute">${esc(x[1])} · ${esc(x[3])}</span>`; out.appendChild(d); t = setTimeout(step, fast ? 60 : 1300); };
+  t = setTimeout(step, 600);
+  box.querySelector('#cdSkip').onclick = () => { fast = true; clearTimeout(t); step(); };
+  box.querySelector('#cdClose').onclick = () => { clearTimeout(t); box.remove(); };
+}
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-cdraw]'); if (!b) return; const m = S.msgs.find(z => z.id === +b.dataset.cdraw); if (!m) return;
+  if (m.dfull) { m.body = m.dfull; delete m.dfull; saveLocal(); } if (!b.dataset.now) calDrawShow(m); render(); });
 
 /* ---------- V.0.25.2: la partita in Posta (tutte le modalità)
    Il giorno della partita arriva il messaggio con le formazioni, le panchine e l'arbitro: da lì scegli se guardarla o andare al risultato.

@@ -225,7 +225,7 @@ CBIND.squadraOld = () => {
   });
 };
 
-CVIEWS.allen = () => {
+CVIEWS.allenOld = () => {
   const co = S.coach, j = co.job;
   if (!j) return `<div class="card"><p class="mute">Senza squadra non c'è un programma di allenamento.</p></div>`;
   const capo = j.role === 'capo', plan = coachWeekPlan(S.week), t = co.team, opts = Object.keys(SESS);
@@ -246,7 +246,7 @@ CVIEWS.allen = () => {
     ${capo ? `<div class="kv" style="margin-top:12px"><span>Forma fisica</span><span>${confBar(t.forma)}</span><span>Intesa tattica</span><span>${confBar(t.intesa)}</span><span>Morale</span><span>${confBar(t.morale)}</span></div>` : ''}</div>
    <div class="card">${calendarHTML(coachWeekPlan)}</div></div>`;
 };
-CBIND.allen = () => {
+CBIND.allenOld = () => {
   const t = S.coach.team; if (!S.coach.job || !t) return;
   document.querySelectorAll('[data-day]').forEach(s => s.onchange = () => {
     const d = +s.dataset.day, n = +s.dataset.n, cur = (t.plan.d[d] || []).slice();
@@ -290,3 +290,91 @@ CVIEWS.carriera = () => {
 
 CVIEWS.ct = () => ctView();
 CBIND.ct = () => ctBind();
+
+/* ================= V.0.45.0 — allenamento stile FM: il mese, settimana per settimana =================
+   La «settimana tipo» (t.plan.d) resta la base. Ogni settimana può avere il suo focus, la sua intensità e le sue sedute (t.plan.wk[stagione*100+settimana]).
+   Il focus prepara le sedute intorno alle partite: recupero il giorno dopo, rifinitura il giorno prima; si possono cambiare una per una. */
+const TFOCUS = {
+  tpl: { n: 'Settimana tipo' },
+  bal: { n: 'Equilibrato', l: ['tat', 'tec', 'fis', 'pos', 'dif', 'par'] },
+  inp: { n: 'Tattico · in possesso', l: ['pos', 'sch', 'tra', 'cro', 'tec', 'par'] },
+  oop: { n: 'Tattico · non possesso', l: ['dif', 'pre', 'tat', 'tra', 'pal', 'par'] },
+  fis: { n: 'Fisico', l: ['fis', 'aer', 'ric', 'pal2', 'par', 'pvn'] },
+  tec: { n: 'Tecnico', l: ['tec', 'dri', 'tir', 'cro', 'ind', 'gio'] },
+  avv: { n: 'Preparazione della partita', l: ['vid', 'tat', 'pal', 'dif', 'sch', 'rif'] },
+  rec: { n: 'Recupero', l: ['rec', 'pis', 'pvn', 'vid', 'ind'] }
+};
+const TINT = ['Molto leggera', 'Leggera', 'Normale', 'Alta', 'Molto alta'];
+function tKey(w) { return S.season * 100 + w; }
+function tOv(t, w) { return t && t.plan && t.plan.wk ? t.plan.wk[tKey(w)] : null; }
+function tDays(t, w) { const o = tOv(t, w); return o && o.d ? o.d : (t && t.plan ? t.plan.d : {}); }
+function tInt(t, w) { const o = tOv(t, w); return o && o.i ? o.i : 3; }
+function tIntMul(t, w) { return [0.7, 0.85, 1, 1.15, 1.3][tInt(t, w) - 1]; }
+// le partite della settimana (giorno 0 = lunedì): campionato, coppe, recuperi, amichevoli
+function tMatches(w) { if (typeof calRows !== 'function') return []; return calRows().filter(r => r.w === w && !r.tbd && r.h != null); }
+function tGen(t, w, f) {
+  const F = TFOCUS[f]; if (!F || !F.l) return null;
+  const md = new Set(tMatches(w).map(r => r.day)); if (!md.size && t.plan.md != null && weekPhase(w, t.lvl) === 'stagione') md.add(t.plan.md);
+  const prevSun = tMatches(w - 1).some(r => r.day === 6) || (weekPhase(w - 1, t.lvl) === 'stagione' && t.plan.md === 6);   // la domenica prima si è giocato: il lunedì si recupera
+  const trainDays = Object.keys(t.plan.d).map(Number), per = Math.max(...Object.values(t.plan.d).map(v => v.length), 1), d = {};
+  let k = 0;
+  for (let i = 0; i < 7; i++) {
+    if (md.has(i)) continue;
+    if (md.has(i - 1) || (i === 0 && prevSun)) { if (trainDays.includes(i) || md.has(i - 1)) d[i] = per >= 2 ? ['rec', 'pis'] : ['rec']; continue; }
+    if (!trainDays.includes(i)) continue;
+    if (md.has(i + 1)) { d[i] = per >= 2 ? ['rif', 'vid'] : ['rif']; continue; }
+    d[i] = []; for (let n = 0; n < per; n++) d[i].push(F.l[k++ % F.l.length]);
+  }
+  return d;
+}
+function tSet(t, w, o) { t.plan.wk = t.plan.wk || {}; const k = tKey(w); if (!o) delete t.plan.wk[k]; else t.plan.wk[k] = o;
+  Object.keys(t.plan.wk).forEach(x => { if (+x < tKey(S.week) - 60) delete t.plan.wk[x]; }); }
+function tEnsure(t, w) { const o = tOv(t, w); if (o && o.d) return o; const n = { f: o ? o.f : 'man', i: o ? o.i : 3, d: JSON.parse(JSON.stringify(t.plan.d)) }; tSet(t, w, n); return n; }
+CVIEWS.allen = () => {
+  const co = S.coach, j = co.job; if (!j || j.role !== 'capo' || !co.team) return CVIEWS.allenOld();
+  const t = co.team, opts = Object.keys(SESS), now = curDate();
+  if (!SEL.tm) SEL.tm = [now.getFullYear(), now.getMonth()];
+  const [y, mo] = SEL.tm, mesi = ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'];
+  const weeks = []; for (let w = 1; w <= SEASON_WEEKS; w++) { const d = weekDate(S.season, w), e = new Date(d); e.setDate(e.getDate() + 6); if ((d.getMonth() === mo && d.getFullYear() === y) || (e.getMonth() === mo && e.getFullYear() === y && d.getMonth() !== mo)) weeks.push(w); }
+  const cid = j.clubId, nm = id => lmClub(id).name, short = id => { const n = nm(id); return n.length > 13 ? n.slice(0, 12) + '…' : n; };
+  const sel = (w, i, n, cur, ed) => ed ? `<select class="ts ta-${cur ? SESS_AREA[cur] || 'tec' : 'none'}" data-tw="${w}" data-day="${i}" data-n="${n}" title="${cur ? esc(SESS[cur].n) : 'Seduta libera'}"><option value="">—</option>${AREE_ALL.map(([a, an]) => `<optgroup label="${an}">${opts.filter(k => (SESS_AREA[k] || 'tec') === a).map(k => `<option value="${k}"${k === cur ? ' selected' : ''}>${SESS[k].s}</option>`).join('')}</optgroup>`).join('')}</select>`
+    : `<div class="ts ta-${cur ? SESS_AREA[cur] || 'tec' : 'none'} past">${cur ? SESS[cur].s : '—'}</div>`;
+  const rows = weeks.map(w => {
+    const ph = weekPhase(w, t.lvl), off = ph === 'vacanze' || ph === 'sosta', ed = w >= S.week && !off, days = tDays(t, w), o = tOv(t, w), ms = tMatches(w), d0 = weekDate(S.season, w);
+    const cells = GIORNI.map((g, i) => { const dd = new Date(d0); dd.setDate(dd.getDate() + i); const m = ms.find(r => r.day === i);
+      const body = off ? `<div class="ts ta-none past">${ph === 'sosta' ? 'Sosta' : 'Vacanze'}</div>` : m ? `<div class="tmatch">${crest(lmClub(m.h === cid ? m.a : m.h))}<b>${esc(short(m.h === cid ? m.a : m.h))}</b><span>${m.h === cid ? 'C' : 'T'} · ${esc(m.comp.split(' — ')[0].replace(/ \(.*/, '').slice(0, 14))}</span>${m.played && m.gh != null ? `<span class="${(m.h === cid ? m.gh - m.ga : m.ga - m.gh) > 0 ? 'ok-t' : (m.h === cid ? m.gh - m.ga : m.ga - m.gh) < 0 ? 'bad-t' : ''}">${m.gh}-${m.ga}</span>` : ''}</div>` : [0, 1, 2].map(n => sel(w, i, n, (days[i] || [])[n], ed)).join('');
+      return `<div class="tday${dd.getMonth() !== mo ? ' other' : ''}${w === S.week ? ' now' : ''}"><div class="tdn">${dd.getDate()}${dd.getDate() === 1 ? ' ' + mesi[dd.getMonth()].slice(0, 3) : ''}</div>${body}</div>`; }).join('');
+    const ctl = off ? `<div class="mute" style="font-size:.8rem">${ph === 'sosta' ? 'Sosta natalizia' : 'Vacanze'}</div>` : `
+      <select data-tf="${w}" ${ed ? '' : 'disabled'}>${Object.entries(TFOCUS).map(([k, x]) => `<option value="${k}"${(o ? o.f : 'tpl') === k ? ' selected' : ''}>${x.n}</option>`).join('')}${o && o.f === 'man' ? '<option value="man" selected>Personalizzata</option>' : ''}</select>
+      <label class="tint">Intensità <b>${TINT[tInt(t, w) - 1]}</b><input type="range" min="1" max="5" step="1" value="${tInt(t, w)}" data-ti="${w}" ${ed ? '' : 'disabled'}></label>
+      <div class="row" style="gap:4px">${ed ? `<button data-tc="${w}">Copia</button><button data-tp="${w}" ${SEL.tclip ? '' : 'disabled'}>Incolla</button><button data-tx="${w}" title="Torna alla settimana tipo">Svuota</button>` : '<span class="mute" style="font-size:.75rem">settimana passata</span>'}</div>`;
+    return `<div class="twk${w === S.week ? ' now' : ''}"><div class="tctl"><div class="mute" style="font-size:.72rem">Settimana ${w}</div>${ctl}</div>${cells}</div>`;
+  }).join('');
+  const nx = typeof dashNext === 'function' ? dashNext(jobComp(), cid) : null, oc = nx ? club(nx.opp) : null, f = weekFocus ? weekFocus() : null;
+  return `<div class="dash">
+     <div class="dtile"><div class="dt-h">${uiIcon('board')} Questa settimana</div><b>${esc((TFOCUS[(tOv(t, S.week) || {}).f] || { n: (tOv(t, S.week) || {}).f === 'man' ? 'Personalizzata' : 'Settimana tipo' }).n)}</b><div class="mute">Intensità: ${TINT[tInt(t, S.week) - 1].toLowerCase()}</div></div>
+     <div class="dtile" data-go="oss"><div class="dt-h">${uiIcon('eye')} Prossimo avversario</div>${oc ? `<div class="dt-m">${crest(oc)}<b>${esc(oc.name)}</b></div><div class="mute">${nx.home ? 'in casa' : 'in trasferta'} · ${esc(nx.comp)}</div>` : '<div class="mute">—</div>'}</div>
+     <div class="dtile" data-go="tattica"><div class="dt-h">${uiIcon('board')} Preparazione</div>${f ? `<div class="mute" style="font-size:.8rem">Video ${f.vid} · difesa ${f.dif} · schemi ${f.sch} · pressing ${f.pre} · piazzati ${f.pal}</div>` : ''}</div>
+     <div class="dtile"><div class="dt-h">${uiIcon('heart')} La squadra</div><div class="dt-bar"><span>Forma</span>${uiBar(t.forma, { full: 1 })}</div><div class="dt-bar"><span>Intesa</span>${uiBar(t.intesa, { full: 1 })}</div><div class="dt-bar"><span>Morale</span>${uiBar(t.morale, { full: 1 })}</div></div>
+   </div>
+   <div class="card"><div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px"><h3 style="margin:0">Programma di allenamento</h3>
+     <div class="row" style="gap:6px"><button id="tPrev">◀</button><b style="min-width:130px;text-align:center">${mesi[mo]} ${y}</b><button id="tNext">▶</button><button id="tToday">Oggi</button></div></div>
+     <p class="mute" style="font-size:.8rem;margin:6px 0 10px">Per ogni settimana scegli il focus (prepara le sedute intorno alle partite: recupero il giorno dopo, rifinitura il giorno prima) e l'intensità (più alta: crescita e forma più in fretta, ma più stanchezza e infortuni). Ogni seduta si cambia dal menu; Copia e Incolla passano una settimana all'altra; Svuota torna alla settimana tipo.</p>
+     <div class="tcal"><div class="twk thead"><div></div>${GIORNI.map(g => `<div>${g}</div>`).join('')}</div>${rows}</div>
+     <div class="row" style="gap:12px;margin-top:8px;font-size:.75rem;flex-wrap:wrap">${AREE_ALL.map(([a, an]) => `<span><span class="ts ta-${a} dot"></span> ${an}</span>`).join('')}</div></div>
+   <details class="card"><summary><b>La settimana tipo</b> <span class="mute">— vale per le settimane senza focus</span></summary>${CVIEWS.allenOld()}</details>`;
+};
+CBIND.allen = () => {
+  const co = S.coach, t = co.team; if (!co.job || !t) return;
+  if (co.job.role !== 'capo') { CBIND.allenOld(); return; }
+  try { CBIND.allenOld(); } catch (e) { }
+  const rr = () => { saveLocal(); render(); };
+  document.querySelectorAll('[data-tw]').forEach(sl => sl.onchange = () => { const w = +sl.dataset.tw, d = +sl.dataset.day, n = +sl.dataset.n, o = tEnsure(t, w); o.f = 'man'; const cur = (o.d[d] || []).slice(); cur[n] = sl.value || null; o.d[d] = cur.filter(Boolean); if (!o.d[d].length) delete o.d[d]; rr(); });
+  document.querySelectorAll('[data-tf]').forEach(sl => sl.onchange = () => { const w = +sl.dataset.tf, f = sl.value, i = tInt(t, w); if (f === 'tpl') tSet(t, w, i !== 3 ? { f: 'tpl', i } : null); else if (f !== 'man') tSet(t, w, { f, i, d: tGen(t, w, f) }); toast('Settimana ' + w + ': ' + TFOCUS[f].n); rr(); });
+  document.querySelectorAll('[data-ti]').forEach(r => r.onchange = () => { const w = +r.dataset.ti, o = tOv(t, w) || { f: 'tpl' }; o.i = +r.value; tSet(t, w, o); rr(); });
+  document.querySelectorAll('[data-tc]').forEach(b => b.onclick = () => { const w = +b.dataset.tc; SEL.tclip = JSON.parse(JSON.stringify(tOv(t, w) || { f: 'tpl', i: 3 })); toast('Settimana ' + w + ' copiata'); render(); });
+  document.querySelectorAll('[data-tp]').forEach(b => b.onclick = () => { const w = +b.dataset.tp, c = SEL.tclip; if (!c) return; const o = JSON.parse(JSON.stringify(c)); if (o.f && TFOCUS[o.f] && TFOCUS[o.f].l) o.d = tGen(t, w, o.f); tSet(t, w, o.f === 'tpl' && (o.i || 3) === 3 ? null : o); toast('Incollata nella settimana ' + w); rr(); });
+  document.querySelectorAll('[data-tx]').forEach(b => b.onclick = () => { tSet(t, +b.dataset.tx, null); rr(); });
+  const mv = d => { const [y, m] = SEL.tm; const n = new Date(y, m + d, 1); SEL.tm = [n.getFullYear(), n.getMonth()]; render(); };
+  if ($('#tPrev')) { $('#tPrev').onclick = () => mv(-1); $('#tNext').onclick = () => mv(1); $('#tToday').onclick = () => { SEL.tm = null; render(); }; }
+};

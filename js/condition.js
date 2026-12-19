@@ -16,7 +16,7 @@ function dayMatch() { return dayAbs(S.week, (S.flow && S.flow.md) || 6); }
 function condRate(x) {
   let r = 9 - Math.max(0, ageOf(x) - 30) * 0.35;
   const t = S.mode === 'coach' && C_() && C_().team;
-  if (t && t.plan) { const s = Object.values(t.plan.d || {}).flat().filter(Boolean); r += s.filter(k => k === 'rec' || k === 'pis').length * 1.2 - Math.max(0, s.length - 8) * 0.4; }
+  if (t && t.plan) { const s = Object.values((typeof tDays === 'function' ? tDays(t, S.week) : t.plan.d) || {}).flat().filter(Boolean); r += s.filter(k => k === 'rec' || k === 'pis').length * 1.2 - Math.max(0, s.length - 8) * 0.4; }
   if (typeof stFx === 'function') r += stFx().rate;   // preparatore atletico e nutrizionista
   return Math.max(4, r);
 }

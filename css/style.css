@@ -381,3 +381,24 @@ tr.lm-sub td{background:rgba(127,127,127,.07)}
 .scl-n{display:flex;flex-direction:column;min-width:0}.scl-n a{font-weight:700}.scl-n .mute{font-size:.78rem}
 .scl-i{display:flex;flex-direction:column;align-items:flex-end;font-size:.8rem;text-align:right}
 .scl-b{grid-column:2 / -1;display:flex;gap:6px;flex-wrap:wrap}.scl-b button{padding:4px 10px;font-size:.8rem}
+.cd-row{display:grid;grid-template-columns:1fr;gap:1px;padding:8px 10px;margin:4px 0;border-radius:8px;background:var(--panel2);animation:cdIn .35s ease}
+.cd-row b{font-size:1.02rem}
+@keyframes cdIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* V.0.45.0 — allenamento stile FM */
+.tcal{overflow-x:auto}
+.twk{display:grid;grid-template-columns:170px repeat(7,minmax(92px,1fr));gap:4px;min-width:840px;margin-bottom:4px}
+.twk.thead div{font-size:.72rem;text-transform:uppercase;color:#aab0c4;text-align:center;padding:2px}
+.twk.now{outline:1px solid #8b5cf6aa;border-radius:8px}
+.tctl{display:flex;flex-direction:column;gap:4px;padding:6px;background:#1a1e2c;border-radius:8px}
+.tctl select{font-size:.78rem;padding:3px}.tctl button{padding:2px 7px;font-size:.72rem;min-height:0}
+.tint{font-size:.72rem;color:#aab0c4}.tint input{width:100%}
+.tday{background:#161a26;border-radius:8px;padding:4px;display:flex;flex-direction:column;gap:3px}
+.tday.other{opacity:.55}.tday.now{background:#1f2338}
+.tdn{font-size:.72rem;font-weight:700;color:#c9cde0}
+.ts{width:100%;font-size:.72rem;border-radius:5px;padding:3px 4px;border:0;color:#fff;min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ts.past{opacity:.7}
+.ta-tec{background:#14532d}.ta-tat{background:#1e3a8a}.ta-fis{background:#7c2d12}.ta-rec{background:#831843}.ta-none{background:#2a3042;color:#8b93a7}
+.ts.dot{display:inline-block;width:10px;height:10px;padding:0;vertical-align:-1px}
+.tmatch{display:flex;flex-direction:column;align-items:center;gap:1px;background:#0f172a;border:1px solid #fbbf2455;border-radius:6px;padding:4px;font-size:.72rem;text-align:center}
+.tmatch .crest2{width:20px;height:20px}.tmatch span{color:#aab0c4}

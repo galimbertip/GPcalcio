@@ -432,7 +432,7 @@ function coachStyleOf() { const a = (S.coach && S.coach.attrs) || {}; return ['t
 let WF_C = null;
 function weekFocus() {
   const co = S.coach, t = co && co.team; if (!t || !co.job || co.job.role !== 'capo') return { vid: 0, pal: 0, pre: 0, dif: 0, sch: 0, tra: 0 };
-  const key = S.season * 60 + S.week + '|' + JSON.stringify(t.plan && t.plan.d);
+  const key = S.season * 60 + S.week + '|' + JSON.stringify(t.plan && (typeof tDays === 'function' ? tDays(t, S.week) : t.plan.d));
   if (WF_C && WF_C.k === key) return WF_C.v;
   const f = { vid: 0, pal: 0, pre: 0, dif: 0, sch: 0, tra: 0 };
   try { coachWeekPlan(S.week).days.forEach(d => d.s.forEach(k => { if (k === 'rif') f.pal += 0.5; else if (f[k] != null) f[k]++; })); } catch (e) { }
@@ -495,7 +495,7 @@ function smDo(mid, i) {
   else if (s.a[0] === 'talk' && x(s.a[1])) r = umTalk(s.a[1], 'lode');
   else if (s.a[0] === 'young' && x(s.a[1])) r = gerSet(s.a[1], 'alt');
   else if (s.a[0] === 'auto') { t.xi = tacXI(t, true).map(z => z && z.id); r = 'Formazione rifatta'; }
-  else if (s.a[0] === 'vid') { const md = t.plan.md, k = String(Math.max(0, md - 1)), day = t.plan.d[k] || (t.plan.d[k] = []); if (day.filter(Boolean).length < 3) { day.push('vid'); r = 'Seduta video aggiunta il giorno prima della partita'; } else r = 'Quel giorno è già pieno: aggiungila a mano in Allenamento'; }
+  else if (s.a[0] === 'vid') { const md = t.plan.md, k = String(Math.max(0, md - 1)), dd = typeof tOv === 'function' && tOv(t, S.week) && tOv(t, S.week).d ? tOv(t, S.week).d : t.plan.d, day = dd[k] || (dd[k] = []); if (day.filter(Boolean).length < 3) { day.push('vid'); r = 'Seduta video aggiunta il giorno prima della partita'; } else r = 'Quel giorno è già pieno: aggiungila a mano in Allenamento'; }
   s.done = true; return r || 'Fatto';
 }
 function smsugBox(m) {

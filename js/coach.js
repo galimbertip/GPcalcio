@@ -399,9 +399,10 @@ function teamWeek() {
     if (ar === 'rec') rec += k === 'pvn' ? 0.7 : 1;
     if (k === 'pre' || k === 'ami') fis += 0.4;
   }));
-  const off = plan.phase === 'vacanze' || plan.phase === 'sosta';
-  const tm = typeof rqTrainMul === 'function' ? rqTrainMul() : 1, im = typeof rqInjMul === 'function' ? rqInjMul() : 1;   // strutture e staff ottenuti dalla società
-  t.forma = clamp(t.forma + fis * 2.4 * (0.6 + a.fis / 25) * tm + rec * 1.2 - (off ? 2 : 4.5) - Math.max(0, load - 9) * 1.5, 30, 100);
+  const off = plan.phase === 'vacanze' || plan.phase === 'sosta', iq = typeof tIntMul === 'function' && co.job.role === 'capo' ? tIntMul(t, S.week) : 1;   // V.0.45.0: l'intensità
+  fis *= iq; tat *= iq; tec *= iq;   // il carico resta quello delle sedute: la fatica in più dell'intensità è a parte
+  const tm = (typeof rqTrainMul === 'function' ? rqTrainMul() : 1), im = (typeof rqInjMul === 'function' ? rqInjMul() : 1) * Math.pow(iq, 1.6);   // strutture e staff ottenuti dalla società
+  t.forma = clamp(t.forma + fis * 2.4 * (0.6 + a.fis / 25) * tm + rec * 1.2 - (off ? 2 : 4.5) - Math.max(0, load - 9) * 1.5 - (iq - 1) * 6, 30, 100);
   t.intesa = clamp(t.intesa + tat * 1.4 * (0.6 + a.tat / 25) * tm - (off ? 1 : 2.2), 10, 100);
   t.morale = clamp(t.morale + (60 - t.morale) * 0.05, 10, 100);
   const youth = co.job.team !== 'S';
@@ -422,7 +423,7 @@ function coachWeekPlan(week) {
   const phase = weekPhase(week, lvl), days = GIORNI.map(() => ({ s: [], m: [] }));
   if (phase === 'vacanze') return { phase, label: 'Vacanze estive', days };
   if (phase === 'sosta') return { phase, label: 'Sosta natalizia', days };
-  Object.entries(co.team.plan.d).forEach(([k, v]) => days[k].s = v.filter(Boolean));
+  Object.entries(typeof tDays === 'function' ? tDays(co.team, week) : co.team.plan.d).forEach(([k, v]) => { if (days[k]) days[k].s = v.filter(Boolean); });   // V.0.45.0: la settimana può avere il suo programma
   const m = matchOfWeek(comp, j.clubId, week);
   if (m) days[co.team.plan.md].m.push(m);
   return { phase, label: phase === 'precampionato' ? 'Precampionato · programma tuo' : 'Il tuo programma', days };
