@@ -780,10 +780,11 @@ function socBind() { document.querySelectorAll('[data-socp]').forEach(b => b.onc
    Domande che nascono da quello che succede (voci di mercato, panchina, Nazionale, rinnovo, fischi, derby, obiettivi, il futuro dell'allenatore).
    Ogni risposta ha effetti subito e alcune tornano dopo (S.ivMem). Lo storico è nella pagina Social. */
 function ivPaper() { const w = socWho(), c = typeof socClub === 'function' ? socClub() : null; const r = typeof socPress === 'function' ? socPress(c) : 'La stampa'; return c && c.tier <= 2 && R() < 0.4 ? pick(['Sky Sport', 'DAZN', 'Il Corriere dello Sport', 'La Gazzetta dello Sport', 'Tuttosport']) : r; }
-function ivLog(t, a) { (S.ivLog = S.ivLog || []).unshift({ s: S.season, w: S.week, t, a, p: S._ivP || '' }); if (S.ivLog.length > 40) S.ivLog.pop(); }
+function ivLog(t, a, m) { const d = (m && m.data) || {}; (S.ivLog = S.ivLog || []).unshift({ s: S.season, w: S.week, t, a, p: d.p || S._ivP || '', j: d.j || null }); if (S.ivLog.length > 40) S.ivLog.pop();
+  if (d.j && typeof pressRap === 'function') { const x = String(a); pressRap(d.j, /procuratore|no comment|non parlo|polemic|basta|ridicol|lasciatemi/i.test(x) ? -8 : /squadra|gruppo|lavoro|rispett|grazie|tifosi/i.test(x) ? 5 : 2); } }
 function ivMem(k, wk, d) { (S.ivMem = S.ivMem || []).push(Object.assign({ k, at: bondNow() + wk }, d || {})); }
 function ivCur(x) { const s = SOC(); s.cur = clamp((s.cur || 55) + x, 0, 100); }
-function ivOpt(lab, fx, log) { return [lab, (c, m) => { const r = typeof fx === 'function' ? fx(c, m) : Object.assign({}, fx); ivLog((m && m.title) || 'Intervista', typeof lab === 'function' ? lab(c, m && m.data) : lab); return r; }]; }
+function ivOpt(lab, fx, log) { return [lab, (c, m) => { const r = typeof fx === 'function' ? fx(c, m) : Object.assign({}, fx); ivLog((m && m.title) || 'Intervista', typeof lab === 'function' ? lab(c, m && m.data) : lab, m); return r; }]; }
 const IV_FROM = (c, d) => (d && d.p) || 'Ufficio stampa';
 if (typeof EVENTS !== 'undefined') EVENTS.push(
   { k: 'iv_merc', from: IV_FROM, when: () => false, t: 'Intervista: le voci di mercato', b: (c, d) => `${d.p}: «Si parla molto di te: ${d.cl ? 'il ' + d.cl + ' ti segue da settimane' : 'diverse società ti seguono'}. Resti o vai via?»`, def: 0,
@@ -876,3 +877,127 @@ function ivWeek() {
 // lo storico nella pagina Social
 function ivLogHTML() { const l = S.ivLog || []; if (!l.length) return ''; return `<div class="card"><h3>Le tue interviste</h3><table class="nosort">${l.slice(0, 12).map(x => `<tr><td class="mute" style="white-space:nowrap">${seasonLabel(x.s)} · sett. ${x.w}</td><td>${esc(x.p || '')}</td><td>${esc(String(x.t).replace(/^Intervista: /, ''))}</td><td><i>${esc(x.a)}</i></td></tr>`).join('')}</table></div>`; }
 { const _sv = socView; socView = function () { return _sv.apply(this, arguments) + ivLogHTML(); }; }
+
+/* ================= V.0.47.0 — le testate e le loro redazioni =================
+   Ogni paese ha i suoi giornali sportivi e la sua tv; ogni città il suo giornale locale (socPress).
+   Ogni testata ha un organigramma (direttore, vice, caporedattore calcio, inviati, opinionista) che cambia di stagione in stagione:
+   si invecchia, si va in pensione, si cambia giornale, si fa carriera. Le interviste le fa una persona vera, che si ricorda di te. */
+const PRESS_NAT = {
+  ITA: [['Gazzetta Sportiva', 'q'], ['Corriere dello Stadio', 'q'], ['Tutto il Calcio', 'q'], ['Calcio TV', 'tv'], ['Pallone24', 'web']],
+  ENG: [['The Daily Pitch', 'q'], ['Football Herald', 'q'], ['Goal Channel', 'tv']], ESP: [['Diario Marcador', 'q'], ['Sport Ibérico', 'q'], ['Canal Gol', 'tv']],
+  GER: [['Sportblatt', 'q'], ['Fußball Kurier', 'q'], ['Kick TV', 'tv']], FRA: [['Le Quotidien du Sport', 'q'], ['Le Ballon Rond', 'q'], ['Canal Foot', 'tv']],
+  POR: [['Jornal da Bola', 'q'], ['Diário Desportivo', 'q'], ['Bola TV', 'tv']], NED: [['Voetbal Dagblad', 'q'], ['Sportkrant', 'q'], ['Oranje Sport TV', 'tv']],
+  BEL: [['Sport Belge', 'q'], ['Het Voetbalblad', 'q'], ['Foot TV', 'tv']], SCO: [['The Scottish Terrace', 'q'], ['Glasgow Football Times', 'q'], ['Pitchside TV', 'tv']],
+  TUR: [['Futbol Gazetesi', 'q'], ['Spor Haber', 'q'], ['Saha TV', 'tv']], SUI: [['Sportzeitung Schweiz', 'q'], ['Le Matin Sportif', 'q'], ['Swiss Goal', 'tv']],
+  AUT: [['Wiener Sportblatt', 'q'], ['Fußball Österreich', 'q'], ['Anstoß TV', 'tv']], GRE: [['Athlitiki Ora', 'q'], ['Gipedo', 'q'], ['Gol Hellas', 'tv']],
+  CZE: [['Sportovní Deník', 'q'], ['Fotbal Plus', 'q'], ['Gól TV', 'tv']], DEN: [['Boldbladet', 'q'], ['Sporten', 'q'], ['Mål TV', 'tv']],
+  CRO: [['Sportski Dnevnik', 'q'], ['Nogomet Danas', 'q'], ['Gol Hrvatska', 'tv']], UKR: [['Futbol Ukraina', 'q'], ['Sport Ekspres', 'q'], ['Gol TV Kyiv', 'tv']],
+  POL: [['Przegląd Piłkarski', 'q'], ['Dziennik Sportowy', 'q'], ['Gol Polska', 'tv']], SRB: [['Fudbal Danas', 'q'], ['Sportske Vesti', 'q'], ['Gol Srbija', 'tv']],
+  NOR: [['Fotballavisa', 'q'], ['Sportsdagbladet', 'q'], ['Mål Norge', 'tv']], SWE: [['Fotbollsbladet', 'q'], ['Sportdagen', 'q'], ['Mål Sverige', 'tv']],
+  ROU: [['Gazeta Fotbalului', 'q'], ['Ziarul Sportiv', 'q'], ['Gol România', 'tv']], BRA: [['Diário do Gol', 'q'], ['Lance Final', 'q'], ['Canal Bola', 'tv']],
+  ARG: [['Diario Gambeta', 'q'], ['La Hinchada', 'q'], ['Canal Gol Argentina', 'tv']], MEX: [['Diario Cancha', 'q'], ['La Afición Hoy', 'q'], ['Gol México', 'tv']],
+  USA: [['Soccer Daily', 'q'], ['The Pitch Report', 'q'], ['Kickoff Network', 'tv']], JPN: [['Sakkā Shinbun', 'q'], ['Nippon Sports Daily', 'q'], ['J-Goal TV', 'tv']],
+  KSA: [['Al-Malaab', 'q'], ['Al-Riyadi Daily', 'q'], ['Goal Arabia', 'tv']]
+};
+const PRESS_ROLE = { dir: 'Direttore', vice: 'Vicedirettore', capo: 'Caporedattore calcio', inv: 'Inviato', op: 'Opinionista' };
+const PRESS_TONO = ['velenoso', 'critico', 'equilibrato', 'tifoso', 'amico dei calciatori'];
+function PRESS() { if (!S.press || !S.press.T) S.press = { s: S.season, T: {}, log: [], n: 0 }; return S.press; }
+function pressNat(c) { return c && c.nat ? c.nat : 'ITA'; }
+function pressMkName(nat) {
+  const f = R() < (nat === 'ITA' ? 0.25 : 0.18);
+  if (nat === 'ITA' || typeof FXN === 'undefined' || !FXN[nat]) return (f ? pick(VITA_NF) : pick(NOMI)) + ' ' + pick(COGNOMI);
+  const n = FXN[nat], ff = f && typeof VITA_FX_F !== 'undefined' && VITA_FX_F[nat];
+  return (ff ? pick(VITA_FX_F[nat]) : pick(n.nomi)) + ' ' + pick(n.cogn);
+}
+function pressMkPerson(nat, a0, a1) { const P = PRESS(); return { id: ++P.n, n: pressMkName(nat), eta: rint(a0, a1), nat, tono: rint(0, 4), rap: 50, since: S.season }; }
+function pressMk(id, name, nat, tipo, city) {
+  const big = tipo !== 'loc', T = { id, n: name, nat, tipo, city: city || null, born: S.season, st: {}, hist: [] };
+  T.st.dir = pressMkPerson(nat, 48, 64); T.st.vice = big ? pressMkPerson(nat, 40, 56) : null; T.st.capo = pressMkPerson(nat, 34, 55);
+  T.st.inv = Array.from({ length: big ? rint(2, 3) : 1 }, () => pressMkPerson(nat, 24, 45)); T.st.op = big ? pressMkPerson(nat, 50, 72) : null;
+  if (T.st.op && R() < 0.4) T.st.op.ex = 1;   // un ex calciatore in studio
+  return T;
+}
+function pressGet(id) {
+  const P = PRESS(); if (P.T[id]) return P.T[id];
+  let T = null;
+  if (id.startsWith('N:')) { const [, nat, i] = id.split(':'), d = (PRESS_NAT[nat] || [])[+i]; if (d) T = pressMk(id, d[0], nat, d[1]); }
+  else if (id.startsWith('L:')) { const c = S.clubs[+id.slice(2)]; if (c) T = pressMk(id, socPress(c), pressNat(c), 'loc', c.city); }
+  if (T) P.T[id] = T; return T;
+}
+function pressLocId(c) { return 'L:' + c.id; }
+/** le testate che seguono chi sei adesso: il giornale della città, poi i nazionali del paese (dalla terza serie in su, o all'estero in prima e seconda) */
+function pressFor() {
+  const c = socClub(); if (!c) return [];
+  const nat = pressNat(c), L = [pressGet(pressLocId(c))], nb = (PRESS_NAT[nat] || []).length;
+  const big = c.nat ? (c.lg ? +String(c.lg).replace(/\D/g, '').charAt(0) <= 2 : true) : c.tier <= 3;
+  if (big) for (let i = 0; i < nb; i++) { if (!c.nat && c.tier === 3 && i >= 2) break; L.push(pressGet('N:' + nat + ':' + i)); }
+  return L.filter(Boolean);
+}
+function pressStaff(T) { const s = T.st; return [['dir', s.dir], ['vice', s.vice], ['capo', s.capo]].concat(s.inv.map(x => ['inv', x]), [['op', s.op]]).filter(x => x[1]); }
+function pressFind(pid) { for (const T of Object.values(PRESS().T)) for (const [r, x] of pressStaff(T)) if (x.id === pid) return [T, r, x]; return null; }
+/** chi ti fa la domanda: l'inviato (o il caporedattore) di una delle testate che ti seguono */
+function pressPick() {
+  const L = pressFor(); if (!L.length) return null;
+  const T = L.length > 1 && R() < 0.55 ? pick(L.slice(1)) : L[0];
+  const cand = T.st.inv.concat(R() < 0.3 ? [T.st.capo] : []), x = pick(cand); return x ? [T, x] : null;
+}
+function pressRap(pid, d) { const f = pid && pressFind(pid); if (f) f[2].rap = clamp(f[2].rap + d, 0, 100); }
+function pressLog(T, t) { const P = PRESS(); T.hist.unshift({ s: S.season, t }); if (T.hist.length > 20) T.hist.pop(); P.log.unshift({ s: S.season, tid: T.id, t }); if (P.log.length > 60) P.log.pop(); }
+/** il cambio di stagione nelle redazioni */
+function pressYear() {
+  const P = PRESS(), Ts = Object.values(P.T), news = [], mine = new Set(pressFor().map(t => t.id).concat(P.last || []));
+  const pool = nat => Ts.filter(t => t.nat === nat);
+  Ts.forEach(T => {
+    pressStaff(T).forEach(([, x]) => x.eta++);
+    const s = T.st, out = (x, why) => { pressLog(T, `${x.n} lascia: ${why}.`); if (mine.has(T.id)) news.push(`${T.n}: ${x.n} lascia (${why}).`); };
+    // la direzione
+    if (s.dir.eta >= 67 || R() < 0.12) {
+      const old = s.dir, why = old.eta >= 67 ? 'va in pensione' : pick(['cambia editore', 'si dimette dopo un anno difficile', 'passa alla televisione', 'lo ha deciso l\'editore']);
+      const others = pool(T.nat).filter(t => t !== T && t.tipo !== 'loc' && t.st.capo && t.st.capo.eta < 60), ext = T.tipo !== 'loc' && others.length && R() < 0.35 ? pick(others) : null;
+      if (ext) { s.dir = ext.st.capo; s.dir.since = S.season; ext.st.capo = pressMkPerson(T.nat, 34, 52); pressLog(ext, `${s.dir.n} lascia per dirigere ${T.n}; nuovo caporedattore ${ext.st.capo.n}.`); }
+      else if (s.vice && R() < 0.6) { s.dir = s.vice; s.dir.since = S.season; s.vice = pressMkPerson(T.nat, 38, 54); }
+      else { s.dir = (R() < 0.5 && s.capo) ? s.capo : pressMkPerson(T.nat, 45, 60); s.dir.since = S.season; if (s.dir === s.capo) s.capo = pressMkPerson(T.nat, 32, 52); }
+      pressLog(T, `Nuovo direttore: ${s.dir.n} (prende il posto di ${old.n}, che ${why}).`);
+      if (mine.has(T.id)) news.push(`${T.n}: il nuovo direttore è ${s.dir.n}. ${old.n} ${why}.`);
+    }
+    if (s.vice && (s.vice.eta >= 66 || R() < 0.08)) { out(s.vice, s.vice.eta >= 66 ? 'pensione' : 'nuovo incarico'); s.vice = pressMkPerson(T.nat, 38, 54); pressLog(T, `Vicedirettore: ${s.vice.n}.`); }
+    if (s.capo.eta >= 65 || R() < 0.1) {
+      const old = s.capo, up = s.inv.filter(x => x.eta >= 30).sort((a, b) => b.eta - a.eta)[0];
+      out(old, old.eta >= 65 ? 'pensione' : pick(['passa a un altro giornale', 'va a fare l\'ufficio stampa di un club', 'apre un sito tutto suo']));
+      if (up && R() < 0.6) { s.capo = up; s.inv = s.inv.filter(x => x !== up); pressLog(T, `${up.n} promosso caporedattore calcio.`); if (mine.has(T.id)) news.push(`${T.n}: ${up.n} diventa caporedattore calcio.`); }
+      else { s.capo = pressMkPerson(T.nat, 32, 52); pressLog(T, `Arriva ${s.capo.n} come caporedattore calcio.`); }
+    }
+    // gli inviati: chi se ne va, chi cambia testata
+    s.inv = s.inv.filter(x => { if (x.eta >= 64 || R() < 0.1) { const dest = pool(T.nat).filter(t => t !== T && t.st.inv.length < 4); if (dest.length && x.eta < 60 && R() < 0.6) { const d = pick(dest); d.st.inv.push(x); x.since = S.season; pressLog(d, `Arriva ${x.n} da ${T.n}.`); pressLog(T, `${x.n} passa a ${d.n}.`); if (mine.has(T.id) || mine.has(d.id)) news.push(`${x.n} passa da ${T.n} a ${d.n}${x.rap >= 65 ? ' (ti conosce bene)' : x.rap <= 30 ? ' (con te non è mai andata bene)' : ''}.`); } else out(x, x.eta >= 64 ? 'pensione' : 'cambia mestiere'); return false; } return true; });
+    const want = T.tipo === 'loc' ? 1 : 2; while (s.inv.length < want) { const x = pressMkPerson(T.nat, 23, 32); s.inv.push(x); pressLog(T, `Assunto ${x.n}, ${x.eta} anni.`); }
+    if (s.op && (s.op.eta >= 78 || R() < 0.15)) { out(s.op, 'l\'opinionista cambia'); s.op = pressMkPerson(T.nat, 45, 70); if (R() < 0.4) s.op.ex = 1; pressLog(T, `Nuovo opinionista: ${s.op.n}${s.op.ex ? ', ex calciatore' : ''}.`); }
+  });
+  P.s = S.season;
+  if (news.length) addMsg('Rassegna stampa', 'Cambi nelle redazioni', 'Nuova stagione, nuove firme nei giornali che ti seguono:\n• ' + news.slice(0, 8).join('\n• '));
+}
+/** ogni settimana: il cambio di stagione e, ogni tanto, un pezzo di chi ti stima o di chi non ti sopporta */
+function pressWeek() {
+  const P = PRESS(); if (P.s !== S.season) { try { pressYear(); } catch (e) { P.s = S.season; } }
+  const w = socWho(), L = pressFor(); if (L.length) P.last = L.map(t => t.id);
+  if (!L.length || S.week < 3 || S.week >= END_WEEK || R() > 0.04) return;
+  const all = []; L.forEach(T => pressStaff(T).forEach(([r, x]) => all.push([T, r, x])));
+  const name = w === 'player' ? S.player.cognome : 'te', gd = all.filter(z => z[2].rap >= 72 || (z[2].tono >= 3 && z[2].rap >= 62)), bd = all.filter(z => z[2].rap <= 28 || (z[2].tono === 0 && z[2].rap <= 40));
+  if (gd.length && R() < 0.6) { const [T, r, x] = pick(gd); socAdd('stampa', T.n, `📰 ${x.n} (${PRESS_ROLE[r].toLowerCase()}): ritratto di ${name}, «uno che il calcio lo vive davvero».`, { l: rint(40, 400) }); SOC().fol = Math.round(SOC().fol * 1.02); if (w === 'player') S.player.rep = clamp((S.player.rep || 0) + 1, 0, 100); else if (w === 'coach') S.coach.rep = clamp((S.coach.rep || 0) + 1, 0, 100); }
+  else if (bd.length) { const [T, r, x] = pick(bd); socAdd('stampa', T.n, `📰 ${x.n} (${PRESS_ROLE[r].toLowerCase()}) attacca: «${w === 'player' ? name + ' è sopravvalutato' : w === 'coach' ? 'questa squadra non ha un\'idea di gioco' : 'questa società naviga a vista'}».`, { l: rint(40, 400) }); socCur(-2); if (w === 'player') S.player.fid = clamp(S.player.fid - 1, 0, 100); }
+}
+function pressBar(v) { return `<span title="Rapporto ${v}/100" style="display:inline-block;width:54px;height:6px;border-radius:3px;background:var(--line);vertical-align:middle;margin-left:6px"><span style="display:block;height:100%;width:${v}%;border-radius:3px;background:${v >= 65 ? 'var(--ok, #3c9)' : v <= 35 ? 'var(--bad, #e55)' : 'var(--mute, #888)'}"></span></span>`; }
+function pressHTML() {
+  const L = pressFor(); if (!L.length) return '';
+  const tipo = { q: 'quotidiano sportivo', tv: 'televisione', web: 'sito', loc: 'giornale locale' };
+  const card = T => `<div class="card"><h3>📰 ${esc(T.n)}</h3><div class="mute" style="font-size:.8rem;margin-bottom:6px">${tipo[T.tipo] || ''}${T.city ? ' · ' + esc(T.city) : ''} · ${esc(typeof nazName === 'function' ? nazName(T.nat) : T.nat)}</div>
+    ${pressStaff(T).map(([r, x]) => `<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--line);font-size:.88rem"><span><span class="mute">${PRESS_ROLE[r]}</span> · <b>${esc(x.n)}</b> <span class="mute">${x.eta} anni${x.ex ? ', ex calciatore' : ''} · ${PRESS_TONO[x.tono]}</span></span><span style="white-space:nowrap">${pressBar(x.rap)}</span></div>`).join('')}
+    ${T.hist.length ? `<div class="mute" style="font-size:.78rem;margin-top:6px">${T.hist.slice(0, 3).map(h => seasonLabel(h.s) + ': ' + esc(h.t)).join('<br>')}</div>` : ''}</div>`;
+  return `<div class="card" style="grid-column:1/-1"><h3>Le redazioni che ti seguono</h3><p class="mute" style="font-size:.85rem;margin:0">La barra è il tuo rapporto con ciascun giornalista: si muove con le interviste. Chi ti stima ogni tanto ti dedica un pezzo, chi non ti sopporta ti attacca. Le redazioni cambiano ogni stagione.</p></div>` + L.map(card).join('');
+}
+// le interviste le fa una persona: nome, testata, e il rapporto che si muove con le risposte
+ivPaper = function () { const z = pressPick(); if (!z) return 'La stampa'; S._ivJ = z[1].id; return `${z[1].n} (${z[0].n})`; };
+(function () {
+  const sp = ivSpawn; ivSpawn = function (k, d) { if (d && !d.j) d.j = S._ivJ; return sp(k, d); };
+  const iw = ivWeek; ivWeek = function () { try { pressWeek(); } catch (e) { } return iw(); };
+  const sv = socView; socView = function () { let h = sv(); try { const x = pressHTML(), k = h.indexOf('<div class="card" style="grid-column:1/-1"><h3>Il feed'); h = k >= 0 ? h.slice(0, k) + x + h.slice(k) : h + x; } catch (e) { } return h; };
+})();

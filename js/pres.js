@@ -238,7 +238,8 @@ function presEvents(w) {
 }
 function presChoice(mid, k) {
   const m = S.msgs.find(x => x.id === mid); if (!m || m.state !== 'open') return '';
-  const p = P_(), e = S.exec, c = club(presCid()), RV = p.R; m.state = 'accepted'; m.pick = k;
+  const p = P_(); if (!p || presCid() == null) { m.state = 'closed'; return 'Non sei più il presidente: la decisione spetta ad altri.'; }
+  const e = S.exec, c = club(presCid()), RV = p.R; m.state = 'accepted'; m.pick = k;
   const say = t => { addMsg('Segreteria — ' + c.name, m.title + ': deciso', t); return t; };
   if (/^(ls|vo)\d/.test(k) && typeof presChoiceX === 'function') return presChoiceX(m, k, say);
   switch (k) {
