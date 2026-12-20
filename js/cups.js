@@ -183,13 +183,17 @@ function cupRoundStart(cup) {
 function cupWeekOne(cup) {
   if (cup.winner != null || cup.r >= cup.sched.length) return;
   const rd = cup.sched[cup.r];
+  const mkO = cur => ({ comp: cup.name, round: cur.name, cup: cup.id, legs: rd.legs || 1, neutral: !!rd.neutral, tie: cup.tie, big: cup.big, prize: cup.prize, drawHome: cup.drawHome });
+  // V.0.57.0: il sorteggio si fa una o due settimane prima del turno (se il turno prima è già finito), non nella settimana della partita
+  if (!cup.cur && !rd.from && rd.w[0] > S.week && rd.w[0] - S.week <= 2) { const cur = cupRoundStart(cup); cur.early = 1; cur.pre = koPairing(cur.playing, !!cup.seeded); cup.cur = cur; cupDrawNote(mkO(cur), cur.pre.pairs, !!cup.seeded); return; }
   if (!rd.w.includes(S.week)) return;
-  if (rd.w[0] === S.week) cup.cur = cupRoundStart(cup);
+  if (rd.w[0] === S.week && !(cup.cur && cup.cur.early)) cup.cur = cupRoundStart(cup);
   const cur = cup.cur; if (!cur) return;
-  const o = { comp: cup.name, round: cur.name, cup: cup.id, legs: rd.legs || 1, neutral: !!rd.neutral, tie: cup.tie, big: cup.big, prize: cup.prize, drawHome: cup.drawHome };
-  if (rd.legs === 2 && S.week === rd.w[0]) { cur.pr = koPairing(cur.playing, !!cup.seeded); cupDrawNote(o, cur.pr.pairs, !!cup.seeded); koFirstLegs(cur.pr.pairs, o); return; }   // V.0.27.3: l'andata
+  const o = mkO(cur);
+  if (rd.legs === 2 && S.week === rd.w[0]) { cur.pr = cur.pre || koPairing(cur.playing, !!cup.seeded); if (!cur.pre) cupDrawNote(o, cur.pr.pairs, !!cup.seeded); koFirstLegs(cur.pr.pairs, o); return; }   // V.0.27.3: l'andata
   let kp;
   if (rd.legs === 2 && cur.pr) { o.useL1 = 1; const ties = cur.pr.pairs.map(([a, b]) => koTie(a, b, o)); kp = { ties, wins: ties.map(t => t.w).concat(cur.pr.left) }; }
+  else if (cur.pre) { const ties = cur.pre.pairs.map(([a, b]) => koTie(a, b, o)); kp = { ties, wins: ties.map(t => t.w).concat(cur.pre.left) }; }
   else kp = koPairs(cur.playing, o, !!cup.seeded);
   cup.log.push({ n: cur.name, w: S.week, t: kp.ties.map(t => [t.res.map(x => x.slice()), t.w, t.how]) });
   cup.alive = cur.bye.concat(kp.wins);

@@ -1052,11 +1052,14 @@ function rivTag(c) {
 }
 // «mai con loro»: le offerte delle rivali non arrivano più (neanche dal procuratore)
 { const _am = addMsg; addMsg = function (from, title, body, extra) {
-  try { const of = extra && extra.offer; if (of && of.clubId != null && ['offer', 'joboffer', 'execjob'].includes(extra.type) && S.player && S.player.noRiv && !of.renew) { const t = rivTag(S.clubs[of.clubId]); if (t && !t.good) return null; } } catch (e) { }
+  try { const of = extra && extra.offer; if (of && of.clubId != null && ['offer', 'joboffer', 'execjob'].includes(extra.type) && !of.renew && of.kind !== 'renew') {
+    if (S.player && S.player.noRiv) { const t = rivTag(S.clubs[of.clubId]); if (t && !t.good) return null; }
+    // V.0.57.0: appena firmato, niente offerte per qualche settimana (a meno che tu sia senza squadra)
+    const cl = typeof vitaClubNow === 'function' ? vitaClubNow() : null; if (cl != null && S.joinedW != null && bondNow() - S.joinedW < 12 && of.clubId !== cl) return null; } } catch (e) { }
   return _am.apply(this, arguments); }; }
 // il cambio di squadra: cosa dicono i tifosi
 function rivWeek() {
-  const cl = vitaClubNow(), prev = S.rivCl; if (cl === prev) return; S.rivCl = cl; if (cl == null || prev === undefined) return;
+  const cl = vitaClubNow(), prev = S.rivCl; if (cl === prev) return; S.rivCl = cl; if (cl != null) S.joinedW = bondNow(); if (cl == null || prev === undefined) return;
   const c = club(cl), t = rivTag(c), w = socWho(); if (!t) return; const s = SOC(), h = cuoreClub();
   if (t.good) { s.cur = Math.max(s.cur || 55, 78); if (w === 'player') S.player.morale = clamp(S.player.morale + 8, 0, 100); addMsg('Social', 'Il sogno di quando eri bambino', `${c.name}, la squadra per cui tifavi da bambino. La curva lo sa e ti ha già fatto lo striscione.`); socAdd('curva', 'Curva ' + c.name, `Bentornato a casa. Uno di noi.`, { l: rint(800, 3000) }); }
   else { s.cur = Math.min(s.cur || 55, t.n >= 3 ? 22 : 34); if (w === 'player') S.player.morale = clamp(S.player.morale - 4, 0, 100); addMsg('Social', 'Traditore?', `Tutti sanno che tifi ${h.name}. Gli amici di sempre ti scrivono «traditore», i tifosi di ${c.name} non si fidano: dovrai conquistarli in campo.`); socAdd('curva', 'Curva ' + c.name, `Uno del ${h.name} con la nostra maglia? Vedremo.`, { l: rint(500, 2500) }); }

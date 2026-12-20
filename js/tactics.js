@@ -83,7 +83,7 @@ function myPosNotice(code, starter) {
   if (!code) return;
   const p = S.player, g = SLOT_G[code] || code, nat = myNat(); if (g === nat) return;
   const seen = p.posSeen || (p.posSeen = {}); if (seen[g]) return; seen[g] = 1;
-  const v = myPosMap()[g] || 1, fl = fitLab(v), why = PG_R[g] === PG_R[nat] ? `nel ${S.lastLineup && S.lastLineup.fmt ? S.lastLineup.fmt.mod : 'nostro modulo'} non c'è la casella da ${PG[nat].toLowerCase()}` : 'mi manca un giocatore in quel ruolo';
+  const v = myPosMap()[g] || 1, fl = fitLab(v), mod = S.lastLineup && S.lastLineup.fmt ? S.lastLineup.fmt.mod : null, has = mod && FORMS[mod] && FORMS[mod].some(q => (SLOT_G[q.c] || q.c) === nat), why = has ? `da ${PG[nat].toLowerCase()} per ora gioca un compagno, e a te ti voglio in campo lo stesso` : PG_R[g] === PG_R[nat] ? `nel ${mod || 'nostro modulo'} non c'è la casella da ${PG[nat].toLowerCase()}` : 'mi manca un giocatore in quel ruolo';
   addMsg('Mister ' + misterName(), 'Ti sposto: ' + PG[g].toLowerCase(), `${starter ? 'Domenica' : 'Se entri'} giochi da ${PG[g].toLowerCase()}: ${why}. Per te è una posizione "${fl[0].toLowerCase()}" (${Math.round(v)}/20).` +
     (v < 13 ? ' All\'inizio renderai un po\' meno, ma più ci giochi più la impari.' : ' Ti ci vedo bene.') + ' La tua posizione preferita resta quella che hai scelto nella scheda Giocatore.');
 }

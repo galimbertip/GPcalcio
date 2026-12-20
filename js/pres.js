@@ -588,7 +588,7 @@ function tlWeek() {
       v.ser = clamp(v.ser - 0.1, 0, 100); if (w === 'player') p.cond = clamp(p.cond - 0.4, 30, 100); break; }
   }
   // le occasioni del tempo libero
-  if (!vitaOpen() && R() < 0.05 && !(T.cdE && bondNow() - T.cdE < 12)) { const ev = EVENTS.find(e => e.k === 'tl_' + T.k); if (ev) { T.cdE = bondNow(); spawnEvent(ev, { h: T.h }); } }
+  if (!vitaOpen() && R() < 0.05 && !(T.cdE && bondNow() - T.cdE < 12)) { const ev = EVENTS.find(e => e.k === 'tl_' + T.k); if (ev) { T.cdE = bondNow(); spawnEvent(ev, { h: T.h, day: tlSunBusy() ? 'lun' : 'dom' }); } }
   // chi ha un nome: sponsor, televisioni, editori, scuole
   if (tlBusy() && !vitaOpen() && a >= 18 && R() < 0.025 + tlFame() / 1500) {
     const f = tlFame(), L = ['md_spot', 'md_tv', 'md_scuola', 'md_inaug']; if (f >= 60 && a >= 30 && !TLS().libro) L.push('md_libro');
@@ -597,7 +597,7 @@ function tlWeek() {
 }
 const MD_BRAND = ['scarpe da calcio', 'una pasta artigianale', 'un\'auto ibrida', 'un\'acqua minerale', 'una catena di occhiali', 'un\'app di scommesse sportive', 'un pastificio della tua città', 'un orologio svizzero'];
 if (typeof EVENTS !== 'undefined') EVENTS.push(
-  { k: 'tl_fam', from: 'Vita', when: () => false, t: 'Una domenica diversa', def: 0, b: () => { const v = V(); return v.figli.length ? `I ragazzi vogliono andare al parco avventura. ${v.partner ? v.partner.n + ' ha già preparato i panini.' : ''}` : v.partner ? `${v.partner.n} propone un weekend fuori, solo voi due.` : 'Tua madre ti invita a pranzo: «Non ti vedo mai.»'; },
+  { k: 'tl_fam', from: 'Vita', when: () => false, t: (c, d) => d.day === 'lun' ? 'Un lunedì diverso' : 'Una domenica diversa', def: 0, b: (c, d) => tlFamIdea(d),
     o: [['Andiamo', () => vitaFx({ ser: 4, v: 3, _r: 'Una giornata semplice, di quelle che restano.' })], ['Sono stanco, un\'altra volta', () => vitaFx({ ser: -1, v: -2, _r: 'Un\'altra volta.' })]] },
   { k: 'tl_amici', from: 'Spogliatoio', when: () => false, t: 'Cena di squadra', def: 0, b: () => socWho() === 'player' ? 'Il capitano organizza una cena: tutta la squadra, anche i ragazzi della Primavera aggregati.' : 'Una cena con lo staff e qualche amico di vecchia data.',
     o: [['Ci sono', () => { if (socWho() === 'player') S.player.morale = clamp(S.player.morale + 4, 0, 100); tlLog('Cena di squadra: il gruppo è più unito.'); return vitaFx({ ser: 2, _r: 'Si ride fino all\'una. Il giorno dopo, all\'allenamento, si vede.' }); }], ['Passo', () => ({ _r: 'Ti racconteranno.' })]] },
@@ -768,3 +768,23 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
   if (a === 'open') toast(femOpen(c)); else if (a === 'inv' && femOf(c) && femCanRun(c)) { c.fs.invI = +b; c.fs.inv = FEM_INV[+b][0]; toast('Investimento: ' + FEM_INV[+b][1].toLowerCase()); }
   saveLocal(); render();
 });
+
+/* V.0.57.0: la «domenica diversa» non cade di domenica di partita (diventa il lunedì libero) e non è sempre la stessa */
+function tlSunBusy() { try { const w = socWho(); if (!((w === 'player' && S.player.status === 'senior') || (w === 'coach' && S.coach.job))) return false; const x = typeof dashCtx === 'function' ? dashCtx() : null; if (!x || !x.comp) return inSeason(); const nx = dashNext(x.comp, x.cid); return !!nx && Math.ceil(nx.w) === S.week; } catch (e) { return false; } }
+const TL_FAM_IDEAS = [
+  (v, k) => `I ragazzi vogliono andare al parco avventura.${v.partner ? ' ' + v.partner.n + ' ha già preparato i panini.' : ''}`,
+  (v, k) => `Una gita al lago, pranzo in trattoria, il gelato sul lungolago.`,
+  (v, k) => `${k.length ? k[0].n + ' ha una partita del suo torneo: vuole che tu ci sia, in tribuna, da papà e basta.' : 'Una passeggiata in montagna, telefono spento.'}`,
+  (v, k) => `Il mercatino dell'antiquariato in centro e poi pizza tutti insieme.`,
+  (v, k) => `${v.partner ? v.partner.n + ' propone un giorno solo per voi due: terme e cena fuori.' : 'Un pranzo dai tuoi: «Non ti vediamo mai.»'}`,
+  (v, k) => `Lo zoo safari, i bambini con il naso attaccato al finestrino.`,
+  (v, k) => `Al mare fuori stagione: spiaggia vuota, aquiloni, focaccia.`,
+  (v, k) => `I nonni compiono gli anni di matrimonio: pranzo di famiglia, tutti i parenti.`,
+  (v, k) => `Una giornata al museo della scienza: ${k.length ? k.map(f => f.n).join(' e ') + ' non vedono l\'ora' : 'te lo ripromettevi da anni'}.`
+];
+function tlFamIdea(d) {
+  const v = V(), k = v.figli.filter(f => vitaAge(f.b) >= 4 && vitaAge(f.b) <= 15), T = TLS(); T.famI = T.famI || [];
+  const ok = TL_FAM_IDEAS.map((f, i) => i).filter(i => !T.famI.includes(i) && (i !== 0 && i !== 5 || k.length)), i = ok.length ? pick(ok) : rint(1, TL_FAM_IDEAS.length - 1);
+  T.famI.push(i); if (T.famI.length > 5) T.famI.shift();
+  return (d.day === 'lun' ? 'Domenica si gioca, ma lunedì sei libero. ' : '') + TL_FAM_IDEAS[i](v, k);
+}

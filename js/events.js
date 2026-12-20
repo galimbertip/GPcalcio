@@ -546,7 +546,7 @@ function rcvWeekly() {
 function rcvAsk(to) {
   const p = S.player; if (!rcvLocked() || p.status !== 'senior' || !myClub()) return 'Serve una squadra';
   if (p.rcv && !p.rcv.done) return 'Sei già in riconversione';
-  const opt = (RCV_TO[rcvFrom()] || []).find(x => x[0] === to); if (!opt) return 'Ruolo non disponibile';
+  const opt = (RCV_TO[rcvFrom()] || []).find(x => x[0] === to) || (PG[to] && to !== 'P' && to !== rcvFrom() ? [to, 'Un cambio grande: proviamoci.'] : null); if (!opt) return 'Ruolo non disponibile';
   if (p.rcvAsk && bondNow() - p.rcvAsk < 8) return 'Ne hai parlato da poco con il mister: aspetta qualche settimana';
   p.rcvAsk = bondNow();
   const sc = rcvScore(to), ok = (p.fid || 50) >= 40 && sc + (p.fid - 55) / 15 + (R() - 0.5) * 2 >= -1.5;
@@ -567,12 +567,12 @@ if (typeof EVENTS !== 'undefined') EVENTS.push(
 );
 { const _pe = playerEvents; playerEvents = function () { const r = _pe.apply(this, arguments); try { rcvWeekly(); } catch (e) { } return r; }; }
 function rcvRowHTML() {
-  const p = S.player, r = p.rcv, from = rcvFrom(), L = RCV_TO[from] || [];
+  const p = S.player, r = p.rcv, from = rcvFrom(), L0 = RCV_TO[from] || [], L = L0.concat(Object.keys(PG).filter(k => k !== from && k !== 'P' && !L0.some(z => z[0] === k)).map(k => [k, 'Un cambio grande: il mister ci deve credere, e servono settimane.']));
   return `<span>Ruolo</span><span>${esc(ROLES[p.ruolo].name)} · <b>${esc(PG[from] || '')}</b>${r && !r.done ? ` <span class="gold">in riconversione da ${esc(PG[r.from].toLowerCase())} (${Math.min(RCV_W, bondNow() - r.at)}/${RCV_W} sett.)</span>` : ''}</span>
-    ${p.status === 'senior' && L.length && !(r && !r.done) ? `<span>Cambiare ruolo</span><span><select id="rcvSel" style="width:auto">${L.map(([k, t]) => `<option value="${k}">${esc(PG[k])}</option>`).join('')}</select> <button id="bRcv">Ne parlo con il mister</button><br><span class="mute" style="font-size:.78rem">${esc(L[0][1])}</span></span>` : ''}
+    ${p.status === 'senior' && L.length && !(r && !r.done) ? `<span>Cambiare ruolo</span><span><select id="rcvSel" style="width:auto"><optgroup label="Consigliati">${L0.map(([k]) => `<option value="${k}">${esc(PG[k])} (${esc(ROLES[PG_R[k]].name.toLowerCase())})</option>`).join('')}</optgroup><optgroup label="Altri ruoli">${L.slice(L0.length).map(([k]) => `<option value="${k}">${esc(PG[k])} (${esc(ROLES[PG_R[k]].name.toLowerCase())})</option>`).join('')}</optgroup></select> <button id="bRcv">Ne parlo con il mister</button><br><span class="mute" style="font-size:.78rem">${esc(L[0][1])}</span></span>` : ''}
     ${(p.rcvH || []).length ? `<span>I tuoi ruoli</span><span class="mute" style="font-size:.85rem">${p.rcvH.map(h => seasonLabel(h.s) + ': ' + PG[h.from].toLowerCase() + ' → ' + PG[h.to].toLowerCase()).join(' · ')}</span>` : ''}`;
 }
 if (typeof document !== 'undefined' && document.addEventListener) {
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#bRcv'); if (!b) return; const s = document.getElementById('rcvSel'); if (s) { toast(rcvAsk(s.value)); saveLocal(); render(); } });
-  document.addEventListener('change', e => { if (e.target && e.target.id === 'rcvSel') { const L = RCV_TO[rcvFrom()] || [], x = L.find(z => z[0] === e.target.value); const n = e.target.parentNode.querySelector('.mute'); if (x && n) n.textContent = x[1]; } });
+  document.addEventListener('change', e => { if (e.target && e.target.id === 'rcvSel') { const L = RCV_TO[rcvFrom()] || [], x = L.find(z => z[0] === e.target.value) || [0, 'Un cambio grande: il mister ci deve credere, e servono settimane.']; const n = e.target.parentNode.querySelector('.mute'); if (n) n.textContent = x[1]; } });
 }
