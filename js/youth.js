@@ -527,9 +527,100 @@ function ytRegHTML(c) {
     <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px"><div><b>Campionati</b>${rows}</div><div><b>Attività di base</b>${base}</div></div>
     <p style="font-size:.88rem;margin-bottom:0">Costo stimato a stagione (iscrizioni, tecnici, campi, trasferte): <b>${eur(tot)}</b>${tot !== now ? ` <span class="mute">(ora ${eur(now)})</span>` : ''}</p></div>`;
 }
-{ const _yv = ytView; ytView = function () { let h = _yv.apply(this, arguments); try { const my = typeof myClubNow === 'function' ? myClubNow() : null, cid = YTV.c != null && club(YTV.c) ? YTV.c : my; if (cid != null && cid === my) h += ytRegHTML(club(cid)); } catch (e) { } return h; }; }
+{ const _yv = ytView; ytView = function () { let h = _yv.apply(this, arguments); try { const my = typeof myClubNow === 'function' ? myClubNow() : null, cid = YTV.c != null && club(YTV.c) ? YTV.c : my; if (cid != null && cid === my) h += ytRegHTML(club(cid)); if (cid != null) h += femCardHTML(club(cid)); } catch (e) { } return h; }; }
+function femCardHTML(c) {
+  const f = typeof femOf === 'function' ? femOf(c) : null; if (!f) return c && c.fsNext ? `<div class="card"><h3>⚽ Calcio femminile</h3><p>${esc(c.name)}: la sezione femminile partirà la prossima stagione.</p></div>` : '';
+  const cp = S.yt && S.yt.comps.find(x => x.yk === 'fem' && x.str[c.id] != null), l = ytTeam(c.id, 'fem');
+  return `<div class="card"><h3>⚽ ${esc(c.name)} — calcio femminile</h3><div class="kv"><span>Campionato</span><span>${esc(femLvName(c))}</span><span>Forza</span><span>${starStr(stars(f.str))}</span><span>Giocatrici in anagrafe</span><span>${l.length || '—'}</span></div>
+    ${cp ? `<table class="nosort" style="margin-top:8px"><tr><th class="n">#</th><th>Squadra</th><th class="n">G</th><th class="n">Pt</th></tr>${sortedTable(cp).map((r, i) => `<tr class="${r.id === c.id ? 'me' : ''}"><td class="n">${i + 1}</td><td>${crest(club(r.id))} <a class="lnk" data-ytc="${r.id}">${esc(club(r.id).name)}</a></td><td class="n">${r.g}</td><td class="n">${r.pt}</td></tr>`).join('')}</table>` : ''}</div>`;
+}
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('change', e => {
   const t = e.target; if (!t || !t.dataset) return; const my = typeof myClubNow === 'function' ? myClubNow() : null; if (my == null) return; const c = club(my);
   if (t.dataset.yreg) { toast(ytPlanSet(c, t.dataset.yreg, t.checked)); saveLocal(); render(); }
   else if (t.dataset.ysq) { ytSqSet(c, t.dataset.ysq, +t.value); saveLocal(); render(); }
 });
+
+/* ================= V.0.56.0 — il calcio femminile =================
+   Le società possono avere la sezione femminile (prima squadra femminile). Quattro livelli in Italia: Serie A (12),
+   Serie B (14), Serie C (3 gironi), Eccellenza (4 gironi). Le giocatrici vere (anagrafe) ci sono in A e B e nella sezione
+   dove lavori tu; le altre squadre hanno la forza. Le giocatrici stanno nell'anagrafe come il vivaio (cl −3, yk 'fem'):
+   stessa macchina dei campionati giovanili, ma età adulte, crescita e ritiro propri.
+   Allenatore e dirigente possono passare liberamente tra maschile e femminile; il presidente può aprire la sezione. */
+const FEM_LV = [['Serie A Femminile', 12, 1, 62], ['Serie B Femminile', 14, 1, 52], ['Serie C Femminile', 36, 3, 44], ['Eccellenza Femminile', 40, 4, 37]];
+const FEM_CAT = { key: 'fe', name: 'Prima squadra femminile', u: 'Femminile', base: false, d: 30, fem: 1 };
+function femOf(c) { return c && c.parent == null && !c.nat && c.fs ? c.fs : null; }
+function femLvName(c) { const f = femOf(c); return f ? FEM_LV[f.lv][0] : ''; }
+function femLive(c) { const f = femOf(c); return !!f && (f.lv <= 1 || !!f.on); }
+function femEnsure() {
+  if (S.femInit) return; S.femInit = 1;
+  const base = S.clubs.filter(c => !c.nat && c.parent == null), used = new Set();
+  const take = (pool, n, lv) => { pool.filter(c => !used.has(c.id)).slice(0, n).forEach(c => { used.add(c.id); c.fs = { lv, str: Math.round((FEM_LV[lv][3] + gauss() * 3) * 10) / 10, since: S.season - rint(1, 15) }; }); };
+  take(base.filter(c => c.tier <= 1).sort((a, b) => b.str - a.str + (R() - 0.5) * 6), 12, 0);
+  take(base.filter(c => c.tier <= 2).sort((a, b) => b.str - a.str + (R() - 0.5) * 10), 14, 1);
+  take(shuffle(base.filter(c => c.tier >= 1 && c.tier <= 4)), 36, 2);
+  take(shuffle(base.filter(c => c.tier >= 2 && c.tier <= 6)), 40, 3);
+}
+function femGen(c) {
+  if (!ytOn() || !femLive(c)) return 0; const l = ytTeam(c.id, 'fem'), need = { P: 3, D: 7, C: 7, A: 5 }, cnt = { P: 0, D: 0, C: 0, A: 0 }; l.forEach(x => cnt[x.ruolo]++); let n = 0;
+  for (let i = l.length; i < 22; i++) {
+    const r = Object.keys(need).find(k => cnt[k] < need[k]) || pick(['D', 'C', 'A']), age = i < 4 ? rint(17, 19) : rint(18, 33);
+    const x = dbNewPlayer({ ruolo: r, ovr: Math.max(4, c.fs.str * rnd(0.84, 1.1) * interp(AGE_CURVE, age) / interp(AGE_CURVE, 26)), age, cl: -3, ct: rint(1, 2) });
+    x.nome = pick(VITA_NF); x.fem = 1; x.yc = c.id; x.yk = 'fem'; delete x.js; cnt[r]++; n++;
+    if (typeof dbForeignize === 'function' && R() < (c.fs.lv === 0 ? 0.25 : 0.06)) { dbForeignize(x, c); if (!/a$/.test(x.nome)) x.nome = pick(VITA_NF); }
+  }
+  if (n) { ytDirty(); DB._idx = null; }
+  return n;
+}
+function femComps() {
+  femEnsure(); const out = [], by = lv => S.clubs.filter(c => femOf(c) && c.fs.lv === lv).map(c => c.id);
+  S.clubs.forEach(c => { if (femLive(c) && ytTeam(c.id, 'fem').length < 18) femGen(c); });
+  FEM_LV.forEach(([nm, , g], lv) => { const ids = by(lv); if (ids.length < 4) return; const gr = g > 1 ? ytGroups(ids, g) : [ids];
+    gr.forEach((t, i) => out.push(ytComp('fF' + lv + (g > 1 ? 'ABCD'[i] : ''), nm + (g > 1 ? ' — Girone ' + 'ABCD'[i] : ''), 'fem', t, { fem: 1, lvl: lv }))); });
+  return out;
+}
+{ const _ys = ytStr; ytStr = function (cid, k) { if (k === 'fem') { const c = club(cid), l = ytTeam(cid, 'fem'); if (l.length < 11) return c.fs ? c.fs.str : 30; } return _ys.apply(this, arguments); }; }
+{ const _yb2 = ytBuild; ytBuild = function () { const r = _yb2.apply(this, arguments); try { S.yt.comps = S.yt.comps.concat(femComps()); } catch (e) { if (typeof console !== 'undefined') console.warn('fem', e.message); } return r; }; }
+// a fine stagione: promozioni e retrocessioni, sezioni nuove, le giocatrici crescono, calano, smettono
+{ const _ye = ytSeasonEnd; ytSeasonEnd = function () {
+  const my = typeof myClubNow === 'function' ? myClubNow() : null, lines = [];
+  try {
+    const C = lv => (S.yt ? S.yt.comps : []).filter(c => c.yk === 'fem' && c.lvl === lv), mv = (id, lv, t) => { const c = club(id); if (!c.fs) return; const was = c.fs.lv; c.fs.lv = lv; if (lv > 1 && was <= 1 && ytTeam(id, 'fem').length) c.fs.on = 1; if (id === my || (c.fs && c.fs.coach)) lines.push(`${c.name} femminile: ${t} in ${FEM_LV[lv][0]}.`); };
+    const rank = cs => cs.flatMap(c => sortedTable(c).map((r, i) => ({ id: r.id, i, pt: r.pt, n: c.teams.length })));
+    const step = (lv, nDown) => { const up = C(lv), dn = C(lv + 1); if (!up.length || !dn.length) return;
+      const down = up.flatMap(c => sortedTable(c).slice(-Math.ceil(nDown / up.length)).map(r => r.id)).slice(0, nDown);
+      const ups = rank(dn).sort((a, b) => a.i - b.i || b.pt - a.pt).slice(0, down.length).map(r => r.id);
+      down.forEach(id => mv(id, lv + 1, 'retrocede')); ups.forEach(id => mv(id, lv, 'promossa')); };
+    (S.yt ? S.yt.comps : []).filter(c => c.yk === 'fem').forEach(c => sortedTable(c).forEach((r, i) => { const x = club(r.id); if (x.fs) x.fs.last = { s: S.season, pos: i + 1, lv: c.lvl, n: c.name }; }));
+    step(0, 2); step(1, 3); step(2, 6);
+    (S.yt ? S.yt.comps : []).filter(c => c.yk === 'fem').forEach(c => sortedTable(c).forEach((r, i) => { const x = club(r.id); if (x.fs) x.fs.str = clamp(x.fs.str + (c.teams.length / 2 - i) * 0.15 + gauss() * 0.6 + (x.fs.inv || 0), 20, 85); }));
+    // ogni estate qualche società apre la sezione femminile
+    shuffle(S.clubs.filter(c => !c.nat && c.parent == null && !c.fs && c.tier <= 5)).slice(0, rint(2, 5)).forEach(c => { c.fs = { lv: 3, str: Math.round((FEM_LV[3][3] - 3 + gauss() * 3) * 10) / 10, since: S.season + 1 }; });
+    S.clubs.forEach(c => { if (c.fsNext) { c.fs = c.fsNext; delete c.fsNext; if (c.id === my) lines.push(`${c.name}: nasce la sezione femminile, si parte dall'Eccellenza.`); } });
+  } catch (e) { }
+  // il vivaio non deve vedere le giocatrici
+  const fem = Object.values(DB.pl || {}).filter(x => x.cl === -3 && x.yk === 'fem'); fem.forEach(x => x.cl = -6);
+  try { _ye.apply(this, arguments); } finally { fem.forEach(x => x.cl = -3); }
+  const nextS = S.season + 1; let ret = 0;
+  fem.forEach(x => { const a = nextS - x.nato; if (a < 24 && x.pa > x.ovr) x.ovr = Math.round((x.ovr + (x.pa - x.ovr) * 0.3) * 10) / 10; else if (a > 30) x.ovr = Math.max(3, Math.round((x.ovr - rnd(0.4, 2)) * 10) / 10);
+    if (a >= 36 || (a >= 31 && R() < 0.18)) { x.cl = -2; x.ret = nextS; delete x.yc; delete x.yk; ret++; }
+    else if (club(x.yc) && !femLive(club(x.yc))) { x.cl = -2; delete x.yc; delete x.yk; } });
+  ytDirty(); DB._idx = null;
+  { const s = S.season; S.season = nextS; S.clubs.forEach(c => femGen(c)); S.season = s; }
+  if (lines.length) addMsg('Calcio femminile', 'Verdetti della stagione', lines.join('\n'));
+}; }
+// le giocatrici non sono ragazzi del vivaio da promuovere in prima squadra maschile
+{ const _yr = ytRelease; ytRelease = function (id) { const x = DB.pl[id]; if (x && x.yk === 'fem') { const n = x.nome + ' ' + x.cognome; x.cl = -2; delete x.yc; delete x.yk; ytDirty(); return n + ' lascia la squadra.'; } return _yr.apply(this, arguments); }; }
+// l'allenatore della femminile: la squadra «fe» passa per la stessa strada delle giovanili vere
+{ const _cb = catByKey; catByKey = function (k) { return k === 'fe' ? FEM_CAT : _cb(k); }; }
+{ const _mk = ytMapKey; ytMapKey = function (c, oldKey, d) { if (oldKey === 'fe') { if (!femOf(c)) return null; c.fs.on = 1; if (!ytTeam(c.id, 'fem').length) femGen(c); return 'fem'; } return _mk.apply(this, arguments); }; }
+{ const _tl = teamLabel; teamLabel = function (cid, team) { return team === 'fe' ? 'Prima squadra femminile' : _tl.apply(this, arguments); }; }
+{ const _pr = prestige; prestige = function (cid, team, role) { if (team !== 'fe') return _pr.apply(this, arguments); const f = femOf(club(cid)); const v = f ? [44, 30, 18, 10][f.lv] : 8; return v * (role === 'capo' ? 1 : role === 'vice' ? 0.72 : 0.45); }; }
+{ const _lo = levelOf; levelOf = function (cid, team) { if (team !== 'fe') return _lo.apply(this, arguments); const f = femOf(club(cid)); return !f ? 'ama2' : f.lv === 0 ? 'semi' : f.lv === 1 ? 'ama3' : 'ama2'; }; }
+{ const _rq = reqFor; reqFor = function (cid, team, role) { if (team !== 'fe') return _rq.apply(this, arguments); const f = femOf(club(cid)); if (!f) return []; return f.lv === 0 ? (role === 'capo' ? ['A'] : ['B']) : f.lv <= 2 ? (role === 'capo' ? ['B'] : []) : (role === 'capo' ? ['D'] : []); }; }
+{ const _cs = coachSalary; coachSalary = function (cid, team, role) { if (team !== 'fe') return _cs.apply(this, arguments); const f = femOf(club(cid)), s = f ? [65000, 24000, 8000, 2500][f.lv] : 1500; return Math.round(s * (role === 'capo' ? 1 : role === 'vice' ? 0.45 : 0.25) * (1 + C_().rep / 120) / 100) * 100; }; }
+{ const _rv = refreshVacancies; refreshVacancies = function (n) { const r = _rv.apply(this, arguments); try {
+  femEnsure(); const co = C_(), have = new Set(co.vac.map(vacKey)); if (co.job) have.add(vacKey(co.job));
+  const L = shuffle(S.clubs.filter(c => femOf(c))).slice(0, 40); let k = Math.max(1, Math.round((n || 4) / 4));
+  for (const c of L) { if (k <= 0) break; const role = pick(['capo', 'capo', 'vice']), pr = prestige(c.id, 'fe', role); if (pr > co.rep + 14 || (pr < co.rep - 30 && R() < 0.7)) continue;
+    const v = { id: ++co.vacId, clubId: c.id, team: 'fe', role, exp: nowAbs() + rint(3, 8) }; if (have.has(vacKey(v))) continue; have.add(vacKey(v)); co.vac.push(v); k--; }
+} catch (e) { } return r; }; }

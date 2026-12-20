@@ -594,3 +594,6 @@ document.addEventListener('click', e => { const g = e.target.closest('[data-go]'
 
 /* V.0.54.0 — l'agenda della settimana nella Panoramica (agendaHTML in pres.js) */
 { const _dh = dashHTML; dashHTML = function () { let h = _dh.apply(this, arguments); try { const a = agendaHTML(); if (!a) return h; if (!h) return `<div class="dash">${a}</div>`; const k = h.lastIndexOf('</div>'); return h.slice(0, k) + a + h.slice(k); } catch (e) { return h; } }; }
+/* V.0.56.0 — la pagina del calcio femminile per presidente, DS, DT e responsabile */
+XVIEWS.femm = () => femExecHTML();
+{ const _em = execMenu; execMenu = function () { const m = _em.apply(this, arguments), j = S.exec && S.exec.job; if (j && ['pres', 'ds', 'dt', 'rcf'].includes(j.role)) { const i = m.findIndex(x => x[0] === 'cal'); m.splice(i >= 0 ? i : m.length, 0, ['femm', 'Calcio femminile']); } return m; }; }

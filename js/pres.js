@@ -544,7 +544,8 @@ function pronWeek() {
     addMsg(`${S.pron.who} (${S.pron.t})`, `Il bilancio: ${c.name}, voto ${String(v).replace('.', ',')}`, `${txt}\n\n${chi} do ${String(v).replace('.', ',')}. ${v >= 7.5 ? 'Una stagione da ricordare.' : v >= 6 ? 'Promosso.' : v >= 5 ? 'Rimandato a settembre.' : 'Bocciato, senza appello.'}`);
   }
 }
-{ const _aw = advanceWeek; advanceWeek = function () { const r = _aw.apply(this, arguments); try { schWeek(); } catch (e) { } try { pronWeek(); } catch (e) { } return r; }; }
+{ const _aw = advanceWeek; advanceWeek = function () { const r = _aw.apply(this, arguments); try { schWeek(); } catch (e) { } try { pronWeek(); } catch (e) { } try { femPresWeek(); } catch (e) { } return r; }; }
+function femPresWeek() { const j = S.mode === 'exec' && S.exec && S.exec.job; if (!j || j.role !== 'pres' || typeof P_ !== 'function' || !P_()) return; const c = club(j.clubId); if (!c.fs) return; presBook('fem', -(femInvCost(c, c.fs.invI != null ? c.fs.invI : 1) + [180000, 70000, 25000, 9000][c.fs.lv]) / 52); }
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => {
   const t = e.target.closest && e.target.closest('[data-sch],[data-schtip],[data-schgo]'); if (!t) return;
   if (t.dataset.sch) { const [i, s] = t.dataset.sch.split(':'); schPick(+i, s); }
@@ -730,4 +731,40 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
   const t = e.target.closest && e.target.closest('[data-inv]'); if (!t) return; const [a, b] = t.dataset.inv.split(':'); let r = '';
   if (a === 'buy') r = invBuyHouse(b); else if (a === 'sellhouse') r = invSellHouse(); else if (a === 'sell') r = invSell(+b); else if (a === 'open') { const s = document.getElementById('invK'); if (s) r = invOpen(s.value); }
   if (r) toast(r); saveLocal(); render();
+});
+
+/* V.0.56.0 — calcio femminile da dirigente: il responsabile del calcio femminile, e la sezione per presidente, DS e DT */
+EROLE.rcf = 'Responsabile del calcio femminile';
+{ const _ep = execPrestige; execPrestige = function (cid, role) { if (role !== 'rcf') return _ep.apply(this, arguments); const f = femOf(club(cid)); return f ? [48, 34, 22, 12][f.lv] : 8; }; }
+{ const _es = execSalary; execSalary = function (cid, role) { if (role !== 'rcf') return _es.apply(this, arguments); const f = femOf(club(cid)); return Math.round((f ? [70000, 28000, 9000, 3000][f.lv] : 1500) * (1 + E_().rep / 120) / 100) * 100; }; }
+{ const _rv = refreshExecVac; refreshExecVac = function (n) { const r = _rv.apply(this, arguments); try { const e = E_(); if (!e || typeof femEnsure !== 'function') return r; femEnsure();
+  const have = new Set((e.vac || []).map(v => v.clubId + '|' + v.role)); if (e.job) have.add(e.job.clubId + '|' + e.job.role);
+  shuffle(S.clubs.filter(c => femOf(c))).slice(0, 30).some(c => { const pr = execPrestige(c.id, 'rcf'); if (pr > e.rep + 14 || have.has(c.id + '|rcf')) return false;
+    e.vac.push({ id: ++e.vacId, clubId: c.id, role: 'rcf', exp: nowAbs() + rint(3, 8) }); return R() < 0.5; });
+} catch (x) { } return r; }; }
+{ const _ce = closeExecSeason; closeExecSeason = function (note) { const e = E_(), j = e && e.job; if (!j || j.role !== 'rcf') { const r = _ce.apply(this, arguments); return r; }
+  const c = club(j.clubId), L = c.fs && c.fs.last && c.fs.last.s === S.season ? c.fs.last : null, cp = femComp(j.clubId), pos = L ? L.pos : cp ? sortedTable(cp).findIndex(r => r.id === j.clubId) + 1 : 0;
+  e.hist.push({ stagione: seasonLabel(S.season), club: c.name, clubId: j.clubId, ruolo: EROLE.rcf, squadra: 'Prima squadra femminile', sett: 'Femminile', pos, note: pos ? pos + '° in ' + (L ? L.n : femLvName(c)) : (note || '') }); }; }
+function femComp(cid) { return S.yt && S.yt.comps.find(c => c.yk === 'fem' && c.str[cid] != null); }
+const FEM_INV = [[0, 'Minimo', 0], [0.4, 'Normale', 1], [0.9, 'Ambizioso', 2.4], [1.6, 'Da vertice', 5]];
+function femCanRun(c) { const e = S.mode === 'exec' && S.exec, j = e && e.job; return !!(j && c && j.clubId === c.id && ['pres', 'ds', 'dt', 'rcf'].includes(j.role)); }
+function femInvCost(c, i) { const f = femOf(c), lv = f ? f.lv : 3; return Math.round([120000, 45000, 15000, 6000][lv] * FEM_INV[i][2]); }
+function femOpen(c) { if (!femCanRun(c)) return 'Non decidi tu'; if (femOf(c) || c.fsNext) return 'La sezione c\'è già'; const cost = 60000 * (c.tier <= 2 ? 2 : 1); if (S.exec.job.role === 'pres' && typeof P_ === 'function' && P_()) presBook('fem', -cost);
+  c.fsNext = { lv: 3, str: 38, since: S.season + 1, on: 1 }; return `Sezione femminile iscritta: si parte dall'Eccellenza la prossima stagione (${eur(cost)} di avvio).`; }
+function femExecHTML() {
+  const e = S.exec, j = e && e.job, c = j ? club(j.clubId) : null; if (!c) return '<div class="card"><p class="mute">Nessun incarico.</p></div>';
+  const f = femOf(c);
+  if (!f) return `<div class="card"><h2>Calcio femminile</h2><p>${esc(c.name)} non ha la sezione femminile.${c.fsNext ? ' <b>Partirà la prossima stagione, dall\'Eccellenza.</b>' : ''}</p>${!c.fsNext && femCanRun(c) ? `<button class="pri" data-fem="open">Apri la sezione femminile</button><p class="mute" style="font-size:.82rem">Si parte dall'ultimo livello (Eccellenza Femminile); serve un investimento di avvio e una spesa ogni stagione.</p>` : ''}</div>`;
+  const cp = femComp(c.id), l = ytTeam(c.id, 'fem').slice().sort((a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo) || b.ovr - a.ovr), inv = f.invI || 1;
+  const tab = cp ? `<h3 style="margin-top:12px">${esc(cp.name)}</h3><table class="nosort"><tr><th class="n">#</th><th>Squadra</th><th class="n">G</th><th class="n">Pt</th></tr>${sortedTable(cp).map((r, i) => `<tr class="${r.id === c.id ? 'me' : ''}"><td class="n">${i + 1}</td><td>${crest(club(r.id))} ${esc(club(r.id).name)}</td><td class="n">${r.g}</td><td class="n">${r.pt}</td></tr>`).join('')}</table>` : '';
+  return `<div class="grid" style="grid-template-columns:minmax(0,1fr)"><div class="card"><h2>${esc(c.name)} — calcio femminile</h2>
+    <div class="kv"><span>Campionato</span><span>${esc(femLvName(c))}</span><span>Forza della squadra</span><span>${starStr(stars(f.str))}</span><span>Sezione dal</span><span>${seasonLabel(f.since)}</span></div>
+    ${femCanRun(c) ? `<h4 style="margin:12px 0 4px">Investimento a stagione</h4><div class="row" style="gap:6px;flex-wrap:wrap">${FEM_INV.map(([v, n], i) => `<button class="${i === inv ? 'pri' : ''}" data-fem="inv:${i}">${n} · ${eur(femInvCost(c, i))}</button>`).join('')}</div><p class="mute" style="font-size:.8rem">Ingaggi, staff, campi: più investi, più la squadra cresce da una stagione all'altra.</p>` : ''}
+    ${l.length ? `<h3 style="margin-top:12px">La rosa</h3><table><tr><th>Giocatrice</th><th>Pos.</th><th class="n">Età</th><th class="n">Liv.</th></tr>${l.map(x => `<tr><td><a class="lnk" data-lq="${x.id}">${esc(x.nome + ' ' + x.cognome)}</a></td><td>${x.ruolo}</td><td class="n">${plEta(x)}</td><td class="n">${Math.round(x.ovr)}</td></tr>`).join('')}</table>` : '<p class="mute">Le giocatrici arrivano in anagrafe quando la squadra è in Serie A o B, o quando ci lavori tu.</p>'}
+    ${tab}</div></div>`;
+}
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('[data-fem]'); if (!t || !S.exec || !S.exec.job) return; const c = club(S.exec.job.clubId), [a, b] = t.dataset.fem.split(':');
+  if (a === 'open') toast(femOpen(c)); else if (a === 'inv' && femOf(c) && femCanRun(c)) { c.fs.invI = +b; c.fs.inv = FEM_INV[+b][0]; toast('Investimento: ' + FEM_INV[+b][1].toLowerCase()); }
+  saveLocal(); render();
 });

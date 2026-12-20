@@ -301,7 +301,7 @@ function execWeekly() {
   else if (j) {
     S.player.money += j.salary / 52; e.orgW++;
     e.rep = clamp(e.rep + 0.01 + execPrestige(j.clubId, j.role) / 4000, 0, 100);
-    const k = pick({ oss: ['val', 'val', 'ret'], rsg: ['val', 'lea', 'eco'], ds: ['tra', 'eco', 'ret', 'val'], dt: ['lea', 'val', 'tra', 'eco'] }[j.role]);
+    const k = pick({ oss: ['val', 'val', 'ret'], rsg: ['val', 'lea', 'eco'], ds: ['tra', 'eco', 'ret', 'val'], dt: ['lea', 'val', 'tra', 'eco'], rcf: ['lea', 'eco', 'val', 'ret'] }[j.role] || ['lea', 'eco']);
     e.attrs[k] = clamp(e.attrs[k] + 0.05, 1, 20);
     const c = club(j.clubId);
     if (j.role === 'oss') scoutWeek();

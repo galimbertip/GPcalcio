@@ -498,8 +498,8 @@ function dbUnderFillClub(c, idx, kmap) {
   if (have >= want || list.length < 11) return 0;
   const lvl = list.reduce((a, x) => a + x.ovr, 0) / list.length;
   let kids = [];
-  if (kmap) kids = (kmap.get(c.id) || []).filter(x => x.cl === -3 && ageAtNato(x.nato) < lim);
-  else for (const id in DB.pl) { const x = DB.pl[id]; if (x.cl === -3 && x.yc === c.id && ageAtNato(x.nato) >= 17 && ageAtNato(x.nato) < lim) kids.push(x); }
+  if (kmap) kids = (kmap.get(c.id) || []).filter(x => x.cl === -3 && x.yk !== 'fem' && ageAtNato(x.nato) < lim);
+  else for (const id in DB.pl) { const x = DB.pl[id]; if (x.cl === -3 && x.yk !== 'fem' && x.yc === c.id && ageAtNato(x.nato) >= 17 && ageAtNato(x.nato) < lim) kids.push(x); }
   kids.sort((a, b) => b.ovr - a.ovr);
   while (have < want && n < 6) {
     const k = kids.shift();
@@ -512,6 +512,6 @@ function dbUnderFillClub(c, idx, kmap) {
 }
 function dbUnderFill() {
   if (!dbOn()) return 0; const idx = dbIndex(), km = new Map(); let n = 0;
-  for (const id in DB.pl) { const x = DB.pl[id]; if (x.cl === -3 && x.yc != null && ageAtNato(x.nato) >= 17) { let l = km.get(x.yc); if (!l) km.set(x.yc, l = []); l.push(x); } }
+  for (const id in DB.pl) { const x = DB.pl[id]; if (x.cl === -3 && x.yk !== 'fem' && x.yc != null && ageAtNato(x.nato) >= 17) { let l = km.get(x.yc); if (!l) km.set(x.yc, l = []); l.push(x); } }
   S.clubs.forEach(c => { if (c.tier >= 3 && c.tier <= 6) n += dbUnderFillClub(c, idx, km); }); return n;
 }

@@ -925,7 +925,8 @@ function retiredView() {
    <p>${esc(p.nome)} ${esc(p.cognome)} si è ritirato a <b>${p.retired.age} anni</b> (stagione ${p.retired.season})${p.retired.reason === 'infortunio' ? ', fermato da un grave infortunio' : ''}.</p>
    <div class="kv"><span>Stagioni giocate</span><span>${h.length}</span><span>Presenze totali</span><span>${tot.pres}</span><span>Gol</span><span>${tot.gol}</span>
    <span>Trofei</span><span>${p.trofei.length}</span><span>Ultima squadra</span><span>${h.length ? esc(h[h.length - 1].club) : '—'}</span></div>
-   <div class="card" style="margin-top:16px;background:var(--panel2)"><h3>Il prossimo capitolo</h3>
+   ${typeof fwmHTML === 'function' ? fwmHTML() : ''}
+   <div class="card" style="margin-top:16px;background:var(--panel2)"><h3>Il prossimo capitolo</h3><p><b>Per andare avanti scegli come continua la tua vita nel calcio</b> (il pulsante in alto si sblocca dopo la scelta).</p>
    <p class="mute">Puoi ripartire dalla gavetta: collaboratore tecnico, vice, primo allenatore, con i patentini FIGC veri (test di idoneità, UEFA C, Licenza D, UEFA B, A e PRO). Dove sei stato un idolo ti apriranno le porte più facilmente.</p>
    <div class="row"><button class="pri" id="bCoach">Inizia la carriera da allenatore</button><button id="bExec">Inizia da dirigente</button></div></div></div>`;
 }
@@ -1476,18 +1477,19 @@ function reapplySorts() {
 /* ---------- la carriera intera, in ordine: anno · società · squadra · ruolo · statistiche ---------- */
 function lifeCareerRows() {
   const rows = [];
-  (S.hist || []).forEach(x => rows.push({ s: x.stagione, o: 0, club: x.club, clubId: x.clubId, sq: x.squadra, ruolo: 'Calciatore (' + (x.eta != null ? x.eta + ' anni' : '') + ')',
+  (S.hist || []).forEach(x => rows.push({ s: x.stagione, o: 0, club: x.club, clubId: x.clubId, sq: x.squadra, sett: x.sett, ruolo: 'Calciatore (' + (x.eta != null ? x.eta + ' anni' : '') + ')',
     st: `${x.pres} pres · ${x.gol} gol${x.ass ? ' · ' + x.ass + ' ass' : ''}${x.voto ? ' · voto ' + x.voto.toFixed(2) : ''}`, note: x.note || '' }));
-  ((S.coach && S.coach.hist) || []).forEach(x => rows.push({ s: x.stagione, o: 1, club: x.club, clubId: x.clubId, sq: x.squadra, ruolo: x.ruolo,
+  ((S.coach && S.coach.hist) || []).forEach(x => rows.push({ s: x.stagione, o: 1, club: x.club, clubId: x.clubId, sq: x.squadra, sett: x.sett, ruolo: x.ruolo,
     st: `${x.v}V ${x.n}N ${x.p}P${x.pos ? ' · ' + x.pos + '° posto' : ''}`, note: x.note || '' }));
-  ((S.exec && S.exec.hist) || []).forEach(x => rows.push({ s: x.stagione, o: 2, club: x.club, clubId: x.clubId, sq: 'Società', ruolo: x.ruolo,
-    st: x.pos ? 'prima squadra ' + x.pos + '°' : '—', note: x.note || '' }));
+  ((S.exec && S.exec.hist) || []).forEach(x => rows.push({ s: x.stagione, o: 2, club: x.club, clubId: x.clubId, sq: x.squadra || 'Società', ruolo: x.ruolo, sett: x.sett,
+    st: x.pos ? (x.sett === 'Femminile' ? 'femminile ' : 'prima squadra ') + x.pos + '°' : '—', note: x.note || '' }));
   return rows.sort((a, b) => a.s.localeCompare(b.s) || a.o - b.o);
 }
+function lcSett(r) { return r.sett || (/femminil/i.test(r.sq || '') ? 'Femminile' : 'Maschile'); }
 function lifeCareerCard(title) {
   const rows = lifeCareerRows();
-  return `<div class="card" style="grid-column:1/-1"><h3>${title || 'Carriera'}</h3>${rows.length ? `<table class="stack"><tr><th>Stagione</th><th>Società</th><th>Squadra</th><th>Ruolo</th><th>Statistiche</th><th class="hide-m">Note</th></tr>
-    ${rows.map(r => `<tr><td>${r.s}</td><td>${r.clubId != null && S.clubs[r.clubId] ? `<a class="lnk" data-lc="${r.clubId}">${esc(r.club)}</a>` : esc(r.club)}</td><td>${esc(r.sq)}</td><td>${esc(r.ruolo)}</td><td>${r.st}</td><td class="hide-m mute">${esc(r.note)}</td></tr>`).join('')}</table>`
+  return `<div class="card" style="grid-column:1/-1"><h3>${title || 'Carriera'}</h3>${rows.length ? `<table class="stack"><tr><th>Stagione</th><th>Società</th><th>Calcio</th><th>Squadra</th><th>Ruolo</th><th>Statistiche</th><th class="hide-m">Note</th></tr>
+    ${rows.map(r => `<tr><td>${r.s}</td><td>${r.clubId != null && S.clubs[r.clubId] ? `<a class="lnk" data-lc="${r.clubId}">${esc(r.club)}</a>` : esc(r.club)}</td><td>${esc(lcSett(r))}</td><td>${esc(r.sq)}</td><td>${esc(r.ruolo)}</td><td>${r.st}</td><td class="hide-m mute">${esc(r.note)}</td></tr>`).join('')}</table>`
     : '<p class="mute">La prima stagione si chiude a giugno.</p>'}</div>`;
 }
 
@@ -1504,6 +1506,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
+  ['V.0.56.0', ['Il calcio femminile: Serie A, B, C ed Eccellenza, con le giocatrici in anagrafe. Da allenatore puoi passare a una panchina femminile, da dirigente fare il responsabile del calcio femminile; presidente, DS e DT possono aprire la sezione e decidere quanto investire', 'Carriera: nuova colonna Calcio (maschile o femminile)', 'Corretto: la partita d\'addio. Scegli chi invitare dalla Panoramica e giocala; poi scegli il prossimo capitolo per andare avanti']],
   ['V.0.55.0', ['Da dirigente o presidente decidi quali campionati giovanili iscrivere (oltre al minimo del regolamento) e quante squadre avere per annata nell\'attività di base. Nella pagina Giovanili']],
   ['V.0.54.0', ['La tua settimana: nella Panoramica, partite, allenamenti, compleanni, tempo libero, schedina, rate e incassi, decisioni', 'La casa: comprala in contanti o con il mutuo; se ti trasferisci la vendi o la affitti', 'Le attività in città: bar, ristorante, negozio, scuola calcio con il tuo nome, palestra, B&B, un appartamento da affittare. Con imprevisti, offerte e soci']],
   ['V.0.53.0', ['Il tempo libero (pagina Vita): famiglia, amici, riposo, un hobby, l\'immagine, la beneficenza o lo studio, ognuno con i suoi effetti e le sue occasioni', 'Sponsor e media: spot, ospitate in tv, scuole, inaugurazioni e, per i più grandi, l\'autobiografia', 'Studiando ti prendi il diploma o la laurea: serviranno per i corsi da allenatore']],

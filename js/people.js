@@ -594,7 +594,7 @@ function fwPlayerRetire() {
   const top = cs[0] && S.clubs[cs[0][0]] ? { c: S.clubs[cs[0][0]], v: cs[0][1] } : null;
   addMsg('GPverse', 'La tua carriera da calciatore', `${tot.pres} presenze e ${tot.gol} gol con ${cs.filter(([, v]) => v.pres > 0).length} società${(p.trofei || []).length ? ', ' + p.trofei.length + ' trofei' : ''}. ${top ? 'La maglia che hai indossato di più: ' + top.c.name + ' (' + top.v.pres + ' presenze).' : ''}`);
   if (top && top.v.pres >= 80) { p.rep = clamp(p.rep + 2, 0, 100); addMsg('Curva — ' + top.c.name, 'Grazie, ' + p.cognome, `Domenica, prima della partita, la curva del ${top.c.name} ha srotolato uno striscione lungo tutto il settore: «${top.v.pres} volte con noi. Grazie ${p.nome}». Applausi da tutto lo stadio.`); }
-  if (top && (p.rep >= 55 || tot.pres >= 300)) addMsg('Presidente — ' + top.c.name, 'La tua partita d\'addio', `Il ${top.c.name} organizza la tua partita d'addio a fine stagione: i tuoi vecchi compagni contro le glorie del club, stadio aperto e incasso in beneficenza. Sei tu a scegliere chi invitare.`);
+  if (top && (p.rep >= 55 || tot.pres >= 300)) { p.fwm = { cid: top.c.id, st: 'open', pres: top.v.pres }; addMsg('Presidente — ' + top.c.name, 'La tua partita d\'addio', `Il ${top.c.name} organizza la tua partita d'addio: i tuoi vecchi compagni contro le glorie del club, stadio aperto e incasso in beneficenza. Scegli tu chi invitare: lo trovi nella pagina Panoramica, prima di scegliere il prossimo capitolo.`); }
   fwBondMsgs('player').forEach(([f, t, b]) => addMsg(f, t, b));
   const v = S.vita; if (v && v.partner) addMsg(v.partner.n, 'Le domeniche sono nostre', `${v.partner.n}: «Sono ${v.partner.g === 'm' ? 'fiero' : 'fiera'} di te. E adesso le domeniche sono finalmente nostre.»${v.figli.length ? ' ' + v.figli.map(f => f.n).join(' e ') + ' ti hanno disegnato una coppa enorme.' : ''}`);
 }
@@ -1094,3 +1094,43 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
   if (t.id === 'rivNo') { S.player.noRiv = t.checked; saveLocal(); toast(t.checked ? 'Con le rivali mai' : 'Valuterai ogni offerta'); }
   if (t.id === 'cuoreSel' && t.value) { S.player.cuore = +t.value; S.player.cuoreAuto = 0; saveLocal(); render(); toast('Squadra del cuore: ' + club(+t.value).name); }
 });
+
+/* V.0.56.0 — la partita d'addio: scegli chi invitare, poi si gioca */
+const FWM_G = [['comp', 'I compagni di sempre', 'gli amici dello spogliatoio, quelli con cui hai vinto e perso'], ['glorie', 'Le glorie del club', 'i grandi ex della società, quelli dei poster'], ['mister', 'I tuoi allenatori', 'chi ti ha fatto crescere, in panchina per un giorno'], ['fam', 'La famiglia in campo', 'i figli che entrano con te, un tempo con la tua maglia'], ['rivali', 'I rivali di una vita', 'quelli contro cui hai lottato per anni']];
+function fwmNames(g) {
+  const B = Object.values(typeof bonds === 'function' ? bonds() : {}), v = S.vita;
+  if (g === 'comp') return B.filter(b => (b.t === 'amico' || b.t === 'compagno' || b.t === 'mentore') && b.v >= 20).sort((a, b) => b.v - a.v).slice(0, 4).map(b => b.n);
+  if (g === 'mister') return B.filter(b => b.t === 'mister').sort((a, b) => b.v - a.v).slice(0, 2).map(b => b.n);
+  if (g === 'rivali') return B.filter(b => b.t === 'rivale').slice(0, 2).map(b => b.n);
+  if (g === 'fam') return v ? v.figli.filter(f => vitaAge(f.b) >= 4).map(f => f.n) : [];
+  return [];
+}
+function fwmHTML() {
+  const p = S.player;
+  if (!p.fwm) { const m = S.msgs.find(z => z.title === 'La tua partita d\'addio'), c = m && S.clubs.find(x => m.from === 'Presidente — ' + x.name); if (c) p.fwm = { cid: c.id, st: 'open', pres: (S.clubStats[c.id] || {}).pres || 100 }; }
+  const f = p.fwm; if (!f || f.st === 'done' && !f.res) return '';
+  const c = club(f.cid);
+  if (f.st === 'done') return `<div class="card" style="margin-top:16px"><h3>🏟️ La partita d'addio</h3><p>${esc(f.res)}</p></div>`;
+  const sel = f.sel || [];
+  return `<div class="card" style="margin-top:16px;background:var(--panel2)"><h3>🏟️ La tua partita d'addio — ${esc(c ? c.name : '')}</h3><p class="mute" style="margin-top:0">Scegli fino a tre gruppi da invitare, poi si gioca. Stadio aperto, incasso in beneficenza.</p>
+    ${FWM_G.map(([k, n, d]) => { const nm = fwmNames(k); return `<label style="display:flex;gap:8px;align-items:flex-start;padding:4px 0"><input type="checkbox" data-fwm="${k}" ${sel.includes(k) ? 'checked' : ''}><span><b>${n}</b> <span class="mute" style="font-size:.84rem">— ${d}${nm.length ? ': ' + esc(nm.join(', ')) : ''}</span></span></label>`; }).join('')}
+    <button class="pri" data-fwmgo="1" style="margin-top:8px">Gioca la partita d'addio</button></div>`;
+}
+function fwmPlay() {
+  const p = S.player, f = p.fwm; if (!f || f.st !== 'open') return '';
+  const sel = (f.sel || []).slice(0, 3), c = club(f.cid), g1 = rint(3, 6), g2 = rint(2, g1 + 1), mine = rint(1, 3), inc = Math.round((8000 + (p.rep || 0) * 900 + f.pres * 60) * (1 + sel.length * 0.15) / 100) * 100;
+  const who = sel.map(k => { const nm = fwmNames(k); return k === 'glorie' ? 'le glorie del club' : nm.length ? nm.join(', ') : FWM_G.find(z => z[0] === k)[1].toLowerCase(); });
+  const fam = sel.includes('fam') && fwmNames('fam').length ? ` Al ${rint(60, 75)}' entrano ${fwmNames('fam').join(' e ')} con la tua maglia: l'ultimo gol lo segnate insieme.` : '';
+  const riv = sel.includes('rivali') ? ' I rivali di una vita ti fanno il corridoio d\'onore.' : '';
+  f.res = `Stadio ${c ? 'del ' + c.name : ''} pieno. In campo con te: ${who.join('; ') || 'gli amici di sempre'}. Finisce ${g1}-${g2}, segni ${mine === 1 ? 'un gol' : mine + ' gol'}.${fam}${riv} Al fischio finale il giro di campo, i cori, la maglia appesa. Incasso in beneficenza: ${eur(inc)}.`;
+  f.st = 'done'; p.rep = clamp((p.rep || 0) + 2 + sel.length, 0, 100);
+  if (S.vita) S.vita.ser = clamp(S.vita.ser + 10, 0, 100);
+  if (typeof bonds === 'function') Object.values(bonds()).forEach(b => { if (sel.includes('comp') && (b.t === 'amico' || b.t === 'compagno')) b.v = clamp(b.v + 6, -100, 100); if (sel.includes('rivali') && b.t === 'rivale') b.v = clamp(b.v + 20, -100, 100); if (sel.includes('mister') && b.t === 'mister') b.v = clamp(b.v + 8, -100, 100); });
+  addMsg('Presidente — ' + (c ? c.name : ''), 'La partita d\'addio', f.res);
+  return 'Che giornata.';
+}
+if (typeof document !== 'undefined' && document.addEventListener) {
+  document.addEventListener('change', e => { const t = e.target; if (!t || !t.dataset || !t.dataset.fwm) return; const f = S.player.fwm; if (!f) return; f.sel = f.sel || []; const k = t.dataset.fwm;
+    if (t.checked) { if (f.sel.length >= 3) { t.checked = false; toast('Al massimo tre gruppi'); return; } f.sel.push(k); } else f.sel = f.sel.filter(x => x !== k); saveLocal(); });
+  document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-fwmgo]'); if (!t) return; toast(fwmPlay()); saveLocal(); render(); });
+}
