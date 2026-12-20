@@ -487,3 +487,49 @@ function sqHTML() {
   }
   return '';
 }
+
+/* ================= V.0.55.0 — le iscrizioni del settore giovanile =================
+   La società decide quali campionati giovanili disputare (rispettando il minimo del regolamento) e quante squadre avere
+   per annata nell'attività di base. Le scelte valgono dalla stagione successiva (le iscrizioni si fanno in estate).
+   Chi decide: presidente, DS, direttore tecnico e responsabile del settore giovanile della società. */
+const YT_MIN = { pro: ['pri', 'u17', 'u16', 'u15'], c: ['pri', 'u17', 'u15'], dil: [] };
+const YT_BASE = [['es', 'Esordienti', 3], ['pu', 'Pulcini', 4], ['pc', 'Primi Calci', 4], ['pa', 'Piccoli Amici', 4]];
+const YT_COST = { pro: 140000, c: 60000, dil: 9000, fx: 120000, base: 2500 };
+function ytMin(c) { const t = ytType(c); if (t === 'dil') return c.tier <= 4 ? ['jun'] : []; if (t === 'fx') return ytCats(c).map(z => z[0]); return YT_MIN[t] || []; }
+function ytReg(c, k) { return !(c && c.yreg && c.yreg[k] === 0); }
+function ytCanEdit(c) { const e = S.mode === 'exec' && S.exec, j = e && e.job; return !!(j && c && j.clubId === c.id && ['pres', 'ds', 'dt', 'rsg'].includes(j.role)); }
+function ytPlanOf(c) { return c.yplan || (c.yplan = { reg: Object.assign({}, c.yreg || {}), sq: Object.assign({}, c.ysq || {}) }); }
+function ytPlanSet(c, k, on) { if (!ytCanEdit(c)) return 'Non decidi tu'; if (!on && ytMin(c).includes(k)) return 'Il regolamento lo rende obbligatorio'; const P = ytPlanOf(c); if (on) delete P.reg[k]; else P.reg[k] = 0; return on ? 'Iscritta dalla prossima stagione' : 'Non verrà iscritta dalla prossima stagione'; }
+function ytSqSet(c, key, n) { if (!ytCanEdit(c)) return 'Non decidi tu'; const b = YT_BASE.find(z => z[0] === key); if (!b) return ''; ytPlanOf(c).sq[key] = clamp(n | 0, 1, b[2]); return ''; }
+function ytCostOf(c, plan) { const t = ytType(c), reg = plan ? plan.reg : (c.yreg || {}), sq = plan ? plan.sq : (c.ysq || {}); let v = ytCats(c).filter(z => reg[z[0]] !== 0).length * (YT_COST[t] || 0);
+  YT_BASE.forEach(([k]) => { v += (sq[k] != null ? sq[k] : sqCountBase(c, k)) * YT_COST.base * (c.tier <= 2 ? 3 : 1); }); return v; }
+// le squadre dell'attività di base: quelle che la società ha deciso (0 = non iscritta), altrimenti come prima
+const sqCountBase = sqCount;
+sqCount = function (c, key) { if (c && c.ysq && c.ysq[key] != null && ['pa', 'pc', 'pu', 'es'].includes(key)) return Math.max(1, c.ysq[key]); return sqCountBase(c, key); };
+// nei campionati giovanili gioca solo chi è iscritto
+{ const _yc = ytComp; ytComp = function (id, name, k, teams, ex) { return _yc.call(this, id, name, k, teams.filter(t => ytReg(club(t), k)), ex); }; }
+// all'inizio della stagione nuova: le decisioni dell'estate diventano le iscrizioni
+{ const _yb = ytBuild; ytBuild = function () {
+  if (!S.yt || S.yt.s !== S.season) S.clubs.forEach(c => { if (!c.yplan) return; const P = c.yplan, was = Object.assign({}, c.yreg || {});
+    c.yreg = Object.keys(P.reg).length ? Object.assign({}, P.reg) : null; c.ysq = Object.keys(P.sq).length ? Object.assign({}, P.sq) : null; c.yplan = null;
+    // i ragazzi delle categorie ritirate cercano un'altra squadra
+    let out = 0; ytCats(c).forEach(([k]) => { if (!ytReg(c, k) && was[k] !== 0) ytTeam(c.id, k).slice().forEach(x => { ytRelease(x.id); out++; }); });
+    const on = ytCats(c).filter(([k]) => ytReg(c, k) && was[k] === 0).length; c.youth = clamp((c.youth || 40) + on * 1.5 - (out ? 2 : 0), 5, 99);
+    if (ytCanEdit(c) || (typeof myClubNow === 'function' && myClubNow() === c.id)) addMsg('Settore giovanile', 'Le iscrizioni della stagione', `${c.name}: ${ytCats(c).filter(([k]) => ytReg(c, k)).map(z => z[1]).join(', ') || 'nessun campionato giovanile'}.${out ? ` ${out} ragazzi delle categorie ritirate se ne vanno.` : ''}${on ? ' Le categorie nuove partono con i ragazzi che arriveranno.' : ''}`);
+  });
+  return _yb.apply(this, arguments); }; }
+function ytRegHTML(c) {
+  if (!c || !ytType(c) || !ytCanEdit(c)) return '';
+  const P = ytPlanOf(c), min = ytMin(c), tot = ytCostOf(c, P), now = ytCostOf(c);
+  const rows = ytCats(c).map(([k, n]) => { const req = min.includes(k), on = P.reg[k] !== 0; return `<label style="display:flex;gap:8px;align-items:center;padding:3px 0"><input type="checkbox" data-yreg="${k}" ${on ? 'checked' : ''} ${req ? 'disabled' : ''}> ${esc(n)}${req ? ' <span class="mute" style="font-size:.78rem">(obbligatoria)</span>' : ''}${ytReg(c, k) !== on ? ` <span class="gold" style="font-size:.78rem">${on ? 'si iscrive' : 'si ritira'} dalla prossima stagione</span>` : ''}</label>`; }).join('');
+  const base = YT_BASE.map(([k, n, mx]) => { const cur = P.sq[k] != null ? P.sq[k] : sqCountBase(c, k); return `<label style="display:flex;gap:8px;align-items:center;padding:3px 0">${esc(n)}: <select data-ysq="${k}" style="width:auto">${Array.from({ length: mx }, (_, i) => i + 1).map(i => `<option value="${i}" ${i === cur ? 'selected' : ''}>${i + (i === 1 ? ' squadra' : ' squadre')}</option>`).join('')}</select></label>`; }).join('');
+  return `<div class="card"><h3>📝 Iscrizioni ai campionati giovanili</h3><p class="mute" style="font-size:.84rem;margin-top:0">Decidi tu quali categorie iscrivere (quelle obbligatorie per il regolamento della tua categoria no) e quante squadre avere per annata nell'attività di base. Vale dalla prossima stagione: chi resta senza campionato se ne va; una categoria nuova fa crescere il vivaio.</p>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px"><div><b>Campionati</b>${rows}</div><div><b>Attività di base</b>${base}</div></div>
+    <p style="font-size:.88rem;margin-bottom:0">Costo stimato a stagione (iscrizioni, tecnici, campi, trasferte): <b>${eur(tot)}</b>${tot !== now ? ` <span class="mute">(ora ${eur(now)})</span>` : ''}</p></div>`;
+}
+{ const _yv = ytView; ytView = function () { let h = _yv.apply(this, arguments); try { const my = typeof myClubNow === 'function' ? myClubNow() : null, cid = YTV.c != null && club(YTV.c) ? YTV.c : my; if (cid != null && cid === my) h += ytRegHTML(club(cid)); } catch (e) { } return h; }; }
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('change', e => {
+  const t = e.target; if (!t || !t.dataset) return; const my = typeof myClubNow === 'function' ? myClubNow() : null; if (my == null) return; const c = club(my);
+  if (t.dataset.yreg) { toast(ytPlanSet(c, t.dataset.yreg, t.checked)); saveLocal(); render(); }
+  else if (t.dataset.ysq) { ytSqSet(c, t.dataset.ysq, +t.value); saveLocal(); render(); }
+});
