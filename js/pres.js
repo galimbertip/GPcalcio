@@ -1116,3 +1116,78 @@ if (typeof document !== 'undefined') document.addEventListener('click', e => {
   let r = ''; if (t.dataset.idst != null) r = idleStage(+t.dataset.idst); else if (t.id === 'bIdWa') r = idleWatch(+document.getElementById('idWa').value); else r = idleTv();
   if (r) toast(r); saveLocal(); render();
 });
+
+/* ================= V.0.62.0 — Simpatie e antipatie che pesano davvero =================
+   Ogni società ha un posto nel tuo cuore: la squadra del cuore e le sue rivali, le società dove sei stato bene (anni,
+   trofei, un idolo) o male (esoneri, addii brutti), quelle che segni tu. Le persone sono i legami (Carriera → Legami):
+   dove sono adesso conta. Effetti: le offerte lo dicono e firmare costa o rende in morale e serenità; le partite contro
+   chi ti sta a cuore o antipatico ti caricano (o ti pesano); tornare da ex: applausi o fischi. */
+function LK() { return S.likes || (S.likes = { c: {}, log: [], seen: {} }); }
+let _lkName = null;
+function lkByName(n) { if (!_lkName || _lkName.size !== S.clubs.length) { _lkName = new Map(); S.clubs.forEach(c => { if (!_lkName.has(c.name)) _lkName.set(c.name, c.id); }); } return _lkName.get(n); }
+function lkHist() { const H = (S.hist || []).concat(S.coach && S.coach.hist || [], S.exec && S.exec.hist || []); return H; }
+function lkWhy(cid) {
+  const c = S.clubs[cid]; if (!c) return { v: 0, r: [] }; const r = []; let v = 0;
+  const h = typeof cuoreClub === 'function' ? cuoreClub() : null;
+  if (h && h.id === cid) { v += 70; r.push('la squadra del cuore'); }
+  else if (h && typeof rivLevel === 'function' && c.parent == null && c.id !== h.parent && (c.city !== h.city || rivMain(c) === c)) { const n = rivLevel(c, h); if (n >= 2) { v -= n >= 3 ? 50 : 30; r.push(n >= 3 ? 'la nemica di sempre della tua squadra del cuore' : 'una rivale della tua squadra del cuore'); } }
+  const rows = lkHist().filter(x => x.clubId === cid); if (rows.length) { const yrs = new Set(rows.map(x => x.stagione)).size; v += Math.min(30, yrs * 6); r.push(yrs + (yrs > 1 ? ' stagioni' : ' stagione') + ' insieme');
+    if (rows.some(x => /Esonerat/.test(x.note || ''))) { v -= 25; r.push('ti hanno esonerato'); }
+    if (rows.some(x => /Licenziat|cacciat|non confermat/i.test(x.note || ''))) { v -= 12; r.push('non ti hanno confermato'); } }
+  if (typeof idolBonus === 'function' && idolBonus(cid) >= 1.5) { v += 15; r.push('eri un idolo'); }
+  const B = typeof bonds === 'function' ? Object.values(bonds()) : []; B.forEach(b => { const now = lkBondClub(b); if (now === cid && Math.abs(b.v) >= 35) { v += b.v > 0 ? 8 : -10; r.push((b.v > 0 ? 'c\'è ' : 'c\'è ') + b.n + (b.v > 0 ? ', con cui stai bene' : ', con cui è finita male')); } });
+  const L = LK().c[cid]; if (L) { v += L.v; if (L.r) r.push(L.r); }
+  return { v: clamp(Math.round(v), -100, 100), r };
+}
+function lkBondClub(b) { try { if (b.db != null && DB && DB.pl[b.db]) return DB.pl[b.db].cl; if (b.co != null && DB && DB.co[b.co]) return DB.co[b.co].cl; if (b.t === 'pres' || b.t === 'ds') return b.c; } catch (e) { } return null; }
+function lkOf(cid) { return lkWhy(cid).v; }
+function lkAdd(cid, d, r) { const L = LK(); const x = L.c[cid] || (L.c[cid] = { v: 0 }); x.v = clamp(x.v + d, -60, 60); if (r) x.r = r; L.log.unshift({ s: S.season, w: S.week, cid, d, r }); L.log = L.log.slice(0, 20); }
+function lkTag(v) { return v >= 60 ? 'nel cuore' : v >= 30 ? 'simpatica' : v <= -40 ? 'antipatica' : v <= -15 ? 'poco simpatica' : 'indifferente'; }
+// le offerte lo dicono
+{ const _am = addMsg; addMsg = function (from, title, body, extra) {
+  try { const of = extra && extra.offer; if (of && of.clubId != null && ['offer', 'joboffer', 'execjob'].includes(extra.type) && !of.renew && typeof body === 'string') { const w = lkWhy(of.clubId);
+    if (Math.abs(w.v) >= 25 && w.r.length) body += `\n\nPer te: ${S.clubs[of.clubId].name} è una società ${lkTag(w.v)} (${w.r.slice(0, 3).join('; ')}).`; } } catch (e) { }
+  return _am.apply(this, arguments); }; }
+// firmare: morale e serenità seguono il cuore
+{ const _ao = acceptOffer; acceptOffer = function (id) {
+  const m = S.msgs.find(x => x.id === id), cid = m && m.offer && m.state === 'open' && !m.offer.renew ? m.offer.clubId : null, v = cid != null ? lkOf(cid) : 0;
+  const r = _ao.apply(this, arguments);
+  if (cid != null && m.state === 'accepted' && Math.abs(v) >= 30) { const p = S.player, V0 = S.vita;
+    if (S.mode === 'player' || !S.mode) p.morale = clamp(p.morale + (v > 0 ? 6 : -6), 0, 100); if (V0) V0.ser = clamp(V0.ser + (v > 0 ? 4 : -4), 0, 100);
+    addMsg('Vita', v > 0 ? 'Una maglia che senti tua' : 'Una scelta che pesa', v > 0 ? `Firmare per ${S.clubs[cid].name} ti mette i brividi: ${lkWhy(cid).r[0] || 'ci tieni'}.` : `Hai firmato per ${S.clubs[cid].name}. Lo sai anche tu: non è mai stata la tua gente (${lkWhy(cid).r[0] || 'antipatia'}). Toccherà conquistarli, e conquistare te stesso.`); }
+  return r; }; }
+// le partite: contro chi ami o non sopporti
+function lkWeek() {
+  const L = (S.myRes || []).filter(r => r.season === S.season && r.week >= S.week - 1 && r.gf != null), M = LK(); if (!L.length) return;
+  for (const rec of L) { const k = rec.season * 100 + rec.week + ':' + rec.opp; if (M.seen[k]) continue; M.seen[k] = 1; const cid = lkByName(rec.opp); if (cid == null) continue;
+    const w = lkWhy(cid); if (Math.abs(w.v) < 35) continue; const res = rec.gf > rec.ga ? 'v' : rec.gf < rec.ga ? 'p' : 'n', p = S.player, co = S.mode === 'coach' && S.coach && S.coach.team ? S.coach.team : null;
+    const exT = lkHist().some(x => x.clubId === cid);
+    let t = '';
+    if (w.v >= 35) { t = exT ? (res === 'v' ? `Contro ${rec.opp}, la tua ex: vinci, ma non esulti. Lo stadio ti applaude lo stesso.` : `Contro ${rec.opp}, la tua ex: a fine partita il giro di saluti, abbracci con i vecchi compagni.`) : `Contro ${rec.opp}, una squadra a cui sei legato: ${res === 'v' ? 'una vittoria che sa di strano' : res === 'p' ? 'perdere contro di loro fa meno male' : 'un pareggio che va bene a tutti'}.`;
+      if (S.vita) S.vita.ser = clamp(S.vita.ser + 2, 0, 100); }
+    else { t = res === 'v' ? `Battere ${rec.opp} ha un sapore speciale (${w.r[0] || 'non li sopporti'}). Te la godi.` : res === 'p' ? `Perdere proprio con ${rec.opp} (${w.r[0] || 'non li sopporti'}): una notte senza sonno.` : `Pari con ${rec.opp}: ti resta l'amaro in bocca.`;
+      const d = res === 'v' ? 5 : res === 'p' ? -5 : -1; if (S.mode === 'player' || !S.mode) p.morale = clamp(p.morale + d, 0, 100); if (co) co.morale = clamp(co.morale + d * 0.6, 10, 100);
+      if (exT && R() < 0.5) t += ' I tifosi di casa ti hanno fischiato per tutta la partita.'; }
+    addMsg('Vita', 'Non è una partita come le altre', t);
+  }
+}
+{ const _aw5 = advanceWeek; advanceWeek = function () { const r = _aw5.apply(this, arguments); try { lkWeek(); } catch (e) { console.error(e); } return r; }; }
+// la scheda: chi ti sta a cuore e chi no
+function lkList() { const ids = new Set(); const h = typeof cuoreId === 'function' ? cuoreId() : null; if (h != null) ids.add(h);
+  lkHist().forEach(x => { if (x.clubId != null) ids.add(x.clubId); }); Object.keys(LK().c).forEach(k => ids.add(+k));
+  const hc = h != null ? S.clubs[h] : null; if (hc && typeof rivLevel === 'function') S.clubs.forEach(c => { if (!c.nat && c.parent == null && c.tier <= 3 && c.id !== h && rivMain(c) === c && rivLevel(c, hc) >= 2) ids.add(c.id); });
+  return [...ids].filter(id => S.clubs[id]).map(id => Object.assign({ id }, lkWhy(id))).filter(x => x.v !== 0).sort((a, b) => b.v - a.v); }
+function lkHTML() {
+  const L = lkList(), near = (typeof vitaClubNow === 'function' && vitaClubNow() != null) ? compOfClub(vitaClubNow()) : null;
+  const opts = (near ? near.teams : []).filter(id => id !== vitaClubNow()).map(id => S.clubs[id]).filter(Boolean);
+  return `<div class="card"><h3>Simpatie e antipatie</h3><p class="mute" style="font-size:.85rem;margin-top:0">Le società che ti stanno a cuore e quelle che non sopporti: pesano sulle offerte, su come vivi le partite contro di loro, su cosa provi a firmare. Le persone contano nei Legami: anche dove lavorano adesso.</p>
+   ${L.length ? `<table><tr><th>Società</th><th>Per te</th><th>Perché</th><th></th></tr>${L.slice(0, 14).map(x => `<tr><td>${crest(S.clubs[x.id])} <b>${esc(S.clubs[x.id].name)}</b></td><td style="white-space:nowrap">${uiBar((x.v + 100) / 2, { w: 70 })} <span class="${x.v > 0 ? 'ok-t' : 'bad-t'}">${lkTag(x.v)}</span></td><td class="mute" style="font-size:.82rem">${esc(x.r.join('; '))}</td><td><button data-lk="${x.id}:8">+</button><button data-lk="${x.id}:-8">−</button></td></tr>`).join('')}</table>` : '<p class="mute">Ancora nessuna: le simpatie nascono con gli anni.</p>'}
+   ${opts.length ? `<div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><select id="lkSel" style="width:auto">${opts.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select><button id="lkUp">Mi è simpatica</button><button id="lkDn">Non la sopporto</button></div>` : ''}</div>`;
+}
+if (typeof document !== 'undefined') document.addEventListener('click', e => {
+  const t = e.target && e.target.closest ? e.target.closest('[data-lk],#lkUp,#lkDn') : null; if (!t) return;
+  if (t.dataset.lk) { const [id, d] = t.dataset.lk.split(':').map(Number); lkAdd(id, d, d > 0 ? 'ti è simpatica' : 'non la sopporti'); }
+  else { const id = +document.getElementById('lkSel').value; lkAdd(id, t.id === 'lkUp' ? 25 : -25, t.id === 'lkUp' ? 'ti è simpatica' : 'non la sopporti'); }
+  saveLocal(); render();
+});
+{ const _bh = bondsHTML; bondsHTML = function () { return _bh.apply(this, arguments) + lkHTML().replace('<div class="card">', '<div class="card" style="grid-column:1/-1">'); }; }
