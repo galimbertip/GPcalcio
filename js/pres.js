@@ -887,3 +887,120 @@ if (typeof EVENTS !== 'undefined') EVENTS.push(
     if (sup >= 55) { co.board.conf = (typeof figSackAt === 'function' ? figSackAt(co.job.clubId) : 12) + 10; addMsg('Presidente — ' + c.name, 'Ultima chiamata', `Ho parlato con ${cap ? cap.nome + ' ' + cap.cognome : 'il capitano'} e con i senatori: lo spogliatoio è con te. Ti do ancora qualche partita. Non sprecarla.`); return; }
     addMsg('Presidente — ' + c.name, 'Ho sentito il gruppo', `Ho parlato con ${cap ? cap.nome + ' ' + cap.cognome : 'il capitano'} e con i senatori. Il gruppo non ti segue più.`); }
   return _sk.apply(this, arguments); }; }
+
+/* ================= V.0.59.1 — provano a farti cambiare idea =================
+   Quando annunci il ritiro o accetti di andare via, chi ti vuole bene (la società, il capitano, la curva) prova a
+   trattenerti. Una volta per decisione: se insisti, si fa come hai deciso. */
+function stayWeight() {
+  const p = S.player; if (!p || p.status !== 'senior' || !p.clubId && p.clubId !== 0) return 0;
+  const cur = SOC().cur || 50, sp = p.sp == null ? 50 : p.sp;
+  let w = (p.captain ? 25 : p.vice ? 12 : 0) + Math.max(0, cur - 55) + Math.max(0, sp - 60) * 0.6 + Math.max(0, (p.rep || 0) - 40) * 0.4 + Math.max(0, (p.fid || 50) - 65) * 0.4;
+  return w;
+}
+function stayWho() { const c = myClub(); return 'Presidente — ' + (c ? c.name : ''); }
+if (typeof EVENTS !== 'undefined') EVENTS.push(
+  { k: 'stay_ret', from: () => stayWho(), when: () => false, t: 'Non te ne andare', def: 0,
+    b: () => { const cur = SOC().cur || 50; return `La notizia del tuo ritiro è arrivata in sede prima di te. Ti chiama il presidente: «Ripensaci. Ti offro un'altra stagione alle stesse condizioni, e decidi tu quanto giocare.»${S.player.captain ? ' Il vice capitano ti scrive: «Senza di te lo spogliatoio non è lo stesso.»' : ''}${cur >= 65 ? ' Sotto casa, uno striscione della curva: «NON È ANCORA ORA».' : ''}`; },
+    o: [['Mi ritiro lo stesso: è la mia decisione', () => { S.stayDone = S.season; S.retNow = 1; retire('scelta'); return { _r: 'Il presidente non insiste. «Allora facciamo una festa come si deve.»' }; }],
+        ['Va bene: un\'ultima stagione', () => { const p = S.player; S.stayDone = S.season; if (p.contract) p.contract.years = Math.max(p.contract.years, 1) + (S.week > END_WEEK ? 0 : 1); p.morale = clamp(p.morale + 6, 0, 100); if (typeof socCur === 'function') socCur(6); p.retEnd = S.season + 1; return { _r: 'Firmi per un\'ultima stagione: a fine anno sarà davvero l\'ultima partita.' }; }],
+        ['Finisco la stagione e poi smetto', () => { S.stayDone = S.season; S.player.retEnd = S.season + (S.week > END_WEEK ? 1 : 0); if (typeof socCur === 'function') socCur(3); return { _r: 'Lo annunci: giocherai fino all\'ultima giornata. Ogni partita da qui sarà un saluto.' }; }]] },
+  { k: 'stay_go', from: () => stayWho(), when: () => false, t: 'Resta con noi', def: 0,
+    b: (c, d) => { const x = club(d.to); const cur = SOC().cur || 50; return `Hai detto sì a ${x ? x.name : 'un\'altra società'}, ma qui non l'hanno presa bene. Il presidente ti chiama: «Ti adeguo il contratto: ${eur(d.sal)} a stagione e un anno in più. Resta.»${S.player.captain ? ' Il gruppo ti chiede di non lasciarli a metà del lavoro.' : ''}${cur >= 65 ? ' Davanti al centro sportivo i tifosi ti aspettano: «La maglia non si lascia».' : ''}`; },
+    o: [['Vado lo stesso', (c, m) => { S.stayGo = m.data.mid; acceptOffer(m.data.mid); if (typeof socCur === 'function') socCur(-6); return { _r: 'Hai scelto di andare. Qualcuno non te lo perdonerà subito.' }; }],
+        ['Resto con l\'adeguamento', (c, m) => { const p = S.player, o = S.msgs.find(z => z.id === m.data.mid); if (o && o.state === 'open') { o.state = 'declined'; o.res = 'Hai scelto di restare.'; } if (p.contract) { p.contract.salary = m.data.sal; p.contract.years += 1; } if (typeof socCur === 'function') socCur(5); p.fid = clamp(p.fid + 4, 0, 100); return { _r: 'Resti, con il contratto adeguato. Il presidente: «Hai fatto la scelta giusta.»' }; }],
+        ['Resto senza chiedere niente', (c, m) => { const p = S.player, o = S.msgs.find(z => z.id === m.data.mid); if (o && o.state === 'open') { o.state = 'declined'; o.res = 'Hai scelto di restare.'; } if (typeof socCur === 'function') socCur(10); if (typeof spAdd === 'function') spAdd(6); p.fid = clamp(p.fid + 6, 0, 100); p.rep = clamp((p.rep || 0) + 1, 0, 100); return { _r: 'Resti, alle condizioni di prima. La curva canta il tuo nome alla partita dopo.' }; }]] },
+  { k: 'stay_coach', from: () => { const co = C_(), c = club(co.job.clubId); return 'Presidente — ' + c.name; }, when: () => false, t: 'Non ci lasciare', def: 0,
+    b: (c, d) => { const x = club(d.to); return `Il presidente ha saputo che vuoi andare a ${x ? x.name : 'un\'altra squadra'}. «Il progetto è tuo. Ti alzo l'ingaggio a ${eur(d.sal)} e ti prolungo di un anno. Il gruppo è con te: resta.»`; },
+    o: [['Vado lo stesso', (c, m) => { S.stayGo = m.data.mid; acceptOffer(m.data.mid); return { _r: 'Lasci la panchina. Il presidente ti stringe la mano, freddo.' }; }],
+        ['Resto con l\'adeguamento', (c, m) => { const co = C_(), o = S.msgs.find(z => z.id === m.data.mid); if (o && o.state === 'open') { o.state = 'declined'; o.res = 'Hai scelto di restare.'; } if (co.job) { co.job.salary = m.data.sal; co.job.years += 1; } if (co.board) co.board.conf = clamp(co.board.conf + 6, 0, 100); return { _r: 'Resti. Il presidente lo annuncia in conferenza stampa.' }; }]] }
+);
+{ const _rt = retire; retire = function (reason) {
+  const p = S.player;
+  if (reason === 'scelta' && !S.retNow && p && p.status === 'senior' && S.stayDone !== S.season && p.retEnd == null && stayWeight() >= 18 && R() < 0.8 && !S.msgs.some(m => m.ev === 'stay_ret' && m.state === 'open')) {
+    const ev = EVENTS.find(e => e.k === 'stay_ret'); spawnEvent(ev, {}); if (typeof toast === 'function') toast('Prima di chiudere, qualcuno vuole parlarti: guarda la Posta'); return;
+  }
+  S.retNow = 0; return _rt.apply(this, arguments);
+}; }
+{ const _ao = acceptOffer; acceptOffer = function (id) {
+  const m = S.msgs.find(x => x.id === id), p = S.player;
+  if (m && m.state === 'open' && S.stayGo !== id) {
+    if (m.type === 'offer' && m.offer && m.offer.kind === 'senior' && !m.offer.renew && !m.offer.pz && p.status === 'senior' && m.offer.clubId !== p.clubId && !p.loan && stayWeight() >= 22 && R() < 0.6) {
+      const sal = Math.round(Math.max(p.contract ? p.contract.salary : 0, m.offer.salary || 0) * 1.1 / 1000) * 1000;
+      spawnEvent(EVENTS.find(e => e.k === 'stay_go'), { mid: id, to: m.offer.clubId, sal }); m.exp = Math.max(m.exp || 0, S.week + 1);
+      if (typeof toast === 'function') toast('La tua società prova a trattenerti: guarda la Posta'); return;
+    }
+    const co = typeof C_ === 'function' && S.mode === 'coach' ? C_() : null;
+    if (m.type === 'joboffer' && co && co.job && co.job.role === 'capo' && co.board && co.board.conf >= 62 && R() < 0.6) {
+      const sal = Math.round(Math.max(co.job.salary, (m.offer && m.offer.salary) || 0) * 1.12 / 1000) * 1000;
+      spawnEvent(EVENTS.find(e => e.k === 'stay_coach'), { mid: id, to: m.offer ? m.offer.clubId : null, sal }); m.exp = Math.max(m.exp || 0, S.week + 1);
+      if (typeof toast === 'function') toast('Il presidente prova a trattenerti: guarda la Posta'); return;
+    }
+  }
+  S.stayGo = null; return _ao.apply(this, arguments);
+}; }
+// il ritiro rimandato a fine stagione: dopo l'ultima giornata
+{ const _aw2 = advanceWeek; advanceWeek = function () {
+  const r = _aw2.apply(this, arguments), p = S.player;
+  if (p && p.status === 'senior' && p.retEnd != null && p.retEnd <= S.season && S.week === END_WEEK + 1) { p.retEnd = null; S.retNow = 1; addMsg(stayWho(), 'L\'ultima partita', 'Era l\'ultima. Lo stadio in piedi, i compagni in cerchio a centrocampo. Adesso puoi chiudere davvero.'); retire('scelta'); }
+  return r; }; }
+
+/* ================= V.0.59.2 — interazioni legate al momento =================
+   Quando la squadra perde tre partite di fila o ne vince quattro, succede qualcosa: la riunione di spogliatoio,
+   gli elogi, chi a casa ti tira su, lo staff che propone. Calciatore e allenatore. */
+function ctxRun() {
+  const L = (S.myRes || []).filter(r => r.gf != null && r.ga != null).map((r, i) => [r, i]).sort((a, b) => (a[0].season - b[0].season) || (a[0].week - b[0].week) || (a[1] - b[1])).map(x => x[0]); let w = 0, l = 0;
+  for (let i = L.length - 1; i >= 0; i--) { const r = L[i]; if (r.gf > r.ga && !l) w++; else if (r.gf < r.ga && !w) l++; else break; }
+  return { w, l, last: L[L.length - 1] };
+}
+function ctxWho() { return S.mode === 'coach' && S.coach && S.coach.job && S.coach.job.role === 'capo' && S.coach.team ? 'coach' : S.mode !== 'coach' && S.mode !== 'exec' && S.mode !== 'pres' && S.player && S.player.status === 'senior' ? 'player' : null; }
+function ctxCo(f) { const co = C_(), t = co.team; if (t) { if (f.mor) t.morale = clamp(t.morale + f.mor, 10, 100); if (f.int) t.intesa = clamp(t.intesa + f.int, 0, 100); if (f.forma) t.forma = clamp(t.forma + f.forma, 30, 100); } if (f.conf && co.board) co.board.conf = clamp(co.board.conf + f.conf, 0, 100); }
+function ctxSer(d) { if (typeof V === 'function' && S.vita) { const v = V(); v.ser = clamp(v.ser + d, 0, 100); } }
+function ctxPartner() { const v = S.vita; return v && v.partner && v.partner.n ? v.partner.n : null; }
+if (typeof EVENTS !== 'undefined') EVENTS.push(
+  // calciatore
+  { k: 'cx_riunione', from: c => 'Spogliatoio — ' + c.clubName, when: () => false, t: 'Riunione tra giocatori', def: 1,
+    b: () => `Tre sconfitte di fila. Dopo l'allenamento ${S.player.captain ? 'hai chiamato tu' : 'il capitano ha chiamato'} tutti nello spogliatoio, senza il mister. Facce lunghe, qualcuno guarda il telefono.`,
+    o: [['Parli tu: «Ognuno si prenda le sue colpe, io per primo»', () => (S.player.sp || 50) >= 50 || S.player.captain ? { sp: 5, morale: 4, _r: 'Il silenzio, poi gli applausi. Domenica si vede una squadra diversa.' } : { sp: -2, _r: 'Qualcuno alza gli occhi al cielo: non sei ancora uno da discorsi.' }],
+        ['Ascolti e dici la tua quando tocca a te', () => ({ sp: 2, morale: 2, _r: 'Esce fuori che la preparazione pesa e che serve più grinta. Ci si guarda in faccia.' })],
+        ['Proponi una cena tutti insieme, stasera', () => ({ sp: 4, morale: 3, money: -60, _r: 'Pizza e tavolata: si ride per la prima volta da settimane.' })],
+        ['«Il problema è il mister»', () => ({ sp: -3, fid: -8, _r: 'Il mister lo viene a sapere il giorno dopo. Lo spogliatoio si spacca.' })]] },
+  { k: 'cx_elogi', from: c => 'Mister ' + c.coach, when: () => false, t: 'Il mister davanti a tutti', def: 0,
+    b: () => `Quattro vittorie di fila. Prima della seduta il mister ferma il gruppo: «Questa è la squadra che volevo.» Poi guarda te${(S.ss && S.ss.gol >= 3) ? ': «e i tuoi gol pesano».' : ': «anche tu ci stai mettendo del tuo».'}`,
+    o: [['«Merito del gruppo, mister»', () => ({ sp: 4, fid: 3, _r: 'I compagni annuiscono. Si respira bene.' })],
+        ['«Possiamo puntare più in alto»', () => ({ morale: 4, fid: 2, _r: 'Il mister sorride: «Un passo alla volta. Ma mi piace la fame.»' })],
+        ['Non dici niente e ti alleni più forte', () => ({ cond: -2, attr: { det: 1 }, _r: 'Esempio silenzioso: il preparatore ti segna tra i migliori della settimana.' })]] },
+  { k: 'cx_casa', from: () => ctxPartner() || 'Famiglia', when: () => false, t: 'A casa, dopo l\'ennesima sconfitta', def: 0,
+    b: () => `${ctxPartner() ? ctxPartner() + ' ti trova sul divano al buio' : 'Tua madre ti chiama: ha visto il risultato'}. «Non sei solo tu a perdere. Parliamone, o pensiamo ad altro?»`,
+    o: [['Ne parlate a lungo', () => { ctxSer(5); return { morale: 4, _r: 'Ti senti più leggero. Domani si riparte.' }; }],
+        ['Una serata per non pensarci', () => { ctxSer(3); return { morale: 3, cond: -1, _r: 'Film, pizza, telefono spento.' }; }],
+        ['«Lasciami stare»', () => { ctxSer(-4); return { morale: -1, _r: 'Ti chiudi. A casa il silenzio pesa quanto lo spogliatoio.' }; }]] },
+  // allenatore
+  { k: 'cx_co_crisi', from: () => 'Staff — ' + club(C_().job.clubId).name, when: () => false, t: 'Tre sconfitte: che si fa?', def: 1,
+    b: () => `Tre sconfitte di fila. Il vice ti aspetta in ufficio con il preparatore: «Il gruppo è nervoso. Come la gestiamo questa settimana?»`,
+    o: [['Riunione di spogliatoio: parlo io, chiaro', () => { const co = C_(), m = co.attrs && co.attrs.mot ? co.attrs.mot : 10; ctxCo(m >= 12 ? { mor: 8, int: 2 } : { mor: 2 }); return { _r: m >= 12 ? 'Il discorso arriva: i giocatori escono a testa alta.' : 'Ascoltano, ma non tutti ci credono.' }; }],
+        ['Lascio parlare i senatori, senza di me', () => { ctxCo({ mor: 5, int: 3 }); return { _r: 'Si chiudono un\'ora nello spogliatoio. Il capitano poi viene a dirti: «Siamo con te.»' }; }],
+        ['Ritiro di due giorni', () => { ctxCo({ mor: -2, int: 5, forma: 3, conf: 2 }); return { _r: 'Il presidente apprezza. Qualche giocatore meno: ma si lavora.' }; }],
+        ['Giorno libero: staccano la testa', () => { ctxCo({ mor: 6, forma: -2, conf: -2 }); return { _r: 'Tornano più sereni. In società qualcuno storce il naso.' }; }]] },
+  { k: 'cx_co_serie', from: () => 'Staff — ' + club(C_().job.clubId).name, when: () => false, t: 'Quattro vittorie di fila', def: 0,
+    b: () => `Quattro vittorie di fila. Lo staff ti chiede come vuoi gestire il momento: i giornali parlano già di voi.`,
+    o: [['Elogi pubblici alla squadra', () => { ctxCo({ mor: 5 }); return { _r: 'I giocatori leggono i giornali: morale alle stelle.' }; }],
+        ['Tenere alta la guardia: «non abbiamo fatto niente»', () => { ctxCo({ mor: 1, int: 3 }); return { _r: 'Niente cali di tensione: si lavora come prima.' }; }],
+        ['Premiare chi gioca meno con un\'occasione', () => { ctxCo({ mor: 3, int: 1 }); const co = C_(); if (co.team && co.team.roster) co.team.roster.filter(x => (x.mood || 50) < 50).slice(0, 3).forEach(x => x.mood = clamp((x.mood || 50) + 12, 0, 100)); return { _r: 'Le riserve si sentono parte del gruppo.' }; }]] }
+);
+function ctxWeek() {
+  const who = ctxWho(); if (!who || S.week < 3 || S.week > END_WEEK) return;
+  const r = ctxRun(); if (!r.last || r.last.season !== S.season || r.last.week < S.week - 1) return;
+  S.ctxL = S.ctxL || {};
+  const can = k => (S.ctxL[k] || -99) < S.season * 52 + S.week - 6 && !S.msgs.some(m => m.ev === k && m.state === 'open');
+  const go = k => { const ev = EVENTS.find(e => e.k === k); if (ev && spawnEvent(ev, {})) S.ctxL[k] = S.season * 52 + S.week; };
+  if (who === 'player') {
+    if (r.l >= 3 && can('cx_riunione')) go('cx_riunione');
+    else if (r.l >= 3 && can('cx_casa') && R() < 0.5) go('cx_casa');
+    else if (r.w >= 4 && can('cx_elogi') && (S.myRes || []).slice(-6).some(x => x.played)) go('cx_elogi');
+  } else {
+    if (r.l >= 3 && can('cx_co_crisi')) go('cx_co_crisi');
+    else if (r.l >= 4 && can('cx_casa') && R() < 0.5 && S.vita) go('cx_casa');
+    else if (r.w >= 4 && can('cx_co_serie')) go('cx_co_serie');
+  }
+}
+{ const _aw3 = advanceWeek; advanceWeek = function () { const r = _aw3.apply(this, arguments); try { ctxWeek(); } catch (e) { console.error(e); } return r; }; }
