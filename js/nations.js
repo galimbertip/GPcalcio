@@ -570,3 +570,129 @@ function fedHTML(c) {
 }
 { const _nv = natView; natView = function () { let h = _nv.apply(this, arguments); if (!S.nat || !S.nat.comps) return h; const c = NT[NTV.c] ? NTV.c : 'ITA'; try { const k = h.indexOf('<div class="card"><h3>Ranking'); const x = fedHTML(c); h = k >= 0 ? h.slice(0, k) + x + h.slice(k) : h + x; } catch (e) { } return h; }; }
 { const _nw = natWeekAll; natWeekAll = function () { _nw.apply(this, arguments); try { fedWeek(); } catch (e) { if (typeof console !== 'undefined') console.warn('fedWeek', e && e.message); } }; }
+
+/* ================= V.0.61.1 — fare davvero il commissario tecnico =================
+   - Licenza: nelle federazioni UEFA serve la UEFA PRO, nelle altre almeno la UEFA A (le offerte arrivano solo a chi ce l'ha).
+   - Il bacino dei convocati: oltre ai giocatori del paese che sono nell'anagrafe, quelli che giocano in patria o in
+     campionati che non simuliamo (generati con i cognomi del paese, gli stessi negli anni, che invecchiano).
+   - Modulo, mentalità e undici titolari; il calendario della nazionale, i risultati con i marcatori, i convocati in Posta. */
+const NT_NOMI = { BUL: ['Ivan', 'Georgi', 'Dimitar', 'Nikolay', 'Hristo', 'Stoyan', 'Todor', 'Martin', 'Kiril', 'Petar', 'Aleksandar', 'Valentin'], ROU: ['Andrei', 'Alexandru', 'Ionuț', 'Mihai', 'Florin', 'Răzvan', 'Cristian', 'Bogdan'],
+  HUN: ['Dániel', 'Bence', 'Ádám', 'Péter', 'Zsolt', 'Máté', 'Dominik', 'Roland'], SVK: ['Martin', 'Peter', 'Tomáš', 'Juraj', 'Marek', 'Ondrej', 'Lukáš'], SVN: ['Jan', 'Žan', 'Luka', 'Jaka', 'Miha', 'Rok', 'Nejc'],
+  BIH: ['Edin', 'Amar', 'Haris', 'Ermin', 'Sead', 'Anel', 'Miralem'], ALB: ['Ardit', 'Elseid', 'Kristjan', 'Taulant', 'Ermir', 'Armando', 'Berat'], GEO: ['Giorgi', 'Levan', 'Otar', 'Davit', 'Nika', 'Zuriko'],
+  ISL: ['Gylfi', 'Jón', 'Aron', 'Hörður', 'Birkir', 'Rúnar', 'Arnór'], FIN: ['Teemu', 'Lukas', 'Joel', 'Glen', 'Robin', 'Jere'], IRL: ['Seán', 'Conor', 'Shane', 'James', 'Callum', 'Darragh'], WAL: ['Gareth', 'Aaron', 'Ben', 'Harry', 'Joe', 'Dylan'] };
+function ntGenName(c, rng) { const f = typeof FXN !== 'undefined' && FXN[c]; const sur = (typeof natSurname === 'function' && natSurname(c, rng)) || (f && f.cogn ? f.cogn[Math.floor(rng() * f.cogn.length)] : COGNOMI[Math.floor(rng() * COGNOMI.length)]);
+  const nm = f && f.nomi ? f.nomi[Math.floor(rng() * f.nomi.length)] : NT_NOMI[c] ? NT_NOMI[c][Math.floor(rng() * NT_NOMI[c].length)] : String.fromCharCode(65 + Math.floor(rng() * 20)) + '.'; return [nm, sur]; }
+function ntGenClubs(c) { const L = (typeof FOREIGN !== 'undefined' ? FOREIGN : []).filter(f => f[1] === c).map(f => f[0]), p = NT[c] ? NT[c][0] : c; return L.concat(['prima divisione · ' + p, 'prima divisione · ' + p, 'prima divisione · ' + p, 'seconda divisione · ' + p, 'all\'estero (campionato minore)']); }
+function ntGen(c) {
+  S.ntGen = S.ntGen || {}; let G = S.ntGen[c];
+  const it = (ntIdx().ITA || []).slice(0, 40), ref = it.length ? it.reduce((a, x) => a + x.ovr, 0) / it.length : 72, top = ref + ((NT[c] ? NT[c][2] : 60) - 80) * 0.8;
+  if (!G) { let s = 0; for (const ch of c) s = s * 31 + ch.charCodeAt(0); const rng = typeof lmRng === 'function' ? lmRng(s * 7 + 11) : R, cl = ntGenClubs(c), L = [];
+    const rl = ['P', 'P', 'P', 'P'].concat(Array(15).fill('D'), Array(14).fill('C'), Array(9).fill('A'));
+    rl.forEach((r, i) => { const [n, s2] = ntGenName(c, rng); L.push({ id: 'g' + c + i, nome: n, cognome: s2, ruolo: r, nato: Math.round((S.season + 0.67 - (20 + rng() * 14)) * 100) / 100, ovr: Math.round((top + 1 - (i % 12) * 0.9 - rng() * 4) * 10) / 10, club: cl[Math.floor(rng() * cl.length)], inj: 0, gen: 1 }); });
+    G = S.ntGen[c] = { s: S.season, l: L }; }
+  if (G.s !== S.season) {   // una stagione in più: si cresce o si cala, chi è troppo vecchio smette e arriva un giovane
+    const rng = R; G.l.forEach((x, i) => { const a = ageAtNato(x.nato); x.ovr = Math.round((x.ovr + (a < 24 ? 1.2 : a < 29 ? 0.3 : a < 32 ? -0.6 : -1.6) + (rng() - 0.5)) * 10) / 10;
+      if (a > 35) { const [n, s2] = ntGenName(c, rng); Object.assign(x, { id: 'g' + c + i + 's' + S.season, nome: n, cognome: s2, nato: Math.round((S.season + 0.67 - 19 - rng() * 2) * 100) / 100, ovr: Math.round((top - 6 - rng() * 4) * 10) / 10, nc: null }); } });
+    G.s = S.season; }
+  return G.l;
+}
+function ntPlayer(id) { if (typeof id === 'string') { const c = id.slice(1, 4); return (ntGen(c) || []).find(x => x.id === id) || null; } return DB && DB.pl[id]; }
+function ntAge(x) { return Math.floor(ageAtNato(x.nato)); }
+// il bacino: anagrafe + chi gioca in patria
+ctPool = function (c) { const db = (ntIdx()[c] || []).filter(x => x.cl !== -2 && x.cl !== -3).slice(0, 60); const L = c === 'ITA' ? db : db.concat(ntGen(c)); return L.sort((a, b) => b.ovr - a.ovr).slice(0, 70); };
+function ctStaff(c) { const L = ctPool(c).filter(x => !(x.inj > 0)), need = { P: 3, D: 8, C: 7, A: 5 }, out = []; for (const x of L) { if (need[x.ruolo] > 0) { out.push(x); need[x.ruolo]--; } if (out.length >= 23) break; } return out; }
+ctSquad = function (c) {
+  const t = ctOf(); if (!t || t.c !== c) return null;
+  if (!t.sq) { const l = ctStaff(c); return l.length >= 14 ? l : null; }
+  const l = t.sq.map(ntPlayer).filter(x => x && !(x.inj > 0) && x.cl !== -2 && x.cl !== -3); return l.length >= 14 ? l : null;
+};
+const CT_MOD = ['4-4-2', '4-3-3', '4-2-3-1', '3-5-2', '3-4-3', '4-5-1', '5-3-2', '4-3-1-2'];
+function ctNeed(mod) { const L = mod.split('-').map(Number); return { P: 1, D: L[0], C: L.slice(1, -1).reduce((a, b) => a + b, 0), A: L[L.length - 1] }; }
+function ctXI(c) {   // l'undici: quello scelto (se i giocatori ci sono ancora) o i migliori per il modulo
+  const t = ctOf(), sq = ntSquad(c), mod = (t && t.mod) || '4-4-2';
+  if (t && t.xi) { const L = t.xi.map(id => sq.find(x => x.id === id)).filter(Boolean); if (L.length === 11) return L; }
+  const need = ctNeed(mod), out = []; ['P', 'D', 'C', 'A'].forEach(r => out.push(...sq.filter(x => x.ruolo === r).sort((a, b) => b.ovr - a.ovr).slice(0, need[r])));
+  if (out.length < 11) out.push(...sq.filter(x => !out.includes(x)).sort((a, b) => b.ovr - a.ovr).slice(0, 11 - out.length));
+  return out.slice(0, 11);
+}
+ctBonus = function (c) {
+  const t = ctOf(); if (!t || t.c !== c) return 0;
+  const a = S.coach.attrs, xi = ctXI(c), best = ntXI(ctStaff(c)), av = l => l.length ? l.reduce((s, x) => s + x.ovr, 0) / l.length : 0;
+  const need = ctNeed(t.mod || '4-4-2'), have = { P: 0, D: 0, C: 0, A: 0 }; xi.forEach(x => have[x.ruolo]++);
+  const miss = ['P', 'D', 'C', 'A'].reduce((s, r) => s + Math.abs(have[r] - need[r]), 0) / 2;
+  return clamp((av(xi) - av(best)) * 0.8, -6, 3) - miss * 0.9 - (have.P ? 0 : 6) + ((a.tat - 10) + (a.mot - 10) + (a.let - 10)) / 12 + (t.fam || 0);
+};
+// la mentalità cambia la partita; i marcatori finiscono nel resoconto
+{ const _nm = ntMatch; ntMatch = function (h, a, o) {
+  const t = ctOf(), me = t && (h === t.c || a === t.c);
+  const sq = me ? ntSquad(t.c) : null, before = sq ? sq.map(x => (x.nc || [0, 0])[1]) : null;
+  const r = _nm.apply(this, arguments);
+  if (me) {
+    if (sq) { const sc = []; sq.forEach((x, i) => { const d = (x.nc || [0, 0])[1] - before[i]; for (let k = 0; k < d; k++) sc.push(x.cognome); }); if (sc.length && t.pend && t.pend.length) t.pend[t.pend.length - 1] += ' (' + sc.join(', ') + ')'; }
+    t.fam = clamp((t.fam || 0) + 0.05, 0, 0.8);   // il gruppo si conosce sempre meglio
+  }
+  return r; }; }
+{ const _ns = ntStr; ntStr = function (c) { const v = _ns.apply(this, arguments), t = ctOf(); if (!t || (t.ment || 'equ') === 'equ') return v;
+  // offensiva: più forte contro chi è più debole, più esposta contro i forti; difensiva il contrario (stima con il ranking)
+  if (c === t.c) return v + (t.ment === 'off' ? 0.8 : -0.4); if (ntStr.opp === c) return v + (t.ment === 'dif' ? -0.9 : 0.6); return v; }; }
+{ const _nm2 = ntMatch; ntMatch = function (h, a, o) { const t = ctOf(); ntStr.opp = t && h === t.c ? a : t && a === t.c ? h : null; try { return _nm2.apply(this, arguments); } finally { ntStr.opp = null; } }; }
+// licenza: offerte solo a chi può
+function ctLicOk(c) { return NT[c] && NT[c][1] === 'UEFA' ? hasLic('PRO') : hasLic('A'); }
+{ const _cw = ctWeek; ctWeek = function () {
+  const co = S.coach; if (!co || S.mode !== 'coach') return _cw.apply(this, arguments);
+  if (co.ct && !co.ct.lic && !ctLicOk(co.ct.c)) { co.ct.lic = 1; addMsg(fedName(co.ct.c), 'La licenza', `${NT[co.ct.c][1] === 'UEFA' ? 'La UEFA chiede la licenza PRO' : 'Il regolamento chiede almeno la UEFA A'} per il commissario tecnico: la federazione ha ottenuto una deroga. In distinta va il tuo vice con la licenza, ma le scelte restano tue. Conviene metterti in regola con i corsi.`); }
+  if (co.ct) co.ct.lic = co.ct.lic || 1;
+  const n0 = S.msgs.length; const r = _cw.apply(this, arguments);
+  // un'offerta appena arrivata a chi non ha la licenza giusta non vale
+  S.msgs.slice(0, Math.max(0, S.msgs.length - n0)).forEach(m => { if (m.ev === 'ct_offer' && m.state === 'open' && !ctLicOk(m.data.c)) { S.msgs = S.msgs.filter(z => z !== m); } });
+  // le convocazioni: all'inizio della sosta la lista in Posta
+  const t = co.ct; if (t && NT_WIN.includes(S.week) && t.cw !== S.season * 100 + S.week) { t.cw = S.season * 100 + S.week; const sq = ntSquad(t.c), xi = ctXI(t.c);
+    addMsg(fedName(t.c), 'I convocati per la sosta', `${t.sq ? 'La tua lista' : 'La lista dello staff'} (${sq.length}):\n` + ['P', 'D', 'C', 'A'].map(r => ({ P: 'Portieri', D: 'Difensori', C: 'Centrocampisti', A: 'Attaccanti' })[r] + ': ' + sq.filter(x => x.ruolo === r).map(x => x.nome + ' ' + x.cognome + (xi.includes(x) ? '*' : '')).join(', ')).join('\n') + `\n\nModulo ${t.mod || '4-4-2'}, mentalità ${({ dif: 'difensiva', equ: 'equilibrata', off: 'offensiva' })[t.ment || 'equ']}. * = titolare.\nLe partite: ${ctFix(t.c).filter(f => Math.floor(f.w) === S.week).map(f => f.txt).join(' · ') || 'amichevoli'}.`); }
+  return r; }; }
+// il calendario della nazionale (gironi di qualificazione e Nations League)
+function ctFix(c) { const out = []; (S.nat && S.nat.comps || []).forEach(cp => cp.groups.forEach(g => { if (!g.teams.includes(c)) return; g.fx.forEach(f => { if (f.h !== c && f.a !== c) return; out.push({ w: f.slot, cp: cp.name || 'Qualificazioni', txt: `${ntName(f.h)} – ${ntName(f.a)}${f.gh != null ? ' ' + f.gh + '-' + f.ga : ''}`, done: f.gh != null }); }); }));
+  (S.nat && S.nat.tour || []).forEach(T => { if (T.teams && T.teams.includes(c)) out.push({ w: 47, cp: T.name, txt: T.name + (T.st === 'end' ? (T.winner === c ? ' · campioni!' : ' · concluso') : ' · in estate'), done: T.st === 'end' }); });
+  return out.sort((a, b) => a.w - b.w); }
+ctView = function () {
+  const t = ctOf();
+  if (!t) return `<div class="card"><h3>Nazionale</h3><p class="mute">Non alleni una nazionale. Le federazioni cercano il commissario tecnico tra gli allenatori con la reputazione giusta e la licenza (UEFA PRO in Europa, almeno UEFA A altrove): le offerte arrivano in Posta, soprattutto dopo l'estate dei tornei.</p></div>`;
+  const c = t.c, rk = ntRank().indexOf(c) + 1, sq = ntSquad(c), pool = ctPool(c), sel = new Set(t.sq || sq.map(x => x.id)), xi = ctXI(c), xs = new Set(xi.map(x => x.id));
+  const nextW = NT_WIN.find(w => w > S.week) || NT_WIN[0], fx = ctFix(c), need = ctNeed(t.mod || '4-4-2');
+  const clubOf = x => x.gen ? x.club : x.cl >= 0 && S.clubs[x.cl] ? S.clubs[x.cl].name : 'svincolato';
+  return `<div class="card"><h3>Commissario tecnico · ${esc(ntName(c))}</h3><div class="kv">
+    <span>Ranking</span><span>${rk}° · Elo ${(S.nat && S.nat.elo[c]) || '—'}</span><span>Fiducia della federazione</span><span>${confBar(t.conf)}</span>
+    <span>Contratto</span><span>fino al ${seasonLabel(t.until)} · ${eur(t.sal)} a stagione</span><span>Prossima sosta</span><span>settimana ${nextW} (${fmtDate(weekDate(S.season, nextW))})</span>
+    <span>Bilancio</span><span>${(t.ss || {}).v || 0} vittorie, ${(t.ss || {}).n || 0} pareggi, ${(t.ss || {}).p || 0} sconfitte</span>
+    <span>Forza della squadra</span><span>${Math.round(ntStr(c))} (le tue scelte: ${(b => (b >= 0 ? '+' : '') + b.toFixed(1))(ctBonus(c))})</span></div>
+    <div class="row" style="margin-top:8px"><button class="no" id="bCtQuit">Dimettiti</button></div></div>
+  <div class="card"><h3>Calendario e risultati</h3>${fx.length ? `<table><tr><th>Sett.</th><th>Competizione</th><th>Partita</th></tr>${fx.map(f => `<tr class="${f.done ? 'mute' : ''}"><td>${Math.floor(f.w)}</td><td>${esc(f.cp)}</td><td>${esc(f.txt)}</td></tr>`).join('')}</table>` : '<p class="mute">Il calendario si compone a inizio stagione.</p>'}
+    ${(t.log || []).length ? `<p style="white-space:pre-line;font-size:.88rem;margin-top:8px">${esc(t.log.slice(-10).reverse().join('\n'))}</p>` : ''}</div>
+  <div class="card"><h3>Modulo, mentalità e titolari</h3>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><label>Modulo <select id="ctMod" style="width:auto">${CT_MOD.map(m => `<option ${m === (t.mod || '4-4-2') ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
+    <label>Mentalità <select id="ctMent" style="width:auto">${[['dif', 'Difensiva'], ['equ', 'Equilibrata'], ['off', 'Offensiva']].map(([k, n]) => `<option value="${k}" ${k === (t.ment || 'equ') ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+    <button id="bCtXiAuto">Titolari migliori per il modulo</button></div>
+    <p class="mute" style="font-size:.85rem">Il modulo chiede ${need.D} difensori, ${need.C} centrocampisti e ${need.A} attaccanti. Spunta i titolari tra i convocati (11, con il portiere); chi gioca fuori ruolo o un undici più debole del possibile costa forza.</p>
+    <div class="tw"><table><tr><th>Tit.</th><th>Giocatore</th><th>Ruolo</th><th class="n">Età</th><th class="n">Livello</th><th>Club</th><th class="n">Pres./gol</th></tr>
+    ${sq.slice().sort((a, b) => 'PDCA'.indexOf(a.ruolo) - 'PDCA'.indexOf(b.ruolo) || b.ovr - a.ovr).map(x => `<tr><td><input type="checkbox" data-ctx="${x.id}" ${xs.has(x.id) ? 'checked' : ''}></td><td>${esc(x.nome + ' ' + x.cognome)}</td><td>${esc(x.ruolo)}</td><td class="n">${ntAge(x)}</td><td class="n">${Math.round(x.ovr)}</td><td>${esc(clubOf(x))}</td><td class="n">${x.nc ? x.nc[0] + '/' + x.nc[1] : '0/0'}</td></tr>`).join('')}</table></div>
+    <div class="row" style="margin-top:8px"><button class="pri" id="bCtXi">Salva i titolari</button></div></div>
+  <div class="card"><h3>I convocati (${sel.size}/23)</h3><p class="mute" style="font-size:.85rem;margin-top:0">${t.sq ? 'La tua lista.' : 'Lista proposta dallo staff: spunta i tuoi.'} Da 18 a 23, almeno due portieri. Chi è infortunato alla sosta resta a casa. Ci sono anche i giocatori che giocano in patria.</p>
+    <div class="tw"><table><tr><th></th><th>Giocatore</th><th>Ruolo</th><th class="n">Età</th><th class="n">Livello</th><th>Club</th><th class="n">Pres./gol</th></tr>
+    ${pool.map(x => `<tr><td><input type="checkbox" data-ctp="${x.id}" ${sel.has(x.id) ? 'checked' : ''}></td><td>${esc(x.nome + ' ' + x.cognome)}${x.inj > 0 ? ' <span class="bad-t">infortunato</span>' : ''}</td><td>${esc(x.ruolo)}</td><td class="n">${ntAge(x)}</td><td class="n">${Math.round(x.ovr)}</td><td>${esc(clubOf(x))}</td><td class="n">${x.nc ? x.nc[0] + '/' + x.nc[1] : '0/0'}</td></tr>`).join('')}</table></div>
+    <div class="row" style="margin-top:8px"><button class="pri" id="bCtSave">Salva i convocati</button><button id="bCtAuto">Lista dello staff</button></div></div>`;
+};
+ctBind = function () {
+  const t = ctOf(); if (!t) return;
+  const idv = v => /^g/.test(v) ? v : +v;
+  if ($('#bCtSave')) $('#bCtSave').onclick = () => { const ids = [...document.querySelectorAll('[data-ctp]')].filter(b => b.checked).map(b => idv(b.dataset.ctp));
+    const gk = ids.filter(id => (ntPlayer(id) || {}).ruolo === 'P').length;
+    if (ids.length < 18 || ids.length > 23) return toast('Servono da 18 a 23 convocati (ne hai ' + ids.length + ')'); if (gk < 2) return toast('Servono almeno due portieri');
+    t.sq = ids; if (t.xi && !t.xi.every(id => ids.includes(id))) t.xi = null; saveLocal(); render(); toast('Convocati salvati'); };
+  if ($('#bCtAuto')) $('#bCtAuto').onclick = () => { t.sq = null; t.xi = null; saveLocal(); render(); };
+  if ($('#ctMod')) $('#ctMod').onchange = e => { t.mod = e.target.value; t.xi = null; saveLocal(); render(); toast('Modulo ' + t.mod + ': titolari rifatti per il modulo'); };
+  if ($('#ctMent')) $('#ctMent').onchange = e => { t.ment = e.target.value; saveLocal(); render(); };
+  if ($('#bCtXiAuto')) $('#bCtXiAuto').onclick = () => { t.xi = null; saveLocal(); render(); };
+  if ($('#bCtXi')) $('#bCtXi').onclick = () => { const ids = [...document.querySelectorAll('[data-ctx]')].filter(b => b.checked).map(b => idv(b.dataset.ctx));
+    if (ids.length !== 11) return toast('I titolari sono 11 (ne hai ' + ids.length + ')'); if (!ids.some(id => (ntPlayer(id) || {}).ruolo === 'P')) return toast('Serve un portiere');
+    t.xi = ids; saveLocal(); render(); toast('Titolari salvati'); };
+  if ($('#bCtQuit')) $('#bCtQuit').onclick = () => { ctEnd('Dimissioni'); addMsg('GPverse', 'Dimissioni', 'Hai lasciato la nazionale.'); saveLocal(); render(); };
+};

@@ -1020,7 +1020,7 @@ function agCarry(to) {
    Da allenatore o dirigente senza incarico: uno stage da un collega importante (si impara e si allacciano rapporti),
    vedere partite e allenamenti (occhio e contatti: chi ti ha visto in tribuna si ricorda di te), le ospitate in tv
    e, se vai bene, il contratto da opinionista fisso. */
-function idleWho() { if (S.mode === 'coach' && S.coach && !S.coach.job) return 'coach'; if (S.mode === 'exec' && S.exec && !S.exec.job) return 'exec'; return null; }
+function idleWho() { if (S.mode === 'coach' && S.coach && !S.coach.job && !S.coach.ct) return 'coach'; if (S.mode === 'exec' && S.exec && !S.exec.job) return 'exec'; return null; }
 function IDL() { return S.idle || (S.idle = { st: null, seen: {}, tv: 0, tvOk: 0, op: null, cd: {}, log: [] }); }
 function idleH() { return idleWho() === 'coach' ? S.coach : S.exec; }
 function idleLog(t) { const I = IDL(); I.log.unshift({ s: S.season, w: S.week, t }); I.log = I.log.slice(0, 8); }

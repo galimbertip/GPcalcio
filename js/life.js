@@ -1519,7 +1519,7 @@ if (typeof EVENTS !== 'undefined') EVENTS.push(
 { const _st = vitaStato; vitaStato = function (pa) { if (pa && pa.sp && pa.g === 'm') return 'uniti civilmente: è tuo marito' + (pa.dist ? ' · a distanza' : ''); return _st.apply(this, arguments); }; }
 
 /* V.0.60.1 — hai un lavoro da cui assentarti? E i figli: cose da fare insieme a ogni età */
-function vitaWork() { const w = vitaWho(); if (w === 'player') return S.player.status !== 'retired' && !!myClub(); if (w === 'coach') return !!(S.coach && S.coach.job); return !!(S.exec && S.exec.job); }
+function vitaWork() { const w = vitaWho(); if (w === 'player') return S.player.status !== 'retired' && !!myClub(); if (w === 'coach') return !!(S.coach && (S.coach.job || S.coach.ct)); return !!(S.exec && S.exec.job); }
 { const ev = EVENTS.find(e => e.k === 'v_kfebbre'); if (ev) { const o0 = ev.o[0];
   ev.o[0] = [(c, d) => vitaWork() ? (typeof o0[0] === 'function' ? o0[0](c, d) : o0[0]) : 'Resto a casa con ' + (d && d.g === 'f' ? 'lei' : 'lui'), (c, m) => vitaWork() ? o0[1](c, m) : vitaFx({ ser: 6, v: 4, _r: `Notte sul divano con ${m.data.n} addosso. Almeno il tempo non ti manca. La mattina dopo la febbre era scesa.` })];
   const b0 = ev.b; ev.b = (c, d) => b0(c, d).replace(': domani c\'è la partita', vitaWork() ? ': domani c\'è la partita' : ''); } }
