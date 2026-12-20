@@ -853,3 +853,37 @@ function objHTML() {
   const z = objMine(); if (!z || z.done) return ''; const all = z.team.concat(z.me); if (!all.length) return '';
   return `<div class="dtile" style="grid-column:1/-1"><div class="dt-h">🎯 Obiettivi della società</div>${all.map(o => { const [v, ok] = objProg(o); return `<div class="ag-r"><span class="ag-d">${z.me.includes(o) ? 'Tuo' : 'Squadra'}</span><span>${ok ? '✅' : '⏳'} ${esc(o.t)} <span class="mute">· ora ${esc(String(v))}</span></span></div>`; }).join('')}</div>`;
 }
+
+/* ================= V.0.58.1 — la società chiede ai senatori cosa pensano dell'allenatore =================
+   Succede, anche se non è bello: quando la squadra è in crisi il presidente parla con il capitano e i giocatori più
+   rappresentativi, e la loro risposta pesa sull'esonero. Da calciatore sei tu a rispondere (se sei capitano, vice o un
+   senatore); da allenatore lo scopri dopo; da dirigente puoi chiederlo tu. */
+function capSenior() { const p = S.player; return p && p.status === 'senior' && (p.captain || p.vice || ((p.sp || 50) >= 62 && ageNow() >= 28) || (p.rep || 0) >= 70); }
+if (typeof EVENTS !== 'undefined') EVENTS.push(
+  { k: 'cap_mister', from: c => 'Presidente — ' + c.club, when: () => false, t: 'Il presidente vuole parlarti', def: 2,
+    b: () => `Ti chiama il presidente, a porte chiuse: «Siamo in fondo alla classifica. Tu ${S.player.captain ? 'sei il capitano' : 'sei uno dei più rappresentativi'}: con ${misterName()} lo spogliatoio è ancora vivo? Dimmi la verità.»`,
+    o: [['«Siamo con lui: la colpa è nostra, non sua»', () => { S.capAsk = { s: S.season, v: 'dif', w: bondNow() }; return { morale: 1, _r: 'Il presidente annuisce. «Va bene. Ma servono punti, subito.»' }; }],
+        ['«Non ci capiamo più: serve una scossa»', () => { S.capAsk = { s: S.season, v: 'cri', w: bondNow() }; return { _r: 'Il presidente prende nota. Lo saprà qualcuno, prima o poi.' }; }],
+        ['«Non tocca a me giudicare l\'allenatore»', () => { S.capAsk = { s: S.season, v: 'neu', w: bondNow() }; return { _r: '«Rispetto la risposta.» Sei rimasto fuori dalla mischia.' }; }]] }
+);
+{ const _ms = misterSacking; misterSacking = function () {
+  const p = S.player, c = myClub(); if (!c || !(p.status === 'senior' || p.callUp)) return;
+  const t = sortedTable(compOfClub(c.id)), pos = t.findIndex(r => r.id === c.id) + 1, crisis = pos > t.length - Math.ceil(t.length / 4) && S.week > 8;
+  if (!crisis) return _ms.apply(this, arguments);
+  const A = S.capAsk && S.capAsk.s === S.season ? S.capAsk : null;
+  if (!A && capSenior()) { const ev = EVENTS.find(e => e.k === 'cap_mister'); if (ev && !S.msgs.some(m => m.ev === 'cap_mister' && m.state === 'open')) { spawnEvent(ev, {}); return; } }
+  const before = misterName();
+  if (A && A.v === 'dif' && R() < 0.7) { if (!A.told && R() < 0.15) { A.told = 1; p.fid = clamp(p.fid + 6, 0, 100); addMsg('Mister ' + before, 'Grazie', '«Ho saputo cosa hai detto al presidente. Non lo dimentico.»'); } return; }
+  _ms.apply(this, arguments); if (A && A.v === 'cri') _ms.apply(this, arguments);
+  const after = misterName();
+  if (A && after === before && A.v === 'cri' && !A.told && R() < 0.4) { A.told = 1; p.fid = clamp(p.fid - 10, 0, 100); if (typeof spAdd === 'function') spAdd(-3); addMsg('Mister ' + before, 'Lo so', '«So cosa hai detto al presidente. Lo spogliatoio è una casa di vetro.» Da oggi qualcosa si è rotto.'); }
+  if (A && after !== before) { if (A.v === 'dif' && typeof spAdd === 'function') spAdd(3); if (A.v === 'cri' && typeof socAdd === 'function' && R() < 0.4) socAdd('stampa', 'Indiscrezioni', `Dietro l'esonero di ${before}, dicono, anche il parere dei senatori. Tra loro ${S.player.cognome}?`, { l: rint(100, 900) }); }
+}; }
+// allenatore: prima di esonerarti, la società sente il gruppo
+{ const _sk = sacked; sacked = function () {
+  const co = C_(), t = co.team, c = club(co.job.clubId);
+  if (co.cons !== S.season && t) { co.cons = S.season; const sup = (t.morale || 50) + (co.attrs && co.attrs.mot ? (co.attrs.mot - 10) * 2 : 0) + (R() - 0.5) * 20;
+    const cap = t.roster && t.roster.slice().sort((a, b) => (b.eta || 25) - (a.eta || 25) || b.ovr - a.ovr)[0];
+    if (sup >= 55) { co.board.conf = (typeof figSackAt === 'function' ? figSackAt(co.job.clubId) : 12) + 10; addMsg('Presidente — ' + c.name, 'Ultima chiamata', `Ho parlato con ${cap ? cap.nome + ' ' + cap.cognome : 'il capitano'} e con i senatori: lo spogliatoio è con te. Ti do ancora qualche partita. Non sprecarla.`); return; }
+    addMsg('Presidente — ' + c.name, 'Ho sentito il gruppo', `Ho parlato con ${cap ? cap.nome + ' ' + cap.cognome : 'il capitano'} e con i senatori. Il gruppo non ti segue più.`); }
+  return _sk.apply(this, arguments); }; }
