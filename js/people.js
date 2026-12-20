@@ -1059,7 +1059,7 @@ function rivTag(c) {
   return _am.apply(this, arguments); }; }
 // il cambio di squadra: cosa dicono i tifosi
 function rivWeek() {
-  const cl = vitaClubNow(), prev = S.rivCl; if (cl === prev) return; S.rivCl = cl; if (cl != null) S.joinedW = bondNow(); if (cl == null || prev === undefined) return;
+  const cl = vitaClubNow(), prev = S.rivCl; if (cl === prev) return; S.rivCl = cl; if (cl != null && prev !== undefined) S.joinedW = bondNow(); if (cl == null || prev === undefined) return;
   const c = club(cl), t = rivTag(c), w = socWho(); if (!t) return; const s = SOC(), h = cuoreClub();
   if (t.good) { s.cur = Math.max(s.cur || 55, 78); if (w === 'player') S.player.morale = clamp(S.player.morale + 8, 0, 100); addMsg('Social', 'Il sogno di quando eri bambino', `${c.name}, la squadra per cui tifavi da bambino. La curva lo sa e ti ha già fatto lo striscione.`); socAdd('curva', 'Curva ' + c.name, `Bentornato a casa. Uno di noi.`, { l: rint(800, 3000) }); }
   else { s.cur = Math.min(s.cur || 55, t.n >= 3 ? 22 : 34); if (w === 'player') S.player.morale = clamp(S.player.morale - 4, 0, 100); addMsg('Social', 'Traditore?', `Tutti sanno che tifi ${h.name}. Gli amici di sempre ti scrivono «traditore», i tifosi di ${c.name} non si fidano: dovrai conquistarli in campo.`); socAdd('curva', 'Curva ' + c.name, `Uno del ${h.name} con la nostra maglia? Vedremo.`, { l: rint(500, 2500) }); }
@@ -1075,7 +1075,8 @@ function rivWeek() {
       if (w === 'player') S.player.morale = clamp(S.player.morale + r * 3 * k, 0, 100);
       else if (w === 'coach' && S.coach.board) S.coach.board.conf = clamp(S.coach.board.conf + r * 3 * k, 0, 100);
       else if (S.exec && S.exec.board) S.exec.board.conf = clamp(S.exec.board.conf + r * 2 * k, 0, 100);
-      S.rivRec = S.rivRec || {}; const key = opp.id, z = S.rivRec[key] || (S.rivRec[key] = { v: 0, n: 0, p: 0 }); z[r > 0 ? 'v' : r < 0 ? 'p' : 'n']++; }
+      S.rivRec = S.rivRec || {}; const key = opp.id, z = S.rivRec[key] || (S.rivRec[key] = { v: 0, n: 0, p: 0 }); z[r > 0 ? 'v' : r < 0 ? 'p' : 'n']++;
+      if (!S.rivSeason || S.rivSeason.s !== S.season) S.rivSeason = { s: S.season, v: 0, n: 0, p: 0 }; if (n >= 2) S.rivSeason[r > 0 ? 'v' : r < 0 ? 'p' : 'n']++; }
     if (vsHeart && w === 'player' && LM.rec && LM.rec.played && LM.rec.g) socAdd('tifoso', socFan(h), `${S.player.cognome} che segna al ${h.name}… lui che tifava per noi. Non ha esultato, almeno.`, { pm: 1 });
   } catch (e) { } }; }
 { const _iw = ivWeek; ivWeek = function () { try { rivWeek(); } catch (e) { } return _iw.apply(this, arguments); }; }
@@ -1137,3 +1138,79 @@ if (typeof document !== 'undefined' && document.addEventListener) {
     if (t.checked) { if (f.sel.length >= 3) { t.checked = false; toast('Al massimo tre gruppi'); return; } f.sel.push(k); } else f.sel = f.sel.filter(x => x !== k); saveLocal(); });
   document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('[data-fwmgo]'); if (!t) return; toast(fwmPlay()); saveLocal(); render(); });
 }
+
+/* ================= V.0.58.0 — rifiutare con una motivazione =================
+   Quando rifiuti un'offerta (da calciatore, allenatore o dirigente) scegli perché. Le motivazioni dipendono dall'offerta
+   (distanza, famiglia, categoria, ruolo, estero, rivalità, età) e hanno conseguenze: la società può rilanciare, le offerte
+   simili smettono di arrivare per un po', chi ti vuole bene (famiglia, la tua società, i tifosi) lo apprezza. */
+function PREFD() { return S.prefD || (S.prefD = {}); }
+function prefOn(k) { const p = PREFD()[k]; return p && bondNow() <= p.until ? p : null; }
+function prefSet(k, v, weeks) { PREFD()[k] = Object.assign({ until: bondNow() + (weeks || 40) }, v || {}); }
+function declCtx(m) {
+  const o = m.offer, c = club(o.clubId), cl = typeof vitaClubNow === 'function' ? vitaClubNow() : null, cc = cl != null ? club(cl) : null, v = S.vita;
+  const km = typeof vitaKm === 'function' ? vitaKm(c.id) : 0, pa = v && v.partner, kids = v ? v.figli.filter(f => vitaAge(f.b) >= 6 && vitaAge(f.b) <= 18) : [];
+  const tierOf = x => x.nat ? (+(String(x.lg || '').replace(/\D/g, '').charAt(0)) || 3) - 1 : x.tier;
+  const down = cc && tierOf(c) > tierOf(cc), w = socWho(), sal = o.salary || 0, s0 = typeof famCurSal === 'function' ? famCurSal() : 0;
+  let er = null; try { if (m.type === 'offer' && o.kind !== 'renew' && typeof expectedRole === 'function') er = expectedRole(c.id, o.kind === 'youth' ? 'youth' : 'senior'); } catch (e) { }
+  return { o, c, cc, km, pa, kids, down, w, sal, s0, er, rt: typeof rivTag === 'function' ? rivTag(c) : null, age: ageNow() };
+}
+function declReasons(m) {
+  const x = declCtx(m), L = [];
+  L.push(['soldi', x.sal && x.s0 && x.sal <= x.s0 * 1.1 ? 'Non guadagnerei di più: così non vale la pena' : 'L\'offerta economica non mi convince']);
+  if (x.km > 150 && (x.pa || x.kids.length)) L.push(['fam', 'Non voglio trasferire la mia famiglia']);
+  if (x.km > 150 && x.pa && x.pa.job && !/studente/.test(x.pa.job)) L.push(['moglie', `${x.pa.n} ha il suo lavoro qui`]);
+  if (x.km > 150 && x.kids.length) L.push(['figli', `${x.kids.map(f => f.n).join(' e ')} ${x.kids.length > 1 ? 'vanno' : 'va'} a scuola qui`]);
+  if (x.down) L.push(['cat', 'Non voglio scendere di categoria']);
+  if (x.er && x.er.k < 0) L.push(['ruolo', 'Lì giocherei poco']);
+  if (x.c.nat && !(x.cc && x.cc.nat)) L.push(['estero', 'Non voglio andare all\'estero']);
+  if (!x.c.nat && x.cc && x.cc.nat) L.push(['fuori', 'Mi trovo bene all\'estero, per ora resto qui']);
+  if (x.rt && !x.rt.good) L.push(['rivale', `Non vestirò mai quella maglia: tifo ${cuoreClub().name}`]);
+  if (x.cc && x.cc.id !== x.c.id) L.push(['resto', `Sto bene dove sono: voglio restare al ${x.cc.name}`]);
+  if (!x.down && x.cc) L.push(['big', 'Aspetto una squadra più importante']);
+  L.push(['progetto', x.w === 'player' ? 'Il progetto tecnico non mi convince' : x.w === 'coach' ? 'Non mi danno garanzie sulla squadra' : 'Non vedo un progetto serio']);
+  if (x.w === 'player' && x.age >= 33 && x.cc) L.push(['chiudo', `Voglio chiudere la carriera qui`]);
+  L.push(['no', 'Nessuna motivazione: grazie, no']);
+  return L;
+}
+function declWhy(m, k) {
+  const x = declCtx(m), c = x.c, v = S.vita, w = x.w, out = [];
+  const fid = d => { if (w === 'player') S.player.fid = clamp((S.player.fid || 50) + d, 0, 100); else if (w === 'coach' && S.coach.board) S.coach.board.conf = clamp(S.coach.board.conf + d, 0, 100); else if (S.exec && S.exec.board) S.exec.board.conf = clamp(S.exec.board.conf + d, 0, 100); };
+  const reply = t => addMsg(m.from || c.name, 'Re: ' + m.title, t);
+  switch (k) {
+    case 'soldi': if (R() < 0.38 && m.type !== 'sellofer') { (S.declLater = S.declLater || []).push({ at: bondNow() + 1, mid: m.id, up: rnd(1.12, 1.3) }); reply(`«Capiamo. Ci pensiamo e ci risentiamo.»`); } else reply(`«Peccato: più di così non possiamo fare. In bocca al lupo.»`); break;
+    case 'fam': case 'moglie': case 'figli': prefSet('near', {}, 52); if (v && v.partner) v.partner.v = clamp(v.partner.v + (k === 'moglie' ? 5 : 3), 0, 100); if (v) { v.ser = clamp(v.ser + 2, 0, 100); if (k === 'figli') v.figli.forEach(f => f.v = clamp((f.v || 70) + 2, 0, 100)); } reply(`«La famiglia viene prima: lo capiamo.»`); out.push('Per un anno le offerte lontane da casa saranno molte meno.'); break;
+    case 'cat': prefSet('minTier', { t: x.cc ? (x.cc.nat ? 1 : x.cc.tier) : 9 }, 52); reply(`«Peccato. Ma ci rivedremo, magari più su.»`); out.push('Il procuratore e le società lo sanno: niente offerte dalle categorie inferiori per un anno.'); break;
+    case 'ruolo': prefSet('tit', {}, 40); reply(`«Il posto te lo devi conquistare ovunque, ma rispettiamo la scelta.»`); break;
+    case 'estero': prefSet('noAbroad', {}, 78); out.push('Niente più offerte dall\'estero per un bel po\'.'); reply(`«Capito. L'Italia è casa.»`); break;
+    case 'fuori': prefSet('stayAbroad', {}, 40); reply(`«Se un giorno vuoi tornare, chiamaci.»`); break;
+    case 'rivale': S.player.noRiv = true; if (typeof socCur === 'function') socCur(3); if (typeof socAdd === 'function') socAdd('tifoso', socFan(cuoreClub()), `Ha detto no al ${c.name} perché tifa per noi. Rispetto infinito. ❤️`, { l: rint(300, 2500) }); out.push('La notizia esce: i tifosi della tua squadra del cuore apprezzano. E le rivali non ti cercheranno più.'); break;
+    case 'resto': fid(3); if (typeof socCur === 'function') socCur(2); if (x.cc && typeof socAdd === 'function') socAdd('tifoso', socFan(x.cc), `Ha rifiutato il ${c.name} per restare con noi. Uno di noi.`, { l: rint(200, 1500) }); out.push(`Al ${x.cc ? x.cc.name : ''} lo hanno saputo: la società e i tifosi apprezzano.`); break;
+    case 'big': prefSet('big', {}, 40); if (typeof agOf === 'function' && agOf() && typeof agStart === 'function' && w === 'player') { try { out.push('Il procuratore: ' + agStart({ k: 'trasf', m: 'disc', z: 'any', cat: 1 }) + '.'); } catch (e) { } } reply(`«Ambizioso. Ci sta.»`); break;
+    case 'chiudo': fid(4); if (typeof socCur === 'function') socCur(3); prefSet('chiudo', {}, 104); out.push('Il messaggio è chiaro: chiuderai qui. Le offerte si fermano.'); break;
+    case 'progetto': reply(`«Peccato, ci credevamo. Buona fortuna.»`); break;
+    default: break;
+  }
+  S.declH = (S.declH || []).concat([{ s: S.season, w: S.week, c: c.id, k }]).slice(-30);
+  return out.join(' ');
+}
+// i filtri: le offerte che hai detto di non volere arrivano molto meno
+function declBlocks(extra) {
+  const of = extra && extra.offer; if (!of || of.clubId == null || !['offer', 'joboffer', 'execjob'].includes(extra.type) || of.kind === 'renew' || of.renew) return false;
+  const c = S.clubs[of.clubId], cl = typeof vitaClubNow === 'function' ? vitaClubNow() : null; if (!c || of.clubId === cl) return false;
+  if (prefOn('chiudo')) return true;
+  if (prefOn('noAbroad') && c.nat) return R() < 0.92;
+  if (prefOn('stayAbroad') && !c.nat) return R() < 0.7;
+  if (prefOn('near') && typeof vitaKm === 'function' && vitaKm(c.id) > 150) return R() < 0.8;
+  const mt = prefOn('minTier'); if (mt && !c.nat && c.tier > mt.t) return R() < 0.9;
+  if (prefOn('big') && cl != null && c.str < club(cl).str) return R() < 0.7;
+  return false;
+}
+{ const _am2 = addMsg; addMsg = function (from, title, body, extra) { try { if (declBlocks(extra)) return null; } catch (e) { } return _am2.apply(this, arguments); }; }
+// il rilancio della società
+function declWeek() {
+  const L = S.declLater; if (!L || !L.length) return; const now = bondNow(), due = L.filter(z => z.at <= now); S.declLater = L.filter(z => z.at > now);
+  due.forEach(z => { const m = S.msgs.find(q => q.id === z.mid); if (!m || !m.offer) return; const o = Object.assign({}, m.offer, { salary: Math.round(m.offer.salary * z.up / 100) * 100 }), c = club(o.clubId);
+    const r = addMsg(m.from || c.name, 'Il rilancio: ' + c.name, `«Ci abbiamo ripensato: ${eur(o.salary)} a stagione (prima ${eur(m.offer.salary)}). È la nostra ultima parola.»`, { type: m.type, state: 'open', offer: o, exp: Math.min(52, S.week + 2) });
+    if (r) r.rilancio = 1; });
+}
+{ const _iw2 = ivWeek; ivWeek = function () { try { declWeek(); } catch (e) { } return _iw2.apply(this, arguments); }; }

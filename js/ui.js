@@ -1506,6 +1506,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
+  ['V.0.58.0', ['Quando rifiuti un\'offerta scegli il perché (la famiglia, la categoria, l\'estero, i soldi, la rivale…): la società può rilanciare, certe offerte smettono di arrivare, chi ti vuole bene apprezza', 'Gli obiettivi della società: oltre alla classifica, due per la squadra e uno per te, con l\'avanzamento nella Panoramica e il bilancio a fine stagione', 'Il paracadute per chi retrocede dalla Serie A']],
   ['V.0.57.0', ['Coppe: il sorteggio arriva una o due settimane prima del turno, e l\'annuncio della partita dopo', 'Puoi chiedere al mister di cambiare anche il ruolo principale (non solo la posizione)', 'Famiglia all\'estero: niente più «NaN km»; se la famiglia vive lontano da dove lavori, dalla pagina Vita «Trasferiamoci tutti»', 'Niente offerte nelle settimane subito dopo la firma', 'La domenica in famiglia non cade più nei giorni di partita, e non è sempre al parco avventura']],
   ['V.0.56.0', ['Il calcio femminile: Serie A, B, C ed Eccellenza, con le giocatrici in anagrafe. Da allenatore puoi passare a una panchina femminile, da dirigente fare il responsabile del calcio femminile; presidente, DS e DT possono aprire la sezione e decidere quanto investire', 'Carriera: nuova colonna Calcio (maschile o femminile)', 'Corretto: la partita d\'addio. Scegli chi invitare dalla Panoramica e giocala; poi scegli il prossimo capitolo per andare avanti']],
   ['V.0.55.0', ['Da dirigente o presidente decidi quali campionati giovanili iscrivere (oltre al minimo del regolamento) e quante squadre avere per annata nell\'attività di base. Nella pagina Giovanili']],
@@ -1617,3 +1618,16 @@ VIEWS.cal = () => calView();   // V.0.44.0: il calendario anche da calciatore
   });
   document.addEventListener('scroll', hide, true); document.addEventListener('click', hide, true);
 })();
+
+/* V.0.58.0 — il rifiuto con la motivazione (offerte da calciatore, allenatore, dirigente) */
+if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-dec]'); if (!b || b.dataset.declok) return;
+  const m = S.msgs.find(z => z.id === +b.dataset.dec); if (!m || m.state !== 'open' || !['offer', 'joboffer', 'execjob'].includes(m.type) || !m.offer || m.offer.kind === 'renew') return;
+  e.stopImmediatePropagation(); e.preventDefault();
+  const L = declReasons(m), box = document.createElement('div'); box.className = 'modal';
+  box.innerHTML = `<div class="card" style="max-width:520px"><h3>Perché rifiuti?</h3><p class="mute" style="margin-top:0">La risposta arriva alla società, e qualcosa cambia: chi ti vuole bene apprezza, certe offerte smettono di arrivare, a volte rilanciano.</p>
+    <div style="display:flex;flex-direction:column;gap:6px">${L.map(([k, t]) => `<button data-why="${k}" style="text-align:left">${esc(t)}</button>`).join('')}</div><div class="row" style="margin-top:10px"><button id="whyX">Annulla</button></div></div>`;
+  document.body.appendChild(box);
+  box.querySelector('#whyX').onclick = () => box.remove();
+  box.querySelectorAll('[data-why]').forEach(q => q.onclick = () => { const r = declWhy(m, q.dataset.why); declineOffer(m.id); m.why = (L.find(z => z[0] === q.dataset.why) || [])[1]; box.remove(); if (r) toast(r); saveLocal(); render(); });
+}, true);

@@ -788,3 +788,68 @@ function tlFamIdea(d) {
   T.famI.push(i); if (T.famI.length > 5) T.famI.shift();
   return (d.day === 'lun' ? 'Domenica si gioca, ma lunedì sei libero. ' : '') + TL_FAM_IDEAS[i](v, k);
 }
+
+/* ================= V.0.58.0 — gli obiettivi della società: per la squadra e per te =================
+   A inizio stagione la società fissa, oltre all'obiettivo di classifica, due obiettivi di squadra (giovani, coppa, gol fatti,
+   gol subiti, derby, conti) e uno personale (calciatore: gol, assist, presenze o media voto; allenatore: lanciare i giovani).
+   A fine campionato il bilancio, con premi e conseguenze. In Serie A chi retrocede incassa il paracadute. */
+function objMyClub() { const id = typeof vitaClubNow === 'function' ? vitaClubNow() : null; const c = id != null ? club(id) : null; if (!c || c.parent != null) return null; const cp = compOfClub(id); return cp && cp.kind === 'senior' ? [c, cp] : null; }
+function objMine() { return S.obj && S.obj.s === S.season ? S.obj : null; }
+function objU21(cid) { if (typeof DB === 'undefined' || !DB) return 0; return Object.values(DB.pl).filter(x => x.cl === cid && S.season - x.nato <= 21 && x.ss && x.ss[0] === S.season && (x.ss[1] || 0) >= 10).length; }
+function objCupWins(cid) { let n = 0; (S.cups && S.cups.list || []).forEach(c => c.log.forEach(l => l.t.forEach(t => { if (t[1] === cid) n++; }))); return n; }
+function objDerby(cid) { const r = S.rivSeason && S.rivSeason.s === S.season ? S.rivSeason : { v: 0, n: 0, p: 0 }; return r; }
+function objStart() {
+  const z = objMyClub(); if (!z) return; const [c, cp] = z, w = socWho(), n = cp.teams.length, gms = (n - 1) * 2, rank = cp.teams.slice().sort((a, b) => S.clubs[b].str - S.clubs[a].str).indexOf(c.id) + 1;
+  const T = [], top = rank <= Math.ceil(n * 0.3), low = rank > Math.ceil(n * 0.7);
+  if (c.tier <= 4) T.push({ k: 'giovani', t: 'Far giocare i giovani: almeno 3 under 21 con 10 presenze', goal: 3 });
+  if ((S.cups && S.cups.list || []).some(x => x.teams.includes(c.id))) T.push({ k: 'coppa', t: `Coppa: superare almeno ${top ? 3 : 1} ${top ? 'turni' : 'turno'}`, goal: top ? 3 : 1 });
+  T.push(top ? { k: 'gol', t: `Segnare almeno ${Math.round(gms * 1.7)} gol in campionato`, goal: Math.round(gms * 1.7) } : { k: 'gs', t: `Subire meno di ${Math.round(gms * (low ? 1.55 : 1.3))} gol in campionato`, goal: Math.round(gms * (low ? 1.55 : 1.3)) });
+  if (cp.teams.some(id => id !== c.id && typeof rivLevel === 'function' && rivLevel(c, club(id)) >= 2)) T.push({ k: 'derby', t: 'Non perdere i derby e le sfide con le rivali', goal: 0 });
+  if (w === 'exec' && S.exec.job && S.exec.job.role === 'pres') T.push({ k: 'conti', t: c.tier === 0 && low ? 'I conti prima di tutto: niente debiti (se si scende, c\'è il paracadute)' : 'Chiudere la stagione senza perdere soldi', goal: 0, cash0: P_() ? P_().cash : 0 });
+  const team = shuffle(T).slice(0, 2), me = [];
+  if (w === 'player' && S.player.status === 'senior') { const r = S.player.ruolo, er = typeof expectedRole === 'function' ? expectedRole(c.id, 'senior') : { k: 1 }, st = er && er.k >= 2;
+    if (r === 'A') me.push({ k: 'pgol', t: `Segnare almeno ${st ? Math.round(gms * 0.3) : Math.round(gms * 0.15)} gol`, goal: st ? Math.round(gms * 0.3) : Math.round(gms * 0.15) });
+    else if (r === 'C') me.push(R() < 0.5 ? { k: 'pass', t: `Fare almeno ${st ? 7 : 4} assist`, goal: st ? 7 : 4 } : { k: 'ppres', t: `Giocare almeno ${Math.round(gms * (st ? 0.7 : 0.45))} partite`, goal: Math.round(gms * (st ? 0.7 : 0.45)) });
+    else me.push(R() < 0.5 ? { k: 'ppres', t: `Giocare almeno ${Math.round(gms * (st ? 0.7 : 0.45))} partite`, goal: Math.round(gms * (st ? 0.7 : 0.45)) } : { k: 'pvoto', t: 'Media voto almeno 6,3', goal: 6.3 }); }
+  if (w === 'coach' && S.coach.job && S.coach.job.team === 'S' && S.coach.job.role === 'capo') me.push({ k: 'cgiov', t: 'Lanciare almeno 2 under 21 con 10 presenze', goal: 2 });
+  S.obj = { s: S.season, cid: c.id, comp: cp.id, team, me };
+  if (team.length || me.length) addMsg('Società — ' + c.name, 'Gli obiettivi della stagione', `Oltre alla classifica, la società chiede:\n${team.map(o => '• ' + o.t).join('\n')}${me.length ? '\n\nA te, personalmente:\n' + me.map(o => '• ' + o.t).join('\n') : ''}\n\nA fine stagione si fanno i conti.`);
+}
+function objProg(o) {
+  const z = objMine(); if (!z) return [0, false]; const cid = z.cid, cp = compById(z.comp), row = cp && cp.table[cid], ss = S.ss || {};
+  switch (o.k) {
+    case 'giovani': { const v = objU21(cid); return [v, v >= o.goal]; }
+    case 'cgiov': { const v = objU21(cid); return [v, v >= o.goal]; }
+    case 'coppa': { const v = objCupWins(cid); return [v, v >= o.goal]; }
+    case 'gol': return [row ? row.gf : 0, row && row.gf >= o.goal];
+    case 'gs': return [row ? row.gs : 0, row && row.gs < o.goal];
+    case 'derby': { const r = objDerby(cid); return [`${r.v}V ${r.n}N ${r.p}P`, r.p === 0]; }
+    case 'conti': { const p = typeof P_ === 'function' ? P_() : null; const d = p ? p.cash - o.cash0 : 0; return [eur(Math.round(d)), d >= 0]; }
+    case 'pgol': return [ss.gol || 0, (ss.gol || 0) >= o.goal];
+    case 'pass': return [ss.ass || 0, (ss.ass || 0) >= o.goal];
+    case 'ppres': return [ss.pres || 0, (ss.pres || 0) >= o.goal];
+    case 'pvoto': { const v = ss.voti && ss.voti.length ? ss.voti.reduce((a, b) => a + b, 0) / ss.voti.length : 0; return [v ? v.toFixed(2).replace('.', ',') : '—', v >= o.goal]; }
+  }
+  return [0, false];
+}
+function objEnd() {
+  const z = objMine(); if (!z || z.done) return; z.done = 1; const w = socWho(), c = club(z.cid), all = z.team.concat(z.me); if (!all.length) return;
+  const res = all.map(o => [o, objProg(o)]), ok = res.filter(r => r[1][1]).length, okMe = z.me.filter(o => objProg(o)[1]).length;
+  const d = (ok * 2 - (all.length - ok) * 1.5);
+  if (w === 'player') { S.player.fid = clamp((S.player.fid || 50) + d, 0, 100); if (okMe && S.player.contract && S.player.contract.salary) { const b = Math.round(S.player.contract.salary * 0.06 * okMe / 100) * 100; S.player.money += b; } }
+  else if (w === 'coach' && S.coach.board) { S.coach.board.conf = clamp(S.coach.board.conf + d, 0, 100); S.coach.rep = clamp(S.coach.rep + ok * 0.5, 0, 100); }
+  else if (S.exec && S.exec.board) { S.exec.board.conf = clamp(S.exec.board.conf + d, 0, 100); S.exec.rep = clamp(S.exec.rep + ok * 0.4, 0, 100); }
+  addMsg('Società — ' + c.name, `Obiettivi: ${ok} su ${all.length}`, res.map(([o, [v, done]]) => `${done ? '✅' : '❌'} ${o.t} (${v})`).join('\n') + (w === 'player' && okMe && S.player.contract ? `\n\nPremio per gli obiettivi personali: ${eur(Math.round(S.player.contract.salary * 0.06 * okMe / 100) * 100)}.` : '') + `\n\n${ok === all.length ? 'Tutto quello che chiedevamo. Grazie.' : ok ? 'Qualcosa di buono, qualcosa da migliorare.' : 'Non ci siamo.'}`);
+}
+// il paracadute: chi retrocede dalla Serie A incassa un aiuto (di più se ci stava da anni)
+function objParacadute() {
+  const z = objMyClub(); if (!z) return; const [c, cp] = z; if (c.tier !== 0) return; const tb = sortedTable(cp), pos = tb.findIndex(r => r.id === c.id) + 1; if (pos <= tb.length - 3) return;
+  const yrs = (c.aYrs || 1), amt = yrs >= 3 ? 25e6 : yrs === 2 ? 15e6 : 10e6;
+  if (S.mode === 'exec' && S.exec.job && S.exec.job.role === 'pres' && typeof P_ === 'function' && P_()) presBook('para', amt);
+  addMsg('Lega', 'Il paracadute', `${c.name} retrocede in Serie B: arriva il paracadute di ${eur(amt)}, per non affondare i conti nella stagione in cadetteria.`);
+}
+{ const _aw2 = advanceWeek; advanceWeek = function () { const r = _aw2.apply(this, arguments); try { if (S.week === 2 && !objMine()) objStart(); if (S.week === END_WEEK + 1) { objEnd(); objParacadute(); } } catch (e) { } return r; }; }
+function objHTML() {
+  const z = objMine(); if (!z || z.done) return ''; const all = z.team.concat(z.me); if (!all.length) return '';
+  return `<div class="dtile" style="grid-column:1/-1"><div class="dt-h">🎯 Obiettivi della società</div>${all.map(o => { const [v, ok] = objProg(o); return `<div class="ag-r"><span class="ag-d">${z.me.includes(o) ? 'Tuo' : 'Squadra'}</span><span>${ok ? '✅' : '⏳'} ${esc(o.t)} <span class="mute">· ora ${esc(String(v))}</span></span></div>`; }).join('')}</div>`;
+}
