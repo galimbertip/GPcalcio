@@ -1015,3 +1015,104 @@ function agCarry(to) {
 }
 { const _ic = initCoach; initCoach = function () { const r = _ic.apply(this, arguments); try { agCarry(S.coach); } catch (e) { } return r; }; }
 { const _ie = initExec; initExec = function () { const r = _ie.apply(this, arguments); try { agCarry(S.exec); } catch (e) { } return r; }; }
+
+/* ================= V.0.61.0 — Senza panchina né scrivania: studiare, guardare, farsi vedere =================
+   Da allenatore o dirigente senza incarico: uno stage da un collega importante (si impara e si allacciano rapporti),
+   vedere partite e allenamenti (occhio e contatti: chi ti ha visto in tribuna si ricorda di te), le ospitate in tv
+   e, se vai bene, il contratto da opinionista fisso. */
+function idleWho() { if (S.mode === 'coach' && S.coach && !S.coach.job) return 'coach'; if (S.mode === 'exec' && S.exec && !S.exec.job) return 'exec'; return null; }
+function IDL() { return S.idle || (S.idle = { st: null, seen: {}, tv: 0, tvOk: 0, op: null, cd: {}, log: [] }); }
+function idleH() { return idleWho() === 'coach' ? S.coach : S.exec; }
+function idleLog(t) { const I = IDL(); I.log.unshift({ s: S.season, w: S.week, t }); I.log = I.log.slice(0, 8); }
+function idleHosts() {
+  const I = IDL(), who = idleWho(); if (I.hc && I.hc.s === S.season && I.hc.m === Math.floor(S.week / 6) && I.hc.who === who) return I.hc.l;
+  const top = S.clubs.filter(c => c.tier <= 1 && !c.b2 && (c.nat ? /1/.test(String(c.lg || '')) || c.tier === 0 : true)).sort((a, b) => b.str - a.str).slice(0, 80);
+  const ita = S.clubs.filter(c => !c.nat && c.tier <= 1).sort((a, b) => b.str - a.str).slice(0, 30), est = top.filter(c => c.nat);
+  const L = []; for (let k = 0; k < 40 && L.length < 4; k++) { const c = pick(L.length < 2 || !est.length ? ita : est); if (L.some(x => x.cid === c.id)) continue;
+    const z = who === 'coach' && typeof coachOfClub === 'function' && DB ? coachOfClub(c.id, 'S') : null;
+    const n = who === 'coach' ? (z ? z.name : c.coach || 'il mister') : (typeof figName === 'function' ? figName(c.id, 'ds') : 'il direttore sportivo');
+    L.push({ cid: c.id, n, sty: z ? z.style : pick(['tat', 'tec', 'fis']), db: z ? z.id : null, km: typeof vitaKm === 'function' ? vitaKm(c.id) : 300 }); }
+  I.hc = { s: S.season, m: Math.floor(S.week / 6), who, l: L }; return L;
+}
+const IDLE_STY = { tat: 'tattico', tec: 'tecnico', fis: 'atletico' };
+function idleStageCost(h) { return h.km >= 1500 ? 2600 : h.km > 150 ? 1500 : 500; }
+function idleStage(i) {
+  const who = idleWho(), I = IDL(), h = idleHosts()[i]; if (!who || !h) return ''; if (I.st) return 'Sei già in stage';
+  if (I.cd.st && bondNow() - I.cd.st < 10) return 'Hai appena fatto uno stage: aspetta qualche settimana';
+  const cost = idleStageCost(h); if ((S.player.money || 0) < cost) return 'Non hai abbastanza soldi per viaggio e alloggio';
+  const c = club(h.cid), ok = R() < 0.55 + (idleH().rep || 0) / 200 + (c.nat ? -0.1 : 0);
+  I.cd.st = bondNow(); if (!ok) { addMsg(who === 'coach' ? 'Mister ' + h.n : 'DS ' + h.n, 'Stage: per ora no', `«Grazie per l'interesse, ma in questo periodo non possiamo avere nessuno al seguito. Riprova più avanti.»`); return h.n + ' per ora non può'; }
+  S.player.money -= cost; I.st = { cid: h.cid, n: h.n, sty: h.sty, db: h.db, w0: bondNow(), wk: 3 };
+  addMsg(who === 'coach' ? 'Mister ' + h.n : 'DS ' + h.n, 'Stage: ti aspettiamo', `«Vieni pure: tre settimane con noi a ${c.city}. Riunioni, campo, video: guarda tutto e fai domande.» (viaggio e alloggio ${eur(cost)})`);
+  return 'Stage da ' + h.n + ' (' + c.name + '): tre settimane';
+}
+function idleWatch(cid) {
+  const who = idleWho(), I = IDL(), c = club(cid); if (!who || !c) return '';
+  if (I.cd.wa && bondNow() - I.cd.wa < 1) return 'Questa settimana hai già visto una partita';
+  const km = typeof vitaKm === 'function' ? vitaKm(cid) : 50, cost = km <= 60 ? 15 : km <= 150 ? 40 : 120;
+  I.cd.wa = bondNow(); S.player.money = Math.max(0, S.player.money - cost); I.seen[cid] = (I.seen[cid] || 0) + 1;
+  const h = idleH(); if (who === 'coach') { h.attrs.let = Math.min(20, h.attrs.let + 0.06); h.attrs.tat = Math.min(20, h.attrs.tat + 0.03); } else { h.attrs.val = Math.min(20, h.attrs.val + 0.06); h.attrs.ret = Math.min(20, h.attrs.ret + 0.03); }
+  const t = pick([`In tribuna a vedere ${c.name}: prendi appunti su come esce dal pressing.`, `Allenamento a porte aperte di ${c.name}: ti fermi a parlare con il preparatore.`, `${c.name} in casa: al bar dello stadio ti riconoscono e ti salutano.`]);
+  idleLog(t); return t + ` (${who === 'coach' ? 'lettura della partita' : 'valutazione'} un po' più fine${I.seen[cid] >= 2 ? '; in società iniziano a conoscerti' : ''})`;
+}
+function idleTv() {
+  const who = idleWho(), I = IDL(), h = idleH(); if (!who) return '';
+  if (I.op) return 'Sei già opinionista fisso: vai in onda ogni settimana';
+  if (I.cd.tv && bondNow() - I.cd.tv < 3) return 'Ti hanno invitato da poco: aspetta qualche settimana';
+  if ((h.rep || 0) < 12) return 'Ancora nessuna tv ti cerca: serve un po\' di nome';
+  I.cd.tv = bondNow(); spawnEvent(EVENTS.find(e => e.k === 'idle_tv'), { rep: h.rep || 0 }); return 'Ti invitano in trasmissione: guarda la Posta';
+}
+function idleTvFee(rep) { return Math.round((150 + rep * rep * 0.6) / 50) * 50; }
+function idleTvName() { const L = typeof pressFor === 'function' ? pressFor() : []; const t = L.find(x => /tv|TV|Calcio TV|Pallone/.test(x.n || x.name || '')); return (t && (t.n || t.name)) || pick(['Calcio TV', 'Pallone24', 'una tv locale', 'Rete Sport']); }
+if (typeof EVENTS !== 'undefined') EVENTS.push(
+  { k: 'idle_tv', from: () => idleTvName(), when: () => false, t: 'Ospite in studio', def: 0,
+    b: (c, d) => `Domenica sera sei ospite in studio a commentare la giornata (gettone ${eur(idleTvFee(d.rep))}). Il conduttore ti avverte: «Si parlerà anche di un esonero che ha fatto discutere.» Che taglio dai?`,
+    o: [['Analisi tecnica, lavagna e numeri', (c, m) => { const h = idleH(), I = IDL(); S.player.money += idleTvFee(m.data.rep); if (h) h.rep = clamp((h.rep || 0) + 0.8, 0, 100); I.tv++; I.tvOk++; idleLog('In tv: analisi tecnica apprezzata.'); return { _r: 'Puntuale e chiaro: in redazione ti fanno i complimenti. Qualche direttore sportivo prende nota.' }; }],
+        ['Diretto: dici cosa pensi dell\'esonero', (c, m) => { const h = idleH(), I = IDL(); S.player.money += idleTvFee(m.data.rep); if (h) h.rep = clamp((h.rep || 0) + 1.2, 0, 100); I.tv++; if (R() < 0.6) I.tvOk++; if (typeof socAdd === 'function') socAdd('stampa', idleTvName(), 'Le parole in studio fanno discutere: c\'è chi applaude e chi no.', { l: rint(200, 2000) }); idleLog('In tv: parole forti sull\'esonero.'); return { _r: 'Fai discutere. Ascolti alti; qualche presidente non lo dimenticherà.' }; }],
+        ['Prudente, senza schierarti', (c, m) => { const I = IDL(); S.player.money += idleTvFee(m.data.rep); I.tv++; idleLog('In tv: intervento prudente.'); return { _r: 'Tutto liscio. Forse fin troppo.' }; }]] },
+  { k: 'idle_op', from: () => idleTvName(), when: () => false, t: 'Opinionista fisso?', def: 0,
+    b: (c, d) => `La redazione ti propone un contratto da opinionista fisso fino a fine stagione: ogni domenica in studio, ${eur(d.fee)} a puntata. «Piaci al pubblico.» Se ti arriva una panchina o una scrivania, il contratto si chiude.`,
+    o: [['Accetto', (c, m) => { IDL().op = { fee: m.data.fee, s: S.season, tv: m.data.tv }; idleLog('Opinionista fisso a ' + m.data.tv + '.'); return { _r: 'Ogni domenica in studio: il tuo nome gira, le società ti vedono.' }; }],
+        ['No grazie, voglio tornare sul campo', () => ({ _r: 'Ringrazi e resti in attesa di una proposta di lavoro.' })]] }
+);
+function idleWeek() {
+  const I = S.idle; if (!I) return; const who = idleWho(), h = who ? idleH() : null;
+  if (I.op && (!who || S.week === END_WEEK + 1)) { addMsg(I.op.tv, 'Fine del contratto in tv', who ? 'La stagione è finita: ultima puntata, applausi in studio. Se ne riparla a settembre.' : 'Hai un nuovo incarico: ultima puntata in studio, con gli auguri di tutta la redazione.'); I.op = null; }
+  if (I.st) { const st = I.st; if (!who) { I.st = null; } else {
+    if (who === 'coach') { const k = ['tec', 'fis', 'tat'].includes(st.sty) ? st.sty : 'tat'; h.attrs[k] = Math.min(20, h.attrs[k] + 0.25); h.attrs.let = Math.min(20, h.attrs.let + 0.1); } else { h.attrs.val = Math.min(20, h.attrs.val + 0.2); h.attrs.tra = Math.min(20, h.attrs.tra + 0.15); }
+    if (bondNow() - st.w0 >= st.wk) { I.st = null; h.rep = clamp((h.rep || 0) + 1, 0, 100); const c = club(st.cid);
+      if (typeof bondSet === 'function') bondSet('stage' + st.cid, { n: st.n, t: who === 'coach' ? 'mister' : 'ds', c: st.cid }, 40);
+      addMsg(who === 'coach' ? 'Mister ' + st.n : 'DS ' + st.n, 'Fine dello stage', `Tre settimane a ${c.city} con ${st.n}: ${who === 'coach' ? 'metodi di allenamento, riunioni tecniche, come si prepara una partita' : 'come si costruisce una rosa, le trattative, il rapporto con il mister'}. «Quando vuoi, la porta è aperta.»`);
+      idleLog('Stage finito da ' + st.n + ' (' + c.name + ').');
+      if (R() < 0.3) I.rec = { cid: st.cid, w: bondNow() + rint(3, 10), n: st.n }; } } }
+  if (!who) return;
+  if (I.rec && bondNow() >= I.rec.w) { const rec = I.rec; I.rec = null;
+    if (who === 'coach') { const pool = (S.coach.vac || []).filter(v => qualified(v.clubId, v.team, v.role)); const v = pool.length ? pick(pool) : null; if (v) jobOffer(v.clubId, v.team, v.role, `${rec.n} ci ha parlato di te dopo lo stage: ci fidiamo del suo giudizio.`); }
+    else { const pool = (S.exec.vac || []).filter(v => execReq(v.clubId, v.role).ok); const v = pool.length ? pick(pool) : null; if (v) execOffer(v.clubId, v.role, `${rec.n} ci ha parlato bene di te: vorremmo conoscerti.`); } }
+  // chi ti ha visto in tribuna si ricorda di te
+  const vac = who === 'coach' ? (S.coach.vac || []) : (S.exec.vac || []);
+  for (const v of vac) { const n = I.seen[v.clubId] || 0; if (n >= 2 && R() < 0.04 * n && !(I.seenOff || {})[v.clubId]) { I.seenOff = I.seenOff || {}; I.seenOff[v.clubId] = S.season;
+    if (who === 'coach' ? qualified(v.clubId, v.team, v.role) : execReq(v.clubId, v.role).ok) { if (who === 'coach') jobOffer(v.clubId, v.team, v.role, 'Ti abbiamo visto spesso in tribuna da noi: conosci la squadra. Ti va di parlarne?'); else execOffer(v.clubId, v.role, 'Ti abbiamo visto spesso al campo: conosci il nostro ambiente. Parliamone.'); break; } } }
+  if (I.op && S.week >= 2 && S.week < END_WEEK) { S.player.money += I.op.fee; h.rep = clamp((h.rep || 0) + 0.12, 0, 100); }
+  if (!I.op && I.tvOk >= 3 && !(I.opAsk && bondNow() - I.opAsk < 26) && S.week >= 2 && S.week < END_WEEK - 6 && R() < 0.25) { I.opAsk = bondNow(); spawnEvent(EVENTS.find(e => e.k === 'idle_op'), { fee: Math.round(idleTvFee(h.rep || 0) * 1.3 / 50) * 50, tv: idleTvName() }); }
+}
+{ const _aw4 = advanceWeek; advanceWeek = function () { const r = _aw4.apply(this, arguments); try { idleWeek(); } catch (e) { console.error(e); } return r; }; }
+function idleHTML() {
+  const who = idleWho(); if (!who) return ''; const I = IDL(), h = idleH(), H = idleHosts(), home = typeof jobHome === 'function' ? jobHome() : null;
+  const near = S.clubs.filter(c => !c.nat && c.tier <= 6 && typeof vitaKm === 'function' && vitaKm(c.id) <= 150).sort((a, b) => a.tier - b.tier || b.str - a.str).slice(0, 12);
+  const st = I.st ? club(I.st.cid) : null;
+  return `<div class="card"><h3>Mentre aspetti ${who === 'coach' ? 'una panchina' : 'un incarico'}</h3>
+   <p class="mute" style="font-size:.85rem;margin-top:0">Studiare da un collega, guardare partite e allenamenti, farsi vedere in tv: si impara, si allacciano rapporti e qualcuno si ricorda di te quando cerca ${who === 'coach' ? 'un allenatore' : 'un dirigente'}.</p>
+   <b>Uno stage da ${who === 'coach' ? 'un allenatore' : 'un direttore sportivo'} importante</b> <span class="mute">(tre settimane)</span>
+   ${st ? `<p>In corso da <b>${esc(I.st.n)}</b> (${esc(st.name)}): ancora ${Math.max(1, I.st.wk - (bondNow() - I.st.w0))} settimane.</p>` : `<table class="stack" style="margin-top:4px"><tr><th>Da chi</th><th>Società</th><th>Stile</th><th class="n">Costo</th><th></th></tr>${H.map((x, i) => { const c = club(x.cid); return `<tr><td><b>${esc(x.n)}</b></td><td>${esc(c.name)}<br><span class="mute" style="font-size:.78rem">${lgName(c)} · ${esc(c.city)}</span></td><td>${who === 'coach' ? esc(IDLE_STY[x.sty] || x.sty) : '—'}</td><td class="n">${eur(idleStageCost(x))}</td><td class="n"><button data-idst="${i}">Chiedi</button></td></tr>`; }).join('')}</table>`}
+   <div style="margin-top:10px"><b>Vedere partite e allenamenti</b> <span class="mute">(una a settimana${home ? ', vicino a ' + esc(home.city || home.citta || '') : ''})</span></div>
+   <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px"><select id="idWa" style="width:auto">${near.map(c => `<option value="${c.id}">${esc(c.name)} · ${esc(TIERS[Math.min(c.tier, TIERS.length - 1)].name)}${I.seen[c.id] ? ' · visto ' + I.seen[c.id] + ' volte' : ''}</option>`).join('')}</select><button id="bIdWa" ${I.cd.wa && bondNow() - I.cd.wa < 1 ? 'disabled' : ''}>Vado a vedere</button></div>
+   <div style="margin-top:10px"><b>Televisione</b> ${I.op ? `<span class="pill gold">opinionista fisso · ${esc(I.op.tv)} · ${eur(I.op.fee)} a puntata</span>` : `<span class="mute">${I.tv ? I.tv + (I.tv > 1 ? ' ospitate' : ' ospitata') : 'nessuna ospitata ancora'}</span>`}</div>
+   ${I.op ? '' : `<div class="row" style="margin-top:6px"><button id="bIdTv" ${(h.rep || 0) < 12 || (I.cd.tv && bondNow() - I.cd.tv < 3) ? 'disabled' : ''}>Proponiti come ospite in tv</button>${(h.rep || 0) < 12 ? '<span class="mute" style="font-size:.8rem;margin-left:8px">serve un po\' di nome</span>' : ''}</div>`}
+   ${I.log.length ? `<p class="mute" style="font-size:.8rem;margin-top:10px">${I.log.slice(0, 4).map(x => esc(x.t)).join('<br>')}</p>` : ''}</div>`;
+}
+if (typeof document !== 'undefined') document.addEventListener('click', e => {
+  const t = e.target && e.target.closest ? e.target.closest('[data-idst],#bIdWa,#bIdTv') : null; if (!t) return;
+  let r = ''; if (t.dataset.idst != null) r = idleStage(+t.dataset.idst); else if (t.id === 'bIdWa') r = idleWatch(+document.getElementById('idWa').value); else r = idleTv();
+  if (r) toast(r); saveLocal(); render();
+});
