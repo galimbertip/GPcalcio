@@ -1004,3 +1004,14 @@ function ctxWeek() {
   }
 }
 { const _aw3 = advanceWeek; advanceWeek = function () { const r = _aw3.apply(this, arguments); try { ctxWeek(); } catch (e) { console.error(e); } return r; }; }
+
+/* V.0.60.1 — il procuratore ti segue anche dopo: da calciatore ad allenatore o dirigente, e tra panchina e scrivania */
+function agCarry(to) {
+  if (!to || to.agent) return;
+  const src = [S.player && S.player.agent && S.player.agent !== true ? S.player.agent : null, S.coach && S.coach !== to ? S.coach.agent : null, S.exec && S.exec !== to ? S.exec.agent : null].find(Boolean);
+  if (!src) return;
+  to.agent = Object.assign({}, src); delete to.mand;
+  addMsg('Il tuo procuratore', src.n + ' ti segue anche adesso', `«Abbiamo fatto tanta strada insieme: non ti lascio adesso.» ${src.n} continua a curare i tuoi interessi nel nuovo capitolo, alle stesse condizioni. Puoi sempre cambiarlo dalla pagina Lavoro.`);
+}
+{ const _ic = initCoach; initCoach = function () { const r = _ic.apply(this, arguments); try { agCarry(S.coach); } catch (e) { } return r; }; }
+{ const _ie = initExec; initExec = function () { const r = _ie.apply(this, arguments); try { agCarry(S.exec); } catch (e) { } return r; }; }

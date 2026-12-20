@@ -652,11 +652,11 @@ function vitaWeek() {
   if (pa && pa.conv && !pa.sp && !pa.wed && now - pa.since >= 90 && pa.v >= 65 && age >= 22 && cdOk('v_proposta', 40)) L.push('v_proposta');
   if (pa && (pa.sp || (pa.conv && now - pa.since >= 120)) && !v.att && !v.trying && v.figli.length < 3 && age >= 23 && age <= 45 && pa.v >= 55 && !v.figli.some(f => now - f.b < 78) && cdOk('v_figlio', 52 + v.figli.length * 52)) L.push('v_figlio');
   if (pa && pa.v < 32 && cdOk('v_crisi', 12)) L.push('v_crisi');
-  if (pa && matchSoon && cdOk('v_anniv', 52)) L.push('v_anniv');
+  if (pa && matchSoon && vitaWork() && cdOk('v_anniv', 52)) L.push('v_anniv');
   if (pa && !pa.dist && cdOk('v_suoceri', 40)) L.push('v_suoceri');
   { const why = vitaJobMove(pa), nk = v.figli.filter(f => vitaAge(f.b) <= 18).length;   // V.0.44.0: un lavoro lontano capita di rado, a chi fa un mestiere dove succede, e quasi mai con tanti figli piccoli
     if (pa && !pa.dist && why && now - pa.since >= 52 && cdOk('v_lavlei', 260) && (v.moves || 0) < 2 && R() < (nk ? (nk >= 3 ? 0.12 : 0.35) : 1)) L.push('v_lavlei'); }
-  if (v.figli.some(f => vitaAge(f.b) >= 4 && vitaAge(f.b) <= 11) && inSeason() && cdOk('v_recita', 40)) L.push('v_recita');
+  if (v.figli.some(f => vitaAge(f.b) >= 4 && vitaAge(f.b) <= 11) && inSeason() && vitaWork() && cdOk('v_recita', 40)) L.push('v_recita');
   if (v.figli.some(f => vitaAge(f.b) >= 5 && vitaAge(f.b) <= 14) && cdOk('v_figliocalcio', 100)) L.push('v_figliocalcio');
   if (v.figli.some(f => vitaAge(f.b) <= 10) && cdOk('v_kfebbre', 30)) L.push('v_kfebbre');
   if (v.figli.some(f => vitaAge(f.b) >= 2 && vitaAge(f.b) <= 12) && cdOk('v_kcompl', 40)) L.push('v_kcompl');
@@ -825,7 +825,7 @@ function VF() {   // famiglia e amici: si creano la prima volta che servono (anc
   return v;
 }
 function vaAge(nato) { return Math.floor((bondNow() - nato) / 52); }
-function vaJobOf(p) { const a = vaAge(p.nato); if (a < 6) return 'all\'asilo'; if (a < 14) return 'va a scuola'; if (a < 19) return 'studia alle superiori'; if (a < 24 && !p.job) return 'studia all\'università'; if (a >= 67) return 'in pensione'; return p.job || (p.job = pick(p.g === 'f' ? VA_JOB_F : VA_JOB)); }
+function vaJobOf(p) { const a = vaAge(p.nato); if (a < 6) return 'all\'asilo'; if (a < 14) return 'va a scuola'; if (a < 19) return 'studia alle superiori'; if (a < 24 && !p.job) return 'studia all\'università'; if (a >= 67) return 'in pensione'; if (p.job && a >= 26 && /student/.test(p.job)) p.job = null; return p.job || (p.job = pick((p.g === 'f' ? VA_JOB_F : VA_JOB).filter(j => a < 26 || !/student/.test(j)))); }
 function vaAll() { const v = VF(); return v.fam.gen.concat(v.fam.fr, v.amici); }
 function vaFind(id) { return vaAll().find(x => x.id === id); }
 function vaName(p) { return p.r ? (p.id === 'pa' || p.id === 'ma' ? p.r : p.r + ' ' + p.n) : p.n; }
@@ -1013,7 +1013,7 @@ function vaBtns(p, ks) { return ks.map(k => `<button data-va="${k}:${p.id}" styl
 function vitaPage() {
   const v = VF(), pa = v.partner, age = ageNow(), now = bondNow();
   const famRows = v.fam.gen.concat(v.fam.fr).map(p => `<tr><td><b>${esc(p.r[0].toUpperCase() + p.r.slice(1))}</b><br>${esc(p.n)} ${esc(p.c)}</td><td class="n">${vaAge(p.nato)}</td><td>${esc(vaJobOf(p))}</td><td style="white-space:nowrap">${vaBar(p.v)}</td><td class="mute">${vaLast(p)}</td><td>${vaBtns(p, vaAtHome() ? ['tempo'] : p.id === 'pa' || p.id === 'ma' ? (vaParFar() ? ['chiama', 'visita', 'ospiti'] : ['chiama', 'pranzo']) : vaParFar() ? ['chiama', 'regalo'] : ['chiama', 'uscita'])}</td></tr>`).join('');
-  const figli = v.figli.map(f => `<tr><td><b>${f.g === 'f' ? 'Figlia' : 'Figlio'}</b><br>${esc(f.n)}</td><td class="n">${vitaAge(f.b) < 1 ? Math.max(0, Math.round((now - f.b) / 4.3)) + ' mesi' : vitaAge(f.b)}</td><td>${vitaAge(f.b) < 3 ? 'piccolissim' + (f.g === 'f' ? 'a' : 'o') : vitaAge(f.b) < 6 ? 'all\'asilo' : vitaAge(f.b) < 19 ? 'va a scuola' : 'grande ormai'}</td><td colspan="3" class="mute">${vitaAge(f.b) >= 5 && vitaAge(f.b) <= 14 ? 'gioca a pallone anche lui' : ''}</td></tr>`).join('');
+  const figli = v.figli.map((f, i) => `<tr><td><b>${f.g === 'f' ? 'Figlia' : 'Figlio'}</b><br>${esc(f.n)}</td><td class="n">${vitaAge(f.b) < 1 ? Math.max(0, Math.round((now - f.b) / 4.3)) + ' mesi' : vitaAge(f.b)}</td><td>${vitaAge(f.b) < 3 ? 'piccolissim' + (f.g === 'f' ? 'a' : 'o') : vitaAge(f.b) < 6 ? 'all\'asilo' : vitaAge(f.b) < 19 ? 'va a scuola' : 'grande ormai'}</td><td style="white-space:nowrap">${vaBar(kidV(f))}</td><td class="mute">${kidNote(f)}</td><td>${kidBtns(f, i)}</td></tr>`).join('');
   const amRows = v.amici.slice().sort((a, b) => b.v - a.v).map(a => `<tr><td><b>${esc(a.n)} ${esc(a.c)}</b><br><span class="mute" style="font-size:.78rem">${esc(vaHowG(a.how, a.g))}</span></td><td class="n">${a.eta + Math.floor((now - a.b) / 52)}</td><td>${esc(a.job || (age < 14 ? 'va a scuola' : ''))}${a.lontano ? '<br><span class="mute">vive a ' + esc(a.lontano) + '</span>' : ''}${a.sp ? '<br><span class="mute">sposato</span>' : ''}</td><td style="white-space:nowrap">${vaBar(a.v)}</td><td class="mute">${vaLast(a)}</td><td>${vaBtns(a, a.lontano || vgFriendKm(a) > 60 ? ['chiama', 'regalo'] : age < 14 ? ['gioca', 'parco'] : ['chiama', 'uscita', age >= 18 ? 'serata' : 'regalo'])}</td></tr>`).join('');
   const calcio = typeof bonds === 'function' ? Object.values(bonds()).filter(b => b.v >= 35).sort((a, b) => b.v - a.v).slice(0, 8) : [];
   const g = pa ? vitaPn(pa.g) : null;
@@ -1052,6 +1052,7 @@ function vaPartnerAct(k) {
 function vitaPageBind() {
   vitaBind();
   document.querySelectorAll('[data-va]').forEach(b => b.onclick = () => { const [k, id] = b.dataset.va.split(':'); toast(vaAct(id, k)); saveLocal(); render(); });
+  document.querySelectorAll('[data-kid]').forEach(b => b.onclick = () => { const [k, i] = b.dataset.kid.split(':'); toast(kidAct(+i, k)); saveLocal(); render(); });
   document.querySelectorAll('[data-vp]').forEach(b => b.onclick = () => { toast(vaPartnerAct(b.dataset.vp)); saveLocal(); render(); });
 }
 
@@ -1514,3 +1515,45 @@ if (typeof EVENTS !== 'undefined') EVENTS.push(
   } catch (e) { }
   return r; }; }
 { const _st = vitaStato; vitaStato = function (pa) { if (pa && pa.sp && pa.g === 'm') return 'uniti civilmente: è tuo marito' + (pa.dist ? ' · a distanza' : ''); return _st.apply(this, arguments); }; }
+
+/* V.0.60.1 — hai un lavoro da cui assentarti? E i figli: cose da fare insieme a ogni età */
+function vitaWork() { const w = vitaWho(); if (w === 'player') return S.player.status !== 'retired' && !!myClub(); if (w === 'coach') return !!(S.coach && S.coach.job); return !!(S.exec && S.exec.job); }
+{ const ev = EVENTS.find(e => e.k === 'v_kfebbre'); if (ev) { const o0 = ev.o[0];
+  ev.o[0] = [(c, d) => vitaWork() ? (typeof o0[0] === 'function' ? o0[0](c, d) : o0[0]) : 'Resto a casa con ' + (d && d.g === 'f' ? 'lei' : 'lui'), (c, m) => vitaWork() ? o0[1](c, m) : vitaFx({ ser: 6, v: 4, _r: `Notte sul divano con ${m.data.n} addosso. Almeno il tempo non ti manca. La mattina dopo la febbre era scesa.` })];
+  const b0 = ev.b; ev.b = (c, d) => b0(c, d).replace(': domani c\'è la partita', vitaWork() ? ': domani c\'è la partita' : ''); } }
+{ const ev = EVENTS.find(e => e.k === 'v_nascita'); if (ev) { const b0 = ev.b, o1 = ev.o[1];
+  ev.b = (c, d) => { const t = b0(c, d); return vitaWork() ? t : t.replace('Il lavoro ti aspetta.', 'Per fortuna adesso il tempo non ti manca.'); };
+  ev.o[1] = [c => vitaWork() ? (typeof o1[0] === 'function' ? o1[0](c) : o1[0]) : 'Mi rimetto subito a cercare lavoro', o1[1]]; } }
+{ const ev = EVENTS.find(e => e.k === 'v_figliocalcio'); if (ev) { const kid = () => V().figli.find(x => vitaAge(x.b) >= 5 && vitaAge(x.b) <= 14) || V().figli[0];
+  const a0 = ev.o[0][1], a1 = ev.o[1][1];
+  ev.o[0][1] = (c, m) => { const f = kid(); if (f) { f.cal = 1; f.v = clamp(kidV(f) + 6, 0, 100); } return a0(c, m); };
+  ev.o[1][1] = (c, m) => { const f = kid(); if (f) f.sport = f.g === 'f' ? 'pallavolo' : 'basket'; return a1(c, m); }; } }
+function kidV(f) { return f.v == null ? 70 : f.v; }
+function kidNote(f) { const a = vitaAge(f.b), lc = f.lc != null ? vaLast(f) : ''; const sp = f.cal ? 'gioca a calcio' : f.sport ? 'fa ' + f.sport : ''; return [sp, lc && a >= 1 ? 'insieme ' + lc : ''].filter(Boolean).join('<br>'); }
+const KID_ACT = {
+  coccole: { n: 'Un pomeriggio con ' , min: 0, max: 2, cd: 2, cost: 0, dv: 6, ser: 4, t: ['Sul tappeto a giocare: ride per ogni cosa.', 'Lo porti in passeggino al parco: si addormenta dopo dieci minuti.'] },
+  parco: { n: 'Al parco a tirare due calci', min: 3, max: 12, cd: 2, cost: 0, dv: 7, ser: 3, t: ['Due ore di pallone fino a che fa buio.', 'Ti sfida ai rigori e vuole vincere a tutti i costi.'] },
+  gita: { n: 'Una gita la domenica', min: 3, max: 17, cd: 6, cost: 60, dv: 9, ser: 4, sun: 1, t: ['Lago, panino e bici: tornate a casa stanchi e contenti.', 'Lo zoo, poi il gelato: «Domenica prossima ancora?»'] },
+  compiti: { n: 'I compiti insieme', min: 6, max: 14, cd: 2, cost: 0, dv: 4, ser: 1, t: ['Le frazioni non sono il tuo forte, ma ce la fate.', 'Ripassate geografia: sa tutte le capitali, tu no.'] },
+  play: { n: 'Una sfida alla Play', min: 8, max: 19, cd: 2, cost: 0, dv: 6, ser: 3, t: ['Ti batte 4-1 e non smette di prenderti in giro.', 'Finale all\'ultimo minuto: rivincita domani.'] },
+  stadio: { n: 'Allo stadio insieme', min: 6, max: 30, cd: 6, cost: 50, dv: 9, ser: 3, t: ['Sciarpa, panino e cori: una giornata vostra.', 'Ti chiede di spiegargli il fuorigioco, poi lo spiega lui a te.'] },
+  allen: { n: 'Accompagnarlo all\'allenamento', min: 5, max: 17, cd: 2, cost: 0, dv: 6, ser: 2, cal: 1, t: ['In macchina parlate di tutto. Poi lo guardi dalla rete.', 'Il mister ti saluta: «Ha un bel sinistro».'] },
+  parla: { n: 'Una chiacchierata', min: 11, max: 99, cd: 3, cost: 0, dv: 6, ser: 2, t: ['Ti racconta di scuola, degli amici e di una persona che le/gli piace.', 'All\'inizio monosillabi, poi parla per un\'ora.'] },
+  cena: { n: 'Una cena fuori, voi due', min: 14, max: 99, cd: 6, cost: 60, dv: 9, ser: 3, t: ['Pizza e confidenze: sta diventando grande.', 'Ti chiede consigli sul futuro. Ascolti più di quanto parli.'] },
+  regalo: { n: 'Un regalo', min: 2, max: 99, cd: 20, cost: 80, dv: 6, ser: 1, t: ['Lo apre e ti salta al collo.', 'Azzeccato: non se lo aspettava.'] }
+};
+function kidActs(f) { const a = vitaAge(f.b); return Object.keys(KID_ACT).filter(k => { const x = KID_ACT[k]; return a >= x.min && a <= x.max && (!x.cal || f.cal); }); }
+function kidBtns(f, i) { const v = V(), now = bondNow(); return kidActs(f).map(k => { const x = KID_ACT[k], ck = 'kid' + k + i, wait = v.cd[ck] && now - v.cd[ck] < x.cd;
+  const lab = k === 'coccole' ? x.n + (f.g === 'f' ? 'lei' : 'lui') : x.n.replace('Accompagnarlo', f.g === 'f' ? 'Accompagnarla' : 'Accompagnarlo');
+  return `<button data-kid="${k}:${i}" style="margin:2px" ${wait ? 'disabled title="Lo hai fatto da poco"' : ''}>${esc(lab)}${x.cost ? ' · ' + eur(x.cost) : ''}</button>`; }).join(''); }
+function kidAct(i, k) {
+  const v = V(), f = v.figli[i], x = KID_ACT[k], now = bondNow(); if (!f || !x || !kidActs(f).includes(k)) return '';
+  const ck = 'kid' + k + i; if (v.cd[ck] && now - v.cd[ck] < x.cd) return 'Lo hai fatto da poco';
+  if (x.cost && (S.player.money || 0) < x.cost) return 'Non hai abbastanza soldi';
+  v.cd[ck] = now; f.lc = now; if (x.cost) S.player.money = Math.max(0, S.player.money - x.cost);
+  const dv = x.dv + (kidV(f) < 45 ? 3 : 0); f.v = clamp(kidV(f) + dv, 0, 100); v.ser = clamp(v.ser + x.ser, 0, 100);
+  let extra = ''; if (x.sun && vitaSunBusy()) { extra = ' Era il giorno della partita: siete andati il lunedì.'; }
+  return `${f.n}: ${pick(x.t).replace('le/gli', f.g === 'f' ? 'le' : 'gli').replace('Lo ', f.g === 'f' ? 'La ' : 'Lo ').replace(' lo ', f.g === 'f' ? ' la ' : ' lo ')} (rapporto +${dv}, serenità +${x.ser}${x.cost ? ', ' + eur(x.cost) : ''})${extra}`;
+}
+// il rapporto con i figli si consuma piano se non passi tempo con loro (più in fretta da adolescenti)
+{ const _vw = vaWeek; vaWeek = function () { const r = _vw.apply(this, arguments); const v = S.vita; if (v && v.figli) v.figli.forEach(f => { const a = vitaAge(f.b); if (a < 1) return; const d = a >= 13 && a <= 18 ? 0.35 : 0.2; f.v = clamp(kidV(f) - d + (kidV(f) < 40 && v.partner ? 0.1 : 0), 15, 100); }); return r; }; }

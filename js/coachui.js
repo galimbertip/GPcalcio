@@ -61,14 +61,15 @@ function jobOfferBox(m) {
   const o = m.offer, c = club(o.clubId), q = !!S.coach && qualified(o.clubId, o.team, o.role);
   return `<div class="card" style="margin-top:14px;background:var(--panel2)"><div class="row">${crest(c, true)}<div><b>${esc(c.name)}</b><br>
     <span class="mute">${esc(teamLabel(o.clubId, o.team))} · ${lgName(c)} · ${esc(c.city)}</span></div></div>
-    <div class="kv" style="margin-top:10px"><span>Ruolo</span><span>${RUOLI_T[o.role]}</span><span>Licenza richiesta</span><span>${reqLabel(reqFor(o.clubId, o.team, o.role))} ${q ? '<span class="ok-t">✔</span>' : '<span class="bad-t">✖</span>'}</span>
+    <div class="kv" style="margin-top:10px">${typeof jobGeo === 'function' ? (g => `<span>Dove</span><span>${esc(g.city)}${g.reg ? ', ' + esc(g.reg) : ''}${g.km < 9999 ? ' · ' + g.km + ' km da casa' : ''} · <b>${esc(g.mvT)}</b></span>`)(jobGeo(c)) : ''}<span>Ruolo</span><span>${RUOLI_T[o.role]}</span><span>Licenza richiesta</span><span>${reqLabel(reqFor(o.clubId, o.team, o.role))} ${q ? '<span class="ok-t">✔</span>' : '<span class="bad-t">✖</span>'}</span>
     <span>Durata</span><span>${o.years} ${o.years > 1 ? 'stagioni' : 'stagione'}</span><span>Compenso</span><span>${o.salary ? eur(o.salary) + ' / stagione' : 'rimborso spese'}</span></div>
     ${m.state === 'open' ? `<div class="row" style="margin-top:14px"><button class="ok" data-acc="${m.id}" ${q ? '' : 'disabled'}>Accetta</button><button class="no" data-dec="${m.id}">Rifiuta</button></div>` : ''}</div>`;
 }
 
 CVIEWS.lavoro = () => {
   const co = S.coach, j = co.job, p = S.player;
-  const list = co.vac.slice().sort((a, b) => prestige(b.clubId, b.team, b.role) - prestige(a.clubId, a.team, a.role));
+  const all = co.vac.slice().sort((a, b) => prestige(b.clubId, b.team, b.role) - prestige(a.clubId, a.team, a.role)), jf = jobFilt(co);
+  const list = all.filter(v => jobOk(club(v.clubId), jf, qualified(v.clubId, v.team, v.role)));
   const pend = new Set(co.apps.map(a => a.vid));
   return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">
    <div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Dietro la scrivania?</h3><span class="mute">Puoi lasciare la panchina e iniziare la carriera da dirigente: osservatore, responsabile del vivaio, DS o direttore tecnico.</span></div><button id="bToExec">Passa a dirigente…</button></div></div>
@@ -78,14 +79,15 @@ CVIEWS.lavoro = () => {
    ${typeof agPanelHTML === 'function' ? agPanelHTML() : ''}
    <div class="card"><h3>Panchine libere</h3>
     <p class="mute" style="font-size:.85rem;margin-top:0">Ci si candida fino a tre posti alla volta; la risposta arriva in una o due settimane. Senza la licenza richiesta dalla FIGC la società non può tesserarti.</p>
-    ${list.length ? `<table class="stack"><tr><th></th><th>Società</th><th>Squadra</th><th>Ruolo</th><th>Licenza richiesta</th><th>Prestigio</th><th class="n">Distanza</th><th></th></tr>
+    ${jobFiltHTML(co, list.length, all.length)}
+    ${list.length ? `<table class="stack"><tr><th></th><th>Società</th><th>Città</th><th>Squadra</th><th>Ruolo</th><th>Licenza richiesta</th><th>Prestigio</th><th class="n">Da casa</th><th></th></tr>
     ${list.map(v => {
       const c = club(v.clubId), r = reqFor(v.clubId, v.team, v.role), q = qualified(v.clubId, v.team, v.role);
-      return `<tr><td>${crest(c)}</td><td><b>${esc(c.name)}</b><br><span class="mute" style="font-size:.78rem">${lgName(c)}</span></td><td>${esc(teamLabel(v.clubId, v.team))}</td><td>${RUOLI_T[v.role]}</td>
+      return `<tr><td>${crest(c)}</td><td><b>${esc(c.name)}</b><br><span class="mute" style="font-size:.78rem">${lgName(c)}</span></td><td>${jobGeoCell(c)}</td><td>${esc(teamLabel(v.clubId, v.team))}</td><td>${RUOLI_T[v.role]}</td>
        <td>${reqLabel(r)} ${q ? '<span class="ok-t">✔</span>' : '<span class="bad-t">✖</span>'}</td><td>${starStr(clamp(prestige(v.clubId, v.team, v.role) / 16, 0.5, 5))}</td>
-       <td class="n">${c.nat ? esc((FXN[c.nat] && FXN[c.nat].paese) || c.nat) : Math.round(cityDist(c, p) * 11) + ' km'}</td>
+       <td class="n">${jobMoveCell(c)}</td>
        <td class="n">${pend.has(v.id) ? '<span class="pill">candidato</span>' : `<button class="pri" data-ap="${v.id}" ${q ? '' : 'disabled'}>Candidati</button>`}</td></tr>`;
-    }).join('')}</table>` : '<p class="mute">Nessun posto libero al momento: riprova tra qualche settimana (il mercato si muove soprattutto d\'estate).</p>'}
+    }).join('')}</table>` : all.length ? '<p class="mute">Nessun posto con questi filtri: allarga la zona.</p>' : '<p class="mute">Nessun posto libero al momento: riprova tra qualche settimana (il mercato si muove soprattutto d\'estate).</p>'}
    </div></div>`;
 };
 CBIND.lavoro = () => {

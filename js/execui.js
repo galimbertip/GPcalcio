@@ -63,14 +63,15 @@ function execOfferBox(m) {
   }
   const rq = S.exec && m.type === 'execjob' ? execReq(o.clubId, o.role) : { ok: true, txt: '' };
   return `<div class="card" style="margin-top:14px;background:var(--panel2)"><div class="row">${crest(c, true)}<div><b>${esc(c.name)}</b><br><span class="mute">${lgName(c)} · ${esc(c.city)}</span></div></div>
-    <div class="kv" style="margin-top:10px"><span>Ruolo</span><span>${EROLE[o.role]}</span>${rq.txt ? `<span>Qualifica richiesta</span><span>${esc(rq.txt)} ${rq.ok ? '<span class="ok-t">✔</span>' : '<span class="bad-t">✖</span>'}</span>` : ''}
+    <div class="kv" style="margin-top:10px">${typeof jobGeo === 'function' ? (g => `<span>Dove</span><span>${esc(g.city)}${g.reg ? ', ' + esc(g.reg) : ''}${g.km < 9999 ? ' · ' + g.km + ' km da casa' : ''} · <b>${esc(g.mvT)}</b></span>`)(jobGeo(c)) : ''}<span>Ruolo</span><span>${EROLE[o.role]}</span>${rq.txt ? `<span>Qualifica richiesta</span><span>${esc(rq.txt)} ${rq.ok ? '<span class="ok-t">✔</span>' : '<span class="bad-t">✖</span>'}</span>` : ''}
     <span>Durata</span><span>${o.years} ${o.years > 1 ? 'stagioni' : 'stagione'}</span>${o.salary ? `<span>Compenso</span><span>${eur(o.salary)} / stagione</span>` : ''}</div>
     ${m.state === 'open' ? `<div class="row" style="margin-top:12px"><button class="ok" data-acc="${m.id}" ${rq.ok ? '' : 'disabled'}>Accetta</button><button class="no" data-dec="${m.id}">Rifiuta</button></div>` : ''}</div>`;
 }
 
 XVIEWS.lavoro = () => {
   const e = S.exec, j = e.job, p = S.player;
-  const list = e.vac.slice().sort((a, b) => execPrestige(b.clubId, b.role) - execPrestige(a.clubId, a.role));
+  const all = e.vac.slice().sort((a, b) => execPrestige(b.clubId, b.role) - execPrestige(a.clubId, a.role)), jf = jobFilt(e);
+  const list = all.filter(v => jobOk(club(v.clubId), jf, execReq(v.clubId, v.role).ok));
   const pend = new Set(e.apps.map(a => a.vid));
   return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">
    <div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Tornare ad allenare?</h3><span class="mute">Puoi lasciare la scrivania e tornare in panchina: patentini, qualità e storico da allenatore restano tuoi${S.coach ? '' : ' (se non hai patentini, si parte dal corso propedeutico)'}.</span></div><button id="bToCoach">Torna in panchina…</button></div></div>
@@ -79,12 +80,13 @@ XVIEWS.lavoro = () => {
    ${typeof agPanelHTML === 'function' ? agPanelHTML() : ''}
    ${j && j.role === 'pres' ? '' : `<div class="card"><h3>Incarichi liberi</h3>
     <p class="mute" style="font-size:.85rem;margin-top:0">Osservatore e responsabile del settore giovanile non richiedono qualifiche. Il DS nei professionisti deve essere iscritto all'Elenco Speciale; il DT, nel gioco, deve avere un patentino alto da allenatore.</p>
-    ${list.length ? `<table class="stack"><tr><th></th><th>Società</th><th>Pos.</th><th>Qualifica</th><th>Prestigio</th><th class="n">Distanza</th><th></th></tr>
+    ${jobFiltHTML(e, list.length, all.length)}
+    ${list.length ? `<table class="stack"><tr><th></th><th>Società</th><th>Città</th><th>Pos.</th><th>Qualifica</th><th>Prestigio</th><th class="n">Da casa</th><th></th></tr>
     ${list.map(v => { const c = club(v.clubId), rq = execReq(v.clubId, v.role);
-      return `<tr><td>${crest(c)}</td><td><b>${esc(c.name)}</b><br><span class="mute" style="font-size:.78rem">${lgName(c)}</span></td><td>${EROLE[v.role]}</td>
+      return `<tr><td>${crest(c)}</td><td><b>${esc(c.name)}</b><br><span class="mute" style="font-size:.78rem">${lgName(c)}</span></td><td>${jobGeoCell(c)}</td><td>${EROLE[v.role]}</td>
        <td>${esc(rq.txt)} ${rq.ok ? '<span class="ok-t">✔</span>' : '<span class="bad-t">✖</span>'}</td><td>${starStr(clamp(execPrestige(v.clubId, v.role) / 17, 0.5, 5))}</td>
-       <td class="n">${c.nat ? esc((FXN[c.nat] && FXN[c.nat].paese) || c.nat) : Math.round(cityDist(c, p) * 11) + ' km'}</td><td class="n">${pend.has(v.id) ? '<span class="pill">candidato</span>' : `<button class="pri" data-ap="${v.id}" ${rq.ok ? '' : 'disabled'}>Candidati</button>`}</td></tr>`; }).join('')}</table>`
-      : '<p class="mute">Nessun incarico libero al momento.</p>'}</div>`}</div>`;
+       <td class="n">${jobMoveCell(c)}</td><td class="n">${pend.has(v.id) ? '<span class="pill">candidato</span>' : `<button class="pri" data-ap="${v.id}" ${rq.ok ? '' : 'disabled'}>Candidati</button>`}</td></tr>`; }).join('')}</table>`
+      : all.length ? '<p class="mute">Nessun incarico con questi filtri: allarga la zona.</p>' : '<p class="mute">Nessun incarico libero al momento.</p>'}</div>`}</div>`;
 };
 XBIND.lavoro = () => {
   $('#bToCoach').onclick = async () => {

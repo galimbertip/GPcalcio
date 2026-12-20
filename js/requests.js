@@ -188,7 +188,7 @@ const AG_ST = { dipl: 'diplomatico', aggr: 'aggressivo', ris: 'riservato' };
 const AG_AGENZ = ['Sport Management', 'Football Consulting', 'Pro Players Agency', 'Calcio & Talenti', 'Global Soccer', 'Tricolore Sport', 'Gol Agency', 'Linea di Porta', 'Fuorigioco Management', 'Area Tecnica', 'Primo Palo', 'Panchina Lunga'];
 const AG_MK = { trasf: 'Cambiare squadra', stip: 'Aumento di stipendio', rinn: 'Rinnovo del contratto', prest: 'Andare in prestito per giocare' };
 const AG_MODE = { disc: 'Discreto: sonda il mercato senza clamore', evid: 'Evidente: fa uscire la notizia e mette pressione' };
-const AG_ZONE = { any: 'tutta Italia', casa: 'vicino a casa (entro 60 km)', nord: 'Nord Italia', centro: 'Centro Italia', sud: 'Sud e isole', estero: 'Italia ed estero', solo: 'solo all\'estero' };
+const AG_ZONE = { any: 'tutta Italia', casa: 'vicino a casa (entro 60 km)', pend: 'senza trasferirmi (entro 150 km)', reg: 'nella mia regione', nord: 'Nord Italia', centro: 'Centro Italia', sud: 'Sud e isole', estero: 'Italia ed estero', solo: 'solo all\'estero' };
 function agNatName(n) { const w = typeof WD !== 'undefined' && WD.find(x => x.nat === n); return w ? w.paese : n; }
 function agNats() { return [...new Set(S.clubs.filter(c => c.nat && c.parent == null).map(c => c.nat))].sort((a, b) => agNatName(a).localeCompare(agNatName(b))); }
 function agHost() { return !S.mode || S.mode === 'player' ? S.player : S.mode === 'coach' ? S.coach : S.exec; }
@@ -258,6 +258,7 @@ function agZoneOk(c, z) {
     const M = z; if (M.naz && M.naz.length && c.nat) return M.naz.includes(c.nat);
     if (c.nat) return M.z === 'estero' || M.z === 'solo';
     if (M.z === 'solo') return false;
+    if (M.z === 'pend' || M.z === 'reg') return typeof jobOk === 'function' ? jobOk(c, { z: M.z }, true) : true;
     if (M.z === 'casa') { const h = (S.vita && (S.vita.seek || S.vita.home)) || S.player; return h && h.geo != null && cityDist(c, h) * 11 <= (S.vita && S.vita.seek && S.vita.seek.km || 60); }
     return agZoneOk(c, M.z === 'estero' ? 'any' : M.z);
   }
@@ -467,4 +468,55 @@ function agTargetOk(x, M) {
   if (r === 'chioccia') return a >= 29 && (x.youth || 40) >= 50;
   if (r === 'promessa') return a <= 23 && x.str >= ov - 1;
   return true;
+}
+
+/* V.0.60.1 — posti di lavoro per zona: città, regione, distanza da casa e se serve trasferirsi */
+const PROV_REG = (() => { const R0 = {
+  'Piemonte': 'TO VC NO CN AT AL BI VB', "Valle d'Aosta": 'AO', 'Lombardia': 'VA CO SO MI BG BS PV CR MN LC LO MB', 'Trentino-Alto Adige': 'BZ TN',
+  'Veneto': 'VR VI BL TV VE PD RO', 'Friuli-Venezia Giulia': 'UD GO TS PN', 'Liguria': 'IM SV GE SP', 'Emilia-Romagna': 'PC PR RE MO BO FE RA FC RN',
+  'Toscana': 'MS LU PT FI LI PI AR SI GR PO', 'Umbria': 'PG TR', 'Marche': 'PU AN MC AP FM', 'Lazio': 'VT RI RM LT FR', 'Abruzzo': 'AQ TE PE CH',
+  'Molise': 'CB IS', 'Campania': 'CE BN NA AV SA', 'Puglia': 'FG BA TA BR LE BT', 'Basilicata': 'PZ MT', 'Calabria': 'CS CZ RC KR VV',
+  'Sicilia': 'TP PA ME AG CL EN CT RG SR', 'Sardegna': 'SS NU CA OR SU' }; const o = {}; for (const r in R0) R0[r].split(' ').forEach(s => o[s] = r); return o; })();
+let _cregC = null, _cgeo = null;
+function cityReg(city) {
+  if (!city || typeof PROV === 'undefined') return '';
+  const p = PROV[city]; if (p) return PROV_REG[p] || '';
+  _cregC = _cregC || {}; if (_cregC[city] != null) return _cregC[city];
+  if (!_cgeo) { _cgeo = {}; CITIES.forEach(c => { if (_cgeo[c[0]] == null) _cgeo[c[0]] = c[1]; }); }
+  const g = _cgeo[city], l = LON[city]; let best = '', bd = 1e9;
+  if (g != null && l != null) for (const n in PROV) { const gg = _cgeo[n], ll = LON[n]; if (gg == null || ll == null) continue; const d = (gg - g) * (gg - g) + ((ll - l) * 1.4) * ((ll - l) * 1.4); if (d < bd) { bd = d; best = PROV_REG[PROV[n]] || ''; } }
+  return (_cregC[city] = best);
+}
+function jobHome() { const v = S.vita; return v && v.home && v.home.geo != null ? v.home : S.player; }
+function jobGeo(c) {
+  if (c.nat) { const paese = (FXN[c.nat] && FXN[c.nat].paese) || c.nat; return { city: c.city, reg: paese, km: 9999, mv: 'estero', mvT: 'trasferimento all\'estero' }; }
+  const h = jobHome(), km = h && h.geo != null && !h.nat ? Math.round(cityDist(c, h) * 11) : 9999;
+  return { city: c.city, reg: cityReg(c.city), km, mv: km <= 60 ? 'casa' : km <= 150 ? 'pend' : 'tras', mvT: km <= 60 ? 'da casa' : km <= 150 ? 'pendolare' : 'serve trasferirsi' };
+}
+const JOB_Z = { any: 'Tutte le zone', casa: 'Vicino a casa (entro 60 km)', pend: 'Senza trasferirmi (entro 150 km)', reg: 'Nella mia regione', nord: 'Nord Italia', centro: 'Centro Italia', sud: 'Sud e isole', ita: 'Solo Italia', estero: 'Solo estero' };
+function jobFilt(h) { h.jf = h.jf || { z: 'any', lic: 0 }; return h.jf; }
+function jobOk(c, f, ok) {
+  if (f.lic && !ok) return false;
+  const g = jobGeo(c), z = f.z || 'any';
+  if (z === 'any') return true; if (z === 'estero') return !!c.nat; if (c.nat) return false;
+  if (z === 'ita') return true; if (z === 'casa') return g.km <= 60; if (z === 'pend') return g.km <= 150;
+  if (z === 'reg') return g.reg && g.reg === cityReg(jobHome().city || jobHome().citta);
+  if (PROV_REG && Object.values(PROV_REG).includes(z)) return g.reg === z;
+  return agZoneOk(c, z);
+}
+function jobFiltHTML(h, n, tot) {
+  const f = jobFilt(h), regs = [...new Set(Object.values(PROV_REG))].sort(), hc = jobHome();
+  return `<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 8px"><select data-jfz style="width:auto">${Object.entries(JOB_Z).map(([k, t]) => `<option value="${k}" ${f.z === k ? 'selected' : ''}>${esc(t)}</option>`).join('')}<optgroup label="Regione">${regs.map(r => `<option value="${esc(r)}" ${f.z === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}</optgroup></select>
+    <label class="mute" style="font-size:.85rem"><input type="checkbox" data-jfl ${f.lic ? 'checked' : ''} style="width:auto"> solo dove ho i requisiti</label>
+    <span class="mute" style="font-size:.8rem">${n} su ${tot} · casa: ${esc((hc && (hc.city || hc.citta)) || '')}${hc && cityReg(hc.city || hc.citta) ? ' (' + esc(cityReg(hc.city || hc.citta)) + ')' : ''}</span></div>`;
+}
+function jobGeoCell(c) { const g = jobGeo(c); return `<b>${esc(g.city)}</b>${g.reg ? `<br><span class="mute" style="font-size:.78rem">${esc(g.reg)}</span>` : ''}`; }
+function jobMoveCell(c) { const g = jobGeo(c); return `${g.km < 9999 ? g.km + ' km<br>' : ''}<span class="${g.mv === 'casa' ? 'ok-t' : g.mv === 'pend' ? '' : 'bad-t'}" style="font-size:.78rem">${esc(g.mvT)}</span>`; }
+if (typeof document !== 'undefined') {
+  document.addEventListener('change', e => {
+    const t = e.target; if (!t || !t.matches || !(t.matches('[data-jfz]') || t.matches('[data-jfl]'))) return;
+    const h = S.mode === 'coach' ? S.coach : S.exec; if (!h) return; const f = jobFilt(h);
+    if (t.matches('[data-jfz]')) f.z = t.value; else f.lic = t.checked ? 1 : 0;
+    saveLocal(); render();
+  });
 }
