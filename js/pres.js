@@ -1293,3 +1293,139 @@ function futCard() {
 }
 { const _se = seasonEnd; seasonEnd = function () { const r = _se.apply(this, arguments); const L = seasonLabel(S.season), H = S.hist || [];
   if (H.some(x => x.stagione === L && /Calcio a 5|Beach soccer/.test(x.sett || ''))) { S.hist = H.filter(x => !(x.stagione === L && x.club === 'Svincolato' && !x.pres)); S.hist.forEach(x => { if (x.stagione === L && /^(Calcio a 5|Beach soccer) ·/.test(x.squadra || '')) x.squadra = 'Calcio a 11'; }); } return r; }; }
+
+/* ================= V.0.64.0 — I ruoli dello staff come in FM27, giocabili =================
+   Da allenatore: preparatore atletico, preparatore dei portieri, match analyst, allenatore dei calci piazzati.
+   Da dirigente: capo degli osservatori, responsabile dei prestiti, team manager, analista del mercato.
+   Ogni ruolo ha un focus settimanale con effetti veri, le sue situazioni in Posta e, per i tecnici nei professionisti,
+   il suo corso FIGC. Si entra con candidature e offerte, come per gli altri incarichi. */
+const SPEC = {
+  prep: { m: 'coach', n: 'Preparatore atletico', a: ['fis', 'fis', 'let'], q: { n: 'Corso FIGC di preparatore atletico', c: 1800, w: 10 }, f: { carico: 'Carichi di lavoro', prev: 'Prevenzione degli infortuni', rec: 'Recupero e freschezza' } },
+  gkc: { m: 'coach', n: 'Preparatore dei portieri', a: ['tec', 'tec', 'let'], q: { n: 'Corso FIGC per preparatori dei portieri', c: 1200, w: 8 }, f: { tec: 'Tecnica di presa e tuffo', usc: 'Uscite e gioco con i piedi', rig: 'Rigori e studio dei tiratori' } },
+  ma: { m: 'coach', n: 'Match analyst', a: ['let', 'let', 'tat'], q: { n: 'Corso FIGC di match analyst', c: 900, w: 6 }, f: { avv: 'Studio del prossimo avversario', nos: 'Analisi della nostra squadra', dati: 'Dati e report per lo staff' } },
+  cp: { m: 'coach', n: 'Allenatore dei calci piazzati', a: ['tat', 'tat', 'tec'], q: null, f: { off: 'Schemi offensivi', dif: 'Difesa sui piazzati', rig: 'Rigori e punizioni' } },
+  cs: { m: 'exec', n: 'Capo degli osservatori', a: ['val', 'val', 'ret'], f: { ita: 'Rete in Italia', est: 'Rete all\'estero', gio: 'Talenti giovani' } },
+  lm: { m: 'exec', n: 'Responsabile dei prestiti', a: ['ret', 'lea', 'val'], f: { vis: 'Visite ai giocatori in prestito', min: 'Minutaggio: telefonate alle società', rie: 'Pianificare i rientri' } },
+  tm: { m: 'exec', n: 'Team manager', a: ['lea', 'eco', 'ret'], f: { log: 'Logistica e trasferte', spo: 'Clima nello spogliatoio', lega: 'Rapporti con Lega e arbitri' } },
+  ra: { m: 'exec', n: 'Analista del mercato', a: ['val', 'tra', 'eco'], f: { dati: 'Modelli e dati', vid: 'Video e live', con: 'Contratti e occasioni' } }
+};
+const SPEC_C = Object.keys(SPEC).filter(k => SPEC[k].m === 'coach'), SPEC_X = Object.keys(SPEC).filter(k => SPEC[k].m === 'exec');
+function isSpec(r) { return !!SPEC[r]; }
+SPEC_C.forEach(k => { RUOLI_T[k] = SPEC[k].n; if (SPEC[k].q) LIC['Q' + k] = SPEC[k].q.n; });
+SPEC_X.forEach(k => { EROLE[k] = SPEC[k].n; });
+// patentini/corsi: nei professionisti servono
+{ const _rf = reqFor; reqFor = function (cid, team, role) { if (!isSpec(role)) return _rf.apply(this, arguments); const c = club(cid); return SPEC[role].q && !c.nat && c.tier <= 2 ? ['Q' + role] : []; }; }
+{ const _hl = hasLic; hasLic = function (l) { if (/^Q/.test(l)) { const co = C_(); return !!(co.sq && co.sq[l.slice(1)]); } return _hl.apply(this, arguments); }; }
+{ const _pr = prestige; prestige = function (cid, team, role) { if (!isSpec(role)) return _pr.apply(this, arguments); return _pr(cid, 'S', 'capo') * 0.4; }; }
+{ const _cs = coachSalary; coachSalary = function (cid, team, role) { if (!isSpec(role)) return _cs.apply(this, arguments); return Math.round(_cs(cid, 'S', 'capo') * 0.2 / 100) * 100; }; }
+{ const _ep = execPrestige; execPrestige = function (cid, role) { if (!isSpec(role)) return _ep.apply(this, arguments); return _ep(cid, 'ds') * ({ cs: 0.45, lm: 0.32, tm: 0.3, ra: 0.35 }[role]); }; }
+{ const _es = execSalary; execSalary = function (cid, role) { if (!isSpec(role)) return _es.apply(this, arguments); return Math.round(_es(cid, 'ds') * ({ cs: 0.3, lm: 0.2, tm: 0.2, ra: 0.22 }[role]) / 100) * 100; }; }
+// posti liberi: qualche incarico da specialista nelle società che lo prevedono
+{ const _rv = refreshVacancies; refreshVacancies = function (n) { const r = _rv.apply(this, arguments); try { const co = C_(), have = new Set(co.vac.map(vacKey)); let k = 0;
+  for (let t = 0; t < 40 && k < 2; t++) { const c = pick(itc()), role = pick(SPEC_C); if (c.tier > (role === 'prep' || role === 'gkc' ? 6 : 3)) continue; const pr = prestige(c.id, 'S', role); if (pr > co.rep + 14 || pr < co.rep - 30) continue;
+    const v = { id: ++co.vacId, clubId: c.id, team: 'S', role, exp: nowAbs() + rint(3, 8) }; if (have.has(vacKey(v))) continue; co.vac.push(v); k++; } } catch (e) { } return r; }; }
+{ const _rx = refreshExecVac; refreshExecVac = function (n) { const r = _rx.apply(this, arguments); try { const e = E_(), have = new Set(e.vac.map(v => v.clubId + v.role)); let k = 0;
+  for (let t = 0; t < 40 && k < 2; t++) { const c = pick(itc()), role = pick(SPEC_X); if (c.tier > (role === 'tm' ? 5 : 3)) continue; const pr = execPrestige(c.id, role); if (pr > e.rep + 14 || pr < e.rep - 30) continue;
+    if (have.has(c.id + role)) continue; e.vac.push({ id: ++e.vacId, clubId: c.id, role, exp: nowAbs() + rint(3, 8) }); k++; } } catch (x) { } return r; }; }
+// il lavoro di ogni settimana
+function SPS() { const h = S.mode === 'coach' ? S.coach : S.exec; if (!h || !h.job || !isSpec(h.job.role)) return null; const j = h.job; j.sp = j.sp || { f: Object.keys(SPEC[j.role].f)[0], w: 0, log: [], q: 50 }; return j.sp; }
+function spLog(t) { const s = SPS(); if (!s) return; s.log.unshift({ s: S.season, w: S.week, t }); s.log = s.log.slice(0, 10); }
+function spEv(k) { const ev = EVENTS.find(e => e.k === k); if (ev && !S.msgs.some(m => m.ev === k && m.state === 'open')) spawnEvent(ev, {}); }
+function spWeek() {
+  const s = SPS(); if (!s) return; const h = S.mode === 'coach' ? S.coach : S.exec, j = h.job, r = j.role, D = SPEC[r], inS = S.week >= 2 && S.week <= END_WEEK;
+  const k = pick(D.a); h.attrs[k] = clamp(h.attrs[k] + 0.06, 1, 20); s.w++;
+  const sk = D.m === 'coach' ? (h.attrs[D.a[0]] - 10) / 10 : (h.attrs[D.a[0]] - 10) / 10;   // quanto sei bravo nel tuo mestiere
+  s.q = clamp(s.q + (inS ? 0.6 + sk * 0.6 : 0.2) + (R() - 0.5), 0, 100);                     // il giudizio sul tuo lavoro
+  if (D.m === 'coach') {
+    const co = h, t = co.team; staffInit();
+    if (inS) { const b = 0.12 + sk * 0.1;
+      if (r === 'prep') { if (s.f === 'carico' && t) { t.forma = clamp(t.forma + 1.2, 20, 100); co.sboost += b; } if (s.f === 'prev' && t && t.roster) { const i = t.roster.find(x => x.inj > 1); if (i && R() < 0.35 + sk * 0.2) { i.inj--; } } if (s.f === 'rec' && t) { t.forma = clamp(t.forma + 0.8, 20, 100); t.morale = clamp(t.morale + 0.4, 10, 100); } }
+      else if (r === 'ma') { if (s.f === 'avv') co.sboost += b + 0.1; if (s.f === 'nos' && t) t.intesa = clamp(t.intesa + 0.6, 10, 100); if (s.f === 'dati') co.mfid = clamp(co.mfid + 0.4, 0, 100); }
+      else co.sboost += b * (s.f === 'off' || s.f === 'tec' ? 1 : 0.8);
+      if (R() < 0.12) spEv(pick({ prep: ['sp_prep_test', 'sp_prep_ko'], gkc: ['sp_gk_ball', 'sp_gk_rig'], ma: ['sp_ma_rep', 'sp_ma_mister'], cp: ['sp_cp_schema', 'sp_cp_rig'] }[r])); }
+  } else {
+    const c = club(j.clubId);
+    if (r === 'cs') { if (s.f === 'gio') c.youth = clamp(c.youth + 0.01 + sk * 0.01, 5, 95); if (S.week % 4 === 0) spSegnala(); }
+    if (r === 'lm') { if (S.week % 6 === 0) spLoanRep(); }
+    if (r === 'ra') { if (S.week % 5 === 0) spSegnala(true); }
+    if (r === 'tm' && inS && s.f === 'spo' && R() < 0.15) h.rep = clamp(h.rep + 0.2, 0, 100);
+    if (inS && R() < 0.1) spEv(pick({ cs: ['sp_cs_rete'], lm: ['sp_lm_rich'], tm: ['sp_tm_viaggio', 'sp_tm_ritardo'], ra: ['sp_ra_mod'] }[r]));
+  }
+  if (S.week === END_WEEK + 1) { const q = Math.round(s.q); h.rep = clamp(h.rep + (q - 50) / 25, 0, 100); addMsg(D.m === 'coach' ? 'Mister ' + (j.npc || '') : 'Direzione — ' + club(j.clubId).name, 'Il bilancio del tuo lavoro', `Stagione finita. Giudizio sul tuo lavoro da ${D.n.toLowerCase()}: ${q >= 70 ? 'ottimo, ti vogliono tenere e qualcuno ti ha notato' : q >= 50 ? 'buono' : q >= 35 ? 'sufficiente, si può fare di più' : 'deludente'}.`); s.q = 50 + (q - 50) / 2; }
+}
+// segnalazioni (capo osservatori, analista): giocatori veri dell'anagrafe, adatti alla società
+function spSegnala(data) {
+  const h = S.exec, j = h.job, c = club(j.clubId), s = SPS(); if (!DB) return;
+  const want = c.str, L = []; let n = 0;
+  for (const id in DB.pl) { const x = DB.pl[id]; if (++n > 6000) break; if (x.cl === j.clubId || x.cl === -2 || x.cl === -3) continue; const a = ageAtNato(x.nato);
+    if (s.f === 'gio' && a > 21) continue; if (s.f === 'est' && !(x.cl >= 0 && S.clubs[x.cl] && S.clubs[x.cl].nat)) continue; if (s.f === 'ita' && x.cl >= 0 && S.clubs[x.cl] && S.clubs[x.cl].nat) continue;
+    if (x.ovr >= want - 4 && x.ovr <= want + 6 && (x.pa || x.ovr) >= x.ovr) L.push(x); }
+  const pk = L.sort(() => R() - 0.5).slice(0, 3); if (!pk.length) return;
+  const nm = x => `${x.nome} ${x.cognome} (${Math.floor(ageAtNato(x.nato))} anni, ${x.ruolo}, ${x.cl >= 0 && S.clubs[x.cl] ? S.clubs[x.cl].name : 'svincolato'})`;
+  addMsg(data ? 'Ufficio analisi' : 'Rete osservatori', data ? 'Report: tre occasioni' : 'Le segnalazioni del mese', `${data ? 'Dai numeri e dai video' : 'I tuoi osservatori'} hanno trovato:\n` + pk.map(nm).join('\n') + `\n\nLe hai girate al direttore sportivo.`);
+  if (R() < 0.18 + (h.attrs.val - 10) / 40) { const x = pk[0]; spLog('Il DS ha preso ' + x.nome + ' ' + x.cognome + ' su tua segnalazione.'); h.rep = clamp(h.rep + 1, 0, 100); s.q = clamp(s.q + 6, 0, 100);
+    addMsg('Direttore sportivo — ' + c.name, 'Preso su tua segnalazione', `${x.nome} ${x.cognome} è un nostro obiettivo: lo stiamo trattando grazie alla tua relazione. Bel lavoro.`); }
+}
+function spLoanRep() {
+  const j = S.exec.job, s = SPS(); if (!DB) return; const L = []; for (const id in DB.pl) { const x = DB.pl[id]; if (x.ln && x.ln.o === j.clubId) L.push(x); }
+  if (!L.length) { addMsg('Ufficio prestiti', 'Nessun giocatore in prestito', 'In questo momento la società non ha giocatori in prestito altrove.'); return; }
+  const st = x => (x.ss && x.ss.p != null ? x.ss.p : (x.ln.p || 0));
+  if (s.f === 'min') L.filter(x => st(x) < 3).slice(0, 2).forEach(x => { if (R() < 0.5 + (S.exec.attrs.ret - 10) / 30) { x.ln.ws = Math.max(x.ln.ws || 0, 60); spLog('Telefonata per ' + x.cognome + ': giocherà di più.'); } });
+  if (s.f === 'vis') L.slice(0, 3).forEach(x => { x.w = clamp((x.w || 50) + 3, 0, 100); });
+  addMsg('Ufficio prestiti', 'Report dei prestiti', L.slice(0, 10).map(x => `${x.nome} ${x.cognome} (${x.ruolo}, ${Math.floor(ageAtNato(x.nato))} anni) → ${S.clubs[x.cl] ? S.clubs[x.cl].name : '—'}: livello ${Math.round(x.ovr)}`).join('\n') + (L.length > 10 ? `\n…e altri ${L.length - 10}` : '') + `\n\nFocus: ${SPEC.lm.f[s.f].toLowerCase()}.`);
+}
+// le situazioni di ogni mestiere
+const spR = o => { const h = S.mode === 'coach' ? S.coach : S.exec, s = SPS(); if (o.q && s) s.q = clamp(s.q + o.q, 0, 100); if (o.rep) h.rep = clamp(h.rep + o.rep, 0, 100); return S.mode === 'coach' ? sfx(o) : { _r: o._r }; };
+const spMate = () => { const m = typeof staffMate === 'function' && S.mode === 'coach' ? staffMate() : null; return m ? m.nome + ' ' + m.cognome : 'un titolare'; };
+EVENTS.push(
+  { k: 'sp_prep_test', from: () => 'Mister ' + C_().job.npc, when: () => false, t: 'Test atletici: i numeri non tornano', def: 1, b: () => `I test GPS dicono che tre titolari sono in riserva. Il mister vuole giocare con tutti domenica: «Tu cosa dici?»`,
+    o: [['«Due vanno fermati, rischiamo l\'infortunio»', () => spR({ mfid: -2, forma: 3, q: 4, _r: 'Il mister sbuffa ma ti ascolta.' })], ['«Si può rischiare, ma solo un tempo»', () => spR({ boost: 0.1, q: 2, _r: 'Compromesso: escono all\'intervallo.' })], ['«Decide lei, mister»', () => spR({ mfid: 2, forma: -3, q: -3, _r: 'Giocano tutti. Uno si ferma con un affaticamento.' })]] },
+  { k: 'sp_prep_ko', from: () => 'Staff medico', when: () => false, t: 'Vuole rientrare prima', def: 0, b: () => `${spMate()} è quasi guarito e vuole giocare il big match. Il medico dice che serve un'altra settimana.`,
+    o: [['Tengo il punto: un\'altra settimana', () => spR({ q: 3, mfid: -1, _r: 'Il giocatore è deluso, ma rientra senza ricadute.' })], ['Lavoro differenziato e panchina', () => spR({ boost: 0.1, q: 1, _r: 'Entra gli ultimi venti minuti, va tutto bene.' })], ['Via libera', () => spR(R() < 0.4 ? { q: -6, mfid: -3, _r: 'Ricaduta dopo mezz\'ora: altre tre settimane fuori.' } : { boost: 0.2, q: 1, _r: 'Gioca e va bene. Questa volta.' })]] },
+  { k: 'sp_gk_ball', from: () => 'Mister ' + C_().job.npc, when: () => false, t: 'Chi va in porta?', def: 0, b: () => `Ballottaggio tra il titolare, in calo, e il secondo, che in allenamento sta volando. Il mister vuole il tuo parere.`,
+    o: [['Il titolare: serve fiducia', () => spR({ tmor: 1, q: 1, _r: 'Il titolare para tutto e ti ringrazia.' })], ['Il secondo: se lo merita', () => spR({ boost: 0.15, q: 2, tmor: -1, _r: 'Il secondo esordisce bene; il titolare non la prende benissimo.' })]] },
+  { k: 'sp_gk_rig', from: () => 'Analisi video', when: () => false, t: 'Il rigorista avversario', def: 0, b: () => `Hai studiato i rigori del loro rigorista: 9 su 11 alla sinistra del portiere. Lo dici al portiere?`,
+    o: [['Sì, con il video', () => spR(R() < 0.5 ? { boost: 0.2, q: 4, rep: 0.5, _r: 'Rigore parato. Il portiere ti dedica la parata.' } : { boost: 0.1, q: 1, _r: 'Nessun rigore in partita, ma il portiere apprezza.' })], ['No, istinto e basta', () => spR({ _r: 'Il portiere fa da sé.' })]] },
+  { k: 'sp_ma_rep', from: () => 'Mister ' + C_().job.npc, when: () => false, t: 'La relazione sull\'avversario', def: 0, b: () => `Il loro terzino sinistro sale sempre e lascia lo spazio alle spalle. Quanto spingi nella relazione?`,
+    o: [['«È lì che vinciamo la partita»', () => spR(R() < 0.6 ? { boost: 0.3, mfid: 4, q: 5, _r: 'Due gol da quella zona. Il mister ti cita in conferenza.' } : { mfid: -3, q: -3, _r: 'L\'avversario cambia assetto: la tua tesi non regge.' })], ['Segnali tutto, senza esporti', () => spR({ boost: 0.12, q: 1, _r: 'Relazione equilibrata, utile.' })]] },
+  { k: 'sp_ma_mister', from: () => 'Mister ' + C_().job.npc, when: () => false, t: '«Troppi numeri»', def: 1, b: () => `Il mister ti dice che i giocatori non leggono i tuoi report: «Troppi numeri.»`,
+    o: [['Faccio video di tre minuti per reparto', () => spR({ intesa: 2, mfid: 3, q: 3, _r: 'I giocatori li guardano sul pullman.' })], ['I numeri servono: insisto', () => spR({ mfid: -3, q: -1, _r: 'Il mister alza le spalle.' })]] },
+  { k: 'sp_cp_schema', from: () => 'Mister ' + C_().job.npc, when: () => false, t: 'Uno schema nuovo da angolo', def: 1, b: () => `Hai preparato uno schema da angolo con il blocco sul portiere. Lo proviamo nella partita che conta?`,
+    o: [['Sì, alla prima occasione', () => spR(R() < 0.45 ? { boost: 0.3, rep: 1, q: 6, _r: 'Gol su schema! Lo rivedono tutti in tv.' } : { q: -1, _r: 'L\'arbitro fischia fallo sul blocco. Si riprova.' })], ['Prima lo rodiamo in allenamento', () => spR({ boost: 0.1, q: 1, _r: 'Rodato: sarà pronto la prossima.' })]] },
+  { k: 'sp_cp_rig', from: () => 'Spogliatoio', when: () => false, t: 'Chi tira i rigori', def: 0, b: () => `Due giocatori si contendono il rigore. Il mister lascia decidere a te, che li segui ogni giorno.`,
+    o: [['Il più freddo in allenamento', () => spR({ boost: 0.1, q: 2, _r: 'Scelta tecnica, accettata.' })], ['Il capitano, per gerarchia', () => spR({ tmor: 1, q: 0, _r: 'Gerarchie rispettate.' })]] },
+  { k: 'sp_cs_rete', from: () => 'Rete osservatori', when: () => false, t: 'Allargare la rete?', def: 1, b: () => `Un osservatore freelance ti propone di coprire una zona dove non avete nessuno, a rimborso spese.`,
+    o: [['Sì, prendiamolo', () => { const s = SPS(); if (s) s.q = clamp(s.q + 3, 0, 100); return { _r: 'La rete si allarga: più segnalazioni il mese prossimo.' }; }], ['No, meglio pochi e buoni', () => ({ _r: 'Restate concentrati sulle zone che conoscete.' })]] },
+  { k: 'sp_lm_rich', from: () => 'Ufficio prestiti', when: () => false, t: 'Vuole tornare a gennaio', def: 1, b: () => `Un nostro giocatore in prestito gioca poco e il suo procuratore chiede di farlo rientrare a gennaio.`,
+    o: [['Lo riportiamo e lo giriamo altrove', () => { const s = SPS(); if (s) s.q = clamp(s.q + 3, 0, 100); return { _r: 'Nuovo prestito trovato: giocherà titolare.' }; }], ['Resta: deve conquistarsi il posto', () => ({ _r: 'Il procuratore non è contento.' })]] },
+  { k: 'sp_tm_viaggio', from: () => 'Segreteria', when: () => false, t: 'La trasferta lunga', def: 0, b: () => `Trasferta di 700 km. Pullman il giorno prima (costa poco) o volo charter (riposo, ma il budget piange)?`,
+    o: [['Pullman, partenza all\'alba', () => ({ _r: 'Arrivati stanchi ma in tempo. In società apprezzano il risparmio.' })], ['Volo', () => { const s = SPS(); if (s) s.q = clamp(s.q + 2, 0, 100); return { _r: 'Squadra fresca: il mister ringrazia.' }; }]] },
+  { k: 'sp_tm_ritardo', from: () => 'Spogliatoio', when: () => false, t: 'In ritardo alla partenza', def: 1, b: () => `Un titolare arriva in ritardo al ritrovo per la seconda volta. Il regolamento interno prevede la multa.`,
+    o: [['Multa, come per tutti', () => { const s = SPS(); if (s) s.q = clamp(s.q + 2, 0, 100); return { _r: 'Regole uguali per tutti: lo spogliatoio rispetta la scelta.' }; }], ['Ci parlo io, niente multa', () => ({ _r: 'Il giocatore promette che non succederà più. Vedremo.' })]] },
+  { k: 'sp_ra_mod', from: () => 'Ufficio analisi', when: () => false, t: 'Il modello o l\'occhio?', def: 0, b: () => `Il tuo modello indica un attaccante sconosciuto come affare dell'anno; gli osservatori dicono che in video non convince.`,
+    o: [['Mi fido dei numeri', () => { const s = SPS(); const ok = R() < 0.5; if (s) s.q = clamp(s.q + (ok ? 6 : -4), 0, 100); return { _r: ok ? 'Lo prendono: segna a raffica. Il tuo modello diventa legge.' : 'Lo prendono: non vede palla. Qualcuno ricorda chi lo aveva proposto.' }; }], ['Serve anche l\'occhio: approfondiamo', () => ({ _r: 'Si va a vederlo dal vivo prima di decidere.' })]] }
+);
+// i corsi da specialista (allenatore)
+function spCourseStart(k) { const co = C_(), q = SPEC[k] && SPEC[k].q; if (!q) return ''; co.sq = co.sq || {}; if (co.sq[k]) return 'Hai già il corso'; if (co.spc) return 'Sei già iscritto a un corso';
+  if ((S.player.money || 0) < q.c) return 'Non hai abbastanza soldi'; S.player.money -= q.c; co.spc = { k, w: 0, n: q.w }; return 'Iscritto: ' + q.n + ' (' + q.w + ' settimane)'; }
+function spCourseWeek() { const co = S.coach; if (!co || !co.spc) return; co.spc.w++; if (co.spc.w >= co.spc.n) { const k = co.spc.k; co.sq = co.sq || {}; co.sq[k] = 1; co.spc = null; addMsg('Settore Tecnico FIGC', 'Corso superato', `Hai superato il ${SPEC[k].q.n}: ora puoi lavorare come ${SPEC[k].n.toLowerCase()} anche nei professionisti.`); } }
+{ const _aw7 = advanceWeek; advanceWeek = function () { const r = _aw7.apply(this, arguments); try { spWeek(); spCourseWeek(); } catch (e) { console.error(e); } return r; }; }
+function spCardHTML() {
+  const s = SPS(); if (!s) return ''; const h = S.mode === 'coach' ? S.coach : S.exec, j = h.job, D = SPEC[j.role];
+  return `<div class="card"><h3>Il tuo lavoro · ${esc(D.n)}</h3><div class="kv"><span>Società</span><span>${esc(club(j.clubId).name)}</span><span>Giudizio sul tuo lavoro</span><span>${uiBar(s.q, { w: 120 })}</span><span>Settimane</span><span>${s.w}</span></div>
+   <div style="margin-top:8px"><b>Focus della settimana</b></div><div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px">${Object.entries(D.f).map(([k, n]) => `<button data-spf="${k}" class="${s.f === k ? 'pri' : ''}">${esc(n)}</button>`).join('')}</div>
+   <p class="mute" style="font-size:.82rem">${{ prep: 'Carichi: forma e spinta in partita. Prevenzione: chi è infortunato rientra prima. Recupero: freschezza e umore.', gkc: 'Il lavoro sui portieri pesa sulla partita: tecnica e uscite di più, i rigori nelle partite che contano.', ma: 'Studiare l\'avversario prepara la partita; l\'analisi della nostra squadra fa crescere l\'intesa; i report curati ti fanno guadagnare la fiducia del mister.', cp: 'Gli schemi da palla inattiva valgono qualche gol a stagione: in attacco, in difesa, dal dischetto.', cs: 'Ogni mese le segnalazioni dei tuoi osservatori al DS, secondo la zona; puntare sui giovani fa crescere il vivaio.', lm: 'Ogni sei settimane il report dei prestiti; con il minutaggio telefoni alle società per farli giocare, con le visite il giocatore si sente seguito.', tm: 'Trasferte, regole, rapporti: il tuo lavoro si vede quando non si nota.', ra: 'Ogni cinque settimane un report con tre occasioni di mercato trovate con i dati.' }[j.role]}</p>
+   ${s.log.length ? `<p class="mute" style="font-size:.82rem">${s.log.slice(0, 4).map(x => esc(x.t)).join('<br>')}</p>` : ''}</div>`;
+}
+function spCoursesHTML() {
+  if (S.mode !== 'coach') return ''; const co = C_(); co.sq = co.sq || {};
+  return `<div class="card"><h3>Corsi da specialista</h3><p class="mute" style="font-size:.85rem;margin-top:0">Per lavorare nello staff dei professionisti (Serie A, B e C) come preparatore atletico, dei portieri o match analyst serve il corso FIGC. Tra i dilettanti si può lavorare anche senza.</p>
+   ${co.spc ? `<p>In corso: <b>${esc(SPEC[co.spc.k].q.n)}</b> · settimana ${co.spc.w}/${co.spc.n}</p>` : ''}
+   <table><tr><th>Corso</th><th class="n">Durata</th><th class="n">Costo</th><th></th></tr>${SPEC_C.filter(k => SPEC[k].q).map(k => `<tr><td>${esc(SPEC[k].q.n)}</td><td class="n">${SPEC[k].q.w} sett.</td><td class="n">${eur(SPEC[k].q.c)}</td><td class="n">${co.sq[k] ? '<span class="ok-t">fatto</span>' : `<button data-spq="${k}" ${co.spc ? 'disabled' : ''}>Iscriviti</button>`}</td></tr>`).join('')}</table></div>`;
+}
+if (typeof document !== 'undefined') document.addEventListener('click', e => {
+  const t = e.target && e.target.closest ? e.target.closest('[data-spf],[data-spq]') : null; if (!t) return;
+  if (t.dataset.spf) { const s = SPS(); if (s) { s.f = t.dataset.spf; toast('Focus: ' + SPEC[(S.mode === 'coach' ? S.coach : S.exec).job.role].f[s.f]); } }
+  else toast(spCourseStart(t.dataset.spq));
+  saveLocal(); render();
+});

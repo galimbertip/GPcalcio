@@ -77,6 +77,7 @@ CVIEWS.lavoro = () => {
      ${esc(RUOLI_T[j.role])} · ${esc(teamLabel(j.clubId, j.team))} · <b>${esc(club(j.clubId).name)}</b> (${lgName(club(j.clubId))})</div>
      <button class="no" id="bRes">Dimettiti…</button></div></div>` : ''}
    ${typeof idleHTML === 'function' ? idleHTML() : ''}
+   ${typeof spCoursesHTML === 'function' ? spCoursesHTML() : ''}
    ${typeof agPanelHTML === 'function' ? agPanelHTML() : ''}
    <div class="card"><h3>Panchine libere</h3>
     <p class="mute" style="font-size:.85rem;margin-top:0">Ci si candida fino a tre posti alla volta; la risposta arriva in una o due settimane. Senza la licenza richiesta dalla FIGC la società non può tesserarti.</p>

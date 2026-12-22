@@ -603,3 +603,5 @@ XVIEWS.femm = () => femExecHTML();
 { const _dh2 = dashHTML; dashHTML = function () { let h = _dh2.apply(this, arguments); try { const a = typeof objHTML === 'function' ? objHTML() : ''; if (!a) return h; if (!h) return `<div class="dash">${a}</div>`; const k = h.lastIndexOf('</div>'); return h.slice(0, k) + a + h.slice(k); } catch (e) { return h; } }; }
 
 { const _dh = dashHTML; dashHTML = function () { return (S.player && S.player.disc && (!S.mode || S.mode === 'player') ? futCard() : '') + _dh.apply(this, arguments); }; }
+
+{ const _dh2 = dashHTML; dashHTML = function () { return (typeof spCardHTML === 'function' ? spCardHTML() : '') + _dh2.apply(this, arguments); }; }
