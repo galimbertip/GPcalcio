@@ -696,3 +696,97 @@ ctBind = function () {
     t.xi = ids; saveLocal(); render(); toast('Titolari salvati'); };
   if ($('#bCtQuit')) $('#bCtQuit').onclick = () => { ctEnd('Dimissioni'); addMsg('GPverse', 'Dimissioni', 'Hai lasciato la nazionale.'); saveLocal(); render(); };
 };
+
+/* ================= V.0.65.0 — La nazionale come un club =================
+   Tabellino di ogni partita (titolari, cambi, marcatori, pagelle, migliore in campo), umore dei giocatori e colloqui,
+   conferenze stampa del CT, staff della nazionale, osservatori in missione per gli oriundi, le soste nell'agenda. */
+function ctMood(id) { const t = ctOf(); t.mood = t.mood || {}; return t.mood[id] == null ? 55 : t.mood[id]; }
+function ctMoodAdd(id, d) { const t = ctOf(); t.mood = t.mood || {}; t.mood[id] = clamp(ctMood(id) + d, 0, 100); }
+function ctGroupMood(c) { const sq = ntSquad(c); return sq.length ? sq.reduce((a, x) => a + ctMood(x.id), 0) / sq.length : 55; }
+// lo staff della nazionale
+const CT_ST = { vice: ['Vice commissario tecnico', 0.25], prep: ['Preparatore atletico', 0.15], gk: ['Preparatore dei portieri', 0.1], ma: ['Match analyst', 0.2] };
+function ctStaffCands(k) { const t = ctOf(); t.stc = t.stc || {}; if (t.stc[k] && t.stc[k].s === S.season && t.stc[k].w > S.week - 8) return t.stc[k].l;
+  const l = []; for (let i = 0; i < 3; i++) { const it = R() < 0.35, nm = it ? [pick(NOMI), pick(COGNOMI)] : (typeof dsExtName === 'function' ? dsExtName(t.c) : ['—', pick(COGNOMI)]); const rk = ntRank().indexOf(t.c), mx = rk >= 0 && rk < 20 ? 5 : rk < 50 ? 4 : 3; l.push({ n: nm[0] + ' ' + nm[1], q: Math.min(5, rint(1, mx) + (R() < 0.1 ? 1 : 0)), it }); }
+  t.stc[k] = { s: S.season, w: S.week, l }; return l; }
+function ctStaffBonus() { const t = ctOf(); if (!t || !t.staff) return 0; let b = 0; for (const k in t.staff) b += (t.staff[k].q - 2.5) * CT_ST[k][1]; return b; }
+{ const _cb = ctBonus; ctBonus = function (c) { const t = ctOf(); if (!t || t.c !== c) return _cb.apply(this, arguments); return _cb.apply(this, arguments) + ctStaffBonus() + (ctGroupMood(c) - 55) / 30 + (t.press || 0); }; }
+// il tabellino
+{ const _mh = ctMatchHook; ctMatchHook = function (h, a, gh, ga, o) { const t = ctOf(); if (t && (h === t.c || a === t.c)) t.cur = { h, a, gh, ga, comp: o && o.big ? 'torneo' : '' }; return _mh.apply(this, arguments); }; }
+{ const _nc = ntCaps; ntCaps = function (c, gf, ga) {
+  const t = ctOf(); if (!t || t.c !== c || !t.cur) return _nc.apply(this, arguments);
+  const sq = ntSquad(c); if (!sq.length) return; const xi = ctXI(c), bench = sq.filter(x => !xi.includes(x)), subs = bench.filter(x => x.ruolo !== 'P').sort((a, b) => b.ovr - a.ovr).slice(0, 3), on = xi.concat(subs);
+  const out = subs.map(() => pick(xi.filter(x => x.ruolo !== 'P'))), mins = subs.map(() => rint(55, 85));
+  on.forEach(x => { x.nc = x.nc || [0, 0]; x.nc[0]++; });
+  const sc = [], av = xi.reduce((s, x) => s + x.ovr, 0) / xi.length;
+  for (let i = 0; i < gf; i++) { const w = on.map(x => ({ A: 5, C: 2.2, D: 0.7, P: 0.02 }[x.ruolo] || 0.5) * (subs.includes(x) ? 0.4 : 1)), tot = w.reduce((p, q) => p + q, 0); let q = R() * tot, k = 0; for (; k < on.length - 1; k++) { q -= w[k]; if (q <= 0) break; } on[k].nc[1]++; sc.push([rint(3, 90), on[k]]); }
+  sc.sort((a, b) => a[0] - b[0]);
+  const res = gf > ga ? 0.4 : gf < ga ? -0.4 : 0, vt = new Map();
+  on.forEach(x => { let v = 6 + (x.ovr - av) / 14 + res + (R() - 0.5) * 0.9 + sc.filter(s => s[1] === x).length * 0.8 - (x.ruolo === 'P' || x.ruolo === 'D' ? ga * 0.25 : 0); if (subs.includes(x)) v = 6 + (v - 6) * 0.5; v = Math.round(clamp(v, 4, 9.5) * 2) / 2; vt.set(x, v); x.nv = (x.nv || []).concat(v).slice(-5); });
+  const best = [...vt.entries()].sort((a, b) => b[1] - a[1])[0];
+  xi.forEach(x => ctMoodAdd(x.id, 2 + (vt.get(x) - 6) * 2)); subs.forEach(x => ctMoodAdd(x.id, 1)); bench.filter(x => !subs.includes(x)).forEach(x => ctMoodAdd(x.id, -2));
+  const C = t.cur, nm = x => (x.nome ? x.nome[0] + '. ' : '') + x.cognome;
+  addMsg('Federazione — ' + ntName(c), `Tabellino: ${ntName(C.h)} – ${ntName(C.a)} ${C.gh}-${C.ga}`, `${ntName(C.h)} – ${ntName(C.a)} ${C.gh}-${C.ga}\n\n${ntName(c)} (${t.mod || '4-4-2'}, ${({ dif: 'difensiva', equ: 'equilibrata', off: 'offensiva' })[t.ment || 'equ']}):\n` +
+    xi.map(x => `${x.ruolo} ${nm(x)} ${vt.get(x)}`).join(' · ') + `\nCambi: ${subs.map((x, i) => `${mins[i]}' ${nm(x)} per ${nm(out[i])} (${vt.get(x)})`).join(' · ') || '—'}` +
+    `\nMarcatori: ${sc.length ? sc.map(s => `${s[0]}' ${nm(s[1])}`).join(', ') : 'nessuno'}\nMigliore in campo: ${best ? nm(best[0]) + ' (' + best[1] + ')' : '—'}` + (t.staff && t.staff.ma ? `\n\nIl match analyst ${t.staff.ma.n}: «${gf >= ga ? 'Il piano gara ha funzionato.' : 'Ci hanno preso in mezzo al campo: rivediamo le distanze.'}»` : ''));
+  t.cur = null;
+}; }
+// conferenze stampa del CT
+EVENTS.push(
+  { k: 'ct_press_pre', from: () => 'Sala stampa — ' + ntName(ctOf().c), when: () => false, t: 'Conferenza stampa: le convocazioni', def: 1,
+    b: () => { const t = ctOf(), ex = (t.exHot || []).slice(0, 2); return `I giornalisti vogliono sapere degli obiettivi${ex.length ? ' e soprattutto delle esclusioni di ' + ex.join(' e ') : ''}. Il clima è ${t.conf >= 60 ? 'disteso' : 'teso'}.`; },
+    o: [['«Siamo qui per vincere, senza scuse»', () => { const t = ctOf(); t.press = 0.4; t.conf = clamp(t.conf + 2, 0, 100); t.prom = 'vincere'; return { _r: 'Titoloni sui giornali. Ora servono i risultati.' }; }],
+        ['«È un gruppo che cresce: serve pazienza»', () => { const t = ctOf(); t.press = 0.1; t.prom = 'pazienza'; return { _r: 'Toni bassi: la federazione apprezza la prudenza.' }; }],
+        ['«Gli esclusi? La porta è aperta, devono lavorare»', () => { const t = ctOf(); (t.exId || []).forEach(id => ctMoodAdd(id, 6)); t.press = 0.2; return { _r: 'Gli esclusi apprezzano: c\'è ancora spazio per loro.' }; }],
+        ['«Le scelte le faccio io, non i giornali»', () => { const t = ctOf(); (t.exId || []).forEach(id => ctMoodAdd(id, -6)); t.press = 0.3; t.conf = clamp(t.conf - 2, 0, 100); return { _r: 'Polemica aperta con la stampa. Il gruppo però si stringe intorno a te.' }; }]] },
+  { k: 'ct_press_post', from: () => 'Sala stampa — ' + ntName(ctOf().c), when: () => false, t: 'Conferenza dopo la sconfitta', def: 0,
+    b: () => `Sconfitta pesante. «Mister, è colpa del modulo o dei giocatori?»`,
+    o: [['«La responsabilità è mia»', () => { const t = ctOf(); t.conf = clamp(t.conf + 2, 0, 100); ntSquad(t.c).forEach(x => ctMoodAdd(x.id, 3)); return { _r: 'I giocatori apprezzano. La federazione pure.' }; }],
+        ['«Qualcuno non ha dato tutto»', () => { const t = ctOf(); ntSquad(t.c).forEach(x => ctMoodAdd(x.id, -5)); return { _r: 'Lo spogliatoio non la prende bene.' }; }],
+        ['«Analizzeremo con calma»', () => ({ _r: 'Niente titoli. Si va avanti.' })]] },
+  { k: 'ct_ori', from: () => 'Osservatori — ' + ntName(ctOf().c), when: () => false, t: 'Un oriundo da convincere', def: 1,
+    b: (c, d) => `${d.n} (${d.age} anni, ${d.club}) ha anche la cittadinanza ${ntName(ctOf().c).toLowerCase() === 'italia' ? 'italiana' : 'del nostro paese'} e non ha mai giocato con un'altra nazionale. Proviamo a convincerlo?`,
+    o: [['Lo chiamo di persona', (c, m) => { const x = DB && DB.pl[m.data.id], t = ctOf(); if (!x) return { _r: 'Non è più disponibile.' }; const ok = R() < 0.45 + (S.coach.rep - 40) / 150 + (ntRank().indexOf(t.c) < 30 ? 0.15 : 0); if (ok) { x.ntSw = t.c; t.ori = (t.ori || []).concat(x.id); return { _r: `${x.nome} ${x.cognome} ha detto sì: da ora è convocabile.` }; } return { _r: `${x.nome} ${x.cognome} ci pensa e poi dice di no: aspetta la chiamata dell'altra nazionale.` }; }],
+        ['Lascio perdere', () => ({ _r: 'Nessuna chiamata.' })]] }
+);
+// convocazioni: chi resta fuori, gli umori, la conferenza stampa; una telefonata a chi vuoi
+{ const _cw2 = ctWeek; ctWeek = function () {
+  const t = S.coach && S.coach.ct, was = t ? t.cw : null; const r = _cw2.apply(this, arguments);
+  if (t && t.cw !== was && t.cw === S.season * 100 + S.week) {
+    const sq = ntSquad(t.c), ids = new Set(sq.map(x => x.id)), top = ctPool(t.c).filter(x => !(x.inj > 0)).slice(0, 26), ex = top.filter(x => !ids.has(x.id));
+    sq.forEach(x => ctMoodAdd(x.id, 4)); ex.forEach(x => ctMoodAdd(x.id, -8)); t.exHot = ex.slice(0, 3).map(x => x.nome + ' ' + x.cognome); t.exId = ex.slice(0, 3).map(x => x.id); t.press = 0; t.tel = {};
+    // chi è molto scontento rinuncia
+    const no = sq.filter(x => ctMood(x.id) < 22 && R() < 0.5).slice(0, 1); no.forEach(x => { addMsg('Federazione — ' + ntName(t.c), 'Una rinuncia', `${x.nome} ${x.cognome} ha comunicato di non rispondere alla convocazione («motivi personali»). In ritiro si parla d'altro, ma il segnale è chiaro.`); if (t.sq) t.sq = t.sq.filter(id => id !== x.id); });
+    if (EVENTS.find(e => e.k === 'ct_press_pre')) spawnEvent(EVENTS.find(e => e.k === 'ct_press_pre'), {});
+  }
+  // osservatori in missione
+  if (t && t.om && S.week >= t.om.w) { const om = t.om; t.om = null; const L = [];
+    if (DB) for (const id in DB.pl) { const x = DB.pl[id]; if (x.cl === -2 || x.cl === -3 || x.ntSw) continue; const [n1, n2] = plNat(x); if (n2 !== t.c || (x.nc && x.nc[0] > 0) || ageAtNato(x.nato) > 31) continue; L.push(x); }
+    L.sort((a, b) => b.ovr - a.ovr); const pk = L.slice(0, 3);
+    if (!pk.length) addMsg('Osservatori — ' + ntName(t.c), 'Missione finita', 'Nessun oriundo convocabile all\'altezza, per ora. Riproveremo tra qualche mese.');
+    else pk.forEach(x => spawnEvent(EVENTS.find(e => e.k === 'ct_ori'), { id: x.id, n: x.nome + ' ' + x.cognome, age: Math.floor(ageAtNato(x.nato)), club: x.cl >= 0 && S.clubs[x.cl] ? S.clubs[x.cl].name : 'svincolato' })); }
+  return r; }; }
+// sconfitta pesante → conferenza
+{ const _mh2 = ctMatchHook; ctMatchHook = function (h, a, gh, ga, o) { const t = ctOf(), r = _mh2.apply(this, arguments); if (t && (h === t.c || a === t.c)) { const gf = h === t.c ? gh : ga, gs = h === t.c ? ga : gh; if (gs - gf >= 2 && R() < 0.7) spawnEvent(EVENTS.find(e => e.k === 'ct_press_post'), {}); } return r; }; }
+// gli oriundi convinti entrano nel bacino
+{ const _cp = ctPool; ctPool = function (c) { const L = _cp.apply(this, arguments), t = ctOf(); if (!t || t.c !== c || !t.ori || !DB) return L; const add = t.ori.map(id => DB.pl[id]).filter(x => x && x.ntSw === c && !L.includes(x)); return L.concat(add).sort((a, b) => b.ovr - a.ovr); }; }
+// la pagina: staff, umori e telefonate, osservatori
+function ctMoreHTML() {
+  const t = ctOf(); if (!t) return ''; t.staff = t.staff || {}; const sq = ntSquad(t.c), pool = ctPool(t.c).slice(0, 30);
+  const mt = v => v >= 70 ? '<span class="ok-t">felice</span>' : v >= 45 ? 'sereno' : v >= 25 ? '<span class="bad-t">scontento</span>' : '<span class="bad-t">deluso</span>';
+  return `<div class="card"><h3>Staff della nazionale</h3><table><tr><th>Ruolo</th><th>Chi</th><th></th></tr>${Object.entries(CT_ST).map(([k, [n]]) => { const s = t.staff[k];
+    return `<tr><td>${esc(n)}</td><td>${s ? esc(s.n) + ' ' + '★'.repeat(s.q) : '<span class="mute">—</span>'}</td><td>${ctStaffCands(k).map((c, i) => `<button data-ctst="${k}:${i}" style="margin:2px">${esc(c.n)} ${'★'.repeat(c.q)}</button>`).join('')}</td></tr>`; }).join('')}</table>
+   <p class="mute" style="font-size:.82rem">Lo staff lo paga la federazione. I candidati cambiano ogni due mesi. Bonus dello staff sulla forza: ${(b => (b >= 0 ? '+' : '') + b.toFixed(2))(ctStaffBonus())}.</p></div>
+  <div class="card"><h3>Il gruppo: umori e telefonate</h3><p class="mute" style="font-size:.85rem;margin-top:0">Chi gioca è contento, chi resta fuori un po' meno; un escluso eccellente si fa sentire, e chi è molto scontento può rinunciare alla chiamata. Una telefonata a giocatore per sosta. Umore medio del gruppo: ${Math.round(ctGroupMood(t.c))}.</p>
+   <div class="tw"><table><tr><th>Giocatore</th><th>Ruolo</th><th class="n">Livello</th><th>Umore</th><th>Ultimi voti</th><th></th></tr>${pool.map(x => `<tr><td>${esc(x.nome + ' ' + x.cognome)}${sq.includes(x) ? ' <span class="pill">convocato</span>' : ''}${x.ntSw ? ' <span class="pill gold">oriundo</span>' : ''}</td><td>${x.ruolo}</td><td class="n">${Math.round(x.ovr)}</td><td>${mt(ctMood(x.id))}</td><td>${(x.nv || []).join(' ') || '—'}</td><td><button data-cttel="${x.id}" ${t.tel && t.tel[x.id] ? 'disabled' : ''}>Telefona</button></td></tr>`).join('')}</table></div></div>
+  <div class="card"><h3>Osservatori</h3><p class="mute" style="font-size:.85rem;margin-top:0">Missione «oriundi»: gli osservatori cercano nei campionati del mondo chi ha anche la nostra cittadinanza e non ha mai giocato con un'altra nazionale. Tornano in tre settimane; poi tocca a te convincerli.</p>
+   ${t.om ? `<p>In missione: tornano la settimana ${t.om.w}.</p>` : `<button id="bCtOm">Manda gli osservatori</button>`}${(t.ori || []).length ? `<p class="mute" style="font-size:.82rem">Convinti: ${t.ori.map(id => DB && DB.pl[id] ? esc(DB.pl[id].nome + ' ' + DB.pl[id].cognome) : '').filter(Boolean).join(', ')}</p>` : ''}</div>`;
+}
+{ const _cv = ctView; ctView = function () { return _cv.apply(this, arguments) + (ctOf() ? ctMoreHTML() : ''); }; }
+if (typeof document !== 'undefined') document.addEventListener('click', e => {
+  const b = e.target && e.target.closest ? e.target.closest('[data-ctst],[data-cttel],#bCtOm') : null; if (!b) return; const t = ctOf(); if (!t) return;
+  if (b.dataset.ctst) { const [k, i] = b.dataset.ctst.split(':'); const c = ctStaffCands(k)[+i]; t.staff = t.staff || {}; t.staff[k] = { n: c.n, q: c.q }; toast(CT_ST[k][0] + ': ' + c.n); }
+  else if (b.dataset.cttel) { const id = /^g/.test(b.dataset.cttel) ? b.dataset.cttel : +b.dataset.cttel, x = ntPlayer(id); t.tel = t.tel || {}; t.tel[id] = 1; const sq = ntSquad(t.c), inn = sq.some(y => y.id === id);
+    const d = inn ? 6 : (ctMood(id) < 45 ? 10 : 5) * (0.6 + S.coach.attrs.mot / 25); ctMoodAdd(id, d); toast(x ? `${x.cognome}: ${inn ? '«Grazie mister, ci sono.»' : ctMood(id) >= 45 ? '«Ho capito. Lavorerò per tornare.»' : '«Mi aspettavo di più, ma apprezzo la chiamata.»'}` : 'Chiamata fatta'); }
+  else { t.om = { w: S.week + 3 }; toast('Osservatori in missione: tornano tra tre settimane'); }
+  saveLocal(); render();
+});
