@@ -1191,3 +1191,105 @@ if (typeof document !== 'undefined') document.addEventListener('click', e => {
   saveLocal(); render();
 });
 { const _bh = bondsHTML; bondsHTML = function () { return _bh.apply(this, arguments) + lkHTML().replace('<div class="card">', '<div class="card" style="grid-column:1/-1">'); }; }
+
+/* ================= V.0.63.0 — Calcio a 5 e beach soccer =================
+   Il calcio a 5 ha la sua piramide (Serie A 16, A2 2 gironi da 14, B 4 gironi da 12) con la stagione da settembre a
+   maggio; il beach soccer d'estate (Serie A 16, Serie B 12; luglio e agosto). Da calciatore ci si passa con un'offerta:
+   più probabile a fine carriera, quando le gambe non reggono più gli 11 contro 11 o se resti senza squadra. Nel calcio a 11
+   risulti svincolato, quindi le offerte per tornare arrivano come sempre (accettandone una si torna). */
+const FUT_LV = { c5: [['Serie A', 1, 16], ['Serie A2', 2, 14], ['Serie B', 4, 12]], bs: [['Serie A', 1, 16], ['Serie B', 1, 12]] };
+const FUT_N = { c5: ['C5', 'Futsal', 'Calcio a 5', 'Futsal Club'], bs: ['Beach Soccer', 'Beach Team', 'Sabbia'] };
+function FUT() { return S.fut || (S.fut = { s: S.season }); }
+function futRef(k, li) {   // la forza di un livello: come quella di una categoria del calcio a 11 (per i giocatori che passano)
+  const tier = (k === 'c5' ? [1, 3, 5] : [3, 5])[li], L = S.clubs.filter(c => !c.nat && c.tier === tier && c.str); return L.length ? L.reduce((a, c) => a + c.str, 0) / L.length : 55 - li * 8; }
+function futBuild(k) {
+  const F = FUT(); if (F[k]) return F[k];
+  const cities = [...new Set(S.clubs.filter(c => !c.nat && c.tier >= 3 && c.tier <= 7 && (k !== 'bs' || (c.geo != null && /mare|Lido|Marina|Riccione|Rimini|Viareggio|Pescara|Terracina|Catania|Cagliari|Napoli|Salerno|Bari|Ancona|Livorno|Genova|Sanremo|Palermo|Barletta|Termoli|Lignano|Jesolo|Cervia|Cattolica|Fano|Senigallia|Giulianova|Sorrento|Gaeta|Taranto|Brindisi|Lecce|Messina|Trapani|Siracusa|Crotone|Reggio/.test(c.city + (c.name || ''))))).map(c => c.city))];
+  const tot = FUT_LV[k].reduce((a, [, g, n]) => a + g * n, 0), pool = cities.length >= tot ? cities : cities.concat(S.clubs.filter(c => !c.nat && c.tier >= 3).map(c => c.city));
+  const used = new Set(), lv = FUT_LV[k].map(([nm, g, n], li) => { const G = []; for (let gi = 0; gi < g; gi++) { const T = []; for (let i = 0; i < n; i++) { let city; for (let t = 0; t < 50; t++) { city = pick(pool); if (!used.has(city)) break; } used.add(city);
+    T.push({ n: (R() < 0.3 ? 'Città di ' + city + ' ' : city + ' ') + pick(FUT_N[k]), city, str: Math.round(futRef(k, li) + 4 - i * 0.6 + (R() - 0.5) * 6), pt: 0, g: 0, gf: 0, gs: 0 }); } G.push(T); } return G; });
+  return (F[k] = { lv, s: S.season, win: [] });
+}
+function futLvName(k, li, gi) { const L = FUT_LV[k][li]; return (k === 'c5' ? 'Calcio a 5 · ' : 'Beach soccer · ') + L[0] + (L[1] > 1 ? ' girone ' + 'ABCD'[gi] : ''); }
+function futOn(k) { return k === 'c5' ? S.week >= 10 && S.week <= END_WEEK - 2 : S.week >= 1 && S.week <= 9; }
+function futPlay(k) {
+  const W = futBuild(k);
+  W.lv.forEach(G => G.forEach(T => { const L = T.slice().sort(() => R() - 0.5); for (let i = 0; i + 1 < L.length; i += 2) { const a = L[i], b = L[i + 1], d = (a.str - b.str) / 12, base = k === 'c5' ? 3.1 : 3.8;
+    const ga = Math.max(0, Math.round(base + d + (R() - 0.5) * 4)), gb = Math.max(0, Math.round(base - d + (R() - 0.5) * 4)); a.g++; b.g++; a.gf += ga; a.gs += gb; b.gf += gb; b.gs += ga;
+    if (ga > gb) a.pt += 3; else if (gb > ga) b.pt += 3; else if (k === 'bs') { (R() < 0.5 ? a : b).pt += 2; } else { a.pt++; b.pt++; }
+    if (a.me || b.me) W.last = { h: a.n, a: b.n, gh: ga, ga: gb }; } }));
+}
+function futSort(T) { return T.slice().sort((a, b) => b.pt - a.pt || (b.gf - b.gs) - (a.gf - a.gs) || b.gf - a.gf); }
+function futEnd(k) {
+  const W = futBuild(k), D = S.player && S.player.disc; let note = '';
+  W.lv.forEach((G, li) => G.forEach((T, gi) => { const s = futSort(T); if (li === 0) { W.win.unshift({ s: S.season, n: s[0].n }); W.win = W.win.slice(0, 10); }
+    s.forEach((t, i) => { if (t.me) note = `${i + 1}° in ${futLvName(k, li, gi)}` + (i === 0 && li === 0 ? ' · campioni d\'Italia' : i === 0 ? ' · promossi' : i >= s.length - 2 && li < W.lv.length - 1 ? ' · retrocessi' : ''); }); }));
+  // promozioni e retrocessioni: le ultime 2 di ogni girone giù, le prime su
+  for (let li = W.lv.length - 2; li >= 0; li--) { const up = W.lv[li + 1].map(T => futSort(T)[0]); const dn = []; W.lv[li].forEach(T => futSort(T).slice(-Math.ceil(up.length / T.length * 2 / 2) - 1).slice(0, Math.max(1, Math.round(up.length / W.lv[li].length))).forEach(t => dn.push([T, t])));
+    dn.forEach(([T, t], i) => { const u = up[i]; if (!u) return; const Gd = W.lv[li + 1].find(G => G.includes(u)); T.splice(T.indexOf(t), 1, u); Gd.splice(Gd.indexOf(u), 1, t); }); }
+  W.lv.forEach(G => G.forEach(T => T.forEach(t => { t.pt = t.g = t.gf = t.gs = 0; t.str = Math.round(clamp(t.str + (R() - 0.5) * 4, 30, 85)); })));
+  return note;
+}
+function futMy() { const D = S.player && S.player.disc; if (!D) return null; const W = futBuild(D.k); for (let li = 0; li < W.lv.length; li++) for (let gi = 0; gi < W.lv[li].length; gi++) { const t = W.lv[li][gi].find(x => x.me); if (t) return { W, li, gi, t, T: W.lv[li][gi] }; } return null; }
+function futJoin(k, li) {   // entri in una squadra di quel livello (prende il posto di una a caso: i nomi restano)
+  const p = S.player, W = futBuild(k); W.lv.forEach(G => G.forEach(T => T.forEach(t => delete t.me)));
+  const G = W.lv[li][rint(0, W.lv[li].length - 1)], t = pick(G); t.me = 1;
+  const sal = Math.round((k === 'c5' ? [42000, 14000, 4000][li] : [6000, 1500][li]) * (0.8 + R() * 0.4) / 500) * 500;
+  if (p.status === 'senior' && p.clubId != null) { addMsg('Segreteria — ' + myClub().name, 'Rescissione consensuale', `Ci separiamo d'accordo: il contratto è rescisso. In bocca al lupo per la nuova avventura nel ${k === 'c5' ? 'calcio a 5' : 'beach soccer'}.`); }
+  if (p.status === 'senior' || p.status === 'free') { p.status = 'free'; p.clubId = null; p.contract = null; p.loan = null; p.callUp = false; S.freeWeeks = 0; }
+  p.disc = { k, n: t.n, li, sal, since: S.season, ss: { pres: 0, gol: 0, ass: 0, voti: [] }, carr: (p.disc && p.disc.carr) || [] };
+  return t;
+}
+function futOfferOk() { const p = S.player; if (!p || p.disc || S.mode && S.mode !== 'player') return false; if (p.status !== 'senior' && p.status !== 'free') return false; const a = ageNow(); return a >= 18 && a <= 40; }
+function futLvFor() { const o = ovr(); return o >= 62 ? 0 : o >= 48 ? 1 : 2; }
+if (typeof EVENTS !== 'undefined') EVENTS.push(
+  { k: 'fut_offer', from: (c, d) => d && d.n ? d.n : 'Calcio a 5', when: () => false, t: (c, d) => d.k === 'c5' ? 'Un\'offerta dal calcio a 5' : 'Beach soccer, quest\'estate?', def: 1,
+    b: (c, d) => d.k === 'c5' ? `Ti chiama il presidente di ${d.n} (${FUT_LV.c5[d.li][0]} di calcio a 5): «Hai piede, visione e testa. Da noi giochi ogni settimana: palla a terra, campo piccolo, meno corsa e più tecnica. ${ageNow() >= 30 ? 'Tanti hanno allungato la carriera così.' : ''}» Ingaggio ${eur(d.sal)} a stagione.${S.player.status === 'senior' ? ' Vorrebbe dire lasciare il calcio a 11 (con la rescissione).' : ''}` : `${d.n} (${FUT_LV.bs[d.li][0]} di beach soccer) cerca giocatori per l'estate: luglio e agosto sulla sabbia, partite di sera, tribune piene di turisti. ${eur(d.sal)} per la stagione.`,
+    o: [['Accetto', (c, m) => { const d = m.data; const p = S.player; if (d.k === 'bs' && p.disc && p.disc.k === 'c5') { p.disc.bs = { n: d.n, li: d.li, sal: d.sal }; const W = futBuild('bs'); const T = W.lv[d.li][0]; T.forEach(t => delete t.me); pick(T).me = 1; return { _r: 'D\'estate sulla sabbia, d\'inverno nel palazzetto.' }; } futJoin(d.k, d.li); return { morale: 5, _r: d.k === 'c5' ? 'Nuova vita nel palazzetto: ti presentano alla squadra il lunedì.' : 'Si va al mare: la stagione di beach soccer comincia a luglio.' }; }],
+        ['No, resto nel calcio a 11', () => ({ _r: 'Ringrazi. Per ora il campo grande è casa tua.' })]] }
+);
+function futWeek() {
+  const p = S.player; if (!p) return; const F = FUT();
+  ['c5', 'bs'].forEach(k => { if (F[k] || (p.disc && (p.disc.k === k || (k === 'bs' && p.disc.bs)))) { if (futOn(k)) futPlay(k); } });
+  // fine delle stagioni: calcio a 5 a maggio, beach a fine agosto
+  ['c5', 'bs'].forEach(k => { const endW = k === 'c5' ? END_WEEK - 1 : 10; if (F[k] && S.week === endW && F[k].end !== S.season) { F[k].end = S.season; const D = p.disc;
+    const mine = D && (D.k === k || (k === 'bs' && D.bs)); const ss = mine ? (k === D.k ? D.ss : (D.bss || { pres: 0, gol: 0, ass: 0, voti: [] })) : null; const note = futEnd(k);
+    if (mine) { const nm = k === D.k ? D.n : D.bs.n, vm = ss.voti.length ? Math.round(ss.voti.reduce((a, b) => a + b, 0) / ss.voti.length * 100) / 100 : null;
+      S.hist.push({ stagione: seasonLabel(S.season), eta: ageNow(), club: nm, clubId: null, squadra: (k === 'c5' ? 'Calcio a 5' : 'Beach soccer'), pres: ss.pres, presPS: ss.pres, gol: ss.gol, ass: ss.ass, voto: vm, note, sett: k === 'c5' ? 'Calcio a 5' : 'Beach soccer' });
+      if (/campioni d'Italia/.test(note)) p.trofei.push(seasonLabel(S.season) + ' — Scudetto ' + (k === 'c5' ? 'calcio a 5' : 'beach soccer') + ' (' + nm + ')');
+      addMsg(nm, 'Fine della stagione', `${k === 'c5' ? 'Stagione di calcio a 5' : 'Estate di beach soccer'} finita: ${note || 'a metà classifica'}. ${ss.pres} presenze, ${ss.gol} gol${vm ? ', media ' + vm.toFixed(2) : ''}.`);
+      if (k === D.k) D.ss = { pres: 0, gol: 0, ass: 0, voti: [] }; else { D.bss = { pres: 0, gol: 0, ass: 0, voti: [] }; D.bs = null; } } } });
+  if (!p.disc) {   // le offerte: a fine carriera o senza squadra
+    if (!futOfferOk()) return; const a = ageNow(), F2 = FUT(); if (F2.ask === S.season) return;
+    const low = p.status === 'free' ? 0.35 : (S.ss && S.ss.lg > 6 && (S.ss.lp || 0) / S.ss.lg < 0.4 ? 0.12 : 0);
+    const ch = (a >= 30 ? (a - 29) * 0.05 : 0) + low; if (!(S.week === 3 || S.week === 22 || (p.status === 'free' && S.week % 6 === 0)) || R() > ch) return;
+    F2.ask = S.season; const li = futLvFor(), W = futBuild('c5'), t = pick(W.lv[li][rint(0, W.lv[li].length - 1)]);
+    spawnEvent(EVENTS.find(e => e.k === 'fut_offer'), { k: 'c5', li, n: t.n, sal: Math.round([42000, 14000, 4000][li] * (0.8 + R() * 0.4) / 500) * 500 }); return;
+  }
+  const D = p.disc;
+  // in stagione: si gioca ogni settimana, la presenza dipende da quanto sei forte rispetto alla squadra
+  [[D.k, D.ss, D], D.bs ? ['bs', D.bss || (D.bss = { pres: 0, gol: 0, ass: 0, voti: [] }), D.bs] : null].filter(Boolean).forEach(([k, ss]) => { if (!futOn(k) || (p.injury && p.injury.weeks > 0)) return;
+    const M = k === D.k ? futMy() : null, tStr = M ? M.t.str : 55, o = ovr() + (p.attrs.tec ? (p.attrs.tec - 12) : 0) * 0.8 - (k === 'c5' ? 0 : 2);
+    if (R() < clamp(0.55 + (o - tStr) / 25, 0.15, 0.97)) { ss.pres++; const g = R() < (p.ruolo === 'A' ? 0.55 : p.ruolo === 'C' ? 0.38 : p.ruolo === 'D' ? 0.18 : 0.01) * (1 + (o - tStr) / 40); if (g) ss.gol += R() < 0.25 ? 2 : 1; if (R() < 0.3) ss.ass++;
+      ss.voti.push(Math.round(clamp(6 + (o - tStr) / 30 + (g ? 0.5 : 0) + (R() - 0.5), 4.5, 9) * 2) / 2); p.morale = clamp(p.morale + 0.5, 0, 100); } });
+  if (futOn(D.k) || (D.bs && futOn('bs'))) { p.money = (p.money || 0) + Math.round(((futOn(D.k) ? D.sal / 33 : 0) + (D.bs && futOn('bs') ? D.bs.sal / 9 : 0))); }
+  // il beach d'estate per chi gioca a 5
+  if (D.k === 'c5' && !D.bs && S.week === END_WEEK + 3 && R() < 0.35) { const W = futBuild('bs'), li = futLvFor() ? 1 : 0, t = pick(W.lv[li][0]); spawnEvent(EVENTS.find(e => e.k === 'fut_offer'), { k: 'bs', li, n: t.n, sal: Math.round([6000, 1500][li] * (0.8 + R() * 0.4) / 100) * 100 }); }
+}
+{ const _aw6 = advanceWeek; advanceWeek = function () { const r = _aw6.apply(this, arguments); try { futWeek(); } catch (e) { console.error(e); } return r; }; }
+// tornare nel calcio a 11: firmare con una società chiude il calcio a 5
+{ const _mt = moveTo; moveTo = function (cid, status) { const p = S.player; if (p && p.disc && status === 'senior') { addMsg(p.disc.n, 'Ci salutiamo', `Torni nel calcio a 11: ${p.disc.n} ti saluta con una festa nello spogliatoio del palazzetto.`); const W = futBuild(p.disc.k); W.lv.forEach(G => G.forEach(T => T.forEach(t => delete t.me))); p.disc = null; } return _mt.apply(this, arguments); }; }
+// nel calcio a 11 sei «svincolato», ma non sei fermo
+function futCard() {
+  const D = S.player && S.player.disc; if (!D) return ''; const M = futMy();
+  const tb = M ? futSort(M.T) : [], pos = M ? tb.indexOf(M.t) + 1 : 0;
+  const row = (nm, ss) => `<span>${esc(nm)}</span><span>${ss.pres} presenze · ${ss.gol} gol · ${ss.ass} assist${ss.voti.length ? ' · media ' + (ss.voti.reduce((a, b) => a + b, 0) / ss.voti.length).toFixed(2) : ''}</span>`;
+  return `<div class="card"><h3>${D.k === 'c5' ? 'Calcio a 5' : 'Beach soccer'} · ${esc(D.n)}</h3><div class="kv">
+    <span>Campionato</span><span>${M ? esc(futLvName(D.k, M.li, M.gi)) + (pos ? ' · ' + pos + '°' : '') : '—'}</span><span>Ingaggio</span><span>${eur(D.sal)} a stagione</span>
+    ${row('Stagione', D.ss)}${D.bs ? row('Beach (' + D.bs.n + ')', D.bss || { pres: 0, gol: 0, ass: 0, voti: [] }) : ''}
+    <span>Ultima partita</span><span>${M && M.W.last ? esc(`${M.W.last.h} ${M.W.last.gh}-${M.W.last.ga} ${M.W.last.a}`) : (futOn(D.k) ? '—' : 'fuori stagione')}</span></div>
+    ${tb.length ? `<table style="margin-top:8px"><tr><th>#</th><th>Squadra</th><th class="n">G</th><th class="n">Pt</th></tr>${tb.map((t, i) => `<tr class="${t.me ? 'hl' : ''}"><td>${i + 1}</td><td>${esc(t.n)}</td><td class="n">${t.g}</td><td class="n">${t.pt}</td></tr>`).join('')}</table>` : ''}
+    <p class="mute" style="font-size:.82rem">Nel calcio a 11 risulti svincolato: se arriva un'offerta e la accetti, torni sul campo grande.</p></div>`;
+}
+{ const _se = seasonEnd; seasonEnd = function () { const r = _se.apply(this, arguments); const L = seasonLabel(S.season), H = S.hist || [];
+  if (H.some(x => x.stagione === L && /Calcio a 5|Beach soccer/.test(x.sett || ''))) { S.hist = H.filter(x => !(x.stagione === L && x.club === 'Svincolato' && !x.pres)); S.hist.forEach(x => { if (x.stagione === L && /^(Calcio a 5|Beach soccer) ·/.test(x.squadra || '')) x.squadra = 'Calcio a 11'; }); } return r; }; }

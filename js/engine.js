@@ -1,7 +1,7 @@
 /* GPverse — Novanta — motore di gioco */
 'use strict';
 
-const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.62.1', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.63.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -885,7 +885,7 @@ function weekly(pm) {
   const fac = c ? TIERS[c.tier].fac + (c.facB || 0) * 0.02 : 0.08;
   const volF = clamp(0.72 + 0.06 * tw.n + 0.06 * tw.extraN, 0.6, 1.4);
   const trainQ = (0.55 + fac * 0.75) * volF * tw.im.g;
-  const playQ = !inSeason() ? 0.95 : (pm && pm.played ? 1.15 : (p.status === 'free' ? 0.75 : 0.85));
+  const playQ = !inSeason() ? 0.95 : (pm && pm.played ? 1.15 : (p.status === 'free' ? (p.disc ? 1.0 : 0.75) : 0.85));
   const mor = 0.8 + p.morale / 250;
   const target = p.pa * interp(AGE_CURVE, age);
   const cur = ovr();
@@ -912,7 +912,7 @@ function weekly(pm) {
     else if (age >= 13 && pm.why !== 'infortunato') p.morale -= 2.5;
     if (pm.result) p.morale += pm.result.gf > pm.result.ga ? 1 : pm.result.gf < pm.result.ga ? -1 : 0;
   }
-  if (p.status === 'free' && inSeason()) { p.morale -= 1.5; S.freeWeeks++; }
+  if (p.status === 'free' && inSeason() && !p.disc) { p.morale -= 1.5; S.freeWeeks++; }
   p.morale = clamp(p.morale + (65 - p.morale) * 0.03, 5, 100);
 
   // rapporto con lo spogliatoio
@@ -1207,7 +1207,7 @@ function calendarEvents() {
   else if (wk === 37 && p.status === 'youth') youthConfirm();
   if (wk === END_WEEK) seasonEnd();
   if (wk > END_WEEK && wk <= 50) genOffers(wk <= 46 ? 1.2 : 0.6);
-  if (p.status === 'free' && S.freeWeeks === 40)
+  if (p.status === 'free' && !p.disc && S.freeWeeks === 40)
     addMsg('Il tuo procuratore', 'Un anno senza squadra', 'È passato quasi un anno senza contratto. Puoi continuare ad allenarti da solo e sperare in una chiamata, oppure pensare al ritiro (lo trovi nel tuo profilo).');
   if (typeof pMarketWeek === 'function') pMarketWeek();
   if (typeof agWeek === 'function' && S.player.status !== 'retired') agWeek();   // V.0.25.3: il mandato al procuratore
@@ -1430,7 +1430,7 @@ function clubSeasonSummary(c, notes) {
 function myLabel() {
   const p = S.player, c = myClub();
   if (p.status === 'retired') return 'Ritirato';
-  if (p.status === 'free') return 'Svincolato';
+  if (p.status === 'free') return p.disc ? (p.disc.k === 'c5' ? 'Calcio a 5 · ' : 'Beach soccer · ') + p.disc.n : 'Svincolato';
   if (p.status === 'youth') { const yc = youthCat(c), y = S.youth, yn = y && y.name ? String(y.name).replace(/ — confronti senza classifica$/, '') : '';   // V.0.31.2: anche il campionato in cui gioca la squadra
     return (yn || (yc ? yc.name : 'Giovanili')) + (S.ss.presPS && c ? ' + prima squadra (' + lgName(c) + ')' : ''); }
   return c ? 'Prima squadra (' + lgName(c) + ')' : '';

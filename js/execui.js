@@ -601,3 +601,5 @@ document.addEventListener('click', e => { const g = e.target.closest('[data-go]'
 XVIEWS.femm = () => femExecHTML();
 { const _em = execMenu; execMenu = function () { const m = _em.apply(this, arguments), j = S.exec && S.exec.job; if (j && ['pres', 'ds', 'dt', 'rcf'].includes(j.role)) { const i = m.findIndex(x => x[0] === 'cal'); m.splice(i >= 0 ? i : m.length, 0, ['femm', 'Calcio femminile']); } return m; }; }
 { const _dh2 = dashHTML; dashHTML = function () { let h = _dh2.apply(this, arguments); try { const a = typeof objHTML === 'function' ? objHTML() : ''; if (!a) return h; if (!h) return `<div class="dash">${a}</div>`; const k = h.lastIndexOf('</div>'); return h.slice(0, k) + a + h.slice(k); } catch (e) { return h; } }; }
+
+{ const _dh = dashHTML; dashHTML = function () { return (S.player && S.player.disc && (!S.mode || S.mode === 'player') ? futCard() : '') + _dh.apply(this, arguments); }; }
