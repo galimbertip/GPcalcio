@@ -790,3 +790,130 @@ if (typeof document !== 'undefined') document.addEventListener('click', e => {
   else { t.om = { w: S.week + 3 }; toast('Osservatori in missione: tornano tra tre settimane'); }
   saveLocal(); render();
 });
+
+/* ================= V.0.66.0 — Le nazionali, seconda parte: Under 21 allenabile, statistiche e premi dei tornei =================
+   - Under 21: CT di una nazionale Under 21 (offerte a chi ha almeno la UEFA A, reputazione più bassa della maggiore).
+     Bacino: giocatori del paese nati dal 1° gennaio dell'anno dell'Europeo U21 meno 23 (come la regola vera), anagrafe più
+     ragazzi che giocano in patria. Qualificazioni a girone (6 squadre, andata e ritorno nelle soste), poi l'Europeo U21
+     d'estate negli anni dispari (quarti, semifinali, finale). Convocati, modulo, titolari, tabellino, fiducia, rinnovi.
+   - Statistiche e premi dei tornei: capocannoniere e miglior giocatore di Mondiale, Europeo, Coppa America, Coppa d'Africa,
+     finali di Nations League; i migliori marcatori e i più presenti di ogni nazionale nella pagina Nazionali. */
+function u21Of() { return S.mode === 'coach' && S.coach && S.coach.u21 ? S.coach.u21 : null; }
+function u21Year() { const s = S.season; return s % 2 ? s + 1 : s + 2; }                      // l'Europeo U21 si gioca d'estate negli anni dispari (stagione → anno solare)
+function u21Born(x) { const by = Math.floor(x.nato); return by >= u21Year() - 22 - 1 + 0; }   // nati dal 1° gennaio (anno torneo − 23)
+function u21Gen(c) { S.ntGenU = S.ntGenU || {}; let G = S.ntGenU[c];
+  if (!G || G.s !== S.season) { const base = ntGen(c); const top = base.length ? base.reduce((a, x) => Math.max(a, x.ovr), 0) - 9 : 55;
+    let s = 0; for (const ch of c) s = s * 31 + ch.charCodeAt(0); const rng = typeof lmRng === 'function' ? lmRng(s * 13 + S.season) : R, cl = ntGenClubs(c), L = [];
+    ['P', 'P', 'P'].concat(Array(10).fill('D'), Array(10).fill('C'), Array(7).fill('A')).forEach((r, i) => { const [n, s2] = ntGenName(c, rng); L.push({ id: 'g' + c + 'u' + i + 's' + S.season, nome: n, cognome: s2, ruolo: r, nato: Math.round((S.season + 0.67 - (17.5 + rng() * 4)) * 100) / 100, ovr: Math.round((top - (i % 10) * 0.8 - rng() * 4) * 10) / 10, club: cl[Math.floor(rng() * cl.length)], inj: 0, gen: 1 }); });
+    G = S.ntGenU[c] = { s: S.season, l: L }; } return G.l; }
+function u21Pool(c) { const by = x => Math.floor(S.season + 0.6 - ageAtNato(x.nato)), db = (ntIdx()[c] || []).filter(x => x.cl !== -2 && x.cl !== -3 && by(x) >= u21Year() - 23 && ageAtNato(x.nato) >= 16); return db.concat(c === 'ITA' && db.length > 40 ? [] : u21Gen(c)).sort((a, b) => b.ovr - a.ovr).slice(0, 50); }
+function u21P(id) { const t = u21Of(); if (typeof id === 'string') return (u21Gen(t.c) || []).find(x => x.id === id) || null; return DB && DB.pl[id]; }
+function u21Squad() { const t = u21Of(), P = u21Pool(t.c); if (t.sq) { const l = t.sq.map(u21P).filter(x => x && !(x.inj > 0)); if (l.length >= 14) return l; }
+  const need = { P: 3, D: 8, C: 7, A: 5 }, out = []; for (const x of P.filter(x => !(x.inj > 0))) { if (need[x.ruolo] > 0) { out.push(x); need[x.ruolo]--; } if (out.length >= 23) break; } return out; }
+function u21XI() { const t = u21Of(), sq = u21Squad(), need = ctNeed(t.mod || '4-4-2'); if (t.xi) { const L = t.xi.map(id => sq.find(x => x.id === id)).filter(Boolean); if (L.length === 11) return L; }
+  const out = []; ['P', 'D', 'C', 'A'].forEach(r => out.push(...sq.filter(x => x.ruolo === r).sort((a, b) => b.ovr - a.ovr).slice(0, need[r]))); return out.slice(0, 11); }
+function u21Str(c) { const t = u21Of(); const base = ntStr(c) - 7; if (!t || t.c !== c) return base + (R() - 0.5) * 2;
+  const xi = u21XI(), av = l => l.length ? l.reduce((s, x) => s + x.ovr, 0) / l.length : 0, P = u21Pool(c), best = ntXI(P), a = S.coach.attrs;
+  return base + clamp((av(xi) - av(best)) * 0.8, -6, 2) + ((a.gio - 10) + (a.mot - 10) + (a.tat - 10)) / 14 + (t.ment === 'off' ? 0.4 : t.ment === 'dif' ? -0.3 : 0); }
+function u21Play(opp, home, tag) {
+  const t = u21Of(), sh = u21Str(t.c) + (home ? 1 : 0), so = u21Str(opp) + (home ? 0 : 1); let [gf, ga] = simMatch(sh, so);
+  const xi = u21XI(), sc = []; for (let i = 0; i < gf; i++) { const w = xi.map(x => ({ A: 5, C: 2.2, D: 0.7, P: 0.02 }[x.ruolo])), tot = w.reduce((p, q) => p + q, 0); let q = R() * tot, k = 0; for (; k < xi.length - 1; k++) { q -= w[k]; if (q <= 0) break; } sc.push(xi[k]); (xi[k].u21 = xi[k].u21 || [0, 0])[1]++; }
+  xi.forEach(x => { x.u21 = x.u21 || [0, 0]; x.u21[0]++; });
+  const r = gf > ga ? 'v' : gf < ga ? 'p' : 'n'; t.ss[r]++; t.conf = clamp(t.conf + (r === 'v' ? 4 : r === 'p' ? -5 : 0), 0, 100); S.coach.rep = clamp(S.coach.rep + (r === 'v' ? 0.4 : r === 'p' ? -0.3 : 0), 0, 100);
+  const txt = `${home ? ntName(t.c) + ' U21 – ' + ntName(opp) + ' U21 ' + gf + '-' + ga : ntName(opp) + ' U21 – ' + ntName(t.c) + ' U21 ' + ga + '-' + gf}`;
+  addMsg('Federazione — ' + ntName(t.c), 'Tabellino Under 21: ' + txt, `${tag}\n${txt}\n\n${ntName(t.c)} U21 (${t.mod || '4-4-2'}): ${xi.map(x => x.ruolo + ' ' + x.cognome).join(' · ')}\nMarcatori: ${sc.length ? sc.map(x => x.cognome).join(', ') : 'nessuno'}`);
+  (t.log = t.log || []).push(seasonLabel(S.season) + ' · ' + txt); t.log = t.log.slice(-30);
+  return [gf, ga];
+}
+function u21Week() {
+  const co = S.coach; if (!co || S.mode !== 'coach') return; const t = co.u21, w = S.week;
+  if (t) {
+    if (co.job || co.ct) { u21End(co.job ? 'Lasciata per un club' : 'Passato alla nazionale maggiore'); return; }
+    S.player.money += t.sal / 52; const k = pick(['gio', 'tat', 'mot']); co.attrs[k] = clamp(co.attrs[k] + 0.03, 1, 20);
+    // il girone di qualificazione: una stagione, 5 soste, 2 partite
+    if (!t.g || t.g.s !== S.season) { const L = Object.keys(NT).filter(c => c !== t.c && NT[c][1] === NT[t.c][1]); const opp = shuffle(L).slice(0, 5); t.g = { s: S.season, teams: [t.c].concat(opp), pts: {}, gp: {}, i: 0 }; t.g.teams.forEach(c => { t.g.pts[c] = 0; t.g.gp[c] = 0; });
+      // se arrivi a stagione iniziata, le partite già giocate (senza di te) sono nella classifica
+      const past = NT_WIN.filter(x => x < w).length * 2, G = t.g; for (; G.i < past && G.i < 10; G.i++) { const opp = G.teams[1 + (G.i % 5)], [a, b] = simMatch(u21Str(t.c), u21Str(opp)); G.pts[t.c] += a > b ? 3 : a === b ? 1 : 0; G.pts[opp] += b > a ? 3 : a === b ? 1 : 0; G.gp[t.c]++; G.gp[opp]++;
+        const oth = G.teams.slice(1).filter(c => c !== opp); for (let i = 0; i + 1 < oth.length; i += 2) { const [x, y] = simMatch(u21Str(oth[i]) + 1, u21Str(oth[i + 1])); G.pts[oth[i]] += x > y ? 3 : x === y ? 1 : 0; G.pts[oth[i + 1]] += y > x ? 3 : x === y ? 1 : 0; G.gp[oth[i]]++; G.gp[oth[i + 1]]++; } } }
+    if (NT_WIN.includes(w + 1)) addMsg('Federazione — ' + ntName(t.c), 'Under 21: le convocazioni', 'La settimana prossima giocano le nazionali giovanili: scegli i convocati nella pagina della nazionale.');
+    if (NT_WIN.includes(w) && t.g.i < 10) { const G = t.g;
+      for (let m = 0; m < 2 && G.i < 10; m++, G.i++) { const opp = G.teams[1 + (G.i % 5)], home = G.i < 5 ? G.i % 2 === 0 : G.i % 2 === 1, [gf, ga] = u21Play(opp, home, 'Qualificazioni all\'Europeo Under 21');
+        G.pts[t.c] += gf > ga ? 3 : gf === ga ? 1 : 0; G.pts[opp] += ga > gf ? 3 : gf === ga ? 1 : 0; G.gp[t.c]++; G.gp[opp]++;
+        // le altre partite del girone
+        const oth = G.teams.slice(1).filter(c => c !== opp); for (let i = 0; i + 1 < oth.length; i += 2) { const [a, b] = simMatch(u21Str(oth[i]) + 1, u21Str(oth[i + 1])); G.pts[oth[i]] += a > b ? 3 : a === b ? 1 : 0; G.pts[oth[i + 1]] += b > a ? 3 : a === b ? 1 : 0; G.gp[oth[i]]++; G.gp[oth[i + 1]]++; } } }
+    if (w === 42 && t.g && t.g.i >= 10 && t.g.fin == null) { const rk = t.g.teams.slice().sort((a, b) => t.g.pts[b] - t.g.pts[a]), pos = rk.indexOf(t.c) + 1;
+      const odd = (S.season + 1) % 2 === 1; t.g.fin = pos;
+      if (pos === 1 || (pos === 2 && R() < 0.5)) { t.conf = clamp(t.conf + 10, 0, 100); co.rep = clamp(co.rep + 2, 0, 100); t.eu = { r: 0 }; addMsg('Federazione — ' + ntName(t.c), 'Qualificati all\'Europeo Under 21', `Girone chiuso al ${pos}° posto: ${odd ? 'a giugno si gioca l\'Europeo' : 'l\'Europeo si giocherà a giugno'}. Quarti, semifinali e finale.`); }
+      else { t.conf = clamp(t.conf - 12, 0, 100); addMsg('Federazione — ' + ntName(t.c), 'Fuori dall\'Europeo Under 21', `Girone chiuso al ${pos}° posto: niente Europeo. La federazione si aspettava di più.`); } }
+    if (t.eu && w >= 46 && w <= 48 && t.eu.r === w - 46) { const strong = Object.keys(NT).filter(c => c !== t.c && NT[c][1] === NT[t.c][1]).sort((a, b) => ntStr(b) - ntStr(a)).slice(0, 12), opp = pick(strong); const rn = ['Quarti di finale', 'Semifinale', 'Finale'][t.eu.r];
+      let [gf, ga] = u21Play(opp, false, 'Europeo Under 21 · ' + rn); const win = gf > ga || (gf === ga && R() < 0.5 + (u21Str(t.c) - u21Str(opp)) / 40);
+      if (gf === ga) addMsg('Federazione — ' + ntName(t.c), rn + ': ai rigori', win ? 'Passiamo ai rigori!' : 'Fuori ai rigori.');
+      if (!win) { addMsg('Federazione — ' + ntName(t.c), 'Europeo Under 21: è finita', `Eliminati in ${rn.toLowerCase()}. ${t.eu.r >= 1 ? 'Un buon torneo.' : ''}`); t.conf = clamp(t.conf + t.eu.r * 6, 0, 100); t.eu = null; }
+      else if (t.eu.r === 2) { (co.trofei = co.trofei || []).push(seasonLabel(S.season) + ' — Europeo Under 21 (' + ntName(t.c) + ', CT)'); co.rep = clamp(co.rep + 8, 0, 100); t.conf = 100; addMsg('Federazione — ' + ntName(t.c), 'Campioni d\'Europa Under 21!', `${ntName(t.c)} vince l'Europeo Under 21. Tanti di questi ragazzi li vedremo presto con la maggiore.`); t.eu = null; }
+      else t.eu.r++; }
+    if (t.conf < 20) { u21End('Esonerato'); addMsg('Federazione — ' + ntName(t.c), 'Esonerato', 'La federazione cambia il CT dell\'Under 21.'); return; }
+    if (t.until && S.season > t.until && w === 46) { if (t.conf >= 50) { t.until = S.season + 2; addMsg('Federazione — ' + ntName(t.c), 'Rinnovo', 'Rinnovato per due anni con l\'Under 21.'); } else { u21End('Contratto scaduto'); addMsg('Federazione — ' + ntName(t.c), 'Fine del contratto', 'Il contratto con l\'Under 21 non viene rinnovato.'); } }
+    return;
+  }
+  // offerte: CT dell'Under 21
+  if (co.job || co.ct || co.rep < 28 || co.rep > 70 || !hasLic('A') || S.msgs.some(m => m.ev === 'u21_offer' && m.state === 'open')) return;
+  if (R() > ((w >= 44 || w <= 6) ? 0.03 : 0.008)) return;
+  const L = Object.keys(NT).filter(c => ctPrest(c) - 14 <= co.rep + 8 && ctPrest(c) - 14 >= co.rep - 25 && (c !== 'ITA' || co.rep >= 55)); if (!L.length) return;
+  const c = pick(L); spawnEvent(EVENTS.find(e => e.k === 'u21_offer'), { c, n: ntName(c), sal: Math.round(ctSal(c) * 0.35 / 1000) * 1000 });
+}
+function u21End(why) { const co = S.coach, t = co.u21; if (!t) return; co.hist.push({ stagione: seasonLabel(S.season), club: ntName(t.c) + ' Under 21', clubId: null, squadra: 'Nazionale Under 21', ruolo: 'Commissario tecnico', v: t.ss.v, n: t.ss.n, p: t.ss.p, pos: '—', note: why }); co.u21 = null; }
+EVENTS.push({ k: 'u21_offer', from: (c, d) => 'Federazione — ' + d.n, when: () => false, t: (c, d) => 'L\'Under 21 di ' + d.n, def: 1,
+  b: (c, d) => `La federazione ti offre la panchina della nazionale Under 21: ${eur(d.sal)} a stagione, contratto di due anni. Qualificazioni a girone e, negli anni dispari, l'Europeo di categoria. Si lavora con i ragazzi migliori del paese.`,
+  o: [['Accetto', (c, m) => { const d = m.data; S.coach.u21 = { c: d.c, sal: d.sal, since: S.season, until: S.season + 2, conf: 60, sq: null, ss: { v: 0, n: 0, p: 0 } }; return { _r: 'Sei il CT dell\'Under 21 di ' + d.n + '. Trovi tutto nella pagina Nazionale (CT).' }; }], ['No, grazie', () => ({ _r: 'Rifiuti con cortesia.' })]] });
+function u21HTML() {
+  const t = u21Of(); if (!t) return ''; const sq = u21Squad(), xs = new Set(u21XI().map(x => x.id)), P = u21Pool(t.c), sel = new Set(t.sq || sq.map(x => x.id)), G = t.g;
+  const clubOf = x => x.gen ? x.club : x.cl >= 0 && S.clubs[x.cl] ? S.clubs[x.cl].name : 'svincolato';
+  return `<div class="card"><h3>CT Under 21 · ${esc(ntName(t.c))}</h3><div class="kv"><span>Fiducia della federazione</span><span>${confBar(t.conf)}</span><span>Contratto</span><span>fino al ${seasonLabel(t.until)} · ${eur(t.sal)}</span>
+    <span>Bilancio</span><span>${t.ss.v}V ${t.ss.n}N ${t.ss.p}P</span><span>Regola d'età</span><span>nati dal 1° gennaio ${u21Year() - 23} (Europeo ${u21Year()})</span>
+    <span>Forza</span><span>${Math.round(u21Str(t.c))}</span></div>
+    ${G ? `<table style="margin-top:8px"><tr><th>Girone di qualificazione</th><th class="n">G</th><th class="n">Pt</th></tr>${G.teams.slice().sort((a, b) => G.pts[b] - G.pts[a]).map(c => `<tr class="${c === t.c ? 'hl' : ''}"><td>${esc(ntName(c))}</td><td class="n">${G.gp[c]}</td><td class="n">${G.pts[c]}</td></tr>`).join('')}</table>` : ''}
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><label>Modulo <select id="u21Mod" style="width:auto">${CT_MOD.map(m => `<option ${m === (t.mod || '4-4-2') ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
+    <label>Mentalità <select id="u21Ment" style="width:auto">${[['dif', 'Difensiva'], ['equ', 'Equilibrata'], ['off', 'Offensiva']].map(([k, n]) => `<option value="${k}" ${k === (t.ment || 'equ') ? 'selected' : ''}>${n}</option>`).join('')}</select></label></div>
+    <p class="mute" style="font-size:.85rem">Spunta i convocati (18-23) e, tra loro, gli 11 titolari. Qui contano soprattutto la tua bravura con i giovani e la motivazione.</p>
+    <div class="tw"><table><tr><th>Conv.</th><th>Tit.</th><th>Giocatore</th><th>Ruolo</th><th class="n">Età</th><th class="n">Livello</th><th>Club</th><th class="n">Pres./gol U21</th></tr>
+    ${P.map(x => `<tr><td><input type="checkbox" data-u21c="${x.id}" ${sel.has(x.id) ? 'checked' : ''}></td><td><input type="checkbox" data-u21x="${x.id}" ${xs.has(x.id) ? 'checked' : ''}></td><td>${esc(x.nome + ' ' + x.cognome)}</td><td>${x.ruolo}</td><td class="n">${Math.floor(ageAtNato(x.nato))}</td><td class="n">${Math.round(x.ovr)}</td><td>${esc(clubOf(x))}</td><td class="n">${x.u21 ? x.u21[0] + '/' + x.u21[1] : '0/0'}</td></tr>`).join('')}</table></div>
+    <div class="row" style="margin-top:8px"><button class="pri" id="bU21Save">Salva convocati e titolari</button><button id="bU21Auto">Scelte dello staff</button><button class="no" id="bU21Quit">Dimettiti</button></div>
+    ${(t.log || []).length ? `<p class="mute" style="font-size:.82rem;white-space:pre-line">${esc(t.log.slice(-8).reverse().join('\n'))}</p>` : ''}</div>`;
+}
+{ const _cv2 = ctView; ctView = function () { const u = u21Of(); if (u && !ctOf()) return u21HTML(); return _cv2.apply(this, arguments) + (u ? u21HTML() : ''); }; }
+if (typeof document !== 'undefined') document.addEventListener('click', e => {
+  const b = e.target && e.target.closest ? e.target.closest('#bU21Save,#bU21Auto,#bU21Quit') : null; if (!b) return; const t = u21Of(); if (!t) return; const idv = v => /^g/.test(v) ? v : +v;
+  if (b.id === 'bU21Save') { const c = [...document.querySelectorAll('[data-u21c]')].filter(x => x.checked).map(x => idv(x.dataset.u21c)), xi = [...document.querySelectorAll('[data-u21x]')].filter(x => x.checked).map(x => idv(x.dataset.u21x));
+    if (c.length < 18 || c.length > 23) return toast('Servono da 18 a 23 convocati (' + c.length + ')'); if (xi.length !== 11 || !xi.every(id => c.includes(id))) return toast('Gli 11 titolari devono essere tra i convocati (' + xi.length + ')');
+    t.sq = c; t.xi = xi; toast('Salvato'); }
+  else if (b.id === 'bU21Auto') { t.sq = null; t.xi = null; }
+  else { u21End('Dimissioni'); toast('Hai lasciato l\'Under 21'); }
+  saveLocal(); render();
+});
+if (typeof document !== 'undefined') document.addEventListener('change', e => { const t = u21Of(); if (!t || !e.target) return; if (e.target.id === 'u21Mod') { t.mod = e.target.value; t.xi = null; saveLocal(); render(); } if (e.target.id === 'u21Ment') { t.ment = e.target.value; saveLocal(); render(); } });
+{ const _cw3 = ctWeek; ctWeek = function () { const r = _cw3.apply(this, arguments); try { u21Week(); } catch (x) { console.error(x); } return r; }; }
+
+// statistiche e premi dei tornei
+{ const _nm3 = ntMatch; ntMatch = function (h, a, o) { ntMatch.big = !!(o && o.big); try { return _nm3.apply(this, arguments); } finally { ntMatch.big = false; } }; }
+{ const _nc2 = ntCaps; ntCaps = function (c, gf, ga) {
+  if (!ntMatch.big) return _nc2.apply(this, arguments);
+  const sq = ntSquad(c), before = sq.map(x => (x.nc || [0, 0])[1]); const r = _nc2.apply(this, arguments);
+  const T = (S.nat.tour || []).find(T => T.st !== 'end' && T.teams && T.teams.includes(c)); if (!T) return r; const K = T.name + '|' + S.season; S.nat.tsc = S.nat.tsc || {}; const M = S.nat.tsc[K] = S.nat.tsc[K] || {};
+  sq.forEach((x, i) => { const d = (x.nc || [0, 0])[1] - before[i]; const m = M[x.id] || (M[x.id] = { n: x.nome + ' ' + x.cognome, c, g: 0, p: 0, me: !!x.me }); m.p++; m.g += d; });
+  return r; }; }
+function ntAwardWeek() {
+  (S.nat && S.nat.tour || []).filter(T => T.st === 'end' && !T.aw).forEach(T => { T.aw = 1; const K = T.name + '|' + S.season, M = S.nat.tsc && S.nat.tsc[K]; if (!M) return;
+    const L = Object.entries(M).map(([id, m]) => Object.assign({ id }, m)); if (!L.length) return;
+    const top = L.slice().sort((a, b) => b.g - a.g || b.p - a.p)[0], mvp = L.slice().sort((a, b) => (b.g * 2 + b.p + (b.c === T.winner ? 4 : 0)) - (a.g * 2 + a.p + (a.c === T.winner ? 4 : 0)))[0];
+    const give = (m, lab) => { const x = /^g/.test(m.id) ? null : DB && DB.pl[m.id]; if (x) (x.tro = x.tro || []).push(seasonLabel(S.season) + ' · ' + lab); const p = S.player; if (p && x && x.me) { p.trofei.push(seasonLabel(S.season) + ' — ' + lab); p.rep = clamp(p.rep + 6, 0, 100); } };
+    give(top, 'Capocannoniere ' + T.name); give(mvp, 'Miglior giocatore ' + T.name);
+    (S.nat.aw = S.nat.aw || []).unshift({ s: S.season, t: T.name, top: top.n + ' (' + ntName(top.c) + ', ' + top.g + ' gol)', mvp: mvp.n + ' (' + ntName(mvp.c) + ')', w: ntName(T.winner) }); S.nat.aw = S.nat.aw.slice(0, 30);
+    addMsg('Notizie', T.name + ': i premi', `${ntName(T.winner)} campione. Capocannoniere: ${top.n} (${ntName(top.c)}, ${top.g} gol). Miglior giocatore del torneo: ${mvp.n} (${ntName(mvp.c)}).`);
+    delete S.nat.tsc[K]; });
+}
+// la pagina Nazionali: i più presenti e i migliori marcatori di ogni nazionale, e l'albo dei premi
+{ const _nv = natView; natView = function () { const h = _nv.apply(this, arguments); const c = NT[NTV.c] ? NTV.c : 'ITA';
+  const L = (ntIdx()[c] || []).concat(S.ntGen && S.ntGen[c] ? S.ntGen[c].l : []).filter(x => x.nc && x.nc[0] > 0);
+  const cap = L.slice().sort((a, b) => b.nc[0] - a.nc[0]).slice(0, 8), gol = L.filter(x => x.nc[1] > 0).sort((a, b) => b.nc[1] - a.nc[1]).slice(0, 8), AW = (S.nat && S.nat.aw) || [];
+  return h + `<div class="card"><h3>Statistiche · ${esc(ntName(c))}</h3>${L.length ? `<div class="grid2"><div><b>Presenze</b><table>${cap.map(x => `<tr><td>${esc(x.nome + ' ' + x.cognome)}</td><td class="n">${x.nc[0]}</td></tr>`).join('')}</table></div><div><b>Gol</b><table>${gol.map(x => `<tr><td>${esc(x.nome + ' ' + x.cognome)}</td><td class="n">${x.nc[1]}</td></tr>`).join('') || '<tr><td class="mute">—</td></tr>'}</table></div></div>` : '<p class="mute">Nessuna presenza registrata per ora.</p>'}</div>
+   ${AW.length ? `<div class="card"><h3>Premi dei tornei</h3><table><tr><th>Stagione</th><th>Torneo</th><th>Campione</th><th>Capocannoniere</th><th>Miglior giocatore</th></tr>${AW.map(a => `<tr><td>${seasonLabel(a.s)}</td><td>${esc(a.t)}</td><td>${esc(a.w)}</td><td>${esc(a.top)}</td><td>${esc(a.mvp)}</td></tr>`).join('')}</table></div>` : ''}`; }; }

@@ -1432,3 +1432,4 @@ if (typeof document !== 'undefined') document.addEventListener('click', e => {
 
 // l'agenda
 { const _ag = agendaItems; agendaItems = function () { const L = _ag.apply(this, arguments), t = S.mode === 'coach' && S.coach && S.coach.ct; if (t) { const f = ctFix(t.c).filter(x => Math.floor(x.w) === S.week || Math.floor(x.w) === S.week + 1); if (f.length) L.unshift(['Sosta', 'ball', 'Nazionale: ' + f.map(x => x.txt).join(' · '), 'ct']); else { const nx = NT_WIN.find(w => w > S.week); if (nx) L.push(['Settimana ' + nx, 'flag', 'Prossima sosta della nazionale', 'ct']); } } return L; }; }
+{ const _aw8 = advanceWeek; advanceWeek = function () { const r = _aw8.apply(this, arguments); try { if (typeof ntAwardWeek === 'function') ntAwardWeek(); } catch (e) { console.error(e); } return r; }; }
