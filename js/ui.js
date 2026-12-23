@@ -439,7 +439,7 @@ VIEWS.home = () => {
    <div class="card hl"><div class="row">${crest(c, true)}<div><h2 style="margin:0">${esc(p.nome)} ${esc(p.sopr ? '«' + p.sopr + '» ' : '')}${esc(p.cognome)}</h2>
      <span class="mute">${ageNow()} anni · ${ROLES[p.ruolo].name} · piede ${p.piede}</span></div></div>
      <div class="kv" style="margin-top:12px">
-      <span>Squadra</span><span>${c ? esc(c.name) : 'Nessuna (svincolato)'}</span>
+      <span>Squadra</span><span>${c ? esc(c.name) : p.disc ? esc(p.disc.n) + ' <span class="mute">(' + (p.disc.k === 'c5' ? 'calcio a 5' : 'beach soccer') + (typeof futMyLvl === 'function' ? ', ' + esc(futMyLvl()) : '') + ')</span>' : 'Nessuna (svincolato)'}</span>
       <span>Categoria</span><span>${esc(myLabel())}</span>
       <span>Livello attuale</span><span>${starStr(stars(o))}</span>
       <span>Potenziale (stima)</span><span>${starStr(stars(pl))} – ${starStr(stars(ph))}</span>
@@ -905,9 +905,10 @@ BIND.mondo = () => {
 
 VIEWS.carriera = () => {
   // V.0.41.1: anche la stagione in corso, con i numeri fin qui
-  const p0 = S.player, c0 = myClub(), s0 = S.ss, live = p0 && p0.status !== 'retired' && s0 && (s0.pres > 0 || c0) && !S.hist.some(x => x.stagione === seasonLabel(S.season));
-  const cur = live ? { stagione: seasonLabel(S.season), eta: ageNow(), club: c0 ? c0.name : 'Svincolato', squadra: typeof myLabel === 'function' ? myLabel() : '', pres: s0.pres || 0, gol: s0.gol || 0, ass: s0.ass || 0, voto: s0.voti && s0.voti.length ? Math.round(perf() * 100) / 100 : null, note: 'in corso', live: 1 } : null;
-  const h = cur ? S.hist.concat(typeof ssRows === 'function' ? ssRows(Object.assign({}, cur, { note: '' })).map((x, i, l) => Object.assign(x, { live: 1, note: i === l.length - 1 ? 'in corso' + (l.length > 1 ? ', da metà stagione' : '') : x.note })) : [cur]) : S.hist, tot = h.reduce((a, x) => ({ pres: a.pres + x.pres, gol: a.gol + x.gol, ass: a.ass + x.ass }), { pres: 0, gol: 0, ass: 0 });
+  const p0 = S.player, c0 = myClub(), s0 = S.ss, live = p0 && p0.status !== 'retired' && s0 && (s0.pres > 0 || c0 || p0.disc) && !S.hist.some(x => x.stagione === seasonLabel(S.season));
+  const fd = !c0 && p0 && p0.disc && p0.disc.ss, fv = fd && fd.voti.length ? Math.round(fd.voti.reduce((a, b) => a + b, 0) / fd.voti.length * 100) / 100 : null;   // V.0.86.0: la stagione in corso nel calcio a 5 o nel beach
+  const cur = live ? (fd ? { stagione: seasonLabel(S.season), eta: ageNow(), club: p0.disc.n, squadra: p0.disc.k === 'c5' ? 'Calcio a 5' : 'Beach soccer', pres: fd.pres, gol: fd.gol, ass: fd.ass, voto: fv, note: 'in corso', live: 1 } : { stagione: seasonLabel(S.season), eta: ageNow(), club: c0 ? c0.name : 'Svincolato', squadra: typeof myLabel === 'function' ? myLabel() : '', pres: s0.pres || 0, gol: s0.gol || 0, ass: s0.ass || 0, voto: s0.voti && s0.voti.length ? Math.round(perf() * 100) / 100 : null, note: 'in corso', live: 1 }) : null;
+  const h = cur && fd ? S.hist.concat((typeof ssRows === 'function' ? ssRows(Object.assign({}, cur)).slice(0, -1) : []).map(x => Object.assign(x, { live: 1, note: 'fino al passaggio al ' + cur.squadra.toLowerCase() })), [cur]) : cur ? S.hist.concat(typeof ssRows === 'function' ? ssRows(Object.assign({}, cur, { note: '' })).map((x, i, l) => Object.assign(x, { live: 1, note: i === l.length - 1 ? 'in corso' + (l.length > 1 ? ', da metà stagione' : '') : x.note })) : [cur]) : S.hist, tot = h.reduce((a, x) => ({ pres: a.pres + x.pres, gol: a.gol + x.gol, ass: a.ass + x.ass }), { pres: 0, gol: 0, ass: 0 });
   const idols = Object.entries(S.clubStats).filter(([, v]) => v.pres > 0).sort((a, b) => b[1].pres - a[1].pres).slice(0, 5);
   if (S.coach || S.exec) return `<div class="grid">${lifeCareerCard()}${typeof exMatesHTML === 'function' ? exMatesHTML() : ''}${typeof bondsHTML === 'function' ? bondsHTML() : ''}</div>`;
   return `<div class="grid"><div class="card" style="grid-column:1/-1"><h3>Storico stagioni</h3>
@@ -1507,6 +1508,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
+  ['V.0.86.0', ['Il calcio a 5 e il beach soccer come carriera vera: la squadra in Panoramica, la stagione in corso e i numeri nella Carriera, anche se ti ritiri a metà', 'I numeri del calcio a 11 fino al passaggio restano con la vecchia squadra']],
   ['V.0.85.0', ['Le nazionali di calcio a 5 e di beach soccer: convocazioni, qualificazioni, Europeo e Mondiale, in 2D con la maglia azzurra', 'Da allenatore la panchina della nazionale di calcio a 5 o di beach soccer', 'Sistemato: se al procuratore chiedi un paese (es. la Spagna), cerca solo lì']],
   ['V.0.84.0', ['Sistemato: il portiere entra solo in porta, la fascia va a chi gioca, l\'opportunità promessa dal mister arriva davvero', 'Le amichevoli del giovedì per chi gioca poco, e si può chiedere il prestito per giocare (anche dalla Primavera)', 'Controllo degli eventi per età e ruolo: niente pagelle dell\'opinionista ai bambini, offerte dei dilettanti vicino a casa, meno osservatori in tribuna']],
   ['V.0.83.0', ['A fine partita la cronaca delle azioni, con quelle del tuo giocatore per cognome (gol, tiri, parate, chiusure)', 'Le prime cotte dai 13 ai 16 anni: un messaggio, un gelato, il cinema che coincide con l\'allenamento', 'Da ragazzo si studia per la scuola e a 19 anni arriva il diploma', 'Sistemati gli eventi sbagliati da bambino: il passato dei club, il vecchio istruttore, il portiere che dribbla, i regali e le pensioni ripetuti']],

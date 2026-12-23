@@ -1238,6 +1238,7 @@ function futJoin(k, li) {   // entri in una squadra di quel livello (prende il p
   const G = W.lv[li][rint(0, W.lv[li].length - 1)], t = pick(G); t.me = 1;
   const sal = Math.round((k === 'c5' ? [42000, 14000, 4000][li] : [6000, 1500][li]) * (0.8 + R() * 0.4) / 500) * 500;
   if (p.status === 'senior' && p.clubId != null) { addMsg('Segreteria — ' + myClub().name, 'Rescissione consensuale', `Ci separiamo d'accordo: il contratto è rescisso. In bocca al lupo per la nuova avventura nel ${k === 'c5' ? 'calcio a 5' : 'beach soccer'}.`); }
+  if (p.status === 'senior' && p.clubId != null && typeof ssSnap === 'function') ssSnap(myClub(), myLabel());   // V.0.86.0: i numeri nel calcio a 11 fin lì restano con la vecchia squadra
   if (p.status === 'senior' || p.status === 'free') { p.status = 'free'; p.clubId = null; p.contract = null; p.loan = null; p.callUp = false; S.freeWeeks = 0; }
   p.disc = { k, n: t.n, li, sal, since: S.season, ss: { pres: 0, gol: 0, ass: 0, voti: [] }, carr: (p.disc && p.disc.carr) || [] };
   return t;
@@ -1284,6 +1285,11 @@ function futWeek() {
 // tornare nel calcio a 11: firmare con una società chiude il calcio a 5
 { const _mt = moveTo; moveTo = function (cid, status) { const p = S.player; if (p && p.disc && status === 'senior') { addMsg(p.disc.n, 'Ci salutiamo', `Torni nel calcio a 11: ${p.disc.n} ti saluta con una festa nello spogliatoio del palazzetto.`); const W = futBuild(p.disc.k); W.lv.forEach(G => G.forEach(T => T.forEach(t => delete t.me))); p.disc = null; } return _mt.apply(this, arguments); }; }
 // nel calcio a 11 sei «svincolato», ma non sei fermo
+// V.0.86.0: il calcio a 5 e il beach come carriera vera: il livello per la Panoramica, la riga in carriera anche se ti ritiri a metà
+function futMyLvl() { const M = futMy(); return M ? futLvName(S.player.disc.k, M.li, M.gi) : ''; }
+function futRetireRow() { const p = S.player, D = p && p.disc; if (!D) return; const L = seasonLabel(S.season);
+  [[D.k, D.ss, D.n], D.bs ? ['bs', D.bss, D.bs.n] : null].filter(Boolean).forEach(([k, ss, nm]) => { if (!ss || !ss.pres) return; const sett = k === 'c5' ? 'Calcio a 5' : 'Beach soccer'; if (S.hist.some(x => x.stagione === L && x.sett === sett)) return;
+    const vm = ss.voti.length ? Math.round(ss.voti.reduce((a, b) => a + b, 0) / ss.voti.length * 100) / 100 : null; S.hist.push({ stagione: L, eta: ageNow(), club: nm, clubId: null, squadra: sett, pres: ss.pres, presPS: ss.pres, gol: ss.gol, ass: ss.ass, voto: vm, note: 'Ritiro a stagione in corso', sett }); }); }
 function futCard() {
   const D = S.player && S.player.disc; if (!D) return ''; const M = futMy();
   const tb = M ? futSort(M.T) : [], pos = M ? tb.indexOf(M.t) + 1 : 0;

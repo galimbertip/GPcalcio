@@ -1,7 +1,7 @@
 /* GPverse — Novanta — motore di gioco */
 'use strict';
 
-const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.85.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.86.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -1207,7 +1207,7 @@ function calendarEvents() {
 
   if (wk === 20) { genOffers(0.8); checkCallUp(); }
   if (wk >= 21 && wk <= 24 && p.status === 'free') genOffers(1);
-  if (p.status === 'free' && inSeason() && wk % 2 === 0) genOffers(1);
+  if (p.status === 'free' && inSeason() && wk % 2 === 0 && (!p.disc || R() < 0.4)) genOffers(1);   // V.0.86.0: chi gioca a 5 ha una squadra: dal calcio a 11 lo cercano meno
   if (wk === 36 && p.status === 'senior' && p.contract && p.contract.years === 1 && !p.pre) renewalDecision();
   if (wk === 37 && p.status === 'youth' && yearsFromBirth() >= 19) firstTeamDecision();
   else if (wk === 37 && p.status === 'youth') youthConfirm();
@@ -1507,6 +1507,7 @@ function newSeason() {
 function retire(reason) {
   const p = S.player;
   if (p.status === 'retired') return;
+  futRetireRow();   // V.0.86.0: il calcio a 5 e il beach giocati fin lì restano nella carriera
   if (S.week >= 2 && S.week < END_WEEK && (S.ss.pres || S.ss.presPS)) {
     const c = myClub();
     ssRows({ stagione: seasonLabel(S.season), eta: ageNow(), club: c ? c.name : 'Svincolato', clubId: c ? c.id : null, squadra: myLabel(), note: 'Ritiro a stagione in corso' }).forEach(x => S.hist.push(x)); S.ssPart = [];

@@ -1562,6 +1562,15 @@ Nella pagina Social, "Giornali e televisioni che ti seguono" e "Chi parla della 
 - **Da allenatore.** Chi ha allenato nel calcio a 5 o nel beach (V.0.82.0) può ricevere la panchina di quella nazionale, se non ha un club di calcio a 11: stesse partite, fiducia della federazione, trofei, rinnovo, esonero, la scheda nella pagina Lavoro e la riga nella Carriera.
 - **Bug sistemato (nota del 23/12): il procuratore e i paesi scelti.** Se nel mandato scegli dei paesi (es. la Spagna), il procuratore cerca solo lì; l'Italia resta solo con «Italia ed estero». Prima sentiva anche squadre italiane. Se in quei paesi nessuno cerca un giocatore del tuo livello, te lo dice (e da minorenne ricorda che all'estero si va solo nell'Unione Europea).
 
+## V.0.86.0 — Il calcio a 5 e il beach soccer come carriera, non come passatempo
+
+(pres.js, ui.js, engine.js)
+- **Bug sistemato (nota del 23/12).** Chi passava al calcio a 5 risultava svincolato e la stagione non finiva nella carriera, se ci guardavi a stagione in corso o se ti ritiravi prima della fine.
+  - **La Panoramica e l'intestazione** mostrano la squadra di calcio a 5 o di beach e il campionato.
+  - **La Carriera** mostra la stagione in corso nel calcio a 5, con presenze, gol, assist e voto. I numeri del calcio a 11 fino al passaggio restano con la vecchia squadra, in una riga a parte.
+  - **Se ti ritiri a metà stagione** il calcio a 5 e il beach giocati fin lì restano nella carriera.
+  - **Dal calcio a 11 ti cercano meno** quando giochi a 5 (hai una squadra), ma le offerte possono ancora arrivare.
+
 ## Roadmap
 - ~~**Tattica come in FM27 (nota del 23/12)**~~ (V.0.69.0). Da allargare: ~~istruzioni per la nazionale (CT)~~ (V.0.77.0), ~~per l'Under 21 e le giovanili fino all'Under 15~~ (V.0.78.0); ~~da calciatore le istruzioni del mister che ricevi (ruolo e compiti) e quanto le rispetti; avversari IA con istruzioni proprie visibili nel prepartita; partitella titolari contro riserve per provare le istruzioni~~ (V.0.79.0); ~~schemi sui calci piazzati disegnati nella partita 2D~~ (V.0.81.0, gli angoli).
 - **Attività extra del personaggio (nota del 23/12, analisi in STUDIO-ATTIVITA.md):** ~~fase A~~ (V.0.70.0); ~~fase C, la scuola calcio vera~~ (V.0.71.0); ~~fasi B e D~~ (V.0.75.0). Fase B: leve e 8-10 imprevisti con memoria per ogni tipo. Fase C: la scuola calcio vera (iscritti per annata, istruttori con patentino, campo del Comune, riconoscimento FIGC, affiliazione a un club con premio di formazione, talenti nel settore giovanile, figli iscritti). Fase D: collegamenti (maglie del club al negozio, bar dei tifosi, fisco, ragnatela).
