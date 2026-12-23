@@ -94,6 +94,24 @@ Scopo: capire cosa fanno bene i giochi usciti nel 2026 (gestionali indie, giochi
 | 11 | Valore di mercato che sale o scende dopo un torneo delle nazionali | We Are Football | nazionali, mercato | piccolo |
 | 12 | Formazione diversa con e senza palla + partitella titolari vs riserve | eFootball, FM26, FC 27 | allenatore, CT | medio |
 | 13 | Club affiliati / multiproprietà con prestiti interni | President FC, EA FC 27 | presidente, DS | grande |
+| — | ~~Battere un avversario e prenderne un giocatore (World Tour)~~ — scartata da Paolo | eFootball | — | — |
 | 14 | Esperienza del presidente che passa alla partita successiva (perk di "nuova partita+") | President FC | meta | piccolo |
 
 **Ordine consigliato**: prima la 2 (veloce) e la 1 (rende sensato tutto il resto). Poi la 3 e la 4, che si vedono subito in gioco. La 5 e la 6 si appoggiano al registro.
+
+## 7. Decisioni del 23/12 (seconda nota di Paolo)
+
+- **Scartato**: il World Tour di eFootball con i giocatori presi agli avversari.
+- **Proprietario e presidente**: da tenere separati, come in DOMFC e nei giochi da presidente. Possono essere la stessa persona (il patron che fa tutto) o due figure diverse (il proprietario, anche un fondo o una famiglia, nomina il presidente e gli dà budget e obiettivi). Vale anche da allenatore e dirigente: a chi rispondi davvero.
+- **Feste in famiglia**: Natale, Capodanno, Pasqua, Ferragosto… → fatte in V.0.67.0.
+- **Eventi slegati dal calendario**: «andiamo dai miei durante la sosta» detto a un CT o a chi è senza squadra non ha senso. Tutte le funzioni devono parlarsi: una ragnatela di causa-effetto, azione-reazione. Primo passo in V.0.67.0 (agenda unica); il registro delle conseguenze è il passo successivo.
+
+## 8. EA FC 27: idee per la partita
+
+Dal Gameplay Deep Dive di EA (luglio 2026) e dalla pagina «Authentic Gameplay 2.0»:
+- **Meno automatismi, più decisioni nei momenti chiave**: i difensori controllati dalla CPU contrastano meno da soli. Da noi: nella partita 2D e nella cronaca pesano di più le indicazioni dalla panchina e i giocatori con più «decisioni» e «posizione».
+- **Calci d'angolo con tattiche**: si sceglie dove arriva il pallone e che movimenti fanno i giocatori in area. Da noi: schemi sui calci piazzati (primo palo, secondo palo, corto, sul dischetto) scelti in Tattica, con il colpitore e il saltatore migliore, che cambiano la probabilità di gol da palla inattiva.
+- **Corse dopo il passaggio** (sovrapposizione o taglio dentro, secondo lo spazio). Da noi: il terzino che si sovrappone e la mezzala che si inserisce come istruzioni di reparto.
+- **Personalità dei giocatori e tattiche avversarie che cambiano durante la gara**. Da noi: l'allenatore avversario cambia modulo e mentalità quando perde o vince (e lo dice la cronaca); il carattere dei giocatori (leader, nervoso, freddo) pesa nei finali tirati, sui rigori e sui cartellini.
+- **Meteo che fa scivolare e contrasti fisici più pesanti**. Il meteo lo abbiamo già (V.0.35): ora deve pesare in partita (passaggi lunghi, scivolate, gol sporchi sotto la pioggia, campi pesanti nei dilettanti) e i giocatori fisici devono contare di più su un campo pesante.
+- **Partitella 11 contro 11** titolari contro riserve per provare la tattica nuova prima della partita (aumenta la familiarità tattica, rischio di piccoli infortuni).

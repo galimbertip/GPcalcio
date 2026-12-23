@@ -40,7 +40,7 @@ const INIZ = [
   { k: 'calcetto', n: 'Calcetto o padel tra compagni', d: 'Partitella tra amici nel giorno libero. Un po\' di tecnica, un piccolo rischio di farsi male.', age: 10, cost: 10, sp: 3, mor: 2, att: 0.6, inj: 0.04, attr: { tec: 0.1 } },
   { k: 'champions', n: 'Serata Champions a casa tua', d: 'Tutti sul divano a vedere la partita (solo nelle settimane di Champions).', age: 15, cost: 30, sp: 3, mor: 3, att: 0.55, when: () => S.cups && S.cups.euro && S.cups.euro.some(e => e.id === 'UCL' && (e.lw.includes(S.week) || (e.ko || []).some(k => k.includes(S.week)))) },
   { k: 'grigliata', n: 'Grigliata', d: 'In campagna o in giardino, a fine stagione o in estate.', age: 12, cost: 35, sp: 4, mor: 4, att: 0.6, when: () => S.week >= 36 || S.week <= 2 },
-  { k: 'gita', n: 'Giornata al lago o in montagna', d: 'Una giornata intera insieme: possibile solo in sosta o in estate.', age: 12, cost: 60, sp: 5, mor: 5, att: 0.5, when: () => S.week === 17 || S.week === 18 || S.week > END_WEEK },
+  { k: 'gita', n: 'Giornata al lago o in montagna', d: 'Una giornata intera insieme: possibile solo quando la squadra non gioca: feste di Natale o estate.', age: 12, cost: 60, sp: 5, mor: 5, att: 0.5, when: () => (S.week === 17 || S.week === 18 || S.week > END_WEEK) && (typeof agState !== 'function' || !agState().match) },
   { k: 'compleanno', n: 'Festa per il tuo compleanno', d: 'Solo nel mese del tuo compleanno. Inviti tutta la squadra.', age: 7, cost: 80, sp: 5, mor: 6, att: 0.7, perSeason: 1, when: () => new Date(S.player.nascita).getMonth() === curDate().getMonth() },
   { k: 'whatsapp', n: 'Crei il gruppo WhatsApp della squadra', d: 'Se non c\'è ancora: una volta per squadra. Diventi il punto di riferimento (e dei vocali alle 2 di notte).', age: 12, cost: 0, sp: 2, mor: 1, att: 0.95, perClub: 1 },
   { k: 'extra', n: 'Allenamento extra di gruppo nel giorno libero', d: 'Chi vuole crescere viene. Il mister apprezza, le gambe un po\' meno.', age: 13, cost: 0, sp: 2, fid: 2, att: 0.45, cond: -2, attr: { det: 0.15 } },
@@ -976,7 +976,7 @@ if (typeof EVENTS !== 'undefined') EVENTS.push(
     o: [['Ti ospito io: ti aspetto allo stadio', (c, m) => vaFx(m.data.id, 12, { ser: 5, money: -80, morale: vitaWho() === 'player' ? 2 : 0, _r: 'Un weekend come ai vecchi tempi, ma in una città nuova. Riparte promettendo di tornare.' })],
         ['Questo weekend è complicato, rimandiamo', (c, m) => vaFx(m.data.id, -4, { _r: '«Ok, alla prossima.» Ci teneva.' })]] },
   { k: 'va_rimpatriataF', once: 999, from: 'Amici', when: () => false, t: 'La rimpatriata della vecchia compagnia',
-    prep: (c, d) => { const km = vgKm(vgHomeTown()); return Object.assign(d, { km, trip: vgTrip(km), city: vgHomeTown().city, pause: S.week >= END_WEEK || S.week <= 1 || (typeof NT_WIN !== 'undefined' && NT_WIN.includes(S.week)) }); },
+    prep: (c, d) => { const km = vgKm(vgHomeTown()); return Object.assign(d, { km, trip: vgTrip(km), city: vgHomeTown().city, pause: typeof agState === 'function' ? agState().free : S.week >= END_WEEK || S.week <= 1 || (typeof NT_WIN !== 'undefined' && NT_WIN.includes(S.week)) }); },
     b: (c, d) => `Nel gruppo degli amici di sempre si organizza una cena a ${d.city}, come ai vecchi tempi. «Tu quando torni? La facciamo quando ci sei anche tu!» Da dove vivi adesso ${d.km >= 1500 ? 'serve un volo' : 'sono ' + d.km + ' km'}.`, def: 1,
     o: [[(c, d) => d.pause ? `Torno per la cena (${eur(d.trip.c + 45)})` : 'Fatela alla prossima sosta: torno apposta', (c, m) => { VF().amici.filter(a => !a.lontano).forEach(a => { a.v = clamp(a.v + 8, 0, 100); a.lc = bondNow(); }); return vitaFx({ ser: 6, money: -(m.data.trip.c + 45), cond: m.data.pause ? 0 : m.data.trip.f, _r: 'Le solite storie raccontate per la centesima volta, e si ride lo stesso. Per una sera sei di nuovo a casa.' }); }],
         ['Fatela senza di me, mandatemi le foto', () => { VF().amici.forEach(a => { a.v = clamp(a.v - 2, 0, 100); }); return vitaFx({ _r: 'Le foto arrivano a mezzanotte, con il tuo posto vuoto e un cartello con il tuo nome.' }); }]] },
@@ -1201,7 +1201,7 @@ async function vpPropose(k) {
   }
   let t = '';
   if (k === 'cane') t = R() < clamp((pa.v - 30) / 50, 0.05, 0.95) * 1.4 ? (v.cane = pick(['Rocky', 'Luna', 'Birba', 'Pepe', 'Kira', 'Otto']), `Al canile c'era ${v.cane}: amore a prima vista. Passeggiate all'alba e divano conteso. ` + vfxT({ v: 6, ser: 6, money: -400 })) : `${n}: «Un cane? Con i tuoi orari? Ne riparliamo.»`;
-  if (k === 'viaggio') { const sum = S.week >= 40 || S.week <= 2 || S.week === 17 || S.week === 18; if (!sum) { delete v.cd.prviaggio; return 'Un viaggio vero si fa in estate o nella sosta di Natale: proponilo allora.'; } t = `${pick(['Due settimane in Giappone', 'Un viaggio in Islanda', 'New York a Natale', 'Il giro della Scozia in macchina'])}: un ricordo per sempre. ` + vfxT({ v: 14, ser: 10, money: -4000 }); }
+  if (k === 'viaggio') { const sum = typeof agHoliday === 'function' ? agHoliday() : S.week >= 40 || S.week <= 2 || S.week === 17 || S.week === 18; if (!sum) { delete v.cd.prviaggio; return 'Un viaggio vero si fa quando sei libero davvero: in estate, a Pasqua o a Natale se non si gioca. Proponilo allora.'; } t = `${pick(['Due settimane in Giappone', 'Un viaggio in Islanda', 'New York a Natale', 'Il giro della Scozia in macchina'])}: un ricordo per sempre. ` + vfxT({ v: 14, ser: 10, money: -4000 }); }
   if (k === 'pausa') t = `Avete deciso di prendervi qualche settimana per pensare. ` + vfxT({ v: R() < 0.5 ? 10 : -8, ser: -4 });
   if (k === 'lascia') { v.ex = (v.ex || []).concat([{ n, s: S.season }]); v.partner = null; v.att = null; v.trying = null; v.pend = []; t = `È finita con ${n}. Fa male, ma era la cosa giusta. ` + vfxT({ ser: -12 }); }
   if (t) vpMsg(k, t);
@@ -1600,10 +1600,10 @@ function famActOk(k) { const x = FAM_ACT[k], { pa, k: K } = famMembers(); if (!p
 function famCost(x) { const { pa, k } = famMembers(); return x.cost + (x.per ? x.per * (k.length + (pa ? 1 : 0)) : 0); }
 function famActHTML() { const L = Object.keys(FAM_ACT).filter(famActOk); if (!L.length) return ''; const v = V(), now = bondNow();
   return `<div style="margin-top:10px"><b>Tutti insieme</b><div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px">${L.map(k => { const x = FAM_ACT[k], w = v.cd['fam' + k] && now - v.cd['fam' + k] < x.cd, h = x.hol && !famHoliday();
-    return `<button data-famact="${k}" ${w || h ? 'disabled' : ''} title="${h ? 'Solo in estate, a Natale o quando non lavori' : w ? 'Lo avete fatto da poco' : ''}">${esc(x.n)}${famCost(x) ? ' · ' + eur(famCost(x)) : ''}</button>`; }).join('')}</div></div>`; }
+    return `<button data-famact="${k}" ${w || h ? 'disabled' : ''} title="${h ? 'Solo quando sei libero: estate, Pasqua, Natale senza partite, o quando non lavori' : w ? 'Lo avete fatto da poco' : ''}">${esc(x.n)}${famCost(x) ? ' · ' + eur(famCost(x)) : ''}</button>`; }).join('')}</div></div>`; }
 function famAct(k) {
   const x = FAM_ACT[k], v = V(), now = bondNow(); if (!x || !famActOk(k)) return '';
-  if (v.cd['fam' + k] && now - v.cd['fam' + k] < x.cd) return 'Lo avete fatto da poco'; if (x.hol && !famHoliday()) return 'Le vacanze si fanno in estate, a Natale o quando non lavori';
+  if (v.cd['fam' + k] && now - v.cd['fam' + k] < x.cd) return 'Lo avete fatto da poco'; if (x.hol && !famHoliday()) return 'Le vacanze si fanno quando sei libero: estate, Pasqua, Natale senza partite, o quando non lavori';
   const c = famCost(x); if (c && (S.player.money || 0) < c) return 'Non hai abbastanza soldi';
   v.cd['fam' + k] = now; if (c) S.player.money -= c;
   const { pa, k: K } = famMembers(); if (pa) pa.v = clamp(pa.v + x.dv, 0, 100); K.forEach(f => { f.v = clamp(kidV(f) + x.dv, 0, 100); f.lc = now; });
