@@ -27,7 +27,7 @@ function agState(w) {
   if (who === 'player' && S.player.status === 'retired') r.work = false;
   if (who === 'coach' && S.coach) {
     if (S.coach.ct && (NT_WIN.includes(w) || (typeof NT_TOUR_W !== 'undefined' && NT_TOUR_W.includes(w) && agTourMine()))) { r.nt = true; r.why = 'sei in ritiro con la nazionale'; }
-    if (S.coach.u21 && NT_WIN.includes(w)) { r.nt = true; r.why = 'sei in ritiro con l\'Under 21'; }
+    if (S.coach.u21 && (NT_WIN.includes(w) || (typeof yBusy === 'function' && yBusy(w)))) { r.nt = true; r.why = 'sei in ritiro con l\'' + (typeof ycName === 'function' ? ycName(S.coach.u21.cat || 21) : 'Under 21'); }
   }
   if (who === 'player' && r.work && agConvLikely() && NT_WIN.includes(w)) { r.nt = true; r.why = 'probabilmente sarai convocato in nazionale'; }
   const cm = r.work ? agComp() : null;

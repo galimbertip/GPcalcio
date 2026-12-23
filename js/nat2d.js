@@ -65,7 +65,7 @@ function natBuildLM(h, a, M, o, r) {
 }
 // il risultato cambia (istruzioni o scelte dalla panchina): si aggiorna il girone
 function natCommit(LM, old, nw) {
-  nw = nw || [LM.M.gh, LM.M.ga]; if (nw[0] === old[0] && nw[1] === old[1]) return; const { h, a } = LM.natFx;
+  nw = nw || [LM.M.gh, LM.M.ga]; if (LM.ynt) return typeof yCommit === 'function' ? yCommit(LM, old, nw) : undefined; if (nw[0] === old[0] && nw[1] === old[1]) return; const { h, a } = LM.natFx;
   (S.nat.comps || []).forEach(cp => cp.groups.forEach(g => g.fx.forEach(f => { if (f.h !== h || f.a !== a || f.gh !== old[0] || f.ga !== old[1]) return;
     const th = g.table[h], ta = g.table[a], res = (g1, g2, row, sign) => { row.gf += sign * g1; row.gs += sign * g2; if (g1 > g2) { row.v += sign; row.pt += 3 * sign; } else if (g1 < g2) row.p += sign; else { row.n += sign; row.pt += sign; } };
     res(old[0], old[1], th, -1); res(old[1], old[0], ta, -1); res(nw[0], nw[1], th, 1); res(nw[1], nw[0], ta, 1); f.gh = nw[0]; f.ga = nw[1]; })));
@@ -88,16 +88,16 @@ function natSub(LM, out, inId) {
 function natCtlHTML(LM) {
   const t = ctOf(); NAT_CTL = 1; const ok = lmCanChange(LM); NAT_CTL = 0; if (!ok) return LM.nat && !LM.grp ? '<p class="mute">Nelle fasi finali la partita si guarda: le scelte si fanno prima, nella pagina Nazionale (CT).</p>' : '';
   const sq = ntSquad(t.c), bench = (LM.natBench || []).map(id => sq.find(x => x.id === id)).filter(Boolean), used = LM.subs.filter(x => x.coach).length;
-  return `<div class="card"><h3>Dalla panchina · ${esc(ntName(t.c))}</h3><div class="kv">
+  return `<div class="card"><h3>Dalla panchina · ${esc(ntName(t.c))}${LM.ynt && typeof ycName === 'function' ? ' ' + ycName(t.cat || 21) : ''}</h3><div class="kv">
     <span>Mentalità</span><span><select id="ntMent" style="width:auto">${[['dif', 'Difensiva'], ['eq', 'Equilibrata'], ['off', 'Offensiva'], ['all', 'Tutti in attacco']].map(([k, n]) => `<option value="${k}" ${(LM.ment || 'eq') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></span>
     <span>Pressing</span><span><select id="ntPress" style="width:auto">${[['alto', 'Alto'], ['med', 'Medio'], ['basso', 'Basso']].map(([k, n]) => `<option value="${k}" ${(LM.press || 'med') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></span>
     <span>Ritmo</span><span><select id="ntRitmo" style="width:auto">${[['lento', 'Lento'], ['norm', 'Normale'], ['veloce', 'Alto']].map(([k, n]) => `<option value="${k}" ${(LM.ritmo || 'norm') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></span>
     <span>Cambio</span><span><select id="ntOut" style="width:auto">${LM.T[LM.mySide].map((q, i) => `<option value="${i}">esce ${esc(slotAt(q, 999).n)} (${q.r})</option>`).join('')}</select> <select id="ntIn" style="width:auto">${bench.map(x => `<option value="${x.id}">entra ${esc(x.cognome)} (${x.ruolo}, ${Math.round(x.ovr)})</option>`).join('')}</select> <button id="ntSub" ${bench.length && used < 5 ? '' : 'disabled'}>Cambia (${used}/5)</button></span></div>
     ${LM.talk ? '' : `<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px"><button data-ntalk="calma">Discorso: calma</button><button data-ntalk="car">Incoraggia</button><button data-ntalk="urla">Sfuriata</button></div>`}</div>`;
 }
-{ const _mv = matchView; matchView = function () { let h = _mv.apply(this, arguments); try { const LM = S.lastMatch; if (LM && LM.nat) { const add = natCtlHTML(LM); if (add) { const i = h.indexOf('<div class="card"><h3>Cronaca'); h = i >= 0 ? h.slice(0, i) + add + h.slice(i) : h + add; } } } catch (x) { console.error(x); } return h; }; }
+{ const _mv = matchView; matchView = function () { let h = _mv.apply(this, arguments); try { const LM = S.lastMatch; if (LM && LM.nat) { const add = LM.ynt && typeof yCtx === 'function' ? yCtx(() => natCtlHTML(LM)) : natCtlHTML(LM); if (add) { const i = h.indexOf('<div class="card"><h3>Cronaca'); h = i >= 0 ? h.slice(0, i) + add + h.slice(i) : h + add; } } } catch (x) { console.error(x); } return h; }; }
 if (typeof document !== 'undefined' && document.addEventListener) {
-  const go = fn => { const LM = S.lastMatch; if (!LM || !LM.nat) return; NAT_CTL = 1; try { fn(LM); } finally { NAT_CTL = 0; } saveLocal(); render(); };
+  const go = fn => { const LM = S.lastMatch; if (!LM || !LM.nat) return; NAT_CTL = 1; try { if (LM.ynt && typeof yCtx === 'function') yCtx(() => fn(LM)); else fn(LM); } finally { NAT_CTL = 0; } saveLocal(); render(); };
   document.addEventListener('change', e => { const id = e.target && e.target.id; if (id === 'ntMent') go(LM => lmCoachChange(LM, { ment: e.target.value })); if (id === 'ntPress') go(LM => lmCoachChange(LM, { press: e.target.value })); if (id === 'ntRitmo') go(LM => lmCoachChange(LM, { ritmo: e.target.value })); });
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#ntSub,[data-ntalk]'); if (!b) return; if (b.id === 'ntSub') go(LM => { NAT_CTL = 1; if (lmCanChange(LM)) natSub(LM, +$('#ntOut').value, $('#ntIn').value); }); else go(LM => lmCoachChange(LM, { talk: b.dataset.ntalk })); });
 }
