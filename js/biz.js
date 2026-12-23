@@ -80,6 +80,7 @@ function bzOpen(o) {
   p.money -= mine;
   const a = { id: 'b' + Math.floor(R() * 1e9), k: o.k, sz: o.sz || 'm', city: o.city || invCity(), cap, val: cap, tr: A.mu + (R() - 0.5) * 0.06, at: bondNow(), last: 0, tot: 0, h: [], ges: o.ges || 'ger', mySk: 0.85 + R() * 0.3 };
   a.n = A.n.replace(/^Un[ao]? |^Una /, '') + (a.sz === 'g' ? ' (grande)' : a.sz === 'p' ? ' (piccolo)' : '') + ' a ' + a.city;
+  if (o.k === 'scuola') a.n = 'Scuola calcio ' + (S.player.cognome || '') + ' a ' + a.city + (a.sz === 'g' ? ' (grande)' : a.sz === 'p' ? ' (piccola)' : '');
   if (cand) { a.soc = { id: cand.id, n: cand.n, who: cand.who, car: cand.car, q, in: Math.round(cap * q) }; if (cand.id === 'imp') INV().imp = null; }
   if (a.ges === 'ger') a.ger = { n: bzNm(), sal: Math.round((BZ_SAL[o.k] || 400) * BZ_SIZE[a.sz].k), sk: 0.85 + R() * 0.3, on: 0.88 + R() * 0.12 };
   if (a.ges === 'pa') bzPaTake(a, false);
@@ -100,7 +101,8 @@ invWeek = (function (_old) { return function () {
   const p = S.player, f = typeof tlFame === 'function' ? tlFame() : 30, now = bondNow();
   att.forEach(a => { bzFix(a); const A = INV_ATT[a.k], sz = BZ_SIZE[a.sz].k;
     let r = a.tr + (R() - 0.5) * A.sd + (a.k !== 'appart' ? f / 2500 : 0); if (a.k === 'scuola' && f > 50) r += 0.02; if (a.ges === 'io' || a.ges === 'pa') r += 0.01;   // l'occhio del padrone
-    const fixed = a.cap * 0.22 / 52, lordo = a.cap * (r + (BZ_SALR[a.k] || 0.15)) / 52 * bzSk(a) + fixed, sal = a.ges === 'ger' && a.ger ? a.ger.sal : 0;
+    let fixed = a.cap * 0.22 / 52, lordo = a.cap * (r + (BZ_SALR[a.k] || 0.15)) / 52 * bzSk(a) + fixed, sal = a.ges === 'ger' && a.ger ? a.ger.sal : 0;
+    if (a.k === 'scuola' && typeof scWeek === 'function') { const z = scWeek(a); lordo = z.inc * bzSk(a); fixed = z.cost; sal = a.ges === 'ger' && a.ger ? a.ger.sal * 0.5 : 0; }   // V.0.71.0: la scuola calcio ha i suoi conti
     let steal = 0; if (a.ges === 'ger' && a.ger && a.ger.on < 0.93) steal = Math.max(0, lordo) * (1 - a.ger.on) * 0.6; if (a.ges === 'soc' && a.soc && a.soc.car === 'fur') steal = Math.max(0, lordo) * 0.04;
     const utile = lordo - fixed - sal - steal, mio = utile * (1 - (a.soc ? a.soc.q : 0));
     a.inc = Math.round(lordo + fixed); a.spese = Math.round(fixed * 2 + sal); a.last = Math.round(mio); a.tot += mio; p.money += mio; a.steal = (a.steal || 0) + steal;

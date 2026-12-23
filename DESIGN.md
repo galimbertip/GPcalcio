@@ -1295,9 +1295,30 @@ Dallo studio STUDIO-ATTIVITA.md (js/biz.js):
 - **Il trasloco:** se la gestivate tu o il coniuge e vi trasferite, scegli se affidarla al socio, assumere un gestore o vendere.
 - Gestirla tu è tempo di lavoro per la ragnatela.
 
+## V.0.71.0 — La scuola calcio vera (fase C)
+
+Dallo studio STUDIO-ATTIVITA.md (js/school.js). La scuola calcio ha la sua vita e i suoi conti:
+- **Iscritti per annata:** Piccoli Amici, Primi Calci, Pulcini, Esordienti, poi Giovanissimi; più la sezione femminile e il camp estivo.
+  - Le iscrizioni si aprono a settembre e dipendono da fama, riconoscimento, affiliazione, istruttori e quota (che scegli tu).
+  - Ricevono la quota d'iscrizione: in stagione la quota, in estate il camp. Spese: rimborsi degli istruttori, campo, kit e assicurazione.
+- **Gli istruttori:** con o senza patentino (si possono mandare al corso), uno ogni 18 bambini. Serve un responsabile tecnico qualificato, e puoi esserlo tu se hai una licenza da allenatore.
+- **Il campo:**
+  - **comunale:** la convenzione va rinnovata con un progetto per le scuole del quartiere;
+  - **in affitto** da una società;
+  - **vostro:** un campo in sintetico da 90.000 €.
+- **Il riconoscimento federale**, valutato a fine stagione: si sale o si scende (scuola di base, riconosciuta, qualificata, Élite), e la scheda dice cosa manca per salire. I requisiti: iscritti, categorie, istruttori con patentino, responsabile tecnico; per l'Élite anche affiliazione o sezione femminile.
+- **L'affiliazione a un club professionistico della zona**, proposta a chi ha il riconoscimento:
+  - **cosa dà:** divise, metodologia, istruttori migliori, più iscritti;
+  - **in cambio:** il club vede per primo i tuoi ragazzi;
+  - **la durata:** due stagioni, poi rinnovo o chiusura (il club ricorda se gli hai negato un ragazzo).
+- **I talenti:** ogni anno qualche ragazzo promettente. Quando arriva agli Esordienti lo cercano tre club, o quello affiliato, e se firma ti arriva il premio di formazione. Anni dopo un ex allievo può esordire tra i grandi, e lo dice la stampa.
+- **I tuoi figli si iscrivono.** I genitori protestano per il minutaggio, anche "perché è il figlio del presidente".
+- **Imprevisti propri:** il migliore istruttore che se ne va, il torneo di Pasqua, la convenzione del campo.
+- **Allargare vuol dire davvero** aprire una categoria, la sezione femminile o il camp; si fa dalla scheda o su proposta del socio.
+
 ## Roadmap
 - ~~**Tattica come in FM27 (nota del 23/12)**~~ (V.0.69.0). Da allargare: istruzioni anche per la nazionale (CT) e per l'Under 21; da calciatore le istruzioni del mister che ricevi (ruolo e compiti) e quanto le rispetti; avversari IA con istruzioni proprie visibili nel prepartita; partitella titolari contro riserve per provare le istruzioni; schemi sui calci piazzati disegnati nella partita 2D.
-- **Attività extra del personaggio (nota del 23/12, analisi in STUDIO-ATTIVITA.md):** ~~fase A~~ (V.0.70.0); poi le fasi B, C e D. Fase B: leve e 8-10 imprevisti con memoria per ogni tipo. Fase C: la scuola calcio vera (iscritti per annata, istruttori con patentino, campo del Comune, riconoscimento FIGC, affiliazione a un club con premio di formazione, talenti nel settore giovanile, figli iscritti). Fase D: collegamenti (maglie del club al negozio, bar dei tifosi, fisco, ragnatela).
+- **Attività extra del personaggio (nota del 23/12, analisi in STUDIO-ATTIVITA.md):** ~~fase A~~ (V.0.70.0); ~~fase C, la scuola calcio vera~~ (V.0.71.0); poi le fasi B e D. Fase B: leve e 8-10 imprevisti con memoria per ogni tipo. Fase C: la scuola calcio vera (iscritti per annata, istruttori con patentino, campo del Comune, riconoscimento FIGC, affiliazione a un club con premio di formazione, talenti nel settore giovanile, figli iscritti). Fase D: collegamenti (maglie del club al negozio, bar dei tifosi, fisco, ragnatela).
 - **Lo staff che lavora davvero e gli organigrammi per livello (nota del 23/12, studio in STUDIO-STAFF.md):** da vice, collaboratore o specialista il capo ti dà un mandato a inizio stagione (pochi compiti precisi in Serie A, tanti nei dilettanti); ogni settimana hai le tue sedute e quello che produci entra nella squadra (fase difensiva, palle inattive, report sull'avversario, carichi, portieri); il capo valuta, delega o si scontra; in partita leggi la gara e proponi al capo; il lavoro scrive un curriculum. Poi gli organigrammi dello staff per categoria (ruoli sommati nei dilettanti) e quelli della società (da DS solo in A, DS e DG in D, tuttofare in Promozione), con segretario, team manager, SLO, addetto stampa, magazziniere come personaggi; proprietario e presidente separati.
 - **Dalle note del 23/12 (studio delle alternative, vedi STUDIO-ALTERNATIVE.md):** ~~agenda unica e feste~~ (V.0.67.0); ~~la ragnatela causa-effetto (registro delle scelte letto da tutti i sistemi, promesse controllate, squadre che ricordano, il passato che torna)~~ (V.0.68.0; da allargare: stampa, procuratori e spogliatoio che leggono il registro); proprietario e presidente come figure distinte o coincidenti; trattative a fasi nel tempo e rapporti fra club; rivale personale da calciatore; patrimonio personale separato dal club; promesse di inizio stagione; il Comune nei dilettanti; profili di crescita; partita: schemi sui calci piazzati, avversario che cambia tattica durante la gara, personalità dei giocatori in campo, meteo che fa scivolare.
 - **In coda (20/12):** allineare il mondo delle nazionali a tutte le funzioni del mondo club: ~~tabellino, staff della nazionale, conferenze stampa del CT, rapporti con i giocatori (umore, colloqui), osservatori per i convocabili, soste nell'agenda~~ (V.0.65.0); ~~statistiche e premi delle nazionali, Under 21 allenabile~~ (V.0.66.0); resta la partita della nazionale in 2D con prepartita.
