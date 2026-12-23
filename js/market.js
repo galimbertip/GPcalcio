@@ -725,10 +725,12 @@ function pNegTick() {
     const m = S.msgs.find(z => z.id === q.mid); if (!m || m.state !== 'neg') return false;
     const o = m.offer, x = club(o.clubId), k = o.k || 1, nr = (o.nr || 0) + 1;
     const max = Math.round(o.salary * (1.06 + agentQ() * 0.006 + S.player.rep / 300) * k / 100) * 100;
-    const yrs = Math.abs(q.y - o.years) <= 1 ? q.y : o.years;
+    // V.0.77.0: la durata si tratta davvero. Il club arriva fino a dove ha senso per l'età e per quanto ti vuole (prima: se chiedevi più di un anno di differenza restava la loro, anche con «richiesta accettata»)
+    const age = typeof ageNow === 'function' ? ageNow() : 26, ageMax = age <= 27 ? 5 : age <= 30 ? 4 : age <= 32 ? 3 : 2, yMax = Math.max(o.years, Math.min(ageMax, o.years + (k >= 1.1 ? 3 : 2)));
+    const yrs = clamp(q.y, Math.max(1, Math.min(q.y, o.years - 1)), yMax);
     m.state = 'expired';
     const re = (sal, ttl, body) => addMsg(m.from, ttl, body, { type: 'offer', state: 'open', offer: Object.assign({}, o, { salary: sal, years: yrs, nr }), exp: S.week + 2 });
-    if (q.ask <= max) re(q.ask, 'Richiesta accettata: ' + x.name, `${x.name} accetta: ${yrs} ${yrs > 1 ? 'anni' : 'anno'} a ${eur(q.ask)} a stagione${yrs !== q.y ? ' (la durata resta quella proposta da loro)' : ''}. Manca solo la tua firma.`);
+    if (q.ask <= max) re(q.ask, (yrs === q.y ? 'Richiesta accettata: ' : 'Accordo sull\'ingaggio: ') + x.name, yrs === q.y ? `${x.name} accetta: ${yrs} ${yrs > 1 ? 'anni' : 'anno'} a ${eur(q.ask)} a stagione. Manca solo la tua firma.` : `${x.name} accetta l'ingaggio (${eur(q.ask)} a stagione), ma sulla durata arriva a ${yrs} ${yrs > 1 ? 'anni' : 'anno'}: tu ne avevi chiesti ${q.y}${q.y > yrs ? (age > 30 ? ', e alla tua età non vanno oltre' : ', di più non se la sentono') : ''}. Se ti va bene, manca solo la tua firma.`);
     else if (q.ask > max * 1.3 && R() < 0.4) addMsg(m.from, 'Offerta ritirata: ' + x.name, `${x.name} considera eccessiva la richiesta (${eur(q.ask)}) e ritira l'offerta.`);
     else if (nr < 2) re(Math.round(max * 0.97 / 100) * 100, 'Controproposta: ' + x.name, `${x.name} non arriva a ${eur(q.ask)} ma sale a ${eur(Math.round(max * 0.97 / 100) * 100)} a stagione per ${yrs} ${yrs > 1 ? 'anni' : 'anno'}.`);
     else re(o.salary, 'Ultima offerta: ' + x.name, `${x.name} resta sulla sua proposta: ${eur(o.salary)} a stagione. Prendere o lasciare.`);
