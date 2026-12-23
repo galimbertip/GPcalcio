@@ -1450,8 +1450,25 @@ Nella pagina Social, "Giornali e televisioni che ti seguono" e "Chi parla della 
 - **Il prepartita** in Posta la settimana prima: avversari e chi tenere d'occhio.
 - **Fine stagione.** Il bilancio arriva con i ragazzi più pronti a salire di categoria. Più la categoria è bassa, più conta far crescere i giocatori.
 
+## V.0.79.0 — Le consegne del mister, le istruzioni degli avversari e la partitella
+
+(js/consegne.js, js/partitella.js)
+- **Le consegne del mister (da calciatore).** A ogni stagione, a ogni cambio di club, di mister o di posizione, il mister ti dà le consegne:
+  - cosa ti chiede: il ruolo con la palla, il compito senza palla e una richiesta personale (es. «inserisciti in area»);
+  - come le sceglie: non sempre ti chiede quello che ti riesce meglio, dipende anche da come gioca lui (tecnico, fisico, tattico);
+  - cosa puoi rispondere: dire di sì; chiedere un ruolo più adatto (se si fida di te o hai reputazione ti ascolta, altrimenti se la lega al dito); annuire e fare a modo tuo;
+  - cosa cambia: seguirle pesa sui voti secondo quanto il ruolo ti si addice, e ti fa crescere gli attributi del ruolo. Fare a modo tuo è un azzardo: se giochi bene nessuno dice niente, se no perdi fiducia e dopo tre volte il mister ti richiama e può metterti in panchina;
+  - dove si vedono: le consegne sono nella pagina Giocatore, con un pulsante per tornare a seguirle, e nelle formazioni della partita.
+- **Le istruzioni degli avversari.** Ogni squadra ha le sue istruzioni (linea, pressing, passaggi, cross, ripartenze, contrasti), legate a come gioca l'allenatore e a quanto è forte. Le grandi pressano alto e tengono la linea alta, le piccole si chiudono e ripartono.
+  - Si vedono nelle formazioni del prepartita in tutte le modalità e nella relazione degli osservatori.
+  - Da allenatore c'è una scheda nuova nella pagina Tattica, «Il prossimo avversario»: come si mettono, cosa funziona contro di loro con le tue istruzioni e cosa no, l'effetto previsto sui gol.
+  - Le contromosse pesano sulla partita: palla in verticale contro la linea alta, tiri da fuori e cross contro il blocco basso, pressing alto contro chi palleggia, linea bassa contro i lanci lunghi. Se loro giocano aperti, la partita è più aperta per tutti e due.
+- **La partitella del giovedì.**
+  - Da allenatore: una volta a settimana dalla pagina Allenamento, titolari contro riserve in 2D (le riserve con le pettorine). Non conta per la classifica. L'intesa sulle istruzioni sale, si fatica un po', il migliore delle riserve si mette in mostra, se vincono le riserve si caricano.
+  - Da calciatore: ogni tanto c'è anche per te, con i titolari o con le riserve, e il mister prende nota.
+
 ## Roadmap
-- ~~**Tattica come in FM27 (nota del 23/12)**~~ (V.0.69.0). Da allargare: ~~istruzioni per la nazionale (CT)~~ (V.0.77.0), ~~per l'Under 21 e le giovanili fino all'Under 15~~ (V.0.78.0); da calciatore le istruzioni del mister che ricevi (ruolo e compiti) e quanto le rispetti; avversari IA con istruzioni proprie visibili nel prepartita; partitella titolari contro riserve per provare le istruzioni; schemi sui calci piazzati disegnati nella partita 2D.
+- ~~**Tattica come in FM27 (nota del 23/12)**~~ (V.0.69.0). Da allargare: ~~istruzioni per la nazionale (CT)~~ (V.0.77.0), ~~per l'Under 21 e le giovanili fino all'Under 15~~ (V.0.78.0); ~~da calciatore le istruzioni del mister che ricevi (ruolo e compiti) e quanto le rispetti; avversari IA con istruzioni proprie visibili nel prepartita; partitella titolari contro riserve per provare le istruzioni~~ (V.0.79.0); schemi sui calci piazzati disegnati nella partita 2D.
 - **Attività extra del personaggio (nota del 23/12, analisi in STUDIO-ATTIVITA.md):** ~~fase A~~ (V.0.70.0); ~~fase C, la scuola calcio vera~~ (V.0.71.0); ~~fasi B e D~~ (V.0.75.0). Fase B: leve e 8-10 imprevisti con memoria per ogni tipo. Fase C: la scuola calcio vera (iscritti per annata, istruttori con patentino, campo del Comune, riconoscimento FIGC, affiliazione a un club con premio di formazione, talenti nel settore giovanile, figli iscritti). Fase D: collegamenti (maglie del club al negozio, bar dei tifosi, fisco, ragnatela).
 - **Lo staff che lavora davvero e gli organigrammi per livello (nota del 23/12, studio in STUDIO-STAFF.md):** ~~mandato, settimana di lavoro, effetti, punto del mister, intervallo, curriculum~~ (V.0.72.0); ~~organigrammi per livello, il mister che ti porta con sé, i compiti dello staff scelto da capo, la società per livello~~ (V.0.73.0). Dettagli: da vice, collaboratore o specialista il capo ti dà un mandato a inizio stagione (pochi compiti precisi in Serie A, tanti nei dilettanti); ogni settimana hai le tue sedute e quello che produci entra nella squadra (fase difensiva, palle inattive, report sull'avversario, carichi, portieri); il capo valuta, delega o si scontra; in partita leggi la gara e proponi al capo; il lavoro scrive un curriculum. Poi gli organigrammi dello staff per categoria (ruoli sommati nei dilettanti) e quelli della società (da DS solo in A, DS e DG in D, tuttofare in Promozione), con segretario, team manager, SLO, addetto stampa, magazziniere come personaggi.
 - **Media più credibili (nota del 23/12):**
