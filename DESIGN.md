@@ -1403,6 +1403,29 @@ Le scelte toccano incassi, valore, reputazione, e se la gestisce il coniuge o c'
 
 **Il freno alle redazioni** (people.js): nessuno cambia ruolo prima di tre stagioni, poi la probabilità cresce piano con gli anni (un direttore resta di solito 5-8 anni). In Rassegna stampa arrivano solo i cambi che contano per te: direttori e caporedattori delle testate che ti seguono, giornalisti con cui hai un rapporto.
 
+## V.0.76.0 — TV e social network
+
+Dalla nota del 23/12 (js/media.js).
+
+**TV:**
+- **La tv regionale.** Oltre a quella nazionale c'è in Italia la tv regionale (TeleLombardia, TeleCampania…), che segue le squadre dalla Serie C alla Prima categoria.
+- **I ruoli.** Nelle tv i ruoli sono quelli della tv: direttore, conduttore, inviato a bordocampo, opinionista in studio. Ogni tv ha le sue trasmissioni ("Lunedì in Campo", "Il Processo del Pallone", "Il Sabato dei Dilettanti"…).
+- **L'invito in studio.** Puoi difendere la squadra, rispondere all'opinionista o declinare.
+- **L'opinionista che ti attacca.** Se le cose vanno male, un opinionista velenoso o che non ti sopporta ti attacca in diretta: rispondi sui social, chiami in trasmissione o lasci parlare il campo.
+- **La telecronaca virale.** Da calciatore, la telecronaca del tuo gol può diventare virale.
+- **Gli effetti.** Contano su reputazione, fiducia, curva, follower, gettoni di presenza e sul rapporto con conduttori e opinionisti (la barra di ciascuno).
+
+**Social network:**
+- **Chi parla della squadra.** Per ogni club ci sono la pagina dei tifosi, lo youtuber di analisi e il podcast dei tifosi. Hanno un seguito che dipende dalla categoria e un tono; postano dopo le partite e a volte ti promuovono o ti bocciano.
+- **I profili dei giornalisti.** Scrivono con il loro tono e con il rapporto che hanno con te.
+- **Le tendenze della settimana** (#nomedelclub, #crisi o #vittoria, #calciomercato, #nazionale, il tuo nome…), e il fantacalcio: da calciatore in Serie A o B, sei il più acquistato o il più svincolato.
+- **Gli eventi:**
+  - una collaborazione con un creator: più follower e curva;
+  - un tuo post che diventa un caso: scuse, spiegazione o silenzio, e la ragnatela se lo ricorda;
+  - gli insulti in privato: segnali e blocchi, oppure pubblichi lo screenshot.
+
+Nella pagina Social, "Giornali e televisioni che ti seguono" e "Chi parla della squadra".
+
 ## Roadmap
 - ~~**Tattica come in FM27 (nota del 23/12)**~~ (V.0.69.0). Da allargare: istruzioni anche per la nazionale (CT) e per l'Under 21; da calciatore le istruzioni del mister che ricevi (ruolo e compiti) e quanto le rispetti; avversari IA con istruzioni proprie visibili nel prepartita; partitella titolari contro riserve per provare le istruzioni; schemi sui calci piazzati disegnati nella partita 2D.
 - **Attività extra del personaggio (nota del 23/12, analisi in STUDIO-ATTIVITA.md):** ~~fase A~~ (V.0.70.0); ~~fase C, la scuola calcio vera~~ (V.0.71.0); ~~fasi B e D~~ (V.0.75.0). Fase B: leve e 8-10 imprevisti con memoria per ogni tipo. Fase C: la scuola calcio vera (iscritti per annata, istruttori con patentino, campo del Comune, riconoscimento FIGC, affiliazione a un club con premio di formazione, talenti nel settore giovanile, figli iscritti). Fase D: collegamenti (maglie del club al negozio, bar dei tifosi, fisco, ragnatela).
@@ -1413,8 +1436,8 @@ Le scelte toccano incassi, valore, reputazione, e se la gestisce il coniuge o c'
     - probabilità basse che crescono con gli anni nel ruolo (un direttore resta tipicamente 5-8 anni);
     - cambi a catena solo quando qualcuno se ne va davvero;
     - in Rassegna stampa solo i cambi che ti riguardano: chi ti segue, chi ti ha intervistato, chi ha un rapporto con te.
-  - **Le TV.** Le emittenti come redazioni vere, con un organigramma: direttore, conduttori delle trasmissioni, telecronisti, bordocampisti, opinionisti fissi (ex calciatori e allenatori, tra cui tu, V.0.61.0). Sono nazionali, regionali e locali secondo la categoria, ognuna con le sue rubriche (il talk del lunedì, la trasmissione del sabato sui dilettanti). Ognuna ha un rapporto con te: interviste, inviti in studio, critiche e polemiche che pesano su fiducia e morale.
-  - **I social network.**
+  - ~~**Le TV.**~~ (V.0.76.0) Le emittenti come redazioni vere, con un organigramma: direttore, conduttori delle trasmissioni, telecronisti, bordocampisti, opinionisti fissi (ex calciatori e allenatori, tra cui tu, V.0.61.0). Sono nazionali, regionali e locali secondo la categoria, ognuna con le sue rubriche (il talk del lunedì, la trasmissione del sabato sui dilettanti). Ognuna ha un rapporto con te: interviste, inviti in studio, critiche e polemiche che pesano su fiducia e morale.
+  - ~~**I social network.**~~ (V.0.76.0)
     - Gli account ufficiali dei club.
     - I profili dei giornalisti, con lo stesso rapporto che hai con le loro testate.
     - I tifosi creator e gli influencer (pagine di tifosi, youtuber, podcaster), con il loro seguito.
