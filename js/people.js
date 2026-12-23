@@ -943,15 +943,20 @@ function pressPick() {
 }
 function pressRap(pid, d) { const f = pid && pressFind(pid); if (f) f[2].rap = clamp(f[2].rap + d, 0, 100); }
 function pressLog(T, t) { const P = PRESS(); T.hist.unshift({ s: S.season, t }); if (T.hist.length > 20) T.hist.pop(); P.log.unshift({ s: S.season, tid: T.id, t }); if (P.log.length > 60) P.log.pop(); }
+/* V.0.75.0: un freno ai cambi. Nessuno cambia prima di 3 stagioni nel ruolo; poi la probabilità cresce piano con gli anni
+   (un direttore resta di solito 5-8 anni). Per chi c'era già all'inizio della partita, gli anni nel ruolo sono sparsi. */
+function pressGo(x, top) { if (x.sy == null) x.sy = rint(0, 7); const y = S.season - (x.since != null ? x.since : S.season) + x.sy; if (y < 3) return false; return R() < Math.min(top, 0.015 + (y - 3) * 0.012); }
+// in Rassegna stampa solo i cambi di chi conta per te: direttori e caporedattori delle testate che ti seguono, chi ha un rapporto con te
+function pressMatters(x) { return x && Math.abs((x.rap != null ? x.rap : 50) - 50) >= 8; }
 /** il cambio di stagione nelle redazioni */
 function pressYear() {
   const P = PRESS(), Ts = Object.values(P.T), news = [], mine = new Set(pressFor().map(t => t.id).concat(P.last || []));
   const pool = nat => Ts.filter(t => t.nat === nat);
   Ts.forEach(T => {
     pressStaff(T).forEach(([, x]) => x.eta++);
-    const s = T.st, out = (x, why) => { pressLog(T, `${x.n} lascia: ${why}.`); if (mine.has(T.id)) news.push(`${T.n}: ${x.n} lascia (${why}).`); };
+    const s = T.st, out = (x, why) => { pressLog(T, `${x.n} lascia: ${why}.`); if (mine.has(T.id) && (x === s.capo || x === s.vice || pressMatters(x))) news.push(`${T.n}: ${x.n} lascia (${why}).`); };
     // la direzione
-    if (s.dir.eta >= 67 || R() < 0.12) {
+    if (s.dir.eta >= 67 || pressGo(s.dir, 0.1)) {
       const old = s.dir, why = old.eta >= 67 ? 'va in pensione' : pick(['cambia editore', 'si dimette dopo un anno difficile', 'passa alla televisione', 'lo ha deciso l\'editore']);
       const others = pool(T.nat).filter(t => t !== T && t.tipo !== 'loc' && t.st.capo && t.st.capo.eta < 60), ext = T.tipo !== 'loc' && others.length && R() < 0.35 ? pick(others) : null;
       if (ext) { s.dir = ext.st.capo; s.dir.since = S.season; ext.st.capo = pressMkPerson(T.nat, 34, 52); pressLog(ext, `${s.dir.n} lascia per dirigere ${T.n}; nuovo caporedattore ${ext.st.capo.n}.`); }
@@ -960,17 +965,17 @@ function pressYear() {
       pressLog(T, `Nuovo direttore: ${s.dir.n} (prende il posto di ${old.n}, che ${why}).`);
       if (mine.has(T.id)) news.push(`${T.n}: il nuovo direttore è ${s.dir.n}. ${old.n} ${why}.`);
     }
-    if (s.vice && (s.vice.eta >= 66 || R() < 0.08)) { out(s.vice, s.vice.eta >= 66 ? 'pensione' : 'nuovo incarico'); s.vice = pressMkPerson(T.nat, 38, 54); pressLog(T, `Vicedirettore: ${s.vice.n}.`); }
-    if (s.capo.eta >= 65 || R() < 0.1) {
+    if (s.vice && (s.vice.eta >= 66 || pressGo(s.vice, 0.07))) { out(s.vice, s.vice.eta >= 66 ? 'pensione' : 'nuovo incarico'); s.vice = pressMkPerson(T.nat, 38, 54); pressLog(T, `Vicedirettore: ${s.vice.n}.`); }
+    if (s.capo.eta >= 65 || pressGo(s.capo, 0.08)) {
       const old = s.capo, up = s.inv.filter(x => x.eta >= 30).sort((a, b) => b.eta - a.eta)[0];
       out(old, old.eta >= 65 ? 'pensione' : pick(['passa a un altro giornale', 'va a fare l\'ufficio stampa di un club', 'apre un sito tutto suo']));
       if (up && R() < 0.6) { s.capo = up; s.inv = s.inv.filter(x => x !== up); pressLog(T, `${up.n} promosso caporedattore calcio.`); if (mine.has(T.id)) news.push(`${T.n}: ${up.n} diventa caporedattore calcio.`); }
       else { s.capo = pressMkPerson(T.nat, 32, 52); pressLog(T, `Arriva ${s.capo.n} come caporedattore calcio.`); }
     }
     // gli inviati: chi se ne va, chi cambia testata
-    s.inv = s.inv.filter(x => { if (x.eta >= 64 || R() < 0.1) { const dest = pool(T.nat).filter(t => t !== T && t.st.inv.length < 4); if (dest.length && x.eta < 60 && R() < 0.6) { const d = pick(dest); d.st.inv.push(x); x.since = S.season; pressLog(d, `Arriva ${x.n} da ${T.n}.`); pressLog(T, `${x.n} passa a ${d.n}.`); if (mine.has(T.id) || mine.has(d.id)) news.push(`${x.n} passa da ${T.n} a ${d.n}${x.rap >= 65 ? ' (ti conosce bene)' : x.rap <= 30 ? ' (con te non è mai andata bene)' : ''}.`); } else out(x, x.eta >= 64 ? 'pensione' : 'cambia mestiere'); return false; } return true; });
+    s.inv = s.inv.filter(x => { if (x.eta >= 64 || pressGo(x, 0.08)) { const dest = pool(T.nat).filter(t => t !== T && t.st.inv.length < 4); if (dest.length && x.eta < 60 && R() < 0.6) { const d = pick(dest); d.st.inv.push(x); x.since = S.season; pressLog(d, `Arriva ${x.n} da ${T.n}.`); pressLog(T, `${x.n} passa a ${d.n}.`); if ((mine.has(T.id) || mine.has(d.id)) && pressMatters(x)) news.push(`${x.n} passa da ${T.n} a ${d.n}${x.rap >= 65 ? ' (ti conosce bene)' : x.rap <= 30 ? ' (con te non è mai andata bene)' : ''}.`); } else out(x, x.eta >= 64 ? 'pensione' : 'cambia mestiere'); return false; } return true; });
     const want = T.tipo === 'loc' ? 1 : 2; while (s.inv.length < want) { const x = pressMkPerson(T.nat, 23, 32); s.inv.push(x); pressLog(T, `Assunto ${x.n}, ${x.eta} anni.`); }
-    if (s.op && (s.op.eta >= 78 || R() < 0.15)) { out(s.op, 'l\'opinionista cambia'); s.op = pressMkPerson(T.nat, 45, 70); if (R() < 0.4) s.op.ex = 1; pressLog(T, `Nuovo opinionista: ${s.op.n}${s.op.ex ? ', ex calciatore' : ''}.`); }
+    if (s.op && (s.op.eta >= 78 || pressGo(s.op, 0.1))) { out(s.op, 'l\'opinionista cambia'); s.op = pressMkPerson(T.nat, 45, 70); if (R() < 0.4) s.op.ex = 1; pressLog(T, `Nuovo opinionista: ${s.op.n}${s.op.ex ? ', ex calciatore' : ''}.`); }
   });
   P.s = S.season;
   if (news.length) addMsg('Rassegna stampa', 'Cambi nelle redazioni', 'Nuova stagione, nuove firme nei giornali che ti seguono:\n• ' + news.slice(0, 8).join('\n• '));

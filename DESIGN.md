@@ -1384,12 +1384,31 @@ Proprietario e presidente possono essere la stessa persona o due figure diverse 
 
   Nel Bilancio c'è la scheda della proprietà.
 
+## V.0.75.0 — Le attività vive (fasi B e D) e il freno alle redazioni
+
+**La vita di ogni attività** (js/bizlife.js, fase B). Ogni tipo ha le sue decisioni e i suoi imprevisti. Non si ripetono per tre stagioni, e alcuni hanno un seguito:
+- **bar:** abbonamento alle partite, aperitivo, sede dei tifosi (e poi la rissa dopo il derby), slot machine (e poi il quartiere che protesta), il barista che vuole mettersi in proprio;
+- **ristorante:** il critico in sala (e poi la stella, se la recensione va bene), il menu nuovo, la cena della squadra, i tempi d'attesa, le consegne a domicilio;
+- **negozio:** la licenza delle maglie del club (e poi la maglia nuova che va a ruba, o resta in magazzino), la catena che apre vicino, lo sponsor tecnico della squadra del paese, il furto, gli autografi dell'ex campione;
+- **palestra:** gennaio, il personal trainer famoso, i macchinari, i corsi per gli anziani con il Comune, la squadra che si allena da te;
+- **B&B:** i tifosi in trasferta, la recensione cattiva, il concerto, le norme sugli affitti brevi, l'ospite famoso;
+- **appartamento:** studenti o famiglia (e poi i vicini), l'affitto breve, i lavori in condominio.
+
+Le scelte toccano incassi, valore, reputazione, e se la gestisce il coniuge o c'è un socio, anche il rapporto con loro. Chi non ha accettato un'offerta di acquisto può chiedere di più (a volte l'imprenditore rilancia).
+
+**I collegamenti** (fase D):
+- la sede dei tifosi e le maglie in negozio seguono i risultati del club della città, e i testi lo chiamano per nome;
+- se giochi o alleni nel club della città, bar, ristorante e negozio vanno meglio;
+- il fisco: una volta l'anno la dichiarazione. Puoi pagare tutto o "ottimizzare"; chi ottimizza rischia il controllo della Guardia di Finanza, con sanzioni, il nome sul giornale locale e la reputazione che scende.
+
+**Il freno alle redazioni** (people.js): nessuno cambia ruolo prima di tre stagioni, poi la probabilità cresce piano con gli anni (un direttore resta di solito 5-8 anni). In Rassegna stampa arrivano solo i cambi che contano per te: direttori e caporedattori delle testate che ti seguono, giornalisti con cui hai un rapporto.
+
 ## Roadmap
 - ~~**Tattica come in FM27 (nota del 23/12)**~~ (V.0.69.0). Da allargare: istruzioni anche per la nazionale (CT) e per l'Under 21; da calciatore le istruzioni del mister che ricevi (ruolo e compiti) e quanto le rispetti; avversari IA con istruzioni proprie visibili nel prepartita; partitella titolari contro riserve per provare le istruzioni; schemi sui calci piazzati disegnati nella partita 2D.
-- **Attività extra del personaggio (nota del 23/12, analisi in STUDIO-ATTIVITA.md):** ~~fase A~~ (V.0.70.0); ~~fase C, la scuola calcio vera~~ (V.0.71.0); poi le fasi B e D. Fase B: leve e 8-10 imprevisti con memoria per ogni tipo. Fase C: la scuola calcio vera (iscritti per annata, istruttori con patentino, campo del Comune, riconoscimento FIGC, affiliazione a un club con premio di formazione, talenti nel settore giovanile, figli iscritti). Fase D: collegamenti (maglie del club al negozio, bar dei tifosi, fisco, ragnatela).
+- **Attività extra del personaggio (nota del 23/12, analisi in STUDIO-ATTIVITA.md):** ~~fase A~~ (V.0.70.0); ~~fase C, la scuola calcio vera~~ (V.0.71.0); ~~fasi B e D~~ (V.0.75.0). Fase B: leve e 8-10 imprevisti con memoria per ogni tipo. Fase C: la scuola calcio vera (iscritti per annata, istruttori con patentino, campo del Comune, riconoscimento FIGC, affiliazione a un club con premio di formazione, talenti nel settore giovanile, figli iscritti). Fase D: collegamenti (maglie del club al negozio, bar dei tifosi, fisco, ragnatela).
 - **Lo staff che lavora davvero e gli organigrammi per livello (nota del 23/12, studio in STUDIO-STAFF.md):** ~~mandato, settimana di lavoro, effetti, punto del mister, intervallo, curriculum~~ (V.0.72.0); ~~organigrammi per livello, il mister che ti porta con sé, i compiti dello staff scelto da capo, la società per livello~~ (V.0.73.0). Dettagli: da vice, collaboratore o specialista il capo ti dà un mandato a inizio stagione (pochi compiti precisi in Serie A, tanti nei dilettanti); ogni settimana hai le tue sedute e quello che produci entra nella squadra (fase difensiva, palle inattive, report sull'avversario, carichi, portieri); il capo valuta, delega o si scontra; in partita leggi la gara e proponi al capo; il lavoro scrive un curriculum. Poi gli organigrammi dello staff per categoria (ruoli sommati nei dilettanti) e quelli della società (da DS solo in A, DS e DG in D, tuttofare in Promozione), con segretario, team manager, SLO, addetto stampa, magazziniere come personaggi.
 - **Media più credibili (nota del 23/12):**
-  - **Un freno ai cambi nelle redazioni.** Oggi (V.0.47.0) ogni anno cambiano direttore (12%), vicedirettore (8%), caporedattore (10%), ogni inviato (10%) e l'opinionista (15%). Con più testate che ti seguono, i cambi arrivano praticamente ogni stagione. Va rallentato:
+  - ~~**Un freno ai cambi nelle redazioni.**~~ (V.0.75.0) Oggi (V.0.47.0) ogni anno cambiano direttore (12%), vicedirettore (8%), caporedattore (10%), ogni inviato (10%) e l'opinionista (15%). Con più testate che ti seguono, i cambi arrivano praticamente ogni stagione. Va rallentato:
     - un minimo di permanenza (3-4 stagioni);
     - probabilità basse che crescono con gli anni nel ruolo (un direttore resta tipicamente 5-8 anni);
     - cambi a catena solo quando qualcuno se ne va davvero;
