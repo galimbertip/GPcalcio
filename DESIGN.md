@@ -1268,9 +1268,37 @@ Oltre ai due moduli (con e senza palla) e ai battitori, nella pagina Tattica (js
   - chi perde all'ora di gioco apre la partita (spunto da EA FC 27).
 - **Dopo la partita**: pressing e ritmo alti pesano sulla stanchezza.
 
+## V.0.70.0 — Le attività rifatte (fase A)
+
+Dallo studio STUDIO-ATTIVITA.md (js/biz.js):
+- **Aprire è una scelta vera:**
+  - **cosa:** il tipo di attività;
+  - **dove:** dove vivi, la tua città o la città del club;
+  - **quanto grande:** piccola, media o grande, che cambia il capitale;
+  - **con chi:** da solo o con un socio vero (coniuge, fratelli, amici, vecchi compagni dai Legami, un imprenditore della zona), con quota del 20, 30 o 50% e un carattere: affidabile, ambizioso, spendaccione o furbo;
+  - **chi la manda avanti:** un gestore assunto, tu (solo se il lavoro ti lascia il tempo: non da giocatore o allenatore di Serie A, B o C, né da CT), il coniuge o il socio.
+
+  Prima di aprire vedi il conto: la tua parte di capitale, l'utile previsto, lo stipendio del gestore e se il coniuge è adatto.
+- **Il coniuge:**
+  - se il suo lavoro è adatto (commessa per il negozio, cuoca per il ristorante, barista per il bar, insegnante o istruttore per la scuola calcio…) gestisce meglio;
+  - lascia il suo lavoro e la scheda Vita lo mostra;
+  - gli alti e bassi dell'attività pesano sul rapporto;
+  - può essere lui o lei a proporsi: «La mandiamo avanti noi?».
+- **Conti veri:** incassi, spese, stipendio del gestore, la tua parte di utile, l'utile dell'ultimo anno. Il valore nasce dagli utili. Chi la gestisce cambia il rendimento (l'occhio del padrone conta).
+- **Il socio è una persona:**
+  - entra dopo solo se qualcuno si propone;
+  - propone progetti del tipo di attività, che non si ripetono: il dehors per il bar, una categoria in più e un secondo campo per la scuola calcio, il negozio online per il negozio…;
+  - può voler uscire (rilevi la sua quota o vende a uno sconosciuto) e ha la prelazione se arriva un compratore;
+  - gli affari vanno bene o male anche per l'amicizia o la parentela.
+- **Imprevisti del tipo di attività**, portati da chi la gestisce: la convenzione del campo con il Comune per la scuola calcio, la rissa dopo il derby al bar, l'inquilino che non paga…
+- **Gestori disonesti** (e soci furbi) che si scoprono dai conti.
+- **Il trasloco:** se la gestivate tu o il coniuge e vi trasferite, scegli se affidarla al socio, assumere un gestore o vendere.
+- Gestirla tu è tempo di lavoro per la ragnatela.
+
 ## Roadmap
 - ~~**Tattica come in FM27 (nota del 23/12)**~~ (V.0.69.0). Da allargare: istruzioni anche per la nazionale (CT) e per l'Under 21; da calciatore le istruzioni del mister che ricevi (ruolo e compiti) e quanto le rispetti; avversari IA con istruzioni proprie visibili nel prepartita; partitella titolari contro riserve per provare le istruzioni; schemi sui calci piazzati disegnati nella partita 2D.
-- **Attività extra del personaggio da rifare (nota del 23/12, analisi in STUDIO-ATTIVITA.md), dopo la tattica:** oggi bar, ristorante, negozio, scuola calcio, palestra, B&B e appartamento sono tre numeri e tre imprevisti generici (con un socio che non esiste). Fase A: apertura guidata (dove, dimensione, socio vero scelto o che si propone, quote, chi gestisce: tu, il coniuge se il suo lavoro è adatto, il socio o un gestore), conti veri e valore dagli utili, trasloco, pagina delle attività, soci come Legami. Fase B: leve e 8-10 imprevisti con memoria per ogni tipo. Fase C: la scuola calcio vera (iscritti per annata, istruttori con patentino, campo del Comune, riconoscimento FIGC, affiliazione a un club con premio di formazione, talenti nel settore giovanile, figli iscritti). Fase D: collegamenti (maglie del club al negozio, bar dei tifosi, fisco, ragnatela).
+- **Attività extra del personaggio (nota del 23/12, analisi in STUDIO-ATTIVITA.md):** ~~fase A~~ (V.0.70.0); poi le fasi B, C e D. Fase B: leve e 8-10 imprevisti con memoria per ogni tipo. Fase C: la scuola calcio vera (iscritti per annata, istruttori con patentino, campo del Comune, riconoscimento FIGC, affiliazione a un club con premio di formazione, talenti nel settore giovanile, figli iscritti). Fase D: collegamenti (maglie del club al negozio, bar dei tifosi, fisco, ragnatela).
+- **Lo staff che lavora davvero e gli organigrammi per livello (nota del 23/12, studio in STUDIO-STAFF.md):** da vice, collaboratore o specialista il capo ti dà un mandato a inizio stagione (pochi compiti precisi in Serie A, tanti nei dilettanti); ogni settimana hai le tue sedute e quello che produci entra nella squadra (fase difensiva, palle inattive, report sull'avversario, carichi, portieri); il capo valuta, delega o si scontra; in partita leggi la gara e proponi al capo; il lavoro scrive un curriculum. Poi gli organigrammi dello staff per categoria (ruoli sommati nei dilettanti) e quelli della società (da DS solo in A, DS e DG in D, tuttofare in Promozione), con segretario, team manager, SLO, addetto stampa, magazziniere come personaggi; proprietario e presidente separati.
 - **Dalle note del 23/12 (studio delle alternative, vedi STUDIO-ALTERNATIVE.md):** ~~agenda unica e feste~~ (V.0.67.0); ~~la ragnatela causa-effetto (registro delle scelte letto da tutti i sistemi, promesse controllate, squadre che ricordano, il passato che torna)~~ (V.0.68.0; da allargare: stampa, procuratori e spogliatoio che leggono il registro); proprietario e presidente come figure distinte o coincidenti; trattative a fasi nel tempo e rapporti fra club; rivale personale da calciatore; patrimonio personale separato dal club; promesse di inizio stagione; il Comune nei dilettanti; profili di crescita; partita: schemi sui calci piazzati, avversario che cambia tattica durante la gara, personalità dei giocatori in campo, meteo che fa scivolare.
 - **In coda (20/12):** allineare il mondo delle nazionali a tutte le funzioni del mondo club: ~~tabellino, staff della nazionale, conferenze stampa del CT, rapporti con i giocatori (umore, colloqui), osservatori per i convocabili, soste nell'agenda~~ (V.0.65.0); ~~statistiche e premi delle nazionali, Under 21 allenabile~~ (V.0.66.0); resta la partita della nazionale in 2D con prepartita.
 - **Dalle note del 19/12 (prossime versioni):** ~~sorteggio dei calendari di campionato; allenamento con il calendario mensile stile FM~~ (V.0.45.0); ~~Deadline Day vero e interviste più ricche~~ (V.0.46.0); ~~testate giornalistiche per paese con le redazioni~~ (V.0.47.0); ~~le nazionali in tutte le modalità e l'organigramma federale~~ (V.0.48.0); ~~orientamento del personaggio dalla creazione~~ (V.0.50.0); ~~studio di PC Calcio e Scudetto~~ (V.0.51.0, vedi STUDIO-PCCALCIO-SCUDETTO.md; da lì: Hall of Fame delle leggende e ragazzi prodigio, «vai avanti fino a…», ricerca giocatori con filtri e notizie filtrabili, conoscenza parziale dei valori, editor ed esporta/importa, merchandising e servizi dello stadio); ~~nome e logo definitivi del gioco~~ (V.0.52.0: Novanta); ~~il contorno meno «partita centrico»~~ (V.0.53.0 tempo libero, sponsor e media; V.0.54.0 agenda, casa, attività); ~~calcio femminile~~ (V.0.56.0); ~~calcio a 5 e beach soccer (passaggi da 11 a 5 e viceversa, più probabili a fine carriera)~~ (V.0.63.0 per il calciatore; da fare allenatore e dirigente); ~~iscrizioni del settore giovanile~~ (V.0.55.0); ~~ruoli di staff di FM27 giocabili da allenatore e dirigente~~ (V.0.64.0).
