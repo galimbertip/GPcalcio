@@ -1511,6 +1511,28 @@ Nella pagina Social, "Giornali e televisioni che ti seguono" e "Chi parla della 
   - **La sezione femminile ha le sue categorie:** Under 10 (Pulcine), Under 12 e Under 15, ognuna con i suoi iscritti. Si apre con l'Under 12 e le altre si aprono dalla scheda della scuola (2.000 €) o su proposta del socio. Le vecchie sezioni «senza categorie» diventano Under 12.
 
 
+## V.0.83.0 — Crescere: le prime cotte, la scuola, la cronaca della tua partita; i bug del calciatore bambino
+
+(js/crescere.js; web.js, giovani.js, life.js, pres.js, match2d.js)
+- **Bug sistemati (note del 23/12):**
+  - **«Il passato che non passa» nei Primi Calci.** Da bambino o da ragazzo (sotto i 17 anni) cambiare squadra è normale: nessun «mordi e fuggi» e nessun rancore dei club. I ricordi dei club tornano solo da grande; le vecchie note nei salvataggi vengono ignorate.
+  - **Il vecchio mister che chiama un bambino di 6 anni («eri uno dei miei»).** Da bambino diventa il tuo vecchio istruttore che ti incontra al parco o fuori da scuola, con risposte da bambino. Da grande la frase è chiara: «eri uno dei giocatori su cui contavo di più».
+  - **Il portiere che racconta il suo dribbling.** Dopo le sconfitte il portiere racconta la sua parata più bella e il difensore di quando ha fermato il loro attaccante. L'amico che viene alla partita dice al portiere «para tutto» e al difensore «non farne passare nessuno».
+  - **Sei paia di calzettoni in un anno.** Le storie da bambino tornano al massimo ogni due stagioni, e il regalo del magazziniere arriva una volta sola.
+  - **Il magazziniere che va in pensione due volte.** Va in pensione una volta sola: dopo 18 anni di servizio, e poi arriva quello nuovo. Gli eventi delle persone del club non si ripetono nella stessa stagione.
+  - **«Studi per: Laurea triennale» a 14 anni.** Da ragazzo il tempo libero «studio» è per la scuola: scuola media, poi superiori, con i voti che salgono. A 19 anni arriva il diploma, dopo si studia per la laurea.
+- **La cronaca delle azioni (suggerimento del 23/12).** A fine partita c'è la cronaca, con le azioni del tuo giocatore evidenziate e chiamato per cognome (anche nei cambi, al posto del «tu»):
+  - i tuoi gol, gli assist, i tiri, i pali e i cartellini;
+  - da portiere le parate e i gol presi;
+  - da difensore le chiusure sui loro tiri;
+  - da centrocampista le azioni che fai partire.
+- **Le prime cotte (idea del 23/12).** Dai 13 ai 16 anni, secondo a chi ti piace:
+  - la cotta vista in classe, alla fermata o in oratorio: le scrivi (a volte risponde e andate a prendere un gelato, a volte no), ne parli con il migliore amico o pensi al calcio;
+  - il cinema il sabato che coincide con l'allenamento;
+  - la storia che finisce come finiscono a quell'età.
+
+  Dai 17 anni ci sono gli incontri da grandi.
+
 ## Roadmap
 - ~~**Tattica come in FM27 (nota del 23/12)**~~ (V.0.69.0). Da allargare: ~~istruzioni per la nazionale (CT)~~ (V.0.77.0), ~~per l'Under 21 e le giovanili fino all'Under 15~~ (V.0.78.0); ~~da calciatore le istruzioni del mister che ricevi (ruolo e compiti) e quanto le rispetti; avversari IA con istruzioni proprie visibili nel prepartita; partitella titolari contro riserve per provare le istruzioni~~ (V.0.79.0); ~~schemi sui calci piazzati disegnati nella partita 2D~~ (V.0.81.0, gli angoli).
 - **Attività extra del personaggio (nota del 23/12, analisi in STUDIO-ATTIVITA.md):** ~~fase A~~ (V.0.70.0); ~~fase C, la scuola calcio vera~~ (V.0.71.0); ~~fasi B e D~~ (V.0.75.0). Fase B: leve e 8-10 imprevisti con memoria per ogni tipo. Fase C: la scuola calcio vera (iscritti per annata, istruttori con patentino, campo del Comune, riconoscimento FIGC, affiliazione a un club con premio di formazione, talenti nel settore giovanile, figli iscritti). Fase D: collegamenti (maglie del club al negozio, bar dei tifosi, fisco, ragnatela).

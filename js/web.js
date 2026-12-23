@@ -105,8 +105,9 @@ function webClubWeek() {
   const old = W.cur, ten = (now - (W.since || now)) / 52, who = webWho();
   if (old != null && club(old)) {
     const t = ten >= 4 ? 'bandiera' : ten < 1 && cid != null ? 'mordi' : 'addio';   // mordi e fuggi solo se sei passato subito a un altro club
-    webAdd(t, { cid: old, x: Math.round(ten * 10) / 10, who, ttl: club(old).name });
-    if (typeof lkAdd === 'function') lkAdd(old, t === 'bandiera' ? 8 : t === 'mordi' ? -2 : 1, t === 'bandiera' ? 'ci hai passato ' + Math.round(ten) + ' anni' : '');
+    const kid = who === 'player' && typeof ageNow === 'function' && ageNow() < 17;   // V.0.83.0: da bambino o da ragazzo cambiare squadra è normale: nessun rancore
+    if (!kid || t === 'bandiera') webAdd(t, { cid: old, x: Math.round(ten * 10) / 10, who, ttl: club(old).name });
+    if (typeof lkAdd === 'function') lkAdd(old, t === 'bandiera' ? 8 : t === 'mordi' ? (kid ? 0 : -2) : 1, t === 'bandiera' ? 'ci hai passato ' + Math.round(ten) + ' anni' : '');
   }
   if (cid != null && club(cid)) {
     const back = W.f.filter(f => f.cid === cid && /^(bandiera|mordi|addio)$/.test(f.t)), x = club(cid);
@@ -124,7 +125,8 @@ function webClubWeek() {
 /* ——— 4) anni dopo, il passato torna ——— */
 function webBackWeek() {
   const W = WEB(), now = bondNow(); if (!webCd('back', 20) || R() > 0.5) { return; }
-  const old = W.f.filter(f => !f.back && now - f.at >= 78 && /^(lav>fam|fam>lav|bandiera|mordi)$/.test(f.t));
+  const young = webWho() === 'player' && typeof ageNow === 'function' && ageNow() < 18;
+  const old = W.f.filter(f => !f.back && now - f.at >= 78 && /^(lav>fam|fam>lav|bandiera|mordi)$/.test(f.t) && !(young && f.cid != null) && !(f.t === 'mordi' && typeof ageNow === 'function' && webWho() === 'player' && ageNow() - (now - f.at) / 52 < 17));
   if (!old.length) return; const f = pick(old), v = S.vita; f.back = 1;
   const yrs = Math.round((now - f.at) / 52);
   if ((f.t === 'lav>fam' || f.t === 'fam>lav') && v) {

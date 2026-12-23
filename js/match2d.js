@@ -357,7 +357,7 @@ function lmFeed(LM, k) {
     else if (e.t === 'ang') out.push([e.k, `🚩 <b>${ml}</b> calcio d'angolo per ${esc(team)}`, 0]);
   });
   const myN = S.player ? S.player.cognome : 'tu';
-  LM.subs.filter(x => x.k <= k).forEach(x => out.push([x.k, `<span class="ev-ic">${uiIcon('swap')}</span> <b>${lmMinLab(LM.M, x.k)}</b> ${esc(lmClub(x.s === 0 ? LM.h : LM.a, LM).name)}: entra ${x.inMe ? esc(myN) + ' (tu)' : esc(x.inN)}, esce ${x.outMe ? esc(myN) + ' (tu)' : esc(x.out || '')}`, 0]));
+  LM.subs.filter(x => x.k <= k).forEach(x => out.push([x.k, `<span class="ev-ic">${uiIcon('swap')}</span> <b>${lmMinLab(LM.M, x.k)}</b> ${esc(lmClub(x.s === 0 ? LM.h : LM.a, LM).name)}: entra ${x.inMe ? esc(myN) : esc(x.inN)}, esce ${x.outMe ? esc(myN) : esc(x.out || '')}`, 0]));
   if (LM.M.tl) { const T = lmTempi(LM.M, k); [30, 60, LM.M.len].forEach((b, t) => { if (k >= b - (t === 2 ? 1 : 0)) out.push([b - 0.01, `<span class="mute">⏸ Fine del ${t + 1}° tempo: ${T.tg[t][0]}-${T.tg[t][1]}</span>`, 0]); }); }
   else if (k >= 45 + LM.M.st[0]) out.push([45 + LM.M.st[0] - 0.01, `<span class="mute">⏸ Fine del primo tempo</span>`, 0]);
   return out.sort((a, b) => b[0] - a[0]).map(x => `<div class="${x[2] ? 'lm-g' : ''}">${x[1]}</div>`).join('');
@@ -596,7 +596,7 @@ function lmPostHTML(LM) {
   const F = lmFinal(LM), st = lmStats(LM, LM.M.len), cl = [lmClub(LM.h, LM), lmClub(LM.a, LM)], ml = k => lmMinLab(LM.M, k);
   const all = F.flat(2), best = all.filter(p => !p.sv).sort((a, b) => b.v - a.v || b.g.length - a.g.length)[0];
   const list = (s, pick, ico) => { const l = F[s].flat().filter(p => pick(p).length).map(p => `${esc(p.n)} ${pick(p).map(ml).join(', ')}`); return l.length ? `${ico} ${l.join(' · ')}` : ''; };
-  const subs = s => LM.subs.filter(x => x.s === s).sort((a, b) => a.k - b.k).map(x => `<div><span class="ev-ic">${uiIcon('swap')}</span> <b>${ml(x.k)}</b> ↑ ${x.inMe ? 'tu' : esc(x.inN)} ↓ ${x.outMe ? 'tu' : esc(x.out || '')}</div>`).join('');
+  const subs = s => LM.subs.filter(x => x.s === s).sort((a, b) => a.k - b.k).map(x => `<div><span class="ev-ic">${uiIcon('swap')}</span> <b>${ml(x.k)}</b> ↑ ${x.inMe ? esc(S.player ? S.player.cognome : 'tu') : esc(x.inN)} ↓ ${x.outMe ? esc(S.player ? S.player.cognome : 'tu') : esc(x.out || '')}</div>`).join('');
   const ast = s => { const l = F[s].flat().filter(p => p.a).map(p => esc(p.n) + (p.a > 1 ? ' ×' + p.a : '')); return l.length ? '🅰 Assist: ' + l.join(', ') : ''; };
   const row = p => `<tr class="${p.me ? 'me' : ''}${p.j ? ' lm-sub' : ''}"><td class="n mute">${p.num}</td><td>${p.j ? '↳ ' : ''}${esc(p.n)}${!p.j && typeof lmCapTag === 'function' ? lmCapTag(LM, p.s, p.id) : ''} <span class="mute">${LM_RN[p.r] || ''}</span>
       ${Array(p.g.length).fill('<span class="ev-ic">' + uiIcon('ball') + '</span>').join('')}${p.a ? ' 🅰' + (p.a > 1 ? '×' + p.a : '') : ''}${p.y.length ? ' <span class="cardy"></span>' : ''}${p.rd.length ? ' <span class="cardr"></span>' : ''}${p.kin != null ? ` <span class="ok-t">↑${ml(p.kin)}</span>` : ''}${p.kout != null ? ` <span class="warn-t">↓${ml(p.kout)}</span>` : ''}${best && p === best ? ' ⭐' : ''}</td>

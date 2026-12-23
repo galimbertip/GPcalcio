@@ -46,22 +46,29 @@ const PO_KID = [
   (d, par) => ['Il cartellino dimenticato', `${par ? par.r === 'papà' ? 'Papà' : 'La mamma' : 'A casa'} ride: il segretario ${d.pn} si è dimenticato i cartellini e prima della partita l'arbitro vi ha fatto mettere in fila per riconoscervi. «${plAge() < 10 ? 'Nei Pulcini' : 'Negli Esordienti'} succede anche questo.»`],
   (d) => ['Il regalo del magazziniere', `${d.pn}, il magazziniere, ti ha regalato un paio di calzettoni della prima squadra. «Così ti abitui.» Li metti anche per dormire.`],
   (d, par) => ['In trasferta con le macchine', `Il pulmino della società è rotto: ${par ? (par.r === 'papà' ? 'papà' : 'la mamma') : 'un genitore'} porta in macchina te, ${plMate()} e ${plMate()}. Cantate per tutto il viaggio.`],
-  (d) => ['La festa di fine allenamento', `${d.pn} ha portato le pizzette per tutti dopo l'allenamento: oggi compie gli anni e ha più di sessant'anni. Gli cantate «tanti auguri» in mezzo al campo.`]
+  (d) => ['La festa di fine allenamento', `${d.pn}, il segretario, ha portato le pizzette per tutti dopo l'allenamento: oggi compie gli anni e ha più di sessant'anni. Gli cantate «tanti auguri» in mezzo al campo.`]
 ];
 { const _ow = orgWeek; orgWeek = function () {
   const m = orgMine(); if (!m || m.role !== 'player') return _ow.apply(this, arguments);
   if (vitaOpen() || R() > 0.025) return; const c = club(m.cid); if (!c) return; const F = figsOf(c.parent != null ? c.parent : m.cid), t = orgTier(c), a = plAge(), f = k => F[k];
   const who = r => f(r) || { n: pick(typeof VITA_NM_OLD !== 'undefined' ? VITA_NM_OLD : ['Franco']) + ' ' + pick(COGNOMI), since: S.season - rint(5, 30) };
-  if (a < 12) { const k = rint(0, PO_KID.length - 1), r = ['seg', 'mag', 'acc', 'mag'][k], d = { pn: who(r).n }, par = plParent(), [tt, body] = PO_KID[k](d, par); addMsg((k === 0 || k === 2) && par ? (par.r === 'papà' ? 'Papà' : 'Mamma') : 'Al campo', tt, body); return; }
-  const y = a < 18, L = [['seg', y ? 'po_seg_y' : 'po_seg'], ['mag', y ? 'po_mag_y' : 'po_mag'], [f('tm') ? 'tm' : 'acc', y ? 'po_tm_y' : 'po_tm']], [r, k] = pick(L), w = who(r);
+  // V.0.83.0: niente doppioni. Ogni storia torna al massimo ogni due stagioni, il regalo del magazziniere arriva una volta sola,
+  // e chi va in pensione ci va una volta sola (poi arriva il nuovo magazziniere)
+  const PL = S.poL || (S.poL = {}), seen = key => PL[key] != null && S.season - PL[key] < 2, mark = key => { PL[key] = S.season; };
+  if (a < 12) { const ok = [0, 1, 2, 3].filter(k => !seen('kid' + k) && !(k === 1 && PL['gift:' + who('mag').n] != null)); if (!ok.length) return; const k = pick(ok), r = ['seg', 'mag', 'acc', 'seg'][k], d = { pn: who(r).n }, par = plParent(), [tt, body] = PO_KID[k](d, par);
+    mark('kid' + k); if (k === 1) PL['gift:' + d.pn] = S.season; addMsg((k === 0 || k === 2) && par ? (par.r === 'papà' ? 'Papà' : 'Mamma') : 'Al campo', tt, body); return; }
+  const y = a < 18, mg = f('mag'), L = [['seg', y ? 'po_seg_y' : 'po_seg'], [f('tm') ? 'tm' : 'acc', y ? 'po_tm_y' : 'po_tm']];
+  if (mg && S.season - (mg.since || S.season) >= 18) L.push(['mag', y ? 'po_mag_y' : 'po_mag']);
+  const L2 = L.filter(([r, k]) => !seen(k.replace('_y', '') + ':' + m.cid)); if (!L2.length) return; const [r, k] = pick(L2), w = who(r); mark(k.replace('_y', '') + ':' + m.cid);
   const ev = EVENTS.find(e => e.k === k); if (ev) spawnEvent(ev, { pn: w.n, y: Math.max(8, S.season - (w.since || S.season)), t, rn: FIG_R[r] || '', mate: plMate() });
+  if (r === 'mag' && f('mag')) { const own = c.parent != null ? club(c.parent) : c; F.mag = Object.assign(figMake(own, 'mag'), { since: S.season }); }
 }; }
 
 /* ——— i momenti della squadra: giovani e amici ——— */
 EVENTS.push(
   { k: 'cy_bimbo', from: (c, d) => d.pr === 'pa' ? 'Papà' : 'Mamma', when: () => false, t: 'Dopo la partita', def: 0,
     b: (c, d) => `Avete perso di nuovo e in macchina sei muto. ${d.pr === 'pa' ? 'Papà' : 'La mamma'} si ferma davanti alla gelateria: «L'importante è divertirsi. Ti sei divertito?»`,
-    o: [['Racconti il tuo dribbling più bello', { morale: 4 }, 'Lo racconti tre volte. Alla fine del gelato ridi.'],
+    o: [[() => S.player.ruolo === 'P' ? 'Racconti la tua parata più bella' : S.player.ruolo === 'D' ? 'Racconti di quando hai fermato il loro attaccante' : 'Racconti il tuo dribbling più bello', { morale: 4 }, 'Lo racconti tre volte. Alla fine del gelato ridi.'],
         ['«Sì, ma voglio vincere!»', { morale: 2, attr: { det: 1 } }, '«Allora ci alleniamo in cortile», ti dice. E lo fate davvero.']] },
   { k: 'cy_chat', from: c => 'Chat di squadra', when: () => false, t: 'La chat della squadra', def: 0,
     b: () => `Tre sconfitte di fila. Nella chat della squadra nessuno scrive più, solo un audio del capitano che dice «così non va».`,
