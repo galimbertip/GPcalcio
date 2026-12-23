@@ -20,6 +20,11 @@ function SC(a) {
     const need = scNeed(a); for (let i = 0; i < need; i++) a.sc.istr.push(scNewIstr(i === 0)); }
   return a.sc;
 }
+// V.0.82.0: la sezione femminile con le sue categorie (prima era un numero solo, senza categorie)
+const SC_FEM = [['u10', 'Under 10 femminile (Pulcine)'], ['u12', 'Under 12 femminile'], ['u15', 'Under 15 femminile']];
+function scFem(s) { if (s.fem && !s.femC) s.femC = { u12: s.fem }; if (!s.femC) return null; s.fem = Object.values(s.femC).reduce((x, y) => x + y, 0); return s.femC; }
+function scFemOpen(s, n) { if (s.fem) return false; s.femC = { u12: n || rint(8, 14) }; scFem(s); return true; }
+function scFemTxt(s) { const F = scFem(s); return F ? 'femminile: ' + SC_FEM.filter(c => F[c[0]] != null).map(c => c[1].replace(' femminile', '') + ' ' + F[c[0]]).join(', ') : ''; }
 function scTot(a) { const s = SC(a); return Object.values(s.iscr).reduce((x, y) => x + y, 0) + (s.fem || 0); }
 function scNeed(a) { return Math.max(1, Math.ceil(Object.values(a.sc.iscr).reduce((x, y) => x + y, 0) / 18) + (a.sc.fem ? 1 : 0)); }
 function scNewIstr(pat) { return { n: bzNm(), pat: pat ? 1 : R() < 0.4 ? 1 : 0, sk: 0.8 + R() * 0.4, sal: pat ? 80 : 55 }; }
@@ -47,7 +52,7 @@ function scIscrizioni(a) {
   const s = SC(a), f = typeof tlFame === 'function' ? tlFame() : 30, k = BZ_SIZE[a.sz || 'm'].k, q = s.istr.length ? s.istr.reduce((x, i) => x + i.sk * (i.pat ? 1.1 : 0.9), 0) / s.istr.length : 0.9;
   const base = 12 * k * (1 + s.ric * 0.18 + (s.aff ? 0.2 : 0) + f / 200) * q * clamp(1 - (s.quota - SC_QUOTA) / 600, 0.7, 1.3), prev = scTot(a);
   s.cats.forEach(c => { const old = s.iscr[c] || 0; s.iscr[c] = Math.max(4, Math.round(old * 0.55 + base * (0.75 + R() * 0.5) * 0.6)); });
-  if (s.fem) s.fem = Math.max(6, Math.round(s.fem * 0.6 + base * 0.35));
+  { const F = scFem(s); if (F) { Object.keys(F).forEach(c => { F[c] = Math.max(5, Math.round(F[c] * 0.6 + base * (0.15 + R() * 0.15))); }); scFem(s); } }
   // i tuoi figli si iscrivono
   const kids = V().figli.filter(x => vitaAge(x.b) >= 5 && vitaAge(x.b) <= 12 && (x.cal || kidInt(x) === 'calcio'));
   s.figli = kids.map(x => x.n);
@@ -55,7 +60,7 @@ function scIscrizioni(a) {
   while (s.istr.length < scNeed(a)) s.istr.push(scNewIstr(false));
   const now = scTot(a);
   invLog(`${a.n}: iscrizioni ${now} ragazzi (${now >= prev ? '+' : ''}${now - prev}).`);
-  addMsg(a.n, 'Le iscrizioni', `Si riparte: ${now} iscritti (${s.cats.map(c => SC_CAT.find(z => z[0] === c)[1] + ' ' + s.iscr[c]).join(', ')}${s.fem ? ', femminile ' + s.fem : ''}).${s.figli.length ? ` Ci sono anche ${s.figli.join(' e ')}: «${s.figli.length > 1 ? 'i figli' : 'il figlio'} del presidente», dicono i genitori.` : ''}${scNeed(a) > s.istr.length ? '' : ''}`);
+  addMsg(a.n, 'Le iscrizioni', `Si riparte: ${now} iscritti (${s.cats.map(c => SC_CAT.find(z => z[0] === c)[1] + ' ' + s.iscr[c]).join(', ')}${s.fem ? '; ' + scFemTxt(s) : ''}).${s.figli.length ? ` Ci sono anche ${s.figli.join(' e ')}: «${s.figli.length > 1 ? 'i figli' : 'il figlio'} del presidente», dicono i genitori.` : ''}${scNeed(a) > s.istr.length ? '' : ''}`);
 }
 function scEndSeason(a) {
   const s = SC(a), tot = scTot(a), pat = s.istr.filter(i => i.pat).length, resp = s.me || s.istr.some(i => i.pat && i.sk >= 1);
@@ -120,9 +125,15 @@ EVENTS.push(
 // gli imprevisti della scuola durante la stagione, al posto di quelli generici
 { const _bs = bzSpawn; bzSpawn = function (k, a, extra) { if (a && a.k === 'scuola' && k === 'bz_guai' && S.week >= 3 && S.week <= END_WEEK) k = pick(['sc_genitori', 'sc_istr', 'bz_guai', S.week >= 26 && S.week <= 31 ? 'sc_torneo' : 'sc_genitori']); return _bs.call(this, k, a, extra); }; }
 // l'allargamento della scuola: categorie vere, la sezione femminile, il camp
+// V.0.82.0: chi propone di allargare la scuola guarda cosa c'è già (prima proponeva la sezione femminile anche a chi l'aveva aperta)
+function scFemOf(w) { return SC_FEM.find(z => w.includes(z[1].split(' (')[0])); }
+function scIdeas(a) { const s = SC(a), L = []; const F = scFem(s); if (F) { const c = SC_FEM.find(z => F[z[0]] == null); if (c) L.push('l\'' + c[1].split(' (')[0] + ', per le bambine che crescono'); }
+  if (s.cats.includes('es') && !s.cats.includes('gi')) L.push('i Giovanissimi, per tenere i ragazzi fino a 14 anni'); return L; }
+function scHas(a, w) { const s = SC(a); if (/^l'Under/.test(w)) { const c = scFemOf(w), F = scFem(s); return !c || !F || F[c[0]] != null; } if (/Giovanissimi/.test(w)) return s.cats.includes('gi'); return /femminile/.test(w) ? !!s.fem : /Esordienti/.test(w) ? s.cats.includes('es') : /camp/.test(w) ? !!s.camp : false; }
+{ const ev = EVENTS.find(e => e.k === 'bz_allarga'); if (ev) { const b0 = ev.b; ev.b = (c, d) => { const a = bzFind(d.id); if (a && a.k === 'scuola') { a.grown = a.grown || []; BZ_GROW.scuola = BZ_GROW.scuola.slice(0, 3).concat(scIdeas(a)); (BZ_GROW.scuola || []).forEach(w => { if (scHas(a, w) && !a.grown.includes(w)) a.grown.push(w); }); } return b0(c, d); }; } }
 { const ev = EVENTS.find(e => e.k === 'bz_allarga'); if (ev) { const o0 = ev.o[0][1]; ev.o[0][1] = (c, m) => { const r = o0(c, m), a = bzFind(m.data.id); if (a && a.k === 'scuola' && a.grown && a.grown.includes(m.data.what)) { const s = SC(a), w = m.data.what;
       if (/Esordienti/.test(w)) { ['pu', 'es'].forEach(k => { if (!s.cats.includes(k)) { s.cats.push(k); s.iscr[k] = rint(10, 16); } }); s.campo = s.campo === 'comune' ? 'comune' : s.campo; }
-      if (/femminile/.test(w)) s.fem = s.fem || rint(8, 14); if (/camp/.test(w)) s.camp = 1; while (s.istr.length < scNeed(a)) s.istr.push(scNewIstr(false)); } return r; }; } }
+      if (/^l'Under/.test(w)) { const fc = scFemOf(w), F = scFem(s); if (fc && F && F[fc[0]] == null) { F[fc[0]] = rint(6, 10); scFem(s); } } else if (/femminile/.test(w)) scFemOpen(s); if (/Giovanissimi/.test(w) && !s.cats.includes('gi')) { s.cats.push('gi'); s.iscr.gi = rint(8, 14); } if (/camp/.test(w)) s.camp = 1; while (s.istr.length < scNeed(a)) s.istr.push(scNewIstr(false)); } return r; }; } }
 // anni dopo: il tuo ex allievo arriva tra i grandi
 function scBackWeek() { const I = S.inv; if (!I || !I.att.length || R() > 0.02) return; const L = []; I.att.filter(a => a.k === 'scuola' && a.sc).forEach(a => a.sc.ex.forEach(e => { if (!e.back && S.season - e.s >= 5 && e.pot >= 75) L.push([a, e]); }));
   if (!L.length) return; const [a, e] = pick(L); e.back = 1; if (V()) V().ser = clamp(V().ser + 4, 0, 100);
@@ -134,12 +145,12 @@ function scHTML(a) {
   const s = SC(a), tot = scTot(a), pat = s.istr.filter(i => i.pat).length;
   return `<div style="margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:.85rem">
     <div><b>${esc(scRicTxt(a))}</b>${s.aff ? ` · affiliata al <b>${esc(club(s.aff.cid).name)}</b> fino al ${seasonLabel(s.aff.until)}` : ' · indipendente'}${s.ric < 3 ? ` <span class="mute">(per salire: ${esc(scNext(a))})</span>` : ''}</div>
-    <div>Iscritti ${tot}: ${s.cats.map(c => SC_CAT.find(z => z[0] === c)[1] + ' ' + (s.iscr[c] || 0)).join(' · ')}${s.fem ? ' · femminile ' + s.fem : ''}${s.camp ? ' · camp estivo' : ''} · quota ${eur(s.quota)} l'anno</div>
+    <div>Iscritti ${tot}: ${s.cats.map(c => SC_CAT.find(z => z[0] === c)[1] + ' ' + (s.iscr[c] || 0)).join(' · ')}${s.fem ? ' · ' + esc(scFemTxt(s)) : ''}${s.camp ? ' · camp estivo' : ''} · quota ${eur(s.quota)} l'anno</div>
     <div>Istruttori ${s.istr.length} (${pat} con il patentino)${s.me ? ' · il responsabile tecnico sei tu' : ''} · campo: ${s.campo === 'comune' ? 'comunale, convenzione fino al ' + seasonLabel(s.conv) : s.campo === 'soc' ? 'in affitto da una società' : 'vostro'}${scNeed(a) > s.istr.length ? ' · <span class="bad-t">servono altri istruttori</span>' : ''}</div>
     ${s.figli && s.figli.length ? `<div>Ci giocano anche ${esc(s.figli.join(' e '))}.</div>` : ''}
     ${s.ex.length ? `<div class="mute">Ragazzi passati ai professionisti: ${s.ex.map(e => esc(e.n) + ' (' + esc(e.cl) + ', ' + seasonLabel(e.s) + ')').join(', ')}</div>` : ''}
     <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px"><button data-sc="istr:${a.id}">Prendi un istruttore con patentino (80 €/sett.)</button><button data-sc="corso:${a.id}">Manda un istruttore al corso (600 €)</button>${scCanTeach() ? `<button data-sc="me:${a.id}">${s.me ? 'Lascio il ruolo di responsabile tecnico' : 'Faccio io il responsabile tecnico'}</button>` : ''}
-      ${SC_CAT.some(c => !s.cats.includes(c[0])) ? `<button data-sc="cat:${a.id}">Apri ${esc(SC_CAT.find(c => !s.cats.includes(c[0]))[1])} (3.000 €)</button>` : ''}${s.fem ? '' : `<button data-sc="fem:${a.id}">Sezione femminile (4.000 €)</button>`}${s.camp ? '' : `<button data-sc="camp:${a.id}">Camp estivo (2.000 €)</button>`}
+      ${SC_CAT.some(c => !s.cats.includes(c[0])) ? `<button data-sc="cat:${a.id}">Apri ${esc(SC_CAT.find(c => !s.cats.includes(c[0]))[1])} (3.000 €)</button>` : ''}${s.fem ? (SC_FEM.some(c => scFem(s)[c[0]] == null) ? `<button data-sc="femc:${a.id}">Apri l'${esc(SC_FEM.find(c => scFem(s)[c[0]] == null)[1])} (2.000 €)</button>` : '') : `<button data-sc="fem:${a.id}">Sezione femminile (4.000 €)</button>`}${s.camp ? '' : `<button data-sc="camp:${a.id}">Camp estivo (2.000 €)</button>`}
       <label style="font-size:.82rem">Quota <select data-scq="${a.id}" style="width:auto">${[320, 380, 420, 480, 560].map(q => `<option value="${q}" ${s.quota === q ? 'selected' : ''}>${eur(q)}</option>`).join('')}</select></label></div></div>`;
 }
 { const _bh = bzHTML; bzHTML = function () { let h = _bh.apply(this, arguments); try { INV().att.filter(a => a.k === 'scuola').forEach(a => { const mark = `data-bzg="${a.id}"`, i = h.indexOf(mark); if (i < 0) return; const j = h.indexOf('</div></div>', i); if (j < 0) return; h = h.slice(0, j + 6) + scHTML(a) + h.slice(j + 6); }); } catch (x) { console.error(x); } return h; }; }
@@ -149,9 +160,10 @@ if (typeof document !== 'undefined' && document.addEventListener) {
     if (k === 'corso') { const i = s.istr.find(z => !z.pat); if (!i) r = 'Hanno già tutti il patentino'; else if (S.player.money < 600) r = 'Non hai abbastanza soldi'; else { S.player.money -= 600; i.pat = 1; i.sal += 20; i.sk = Math.min(1.25, i.sk + 0.05); r = `${i.n} prende il patentino`; } }
     const pay = c => { if (S.player.money < c) { r = 'Non hai abbastanza soldi'; return false; } S.player.money -= c; a.cap += c; return true; };
     if (k === 'cat') { const c = SC_CAT.find(z => !s.cats.includes(z[0])); if (c && pay(3000)) { s.cats.push(c[0]); s.iscr[c[0]] = rint(8, 14); r = 'Aperti i ' + c[1]; } }
-    if (k === 'fem' && !s.fem && pay(4000)) { s.fem = rint(8, 14); r = 'Nasce la sezione femminile'; }
+    if (k === 'fem' && !s.fem && pay(4000)) { scFemOpen(s); r = 'Nasce la sezione femminile, con l\'Under 12'; }
+    if (k === 'femc' && s.fem) { const c = SC_FEM.find(z => scFem(s)[z[0]] == null); if (c && pay(2000)) { scFem(s)[c[0]] = rint(6, 10); scFem(s); r = 'Aperta l\'' + c[1]; } }
     if (k === 'camp' && !s.camp && pay(2000)) { s.camp = 1; r = 'Il camp estivo si farà a fine stagione'; }
-    if (/^(cat|fem|camp)$/.test(k) && r && !/soldi/.test(r)) { while (s.istr.length < scNeed(a)) s.istr.push(scNewIstr(false)); invLog(a.n + ': ' + r.toLowerCase() + '.'); }
+    if (/^(cat|fem|femc|camp)$/.test(k) && r && !/soldi/.test(r)) { while (s.istr.length < scNeed(a)) s.istr.push(scNewIstr(false)); invLog(a.n + ': ' + r.toLowerCase() + '.'); }
     if (k === 'me') { s.me = s.me ? 0 : 1; r = s.me ? 'Sei il responsabile tecnico della scuola' : 'Hai lasciato il ruolo'; if (s.me && typeof webAdd === 'function') webAdd('lav', { ttl: 'Responsabile tecnico di ' + a.n }); }
     if (r) toast(r); saveLocal(); render(); });
   document.addEventListener('change', e => { const t = e.target; if (!t || !t.dataset || !t.dataset.scq) return; const a = bzFind(t.dataset.scq); if (!a) return; SC(a).quota = +t.value; toast('Quota aggiornata: conta alle prossime iscrizioni'); saveLocal(); render(); });

@@ -1215,7 +1215,8 @@ function futOn(k) { return k === 'c5' ? S.week >= 10 && S.week <= END_WEEK - 2 :
 function futPlay(k) {
   const W = futBuild(k);
   W.lv.forEach(G => G.forEach(T => { const L = T.slice().sort(() => R() - 0.5); for (let i = 0; i + 1 < L.length; i += 2) { const a = L[i], b = L[i + 1], d = (a.str - b.str) / 12, base = k === 'c5' ? 3.1 : 3.8;
-    const ga = Math.max(0, Math.round(base + d + (R() - 0.5) * 4)), gb = Math.max(0, Math.round(base - d + (R() - 0.5) * 4)); a.g++; b.g++; a.gf += ga; a.gs += gb; b.gf += gb; b.gs += ga;
+    const fx = (a.me || b.me || a.co || b.co) && typeof futMyGame === 'function' ? futMyGame(k, a, b) : null;   // V.0.82.0: la tua partita si gioca in 2D
+    const ga = fx ? fx[0] : Math.max(0, Math.round(base + d + (R() - 0.5) * 4)), gb = fx ? fx[1] : Math.max(0, Math.round(base - d + (R() - 0.5) * 4)); a.g++; b.g++; a.gf += ga; a.gs += gb; b.gf += gb; b.gs += ga;
     if (ga > gb) a.pt += 3; else if (gb > ga) b.pt += 3; else if (k === 'bs') { (R() < 0.5 ? a : b).pt += 2; } else { a.pt++; b.pt++; }
     if (a.me || b.me) W.last = { h: a.n, a: b.n, gh: ga, ga: gb }; } }));
 }
@@ -1270,7 +1271,9 @@ function futWeek() {
   // in stagione: si gioca ogni settimana, la presenza dipende da quanto sei forte rispetto alla squadra
   [[D.k, D.ss, D], D.bs ? ['bs', D.bss || (D.bss = { pres: 0, gol: 0, ass: 0, voti: [] }), D.bs] : null].filter(Boolean).forEach(([k, ss]) => { if (!futOn(k) || (p.injury && p.injury.weeks > 0)) return;
     const M = k === D.k ? futMy() : null, tStr = M ? M.t.str : 55, o = ovr() + (p.attrs.tec ? (p.attrs.tec - 12) : 0) * 0.8 - (k === 'c5' ? 0 : 2);
-    if (R() < clamp(0.55 + (o - tStr) / 25, 0.15, 0.97)) { ss.pres++; const g = R() < (p.ruolo === 'A' ? 0.55 : p.ruolo === 'C' ? 0.38 : p.ruolo === 'D' ? 0.18 : 0.01) * (1 + (o - tStr) / 40); if (g) ss.gol += R() < 0.25 ? 2 : 1; if (R() < 0.3) ss.ass++;
+    const MR = typeof futMyRes === 'function' ? futMyRes(k) : null;
+    if (MR) { if (MR.pres) { ss.pres++; ss.gol += MR.g; ss.ass += MR.a; ss.voti.push(MR.v); p.morale = clamp(p.morale + 0.5, 0, 100); } }
+    else if (R() < clamp(0.55 + (o - tStr) / 25, 0.15, 0.97)) { ss.pres++; const g = R() < (p.ruolo === 'A' ? 0.55 : p.ruolo === 'C' ? 0.38 : p.ruolo === 'D' ? 0.18 : 0.01) * (1 + (o - tStr) / 40); if (g) ss.gol += R() < 0.25 ? 2 : 1; if (R() < 0.3) ss.ass++;
       ss.voti.push(Math.round(clamp(6 + (o - tStr) / 30 + (g ? 0.5 : 0) + (R() - 0.5), 4.5, 9) * 2) / 2); p.morale = clamp(p.morale + 0.5, 0, 100); } });
   if (futOn(D.k) || (D.bs && futOn('bs'))) { p.money = (p.money || 0) + Math.round(((futOn(D.k) ? D.sal / 33 : 0) + (D.bs && futOn('bs') ? D.bs.sal / 9 : 0))); }
   // il beach d'estate per chi gioca a 5

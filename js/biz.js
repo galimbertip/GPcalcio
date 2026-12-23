@@ -46,12 +46,14 @@ function bzFix(a) {
 }
 
 /* ——— chi può fare il socio: persone vere ——— */
+function bzBondWho(b) { return ({ mister: 'il tuo ex allenatore', pres: 'il tuo ex presidente', ds: 'il tuo ex direttore sportivo', allievo: 'un tuo ex giocatore', mentore: 'il tuo vecchio compagno e mentore' })[b && b.t] || 'vecchio compagno di squadra'; }
+function bzWho(so) { if (so && so.id && /^bo:/.test(so.id) && typeof bonds === 'function') { const b = bonds()[so.id.slice(3)]; if (b) so.who = bzBondWho(b); } return so ? so.who : ''; }
 function bzCands() {
   const L = [], v = V(), F = VF();
   if (v.partner && !v.partner.dist) L.push({ id: 'pa', n: v.partner.n, who: 'coniuge', car: 'aff' });
   (F.fam.fr || []).filter(g => g.v >= 45 && vaAge(g.nato) >= 20).forEach(g => L.push({ id: 'fr:' + g.id, n: g.n, who: g.r, car: g.v >= 70 ? 'aff' : pick(['aff', 'amb', 'spe']) }));
   (F.amici || []).filter(a => a.v >= 55).forEach(a => L.push({ id: 'am:' + a.id, n: a.n, who: 'amico', car: pick(['aff', 'aff', 'amb', 'spe', 'fur']) }));
-  if (typeof bonds === 'function') Object.values(bonds()).filter(b => b.v >= 50 && b.n).slice(0, 4).forEach(b => L.push({ id: 'bo:' + b.k, n: b.n, who: 'vecchio compagno', car: pick(['aff', 'amb', 'fur']) }));
+  if (typeof bonds === 'function') Object.values(bonds()).filter(b => b.v >= 50 && b.n).slice(0, 4).forEach(b => L.push({ id: 'bo:' + b.k, n: b.n, who: bzBondWho(b), car: pick(['aff', 'amb', 'fur']) }));   // V.0.82.0: chi è davvero (prima tutti «vecchio compagno»)
   const I = INV(); if (!I.imp) I.imp = { n: bzNm(), car: pick(['amb', 'amb', 'fur', 'aff']) }; L.push({ id: 'imp', n: I.imp.n, who: 'imprenditore della zona', car: I.imp.car });
   return L;
 }
@@ -198,7 +200,7 @@ function bzHTML() {
   if (!BZV.city || !cities.some(c => c.c === BZV.city)) BZV.city = cities[0] ? cities[0].c : invCity();
   const cards = I.att.map(a => { bzFix(a); const yr = a.h.length ? Math.round(a.h.reduce((x, y) => x + y, 0) / a.h.length * 52) : 0, q = a.soc ? a.soc.q : 0;
     return `<div style="padding:8px 0;border-bottom:1px solid var(--line);font-size:.88rem"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>🏪 ${esc(a.n)}</b><span><button data-bz="sell:${a.id}">Vendi (${eur(Math.round(a.val * (1 - q) * 0.9))})</button></span></div>
-      <div class="mute">Gestione: ${esc(bzGesTxt(a))}${a.soc ? ` · socio ${esc(a.soc.n)} (${esc(a.soc.who)}, ${Math.round(q * 100)}%, ${BZ_CAR[a.soc.car]})` : ' · tutta tua'}</div>
+      <div class="mute">Gestione: ${esc(bzGesTxt(a))}${a.soc ? ` · socio ${esc(a.soc.n)} (${esc(bzWho(a.soc))}, ${Math.round(q * 100)}%, ${BZ_CAR[a.soc.car]})` : ' · tutta tua'}</div>
       <div>Ultima settimana: incassi ${eur(a.inc || 0)}, spese ${eur(a.spese || 0)}, a te <span class="${a.last >= 0 ? 'ok-t' : 'bad-t'}">${a.last >= 0 ? '+' : ''}${eur(a.last)}</span> · utile dell'ultimo anno ${eur(yr)} · vale ${eur(a.val)}${q ? ` (la tua parte ${eur(Math.round(a.val * (1 - q)))})` : ''} · in tutto ti ha dato ${a.tot >= 0 ? '+' : ''}${eur(Math.round(a.tot))}</div>
       <div style="margin-top:4px">Chi la manda avanti: <select data-bzg="${a.id}" style="width:auto">${[['ger', 'un gestore'], ['io', 'io'], ['pa', pa ? pa.n : 'il coniuge'], ['soc', 'il socio']].filter(([k]) => k !== 'soc' || a.soc).filter(([k]) => k !== 'pa' || (pa && !pa.dist)).map(([k, n]) => `<option value="${k}" ${a.ges === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></div></div>`; }).join('');
   const k = BZV.k, cap = bzCost(k, BZV.sz), sc = cands.find(c => c.id === BZV.soc), q = sc ? +BZV.q : 0, mine = Math.round(cap * (1 - q)), sal = BZV.ges === 'ger' ? Math.round((BZ_SAL[k] || 400) * BZ_SIZE[BZV.sz].k) : 0;

@@ -8,7 +8,7 @@ const CVIEWS = {}, CBIND = {};
 function renderCoach() {
   const p = S.player, co = S.coach, j = co.job, c = j ? club(j.clubId) : null, unread = S.msgs.filter(m => !m.read).length;
   $('#top').innerHTML = `${logoHTML()}
-    <div class="club">${crest(c)}<div><b>Mister ${esc(p.cognome)}</b><br><span class="mute" style="font-size:.8rem">${j ? esc(RUOLI_T[j.role]) + ' · ' + esc(teamLabel(j.clubId, j.team)) + ' · ' + esc(c.name) : co.ct && typeof ntName === 'function' ? 'Commissario tecnico · ' + esc(ntName(co.ct.c)) : (S.coach.ct ? 'Commissario tecnico · ' + esc(ntName(S.coach.ct.c)) : S.coach.u21 ? 'CT ' + (typeof ycName === 'function' ? ycName(S.coach.u21.cat || 21) : 'Under 21') + ' · ' + esc(ntName(S.coach.u21.c)) : 'Senza squadra')}</span></div></div>
+    <div class="club">${crest(c)}<div><b>Mister ${esc(p.cognome)}</b><br><span class="mute" style="font-size:.8rem">${j ? esc(RUOLI_T[j.role]) + ' · ' + esc(teamLabel(j.clubId, j.team)) + ' · ' + esc(c.name) : co.ct && typeof ntName === 'function' ? 'Commissario tecnico · ' + esc(ntName(co.ct.c)) : (S.coach.ct ? 'Commissario tecnico · ' + esc(ntName(S.coach.ct.c)) : S.coach.u21 ? 'CT ' + (typeof ycName === 'function' ? ycName(S.coach.u21.cat || 21) : 'Under 21') + ' · ' + esc(ntName(S.coach.u21.c)) : (typeof fjLabel === 'function' && fjLabel()) || 'Senza squadra')}</span></div></div>
     <div class="date">${fmtDate(flowDate())}${typeof wxTop === 'function' ? wxTop() : ''}<br><small>${seasonTop()}</small></div>
     ${contHTML()}`;
   $('#side').innerHTML = CMENU.map(([k, n]) => sideBtn(k, n, unread)).join('');
@@ -35,7 +35,7 @@ CVIEWS.home = () => {
   const cr = co.course;
   return `<div class="grid">
    <div class="card hl"><div class="row">${crest(c, true)}<div><h2 style="margin:0">Mister ${esc(p.nome)} ${esc(p.cognome)}</h2>
-     <span class="mute">${ageNow()} anni · ${j ? esc(RUOLI_T[j.role]) + ' · ' + esc(teamLabel(j.clubId, j.team)) + ', ' + esc(c.name) : (S.coach.ct ? 'Commissario tecnico · ' + esc(ntName(S.coach.ct.c)) : S.coach.u21 ? 'CT ' + (typeof ycName === 'function' ? ycName(S.coach.u21.cat || 21) : 'Under 21') + ' · ' + esc(ntName(S.coach.u21.c)) : 'Senza squadra')}</span></div></div>
+     <span class="mute">${ageNow()} anni · ${j ? esc(RUOLI_T[j.role]) + ' · ' + esc(teamLabel(j.clubId, j.team)) + ', ' + esc(c.name) : (S.coach.ct ? 'Commissario tecnico · ' + esc(ntName(S.coach.ct.c)) : S.coach.u21 ? 'CT ' + (typeof ycName === 'function' ? ycName(S.coach.u21.cat || 21) : 'Under 21') + ' · ' + esc(ntName(S.coach.u21.c)) : (typeof fjLabel === 'function' && fjLabel()) || 'Senza squadra')}</span></div></div>
      <div style="margin:12px 0">${licBadges()}</div>
      <div class="kv"><span>Reputazione</span><span>${starStr(clamp(co.rep / 18, 0.5, 5))}</span>
      <span>Corso in corso</span><span>${cr ? esc(COURSES[cr.k].n) + (cr.state === 'domanda' ? ' (domanda inviata)' : ' · fine settimana ' + ((cr.end - 1) % 52 + 1)) : '—'}</span>
