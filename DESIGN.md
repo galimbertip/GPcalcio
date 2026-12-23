@@ -1204,7 +1204,7 @@ Le scelte degli imprevisti lasciano un segno che torna settimane dopo (come in V
 - **Il mondo** (pres.js, `FUT`, `futBuild`, `futPlay`, `futEnd`): calcio a 5 con Serie A (16), Serie A2 (2 gironi da 14), Serie B (4 gironi da 12), stagione da settembre a maggio; beach soccer con Serie A (16) e Serie B (12), luglio e agosto. Squadre con il nome delle città («Città di … Futsal Club», «… C5», «… Beach Soccer»), forza del livello presa dal calcio a 11 (Serie A del calcio a 5 come la B, A2 come la D, B come la Promozione). Classifiche, scudetto, promozioni e retrocessioni.
 - **Da calciatore**: offerta di una squadra di calcio a 5 (`fut_offer`) più probabile con l'età (dai 30 anni), se giochi poco o se sei svincolato; il livello dipende da quanto sei forte. Accettando, il contratto nel calcio a 11 si rescinde e risulti svincolato: le offerte per tornare arrivano come sempre e, firmandone una, si torna (`moveTo`). Ogni settimana in stagione si gioca: presenza secondo il livello rispetto alla squadra (la tecnica conta di più), gol e assist secondo il ruolo, voto, morale, ingaggio. Chi gioca a 5 può avere l'offerta per l'estate nel beach soccer.
 - **Carriera**: una riga per stagione con la colonna Calcio «Calcio a 5» o «Beach soccer», il piazzamento nelle note e lo scudetto tra i trofei. Panoramica: il riquadro della squadra con la classifica.
-- **Ancora da fare**: ~~allenare e dirigere nel calcio a 5 e nel beach soccer; le partite in 2D sul campo piccolo~~ (V.0.82.0); partecipare alle nazionali di calcio a 5 e beach soccer.
+- **Ancora da fare**: ~~allenare e dirigere nel calcio a 5 e nel beach soccer; le partite in 2D sul campo piccolo~~ (V.0.82.0); ~~partecipare alle nazionali di calcio a 5 e beach soccer~~ (V.0.85.0).
 
 ## V.0.64.0 — I ruoli dello staff come in FM27, giocabili (fatto)
 - **Allenatore** (pres.js, `SPEC`, ruoli `prep`, `gkc`, `ma`, `cp` nel sistema dei posti di lavoro: `reqFor`, `prestige`, `coachSalary`, `refreshVacancies` estesi): preparatore atletico, preparatore dei portieri, match analyst, allenatore dei calci piazzati. Posti liberi nelle prime squadre (preparatori fino alla Prima Categoria, analyst e calci piazzati fino alla Serie D), stipendio da staff, si lavora con il mister come vice e collaboratori (deleghe, esoneri, traghettatore).
@@ -1551,6 +1551,16 @@ Nella pagina Social, "Giornali e televisioni che ti seguono" e "Chi parla della 
 - **Giocare di più (tue richieste):**
   - **Le amichevoli del giovedì.** Chi non gioca la domenica ogni tanto gioca l'amichevole infrasettimanale contro una squadra della zona, con voto, parate o gol, un po' di crescita e la fiducia del mister. Si può chiedere di giocarle sempre (nuova richiesta alla società). Dai 12 anni in su.
   - **Il prestito per giocare.** Nuova richiesta dai 17 anni, anche dalla Primavera: se hai un contratto da professionista la società ti cerca una squadra di categoria più bassa; senza contratto intanto giochi le amichevoli.
+
+## V.0.85.0 — Le nazionali di calcio a 5 e di beach soccer; il procuratore e i paesi scelti
+
+(js/fnat.js; requests.js)
+- **Da calciatore.** Chi gioca bene nella Serie A di calcio a 5 (o è tra i migliori della A2), o nel beach soccer, viene convocato in nazionale.
+  - **Le partite:** amichevoli e qualificazioni nelle soste (calcio a 5 a novembre, gennaio e marzo; beach a settembre e ottobre).
+  - **I tornei:** per il calcio a 5 l'Europeo (ogni quattro anni, a gennaio-febbraio) e il Mondiale (ogni quattro anni, in autunno); per il beach l'Euro Beach Soccer League ogni estate e il Mondiale negli anni dispari. Si gioca a eliminazione diretta, una partita a settimana.
+  - **In 2D sul campo piccolo,** con la maglia azzurra. Presenze, gol e voto finiscono nella scheda del calcio a 5, e la coppa tra i trofei.
+- **Da allenatore.** Chi ha allenato nel calcio a 5 o nel beach (V.0.82.0) può ricevere la panchina di quella nazionale, se non ha un club di calcio a 11: stesse partite, fiducia della federazione, trofei, rinnovo, esonero, la scheda nella pagina Lavoro e la riga nella Carriera.
+- **Bug sistemato (nota del 23/12): il procuratore e i paesi scelti.** Se nel mandato scegli dei paesi (es. la Spagna), il procuratore cerca solo lì; l'Italia resta solo con «Italia ed estero». Prima sentiva anche squadre italiane. Se in quei paesi nessuno cerca un giocatore del tuo livello, te lo dice (e da minorenne ricorda che all'estero si va solo nell'Unione Europea).
 
 ## Roadmap
 - ~~**Tattica come in FM27 (nota del 23/12)**~~ (V.0.69.0). Da allargare: ~~istruzioni per la nazionale (CT)~~ (V.0.77.0), ~~per l'Under 21 e le giovanili fino all'Under 15~~ (V.0.78.0); ~~da calciatore le istruzioni del mister che ricevi (ruolo e compiti) e quanto le rispetti; avversari IA con istruzioni proprie visibili nel prepartita; partitella titolari contro riserve per provare le istruzioni~~ (V.0.79.0); ~~schemi sui calci piazzati disegnati nella partita 2D~~ (V.0.81.0, gli angoli).

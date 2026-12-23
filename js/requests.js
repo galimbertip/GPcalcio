@@ -256,6 +256,7 @@ function agZoneOk(c, z) {
   if (!c) return false;
   if (z && typeof z === 'object') {        // V.0.34.0: il mandato intero (zona, paesi scelti, casa)
     const M = z; if (M.naz && M.naz.length && c.nat) return M.naz.includes(c.nat);
+    if (M.naz && M.naz.length && M.z !== 'estero') return false;   // V.0.85.0: se scegli dei paesi vuoi giocare lì (l'Italia solo con «Italia ed estero»)
     if (c.nat) return M.z === 'estero' || M.z === 'solo';
     if (M.z === 'solo') return false;
     if (M.z === 'pend' || M.z === 'reg') return typeof jobOk === 'function' ? jobOk(c, { z: M.z }, true) : true;
@@ -349,6 +350,7 @@ function agTrasfPlayer(a, M, from) {
     M.hits.push({ id: x.id, w: M.w, ok: ok ? 1 : 0 }); got.push({ x, ok });
   }
   if (M.hits.length > 40) M.hits = M.hits.slice(-40);
+  if (!got.length && M.naz && M.naz.length && M.w % 4 === 1) addMsg(from, 'Resoconto: ' + M.naz.map(agNatName).join(', '), `Ho chiamato in ${M.naz.map(agNatName).join(', ')}, ma per ora nessuna squadra del tuo livello cerca un giocatore come te${ageNow() < 18 ? ' (e prima dei 18 anni all\'estero si va solo nell\'Unione Europea, e con la famiglia)' : ''}. Continuo a provare; se vuoi allargare, aggiungi altri paesi o l'Italia.`);
   if (got.length && (evid || M.w % 2 === 0)) addMsg(from, 'Resoconto: ho sentito ' + got.map(g => g.x.name).join(', '),
     got.map(g => `${g.x.name} (${lgName(g.x)}): ${g.ok ? pick(['interessati, ti fanno seguire', 'ti conoscono e ti piacciono', 'mi hanno chiesto i tuoi numeri', 'vogliono vederti dal vivo']) : pick(['per ora no, sono coperti nel tuo ruolo', 'non è il profilo che cercano', 'non hanno budget', 'aspettano la fine della stagione'])}.`).join('\n') +
     (c && pTied() ? `\n\nSei sotto contratto: ${mkSess(cur).open ? 'il mercato è aperto, chi ti vuole deve accordarsi con ' + c.name + '.' : 'le offerte possono arrivare solo quando si apre il mercato.'}` : ''));
@@ -430,7 +432,7 @@ function agPanelHTML() {
      <span>Modo</span><span><select id="agM" style="width:auto">${Object.entries(AG_MODE).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></span>
      <span>Zona (cambio squadra)</span><span><select id="agZ" style="width:auto">${Object.entries(AG_ZONE).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></span>
      <span>Categoria (cambio squadra)</span><span><select id="agC" style="width:auto">${catOpts}</select></span>
-     ${agNats().length ? `<span>Paesi (se scegli l'estero)</span><span class="chk-list">${agNats().map(n => `<label title="${esc(agNatName(n))}"><input type="checkbox" class="agN" value="${n}">${esc(agNatName(n))}</label>`).join('')}</span>` : ''}
+     ${agNats().length ? `<span>Paesi (se ne scegli, cerco solo lì; con «Italia ed estero» anche in Italia)</span><span class="chk-list">${agNats().map(n => `<label title="${esc(agNatName(n))}"><input type="checkbox" class="agN" value="${n}">${esc(agNatName(n))}</label>`).join('')}</span>` : ''}
      <span>Squadre preferite (fino a 3)</span><span><input id="agP" list="agPL" placeholder="scrivi il nome, separa con la virgola" style="width:100%"><datalist id="agPL">${S.clubs.filter(c => c.parent == null && c.tier <= 6).slice(0, 2500).map(c => `<option value="${esc(c.name)}">`).join('')}</datalist></span>
      <span>Che squadra cerco</span><span><select id="agO" style="width:auto">${Object.entries(AG_OBJ).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></span>
      <span>${who === 'player' ? 'Il mio ruolo nella squadra' : 'Il mio ruolo'}</span><span><select id="agR" style="width:auto">${Object.entries(agRoles(who)).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></span>
