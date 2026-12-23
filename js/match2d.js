@@ -283,7 +283,15 @@ function lmBall(LM) {
       while (e.at - t > 6) pass(s, Math.min(e.at - t - 4, 3 + rng() * 3), 2.2);
       if (e.p != null && e.p !== h && e.t !== 'ang') passTo(s, Math.max(1, e.at - t - 1), e.p);   // la palla arriva a chi tira
       const gx = s === 0 ? 105 : 0;
-      if (e.t === 'ang') { t = e.at; const cy = rng() < 0.5 ? 0.5 : 67.5; push(t, gx === 105 ? 104.5 : 0.5, cy, s, -1, 'ang'); t += 7; push(t, gx === 105 ? 96 : 9, 30 + rng() * 8, s, -1, 'cross'); t += 2; s = 1 - s; h = 0; bx = gx === 105 ? 99 : 6; by = 34; push(t, bx, by, s, h); ei++; continue; }
+      if (e.t === 'ang') {   // V.0.81.0: l'angolo con lo schema (primo palo, secondo palo, dischetto, corto), e il gol di testa se arriva
+        t = e.at; const cy = rng() < 0.5 ? 0.5 : 67.5, X = x => gx === 105 ? x : 105 - x, sch = typeof lmSchOf === 'function' ? lmSchOf(LM, s, rng) : null, P = typeof lmSchPath === 'function' && sch ? lmSchPath(sch, cy, rng) : null;
+        const nx = evT[ei + 1], spg = nx && nx.t === 'gol' && nx.sp && nx.s === s && nx.k === e.k;
+        if (!P) { push(t, X(104.5), cy, s, -1, 'ang'); t += 7; push(t, X(96), 30 + rng() * 8, s, -1, 'cross'); t += 2; s = 1 - s; h = 0; bx = X(99); by = 34; push(t, bx, by, s, h); ei++; continue; }
+        const wp = P.wp.map(([x, y]) => [X(x), y]), run = P.run.map(r => r.map(([x, y]) => [X(x), y]));
+        const t0 = t; push(t, X(104.5), cy, s, -1, 'ang'); Object.assign(kf[kf.length - 1], { sch, wp, run, t0 }); t += 4; push(t, X(104.5), cy, s, -1, 'ang'); Object.assign(kf[kf.length - 1], { sch, wp, run, t0 });
+        for (let j = 0; j < P.wp.length; j++) { const last = j === P.wp.length - 1; t += P.dt[j]; push(t, wp[j][0], wp[j][1], s, -1, last && spg ? 'tiro' : last ? 'cross' : 'pass'); Object.assign(kf[kf.length - 1], { run, t0 }); }
+        if (spg) { t += 0.9; push(t, X(105.8), 30.5 + rng() * 7, s, -1, 'gol'); t += 25; s = 1 - s; h = LM.T[s].length - 1; bx = 52.5; by = 34; push(t, bx, by, s, h, 'ko'); ei += 2; continue; }
+        t += 2; s = 1 - s; h = 0; bx = X(97); by = 34 + (rng() - 0.5) * 16; push(t, bx, by, s, h); ei++; continue; }
       t = Math.max(t + 0.5, e.at); push(t, bx, by, s, h, 'tiro');
       t += 1.2;
       if (e.t === 'gol') { push(t, gx === 105 ? 105.8 : -0.8, 30.5 + rng() * 7, s, -1, 'gol'); t += 25; s = 1 - s; h = LM.T[s].length - 1; bx = 52.5; by = 34; push(t, bx, by, s, h, 'ko'); }

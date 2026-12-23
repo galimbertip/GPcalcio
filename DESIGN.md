@@ -1487,8 +1487,18 @@ Nella pagina Social, "Giornali e televisioni che ti seguono" e "Chi parla della 
   - **Dopo quattro vittorie:** l'istruttore vi porta a vedere la prima squadra o offre la pizza.
 - **Gli amici**, da calciatore (dai 10 anni) e da allenatore. Quando va bene vengono a vederti e poi si festeggia; quando va male ti tirano fuori di casa: «niente calcio, promesso».
 
+## V.0.81.0 — Gli schemi sui calci d'angolo disegnati nella partita 2D
+
+(js/schemi.js, match2d.js `lmBall`)
+- **Ogni angolo si batte con uno schema:** primo palo con la spizzata, secondo palo, sul dischetto a rimorchio, corto e cross.
+  - **La tua squadra** usa quello scelto nella pagina Tattica, o nelle istruzioni del CT per le nazionali e le giovanili.
+  - **Gli avversari** usano quello che viene dal loro modo di giocare: i fisici in area, i tecnici corto o a rimorchio. Chi sceglie «variare» cambia ogni volta.
+- **Lo schema si vede sul campo prima della battuta:** la traiettoria del pallone in giallo, le corse di chi va a colpire in bianco, il cerchio sul punto d'arrivo e il nome dello schema. Due giocatori fanno davvero quei movimenti.
+- **Il gol da palla inattiva arriva da lì:** di testa sul primo o sul secondo palo, di piatto dal dischetto dopo lo scarico, sul cross dopo il corto. Se non è gol, la difesa libera.
+- **Nella pagina Tattica,** sui calci piazzati, c'è il disegno dello schema scelto.
+
 ## Roadmap
-- ~~**Tattica come in FM27 (nota del 23/12)**~~ (V.0.69.0). Da allargare: ~~istruzioni per la nazionale (CT)~~ (V.0.77.0), ~~per l'Under 21 e le giovanili fino all'Under 15~~ (V.0.78.0); ~~da calciatore le istruzioni del mister che ricevi (ruolo e compiti) e quanto le rispetti; avversari IA con istruzioni proprie visibili nel prepartita; partitella titolari contro riserve per provare le istruzioni~~ (V.0.79.0); schemi sui calci piazzati disegnati nella partita 2D.
+- ~~**Tattica come in FM27 (nota del 23/12)**~~ (V.0.69.0). Da allargare: ~~istruzioni per la nazionale (CT)~~ (V.0.77.0), ~~per l'Under 21 e le giovanili fino all'Under 15~~ (V.0.78.0); ~~da calciatore le istruzioni del mister che ricevi (ruolo e compiti) e quanto le rispetti; avversari IA con istruzioni proprie visibili nel prepartita; partitella titolari contro riserve per provare le istruzioni~~ (V.0.79.0); ~~schemi sui calci piazzati disegnati nella partita 2D~~ (V.0.81.0, gli angoli).
 - **Attività extra del personaggio (nota del 23/12, analisi in STUDIO-ATTIVITA.md):** ~~fase A~~ (V.0.70.0); ~~fase C, la scuola calcio vera~~ (V.0.71.0); ~~fasi B e D~~ (V.0.75.0). Fase B: leve e 8-10 imprevisti con memoria per ogni tipo. Fase C: la scuola calcio vera (iscritti per annata, istruttori con patentino, campo del Comune, riconoscimento FIGC, affiliazione a un club con premio di formazione, talenti nel settore giovanile, figli iscritti). Fase D: collegamenti (maglie del club al negozio, bar dei tifosi, fisco, ragnatela).
 - **Lo staff che lavora davvero e gli organigrammi per livello (nota del 23/12, studio in STUDIO-STAFF.md):** ~~mandato, settimana di lavoro, effetti, punto del mister, intervallo, curriculum~~ (V.0.72.0); ~~organigrammi per livello, il mister che ti porta con sé, i compiti dello staff scelto da capo, la società per livello~~ (V.0.73.0). Dettagli: da vice, collaboratore o specialista il capo ti dà un mandato a inizio stagione (pochi compiti precisi in Serie A, tanti nei dilettanti); ogni settimana hai le tue sedute e quello che produci entra nella squadra (fase difensiva, palle inattive, report sull'avversario, carichi, portieri); il capo valuta, delega o si scontra; in partita leggi la gara e proponi al capo; il lavoro scrive un curriculum. Poi gli organigrammi dello staff per categoria (ruoli sommati nei dilettanti) e quelli della società (da DS solo in A, DS e DG in D, tuttofare in Promozione), con segretario, team manager, SLO, addetto stampa, magazziniere come personaggi.
 - **Media più credibili (nota del 23/12):**

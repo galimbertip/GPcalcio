@@ -34,7 +34,7 @@ function ctTiProfile(t) {
 let NT2D = null, NT_GRP = 0;
 { const _pg = ntPlayGroups; ntPlayGroups = function () { NT_GRP = 1; try { return _pg.apply(this, arguments); } finally { NT_GRP = 0; } }; }
 { const _sm = simMatch; simMatch = function (sh, sa) { if (NT2D && !NT2D.M) { const t = ctOf(), M = liveMatch(sh, sa, !!NT2D.o.neutral), P = ctTiProfile(t), my = NT2D.h === t.c ? 0 : 1;
-    M.ti = { my, a: P.a, d: P.d, ang: P.ang, sq: P.sq, foul: P.foul, fat: P.fat, far: P.far }; lmPlay(M, 0); NT2D.M = M; return [M.gh, M.ga]; } return _sm.apply(this, arguments); }; }   // le istruzioni del CT pesano sui minuti
+    M.ti = { my, sch: ctTi(t).ang, a: P.a, d: P.d, ang: P.ang, sq: P.sq, foul: P.foul, fat: P.fat, far: P.far }; lmPlay(M, 0); NT2D.M = M; return [M.gh, M.ga]; } return _sm.apply(this, arguments); }; }   // le istruzioni del CT pesano sui minuti
 { const _nm = ntMatch; ntMatch = function (h, a, o) {
     const t = ctOf(); if (!t || (h !== t.c && a !== t.c) || typeof liveMatch !== 'function') return _nm.apply(this, arguments);
     NT2D = { o: o || {}, M: null, h, a }; let r;
