@@ -289,7 +289,9 @@ function scoutMeWeek() {
   const e = sc[x.id] || (sc[x.id] = { i: 0, n: 0 }), was = e.i;
   e.n++; e.i = clamp(e.i + (rec.voto - 6.1) * 14 + (rec.g || 0) * 6, 0, 100); e.last = S.season * 60 + S.week;
   const a = typeof agentOf === 'function' && agentOf();
-  if ((e.n === 1 && rec.voto >= 6.5) || (was < 60 && e.i >= 60)) addMsg(a ? 'Procuratore — ' + a.n : 'Voci di spogliatoio', e.i >= 60 ? x.name + ' fa sul serio' : 'In tribuna c\'era un osservatore',
+  const nowW = S.season * 60 + S.week, first = e.n === 1 && rec.voto >= 6.5 && !(S.scMsgW && nowW - S.scMsgW < 12);   // V.0.84.0: «c'era un osservatore» al massimo una volta ogni tre mesi
+  if (first) S.scMsgW = nowW;
+  if (first || (was < 60 && e.i >= 60)) addMsg(a ? 'Procuratore — ' + a.n : 'Voci di spogliatoio', e.i >= 60 ? x.name + ' fa sul serio' : 'In tribuna c\'era un osservatore',
     e.i >= 60 ? `${x.name} (${lgName(x)}${x.nat && typeof natOf === 'function' && natOf(x) ? ', ' + natOf(x).paese : ''}) ti ha fatto osservare più volte: il loro osservatore ha scritto relazioni molto buone. ${a ? 'Mi hanno chiamato: se continui così, alla prossima finestra di mercato arriva l\'offerta.' : 'Si dice che possa arrivare un\'offerta.'}`
       : `${a ? 'Ti segnalo che' : 'Pare che'} domenica in tribuna ci fosse un osservatore di ${x.name} (${lgName(x)}${x.nat && typeof natOf === 'function' && natOf(x) ? ', ' + natOf(x).paese : ''}). ${rec.voto >= 6.5 ? 'Hai fatto una bella partita: ha preso appunti.' : 'Non è stata la tua partita migliore.'}`);
   // interesse alto + mercato aperto: arriva l'offerta

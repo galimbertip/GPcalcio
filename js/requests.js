@@ -162,7 +162,7 @@ function rqPlayerWeek() {
     } else if (r.k === 'min') {
       const good = fid >= 55 || vm >= 6.4;
       yes = good ? R() < 0.7 : R() < 0.3;
-      if (yes) { p.fid = clamp(p.fid + 6, 0, 100); p.morale = clamp(p.morale + 4, 0, 100); txt = 'Il mister ti ha ascoltato: "Hai ragione, nelle prossime partite avrai più spazio. Fammi vedere che ho fatto bene."'; }
+      if (yes) { p.fid = clamp(p.fid + 6, 0, 100); p.morale = clamp(p.morale + 4, 0, 100); p.chanceN = 2; txt = `Il mister ti ha ascoltato: "Hai ragione: le prossime due partite ${p.ruolo === 'P' ? 'in porta ci vai tu' : 'giochi tu dall\'inizio'}. Fammi vedere che ho fatto bene."`; }
       else { p.fid = clamp(p.fid - 4, 0, 100); spAdd(-1); txt = 'Il mister non l\'ha presa bene: "Le scelte le faccio io. Allenati e conquistati il posto."'; }
       addMsg(mis, yes ? 'Colloquio andato bene' : 'Colloquio andato male', txt);
     } else if (r.k === 'prima') {

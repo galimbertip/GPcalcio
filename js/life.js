@@ -927,7 +927,7 @@ function vaFx(id, dv, o) { if (o && ageNow() < 16) delete o.money; const p = vaF
 
 if (typeof EVENTS !== 'undefined') EVENTS.push(
   { k: 'va_nuovo', once: 999, from: 'Vita', when: () => false,
-    prep: (c, d) => { const a = vaNewFriend(ageNow() < 14 ? null : pick(['collega di lavoro', 'vicino di casa', 'amico del calcetto del giovedì', 'conosciuto a una festa', 'compagno di palestra'])); return Object.assign(d, { a }); },
+    prep: (c, d) => { const a = vaNewFriend(ageNow() < 14 ? null : pick(ageNow() < 18 ? ['compagno di classe', 'vicino di casa', 'amico del calcetto del giovedì', 'conosciuto a una festa', 'compagno di palestra'] : ['collega di lavoro', 'vicino di casa', 'amico del calcetto del giovedì', 'conosciuto a una festa', 'compagno di palestra'])); return Object.assign(d, { a }); },
     t: (c, d) => (d.a.g === 'f' ? 'Una nuova amica: ' : 'Un nuovo amico: ') + d.a.n, b: (c, d) => `${d.a.n} ${d.a.c}, ${d.a.eta} anni${d.a.job ? ', ' + d.a.job : ''} (${vaHowG(d.a.how, d.a.g)}): vi siete trovati subito. Ti ha proposto di vedervi ancora.`, def: 0,
     o: [['Volentieri, ci sentiamo', (c, m) => { VF().amici.push(m.data.a); return vitaFx({ ser: 2, _r: `${m.data.a.n} entra nella tua cerchia di amici.` }); }],
         ['Ho già i miei amici', () => vitaFx({ _r: 'Un saluto e via.' })]] },

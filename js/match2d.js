@@ -144,13 +144,13 @@ function lmMake(o) {
   LM.ex = exIds;
   // V.0.25.2: sei titolare ma la formazione viene dall'anagrafe (coppe): prendi il posto di chi ha il tuo ruolo
   if (LM.rec && LM.rec.played && o.starter && !T[mySide].some(x => x.me) && S.player) {
-    const q = T[mySide].find(x => x.r === S.player.ruolo && x.r !== 'P') || T[mySide].find(x => x.r !== 'P');
+    const gk = S.player.ruolo === 'P', q = gk ? T[mySide].find(x => x.r === 'P') : (T[mySide].find(x => x.r === S.player.ruolo && x.r !== 'P') || T[mySide].find(x => x.r !== 'P'));   // V.0.84.0: il portiere va in porta
     if (q) { q.id = 'me'; q.n = S.player.cognome; q.me = true; if (S.player.num) q.num = S.player.num; }
   }
   // tu che entri dalla panchina
   const me = T[mySide].findIndex(x => x.me);
   if (LM.rec && LM.rec.played && me < 0 && !LM.base) {
-    const k = Math.max(46, o.M.len - LM.rec.mins), cand = T[mySide].map((q, i) => i).filter(i => T[mySide][i].r !== 'P');
+    const k = Math.max(46, o.M.len - LM.rec.mins), cand = T[mySide].map((q, i) => i).filter(i => S.player.ruolo === 'P' ? T[mySide][i].r === 'P' : T[mySide][i].r !== 'P');   // V.0.84.0: il portiere entra solo al posto del portiere
     const i = cand.find(i => T[mySide][i].r === S.player.ruolo) ?? cand[cand.length - 1];
     const q = T[mySide][i]; LM.subs.push({ k, s: mySide, out: q.n, inN: S.player.cognome, inMe: 1 });
     q.hist.push({ k, id: 'me', n: S.player.cognome, num: S.player.num || 99, me: true, r: q.r });

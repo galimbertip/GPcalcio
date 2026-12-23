@@ -80,13 +80,13 @@ EVENTS.push(
     o: [['Mi siedo vicino ai compagni con cui parlo meno', { sp: 4 }, 'Scopri che il terzino sinistro tifa la tua stessa squadra. Nuovo amico.'],
         ['Sto vicino al mister e gli faccio mille domande', { fid: 4, attr: { dec: 1 } }, 'Ti spiega come si muove il centravanti della prima squadra. Te lo ricorderai.']] },
   { k: 'cf_vince', from: (c, d) => d.fn, when: () => false, t: 'I tuoi amici vengono a vederti', def: 0,
-    b: (c, d) => `${d.fn} ha visto che le cose vanno bene: «Domenica veniamo tutti a vederti${S.mode === 'coach' ? ' in panchina' : ''}. Poi festeggiamo?»`,
-    o: [['«Vi aspetto, e dopo si festeggia»', () => ({ morale: 4, cond: S.mode === 'coach' ? 0 : -1 }), 'Striscione fatto in casa in tribuna e una serata da ricordare.'],
+    b: (c, d) => S.mode !== 'coach' && plAge() < 14 ? `${d.fn} ha visto che le cose vanno bene: «Domenica vengo a vederti con i miei genitori! Poi merenda tutti insieme?»` : `${d.fn} ha visto che le cose vanno bene: «Domenica veniamo tutti a vederti${S.mode === 'coach' ? ' in panchina' : ''}. Poi festeggiamo?»`,
+    o: [[() => (S.mode !== 'coach' && plAge() < 14) ? '«Vi aspetto!»' : '«Vi aspetto, e dopo si festeggia»', () => (S.mode !== 'coach' && plAge() < 14) ? { morale: 4, _r: 'Ti salutano dalla tribuna con un cartellone fatto a mano. Dopo, merenda tutti insieme.' } : ({ morale: 4, cond: S.mode === 'coach' ? 0 : -1 }), 'Striscione fatto in casa in tribuna e una serata da ricordare.'],
         ['«Venite, ma dopo vado a dormire presto»', { morale: 2 }, 'Ti salutano dalla tribuna. La sera vanno avanti senza di te, ma lo capiscono.']] },
   { k: 'cf_perde', from: (c, d) => d.fn, when: () => false, t: 'Gli amici ti cercano', def: 0,
-    b: (c, d) => `${d.fn} ti scrive: «Abbiamo visto i risultati. Stasera esci con noi, non si discute: niente calcio, promesso.»`,
-    o: [['Esco con loro', () => ({ morale: 5, cond: S.mode === 'coach' ? 0 : -1 }), 'Una sera intera senza parlare di calcio. Ti serviva.'],
-        ['«Grazie, ma stasera resto a casa»', { morale: 1 }, '«Allora la prossima volta non scappi.» Ti fa piacere che ti abbiano cercato.']] }
+    b: (c, d) => S.mode !== 'coach' && plAge() < 14 ? `${d.fn} suona al citofono: «Oggi pomeriggio vieni ai giardinetti con noi? Niente calcio, promesso. Giochiamo a nascondino.»` : `${d.fn} ti scrive: «Abbiamo visto i risultati. Stasera esci con noi, non si discute: niente calcio, promesso.»`,
+    o: [[() => (S.mode !== 'coach' && plAge() < 14) ? 'Vado con loro' : 'Esco con loro', () => (S.mode !== 'coach' && plAge() < 14) ? { morale: 5, _r: 'Un pomeriggio intero a correre e ridere, senza pensare alla partita. Ti serviva.' } : ({ morale: 5, cond: S.mode === 'coach' ? 0 : -1 }), 'Una sera intera senza parlare di calcio. Ti serviva.'],
+        [() => (S.mode !== 'coach' && plAge() < 14) ? '«Oggi no, resto a casa»' : '«Grazie, ma stasera resto a casa»', { morale: 1 }, '«Allora la prossima volta non scappi.» Ti fa piacere che ti abbiano cercato.']] }
 );
 function cyWeek() {
   if (S.week < 3 || S.week > END_WEEK) return; const r = ctxRun(); if (!r.last || r.last.season !== S.season || r.last.week < S.week - 1) return;

@@ -1533,6 +1533,25 @@ Nella pagina Social, "Giornali e televisioni che ti seguono" e "Chi parla della 
 
   Dai 17 anni ci sono gli incontri da grandi.
 
+## V.0.84.0 — Il controllo degli eventi per età e ruolo; giocare di più; il portiere in porta
+
+(js/minuti.js; engine.js, match2d.js, requests.js, scouts.js, life.js, giovani.js, media.js)
+- **Il controllo.** Ho giocato carriere intere dai 5 e dai 12 anni con un portiere, un difensore, un centrocampista e un attaccante, raccogliendo tutti i messaggi e gli eventi. Cosa è cambiato:
+  - **Le cose della prima squadra non arrivano più a chi gioca nelle giovanili** (se non è aggregato): il pronostico e il bilancio dell'opinionista, con il voto «A Rossi do 6» anche a un bambino di 6 anni, gli obiettivi della società, i cambi nelle redazioni. «Non è una partita come le altre» da bambino non arriva più, da ragazzo arriva al massimo una volta a stagione.
+  - **Da bambino gli amici sono da bambino:** «vieni ai giardinetti con noi?», «vengo a vederti con i miei genitori, poi merenda», non più «stasera esci con noi» o «poi festeggiamo».
+  - **A 14 anni il nuovo amico è un compagno di classe**, non un «collega di lavoro».
+  - **Per il portiere** il bilancio della stagione e dei tornei non parla di gol e assist.
+  - **«In tribuna c'era un osservatore»** arriva al massimo una volta ogni tre mesi (prima anche 27 volte in cinque anni).
+  - **I dilettanti cercano vicino a casa.** Le squadre dilettanti propongono contratti entro un centinaio di km (la Serie D un po' più lontano), e i settori giovanili dei dilettanti entro una sessantina. Il convitto lontano da casa ce l'hanno solo i professionisti: prima arrivavano offerte di Promozione da 700 km.
+  - **La telecronaca virale ha i numeri giusti:** milioni di visualizzazioni in Serie A e B, decine di migliaia per la tv della zona.
+- **Bug sistemati (note del 23/12):**
+  - **Il portiere che gioca in attacco.** Il portiere di riserva entra solo al posto del portiere (e solo se si fa male il titolare, poche volte). Nella partita 2D va in porta, anche da titolare in coppa. In panchina al massimo due portieri.
+  - **Il capitano con due presenze in tre anni.** La fascia va solo a chi gioca: se nel tuo ruolo ci sono più compagni più forti di te dei posti da titolare, niente fascia (né vice).
+  - **L'opportunità promessa che non arriva mai.** Se il mister ti dice di sì, le due partite dopo giochi davvero, e il portiere va in porta.
+- **Giocare di più (tue richieste):**
+  - **Le amichevoli del giovedì.** Chi non gioca la domenica ogni tanto gioca l'amichevole infrasettimanale contro una squadra della zona, con voto, parate o gol, un po' di crescita e la fiducia del mister. Si può chiedere di giocarle sempre (nuova richiesta alla società). Dai 12 anni in su.
+  - **Il prestito per giocare.** Nuova richiesta dai 17 anni, anche dalla Primavera: se hai un contratto da professionista la società ti cerca una squadra di categoria più bassa; senza contratto intanto giochi le amichevoli.
+
 ## Roadmap
 - ~~**Tattica come in FM27 (nota del 23/12)**~~ (V.0.69.0). Da allargare: ~~istruzioni per la nazionale (CT)~~ (V.0.77.0), ~~per l'Under 21 e le giovanili fino all'Under 15~~ (V.0.78.0); ~~da calciatore le istruzioni del mister che ricevi (ruolo e compiti) e quanto le rispetti; avversari IA con istruzioni proprie visibili nel prepartita; partitella titolari contro riserve per provare le istruzioni~~ (V.0.79.0); ~~schemi sui calci piazzati disegnati nella partita 2D~~ (V.0.81.0, gli angoli).
 - **Attività extra del personaggio (nota del 23/12, analisi in STUDIO-ATTIVITA.md):** ~~fase A~~ (V.0.70.0); ~~fase C, la scuola calcio vera~~ (V.0.71.0); ~~fasi B e D~~ (V.0.75.0). Fase B: leve e 8-10 imprevisti con memoria per ogni tipo. Fase C: la scuola calcio vera (iscritti per annata, istruttori con patentino, campo del Comune, riconoscimento FIGC, affiliazione a un club con premio di formazione, talenti nel settore giovanile, figli iscritti). Fase D: collegamenti (maglie del club al negozio, bar dei tifosi, fisco, ragnatela).

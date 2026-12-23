@@ -1,7 +1,7 @@
 /* GPverse — Novanta — motore di gioco */
 'use strict';
 
-const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.83.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.84.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -778,11 +778,11 @@ function pickLineup(ros, f, base, noise) {
   const all = ros.list.map(x => Object.assign({}, x)).concat(p.injury > 0 || S._absent ? [] : [me]);
   const nz = noise == null ? 1.5 : noise;
   const ub = ros.kind === 'S' && myClub() ? underBonus(myClub().tier) : 0;          // gli under devono giocare
-  all.forEach(x => x._s = base ? R() : x.ovr + (x.me ? (p.fid - 50) / 7 + Math.min(0, (p.cond - 85) / 10) + ub * 0.8 : 0) + gauss() * nz);
+  all.forEach(x => x._s = base ? R() : x.ovr + (x.me ? (p.fid - 50) / 7 + Math.min(0, (p.cond - 85) / 10) + ub * 0.8 + (p.chanceN > 0 ? 40 : 0) : 0) + gauss() * nz);   // V.0.84.0: l'opportunità promessa arriva davvero
   const starters = [], used = new Set();
   for (const r of ['P', 'D', 'C', 'A']) all.filter(x => x.ruolo === r).sort((a, b) => b._s - a._s).slice(0, sl[r]).forEach(x => { starters.push(x); used.add(x); });
   all.filter(x => !used.has(x)).sort((a, b) => b._s - a._s).slice(0, f.n - starters.length).forEach(x => { starters.push(x); used.add(x); });
-  const bench = all.filter(x => !used.has(x)).sort((a, b) => b._s - a._s).slice(0, base ? 99 : (f.n >= 11 ? 9 : f.n));
+  let gkB = 0; const bench = all.filter(x => !used.has(x)).sort((a, b) => b._s - a._s).filter(x => base || x.ruolo !== 'P' || gkB++ < (f.n >= 11 ? 2 : 1)).slice(0, base ? 99 : (f.n >= 11 ? 9 : f.n));   // V.0.84.0: in panchina al massimo due portieri
   if (!base) assignPositions(starters, f);
   const slim = x => ({ id: x.id, n: x.cognome, r: x.ruolo, me: !!x.me, pos: x.pos, ri: x.ri, ci: x.ci, rn: x.rn, lato: x.lato });
   return { starters: starters.map(slim), bench: bench.map(slim), fmt: f };
@@ -821,8 +821,8 @@ function planPlayerMatch() {
     tempi = isStart ? [1, 0, R() < 0.6 ? 1 : 0] : [0, 1, R() < 0.4 ? 1 : 0]; played = true; starter = isStart; mins = Math.round(f.min * tempi.filter(Boolean).length / 3);
   }
   else if (isStart) { played = true; starter = true; mins = R() < 0.8 ? f.min : Math.round(f.min * rnd(0.6, 0.95)); }
-  else if (isBench && R() < 0.55) { played = true; mins = Math.max(5, Math.round(f.min * rnd(0.15, 0.45))); }
-  else why = isBench ? 'in panchina' : 'non convocato';
+  else if (isBench && R() < (effRole(f) === 'P' ? 0.04 : 0.55)) { played = true; mins = Math.max(5, Math.round(f.min * rnd(0.15, 0.45))); }
+  else why = isBench ? 'in panchina' : 'non convocato';   // V.0.84.0: il portiere di riserva entra solo se si fa male il titolare (4%)
   const ts = teamStr(comp, c.id), frac = mins / f.min;
   const boost = played ? (o - ts) * frac * 0.12 : 0;
   S.lastLineup = { kind, fmt: f, comp: comp.name, season: S.season, week: wk, starters: lu.starters, bench: lu.bench, played, starter, why, sq: sqOn ? S.sq.names[S.sq.my] : null };
@@ -1055,7 +1055,7 @@ function genOffers(intensity) {
   if (p.status === 'youth' && nextD <= 19 && age >= 6) {
     const cur = youthStrAt(c, age);
     const cands = ytc().filter(x => x.id !== c.id && !has(x.id) && youthStrAt(x, age) > cur + 1.2 && youthStrAt(x, age) < o + 2.5 &&
-      (age >= 13.5 ? true : cityDist(x, p) < 9));
+      (age >= 13.5 ? (TIERS[x.tier].pro || cityDist(x, p) < 6) : cityDist(x, p) < 9));   // V.0.84.0: i dilettanti cercano ragazzi vicino a casa; il convitto lontano è dei professionisti
     cands.sort((a, b) => b.youth - a.youth);
     // chi non gioca mai riceve proposte da società dove avrebbe spazio
     const ratio = S.ss.team ? S.ss.pres / S.ss.team : 1;
@@ -1073,7 +1073,7 @@ function genOffers(intensity) {
         const pro = TIERS[x.tier].pro;
         addMsg('Osservatori — ' + x.name, (pro ? 'Provino superato: ' : 'Proposta da ') + x.name,
           `Gli osservatori di ${x.name} (${lgName(x)}) ti hanno seguito e vorrebbero inserirti nel loro settore giovanile.` +
-          (age >= 14 && cityDist(x, p) > 15 ? ' Vivresti nel convitto della società, lontano da casa.' : ''),
+          (age >= 14 && TIERS[x.tier].pro && cityDist(x, p) > 15 ? ' Vivresti nel convitto della società, lontano da casa.' : ''),
           { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'youth' }, exp: S.week + 4 });
         break;
       }
@@ -1084,7 +1084,8 @@ function genOffers(intensity) {
   if (canSenior) {
     const lo = o - (p.status === 'free' ? 11 : 7), hi = o + 2;
     const curTier = c && p.status === 'senior' ? c.tier : 9;
-    const cands = itc().filter(x => (!c || x.id !== c.id) && !has(x.id) && x.str >= lo && x.str <= hi + underBonus(x.tier, age + 0.5) && x.tier <= curTier + 1 && (!fresh || x.tier < curTier))
+    const cands = itc().filter(x => (!c || x.id !== c.id) && !has(x.id) && x.str >= lo && x.str <= hi + underBonus(x.tier, age + 0.5) && x.tier <= curTier + 1 && (!fresh || x.tier < curTier)
+      && (TIERS[x.tier].pro || x.nat || cityDist(x, p) <= (x.tier === 3 ? 25 + p.rep / 2 : 9 + p.rep / 6)))   // V.0.84.0: i dilettanti cercano vicino a casa (la Serie D un po' più lontano)
       .sort((a, b) => b.str - a.str);
     // V.0.34.0: la famiglia si è trasferita: prima le squadre vicino a casa nuova (anche una categoria o due più in basso)
     const sk = S.vita && S.vita.seek, nearSk = x => typeof vitaNearSeek === 'function' ? vitaNearSeek(x) : sk && !x.nat && cityDist(x, sk) * 11 <= 60;
@@ -1186,6 +1187,11 @@ function chooseCaptain() {
   if (p.captain) return;
   const score = p.fid * 0.5 + (p.sp == null ? 50 : p.sp) * 0.5 + (p.status === 'youth' ? 0 : Math.min(8, (S.spell && S.season - +S.spell.from.slice(0, 4)) * 3) - (age < 23 ? 6 : 0));
   const m = misterName();
+  // V.0.84.0: la fascia va a chi gioca. Se nel tuo ruolo ci sono più compagni più forti di te dei posti da titolare, niente fascia
+  // (prima un portiere di riserva poteva essere capitano tre anni di fila con due presenze)
+  let reg = true; try { ensureRosters(); const R0 = S.rosters && S.rosters[p.status === 'youth' ? 'Y' : 'S'], o = ovr(), sl = { P: 1, D: 4, C: 4, A: 2 }[p.ruolo] || 3;
+    if (R0 && R0.list && !(S.youth && S.youth.base && p.status === 'youth')) reg = R0.list.filter(x => !x.me && x.ruolo === p.ruolo && x.ovr > o).length < sl; } catch (x) { }
+  if (!reg) { p.vice = false; return; }
   if (score >= 70 && R() < 0.75) {
     p.captain = true; p.vice = false; p.morale = clamp(p.morale + 6, 0, 100); spAdd(3);
     addMsg('Mister ' + m, 'Sei il capitano', `Il mister ha deciso: quest'anno la fascia di capitano ${p.status === 'youth' ? 'della squadra' : 'della prima squadra'} è tua. Ti ha scelto per come ti alleni e per come stai con i compagni.`);
@@ -1263,7 +1269,7 @@ function torneoEnd() {
   if (pos === 1) { p.morale = clamp(p.morale + 8, 0, 100); (S.trophiesP = S.trophiesP || []).push({ season: S.season, name: t.name }); }
   addMsg('Settore giovanile — ' + c.name, pos === 1 ? 'Avete vinto il torneo!' : 'Torneo concluso: ' + pos + '° posto',
     `${t.name}. Classifica finale: ${tb.map((r, i) => (i + 1) + '. ' + S.clubs[r.id].name + ' ' + r.pt + ' pt').join(' · ')}.` +
-    (pres.length ? ` Tu: ${pres.length} partite, ${g} gol${g === 1 ? '' : ''}.` : ''));
+    (pres.length ? ` Tu: ${pres.length} partite${S.player.ruolo === 'P' ? '' : ', ' + g + ' gol'}.` : ''));
   // gli osservatori presenti al torneo
   if (pres.length && vm >= 6.5) {
     const x = t.teams.map(id => S.clubs[id]).filter(x => x.id !== c.id && x.youth > c.youth + 1).sort((a, b) => b.youth - a.youth)[0];
@@ -1388,7 +1394,7 @@ function seasonEnd() {
   if (entry.note && /Campione|Promoss/.test(entry.note) && s.presPS >= 8) p.trofei.push(entry.stagione + ' — ' + entry.note + ' (' + c.name + ')');
   if (c) clubSeasonSummary(c, notes);
   seasonSay('Staff tecnico', 'Bilancio stagione ' + entry.stagione,
-    `${label} · ${s.pres} presenze, ${s.gol} gol, ${s.ass} assist` + (entry.voto ? `, voto medio ${entry.voto.toFixed(2)}` : '') + '.' + (entry.note ? ' ' + entry.note + '!' : ''));
+    `${label} · ${s.pres} presenze${S.player.ruolo === 'P' ? '' : `, ${s.gol} gol, ${s.ass} assist`}` + (entry.voto ? `, voto medio ${entry.voto.toFixed(2)}` : '') + '.' + (entry.note ? ' ' + entry.note + '!' : ''));
   // il potenziale non è fisso: l'ambiente conta
   const age = ageFloat();
   if (age >= 7 && age <= 23.5) {

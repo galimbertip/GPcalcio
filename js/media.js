@@ -52,7 +52,7 @@ EVENTS.push(
         ['Chiamo in trasmissione e spiego', (c, m) => { pressRap(m.data.oid, 4); return { _r: 'La telefonata in diretta chiarisce: anche l\'opinionista abbassa i toni.' + mdFx({ rep: 1 }) }; }],
         ['Ignoro: risponde il campo', (c, m) => ({ _r: 'Silenzio. La clip si spegne in qualche giorno.' + mdFx({ mor: -1 }) })]] },
   { k: 'tv_viral', from: (c, d) => d.tv, when: () => false, t: 'La telecronaca del tuo gol è virale', def: 0,
-    b: (c, d) => `La telecronaca di ${d.tel} sul tuo gol («${pick(['INCREDIBILE! L\'HA FATTO DAVVERO!', 'MA COSA HA INVENTATO!', 'GOOOL! UNA PERLA!'])}») è diventata virale: milioni di visualizzazioni.`,
+    b: (c, d) => `La telecronaca di ${d.tel} sul tuo gol («${pick(['INCREDIBILE! L\'HA FATTO DAVVERO!', 'MA COSA HA INVENTATO!', 'GOOOL! UNA PERLA!'])}») è diventata virale: ${(() => { const c = typeof myClub === 'function' && myClub(); const t = c ? c.tier : 5; return t <= 1 ? 'milioni di visualizzazioni' : t <= 3 ? 'centinaia di migliaia di visualizzazioni' : 'decine di migliaia di visualizzazioni, un record per la tv della zona'; })()}.`,
     o: [['La ricondivido ringraziando', (c, m) => { pressRap(m.data.tid, 6); return { _r: 'Il telecronista ti ringrazia in diretta la settimana dopo.' + mdFx({ fol: 0.12, cur: 2 }) }; }],
         ['Testa bassa e lavorare', () => ({ _r: 'Niente social: i compagni apprezzano.' + mdFx({ fol: 0.05 }) })]] }
 );
