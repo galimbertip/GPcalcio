@@ -1,0 +1,69 @@
+# Novanta · GPverse — istruzioni per Claude Code
+
+Gioco di calcio «una vita intera» di Paolo (GPverse). Il protagonista può essere calciatore (dai Piccoli Amici al ritiro), allenatore, dirigente/DS, presidente o procuratore. PWA in JavaScript puro, nessun framework e nessuna build obbligatoria: si apre `index.html`.
+
+## Regole di Paolo (sempre)
+- **Rispondi sempre in italiano.**
+- **Marchio GPverse**: ogni file inizia con un commento che lo firma (`/* GPverse · Novanta — … */`); nell'app compare GPverse (titolo, messaggi «GPverse»).
+- **Versione V.major.minor.patch** (oggi V.0.100.0). All'avvio, se la versione è cambiata, l'app mostra le novità (`GP_NEWS` in `js/ui.js`).
+- **Ogni funzione deve funzionare in tutte le modalità** (calciatore, allenatore, DS/dirigente, presidente, procuratore) o essere chiaramente limitata a una.
+- **App leggera**: niente librerie, attenzione alle prestazioni (migliaia di club, settimane simulate in un attimo). Le categorie basse e i paesi non seguiti sono «solo risultati» (`lgMode` in `js/db.js`).
+- I testi del gioco sono in italiano naturale, senza emoji superflue (si usano le icone `uiIcon`).
+- Dopo ogni versione si dice «aggiornato», mai «pubblicato».
+
+## Struttura
+- `index.html` carica gli script **in ordine** (in fondo: … `rivale, campo, execui, trattative, patrimonio, panchine, comune, letture, volto, dati, hof, merch, conti`). I file sono script classici: le `function` dichiarate sono globali e si possono riassegnare.
+- `js/engine.js` motore (stato `S`, `GAME`, settimane: 1 = 1° settembre, `END_WEEK` 40 fine stagione, `JULY_W` 44); `js/data.js` dati italiani (`TIERS`, club, `AMA_CLUBS`); `js/wdata.js` campionati esteri **generato** da `tools/build_world.py` (non modificarlo a mano); `js/db.js` anagrafe giocatori (`DB`), mercato delle IA; `js/ui.js`, `js/coachui.js`, `js/execui.js` interfacce (`VIEWS`/`BIND`, `CVIEWS`, `XVIEWS`/`XBIND`); `js/flow.js` il flusso della settimana (posta → partita → avanti).
+- Le novità recenti stanno quasi sempre in un file proprio che **avvolge** funzioni esistenti:
+  ```js
+  if (typeof fn === 'function') { const _fn = fn; fn = function () { const r = _fn.apply(this, arguments); /* … */ return r; }; }
+  ```
+  Proteggi sempre con `typeof` ciò che viene dai file di interfaccia: i test non li caricano.
+- **Nomi globali**: prima di dichiarare una funzione nuova controlla che il nome non esista già (`grep -n "function nome" js/*.js`). Un doppione ha già rotto «Vai al risultato» (V.0.96.0).
+- `DESIGN.md` è il documento di progetto: una sezione per versione, poi `## Roadmap` (le cose fatte si barrano con `~~ ~~`). Gli `STUDIO-*.md` sono studi di riferimento.
+
+### Aggiungere un file js
+1. tag `<script src="js/nuovo.js"></script>` in `index.html` nel punto giusto;
+2. aggiungerlo a `FILES` in `sw.js`;
+3. aggiungerlo alle liste di `tests/audit.js`, `tests/dd.js`, `tests/cm.js` (dopo il file che lo precede), **se non è un file di sola interfaccia**.
+
+### Salvataggi vecchi
+Le migrazioni stanno in `js/dati.js` (wrapper su `migrate`, flag `S.migXXXX`). Ogni cambio di struttura dei dati deve far funzionare anche le partite già iniziate.
+
+## Dati
+- Dilettanti italiani: file `data/ama/*.txt` (righe `@tier etichetta cittàDiRiserva`, poi i nomi separati da `;`) → `python3 tools/add_ama.py data/ama/file.txt` → `python3 tools/fix_ama_towns.py` (corregge i comuni).
+- Esteri: `data/leagues/*.json` + `tools/build_world.py` → `js/wdata.js`. Le categorie inferiori estere sono **generate** (config `GEN`/`GEN_PAT`, città da `pip install geonamescache`): vanno sostituite pian piano con i club veri (Wikipedia, siti federali, Tuttocampo). Le leghe aggiunte hanno il flag `gen` e stanno in fondo a `FXL`, così l'indice dei gironi dei salvataggi non cambia.
+- Ancora da raccogliere: Prima Categoria di Veneto, Friuli, Trentino, Umbria, Basilicata; Seconda e Terza regione per regione; i club veri delle categorie inferiori estere; i campionati giovanili di ogni paese.
+
+## Prove (da fare prima di ogni commit)
+```bash
+node tests/audit.js pl_A 1.1     # una stagione da calciatore in Serie A
+node tests/audit.js pl_C 1.1
+node tests/audit.js co_B 1.1     # allenatore in B
+node tests/audit.js ds_C 1.1     # DS in C
+node tests/audit.js pr_ecc 1.1   # presidente in Eccellenza
+node tests/audit.js co_pro 1.1
+node tests/audit.js pl_ecc 1.1
+```
+Atteso: `eccezioni 0 | console.error 0 … con errori 0` (contano anche i warning). Ognuno dura 40-80 secondi.
+Per una prova mirata: `head -n 20 tests/dd.js > tests/x.js`, poi aggiungi il codice (helper `run(codice)`, `adv()`, `res()`, `errsC`; per il DS `adv=()=>run('advanceWeek()')`; il mercato è aperto alle settimane 18-22 e 41+). Non fare il commit dei file di prova usa e getta.
+
+Nel browser (serve `pip install playwright && playwright install chromium`):
+```bash
+python3 tools/build_artifact.py   # dist/novanta.html, tutto in un file
+python3 tools/check_page.py       # atteso: "[]" e "V.x.y.z <numero club> function []"
+```
+Per guardare una schermata: un piccolo script Playwright che apre `http://localhost:8765/index.html` (con `python3 -m http.server 8765`), chiama `newGame({...})`, `bootGame()`, `render()` e fa lo screenshot.
+
+## Rilascio di una versione (sempre in quest'ordine)
+1. **Versione**: `sed -i 's/V\.0\.100\.0/V.0.101.0/g' sw.js index.html manifest.webmanifest README.md` e `sed -i "s/version: 'V.0.100.0'/version: 'V.0.101.0'/" js/engine.js`.
+2. **DESIGN.md**: nuova sezione `## V.x.y.z — titolo` subito prima di `## Roadmap`; barra le voci fatte della roadmap.
+3. **Novità**: voce in cima a `const GP_NEWS = [` in `js/ui.js` (`['V.x.y.z', ['frase', 'frase']]`), scritta per il giocatore.
+4. **Prove**: audit sopra + `tools/check_page.py`.
+5. **Commit e push su `main`** (`git pull --rebase` prima), messaggio `V.x.y.z: cosa cambia`.
+6. Racconta a Paolo cosa è cambiato in italiano semplice, e cosa resta.
+
+## Dove gioca Paolo
+- GitHub Pages sul repo (impostazione una tantum: Settings → Pages → «Deploy from a branch», `main`, cartella `/`): ogni push aggiorna il gioco a `https://galimbertip.github.io/GPcalcio/`. Il file `.nojekyll` serve perché vengano pubblicati anche i file che iniziano con `_`.
+- C'è anche un artifact su claude.ai (versione in un solo file, `dist/novanta.html`) aggiornato dalle sessioni su claude.ai: da Claude Code non si aggiorna.
+- Il progetto «Svago» su claude.ai ha una copia di `DESIGN.md` e degli studi in «GP Calcio/»; la fonte vera è questo repo.
