@@ -1,7 +1,7 @@
 /* GPverse — Novanta — motore di gioco */
 'use strict';
 
-const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.86.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.87.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -887,11 +887,12 @@ function weekly(pm) {
   const trainQ = (0.55 + fac * 0.75) * volF * tw.im.g;
   const playQ = !inSeason() ? 0.95 : (pm && pm.played ? 1.15 : (p.status === 'free' ? (p.disc ? 1.0 : 0.75) : 0.85));
   const mor = 0.8 + p.morale / 250;
-  const target = p.pa * interp(AGE_CURVE, age);
+  const gA = a => typeof gpAge === 'function' ? gpAge(a) : a;   // V.0.87.0: il profilo di crescita (precoce, tardivo, longevo)
+  const target = p.pa * interp(AGE_CURVE, gA(age));
   const cur = ovr();
   let d;
   // crescita naturale (si cresce con l'età, come i compagni) + recupero verso il proprio potenziale
-  const q = trainQ * playQ * mor * (typeof vitaGrowMul === 'function' ? vitaGrowMul() : 1), slope = Math.max(0, p.pa * (interp(AGE_CURVE, age) - interp(AGE_CURVE, age - 1 / 52)));
+  const q = trainQ * playQ * mor * (typeof vitaGrowMul === 'function' ? vitaGrowMul() : 1), slope = Math.max(0, p.pa * (interp(AGE_CURVE, gA(age)) - interp(AGE_CURVE, gA(age - 1 / 52))));
   if (target > cur) d = slope * clamp(q, 0.6, 1.3) + (target - cur) * 0.02 * q;
   else d = (target - cur) * 0.028 / Math.sqrt(tw.im.g);
   d += gauss() * 0.035;
