@@ -1,0 +1,73 @@
+# V.0.95.0 — club dilettanti reali aggiunti. Formato: «@categoria fonte città-di-riferimento», poi i nomi separati da «;».
+# Fonti: CR Lombardia, Classifiche generali provvisorie CU 56 (2025/26); Unione Sarda (organici 2025/26); IVG.it (Prima Categoria ligure);
+# CR Molise CU 9 2025/26 (Molise Cup di Prima Categoria); CR Sicilia CU 10 2025/26 (Prima Categoria).
+@6 Lombardia-A Como
+ASD ARDITA CITTADELLA 1934; A.S.D. UNION GORLA CALCIO; LUISAGO GRANDATE ASD; A.S.D. C.D.G. VENIANO; VALCERESIO A. AUDAX; U.S. ITALA A.S.D.; A.S.D. FC TRADATE; A.C.D. BREBBIA 2019; CANTELLO BELFORTESE U.S.D; U.S. CASSINA RIZZARDI; F.C. LAVENO MOMBELLO; A.S.D. FRANCE SPORT; A.S.D. SAN MICHELE CALCIO; FALOPPIESE OLGIATE RONAGO; A.S.D. POLISPORTIVA AURORA; A.S.D. OLIMPIA TRESIANA 2022
+@6 Lombardia-B Monza
+A.S.D. ATLETICO SCHIAFFINO; A.C.D. BIASSONO; CUCCIAGO CALCIO A.S.D.; SESTO 2012 SSD A R.L.; MONTESOLARO G.S. A.S.D.; A.S.D. LA DOMINANTE; BESANA A.S.D. FORTITUDO; A.S.D. GERENZANESE; A.S.D. POLISPORTIVA DI NOVA; A.S.D. OSL CALCIO GARBAGNATE; S.S.D. PRO LISSONE CALCIO; A.S.D. VIRTUS CALCIO CERMENATE; BRIANTEA CALCIO A.S.D.; F.C. LAINATESE A.S.D.; VIGOR F.C. A.S.D.; G.S. RONDO DINAMO
+@6 Lombardia-C Lecco
+VALMADRERA C.G. POL.; C.S.C. COSTAMASNAGA; MISSAGLIA MARESSO A.S.D.; A.S.D. POLISPORTIVA ORATORIO 2B; U.S. GIOVANILE CANZESE; SALA GALBIATE 1974 ASD; A.S.D. CHIAVENNESE U.S.; ALTO LARIO CALCIO A.S.D.; U.S. TALAMONESE A.S.D.; POL.D. SAN GIORGIO; A.S.D. CALCIO MENAGGIO 1920; BERBENNO A.S.D.; POL. ORATORIO BULCIAGO TABIAGO; U.S. DUBINO ASD; U.S. ARDENNO BUGLIO; A.S. PIANTEDO
+@6 Lombardia-D Crema
+A.S.D. ASPERIAM; GSD VIRTUS INZAGO; BADALASCO G.S. A.S.D.; U.S.D. FORNOVO S.GIOVANNI; A.C. ROMANENGO ASD; FOCS ASD; U.S.D. PAGAZZANESE; LIBERTAS CASIRATESE POL.D; SERGNANESE A.S.D.; VIRTUS ADDA; U.S.D. PIANENGHESE; SALVIROLA A.S.D.; C.S.O. OFFANENGO A.S.D.; A.S.D. FARESE 1921; A.S.D. RIVOLTANA; SPORTING VALENTINOMAZZOLA
+@6 Lombardia-E Bergamo
+A.S.D. SOVERE CALCIO; POL. BREMBATE SOPRA C.1947 ASD; A.S.D. RANICA CALCIO; U.S.O. ZANICA ASD; A.S.D. CAROBBIO 2020; A.S.D. GANDINESE 2015; ALBANO CALCIO A.S.D.; CALCIO MOZZO A.S.D.; A.S.D. AZZANO CALCIO ASD; U.S.D. FALCO; A.S.D. ZOGNESE; G.S.D. PALADINA; POL.D. PONTE SAN PIETRO; A.S.D. CALCIO LEFFE; A.S.D. FIORENTE 1946 COLOGNOLA; LA TORRE CALCIO A.S.D.
+@6 Lombardia-F Brescia
+VALTROMPIA 2000 ASD; ASD.US BAGNOLESE; A.S.D. LA SPORTIVA OME; S.S. UNITAS COCCAGLIO A.S.D.; ORATORIO SAN MICHELE USD; CASTELMELLA 1963 A.S.D.; A.S.D. A.C. PAITONE 2011; FC VOLUNTAS ASD; A.S.C. CASTENEDOLESE; A.S.D. CONCESIO CALCIO; EDEN ESINE A.S.D.; A.C. ROE VOLCIANO; A.S.D. COLOGNE CALCIO; A.S.D. F.C. PIANCAMUNO; ASD ORATORIO MACLODIO 2000; GUSSAGO CALCIO 1981 ASD
+@6 Lombardia-G Mantova
+MONTIRONE U.S. A.S.D.; ASD SUZZARA SPORT CLUB; F.C.D. RAPID OLIMPIA; UNION TEAM MARMIROLO ASD; A.C. DINAMO GONZAGA; A.S.D. PORTO 2005; ATLETICO OFFLAGA A.S.D.; A.S.D. SERENISSIMA 1918; PRALBOINO G.S.D.; LEONCELLI S.S. A.S.D.; U.S. CASTELVETRO ASD; A.S.D. SIRMIONE CALCIO ROVIZZA; ASD.US ORATORIO GAMBARA; A.S.D. REMEDELLO CALCIO; A.C. GONZAGA; LA PICCOLA ATENE A.S.D.
+@6 Lombardia-H Lodi
+U.S. FISSIRAGA A.S.D.; U.S. VALERA FRATTA; POL.D. ATLETICO QMC; A.S.D. FRASSATI CASTIGLIONESE; U.S. CHIEVE A.S.D.; POL. ORATORIANA SAN LUIGI ASD; POL. SAN BIAGIO A.S.D.; A.S.D. SETTALESE; REAL MELEGNANO 1928; G.S. MONTANASO LOMBARDO; A.S.D. MAIRAGO; A.C. CASALMAIOCCO ASD; U.S. GRUMULUS A.S.D.; DELTAPO A.S.D.; A.C.D. MEDIGLIESE; POL. CASELLE LANDI A.S.D.
+@6 Lombardia-I Pavia
+A.S.D. SIZIANO LANTERNA; PSA BRESSANA 1918 PAVIA; A.C.D. FROG MILANO; ZIBIDO S.GIACOMO A.S.D.; CASORATE PRIMO A.C. ASD; POL.D. U.S. CASSOLESE; A.C. PAVIA SSD; A.S.D. U.S. CASTELNOVETTO; A.P. ORATORIO STRADELLA ASD; A.S.D. AS VARZI; U.S.D. JUNIOR PRO MORTARA; A.S.D. FRIGIROLA 1952; G.S. NIZZA CALCIO; S.S.D. SANGIULIANO CVS A R.L.; GIOVANILE LUNGAVILLA GSD; A.S.D. ALBUZZANO
+@6 Lombardia-L Milano
+BRESSO CALCIO S.R.L.; G.S. VILLA S.S.D.R.L.; PARTIZAN BONOLA ASD; CENTRO SCHUSTER A.S.D.; POL. BUCCINASCO; U.S. ORIONE; A.S.D. REAL TREZZANO; A.C. GARIBALDINA 1932; A.S.D. IRIS 1914; A.S.D. FATIMATRACCIA; POL. BARBAIANA; SSDARL LEONE XIII SPORT; U.S. QUINTO ROMANO A.S.D.; A.S.D. NIGUARDA CALCIO; U.S. SETTIMO MILANESE; A.S.D. SAN CRISOSTOMO
+@6 Lombardia-M Monza
+A.S.D. NUOVA USMATE; A.S.D. BMS TRITIUM NEXT GEN; A.C.D. CAVENAGO; CASSINA CALCIO A.S.D.; A.S.D. AUDACE OSNAGO; U.S. MONVICO A.S.D.; A.S.D. ATLETICO GRIGNANO; ASD ACCADEMIA ISOLABERGAMASCA; U.S.D. CITTA DI CORNATE; RONCOLA U.S. A.S.D.; A.S.D. REVOLUTIONAL CARVICO; A.S.D. COMUN NUOVO; CERNUSCO F.C. A.S.D.; S.S.D. C.O.S.O.V.; ASD.C. CARUGATE CALCIO ASD
+@6 Lombardia-N Legnano
+A.S.D. ACCADEMIA BUSTESE; A.S.D. MARNATE GORLA CALCIO; A.S.D. PONTEVECCHIO; A.S.D. VELA MESERO; FOOTBALL CLUB PARABIAGO; S.C. ANTONIANA; A.S.D. TURBIGHESE 1921; G.S. MOCCHETTI S.V.O. A.S.D.; AC NERVIANO ASD; A.S.D. ACADEMY UBOLDO; CENTRO GIOV. BOFFALORESE; A.S.D. UNION VILLA CASSANO; A.C.D. FOLGORE LEGNANO; A.S.D. VALLEOLONA; A.S. TICINIA ROBECCHETTO; U.S.D. REAL VANZAGHESEMANTEGAZZA
+@6 Sardegna-A Cagliari
+Accademia Sulcitana; Azzurra Monserrato; Bariese; Cardedu; Decimo 07; Decimoputzu; Gialeto; Gioventù Sarroch; Idolo; La Palma; Quartu 2000; San Vito; Sestu; Tertenia; Ulassai; Villagrande
+@6 Sardegna-B Cagliari
+Antiochense Calasetta; Arbus Costa Verde; Atletico Masainas; Don Bosco Fortitudo; Gonnosfanadiga; Isili; Libertas Barumini; Orrolese; Perdaxius; Sadali; Santadi; Santa Giusta; Segariu; Verde Isola; Villamassargia; Virtus Furtei
+@6 Sardegna-C Nuoro
+Abbasanta; Bittese; Bottidda; Corrasi Junior Oliena; Dorgalese; Fanum Orosei; Fonni; Lulese; Macomer Calcio; Oschirese; Pattada; San Marco Cabras; Sanverese; Silanus; Siniscola Montalbo; Supramonte
+@6 Sardegna-D Sassari
+Atletico Sorso; Badesi; Fc Alghero; Ittiri Calcio; Lanteri Sassari; Lauras; Malaspina; Monte Alma; Olmedo; Ploaghe; Porto Torres; San Paolo Sassari; Sennori; Siligo; Sorso 1930; Valledoria
+@7 Sardegna-A Cagliari
+Accademia Sarrabese; Burcei; Castiadese; Ferrini Quartu; Johannes; Jupiter; Kalagonis; La Pineta Sinnai; La Salle; Mulinu Becciu; Next Generation Himalaya; Settimo; Sinnai; Uragano Pirri
+@7 Sardegna-B Cagliari
+Asseminese; Atletico Cortoghiana; Bindua; Capoterra; Domusnovas; Fermassenti San Giovanni Suergiu; Frassinettielmas Villasor; Gioventù Assemini; Matzaccarese; Pgs Audax; Pula; Sant'Anna Arresi; Teulada; Villaperuccio
+@7 Sardegna-C Cagliari
+Escalaplano; Havana San Basilio; Lunamatrona; Monreale Calcio; San Basilio; Santa Lucia; S. Vittoria Esterzili; Sardara; Senorbì; Seui Arcuerì; Seulo; Sporting Mandas; Ussana; Virtus Villamar
+@7 Sardegna-D Oristano
+Ales; Atzara; Busachese; Cr Arborea; Folgore Oristano; Gesturi; Marrubiu; Meana Sardo; Nurachi; Oratorio Terralba; Polisportiva Allai; Ruinas; Simaxis; Sini Masullas
+@7 Sardegna-E Nuoro
+Bolotanese; Bonnanaro; Borore; Bortigali; Bultei; Burgos; Calmedia Bosa; Minerva; Narboliese; Norbello; Pozzomaggiore; San Nicola Ozieri; Sedilo; Turralva
+@7 Sardegna-F Sassari
+Atletico Castelsardo; Centro Storico Sassari; Codaruina; Florinas; Folgore Tissi; Gsa Laerru; Monte Muros; Ottava; Sporting Alghero; Sporting Paduledda; Sporting Sassari; Turritana; Tzaramonte; Viddalbese
+@7 Sardegna-G Nuoro
+Atletico Sarule; Calagonone; Castor; Girasole; Ilbono; Irgolese; Lodine; Ollolai; Orani; Osini; Ottana Calcio; Perdasdefogu; Santu Predu; Triei
+@7 Sardegna-H Olbia
+Academy Porto Rotondo; Alà dei Sardi; Budonese; Footballclub Biasì; Funtanaliras Monti; Golfo Aranci; La Salette Olbia; Loiri Calcio; Palau; Porto Cervo; Porto San Paolo; Tavolara; Trinità
+@6 Liguria-A Savona
+Altarese; Aurora Calcio; Bordighera Sant'Ampelio; Camporosso; Celle Ligure; Dianese & Golfo; Don Bosco Vallecrosia Intemelia; Letimbro; Pontelungo; Quiliano & Valleggia; San Bartolomeo; San Stevese; Sanremo 80; Sassello; Speranza; Veloce
+@6 Liguria-B Genova
+Bargagli; Burlando; Cella; Cffs Cogoleto; Cogornese; Genovese Boccadasse; Marassi; Mignanego; Multedo; Olimpic Pra' Pegliese; Riese; Ruentes; San Desiderio; Sori; Superba Calcio; Torriglia
+@6 Liguria-C Genova
+Begato Calcio; Bogliasco; Ca de Rissi San Gottardo; Calvarese; Caperanese; Isolese; Prato; Ravecca; Sampierdarenese; San Gottardo; Sciarborasca; Stella Sestrese; Varazze Don Bosco; Vecchiaudace Campomorone; Via dell'Acciaio; Voltri 87
+@6 Liguria-D La Spezia
+Canaletto Sepor; Ceparana; Foce del Magra Ameglia; Follo San Martino; Levanto Calcio; Marolacquasanta; Monterosso; Pegazzano; Rebocco; Riccò Le Rondini; San Lazzaro Lunense; Tarros Sarzanese; Sporting Club Aurora; Moneglia; Sestieri Marina Sporting; Segesta Special Service
+@6 Molise Campobasso
+ALA FIDELIS; RUFRAE PRESENZANO; U.S. FORNELLI; VOLTURNIA CALCIO; AUDAX PIETRAMELARA; REAL MIGNANO; REAL SANTANGIOLESE; REAL VOLTURNO; MONTERODUNI; OLIMPIC ISERNIA S.AGAPITO; POZZILLI 1967; VINCHIATURO; AS TORELLA; CASTELMAURO CALCIO 1986; MARONEA CALCIO; S.ANGELO LIMOSANO; BICCARI; POLISPORTIVA FORTORE; ROSETO; VOLTURINO 2024; CAMPODIPIETRA CALCIO2022; MIRABELLO CALCIO; REAL GILDONE; S.S. CAMPOBASSO CALCIO; MOLISE UNITED; PRO TERMOLI; SAN GIORGIO; SPORTING PETACCIATO; AURORA URURI 1924; CASALI DAUNI; FRENTANIA; POLISPORTIVA CIVITATE
+@6 Sicilia-A Palermo
+A.S.D. ANIMOSA CIVITAS CORLEONE; A.S.D. ATLETICO MARSALA; A.C.D. CITTA DI CINISI; A.S.D. CITTA DI MONREALE; A.S.D. DELFINI SPORTING ARENELLA; A.S.D. PALERMO CALCIO POPOLARE; A.S.D. PRIMAVERA MARSALA; A.S.D. PUNTO ROSA; A.S.D. RENZO LOPICCOLO TERRASINI; S.S.D RIBERA 1954; A.S.D. SFERRACAVALLO 2023; SICILIA FOOTBALL CLUB SSD
+@6 Sicilia-B Palermo
+A.S.D. ALESSANDRIA D.ROCCA 2016; A.S.D. BELSITANA; G.S.D. CALCIO RANGERS 1986; A.S.D. CIANCIANA CALCIO; F.C.D. CITTA DI CASTELLANA; ACS.D. COLOMBA BIANCA; U.S.D. EMPEDOCLINA; FADA FOOTBALL CLUB SSDARL; A.S.D. GIOVANILE COLLESANO; U.S.D. PRIZZI; A.S.D. SPORTING TERMINI; A.P.D. VILLABATE
+@6 Sicilia-C Messina
+A.S.D. CLUB SPORTIVO CALCIO; A.S.D. LIPARI I.C.; A.S.D. MELAS; A.S.D. NUOVA PELORO; ASD POLISP TORRENOVESE 1971; POLISPORTIVA OR.SA. A.S.D; REAL GESCAL ASD; ROCCA 2023 POL DIL; A.S.D. S.P. TORREGROTTA; A.D.P. SINAGRA CALCIO; A.S.D. STEFANO CATANIA; USD TORTORICI
+@6 Sicilia-D Messina
+A.S.D. ACI E GALATEA; ASD ALKANTARA A.S.D.; A.S.D. CALCIO FURCI; A.S.D. CASALVECCHIO SICULO; A.S.D. CITTA DI SANTA TERESA; FOOTBALL CLUB TAORMINA AS; A.S.D. REAL ITALA FRANCO ZAGAMI; A.S.D. REAL ROCCHENERE; ASC.D. STELLA NASCENTE; A.S.D. TAONAXOS; A.S.D. VIRTUS MESSINA; VIRTUS RUSSOCALCIO A.S.D.
+@6 Sicilia-E Catania
+A.S.D. AGIRA; A.S.D. ATLETICO BIANCAVILLA; CAMPANARAZZU A.S.D.; A.S.D. CITTA DI TROINA; A.S.D. CLUB CALCIO SAN GREGORIO; A.S.D. MOTTA CALCIO; A.P.D. NBI MISTERBIANCO; A.S.D. S.ANNA ENNA; A.S.D. SAN PIETRO CALCIO; A.S.D. SPORTING CASALE; A.S.D. SPORTING INDIPENDENZA; A.S.D. TREMESTIERI ETNEO
+@6 Sicilia-F Ragusa
+A.S.D. ACCADEMIA MAZZARINESE; AZZURRA FRANCOFONTE A.S.D; A.S.D. BARRESE; A.S.D. CASMENARUMCOMISO 1962 ASD; A.S.D. CASSIBILE FONTANE BIANCHE; A.S.D. CITTÀ DI SANTA CROCE; A.S.D. DON BOSCO 2000; A.S.D. POZZALLO; A.S.D. RAGUSA BOYS; A.S.D. REAL GELA; A.P.D. RIESI 2002; S.P. CARLENTINI CALCIO

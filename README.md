@@ -1,5 +1,5 @@
-# Novanta · GPverse — V.0.94.0
-*(nome definitivo dalla V.0.94.0; repository ancora GPcalcio)*
+# Novanta · GPverse — V.0.95.0
+*(nome definitivo dalla V.0.95.0; repository ancora GPcalcio)*
 
 Una vita intera nel calcio: dai Piccoli Amici al ritiro. In futuro anche allenatore, dirigente e presidente.
 
