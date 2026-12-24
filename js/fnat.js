@@ -24,7 +24,7 @@ function fnTour(k) {      // il torneo di questa stagione, se c'è
 function fnGame(k, opp, tag, me, co) {
   const my = 0, a = { n: ntName(fnNat()), str: fnStr(k, fnNat()) }, b = { n: ntName(opp), str: fnStr(k, opp) };
   if (co && S.coach && S.coach.fnat) a.str += ((S.coach.attrs.tat || 10) - 10 + (S.coach.attrs.mot || 10) - 10) / 6;
-  const lam = lmLambdas(a.str, b.str, true).map(x => x * (k === 'c5' ? 2.2 : 2.8)), M = { lam, mod: [1, 1], st: [0, 0], seed: (R() * 1e9) | 0, ev: [], len: 90 }; lmPlay(M, 0);
+  const lam = lmLambdas(a.str, b.str, true).map(x => x * (k === 'c5' ? 2.2 : 2.8)), M = { lam, mod: [1, 1], st: [0, 0], seed: (R() * 1e9) | 0, ev: [], len: 90, noAI: 1 }; lmPlay(M, 0);
   let rec = null; if (me) { const p = S.player, o = ovr(), pres = R() < clamp(0.6 + (o - a.str) / 20, 0.3, 0.97); let g = 0, as = 0;
     if (pres) for (let i = 0; i < M.gh; i++) { const x = R(), sh = (p.ruolo === 'A' ? 0.3 : p.ruolo === 'C' ? 0.2 : p.ruolo === 'D' ? 0.1 : 0.01); if (x < sh) g++; else if (x < sh + 0.15) as++; }
     const v = Math.round(clamp(6 + (o - a.str) / 30 + g * 0.5 + (M.gh - M.ga) * 0.1 + (R() - 0.5), 4.5, 9.5) * 2) / 2; rec = pres ? { played: true, g, a: as, voto: v } : { played: false };

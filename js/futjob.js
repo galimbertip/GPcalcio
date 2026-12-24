@@ -41,7 +41,7 @@ function futMyGame(k, a, b) {
   const lam = lmLambdas(st[0], st[1], true).map(x => x * (k === 'c5' ? 2.4 : 3.0));
   if (coSide != null && S.mode === 'coach') { const tc = J.tac || {}, f = (x, y) => { lam[my] *= x; lam[1 - my] *= y; };
     if (tc.pr === 'alto') f(1.06, 1.05); if (tc.pr === 'basso') f(0.93, 0.9); if (tc.pm === 'sempre') f(1.08, 1.15); if (tc.pm === 'mai') f(0.97, 0.97); if (tc.sis === '40') f(1.05, 1.04); if (tc.sis === '22') f(0.97, 0.95); if (tc.sis === '31') f(1.03, 1); }
-  const M = { lam, mod: [1, 1], st: [0, 0], seed: (R() * 1e9) | 0, ev: [], len: 90 }; lmPlay(M, 0); const gs = [M.gh, M.ga];
+  const M = { lam, mod: [1, 1], st: [0, 0], seed: (R() * 1e9) | 0, ev: [], len: 90, noAI: 1 }; lmPlay(M, 0); const gs = [M.gh, M.ga];
   // da calciatore: giochi? gol, assist, voto (le stesse regole di prima, ma la partita è quella che vedi)
   let rec = null; if (meSide != null) { const tStr = T[my].str, o = ovr() + (p.attrs.tec ? (p.attrs.tec - 12) : 0) * 0.8 - (k === 'c5' ? 0 : 2), pres = R() < clamp(0.55 + (o - tStr) / 25, 0.15, 0.97);
     let g = 0, as = 0; if (pres) for (let i = 0; i < gs[my]; i++) { const x = R(), sh = (p.ruolo === 'A' ? 0.36 : p.ruolo === 'C' ? 0.24 : p.ruolo === 'D' ? 0.12 : 0.01) * (1 + (o - tStr) / 40); if (x < sh) g++; else if (x < sh + 0.18) as++; }

@@ -230,6 +230,7 @@ function lmNames(LM, from) {
   // i tuoi gol sui gol della squadra quando eri in campo
   shuffle(mine.slice()).forEach(e => { if (myG > 0) { e.p = mySlot; myG--; } });
   M.ev.forEach(e => {
+    if (e.x) return;   // V.0.88.0: le note non hanno un giocatore
     if (e.k < from || (e.p != null && e.p === mySlot && e.t === 'gol')) { if (e.t === 'gol' && e.p === mySlot && e.as == null && rng() < 0.7) { const a = pickW(e.s, { A: 2, C: 3, D: 1, P: 0.05 }, e.k); if (a !== e.p) e.as = a; } return; }
     if (e.t === 'gol') {
       e.p = pickW(e.s, { A: 5, C: 2.2, D: 0.7, P: 0.02 }, e.k);
@@ -260,7 +261,7 @@ function lmCoachGoals(LM, sign, from) {
 function lmBall(LM) {
   const M = LM.M, rng = lmRng(M.seed + 1), T = M.len * 60, H1 = (45 + M.st[0]) * 60;
   const kf = [], push = (t, x, y, s, h, f) => kf.push({ t, x, y, s, h, f });
-  const evT = M.ev.filter(e => e.t !== 'fallo' || e.c).map(e => Object.assign({ at: e.k * 60 + 8 + Math.floor(rng() * 44) }, e));
+  const evT = M.ev.filter(e => (e.t !== 'fallo' || e.c) && !e.x).map(e => Object.assign({ at: e.k * 60 + 8 + Math.floor(rng() * 44) }, e));
   const pos = (s, i, bx) => lmPos(LM, s, i, bx, 0, s);   // chi ha la palla gioca nella sua forma d'attacco
   let t = 0, s = 0, h = LM.T[0].length - 1, bx = 52.5, by = 34, ei = 0;
   push(0, 52.5, 34, 0, h);
@@ -349,8 +350,9 @@ function lmFeed(LM, k) {
   const out = [];
   LM.M.ev.filter(e => e.k <= k).forEach(e => {
     const ml = lmMinLab(LM.M, e.k), team = lmClub(e.s === 0 ? LM.h : LM.a, LM).name, nm = i => esc(lmPName(LM, e.s, i, e.k));
-    if (e.t === 'gol') out.push([e.k, `⚽ <b>${ml}</b> GOL di ${nm(e.p)} (${esc(team)})${e.as != null ? ' · assist ' + nm(e.as) : ''}<div class="lm-d">${lmGoalTxt(LM, e)}</div>`, 1]);
-    else if (e.t === 'fallo' && e.c) out.push([e.k, `${e.c === 'r' ? '🟥' : '🟨'} <b>${ml}</b> ${e.c === 'r' ? 'espulso' : 'ammonito'} ${nm(e.p)} (${esc(team)})`, 0]);
+    if (e.x) { if (e.txt) out.push([e.k, `${e.ic || '🔄'} <b>${ml}</b> ${e.s != null ? '<b>' + esc(team) + '</b>: ' : ''}${esc(e.txt)}`, 0]); return; }   // V.0.88.0: le note (tattica che cambia, meteo, carattere)
+    if (e.t === 'gol') out.push([e.k, `⚽ <b>${ml}</b> GOL di ${nm(e.p)} (${esc(team)})${e.why ? ' · ' + esc(e.why) : ''}${e.as != null ? ' · assist ' + nm(e.as) : ''}<div class="lm-d">${lmGoalTxt(LM, e)}</div>`, 1]);
+    else if (e.t === 'fallo' && e.c) out.push([e.k, `${e.c === 'r' ? '🟥' : '🟨'} <b>${ml}</b> ${e.c === 'r' ? 'espulso' : 'ammonito'} ${nm(e.p)} (${esc(team)})${e.why ? ' · ' + esc(e.why) : ''}`, 0]);
     else if (e.t === 'palo') out.push([e.k, `🥅 <b>${ml}</b> palo di ${nm(e.p)} (${esc(team)})`, 0]);
     else if (e.t === 'parata') out.push([e.k, `🧤 <b>${ml}</b> parata sul tiro di ${nm(e.p)} (${esc(team)})`, 0]);
     else if (e.t === 'fuori') out.push([e.k, `💨 <b>${ml}</b> tiro fuori di ${nm(e.p)} (${esc(team)})`, 0]);

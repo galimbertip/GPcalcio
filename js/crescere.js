@@ -58,11 +58,12 @@ function lmCronaca(LM) {
   const slot = LM.T[my] ? LM.T[my].findIndex(q => q.me || (q.hist || []).some(h => h.me)) : -1, onMe = k => slot >= 0 && slotAt(LM.T[my][slot], k).me;
   const cog = S.player ? S.player.cognome : '', role = S.player ? S.player.ruolo : 'C', rng = lmRng((LM.M.seed || 7) + 333), out = [];
   ev.forEach(e => { const mine = e.s === my;
+    if (e.x) { if (e.txt) out.push([e.k, `${e.ic || '🔄'} <b>${ml(e.k)}</b> ${e.s != null ? '<b>' + esc(cl(e.s)) + '</b>: ' : ''}${esc(e.txt)}`, 1]); return; }   // V.0.88.0: tattiche che cambiano, meteo, carattere
     if (e.t === 'gol') { if (mine && onMe(e.k) && e.p === slot) out.push([e.k, `⚽ <b>${ml(e.k)}</b> <b>${esc(cog)}</b> segna! ${lmGoalTxt(LM, e)}`, 2]);
       else if (mine && onMe(e.k) && e.as === slot) out.push([e.k, `🅰 <b>${ml(e.k)}</b> <b>${esc(cog)}</b> mette il pallone giusto: ${esc(nm(e.s, e.p, e.k))} fa gol.`, 2]);
       else if (mine && onMe(e.k) && role === 'C' && rng() < 0.5) out.push([e.k, `⚽ <b>${ml(e.k)}</b> gol di ${esc(nm(e.s, e.p, e.k))} (${esc(cl(e.s))}). L'azione parte da un recupero di <b>${esc(cog)}</b>.`, 2]);
       else if (!mine && onMe(e.k) && role === 'P') out.push([e.k, `⚽ <b>${ml(e.k)}</b> gol di ${esc(nm(e.s, e.p, e.k))} (${esc(cl(e.s))}): <b>${esc(cog)}</b> si allunga, ma non ci arriva.`, 1]);
-      else out.push([e.k, `⚽ <b>${ml(e.k)}</b> gol di ${esc(nm(e.s, e.p, e.k))} (${esc(cl(e.s))})${e.as != null ? ', assist di ' + esc(nm(e.s, e.as, e.k)) : ''}.`, 1]); return; }
+      else out.push([e.k, `⚽ <b>${ml(e.k)}</b> gol di ${esc(nm(e.s, e.p, e.k))} (${esc(cl(e.s))})${e.why ? ', ' + esc(e.why) : ''}${e.as != null ? ', assist di ' + esc(nm(e.s, e.as, e.k)) : ''}.`, 1]); return; }
     if (e.t === 'fallo' && e.c) { if (mine && onMe(e.k) && e.p === slot) out.push([e.k, `${e.c === 'r' ? '🟥' : '🟨'} <b>${ml(e.k)}</b> <b>${esc(cog)}</b> ${e.c === 'r' ? 'viene espulso' : 'si prende un giallo'}.`, 2]); else if (e.c === 'r') out.push([e.k, `🟥 <b>${ml(e.k)}</b> espulso ${esc(nm(e.s, e.p, e.k))} (${esc(cl(e.s))}).`, 1]); return; }
     if (/^(parata|palo|fuori)$/.test(e.t)) {
       if (mine && onMe(e.k) && e.p === slot) out.push([e.k, `${e.t === 'palo' ? '🥅' : '👟'} <b>${ml(e.k)}</b> <b>${esc(cog)}</b> ${e.t === 'palo' ? 'colpisce il palo!' : e.t === 'parata' ? 'calcia forte: il portiere para.' : pick(['ci prova da fuori: alto.', 'calcia di prima: fuori di poco.', 'tira, ma la palla esce.'])}`, 2]);

@@ -1,7 +1,7 @@
 /* GPverse — Novanta — motore di gioco */
 'use strict';
 
-const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.87.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.88.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -336,7 +336,9 @@ function simRound(comp, wk, pm) {
     const mine = pm && pm.compId === comp.id && (h === pm.clubId || a === pm.clubId);
     if (mine) { if (h === pm.clubId) sh += pm.boost; else sa += pm.boost; }
     const tl = comp.kind === 'youth' && comp.base ? baseTempo(comp) : 0;
-    const live = mine && typeof liveMatch === 'function' ? liveMatch(sh, sa, false, tl) : null;   // la mia partita si gioca minuto per minuto
+    if (typeof LM_CTX !== 'undefined') LM_CTX = mine ? { h, a } : null;   // V.0.88.0: chi gioca e dove (meteo, carattere, tattiche che cambiano)
+    const live = mine && typeof liveMatch === 'function' ? liveMatch(sh, sa, false, tl) : null;
+    if (typeof LM_CTX !== 'undefined') LM_CTX = null;   // la mia partita si gioca minuto per minuto
     let [gh, ga] = live ? [live.gh, live.ga] : simMatch(sh, sa), tg = null;
     if (tl) {   // attività di base: il risultato è la somma dei tempi (vinto 1, pareggio 1 a testa)
       if (live && typeof lmTempi === 'function') tg = lmTempi(live, null);
