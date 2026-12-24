@@ -526,7 +526,7 @@ function agyTry(p) {
   const a = AGY(), x = agyPl(p.id), cl = a.cl.find(c => c.id === p.id); if (!x || !cl) return;
   const cur = x.cl >= 0 ? S.clubs[x.cl] : null, ct = cur ? cur.tier : 8, o = x.ovr;
   const pool = S.clubs.filter(c => c.id !== x.cl && c.parent == null && lgLive(c) && (p.mode === 'estero' ? c.nat && c.nat !== (cur && cur.nat) && plEta(x) >= 18 : (c.nat || '') === ((cur && cur.nat) || '') && !(typeof amaFar === 'function' && c.tier >= 3 && amaFar(c, x))) &&
-    (p.mode === 'up' ? c.tier <= ct && c.str >= o - 2 && c.str <= o + 6 : p.mode === 'play' ? c.str <= o + 1 && c.str >= o - 6 : c.str >= o - 3 && c.str <= o + 5));
+    !(cur && typeof crBlock === 'function' && crBlock(c.id, cur.id)) && (p.mode === 'up' ? c.tier <= ct && c.str >= o - 2 && c.str <= o + 6 : p.mode === 'play' ? c.str <= o + 1 && c.str >= o - 6 : c.str >= o - 3 && c.str <= o + 5));
   const nm = x.nome + ' ' + x.cognome;
   if (!pool.length) { addMsg('Agenzia', 'Nessuna risposta per ' + nm, 'Per il profilo che cerchi non ho trovato società interessate. Prova un\'altra strada.'); return; }
   const tgt = pick(pool), sess = typeof mkSess === 'function' ? mkSess(tgt.tier) : { open: true };

@@ -369,6 +369,7 @@ function dbMarketWeek() {
           for (let k = from, lim = from + Math.min(to - from, 60); k < lim && pool.length < 8; k++) {   // V.0.40.0: al massimo 60 tentativi a caso (prima anche decine di migliaia)
             const x = arr[(from + Math.floor(R() * (to - from)))]; if (!x || x.cl < 0 || x.cl === c.id || x.cl === mine || x.noSell || x.ln || x.pre) continue;
             const z = club(x.cl); if (z.str >= target - 0.5 || Math.abs(z.tier - c.tier) > 2 || !T[z.tier].open) continue;
+            if (typeof crBlock === 'function' && crBlock(c.id, z.id)) continue;   // V.0.89.0: tra rivali storici non si tratta
             if (rosterOf(z.id).filter(y => y.ruolo === r).length <= XI_N[r] + 1) continue;
             if (c.tier >= 3 && amaFar(c, x)) continue;
             pool.push(x);

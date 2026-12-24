@@ -263,7 +263,7 @@ function mkStart(pid, kind, t) {
     if (up > mkBudget().tr) return 'Il budget per i trasferimenti non basta (' + eur(Math.round(mkBudget().tr)) + ')';
   }
   const n = { wait: t.wait || 0, rate: t.rate || 1, cp: t.cp != null ? t.cp : null, id: m.nid++, pid, kind, f: t.f || (kind === 'ren' ? 'ren' : 'def'), fee: t.fee || 0, risc: t.risc || 0, so: t.so || 0,
-    buyer: kind === 'sell' ? t.buyer : mine, seller: x.cl, st: 'club', rnd: 0, prnd: 0, pat: 3, k: rnd(0.9, 1.12), k2: rnd(0.88, 1.0), due: mkNow() + 1, turn: 'them', log: [], ws: kind === 'sell' && t.ws != null ? t.ws : null, la: mkNow(),
+    buyer: kind === 'sell' ? t.buyer : mine, seller: x.cl, cl: t.cl || null, st: 'club', rnd: 0, prnd: 0, pat: 3, k: rnd(0.9, 1.12), k2: rnd(0.88, 1.0), due: mkNow() + 1, turn: 'them', log: [], ws: kind === 'sell' && t.ws != null ? t.ws : null, la: mkNow(),
     c: t.f === 'obc' ? (t.c || lnCondGen(x.ruolo, mine)) : null, dur: LN_LOANS.includes(t.f) && t.dur > 1 ? 2 : 1, rb: t.f && t.f !== 'def' && t.f !== 'pre' && t.rb ? t.rb : (t.f === 'def' ? t.rb || 0 : 0) };
   if (kind === 'ren' || n.f === 'sv' || n.f === 'pz') { n.st = 'pl'; n.want = mkWant(n); n.turn = 'me'; }
   m.neg.push(n);
@@ -323,17 +323,17 @@ function mkClubResp(n, x) {
   if (!s.nat && !me.nat) V *= me.tier < s.tier ? 1.1 : me.tier > s.tier ? 0.9 : 1;   // a un club più grande chiedono un po' di più, a uno più piccolo un po' meno
   const gem = plEta(x) <= 21 && x.pa >= s.str + 6 && !s.nat;   // il gioiello del vivaio: lo vendono caro, a volte non lo vendono
   if (gem) V *= 1.4;
-  V = Math.min(V, base * (gem ? 2 : 1.5));   // mai più di una volta e mezza il valore (due volte per un gioiello)
+  V = Math.min(V, base * (gem ? 2 : 1.5)) * (typeof crMul === 'function' ? crMul(n.seller, n.buyer) : 1);   // V.0.89.0: rivali e amici   // mai più di una volta e mezza il valore (due volte per un gioiello)
   if (gem && x.pa >= s.str + 12 && n.rnd === 0 && mkNoise(x, 7) > 0) { n.rnd++; n.st = 'ko'; n.end = mkNow(); return mkPost(n, 'Incedibile: ' + mkNm(x), `${s.name}: "${x.cognome} è il gioiello del nostro vivaio, non è in vendita. Ripassate tra qualche anno."`, false); }
   n.rnd++;
-  const cpX = n.cp != null && DB.pl[n.cp] && DB.pl[n.cp].cl === n.buyer ? DB.pl[n.cp] : null, cpV = cpX ? mkValue(cpX) * (cpX.ovr >= s.str - 2 ? 0.9 : 0.6) : 0;   // gli serve davvero?
-  const val = ((n.f === 'def' ? n.fee + n.so / 100 * V * 0.5 : n.f === 'pre' ? n.fee + V * 0.25 * (n.dur > 1 ? 1.6 : 1) : n.f === 'dr' ? n.fee + n.risc * 0.6 : n.f === 'obc' ? n.fee + n.risc * 0.8 : n.fee + n.risc * 0.95) * (1 - 0.04 * ((n.rate || 1) - 1)) * (n.rb && n.f !== 'def' ? 1.08 : 1) + cpV) * tf;
+  const cpX = n.cp != null && DB.pl[n.cp] && DB.pl[n.cp].cl === n.buyer ? DB.pl[n.cp] : null, cpV = cpX ? mkValue(cpX) * (cpX.ovr >= s.str - 2 ? 0.9 : 0.6) : 0, clV = typeof trClVal === 'function' ? trClVal(n, x, V) : 0;   // gli serve davvero? (e le clausole, V.0.89.0)
+  const val = ((n.f === 'def' ? n.fee + n.so / 100 * V * 0.5 : n.f === 'pre' ? n.fee + V * 0.25 * (n.dur > 1 ? 1.6 : 1) : n.f === 'dr' ? n.fee + n.risc * 0.6 : n.f === 'obc' ? n.fee + n.risc * 0.8 : n.fee + n.risc * 0.95) * (1 - 0.04 * ((n.rate || 1) - 1)) * (n.rb && n.f !== 'def' ? 1.08 : 1) + cpV + clV) * tf;
   const loanNo = (n.f === 'pre' || n.f === 'dr' || (n.f === 'obc' && n.dur > 1)) && rk === 'tit';
   if (n.f === 'def' && x.cr && n.fee >= x.cr) return mkClubOk(n, x, `${s.name} non può opporsi: hai pagato la clausola rescissoria.`);
   if (!loanNo && val >= V) return mkClubOk(n, x, `${s.name} accetta: ${mkTermsTxt(n)}.`);
   if (loanNo) { n.st = 'ko'; n.end = mkNow(); return mkPost(n, 'Niente prestito per ' + mkNm(x), `${s.name}: "È un nostro titolare, in prestito non lo diamo. Se lo volete, fate un'offerta per il cartellino."`, false); }
   if (val >= V * 0.55 && n.rnd < 4 && n.pat > 0) {
-    const need = V * 1.04 / tf;
+    const need = V * 1.04 / tf - cpV - clV;
     n.ask = n.f === 'def' ? { fee: Math.round(Math.max(need - n.so / 100 * V * 0.5, n.fee * 1.05) / 500) * 500 } :
       n.f === 'pre' ? { fee: Math.round(Math.max(need - V * 0.25, 500) / 500) * 500 } :
       n.f === 'dr' ? { fee: n.fee, risc: Math.round(Math.max((need - n.fee) / 0.6, n.risc) / 500) * 500 } : n.f === 'obc' ? { fee: n.fee, risc: Math.round(Math.max((need - n.fee) / 0.8, n.risc) / 500) * 500 } : { fee: n.fee, risc: Math.round(Math.max((need - n.fee) / 0.95, n.risc) / 500) * 500 };
@@ -359,6 +359,8 @@ function mkPlResp(n, x) {
   if (c.cr && c.cr < Math.max(mkValue(x) * 1.5, 20000)) eff *= 1.04;
   if (c.cr && c.cr > mkValue(x) * 4) eff *= 0.97;
   if (c.pr && PRM_T[c.pr]) eff *= PRM_T[c.pr][2];   // V.0.25.9: la promessa sul ruolo convince
+  if (typeof trCcVal === 'function') eff += trCcVal(c, x, n.buyer) * tf;   // V.0.89.0: bonus, aumenti, clausole
+  if (n.want.rq && !(c.cc && c.cc[n.want.rq])) eff *= 0.94;   // quello che chiedeva il procuratore
   n.prnd++;
   if (eff >= w.w * n.k2) return mkDone(n, x);
   if (n.prnd < 3 && eff >= w.w * 0.7) {
@@ -418,9 +420,9 @@ function mkAct(id, act, data) {
     }
   }
   if (n.st === 'pl') {
-    if (act === 'acc') { n.offer = { w: n.want.w, y: n.want.y, bf: 0, cr: 0 }; return mkDone(n, x) || 'Firmato!'; }
+    if (act === 'acc') { n.offer = Object.assign({ w: n.want.w, y: n.want.y, bf: 0, cr: 0 }, typeof trWantCl === 'function' ? trWantCl(n) : {}); return mkDone(n, x) || 'Firmato!'; }
     if (act === 'con') {
-      n.offer = { w: Math.max(0, Math.round(data.w / 100) * 100), y: clamp(data.y, 1, 5), bf: Math.max(0, data.bf || 0), cr: Math.max(0, data.cr || 0), pr: data.pr && PRM_T[data.pr] ? data.pr : '' };
+      n.offer = { w: Math.max(0, Math.round(data.w / 100) * 100), y: clamp(data.y, 1, 5), bf: Math.max(0, data.bf || 0), cr: Math.max(0, data.cr || 0), pr: data.pr && PRM_T[data.pr] ? data.pr : '', cc: typeof ccClean === 'function' ? ccClean(data.cc) : null };
       n.turn = 'them'; n.due = mkNow() + 1;
       mkPost(n, 'Proposta di contratto a ' + mkNm(x), `Hai proposto ${mkContrTxt(n.offer)}. Risposta la settimana prossima.`, null); return 'Proposta inviata';
     }
@@ -446,14 +448,14 @@ function mkSellWeek() {
       if (why) { if (d.cl != null) { addMsg('Direttore sportivo — ' + me.name, 'No di ' + b.name + ' per ' + mkNm(x), `${b.name}: ${why}.`); delete m.dest[x.id]; } continue; }
       const V = mkValue(x, Math.min(b.tier, me.tier)), f = d.f;
       const n = { id: m.nid++, pid: x.id, kind: 'sell', f, fee: f === 'def' ? Math.round(V * rnd(0.75, 0.95) * (1 - d.so / 300) * (d.rb ? 0.92 : 1) / 500) * 500 : f === 'pre' ? 0 : Math.round(V * rnd(0.05, 0.12) / 500) * 500,
-        risc: f !== 'def' && f !== 'pre' ? Math.round(V * rnd(0.8, 1.0) / 500) * 500 : 0, so: f === 'def' ? d.so : 0, rb: f !== 'pre' ? d.rb : 0, ws: loan ? d.ws : null, gm: loan && d.gm ? 1 : 0, c: f === 'obc' ? (d.c || lnCondGen(x.ruolo, b.id)) : null, dur: loan && d.dur > 1 ? 2 : 1,
+        risc: f !== 'def' && f !== 'pre' ? Math.round(V * rnd(0.8, 1.0) / 500) * 500 : 0, so: f === 'def' ? d.so : 0, rb: f !== 'pre' ? d.rb : 0, ws: loan ? d.ws : null, gm: loan && d.gm ? 1 : 0, c: f === 'obc' ? (d.c || lnCondGen(x.ruolo, b.id)) : null, dur: loan && d.dur > 1 ? 2 : 1, cl: typeof trAiCl === 'function' ? trAiCl(x, b, f) : null,
         buyer: b.id, seller: mine, st: 'club', rnd: 0, prnd: 0, pat: 2, k: rnd(0.95, 1.15), turn: 'me', due: mkNow(), log: [], max: 0 };
       n.max = Math.round((f === 'def' ? V : Math.max(n.fee, V * 0.12)) * n.k / 500) * 500;
       m.neg.push(n);
       mkPost(n, (loan ? 'Prestito: ' : 'Offerta per ') + mkNm(x), `${b.name} (${lgName(b)}) risponde al tuo mandato: ${mkTermsTxt(n)}.`, true);
       continue;
     }
-    const pool0 = itc().filter(b => b.id !== mine && Math.abs(b.tier - me.tier) <= 2 && (loan ? b.str <= x.ovr + 1.5 && b.str >= x.ovr - 6 : b.str >= x.ovr - 5 && b.str <= x.ovr + 3) && rosterOf(b.id).length < 28);
+    const pool0 = itc().filter(b => b.id !== mine && Math.abs(b.tier - me.tier) <= 2 && (loan ? b.str <= x.ovr + 1.5 && b.str >= x.ovr - 6 : b.str >= x.ovr - 5 && b.str <= x.ovr + 3) && rosterOf(b.id).length < 28 && !(typeof crBlock === 'function' && crBlock(b.id, mine)));
     // V.0.25.5: i club esteri comprano i giocatori bravi (osservatori stranieri)
     const fxP = x.ovr >= me.str && plEta(x) <= 30 && R() < 0.2 ? S.clubs.filter(b => b.nat && b.str >= x.ovr - 3 && b.str <= x.ovr + 4 && rosterOf(b.id).length < 30) : [];
     const pool = fxP.length ? fxP : pool0;
@@ -461,7 +463,7 @@ function mkSellWeek() {
     const b = pick(pool), V = mkValue(x, Math.min(b.tier, me.tier)) * (rk === 'tit' ? 1.15 : 1);
     const f = loan ? (R() < 0.42 ? 'pre' : R() < 0.5 ? 'dr' : R() < 0.5 ? 'obc' : 'ob') : 'def';
     const n = { id: m.nid++, pid: x.id, kind: 'sell', f, fee: f === 'def' ? Math.round(V * rnd(0.6, 0.95) / 500) * 500 : f === 'pre' ? 0 : Math.round(V * rnd(0.05, 0.15) / 500) * 500,
-      risc: f !== 'def' && f !== 'pre' ? Math.round(V * rnd(0.75, 1.0) / 500) * 500 : 0, so: f === 'def' && R() < 0.2 ? 10 : 0, c: f === 'obc' ? lnCondGen(x.ruolo, b.id) : null, dur: f === 'pre' && R() < 0.2 ? 2 : 1,
+      risc: f !== 'def' && f !== 'pre' ? Math.round(V * rnd(0.75, 1.0) / 500) * 500 : 0, so: f === 'def' && R() < 0.2 ? 10 : 0, c: f === 'obc' ? lnCondGen(x.ruolo, b.id) : null, dur: f === 'pre' && R() < 0.2 ? 2 : 1, cl: typeof trAiCl === 'function' ? trAiCl(x, b, f) : null,
       buyer: b.id, seller: mine, st: 'club', rnd: 0, prnd: 0, pat: 2, k: s === 'v' ? rnd(0.9, 1.12) : rnd(1.0, 1.25), turn: 'me', due: mkNow(), log: [], max: 0 };
     n.max = Math.round((f === 'def' ? V : Math.max(n.fee, V * 0.12)) * n.k / 500) * 500;
     m.neg.push(n);
