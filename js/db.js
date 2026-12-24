@@ -52,6 +52,7 @@ let LG_NEW = null;
 function lgMode(c) {
   const L = S && S.lg; if (!L || !c) return 'play';
   if (!c.nat) return (L.ITA || {})[c.tier] || 'play';
+  if (typeof FXL !== 'undefined' && FXL[c.lg] && FXL[c.lg].gen && L[c.nat] !== 'play') return 'view';   // V.0.97.0: le categorie inferiori estere hanno la rosa solo se il paese è «tutto giocato»
   const m = L[c.nat] || 'play', lv = typeof FXL !== 'undefined' && FXL[c.lg] ? FXL[c.lg].lv : 0;
   return m === 'top' ? (lv === 0 ? 'play' : 'view') : m === 'top2' ? (lv <= 1 ? 'play' : 'view') : m === 'off' ? 'view' : m;
 }

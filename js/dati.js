@@ -13,8 +13,8 @@
         c.city = map[c.name]; c.geo = cg[1] + (R() - 0.5) * 0.6; c.lon = (LON[c.city] || c.lon); delete c.comTown;
       });
     }
-    if (S && S.clubs && !S.mig0960 && typeof fxAddLower === 'function') {   // V.0.96.0: categorie inferiori all'estero
-      S.mig0960 = 1; const k = fxAddLower(); if (k && typeof DB !== 'undefined' && DB) DB._idx = null;
+    if (S && S.clubs && !S.mig0970 && typeof fxAddLower === 'function') {   // V.0.96.0-0.97.0: categorie inferiori all'estero (idempotente)
+      S.mig0970 = 1; const k = fxAddLower(); if (k && typeof DB !== 'undefined' && DB) DB._idx = null;
     }
   } catch (e) { console.error(e); }
   return r; }; }

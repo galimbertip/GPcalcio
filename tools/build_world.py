@@ -42,7 +42,7 @@ ORDER = list(C.keys())
 RX = {'CZE': {0: [2, None]}, 'DEN': {0: [2, None], 1: [2, None]}, 'CRO': {0: [1, None]}, 'UKR': {0: [2, None], 1: [2, None]}, 'POL': {0: [3, None], 1: [3, None]},
       'SRB': {0: [2, None]}, 'NOR': {0: [2, None], 1: [2, None]}, 'SWE': {0: [2, None]}, 'ROU': {0: [2, None], 1: [4, None]}, 'MEX': {0: [0, None], 1: [2, None]},
       'JPN': {0: [3, None], 1: [2, None]}, 'KSA': {0: [3, None]}, 'GRE': {1: [4, None]}, 'BRA': {2: [4, None]}, 'AUT': {1: [3, None]}, 'GER': {2: [4, None]},
-      'SCO': {3: [1, None]}, 'USA': {0: [0, None], 1: [0, None], 2: [0, None]}}
+      'SCO': {3: [1, None]}, 'USA': {0: [0, None], 1: [0, None], 2: [0, None], 3: [0, None]}}
 
 HEX = {'white': '#ffffff', 'red': '#c8102e', 'blue': '#003da5', 'black': '#111111', 'yellow': '#ffd100', 'green': '#00843d', 'navy': '#14254a', 'sky blue': '#6cabdd',
        'claret': '#7a263a', 'orange': '#f07d00', 'gold': '#d8a42a', 'purple': '#4b306a', 'amber': '#ffbf00', 'maroon': '#6c1d45', 'violet': '#6a3d9a', 'pink': '#f4a6c0',
@@ -107,24 +107,43 @@ def city_it(c, nat=None):
     c = re.sub(r' (upon|im|am|an der|de la Plana|de Llobregat|del Vallès)( .*)?$', '', c)
     return CITY_IT.get(c, c)
 
-# V.0.96.0 — categorie inferiori dei campionati esteri: club generati su città vere (geonamescache, città oltre i 1000 abitanti)
+# V.0.96.0 — categorie inferiori dei campionati esteri: club generati su città vere (geonamescache, località oltre i 500 abitanti)
+# V.0.97.0 — fino all'ultima categoria di ogni paese (ogni livello rappresentato da alcuni gironi)
 # per paese: (nome del livello, gironi, squadre per girone, regioni opzionali [(nome girone, [codici admin1])], aggiungi al livello esistente)
 ISO = {'ENG': 'GB', 'SCO': 'GB', 'ESP': 'ES', 'GER': 'DE', 'FRA': 'FR', 'POR': 'PT', 'NED': 'NL', 'BEL': 'BE', 'TUR': 'TR', 'SUI': 'CH', 'AUT': 'AT', 'GRE': 'GR',
        'CZE': 'CZ', 'DEN': 'DK', 'CRO': 'HR', 'UKR': 'UA', 'POL': 'PL', 'SRB': 'RS', 'NOR': 'NO', 'SWE': 'SE', 'ROU': 'RO', 'BRA': 'BR', 'ARG': 'AR', 'MEX': 'MX',
        'USA': 'US', 'JPN': 'JP', 'KSA': 'SA'}
+def _L(*xs): return [(n, g, p, None, 0) for (n, g, p) in xs]
 GEN = {
- 'ENG': [('Step 5 (campionati regionali)', 4, 20, None, 0)], 'SCO': [('East / West of Scotland League', 3, 16, None, 0)],
- 'ESP': [('Regional Preferente', 4, 18, None, 0)], 'FRA': [('Régional 1', 4, 14, None, 0)],
- 'GER': [('Oberliga', 5, 18, [('Oberliga Niedersachsen', ['06']), ('Oberliga Westfalen', ['07']), ('Hessenliga', ['05']), ('NOFV-Oberliga Nord', ['16', '11', '12']), ('NOFV-Oberliga Süd', ['13', '14', '15'])], 1)],
- 'POR': [('Campeonatos Distritais', 4, 16, None, 0)], 'NED': [('Vierde Divisie', 4, 16, None, 0)], 'BEL': [('Eerste Provinciale / Première Provinciale', 4, 16, None, 0)],
- 'TUR': [('Bölgesel Amatör Lig', 4, 14, None, 0)], 'SUI': [('1. Liga Classic', 3, 16, None, 0)],
- 'AUT': [('Landesliga', 4, 16, [('Landesliga Niederösterreich', ['03']), ('Landesliga Oberösterreich', ['04']), ('Landesliga Steiermark', ['06']), ('Tiroler Liga', ['07'])], 0)],
- 'GRE': [('Campionati regionali (EPS)', 4, 14, None, 0)], 'CZE': [('ČFL / MSFL', 2, 18, None, 0)], 'DEN': [('3. division', 1, 12, None, 0)],
- 'CRO': [('Druga NL', 1, 16, None, 0)], 'UKR': [('Campionato amatoriale', 2, 14, None, 0)], 'POL': [('III liga', 4, 18, None, 0)],
- 'SRB': [('Srpska liga', 4, 16, None, 0)], 'NOR': [('3. divisjon', 4, 14, None, 0)], 'SWE': [('Ettan', 2, 16, None, 0), ('Division 2', 4, 14, None, 0)],
- 'ROU': [('Liga IV', 4, 16, None, 0)], 'BRA': [('Campionati statali (Série A2)', 4, 16, None, 0)], 'ARG': [('Primera C / Regional Amateur', 3, 18, None, 0)],
- 'MEX': [('Liga TDP', 4, 16, None, 0)], 'USA': [('USL League Two', 4, 16, None, 0)], 'JPN': [('Japan Football League', 1, 16, None, 0)],
- 'KSA': [('Saudi Second Division', 2, 16, None, 0)],
+ 'ENG': _L(('Step 5 (campionati regionali)', 4, 20), ('Step 6', 4, 18), ('Step 7', 4, 16)),
+ 'SCO': _L(('East / West of Scotland League', 3, 16), ('East / West of Scotland — First Division', 3, 14), ('East / West of Scotland — Second Division', 3, 14), ('East / West of Scotland — Third Division', 2, 12)),
+ 'ESP': _L(('Regional Preferente', 4, 18), ('Primera Regional', 4, 16), ('Segunda Regional', 4, 16), ('Tercera Regional', 3, 14)),
+ 'FRA': _L(('Régional 1', 4, 14), ('Régional 2', 4, 12), ('Régional 3', 4, 12), ('Départemental 1', 4, 12), ('Départemental 2', 4, 12), ('Départemental 3', 3, 12), ('Départemental 4', 3, 10)),
+ 'GER': [('Oberliga', 5, 18, [('Oberliga Niedersachsen', ['06']), ('Oberliga Westfalen', ['07']), ('Hessenliga', ['05']), ('NOFV-Oberliga Nord', ['16', '11', '12']), ('NOFV-Oberliga Süd', ['13', '14', '15'])], 1)]
+        + _L(('Verbandsliga', 4, 16), ('Landesliga', 4, 16), ('Bezirksliga', 4, 16), ('Kreisliga A', 4, 14), ('Kreisliga B', 3, 14), ('Kreisliga C', 3, 12)),
+ 'POR': _L(('Campeonatos Distritais — Divisão de Honra', 4, 16), ('1.ª Divisão Distrital', 4, 16), ('2.ª Divisão Distrital', 3, 14)),
+ 'NED': _L(('Vierde Divisie', 4, 16), ('Eerste Klasse', 4, 14), ('Tweede Klasse', 4, 14), ('Derde Klasse', 4, 12), ('Vierde Klasse', 3, 12), ('Vijfde Klasse', 3, 12)),
+ 'BEL': _L(('Eerste Provinciale / Première Provinciale', 4, 16), ('Tweede Provinciale / Deuxième Provinciale', 4, 16), ('Derde Provinciale / Troisième Provinciale', 4, 14), ('Vierde Provinciale / Quatrième Provinciale', 3, 14)),
+ 'TUR': _L(('Bölgesel Amatör Lig', 4, 14), ('Süper Amatör Lig', 4, 14), ('1. Amatör Lig', 4, 12), ('2. Amatör Lig', 3, 12)),
+ 'SUI': _L(('1. Liga Classic', 3, 16), ('2. Liga Interregional', 4, 14), ('2. Liga', 4, 14), ('3. Liga', 4, 12), ('4. Liga', 3, 12), ('5. Liga', 3, 10)),
+ 'AUT': [('Landesliga', 4, 16, [('Landesliga Niederösterreich', ['03']), ('Landesliga Oberösterreich', ['04']), ('Landesliga Steiermark', ['06']), ('Tiroler Liga', ['07'])], 0)]
+        + _L(('Gebietsliga / Oberliga', 4, 14), ('Unterliga', 4, 14), ('1. Klasse', 4, 12), ('2. Klasse', 3, 12)),
+ 'GRE': _L(('Campionati regionali (EPS) — A', 4, 14), ('Campionati regionali (EPS) — B', 4, 14), ('Campionati regionali (EPS) — C', 3, 12)),
+ 'CZE': _L(('ČFL / MSFL', 2, 18), ('Divize', 4, 16), ('Krajský přebor', 4, 16), ('I. A třída', 4, 14), ('I. B třída', 4, 14), ('Okresní přebor', 3, 14), ('III. třída', 3, 12), ('IV. třída', 2, 12)),
+ 'DEN': _L(('3. division', 1, 12), ('Danmarksserien', 4, 10), ('Serie 1', 3, 10), ('Serie 2', 3, 10), ('Serie 3', 3, 10), ('Serie 4', 2, 10)),
+ 'CRO': _L(('Druga NL', 1, 16), ('Treća NL', 3, 16), ('1. ŽNL', 3, 14), ('2. ŽNL', 3, 12), ('3. ŽNL', 2, 12)),
+ 'UKR': _L(('Campionato amatoriale', 2, 14), ('Campionati regionali (oblast)', 3, 12)),
+ 'POL': _L(('III liga', 4, 18), ('IV liga', 4, 16), ('Klasa okręgowa', 4, 16), ('Klasa A', 4, 14), ('Klasa B', 3, 12), ('Klasa C', 3, 10)),
+ 'SRB': _L(('Srpska liga', 4, 16), ('Zonske lige', 4, 16), ('Okružne lige', 4, 14), ('Opštinske lige', 3, 12)),
+ 'NOR': _L(('3. divisjon', 4, 14), ('4. divisjon', 4, 12), ('5. divisjon', 4, 12), ('6. divisjon', 3, 10), ('7. divisjon', 2, 10)),
+ 'SWE': _L(('Ettan', 2, 16), ('Division 2', 4, 14), ('Division 3', 4, 12), ('Division 4', 4, 12), ('Division 5', 4, 12), ('Division 6', 3, 12), ('Division 7', 3, 10)),
+ 'ROU': _L(('Liga IV', 4, 16), ('Liga V', 4, 14), ('Liga VI', 3, 12)),
+ 'BRA': _L(('Campionati statali (Série A2)', 4, 16), ('Campionati statali (Série A3)', 4, 12)),
+ 'ARG': _L(('Primera C / Regional Amateur', 3, 18), ('Primera D / ligas regionales', 3, 16)),
+ 'MEX': _L(('Liga TDP', 4, 16), ('Ligas estatales amateur', 3, 14)),
+ 'USA': _L(('USL League Two', 4, 16), ('UPSL', 4, 12)),
+ 'JPN': _L(('Japan Football League', 1, 16), ('Campionati regionali', 4, 10), ('Campionati prefettizi', 4, 12)),
+ 'KSA': _L(('Saudi Second Division', 2, 16), ('Saudi Third Division', 3, 14)),
 }
 GEN_PAT = {
  'ENG': ['{} Town', '{} United', '{} FC', '{} Athletic', '{} Rovers'], 'SCO': ['{} Juniors', '{} Thistle', '{} United', '{} Amateurs'],
@@ -146,7 +165,7 @@ def gn_cities(iso):
     if _GN is None:
         import geonamescache
         _GN = {}
-        for c in geonamescache.GeonamesCache(min_city_population=1000).get_cities().values(): _GN.setdefault(c['countrycode'], []).append(c)
+        for c in geonamescache.GeonamesCache(min_city_population=500).get_cities().values(): _GN.setdefault(c['countrycode'], []).append(c)
     return _GN.get(iso, [])
 
 def kd_split(ts, k):
@@ -185,6 +204,7 @@ def gen_tiers(code, tiers_src, used):
             r = 0.16 if b['population'] > 700000 else 0.1 if b['population'] > 150000 else 0.06
             if abs(b['latitude'] - c['latitude']) < r and abs(b['longitude'] - c['longitude']) < r * 1.5: return True
         return False
+    need = sum(g * p for (_, g, p, _r, _a) in GEN[code]) * 3 + 200
     ok = []
     for c in allc:   # niente quartieri: scarta una località vicina a una molto più grande
         nm = c['name']
@@ -196,6 +216,7 @@ def gen_tiers(code, tiers_src, used):
                 import unicodedata
                 c = dict(c, name=re.sub(r"[’‘ʻʼ`]", "", ''.join(ch for ch in unicodedata.normalize('NFKD', nm) if not unicodedata.combining(ch))))
         ok.append(c)
+        if len(ok) >= need and code not in ('GER', 'AUT'): break
     pool = ok
     pats = GEN_PAT.get(code, ['FC {}'])
     for (lvname, ng, per, regions, append) in GEN[code]:
@@ -227,7 +248,8 @@ def gen_tiers(code, tiers_src, used):
                 if not nm: continue
                 mine.add(nm)
                 cls.append({'name': nm, 'city': c['name'], 'colors': None, 'capacity': int(300 + c['population'] / 25), 'bTeam': False, 'gen': 1})
-            outg.append({'name': gname, 'clubs': cls, 'gen': 1})
+            if len(cls) >= 6: outg.append({'name': gname, 'clubs': cls, 'gen': 1})
+        if not outg: continue
         if append and tiers_src:
             tiers_src[-1]['groups'] = tiers_src[-1]['groups'] + outg; tiers_src[-1]['name'] = lvname
         else:
