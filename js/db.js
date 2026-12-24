@@ -356,7 +356,7 @@ function dbMarketWeek() {
     for (let rep = 0; rep < reps; rep++) {
       const list = rosterOf(c.id), cnt = { P: 0, D: 0, C: 0, A: 0 }; list.forEach(x => cnt[x.ruolo]++);
       const pc = c.id === (typeof presCid === 'function' ? presCid() : null);
-      const base = TIERS[c.tier].base, target = Math.min(c.str * 0.6 + base * 0.4, base + 3) + (pc ? presTargetAdj() : 0);   // chi sale si rinforza, ma senza strafare (il tuo DS segue budget e tetto ingaggi)
+      const base = TIERS[c.tier].base, target = Math.min(c.str * 0.6 + base * 0.4, base + 3) + (pc ? presTargetAdj() : 0) + (typeof fzAdj === 'function' && !pc ? fzAdj(c) : 0);   // chi sale si rinforza, ma senza strafare (il tuo DS segue budget e tetto ingaggi)
       if (open && list.length > rulesRosa()) { const ul = c.tier >= 3 && c.tier <= 6 && typeof undNeed === 'function' && undNeed(c.tier) ? undRule(c.tier)[1] : 0, nu = ul ? list.filter(x => ageAtNato(x.nato) < ul).length : 0, keepU = ul && nu <= undNeed(c.tier) + 2;   // V.0.42.0: gli under che servono non si svincolano
         const w = list.filter(x => !x.ln && !(keepU && ageAtNato(x.nato) < ul)).sort((a, b) => a.ovr - b.ovr)[0]; if (w) { dbMove(w, -1, 'svincolato'); delete w.w; touched.add(c.id); } continue; }
       for (const r of shuffle(['P', 'D', 'C', 'A'])) {

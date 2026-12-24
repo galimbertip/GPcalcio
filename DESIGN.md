@@ -1673,6 +1673,17 @@ Nella pagina Social, "Giornali e televisioni che ti seguono" e "Chi parla della 
   - **Eventi**: a luglio la presentazione della maglia nuova, con tre proposte (tradizione, disegno coraggioso che può piacere o dividere, retrò in edizione limitata). Con tre vittorie di fila le maglie vanno a ruba per un mese. A fine stagione arriva il riepilogo degli incassi.
   - **Ordine di grandezza**: in Eccellenza, con store allo stadio, chiosco e parcheggio, circa 8.000 € a stagione. In Serie A il negozio pieno vale qualche punto percentuale dei ricavi.
 
+## V.0.100.0 — i conti di tutte le società
+
+- **Cassa e proprietà per ogni club italiano** (`js/conti.js`, `c.fz = { k, o, last, pen, fail }`). La proprietà può essere ricca (10%, 30% in A e B), solida, normale o fragile. La cassa si misura in rapporto ai ricavi tipici (`PR.R` della categoria × `clubSize`). Il club del presidente-protagonista resta fuori: ha i suoi conti veri.
+- **Bilancio a fine stagione** (dentro `promoteRelegate`, prima dei verdetti): ricavi legati alla classifica, più una parte casuale, meno quanto si è speso per essere più forti della media della categoria. La proprietà ricca ripiana tutto, la solida quasi metà; la normale a volte immette soldi, la fragile mai. Sotto −25% dei ricavi, a volte arriva una nuova proprietà (messaggio «Cambi di proprietà»).
+- **Effetti**:
+  - **Mercato**: `fzAdj` sposta l'obiettivo di forza in `dbMarketWeek` (ricchi +0,8/+1,3, crisi −0,8, conti a rischio −1,8).
+  - **Penalizzazioni**: alle settimane 14, 27 e 40, in Serie A-D, chi ha la cassa sotto −30% dei ricavi perde 2-4 punti (in A e B più di rado). Messaggio a parte se succede alla tua squadra.
+  - **Non iscrizione**: in Serie C e D, chi a fine stagione ha la cassa sotto −33% e non ha una proprietà ricca entra fra le retrocesse (wrapper su `postDown`) e non può essere promosso né ripescato (`postUp`). Riparte una categoria sotto con una nuova società, e il meccanismo dei ripescaggi già esistente completa gli organici. In A e B una proprietà nuova si trova sempre.
+- **Scheda del club**: proprietà, situazione dei conti (solidissimi, in ordine, in difficoltà, a rischio), ultimo bilancio, penalizzazioni, eventuale ripartenza.
+- Nelle prove su tre stagioni: una o due penalizzazioni a controllo, una dozzina di cambi di proprietà e una società non iscritta a stagione; gli organici di ogni categoria restano giusti.
+
 ## Roadmap
 - **Dalle note del 24/12:** ~~il mercato di allenatori e dirigenti; da calciatore il prestito al posto della cessione~~ (V.0.91.0).
 - ~~**Tattica come in FM27 (nota del 23/12)**~~ (V.0.69.0). Da allargare: ~~istruzioni per la nazionale (CT)~~ (V.0.77.0), ~~per l'Under 21 e le giovanili fino all'Under 15~~ (V.0.78.0); ~~da calciatore le istruzioni del mister che ricevi (ruolo e compiti) e quanto le rispetti; avversari IA con istruzioni proprie visibili nel prepartita; partitella titolari contro riserve per provare le istruzioni~~ (V.0.79.0); ~~schemi sui calci piazzati disegnati nella partita 2D~~ (V.0.81.0, gli angoli).
@@ -1717,7 +1728,7 @@ Nella pagina Social, "Giornali e televisioni che ti seguono" e "Chi parla della 
 - **Vita di squadra, seconda parte:** ~~conferenze stampa per DS e presidente~~ (fatto, V.0.27.1); ~~vita fuori dal campo (famiglia, scuola e lavoro nei dilettanti, fidanzata/o e figli, trasferimenti che pesano sulla famiglia)~~ (fatto, V.0.27.0); amicizie che ti seguono in altre squadre e ex compagni che ritrovi da allenatore o dirigente; rapporti con staff, dirigenti e giornalisti; ~~saluti a fine carriera~~ (fatto, V.0.27.1).
 - **Altri paesi, seconda parte:** ~~panchine e scrivanie all'estero (allenatore, DS)~~ e ~~allenare una nazionale~~ (fatto, V.0.28.0; presidente di un club estero in V.0.29.0), terze divisioni e ~~giovanili estere~~ (fatto in V.0.30.0 per le prime divisioni dei sei paesi principali), altri campionati (Belgio, Scozia, Turchia, Sudamerica), giocatori stranieri in Italia con la loro nazionalità.
 - **Dati:** ~~completare Eccellenza e Promozione~~ (fatto in V.0.30.1; in V.0.30.2 Promozione di Sardegna e Marche, Prima Categoria di Marche, Puglia e Toscana). In V.0.30.3 Promozione di Lombardia, Calabria, Sicilia e Abruzzo e Prima di Calabria e Abruzzo. In V.0.31.0 la piramide con 52/96/96/64 gironi e altri ~980 club (Emilia-Romagna, Toscana, Campania; Terza lombarda). Restano: Prima e Seconda di Veneto, Friuli, Lombardia, Piemonte, Liguria, Lazio, Marche, Umbria, Abruzzo, Molise, Puglia, Basilicata, Calabria, Sicilia, Sardegna, Trentino; la Terza regione per regione.
-- Più avanti: anagrafe anche per le squadre allenate, finanze di tutte le società, gironi dilettanti regionali reali.
+- Più avanti: anagrafe anche per le squadre allenate, ~~finanze di tutte le società~~ (V.0.100.0, i club italiani), gironi dilettanti regionali reali.
 
 ## Note tecniche
 - JavaScript puro, nessuna libreria. PWA installabile con icona. GitHub Pages.
