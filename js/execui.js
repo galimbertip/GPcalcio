@@ -8,7 +8,7 @@ function execMenu() {
   if (r === 'rsg' || r === 'dt' || r === 'ds' || r === 'pres') m.push(['vivaio', 'Settore giovanile']);
   if (r === 'oss') m.push(['osserva', 'Osservazione']);
   if (r === 'pres') { m.splice(m.findIndex(x => x[0] === 'diploma'), 1); m.push(['bilancio', 'Bilancio'], ['stadio', 'Stadio e tifosi'], ['pstaff', 'Allenatore e DS'], ['psquadra', 'Squadra'], ['mstor', 'Mercato della società']); }
-  return m.concat([['cal', 'Calendario'], ['partita', 'Partita'], ['comp', 'Competizione'], ['mondo', 'Campionati'], ['naz', 'Nazionali'], ['vita', 'Vita'], ['patr', 'Patrimonio'], ['social', 'Social'], ['carriera', 'Carriera'], ['salva', '☰ Menu']]);
+  return m.concat([['cal', 'Calendario'], ['partita', 'Partita'], ['comp', 'Competizione'], ['mondo', 'Campionati'], ['hof', 'Hall of Fame'], ['naz', 'Nazionali'], ['vita', 'Vita'], ['patr', 'Patrimonio'], ['social', 'Social'], ['carriera', 'Carriera'], ['salva', '☰ Menu']]);
 }
 function renderExec() {
   const p = S.player, e = S.exec, j = e.job, c = j ? club(j.clubId) : null, unread = S.msgs.filter(m => !m.read).length;

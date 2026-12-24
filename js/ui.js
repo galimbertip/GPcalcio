@@ -356,7 +356,7 @@ function showClubChoice() {
 
 /* ================= gioco ================= */
 const MENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['gioc', 'Giocatore'], ['allen', 'Allenamento'], ['form', 'Formazione'], ['partita', 'Partita'], ['cal', 'Calendario'], ['squadra', 'Squadra'], ['spog', 'Spogliatoio'],
-  ['comp', 'Competizione'], ['mondo', 'Campionati'], ['naz', 'Nazionali'], ['giov', 'Settore giovanile'], ['vita', 'Vita'], ['patr', 'Patrimonio'], ['social', 'Social'], ['carriera', 'Carriera'], ['salva', '☰ Menu']];
+  ['comp', 'Competizione'], ['mondo', 'Campionati'], ['hof', 'Hall of Fame'], ['naz', 'Nazionali'], ['giov', 'Settore giovanile'], ['vita', 'Vita'], ['patr', 'Patrimonio'], ['social', 'Social'], ['carriera', 'Carriera'], ['salva', '☰ Menu']];
 
 function bootGame() {
   TITLE_ON = false;
@@ -1511,6 +1511,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
+  ['V.0.98.0', ['La Hall of Fame (nel menu, sotto Campionati): le leggende che si ritirano, le bandiere di un solo club, l\'albo d\'oro di Pallone d\'Oro e Golden Boy, i ragazzi prodigio del momento', 'Vai avanti fino a… (il pulsante ⏩ accanto ad Avanza): alla prossima partita, alla prossima decisione, a fine mese, all\'apertura del mercato, a fine stagione o a una data. Si ferma da solo quando c\'è da decidere, e puoi fermarlo quando vuoi']],
   ['V.0.97.0', ['Ogni paese straniero arriva fino alla sua ultima categoria: Step 7 inglese, Kreisliga C, Départemental 4, Vijfde Klasse, Klasa C, Division 7, IV. třída, 3. ŽNL, 7. divisjon, campionati prefettizi giapponesi e tutti gli altri', 'Circa 5.500 club nelle categorie inferiori estere, divisi per zona, con promozioni e retrocessioni dalla cima al fondo (negli Stati Uniti, come nella realtà, nessuna)', 'Le categorie inferiori restano leggere: solo risultati, la rosa nasce se ci arrivi tu o se scegli il paese «tutto giocato»']],
   ['V.0.96.0', ['Le categorie inferiori all\'estero: un livello in più in tutti i 27 paesi (in Svezia due), circa 1.500 club nuovi su città vere — Step 5 inglese, Regional Preferente, Régional 1, il resto degli Oberliga, III liga polacca, Ettan e Division 2, JFL e tutti gli altri', 'Promozioni e retrocessioni anche con i livelli nuovi; nelle partite già iniziate i club nascono subito e giocano dalla stagione dopo', 'Sistemato «Vai al risultato» dalla Posta, che si era rotto con i volti della versione 0.94']],
   ['V.0.95.0', ['I club dilettanti nel loro paese vero: oltre 400 squadre che stavano «nel capoluogo» adesso hanno il loro comune (distanze, gironi e Comune più giusti)', 'Nelle partite nuove 455 club reali in più: la Prima Categoria di Lombardia, Liguria, Sardegna, Sicilia e Molise, la Seconda della Sardegna']],
