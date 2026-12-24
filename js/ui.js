@@ -356,7 +356,7 @@ function showClubChoice() {
 
 /* ================= gioco ================= */
 const MENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['gioc', 'Giocatore'], ['allen', 'Allenamento'], ['form', 'Formazione'], ['partita', 'Partita'], ['cal', 'Calendario'], ['squadra', 'Squadra'], ['spog', 'Spogliatoio'],
-  ['comp', 'Competizione'], ['mondo', 'Campionati'], ['naz', 'Nazionali'], ['giov', 'Settore giovanile'], ['vita', 'Vita'], ['social', 'Social'], ['carriera', 'Carriera'], ['salva', '☰ Menu']];
+  ['comp', 'Competizione'], ['mondo', 'Campionati'], ['naz', 'Nazionali'], ['giov', 'Settore giovanile'], ['vita', 'Vita'], ['patr', 'Patrimonio'], ['social', 'Social'], ['carriera', 'Carriera'], ['salva', '☰ Menu']];
 
 function bootGame() {
   TITLE_ON = false;
@@ -1510,6 +1510,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
+  ['V.0.90.0', ['La pagina Patrimonio: patrimonio netto, andamento, investimenti (dal conto deposito alle criptovalute) e beni (dall\'utilitaria alla villa al mare)', 'Il fisco: controlli, redditometro e processo per chi nasconde i soldi', 'Da presidente conti separati: finanziamento soci, compenso, e la classifica dei più ricchi del calcio italiano']],
   ['V.0.89.0', ['Le trattative a fasi: sondaggio, la società che ci pensa, il contratto, un altro club che si inserisce all\'ultimo, le visite mediche', 'Le clausole come in FM: bonus a presenze, gol e obiettivi, plusvalore, prelazione, contributo all\'ingaggio, minutaggio garantito, opzioni, aumenti, rescissoria per l\'estero, bonus fedeltà', 'Da calciatore chiedi le tue clausole trattando; i rapporti fra club pesano: tra rivali storici non si tratta']],
   ['V.0.88.0', ['La partita viva: l\'avversario cambia modulo e mentalità durante la gara (lo leggi nella cronaca)', 'Il carattere in campo: i nervosi rischiano il cartellino, i freddi decidono i finali, il leader suona la carica', 'Il meteo conta: pioggia e neve cambiano la partita e si vedono sul campo 2D']],
   ['V.0.87.0', ['Il rivale personale: un coetaneo dello stesso ruolo, le sfide della stampa sulle cinque partite e i duelli diretti', 'I profili di crescita: precoce, normale, tardivo o longevo (lo staff te lo fa capire verso i 18 anni)', 'Le promesse di inizio stagione per allenatore e dirigente: ambiziose, realistiche o prudenti, con i conti a fine anno']],
