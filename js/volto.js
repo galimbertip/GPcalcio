@@ -32,7 +32,7 @@ function uiFace(p, size, opt) {
   if (greyK > 0.15) hair = fMix(hair, age > 62 ? '#e8e6e1' : '#b9b6b0', greyK);
   const rx = kid ? 13.5 : 11.4 + r() * 2.2, ry = kid ? 14.2 : 14 + r() * 1.6, cy = kid ? 28 : 27, L = 32 - rx, Rr = 32 + rx, top = cy - ry;
   const curly = tone >= 4 ? r() < 0.75 : r() < 0.18;
-  let style = f ? (r() < 0.7 ? 'long' : r() < 0.5 ? 'bun' : 'short') : kid ? (curly ? 'curly' : 'short') : curly ? (r() < 0.5 ? 'curly' : 'buzz') : pick2(r, ['short', 'short', 'side', 'buzz', 'quiff']);
+  let style = f ? (r() < 0.7 ? 'long' : r() < 0.5 ? 'bun' : 'short') : kid ? (curly ? 'curly' : 'short') : curly ? (r() < 0.5 ? 'curly' : 'buzz') : fPick(r, ['short', 'short', 'side', 'buzz', 'quiff']);
   if (!f && !kid && age > 42 && r() < (age - 40) / 35) style = r() < 0.35 ? 'bald' : 'recede';
   const col = p.col || '#3a4256', bg = opt.bg || '#262c3b';
   const beard = !f && age >= 19 && r() < 0.42, stub = beard && r() < 0.45, glasses = age > 30 && r() < 0.12;
@@ -62,7 +62,7 @@ function uiFace(p, size, opt) {
   if (glasses) h += `<g stroke="#20242c" stroke-width="1.1" fill="none"><rect x="23.2" y="${ey - 3.2}" width="8.2" height="6" rx="2.2"/><rect x="32.6" y="${ey - 3.2}" width="8.2" height="6" rx="2.2"/><path d="M31.4 ${ey - 0.6} h1.2"/></g>`;
   return h + '</g></svg>';
 }
-function pick2(r, l) { return l[Math.floor(r() * l.length)]; }
+function fPick(r, l) { return l[Math.floor(r() * l.length)]; }
 function fMix(a, b, k) { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16), m = (s) => [(s >> 16) & 255, (s >> 8) & 255, s & 255];
   const A = m(pa), B = m(pb), c = A.map((v, i) => Math.round(v + (B[i] - v) * k)); return '#' + c.map(v => v.toString(16).padStart(2, '0')).join(''); }
 

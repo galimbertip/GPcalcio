@@ -47,11 +47,12 @@ const FX_GRP = (g, t, L) => { const n = (g || '').trim(); if (!n || n === t) ret
 const FX = (typeof WD !== 'undefined' ? WD : []).map(w => {
   const o = FX_OLD.find(n => n.nat === w.nat), nm = typeof WN !== 'undefined' ? WN[w.nat] : null, lg = [];
   w.t.forEach((t, ti) => t.g.forEach((g, gi) => { const many = t.g.length > 1, L = String.fromCharCode(65 + gi);
-    lg.push({ id: w.nat + (ti + 1) + (many ? L : ''), name: t.n + (many ? ' — ' + FX_GRP(g[0], t.n, L) : ''), lvName: t.n, size: g[1].length, base: t.b, eq: FX_EQ(t.b), sal: t.s, lv: ti, grp: gi, ng: t.g.length, rule: t.r, pro: t.pro, clubs: g[1] }); }));
+    lg.push({ id: w.nat + (ti + 1) + (many ? L : ''), name: t.n + (many ? ' — ' + FX_GRP(g[0], t.n, L) : ''), lvName: t.n, size: g[1].length, base: t.b, eq: FX_EQ(t.b), sal: t.s, lv: ti, grp: gi, ng: t.g.length, rule: t.r, pro: t.pro, clubs: g[1], gen: g[2] ? 1 : 0 }); }));
   return { nat: w.nat, paese: w.paese, lingua: w.lingua, ue: w.ue, eu: w.eu, lg, city: o ? o.city : lg.flatMap(l => l.clubs.map(c => c[1])).filter(Boolean),
     suf: o ? o.suf : ['FC'], nomi: o ? o.nomi : nm ? nm[0] : ['Alex'], cogn: o ? o.cogn : nm ? nm[1] : ['Smith'] };
 }).filter(n => n.lg.length);
-const FXL = {}; FX.forEach(n => n.lg.forEach(l => { FXL[l.id] = Object.assign({ nat: n.nat, paese: n.paese }, l); }));
+// V.0.96.0: le categorie inferiori aggiunte (gen) vanno in fondo all'elenco, così l'indice dei gironi dei salvataggi di prima non cambia
+const FXL = {}; [0, 1].forEach(G => FX.forEach(n => n.lg.forEach(l => { if ((l.gen || 0) === G) FXL[l.id] = Object.assign({ nat: n.nat, paese: n.paese }, l); })));
 const fxLevels = n => { const L = []; n.lg.forEach(l => (L[l.lv] = L[l.lv] || []).push(l)); return L; };
 const FXN = {}; FX.forEach(n => FXN[n.nat] = n);
 function fxBase(c) { return c.nat && FXL[c.lg] ? FXL[c.lg].base : TIERS[c.tier].base; }
@@ -64,16 +65,30 @@ function fxEnsure() {
   const names = new Set(S.clubs.map(c => c.name));
   FX.forEach(n => {
     if (S.lg && S.lg[n.nat] === 'off') return;   // campionato ignorato
-    n.lg.forEach(l => l.clubs.forEach(([nm, city, dz, col]) => {
-      let name = nm; if (names.has(name)) name += ' (' + n.paese + ')'; names.add(name);
-      const str = l.base + (dz || 0) * 0.85 + gauss() * 1.2;
-      const c = { id: S.clubs.length, name, city: city || name.split(' ')[0], tier: l.eq, girone: 100 + Object.keys(FXL).indexOf(l.id), nat: n.nat, lg: l.id,
-        str: Math.round(str * 10) / 10, youth: Math.round((str + 1 + gauss() * 3) * 10) / 10, col: col || pick(COLORI), founded: rint(1870, 1960), trophies: [], fx: 1 };
-      S.clubs.push(c);
-      if (typeof DB !== 'undefined' && DB && typeof dbGenRoster === 'function') fxRoster(c);
-    }));
+    n.lg.forEach(l => fxMakeClubs(n, l, names));
   });
   return true;
+}
+function fxMakeClubs(n, l, names) {
+  l.clubs.forEach(([nm, city, dz, col]) => {
+    let name = nm; if (names.has(name)) name += ' (' + n.paese + ')'; names.add(name);
+    const str = l.base + (dz || 0) * 0.85 + gauss() * 1.2;
+    const c = { id: S.clubs.length, name, city: city || name.split(' ')[0], tier: l.eq, girone: 100 + Object.keys(FXL).indexOf(l.id), nat: n.nat, lg: l.id,
+      str: Math.round(str * 10) / 10, youth: Math.round((str + 1 + gauss() * 3) * 10) / 10, col: col || pick(COLORI), founded: rint(l.gen ? 1900 : 1870, l.gen ? 1990 : 1960), trophies: [], fx: 1 };
+    S.clubs.push(c);
+    if (typeof DB !== 'undefined' && DB && typeof dbGenRoster === 'function') fxRoster(c);
+  });
+}
+// V.0.96.0 — nei salvataggi di prima nascono i club delle categorie inferiori nuove; giocano dalla stagione dopo
+function fxAddLower() {
+  if (!S || !S.clubs || !S.clubs.some(c => c.nat)) return 0;
+  const has = new Set(S.clubs.filter(c => c.nat).map(c => c.lg)), names = new Set(S.clubs.map(c => c.name)), n0 = S.clubs.length;
+  FX.forEach(n => {
+    if (S.lg && S.lg[n.nat] === 'off') return;
+    if (!S.clubs.some(c => c.nat === n.nat)) return;
+    n.lg.forEach(l => { if (l.gen && !has.has(l.id)) fxMakeClubs(n, l, names); });
+  });
+  return S.clubs.length - n0;
 }
 function fxRoster(c) {
   const n = FXN[c.nat]; if (typeof DB === 'undefined' || !DB || (typeof lgLive === 'function' && !lgLive(c))) return;

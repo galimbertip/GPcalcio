@@ -42,7 +42,7 @@ ORDER = list(C.keys())
 RX = {'CZE': {0: [2, None]}, 'DEN': {0: [2, None], 1: [2, None]}, 'CRO': {0: [1, None]}, 'UKR': {0: [2, None], 1: [2, None]}, 'POL': {0: [3, None], 1: [3, None]},
       'SRB': {0: [2, None]}, 'NOR': {0: [2, None], 1: [2, None]}, 'SWE': {0: [2, None]}, 'ROU': {0: [2, None], 1: [4, None]}, 'MEX': {0: [0, None], 1: [2, None]},
       'JPN': {0: [3, None], 1: [2, None]}, 'KSA': {0: [3, None]}, 'GRE': {1: [4, None]}, 'BRA': {2: [4, None]}, 'AUT': {1: [3, None]}, 'GER': {2: [4, None]},
-      'SCO': {3: [1, None]}, 'USA': {0: [0, None], 1: [0, None]}}
+      'SCO': {3: [1, None]}, 'USA': {0: [0, None], 1: [0, None], 2: [0, None]}}
 
 HEX = {'white': '#ffffff', 'red': '#c8102e', 'blue': '#003da5', 'black': '#111111', 'yellow': '#ffd100', 'green': '#00843d', 'navy': '#14254a', 'sky blue': '#6cabdd',
        'claret': '#7a263a', 'orange': '#f07d00', 'gold': '#d8a42a', 'purple': '#4b306a', 'amber': '#ffbf00', 'maroon': '#6c1d45', 'violet': '#6a3d9a', 'pink': '#f4a6c0',
@@ -107,6 +107,132 @@ def city_it(c, nat=None):
     c = re.sub(r' (upon|im|am|an der|de la Plana|de Llobregat|del Vallès)( .*)?$', '', c)
     return CITY_IT.get(c, c)
 
+# V.0.96.0 — categorie inferiori dei campionati esteri: club generati su città vere (geonamescache, città oltre i 1000 abitanti)
+# per paese: (nome del livello, gironi, squadre per girone, regioni opzionali [(nome girone, [codici admin1])], aggiungi al livello esistente)
+ISO = {'ENG': 'GB', 'SCO': 'GB', 'ESP': 'ES', 'GER': 'DE', 'FRA': 'FR', 'POR': 'PT', 'NED': 'NL', 'BEL': 'BE', 'TUR': 'TR', 'SUI': 'CH', 'AUT': 'AT', 'GRE': 'GR',
+       'CZE': 'CZ', 'DEN': 'DK', 'CRO': 'HR', 'UKR': 'UA', 'POL': 'PL', 'SRB': 'RS', 'NOR': 'NO', 'SWE': 'SE', 'ROU': 'RO', 'BRA': 'BR', 'ARG': 'AR', 'MEX': 'MX',
+       'USA': 'US', 'JPN': 'JP', 'KSA': 'SA'}
+GEN = {
+ 'ENG': [('Step 5 (campionati regionali)', 4, 20, None, 0)], 'SCO': [('East / West of Scotland League', 3, 16, None, 0)],
+ 'ESP': [('Regional Preferente', 4, 18, None, 0)], 'FRA': [('Régional 1', 4, 14, None, 0)],
+ 'GER': [('Oberliga', 5, 18, [('Oberliga Niedersachsen', ['06']), ('Oberliga Westfalen', ['07']), ('Hessenliga', ['05']), ('NOFV-Oberliga Nord', ['16', '11', '12']), ('NOFV-Oberliga Süd', ['13', '14', '15'])], 1)],
+ 'POR': [('Campeonatos Distritais', 4, 16, None, 0)], 'NED': [('Vierde Divisie', 4, 16, None, 0)], 'BEL': [('Eerste Provinciale / Première Provinciale', 4, 16, None, 0)],
+ 'TUR': [('Bölgesel Amatör Lig', 4, 14, None, 0)], 'SUI': [('1. Liga Classic', 3, 16, None, 0)],
+ 'AUT': [('Landesliga', 4, 16, [('Landesliga Niederösterreich', ['03']), ('Landesliga Oberösterreich', ['04']), ('Landesliga Steiermark', ['06']), ('Tiroler Liga', ['07'])], 0)],
+ 'GRE': [('Campionati regionali (EPS)', 4, 14, None, 0)], 'CZE': [('ČFL / MSFL', 2, 18, None, 0)], 'DEN': [('3. division', 1, 12, None, 0)],
+ 'CRO': [('Druga NL', 1, 16, None, 0)], 'UKR': [('Campionato amatoriale', 2, 14, None, 0)], 'POL': [('III liga', 4, 18, None, 0)],
+ 'SRB': [('Srpska liga', 4, 16, None, 0)], 'NOR': [('3. divisjon', 4, 14, None, 0)], 'SWE': [('Ettan', 2, 16, None, 0), ('Division 2', 4, 14, None, 0)],
+ 'ROU': [('Liga IV', 4, 16, None, 0)], 'BRA': [('Campionati statali (Série A2)', 4, 16, None, 0)], 'ARG': [('Primera C / Regional Amateur', 3, 18, None, 0)],
+ 'MEX': [('Liga TDP', 4, 16, None, 0)], 'USA': [('USL League Two', 4, 16, None, 0)], 'JPN': [('Japan Football League', 1, 16, None, 0)],
+ 'KSA': [('Saudi Second Division', 2, 16, None, 0)],
+}
+GEN_PAT = {
+ 'ENG': ['{} Town', '{} United', '{} FC', '{} Athletic', '{} Rovers'], 'SCO': ['{} Juniors', '{} Thistle', '{} United', '{} Amateurs'],
+ 'ESP': ['CD {}', 'UD {}', 'CF {}', 'SD {}', 'Atlético {}', 'Club Deportivo {}'], 'FRA': ['US {}', 'AS {}', 'FC {}', 'ES {}', 'Stade {}', 'Olympique {}'],
+ 'GER': ['SV {}', 'TSV {}', 'FC {}', 'SpVgg {}', 'VfB {}', 'TuS {}', 'SC {}'], 'POR': ['GD {}', 'SC {}', 'CD {}', 'FC {}', 'AD {}', 'União {}'],
+ 'NED': ['VV {}', 'SV {}', 'RKSV {}', 'SC {}', 'VV {} Boys'], 'BEL': ['KFC {}', 'RFC {}', 'SK {}', 'RC {}', 'VC {}'],
+ 'TUR': ['{}spor', '{} Belediyespor', '{} Gençlikspor', '{} İdmanyurdu'], 'SUI': ['FC {}', 'SC {}', 'FC {} 1912'],
+ 'AUT': ['SV {}', 'SC {}', 'ASK {}', 'USV {}', 'ATSV {}'], 'GRE': ['AO {}', 'PAS {}', 'Asteras {}', 'Atromitos {}', 'Doxa {}'],
+ 'CZE': ['FK {}', 'SK {}', 'TJ {}', 'MFK {}'], 'DEN': ['{} IF', '{} BK', '{} FC', '{} B'], 'CRO': ['NK {}', 'HNK {}'], 'UKR': ['FK {}', 'FC {}', 'Kolos {}', 'Ahrobiznes {}'],
+ 'POL': ['KS {}', 'Unia {}', 'Sparta {}', 'Orzeł {}', 'Start {}', 'Pogoń {}'], 'SRB': ['FK {}', 'OFK {}', 'Radnički {}', 'Mladost {}'],
+ 'NOR': ['{} IL', '{} FK', '{} IF', '{} BK'], 'SWE': ['{} IF', '{} FF', 'IFK {}', '{} BK', '{} IK'], 'ROU': ['CS {}', 'ACS {}', 'Unirea {}', 'Viitorul {}', 'Progresul {}'],
+ 'BRA': ['{} EC', '{} FC', 'EC {}', 'Esporte Clube {}', 'Atlético {}'], 'ARG': ['Club Atlético {}', 'Sportivo {}', 'Deportivo {}', 'Juventud {}'],
+ 'MEX': ['Club {}', 'Deportivo {}', 'Atlético {}', 'Real {}'], 'USA': ['{} FC', '{} United', 'FC {}', '{} SC'], 'JPN': ['FC {}', '{} SC', '{} FC'],
+ 'KSA': ['{} FC', '{} SC', '{} Club'],
+}
+_GN = None
+def gn_cities(iso):
+    global _GN
+    if _GN is None:
+        import geonamescache
+        _GN = {}
+        for c in geonamescache.GeonamesCache(min_city_population=1000).get_cities().values(): _GN.setdefault(c['countrycode'], []).append(c)
+    return _GN.get(iso, [])
+
+def kd_split(ts, k):
+    if k <= 1 or len(ts) <= 1: return [ts]
+    la = [t['latitude'] for t in ts]; lo = [t['longitude'] for t in ts]; cl = math.cos(math.radians(sum(la) / len(la)))
+    ax = 'latitude' if (max(la) - min(la)) >= (max(lo) - min(lo)) * cl else 'longitude'
+    ts = sorted(ts, key=lambda t: t[ax]); k1 = k // 2; cut = round(len(ts) * k1 / k)
+    return kd_split(ts[:cut], k1) + kd_split(ts[cut:], k - k1)
+
+def dir_label(g, cx, cy, sx, sy):
+    gx = sum(t['longitude'] for t in g) / len(g); gy = sum(t['latitude'] for t in g) / len(g)
+    ns = 'Nord' if gy > cy + 0.25 * sy else 'Sud' if gy < cy - 0.25 * sy else ''
+    ew = 'Est' if gx > cx + 0.25 * sx else 'Ovest' if gx < cx - 0.25 * sx else ''
+    return (ns + '-' + ew if ns and ew else ns or ew or 'Centro')
+
+def gen_tiers(code, tiers_src, used):
+    import random
+    rnd = random.Random('gp' + code)
+    if code not in GEN: return
+    iso = ISO[code]
+    taken = set(); mine = set(used)
+    for t in tiers_src:
+        for g in t['groups']:
+            for cl in g['clubs']:
+                mine.add(cl['name'])
+                for w in [cl.get('city') or ''] + re.findall(r"[\wÀ-ÿ'-]+", cl['name']): taken.add(w.split(',')[0].strip().lower())
+    allc = gn_cities(iso)
+    if code in ('ENG', 'SCO'):   # Gran Bretagna: Scozia (admin1 SCT) e Inghilterra (ENG) separate
+        allc = [c for c in allc if c['admin1code'] == ('SCT' if code == 'SCO' else 'ENG')]
+    if code == 'UKR': allc = [c for c in allc if c['admin1code'] not in ('11', '20', '05', '14')]   # Crimea, Sevastopoli, Donetsk e Luhansk: nessun calcio ucraino oggi
+    allc = sorted(allc, key=lambda c: -c['population'])
+    big = [b for b in allc if b['population'] >= 20000]
+    def nearbig(c):
+        for b in big:
+            if b['population'] <= 3 * c['population']: break
+            r = 0.16 if b['population'] > 700000 else 0.1 if b['population'] > 150000 else 0.06
+            if abs(b['latitude'] - c['latitude']) < r and abs(b['longitude'] - c['longitude']) < r * 1.5: return True
+        return False
+    ok = []
+    for c in allc:   # niente quartieri: scarta una località vicina a una molto più grande
+        nm = c['name']
+        if re.search(r'\d|District|Arrondissement|-ku$|-shi$|Ward|County|Municipality|Rejon|Borough|Bezirk', nm) or nm.lower() in taken: continue
+        if any(a.lower() in taken for a in (c.get('alternatenames') or [])[:40] if len(a) > 3): continue
+        if nearbig(c): continue
+        if code in ('KSA', 'GRE', 'JPN', 'UKR', 'SRB', 'CRO', 'ARG', 'MEX', 'BRA', 'USA'):
+            if code in ('KSA', 'GRE', 'JPN'):
+                import unicodedata
+                c = dict(c, name=re.sub(r"[’‘ʻʼ`]", "", ''.join(ch for ch in unicodedata.normalize('NFKD', nm) if not unicodedata.combining(ch))))
+        ok.append(c)
+    pool = ok
+    pats = GEN_PAT.get(code, ['FC {}'])
+    for (lvname, ng, per, regions, append) in GEN[code]:
+        groups = []
+        if regions:
+            for (gname, codes) in regions:
+                cand = [c for c in pool if c['admin1code'] in codes][:per * 2]
+                pick = sorted(rnd.sample(cand, min(per, len(cand))), key=lambda c: -c['population']) if cand else []
+                groups.append((gname, pick))
+        else:
+            cand = pool[:int(ng * per * 2.2)]
+            pick = rnd.sample(cand, min(ng * per, len(cand)))
+            parts = kd_split(pick, ng)
+            lo = [t['longitude'] for t in pick]; la = [t['latitude'] for t in pick]
+            cx, cy = sum(lo) / len(lo), sum(la) / len(la); sx, sy = max(lo) - min(lo), max(la) - min(la)
+            labs = [dir_label(g, cx, cy, sx, sy) for g in parts] if ng > 1 else ['']
+            if len(set(labs)) < len(labs): labs = ['Girone ' + chr(65 + i) for i in range(ng)]
+            groups = [(lvname + (' — ' + l if l else ''), g) for l, g in zip(labs, parts)]
+        sel = {id(c) for _, g in groups for c in g}
+        pool = [c for c in pool if id(c) not in sel]
+        outg = []
+        for gname, g in groups:
+            cls = []
+            for c in g:
+                nm = None
+                for _ in range(12):
+                    n = rnd.choice(pats).format(c['name'])
+                    if n not in mine: nm = n; break
+                if not nm: continue
+                mine.add(nm)
+                cls.append({'name': nm, 'city': c['name'], 'colors': None, 'capacity': int(300 + c['population'] / 25), 'bTeam': False, 'gen': 1})
+            outg.append({'name': gname, 'clubs': cls, 'gen': 1})
+        if append and tiers_src:
+            tiers_src[-1]['groups'] = tiers_src[-1]['groups'] + outg; tiers_src[-1]['name'] = lvname
+        else:
+            tiers_src.append({'name': lvname, 'level': (tiers_src[-1]['level'] + 1) if tiers_src else 1, 'groups': outg, 'gen': 1})
+
 def main():
     out = []
     mods = {}
@@ -128,6 +254,7 @@ def main():
                 prev['groups'] = prev['groups'] + t['groups']; prev['name'] = prev['name'].split('(')[0].strip() + ' / ' + t['name'].split('(')[0].strip()
                 continue
             tiers_src.append(t)
+        gen_tiers(code, tiers_src, used)
         bases, sals, rules = list(bases), list(sals), list(rules)
         while len(bases) < len(tiers_src): bases.append(max(24, bases[-1] - (5 if bases[-1] > 50 else 4))); sals.append(round(sals[-1] * 0.5, 3))
         for li in range(len(rules), len(tiers_src) - 1):   # regole di default: retrocedono abbastanza squadre per promuovere tutte le prime dei gironi sotto
@@ -160,7 +287,7 @@ def main():
                     used.add(nm)
                     z = (math.log(cl['capacity']) - mu) / (sd or 1) if cl.get('capacity') and caps else -0.3
                     cl_out.append([nm, city_it(cl.get('city') or ''), round(max(-3.5, min(4.5, 1.7 * z)), 1), hexes(cl.get('colors')), 1 if cl.get('bTeam') else 0])
-                groups.append([g.get('name') or '', cl_out])
+                groups.append([g.get('name') or '', cl_out] + ([1] if g.get('gen') else []))
             rule = rules[li] if li < len(rules) else None
             tiers.append({'n': t['name'], 'b': bases[li], 's': sals[li], 'g': groups, 'r': rule, 'pro': 1 if li < prolv else 0})
         out.append({'nat': code, 'paese': paese, 'lingua': lingua, 'ue': ue, 'eu': eu, 't': tiers, 'src': d.get('season')})
