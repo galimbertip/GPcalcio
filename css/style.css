@@ -1,3 +1,6 @@
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/inter-400.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/inter-600.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/inter-700.woff2") format("woff2")}
 /* GPverse — Novanta — stile ispirato ai gestionali calcistici */
 :root{
   --bg:#14161d; --panel:#1e222c; --panel2:#262b37; --line:#323848; --txt:#e6e8ee; --mute:#9097a8;
@@ -5,7 +8,9 @@
   --r:6px; font-size:15px;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:"Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-feature-settings:"cv11","ss01"}
+table,.n,.kv,.money-hint{font-variant-numeric:tabular-nums}
+button,input,select,textarea{font-family:inherit}
 button{font:inherit;cursor:pointer;border:0;border-radius:var(--r);background:var(--panel2);color:var(--txt);padding:.5em 1em}
 button:hover{filter:brightness(1.2)}
 button.pri{background:var(--acc);font-weight:600}
@@ -414,3 +419,19 @@ tr.lm-sub td{background:rgba(127,127,127,.07)}
 .gp .nvmark{flex:none;display:block}.herologo .nvmark{display:block;margin:0 auto}
 .tl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}.tl-o{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;padding:8px 10px}.tl-o span{font-size:.76rem;opacity:.75;font-weight:400}.tl-o.on{border-color:var(--gold,#d4a017);box-shadow:inset 0 0 0 1px var(--gold,#d4a017)}
 .ag-r{display:flex;gap:10px;padding:3px 0;border-bottom:1px solid var(--line);font-size:.88rem;cursor:pointer}.ag-r:last-child{border-bottom:0}.ag-d{min-width:110px;color:var(--mute,#9aa);font-size:.8rem}
+/* V.0.94.0: il volto, i chip e i pulsanti unici */
+.face{display:block;border-radius:50%;flex:none;box-shadow:0 0 0 2px #ffffff18}
+.plh-face .face{box-shadow:0 0 0 3px #ffffff30,0 4px 12px #0008}
+.plh-face{margin-right:-30px;z-index:1;position:relative}
+.face-row{display:flex;align-items:center;gap:12px;margin:4px 0 10px}
+.face-cell{display:flex;align-items:center;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:.08em .62em;font-size:.76rem;font-weight:600;line-height:1.6;background:#ffffff14;color:#d6dae6;border:1px solid #ffffff1c;white-space:nowrap;vertical-align:middle}
+.chip.ok{background:#16653433;color:#6ee7a0;border-color:#16653488}.chip.warn{background:#a1620733;color:#f5c26b;border-color:#a1620788}
+.chip.bad{background:#7f1d1d40;color:#fca5a5;border-color:#7f1d1d99}.chip.gold{background:#ca8a0433;color:#fcd34d;border-color:#ca8a0488}.chip.info{background:#4f46e533;color:#c4b5fd;border-color:#4f46e588}
+.pill{font-weight:600}
+button.has-cost{display:inline-flex;align-items:center;gap:8px}button .cost{font-size:.78em;font-weight:600;padding:.05em .5em;border-radius:999px;background:#0005}
+button.danger,button.no{box-shadow:inset 0 0 0 1px #fca5a540}button.ghost{background:none;box-shadow:inset 0 0 0 1px #ffffff30}
+button .ic{width:16px;height:16px;vertical-align:-3px}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:.08em .62em;font-size:.76rem;line-height:1.6;background:#ffffff14;color:#d6dae6;border:1px solid #ffffff1c;white-space:nowrap;vertical-align:middle}
+.pill.gold{background:#ca8a0433;color:#fcd34d;border-color:#ca8a0488}.pill.meb{background:var(--acc);color:#fff;border-color:transparent}
+.pill.lic-on{background:#238636;color:#fff}.pill.lic-off{background:#2a2f3c;color:var(--mute)}
