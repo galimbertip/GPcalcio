@@ -46,6 +46,18 @@ const AMA_FIX = {
     'LiaPiave': ['Verona', 'San Polo di Piave'], 'Arcella': ['Verona', 'Padova'], 'Godigese': ['Verona', 'Castello di Godego'], 'Baldo Junior Team': ['Verona', 'Affi'],
     'Isola Rizza Roverchiara': ['Roverchiara', 'Isola Rizza'], 'Pedemonte': ['Pedemonte', 'San Pietro in Cariano'], 'Real Valpolicella': ['Verona', 'Marano di Valpolicella'], 'Scaligera': ['Verona', 'Isola della Scala'],
     'Union Cologna Minerbe': ['Minerbe', 'Cologna Veneta'], 'United Borgoricco Campetra': ['Verona', 'Borgoricco'], 'Galliera Veneta': ['Galliera', 'Galliera Veneta'] },
+  mig1110: {
+    'Aurora Cantalupo': ['Cantalupo Ligure', 'Cerro Maggiore'], 'Autovip San Mauro Calcio': ['Torino', 'San Mauro Torinese'], 'Aygreville': ['Torino', 'Aymavilles'], 'Briga': ['Torino', 'Briga Novarese'],
+    'Calcio Settimo': ['Settimo Vittone', 'Settimo Torinese'], 'Città di Casale': ['Casale Corte Cerro', 'Casale Monferrato'], 'Fulgor Chiavazzese': ['Torino', 'Biella'], 'Novaromentin': ['Torino', 'Romentino'],
+    'Pro Eureka': ['Torino', 'Settimo Torinese'], 'Albese': ['Torino', 'Alba'], 'Cheraschese': ['Torino', 'Cherasco'], 'Monregale': ['Torino', 'Mondovì'],
+    'Ovadese': ['Torino', 'Ovada'], 'Polisportiva Gaviese': ['Torino', 'Gavi'], 'Pro Villafranca': ['Villafranca Piemonte', "Villafranca d'Asti"], 'Spartak San Damiano': ['Torino', "San Damiano d'Asti"],
+    'Feriolo': ['Torino', 'Baveno'], 'Juventus Domo': ['Torino', 'Domodossola'], "Olimpia Sant'Agabio": ['Torino', 'Novara'], 'Valle Cervo San Lorenzo': ['Torino', 'Andorno Micca'],
+    'Atletico C.B.N.': ['Torino', 'Nole'], 'Carrara 90': ['Carrara', 'Torino'], 'Union Bb Vallesusa': ['Torino', 'Bussoleno'], 'Bisalta': ['Torino', 'Chiusa di Pesio'],
+    'Boves Mdg Cuneo': ['Cuneo', 'Boves'], 'Pedona Borgo': ['Torino', 'Borgo San Dalmazzo'], 'S.Sebastiano': ['Torino', 'Fossano'], 'S.Secondo': ['Torino', 'San Secondo di Pinerolo'],
+    'Saviglianese': ['Torino', 'Savigliano'], 'Valle Varaita': ['Torino', 'Verzuolo'], 'Acqui': ['Torino', 'Acqui Terme'], 'Annonese': ['Torino', 'Castello di Annone'],
+    'Arquatese Valli Borbera': ['Torino', 'Arquata Scrivia'], 'Frugarolese': ['Torino', 'Frugarolo'], 'Monferrato': ['Torino', 'San Salvatore Monferrato'], 'Novese': ['Torino', 'Novi Ligure'],
+    'Sale': ['Torino', 'Sale'], 'Santostefanese': ['Santo Stefano Roero', 'Santo Stefano Belbo'], 'Sporting Club': ['Torino', 'Beinasco'], 'Pertusa': ['Pertusio', 'Torino'],
+    'Azzurra': ['Cuneo', 'Morozzo'], 'Roretese': ['Cuneo', 'Cherasco'], 'Beppe Viola Calcio': ['Viola', 'Torino'] },
 };
 /* V.0.108.0: club che ora hanno il nome di oggi. Nei salvataggi di prima si rinominano, altrimenti a fine stagione,
    quando le categorie si completano coi club veri, entrerebbero una seconda volta col nome nuovo. */

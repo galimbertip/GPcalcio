@@ -1,0 +1,68 @@
+# GPverse · Novanta — V.0.111.0 — Piemonte e Valle d'Aosta fino alla Terza Categoria, stagione 2026/27: gli 8 gironi di Seconda, i 16 di Terza e le squadre di Promozione e Prima che mancavano.
+# Formato: «@categoria Regione-Girone città-di-riferimento», poi «nome | comune» separati da «;» (col comune il nome resta com'è scritto).
+# Fonti: LND Piemonte Valle d'Aosta, calendari di Eccellenza, Promozione, Prima e Seconda (6 e 17/8/2026) e di Terza delle delegazioni (settembre 2026), coi campi di gioco.
+# Mancano di proposito le seconde squadre e le Under 21, che hanno la prima squadra più in alto.
+# Le valdostane di Terza giocano nel girone di Ivrea, le biellesi in quello di Vercelli.
+# Da confermare (si è usato il campo di gioco o la zona): Sporting 590, Real Granos, Morevilla, San Giorgio Beinasco, Quincitava, Circolo da Giau, San Remigio, Blu Action, Elledi, Boys e Girls Ovada.
+@5 Piemonte-B Torino
+Carrara 90 | Torino; CGC Aosta | Aosta
+@6 Piemonte-A Novara
+Varzese | Varzo; Romagnano Calcio | Romagnano Sesia; Sizzano | Sizzano; Valduggia | Valduggia; Varalpombiese 1925 | Varallo Pombia
+@6 Piemonte-B Torino
+Caselle 1919 | Caselle Torinese; Ciriè 1946 | Ciriè; Saint-Christophe | Saint-Christophe; Agliè | Agliè; Sangiustese Canavese | San Giusto Canavese; Bosconerese | Bosconero; Castiglione Torinese | Castiglione Torinese
+@6 Piemonte-C Vercelli
+Cameri | Cameri; Ozzano Ronzonese | Ozzano Monferrato; River Sesia | Recetto; Rmantin | Garbagna Novarese; Bollengo | Bollengo; Borgolavezzaro | Borgolavezzaro; Ponderano | Ponderano; Valdilana Biogliese | Valdilana; Valle Elvo | Occhieppo Inferiore
+@6 Piemonte-D Torino
+Moncalieri 1953 | Moncalieri; Caselette | Caselette; Orbassano | Orbassano; San Giorgio Torino | Torino
+@6 Piemonte-E Torino
+Vigone | Vigone; San Bernardo Carmagnola | Carmagnola; Tetti Francesi Rivalta | Rivalta di Torino; Luserna | Luserna San Giovanni; Nichelino Hesperia | Nichelino; Perosa | Perosa Argentina; Piossasco | Piossasco; Pro Polonghera | Polonghera; Villastellone Carignano | Villastellone
+@6 Piemonte-G Asti
+Costigliole | Costigliole d'Asti; Don Bosco Asti | Asti; Felizzano 1920 | Felizzano; Fortitudo Occimiano | Occimiano; Mezzaluna Villanova | Villanova d'Asti; Atletico Acqui | Acqui Terme; Duomo Chieri | Chieri; Fulvius 1908 | Valenza; Libarna | Serravalle Scrivia; PSG Chieri | Chieri; San Giacomo Chieri | Chieri
+@7 Piemonte-A Verbania
+Esio Verbania | Verbania; Fomarco Don Bosco Pievese | Pieve Vergonte; Fondotoce | Verbania; Mezzomerico | Mezzomerico; Riviera d'Orta | Orta San Giulio; Provigezzo | Santa Maria Maggiore; Virtus Mulino Cerano | Cerano; Agrano | Omegna; Vogogna | Vogogna; Casale Corte Cerro | Casale Corte Cerro; Mergozzese | Mergozzo; Montecrestese | Montecrestese; Pernatese 1928 | Novara; Voluntas Suna | Verbania
+@7 Piemonte-B Ivrea
+Leinì | Leini; Vigliano | Vigliano Biellese; Pont Donnas | Donnas; Saint-Vincent Châtillon | Saint-Vincent; Strambinese 1924 | Strambino; Torri Biellesi | Candelo; Valchiusella | Vistrorio; Aosta 511 | Aosta; Chivasso Calcio | Chivasso; Grand Combin | Roisan; Junior Torrazza | Torrazza Piemonte; River Plaine | Brissogne; Santhià 1903 | Santhià; Settimo Academy | Settimo Torinese
+@7 Piemonte-C Asti
+Auxilium San Luigi | Torino; Buttiglierese 95 | Buttigliera d'Asti; Diavoletti Vercelli | Vercelli; Nuova Astigiana | Asti; SCA Asti | Asti; Sciolze | Sciolze; Sporting Borgolavezzaro | Borgolavezzaro; Calliano Monferrato | Calliano (AT); Canadà | Vercelli; CMC Montiglio Monferrato | Montiglio Monferrato; Marentinese | Marentino; Palestro | Palestro; San Rocco Novara | Novara; Vianney | Torino
+@7 Piemonte-D Torino
+Locana | Locana; Pertusio | Pertusio; San Donato Torino | Torino; Valmalone | Levone; Promo Sport Team | Torino; San Paolo Torino | Torino; Virtus Cenisia | Torino; Atletico Robassomero | Robassomero; Barracuda | Torino; Brunetta | Torino; Centrocampo | Torino; Cit Turin LDE | Torino; Leonida Esperanza | Ciriè; Torino United Academy | Torino
+@7 Piemonte-E Torino
+Caprie Green Club | Caprie; Giaveno Coazze | Giaveno; Go Sport Grugliasco | Grugliasco; Olympic Collegno | Collegno; Chianocco | Chianocco; Sant'Ignazio Sport | Torino; Sisport | Torino; Academy Bacigalupo | Torino; Beiborg | Beinasco; Bricherasio Bibiana | Bricherasio; Bruinese | Bruino; Resistenza Granata | Torino; Roletto Val Noce | Roletto; Villar Perosa | Villar Perosa
+@7 Piemonte-F Alba
+Cambiano | Cambiano; Cortemilia | Cortemilia; Piobesi d'Alba | Piobesi d'Alba; Montatese | Montà; Pralormo | Pralormo; San Luigi Santena | Santena; Valfenera | Valfenera; Accademia Alba | Alba; Elledi | Carmagnola; Onnisport Club | Nichelino; Pecetto | Pecetto Torinese; Polisport Castagnole | Castagnole Piemonte; San Giuseppe Riva | Riva presso Chieri
+@7 Piemonte-G Cuneo
+Manta | Manta; Benese | Bene Vagienna; Bernezzo | Bernezzo; Castellettese Stura | Castelletto Stura; Lagnasco | Lagnasco; Olimpic Saluzzo 1957 | Saluzzo; San Chiaffredo | Busca; Caraglio | Caraglio; Giovanile Genola | Genola; Piazza Mondovì | Mondovì; Polisportiva Trinità | Trinità; San Biagio Centallo | Centallo; Sporting Savigliano | Savigliano; Valtanaro Bagnasco | Bagnasco
+@7 Piemonte-H Alessandria
+Pro Molare | Molare; Casalnoceto | Casalnoceto; Deportivo Bistagno | Bistagno; Mornese Oltregiogo | Mornese; Nizza Vallebelbo | Nizza Monferrato; Rocca Grimalda | Rocca Grimalda; Tassarolo | Tassarolo; Boschese | Bosco Marengo; Castelnovese Castelnuovo | Castelnuovo Scrivia; Garbagna | Garbagna; Luese Cuccaro | Lu e Cuccaro Monferrato; Moranese 1908 | Morano sul Po; Spinettese | Alessandria; Solero | Solero
+@8 Piemonte-Asti Asti
+Academy Canale | Canale; Real Astigiana | Montechiaro d'Asti; Santena 2014 | Santena; Trofarello 1927 | Trofarello; USAF Favari | Poirino; Astense | Asti; Castelnuovo Don Bosco | Castelnuovo Don Bosco; Mombercelli | Mombercelli; Union Refrancore | Refrancore; Valle Tanaro | Cerro Tanaro; Bergamasco | Bergamasco
+@8 Piemonte-Vercelli Vercelli
+La Cervo | Castelletto Cervo; Lessona | Lessona; Pollone | Pollone; Scuole Cristiane | Vercelli; Sporting Santhià | Santhià; Sporting 590 | Cavagnolo; Tronzano United | Tronzano Vercellese; Costanzana 1927 | Costanzana; Brandizzo | Brandizzo; Valsessera | Crevacuore
+@8 Piemonte-Cuneo-A Saluzzo
+Pro Brossasco | Brossasco; Calcistica Enviese | Envie; Tarantasca 2018 | Tarantasca; Cavallermaggiore | Cavallermaggiore; Villanova Solaro | Villanova Solaro; Albatros Savigliano | Savigliano; Cervignasco | Saluzzo; Futsal Savigliano | Savigliano; Morevilla | Moretta; Racco 86 | Racconigi; Vottignasco | Vottignasco; Accademia Cavourese | Cavour
+@8 Piemonte-Cuneo-B Cuneo
+Cussanio | Fossano; Roccavione | Roccavione; San Bernardo Cervasca | Cervasca; Unione Sportiva 2000 | Bernezzo; Valle Stura | Demonte; Villafalletto | Villafalletto; Il Movi Centallo | Centallo; JAC Cuneo | Cuneo; Villar 2025 | Villar San Costanzo; Auxilium Cuneo | Cuneo; Madonna delle Grazie | Cuneo; Sandamianese | San Damiano Macra; Virtus Busca | Busca
+@8 Piemonte-Cuneo-C Mondovì
+Giovanile Carrù Magliano | Carrù; Passatore | Cuneo; Margaritese | Margarita; 2RG Roata Rossi | Cuneo; San Pedro | Montanera; Mondovì Villanova | Villanova Mondovì; Ama Brenta Ceva | Ceva; Clavesana 1960 | Clavesana; Beinette | Beinette; Dogliani | Dogliani; Olmense | Cuneo
+@8 Piemonte-Cuneo-D Alba
+Alba Futsal | Alba; CB Sport Caramagna | Caramagna Piemonte; Ceresole d'Alba | Ceresole Alba; Sommarivese | Sommariva del Bosco; Stella Maris Alba | Alba; Neive 1997 | Neive; Bandito Sportgente | Bra; Castagnolese | Castagnole delle Lanze; Cisterna d'Asti | Cisterna d'Asti; Langa Calcio | Grinzane Cavour; Lions United Alba | Alba; Roerolanze | Vezza d'Alba; Orange Cervere | Cervere
+@8 Piemonte-Torino-A Torino
+CUS Torino | Torino; Auxilium Don Bosco Rivoli | Rivoli; Beinasco | Beinasco; Blu Action | Orbassano; Almese | Almese; Rubiana | Rubiana; San Giorgio Beinasco | Beinasco; Nuova Givolettese | Givoletto; Don Bosco Rivoli | Rivoli; Atletico Mirafiori | Torino; Calcio Ruffini | Torino; New Santos Torino | Torino
+@8 Piemonte-Torino-B Moncalieri
+Absolute Moncalieri | Moncalieri; Andezeno | Andezeno; Nichelino FC | Nichelino; PGS Leo Chieri | Chieri; Stupinigi | Nichelino; City Car | Nichelino; Pavarolo | Pavarolo; San Remigio | Moncalieri; Real Torino 2014 | Torino
+@8 Piemonte-Torino-C Torino
+Parella | Torino; Diaspora Torino | Torino; Rapid Torino | Torino; Real 909 | Torino; Bacigalupo | Torino; Sportorino | Torino; Atletico Immacolata | Torino; Steaua Torino | Torino; Sis Lesna | Torino
+@8 Piemonte-Torino-D Torino
+Borgo Cavour | Torino; Dorina | Torino; Polisportiva Dora Torino | Torino; Real Orione | Torino; Rovers Granata | Torino; Antonelliana | Torino; ASD Mali Torino | Torino; Auxilium Valdocco | Torino; Franceschina | Torino; River 1951 | Torino
+@8 Piemonte-Pinerolo Pinerolo
+Academy Luserna | Luserna San Giovanni; Atletico Volvera | Volvera; Chisone | Pinerolo; Perosa Football Academy | Perosa Argentina; Scalenghe | Scalenghe; Sportinsieme Piobesi | Piobesi Torinese; Acaja Pinerolo | Pinerolo; Circolo da Giau | Piobesi Torinese; Pinasca | Pinasca; Rivese | Pinerolo; Sporting Piscina | Piscina
+@8 Piemonte-Alessandria-A Alessandria
+Alessandria Lions 2014 | Alessandria; Atletico Fraschetta | Alessandria; Castelpiovera | Alluvioni Piovera; Real Cerrina | Cerrina Monferrato; Sici Vado Oratori Valenza | Valenza; Villanova Monferrato | Villanova Monferrato; Atletico Gerbidi | Alessandria; Fortuna Melior | Bosco Marengo; Casal Cermelli 2025 | Casal Cermelli; Quargnento | Quargnento; San Giuliano Nuovo | Alessandria; Valmadonna | Alessandria; Borgo San Martino | Borgo San Martino
+@8 Piemonte-Alessandria-B Tortona
+Merella | Novi Ligure; Mario Denegri | Predosa; Pozzolese | Pozzolo Formigaro; Volpedo | Volpedo; Vignolese Vignole Borbera | Vignole Borbera; Bistagno Valle Bormida | Bistagno; Boys e Girls Ovada | Ovada; Cabella Alta Val Borbera | Cabella Ligure; Cassano Due Valli | Cassano Spinola; La Bollente Acqui | Acqui Terme; Tiger Novi | Novi Ligure; Villaromagnano | Villaromagnano
+@8 Piemonte-Verbania Verbania
+Armeno | Armeno; Crodo | Crodo; Cureggio | Cureggio; Maggiora | Maggiora; Ameno | Ameno; Crevolese | Crevoladossola; Masera | Masera; San Maurizio d'Opaglio | San Maurizio d'Opaglio; Soccer Gattico Veruno | Gattico-Veruno; Verbania Olympia | Verbania; Meina | Meina
+@8 Piemonte-Novara Novara
+Lenta | Lenta; Fara | Fara Novarese; Libertas Rapid | Novara; San Giacomo Novara | Novara; Real Granos | Novara; Sporting Trecate | Trecate; Voluntas Novara | Novara; Veveri 1974 | Novara; Pratese | Prato Sesia; Barengo | Barengo; Casalino 1964 | Casalino; Libertas Vaprio | Vaprio d'Agogna; Lumellogno | Novara; Caltignaga | Caltignaga
+@8 Piemonte-Ivrea Ivrea
+La Chivasso | Chivasso; Rondissone | Rondissone; Foglizzese | Foglizzo; Castellamonte | Castellamonte; La Romanese | Romano Canavese; Grand Paradis | Saint-Pierre; Valdigne | Morgex; Montalto Dora | Montalto Dora; Quincitava | Quincinetto; Sporting Issogne | Issogne; Chambave | Chambave
