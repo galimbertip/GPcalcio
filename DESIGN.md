@@ -1773,9 +1773,16 @@ Nella pagina Social, "Giornali e televisioni che ti seguono" e "Chi parla della 
 - **Nomi e comuni corretti**: undici rinominate (`AMA_REN`, `S.renV` 1120) e i paesi in `AMA_FIX.mig1120`.
 - Sedi da confermare: Panchina, Colli 2024, Valsecca, Madonnetta, Real Betti, Athletic Betti, Leudi, Riese Chiavari, Virtus Don Bosco.
 
+## V.0.113.0 — l'Emilia-Romagna fino alla Terza
+
+- **Dall'Eccellenza alla Terza, stagione 2026/27**, in `data/ama/emilia_1130.txt` (613 squadre): 2 gironi di Eccellenza, 4 di Promozione, 8 di Prima, 14 di Seconda e quelli di Terza di Piacenza, Parma, Reggio Emilia, Modena, Ferrara, Bologna, Ravenna, Forlì-Cesena e Rimini, dal C.U. 12 del Comitato Regionale e dagli elenchi campi delle delegazioni. Escluse seconde squadre e Under 21.
+- **Comuni veri**: in Prima e Seconda erano quasi tutti a caso, in Eccellenza molti a «Bologna» (`AMA_FIX.mig1130`). Aggiunti al pacchetto dei comuni Cesenatico, Forlimpopoli e San Marino, che mancavano.
+- **Riallineamento**: tolte 14 squadre fuse, scomparse o doppie, tredici rinominate (`AMA_REN`, `S.renV` 1130), spostate promosse e retrocesse. Corretti anche tre club di altre regioni finiti in Emilia: Castiglionese, Posta Fibreno, Atletico Torrenova.
+- Sedi da confermare: Atletico Marecchia, Latino, Real Montefeltro, Polisportiva 2000 Cervia, Athletic Poggio, Atletic Frampula, Valverde.
+
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
-  - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0). Nell'ordine: Emilia-Romagna, Toscana, Umbria, Marche; Lazio, Abruzzo, Molise; Campania, Puglia, Basilicata, Calabria; Sicilia, Sardegna. Dove Promozione e Prima sono parziali si completano nello stesso giro.
+  - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0), ~~Emilia-Romagna~~ (V.0.113.0). Nell'ordine: Toscana, Umbria, Marche; Lazio, Abruzzo, Molise; Campania, Puglia, Basilicata, Calabria; Sicilia, Sardegna. Dove Promozione e Prima sono parziali si completano nello stesso giro.
   - **Estero:** un paese alla volta, dalla prima categoria ancora generata in giù (`GEN` in `tools/build_world.py`), fin dove le federazioni pubblicano i gironi. Prima va misurato il peso: i club veri di tutti i livelli di 27 paesi sono molte decine di migliaia.
 - **Dalle note del 24/12:** ~~il mercato di allenatori e dirigenti; da calciatore il prestito al posto della cessione~~ (V.0.91.0).
 - ~~**Tattica come in FM27 (nota del 23/12)**~~ (V.0.69.0). Da allargare: ~~istruzioni per la nazionale (CT)~~ (V.0.77.0), ~~per l'Under 21 e le giovanili fino all'Under 15~~ (V.0.78.0); ~~da calciatore le istruzioni del mister che ricevi (ruolo e compiti) e quanto le rispetti; avversari IA con istruzioni proprie visibili nel prepartita; partitella titolari contro riserve per provare le istruzioni~~ (V.0.79.0); ~~schemi sui calci piazzati disegnati nella partita 2D~~ (V.0.81.0, gli angoli).

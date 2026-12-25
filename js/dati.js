@@ -62,6 +62,65 @@ const AMA_FIX = {
     'Sori': ['Genova', 'Sori'], 'Calvarese': ['Genova', 'San Colombano Certenoli'], 'Caperanese': ['Genova', 'Chiavari'], 'Ceparana': ['La Spezia', 'Bolano'],
     'Riccò le Rondini': ['La Spezia', 'Riccò del Golfo di Spezia'], 'San Lazzaro Lunense': ['La Spezia', 'Sarzana'], 'Sporting Club Aurora': ['La Spezia', 'Sestri Levante'], 'Golfo Dianese 1923': ['Savona', 'Diano Marina'],
     'Segesta Sestri Levante': ['La Spezia', 'Sestri Levante'], 'San Bartolomeo Cervo': ['Savona', 'San Bartolomeo al Mare'], 'Sciarbo & Cogo': ['Genova', 'Cogoleto'] },
+  mig1130: {
+    'Agazzanese': ['Bologna', 'Agazzano'], 'Arcetana': ['Bologna', 'Scandiano'], 'Atletic Cdr Mutina': ['Bologna', 'Campogalliano'], 'Bobbiese': ['Bologna', 'Bobbio'],
+    'Castellana Fontana': ['Bologna', 'Castel San Giovanni'], 'Fidentina Borgo San Donnino': ['Bologna', 'Fidenza'], 'Pontenurese': ['Bologna', 'Pontenure'], 'S. Agostino': ['Bologna', 'Terre del Reno'],
+    'Vis Cittadella': ['Cittadella', 'Modena'], 'Futball Cava Ronco': ['Bologna', 'Forlì'], 'Inter Sm Sammaurese': ['Bologna', 'San Mauro Pascoli'], 'Massa Lombarda': ['Massa', 'Massa Lombarda'],
+    'Osteria Grande': ['Bologna', 'Castel San Pietro Terme'], 'Pietracuta': ['Bologna', 'San Leo'], 'San Marino Calcio': ['Bologna', 'San Marino'], 'Sanpaimola': ['Bologna', 'Conselice'],
+    'Savignanese': ['Savignano sul Panaro', 'Savignano sul Rubicone'], 'Valsanterno 2009': ['Bologna', 'Borgo Tossignano'], 'Castiglionese': ['Castiglione dei Pepoli', 'Castiglion Fiorentino'], 'Edelweiss Jolly': ['Bologna', 'Forlì'],
+    'Falkgalileo': ['Bologna', 'Reggio Emilia'], 'Granamica': ["Granarolo dell'Emilia", 'Minerbio'], 'MSP Calcio': ['Bologna', 'Monte San Pietro'], 'Reno': ['Casalecchio di Reno', 'Ravenna'],
+    'X Martiri': ['Comacchio', 'Ferrara'], 'Atletico Torrenova': ['Casalecchio di Reno', 'Roma'], 'Posta Fibreno': ['Casalecchio di Reno', 'Posta Fibreno'], 'Sorbolo Biancazzurra': ['San Prospero', 'Sorbolo Mezzani'],
+    'Accademia Marignanese': ['Tizzano Val Parma', 'San Giovanni in Marignano'], 'Anzolavino Calcio': ['Lugo', "Anzola dell'Emilia"], 'Arquatese': ["Lugagnano Val d'Arda", "Castell'Arquato"], 'Atletico SPM Calcio': ['Gambettola', 'San Cesario sul Panaro'],
+    'Bando': ['San Lazzaro di Savena', 'Argenta'], 'Basca 2002': ['Fusignano', 'San Giorgio di Piano'], 'Basilicastello': ['Vigarano Mainarda', 'Montechiarugolo'], 'Bellariva Virtus': ['Riccione', 'Rimini'],
+    'Boca Barco': ['San Leo', 'Bibbiano'], 'Boma Fellegara': ['Roncofreddo', 'Scandiano'], 'Borgonovese': ['Bore', 'Borgonovo Val Tidone'], 'C.erika Lavezzola': ['Copparo', 'Conselice'],
+    'Calcio Forlimpopoli 1928': ['Montiano', 'Forlimpopoli'], 'Calcio Pontelagoscuro': ['San Possidonio', 'Ferrara'], 'Ceretolese': ['Solarolo', 'Casalecchio di Reno'], 'Classe': ['Maiolo', 'Ravenna'],
+    'Colombaro': ['Montefiorino', 'Formigine'], 'Crespo Calcio': ['Sala Baganza', 'Valsamoggia'], 'Daino Santa Croce': ['Casalgrande', 'Reggio Emilia'], 'Due Emme 1992': ['Tredozio', 'Mercato Saraceno'],
+    'F.C. Valsa Savignano': ['Montegridolfo', 'Savignano sul Panaro'], 'Fognano Calcio': ['Camposanto', 'Parma'], 'Fosso Ghiaia': ['Borghi', 'Ravenna'], 'Frugesport': ['Fiumalbo', 'Massa Lombarda'],
+    'Gallo': ['Pianello Val Tidone', 'Poggio Renatico'], 'Granata': ['Mirandola', 'Cesenatico'], 'Junior Drago': ['Rocca San Casciano', 'Gossolengo'], 'Junior Finale': ['Fusignano', 'Finale Emilia'],
+    'Levizzano': ['Serramazzoni', 'Castelvetro di Modena'], 'Madonnina Calcio': ['Casalgrande', 'Modena'], 'Marzolara': ['Maranello', 'Calestano'], 'Montombraro 1929': ['Nonantola', 'Zocca'],
+    'Pianta': ['Cadelbosco di Sopra', 'Forlì'], 'Polisportiva il Cervo': ['Montegridolfo', 'Collecchio'], 'Real Salabolognese': ['San Pietro in Casale', 'Sala Bolognese'], 'Reno Molinella 1911': ['Casalecchio di Reno', 'Molinella'],
+    'Rivara': ['Villa Minozzo', 'San Felice sul Panaro'], 'Rumagna': ['Maranello', 'Cesena'], 'S. Ermete 1970': ['Cervia', 'Santarcangelo di Romagna'], 'San Lazzaro A.farnesiana': ['Fontanelice', 'Piacenza'],
+    'San Bartolo Gabicce Mare': ["Castelnovo ne' Monti", 'Gabicce Mare'], 'San Lorenzo Monticelli': ['Parma', "Monticelli d'Ongina"], 'San Secondo 1917': ['Gossolengo', 'San Secondo Parmense'], 'San Vittore': ['Luzzara', 'Cesena'],
+    'Savarna': ['Fontanellato', 'Ravenna'], 'Savena Calcio': ['Fontevivo', 'Bologna'], 'Savio Calcio': ['Baiso', 'Ravenna'], 'Sermide Calcio': ['Tizzano Val Parma', 'Sermide e Felonica'],
+    'Sporting Fiorenzuola': ['Dovadola', 'Fiorenzuola'], 'Stella Azzurra Zolino': ['Cento', 'Imola'], 'Stella Rossa C.borsetti': ['Morciano di Romagna', 'Ravenna'], 'Superga 63': ['Rocca San Casciano', 'Cattolica'],
+    'Tozzona Pedagna': ['Monte San Pietro', 'Imola'], 'Trebbo 1979': ['Fiumalbo', 'Castel Maggiore'], 'Unione Calciocasalese': ["Varano de' Melegari", 'Casalmaggiore'], 'United Montefredente': ['Sasso Marconi', 'San Benedetto Val di Sambro'],
+    'Vecchiazzano': ['Montegridolfo', 'Forlì'], 'Vezzano': ['Maiolo', 'Vezzano sul Crostolo'], 'Viadana': ['Bardi', 'Viadana'], 'Viarolese Sissa': ['Castelnovo di Sotto', 'Sissa Trecasali'],
+    'Vicofertile': ['Solignano', 'Parma'], 'Victoria': ['San Pietro in Casale', 'Rimini'], 'Virtus Libertas': ['Sarmato', 'Reggio Emilia'], 'Vis RF Faventia': ['Gossolengo', 'Faenza'],
+    'Vis S.prospero': ['Formigine', 'San Prospero'], 'Ziano': ['Spilamberto', 'Ziano Piacentino'], 'Afc Santa Maria Codifiume': ['Marzabotto', 'Argenta'], 'Alberonese': ['Goro', 'Cento'],
+    'Amaranto Castel Guelfo': ['Castel Maggiore', 'Castel Guelfo di Bologna'], 'Amici di Stefano 2017': ['Spilamberto', 'Copparo'], 'Antal Pallavicini Uscsi': ['Montegridolfo', 'Bologna'], 'Appennino 2000': ['San Mauro Pascoli', "Castel d'Aiano"],
+    'Argentana': ['Bobbio', 'Argenta'], 'Around Sport': ['Borgo Tossignano', 'Longiano'], 'Arzenta': ['Travo', 'Argenta'], 'Asar Accademia Calcio': ['Saludecio', 'Riccione'],
+    'Astra': ['Riccione', 'Parma'], 'Athletic Club 1969': ['Goro', 'Marzabotto'], 'Athletic Poggio': ['Saludecio', 'Poggio Torriana'], 'Athletic Valli': ['Carpi', 'Mirandola'],
+    'Atletic Frampula': ['Castelvetro Piacentino', 'Forlì'], 'Atletic Progetto Montagna': ["Sant'Ilario d'Enza", "Castelnovo ne' Monti"], 'Atletico Borgo 1993': ['Minerbio', 'Bologna'], 'Balca Poggese': ['Monte San Pietro', 'Poggio Renatico'],
+    'Barcaccia': ['Bologna', 'Canossa'], 'Bobbio 2012 Perino': ['Bobbio', 'Ferriere'], 'Borgo Tuliero': ['Farini', 'Faenza'], 'Centro Polivalente Limidi': ['San Pietro in Cerro', 'Soliera'],
+    'Combisalso': ['Caorso', 'Salsomaggiore'], 'Consandolo Calcio': ['Fontevivo', 'Argenta'], 'Consolata 67': ['Riolo Terme', 'Sassuolo'], 'Corlo': ['Cattolica', 'Formigine'],
+    'Dismano United': ['Fiumalbo', 'Cesena'], 'Dogatese': ['Soragna', 'Ostellato'], 'Eri 96 Baganzola': ['Carpi', 'Parma'], 'Fiumanese': ['Cento', 'Predappio'],
+    "Fly Sant'Antonio 1929": ['Pavullo nel Frignano', 'Medicina'], 'Folgore Futura': ['Talamello', 'Medesano'], 'Fonta Calcio 2011': ['Budrio', 'Fontanellato'], 'Fornace Zarattini': ['Sarsina', 'Ravenna'],
+    'Fossolo 76 Calcio': ['Casalgrande', 'Bologna'], 'Frutteti': ['Fontanelice', 'Ferrara'], 'Funo': ['Montefiorino', 'Argelato'], 'Ghiare': ['Lagosanto', 'Langhirano'],
+    'Giovanili Santerno': ['Ferrara', 'Ravenna'], 'Laghese': ['Castelvetro Piacentino', 'Lagosanto'], 'Latino': ['Castrocaro Terme e Terra del Sole', 'Rimini'], 'Levante': ['Castelnuovo Rangone', 'Brescello'],
+    'Libertas Ghepard Calcio': ["Castell'Arquato", 'Sala Bolognese'], 'Lovers 1997': ['Premilcuore', 'Argelato'], 'Low Street Ponte Nuovo': ['Borgo Tossignano', 'Ravenna'], 'M.t. 1960': ['Fontanelice', 'Montechiarugolo'],
+    'Madonna di Sotto': ['Vigolzone', 'Sassuolo'], 'Marina Calcio': ['San Possidonio', 'Ravenna'], 'Mezzano': ['Galeata', 'Ravenna'], 'Miramare United': ['Casalgrande', 'Rimini'],
+    'Monte Grimano Terme': ['Ferrara', 'Monte Grimano Terme'], 'Montecavolo': ['Borgo Val di Taro', 'Quattro Castella'], 'Morciano Calcio': ['Camposanto', 'Morciano di Romagna'], 'Murri San Lazzaro': ['Bologna', 'San Lazzaro di Savena'],
+    'Olimpia Quartesana': ['Scandiano', 'Ferrara'], 'Original Celtic Bhoys': ['Galeata', 'Reggio Emilia'], 'Ozzano Claterna': ['Canossa', "Ozzano dell'Emilia"], 'Pavullo F.c.f': ['Solarolo', 'Pavullo nel Frignano'],
+    'PGS Smile': ['Budrio', 'Formigine'], 'Pianellese': ['Felino', 'Pianello Val Tidone'], 'Pioppe Calcio': ['Castelvetro di Modena', 'Vergato'], 'Piumazzo 1970': ['Lugo', 'Castelfranco Emilia'],
+    'Pol. Guarda': ['Vigolzone', 'Riva del Po'], 'Polisportiva Capanni': ['Bagnolo in Piano', 'Savignano sul Rubicone'], 'Polisportiva Cognentese': ['Sissa Trecasali', 'Modena'], 'Polisportiva Inzani': ['San Giorgio Piacentino', 'Parma'],
+    'Polisportiva Roteglia': ["Varano de' Melegari", 'Castellarano'], 'Polisportiva Solarese': ['Solarolo', 'Bomporto'], 'Ponte Ronca': ['Casalecchio di Reno', 'Zola Predosa'], 'Pontolliese 1907': ['Massa Lombarda', "Ponte dell'Olio"],
+    'Porretta 1924': ['Gazzola', 'Alto Reno Terme'], 'Porto Fuori Calcio': ['Montecchio Emilia', 'Ravenna'], 'PSP': ['Travo', 'Imola'], 'Puianello': ['Coli', 'Quattro Castella'],
+    'Punta Marina Terme': ['Forlì', 'Ravenna'], 'Rapid Viadana': ['Gatteo', 'Viadana'], 'Rayo Granarolo': ['San Giorgio di Piano', "Granarolo dell'Emilia"], 'Real Bologna': ['Bologna', 'Castenaso'],
+    'Real Dragone': ['Bagnacavallo', 'Palagano'], 'Real Montefeltro': ['Baricella', 'San Leo'], 'Real Morciano': ['Borgo Val di Taro', 'Morciano di Romagna'], 'Real Voltanese F.c': ['Guiglia', 'Lugo'],
+    'Riolese Sportiva': ['Agazzano', 'Riolo Terme'], 'River Delfini 2018': ['Besenzone', 'Rimini'], 'Riverniviano': ['Maiolo', 'Rivergaro'], 'Rubicone Calisese': ['Calendasco', 'Cesena'],
+    'San Bartolomeo in Bosco': ['Castel Guelfo di Bologna', 'Ferrara'], 'San Zaccaria': ['Savignano sul Panaro', 'Ravenna'], 'Saliceta Polisportiva': ['Castrocaro Terme e Terra del Sole', 'Modena'], 'Salicetese': ['Campogalliano', 'Cadeo'],
+    'San Carlo': ['Castel di Casio', 'Cesena'], 'San Colombano Italtex': ['Fontevivo', 'Meldola'], 'San Faustino': ['Caorso', 'Rubiera'], 'San Giuseppe Calcio': ['San Lazzaro di Savena', 'Piacenza'],
+    'San Leo C.s.m': ['San Leo', 'Sorbolo Mezzani'], 'San Paolo': ['Rottofreno', 'Modena'], 'San Polo Calcio (pc)': ['Alta Val Tidone', 'Podenzano'], 'San Polo Calcio (pr)': ['Montechiarugolo', 'Torrile'],
+    'San Prospero': ['San Prospero', 'Correggio'], 'Sannazzarese': ['Zocca', "Monticelli d'Ongina"], 'Santagata Sport': ['Castiglione dei Pepoli', "Sant'Agata sul Santerno"], 'Siepelunga Bellaria': ['Bellaria-Igea Marina', 'Bologna'],
+    'Solignano (mo)': ['Solignano', 'Castelvetro di Modena'], 'Spezzanese': ['Casalecchio di Reno', 'Fiorano Modenese'], 'Sport Club Mezzani': ['Goro', 'Sorbolo Mezzani'], 'Sporting Valsanterno': ['Castelvetro Piacentino', 'Casalfiumanese'],
+    'Torresavio': ['Montecchio Emilia', 'Cesena'], 'Tresigallo Calcio': ['Savignano sul Panaro', 'Tresignana'], 'Ubersetto': ['Casina', 'Fiorano Modenese'], 'Vallalta': ['Bettola', 'Concordia sulla Secchia'],
+    'Valsambro': ['Fabbrico', 'San Benedetto Val di Sambro'], 'Valtarese Calcio': ['Castel di Casio', 'Borgo Val di Taro'], 'Valverde': ['Fontanellato', 'Cesenatico'], 'Vatra': ['San Cesario sul Panaro', 'Lugo'],
+    'Venturina Art': ['San Pietro in Casale', 'Gaggio Montano'], 'Vigolo': ['Marzabotto', 'Piacenza'], 'Virtus Bagnolo': ['Bagnolo Cremasco', 'Bagnolo in Piano'], 'Virtus Calerno': ['Solarolo', "Sant'Ilario d'Enza"],
+    'Virtus Cibeno': ['Riccione', 'Carpi'], 'Virtus Mandrio': ['Poggio Renatico', 'Correggio'], 'Virtus Possidiese': ['Meldola', 'San Possidonio'], 'Virtus San Mauro a Mare': ['Rivergaro', 'San Mauro Pascoli'],
+    'Vita 1907': ['Medolla', 'Faenza'], 'Wild Bagnara': ['Sassuolo', 'Bagnara di Romagna'], 'XII Morelli': ['Vernasca', 'Cento'], 'Airone Petroniano': ['Bologna', 'Calderara di Reno'],
+    'Sporting Valsetta': ['Castiglione dei Pepoli', 'Monzuno'], 'Cesenatico FC': ['Cesena', 'Cesenatico'], 'Monari Nasi San Damaso': ['Travo', 'Modena'], 'Virtus Castelfranco': ['Cattolica', 'Castelfranco Emilia'],
+    'Persiceto Calcio': ['Castelnovo di Sotto', 'San Giovanni in Persiceto'], 'Libertas Castel San Pietro': ['Argenta', 'Castel San Pietro Terme'], 'United Valsamoggia': ['Castel San Giovanni', 'Valsamoggia'], 'Casalecchio 1921': ['Dozza', 'Casalecchio di Reno'],
+    'Real Medla': ['Quattro Castella', 'Meldola'], 'Portomaggiore': ['Sogliano al Rubicone', 'Portomaggiore'] },
 };
 /* V.0.108.0: club che ora hanno il nome di oggi. Nei salvataggi di prima si rinominano, altrimenti a fine stagione,
    quando le categorie si completano coi club veri, entrerebbero una seconda volta col nome nuovo. */
@@ -79,7 +138,8 @@ const AMA_REN = {
   'Hf Calcio': 'Albate HF', 'Don Bosco Bodio': 'Bodio Academy', 'Oratorio Lograto': 'Lograto', 'Santa Rita Vedetta': 'Santa Rita Milano',
   'Fontanella': 'Aurora Fontanella', 'Real Calcinatese': 'Calcinatese Bergamo',
   'Unione Minerbe': 'Union Cologna Minerbe', 'United BC': 'United Borgoricco Campetra', 'Galliera': 'Galliera Veneta',
-  'Dianese & Golfo': 'Golfo Dianese 1923', 'Don Bosco Vallecrosia Intemelia': 'Vallecrosia Academy', 'Foce del Magra Ameglia': 'Iron Fox Amegliese', "Via dell'Acciaio": "Rabona Via dell'Acciaio", 'Bargagli': 'Bargagli San Siro', 'Segesta Special Service': 'Segesta Sestri Levante', "Olimpic Pra' Pegliese": 'Pegliese', 'San Bartolomeo': 'San Bartolomeo Cervo', 'Follo San Martino': 'Follo', 'Sciarborasca': 'Sciarbo & Cogo', 'Vecchiaudace Campomorone': 'Audace Campomorone' };
+  'Dianese & Golfo': 'Golfo Dianese 1923', 'Don Bosco Vallecrosia Intemelia': 'Vallecrosia Academy', 'Foce del Magra Ameglia': 'Iron Fox Amegliese', "Via dell'Acciaio": "Rabona Via dell'Acciaio", 'Bargagli': 'Bargagli San Siro', 'Segesta Special Service': 'Segesta Sestri Levante', "Olimpic Pra' Pegliese": 'Pegliese', 'San Bartolomeo': 'San Bartolomeo Cervo', 'Follo San Martino': 'Follo', 'Sciarborasca': 'Sciarbo & Cogo', 'Vecchiaudace Campomorone': 'Audace Campomorone',
+  'Petroniano Idea Calcio': 'Airone Petroniano', 'Sporting Pianorese 1955': 'Real Sporting Pianorese', 'Valsetta Lagaro': 'Sporting Valsetta', 'Bakia Cesenatico': 'Cesenatico FC', 'Quattro Castella Re': 'Borzanese Quattrocastella', 'Polivalente S.damaso': 'Monari Nasi San Damaso', 'Virtus Castelfrancocalcio': 'Virtus Castelfranco', 'Persiceto 85': 'Persiceto Calcio', 'Libertas Castel S.pietro': 'Libertas Castel San Pietro', 'Bazzanese Calcio 1923': 'United Valsamoggia', 'La Dozza Casalecchio 1921': 'Casalecchio 1921', 'Medla': 'Real Medla', 'Portuense Etrusca': 'Portomaggiore' };
 function amaRename() {
   const has = new Set(S.clubs.map(c => c.name));
   S.clubs.forEach(c => {
@@ -106,7 +166,7 @@ function amaFixTowns(fix) {
         c.city = map[c.name]; c.geo = cg[1] + (R() - 0.5) * 0.6; c.lon = (LON[c.city] || c.lon); delete c.comTown;
       });
     }
-    if (S && S.clubs && (S.renV || 0) < 1120) { S.renV = 1120; amaRename(); }   // prima i nomi, poi i comuni; aumentare il numero quando si allunga AMA_REN
+    if (S && S.clubs && (S.renV || 0) < 1130) { S.renV = 1130; amaRename(); }   // prima i nomi, poi i comuni; aumentare il numero quando si allunga AMA_REN
     if (S && S.clubs) for (const [k, fix] of Object.entries(AMA_FIX)) if (!S[k]) { S[k] = 1; amaFixTowns(fix); }
     if (S && S.clubs && !S.mig0970 && typeof fxAddLower === 'function') {   // V.0.96.0-0.97.0: categorie inferiori all'estero (idempotente)
       S.mig0970 = 1; const k = fxAddLower(); if (k && typeof DB !== 'undefined' && DB) DB._idx = null;
