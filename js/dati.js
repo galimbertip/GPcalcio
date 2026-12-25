@@ -32,6 +32,10 @@ const AMA_FIX = {
     'La Masia': ['Verona', 'Val Liona'], 'Cavalponica Aurora': ['Verona', 'Veronella'], 'Gazzolo': ['Gazzo', 'Arcole'], 'La Contea': ['Verona', 'Montorso Vicentino'],
     'Locara': ['Verona', 'San Bonifacio'], 'Napoleonica': ['Verona', 'Arcole'], 'Nova Gens': ['Verona', 'Noventa Vicentina'], 'San Vitale': ['Verona', 'Montecchio Maggiore'],
     'Union MC': ['Verona', 'Mezzane di Sotto'] },
+  mig1070: {
+    'France Sport': ['Como', 'Maccagno con Pino e Veddasca'], 'Polisportiva Aurora': ['Como', 'Montano Lucino'], 'Rondo Dinamo': ['Monza', 'Sesto San Giovanni'], 'Rivoltana': ['Crema', "Rivolta d'Adda"],
+    'La Piccola Atene': ['Mantova', 'Sabbioneta'], 'Deltapo': ['Lodi', 'Spinadesco'], 'Uggiatese Calcio': ['Calcio', 'Uggiate-Trevano'], 'Nino Ronco': ['Ronco Briantino', 'Ornago'],
+    'Rapid United': ['Bozzolo', 'Rivarolo Mantovano'], 'Albosaggia Ponchiera': ['Sondrio', 'Albosaggia'] },
 };
 function amaFixTowns(fix) {
   S.clubs.forEach(c => {
