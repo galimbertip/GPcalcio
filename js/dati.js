@@ -37,6 +37,20 @@ const AMA_FIX = {
     'La Piccola Atene': ['Mantova', 'Sabbioneta'], 'Deltapo': ['Lodi', 'Spinadesco'], 'Uggiatese Calcio': ['Calcio', 'Uggiate-Trevano'], 'Nino Ronco': ['Ronco Briantino', 'Ornago'],
     'Rapid United': ['Bozzolo', 'Rivarolo Mantovano'], 'Albosaggia Ponchiera': ['Sondrio', 'Albosaggia'] },
 };
+/* V.0.108.0: club che ora hanno il nome di oggi. Nei salvataggi di prima si rinominano, altrimenti a fine stagione,
+   quando le categorie si completano coi club veri, entrerebbero una seconda volta col nome nuovo. */
+const AMA_REN = {
+  'Giovanile Tralbe Calcio': 'Trealbe', 'Polisportiva Presezzo': 'Presezzo 1954', 'Clusone': 'Città di Clusone', 'Oratorio Albino Calcio': 'Oratorio Albino', 'Roncadelle': 'CSC Roncadelle',
+  'Real Flero': 'Flero', 'Cavallasca': 'CDA e Cavallasca', 'Olimpic Cilavegna': 'Cilavegna Olimpic', 'Gambolò Gifra': 'Gambolò', 'Varedo': 'Aurora Varedo', 'Bugugiate': 'Buguggiate',
+  'Lavena Tresiana': 'Olimpia Tresiana', 'Oratorio Zanetti': 'Futura Zanetti', 'Calcistica Valtenesi': 'Valtenesi', 'Pantigliate Calcio 1977': 'Panthers 1977', 'Gussago Calcio 1981': 'Gussago 1981',
+  'Sporting Valentinomazzola': 'Sporting Valentino Mazzola' };
+function amaRename() {
+  const has = new Set(S.clubs.map(c => c.name));
+  S.clubs.forEach(c => {
+    const n = !c.nat && !c.real && Object.prototype.hasOwnProperty.call(AMA_REN, c.name) && AMA_REN[c.name];
+    if (n && !has.has(n)) { has.add(n); c.name = n; }
+  });
+}
 function amaFixTowns(fix) {
   S.clubs.forEach(c => {
     const f = !c.nat && !c.real && Object.prototype.hasOwnProperty.call(fix, c.name) && fix[c.name]; if (!f || c.city !== f[0]) return;
@@ -57,6 +71,7 @@ function amaFixTowns(fix) {
       });
     }
     if (S && S.clubs) for (const [k, fix] of Object.entries(AMA_FIX)) if (!S[k]) { S[k] = 1; amaFixTowns(fix); }
+    if (S && S.clubs && !S.mig1080) { S.mig1080 = 1; amaRename(); }
     if (S && S.clubs && !S.mig0970 && typeof fxAddLower === 'function') {   // V.0.96.0-0.97.0: categorie inferiori all'estero (idempotente)
       S.mig0970 = 1; const k = fxAddLower(); if (k && typeof DB !== 'undefined' && DB) DB._idx = null;
     }

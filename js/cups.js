@@ -411,7 +411,7 @@ const DN = [
   { direct: [-1], pl: [[-3, -2]], gap: 7, legs: 1 },                // Prima
   { direct: [-1], pl: [[-3, -2]], gap: 7, legs: 1 },                // Seconda
   null];                                                            // Terza: non si retrocede
-const UP = [null, { po: 'B' }, { po: 'C' }, { po: 'D' }, { po: 'ECC' }, { po: 'GIR', pair: true }, { po: 'GIR' }, { po: 'GIR' }, { po: 'GIR' }];
+const UP = [null, { po: 'B' }, { po: 'C' }, { po: 'D' }, { po: 'ECC' }, { po: 'GIR', pair: true }, { po: 'GIR' }, { po: 'GIR', pair: true }, { po: 'GIR' }];   // V.0.108.0: in Seconda spareggio tra le vincitrici dei playoff (160 gironi sopra i 96 di Prima)
 const ppg = r => r.pt / Math.max(1, r.g);
 function postLine(s) { (S.postLines = S.postLines || []).push(s); }
 function postDown(ti, tabs, rel, notes) {

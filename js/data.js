@@ -56,7 +56,7 @@ const COLORI = [['#c8102e','#ffffff'],['#003da5','#ffffff'],['#000000','#ffffff'
  ['#6c1d45','#ffffff'],['#7a003c','#ffd100'],['#e35205','#000000'],['#5bc2e7','#ffffff'],['#000000','#c8102e'],
  ['#003da5','#c8102e'],['#ffd100','#c8102e'],['#00843d','#000000'],['#ffffff','#c8102e'],['#ffffff','#003da5'],['#4b306a','#ffffff']];
 
-// Piramide italiana. V.0.31.0: gironi vicini ai numeri veri 2026/27 (Promozione 52 ≈ 53 reali; Prima, Seconda e Terza un po' meno dei reali)
+// Piramide italiana. V.0.31.0: gironi vicini ai numeri veri 2026/27 (Promozione 52 ≈ 53 reali; Prima un po' meno dei reali). V.0.108.0: Seconda 160 e Terza 144, per farci stare i club veri di tutte le regioni
 const TIERS = [
  {name:'Serie A',            short:'A',   gironi:1, size:20, base:76, pro:true,  fac:1.00},
  {name:'Serie B',            short:'B',   gironi:1, size:20, base:65, pro:true,  fac:0.85},
@@ -65,10 +65,10 @@ const TIERS = [
  {name:'Eccellenza',         short:'Ecc', gironi:28, size:16, base:43, pro:false, fac:0.45},
  {name:'Promozione',         short:'Pro', gironi:52, size:16, base:38, pro:false, fac:0.36},
  {name:'Prima Categoria',    short:'1ª',  gironi:96, size:16, base:33, pro:false, fac:0.28},
- {name:'Seconda Categoria',  short:'2ª',  gironi:96, size:16, base:29, pro:false, fac:0.22},
- {name:'Terza Categoria',    short:'3ª',  gironi:64, size:16, base:25, pro:false, fac:0.16},
+ {name:'Seconda Categoria',  short:'2ª',  gironi:160, size:16, base:29, pro:false, fac:0.22},
+ {name:'Terza Categoria',    short:'3ª',  gironi:144, size:16, base:25, pro:false, fac:0.16},
 ];
-const GIRONI = ['', '2', '3', '4'].flatMap(n => [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(l => l + n));   // V.0.31.0: fino a 104 gironi (V.0.22.0: 52)
+const GIRONI = ['', '2', '3', '4', '5', '6', '7'].flatMap(n => [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(l => l + n));   // V.0.108.0: fino a 182 gironi (V.0.31.0: 104)
 
 // Attributi (scala 1-20 come in FM)
 const ATTRS = [
