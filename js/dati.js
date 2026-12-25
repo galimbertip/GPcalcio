@@ -182,6 +182,12 @@ const AMA_FIX = {
     'Cynthia': ['Roma', 'Genzano di Roma'], 'Gregoriana': ['Roma', 'San Gregorio da Sassola'], 'Hermada': ['Roma', 'Terracina'], 'Nova 7': ['Roma', 'Guidonia'],
     'Nuova Pescia Romana': ['Roma', 'Montalto di Castro'], "Campo dell'Oro": ['Roma', 'Civitavecchia'], 'Maremmana': ['Grosseto', 'Montalto di Castro'], 'Etrurians': ['Pontecagnano Faiano', 'Ladispoli'],
     'Tirreno Sansa': ['Casalecchio di Reno', 'Roma'], 'FC Sassacci': ['Viterbo', 'Civita Castellana'] },
+  mig1170: {
+    'Torrese': ["Torre de' Passeri", 'Castellalto'], 'FC Matese': ['Bojano', 'Piedimonte Matese'], 'Aurora Alto Casertano': ['Venafro', 'Pietramelara'], 'CNC Sporting': ['Campobasso', 'Campomarino'],
+    'Ortigia': ['Montesilvano', 'Ortucchio'], 'Marruci': ["L'Aquila", 'Pizzoli'], 'Lorenzo Giangiacomo Villa': ['Villa Santa Maria', 'Francavilla al Mare'], 'Val di Sangro': ['Castel di Sangro', 'Atessa'],
+    'Vis Cerratina': ['Pescara', 'Pianella'], 'Ala Fidelis': ['Campobasso', 'Alfedena'], 'Real Santangiolese': ['Campobasso', "Sant'Angelo d'Alife"], 'Real Volturno': ['Campobasso', 'Pietramelara'],
+    'Maronea': ['Campobasso', 'Montefalcone nel Sannio'], 'Polisportiva Fortore': ['Campobasso', 'San Bartolomeo in Galdo'], 'Molise United': ['Campobasso', 'Portocannone'], 'Casali Dauni': ['Campobasso', 'Casalvecchio di Puglia'],
+    'Frentania': ['Campobasso', 'Serracapriola'], 'Polisportiva Civitate': ['Campobasso', 'San Paolo di Civitate'], 'Cerrese 1980': ['Campobasso', 'Cerro al Volturno'] },
 };
 /* V.0.108.0: club che ora hanno il nome di oggi. Nei salvataggi di prima si rinominano, altrimenti a fine stagione,
    quando le categorie si completano coi club veri, entrerebbero una seconda volta col nome nuovo. */
@@ -202,7 +208,8 @@ const AMA_REN = {
   'Dianese & Golfo': 'Golfo Dianese 1923', 'Don Bosco Vallecrosia Intemelia': 'Vallecrosia Academy', 'Foce del Magra Ameglia': 'Iron Fox Amegliese', "Via dell'Acciaio": "Rabona Via dell'Acciaio", 'Bargagli': 'Bargagli San Siro', 'Segesta Special Service': 'Segesta Sestri Levante', "Olimpic Pra' Pegliese": 'Pegliese', 'San Bartolomeo': 'San Bartolomeo Cervo', 'Follo San Martino': 'Follo', 'Sciarborasca': 'Sciarbo & Cogo', 'Vecchiaudace Campomorone': 'Audace Campomorone',
   'Petroniano Idea Calcio': 'Airone Petroniano', 'Sporting Pianorese 1955': 'Real Sporting Pianorese', 'Valsetta Lagaro': 'Sporting Valsetta', 'Bakia Cesenatico': 'Cesenatico FC', 'Quattro Castella Re': 'Borzanese Quattrocastella', 'Polivalente S.damaso': 'Monari Nasi San Damaso', 'Virtus Castelfrancocalcio': 'Virtus Castelfranco', 'Persiceto 85': 'Persiceto Calcio', 'Libertas Castel S.pietro': 'Libertas Castel San Pietro', 'Bazzanese Calcio 1923': 'United Valsamoggia', 'La Dozza Casalecchio 1921': 'Casalecchio 1921', 'Medla': 'Real Medla', 'Portuense Etrusca': 'Portomaggiore',
   'Portuali Dorica': 'Portuali Ancona', 'Cagliese': 'Cagli Sport Associati', 'San Costanzo': 'San Costanzo Marottese', 'Tavullia Vismara': 'Tavullia Valfoglia', 'Elpidiense Cascinare': 'Elpidiense 1930', 'Palmense': 'Palmense Fermana', 'Castellonese': 'Castelleonese', 'Torre Valfoglia': 'Valfoglia', 'Tevere Sansepolcro': 'Vivi Altotevere Sansepolcro',
-  'World Sporting Academy': 'World Sportservice' };
+  'World Sporting Academy': 'World Sportservice',
+  'Volturnia': 'Cerrese 1980' };
 function amaRename() {
   const has = new Set(S.clubs.map(c => c.name));
   S.clubs.forEach(c => {
@@ -229,7 +236,7 @@ function amaFixTowns(fix) {
         c.city = map[c.name]; c.geo = cg[1] + (R() - 0.5) * 0.6; c.lon = (LON[c.city] || c.lon); delete c.comTown;
       });
     }
-    if (S && S.clubs && (S.renV || 0) < 1160) { S.renV = 1160; amaRename(); }   // prima i nomi, poi i comuni; aumentare il numero quando si allunga AMA_REN
+    if (S && S.clubs && (S.renV || 0) < 1170) { S.renV = 1170; amaRename(); }   // prima i nomi, poi i comuni; aumentare il numero quando si allunga AMA_REN
     if (S && S.clubs) for (const [k, fix] of Object.entries(AMA_FIX)) if (!S[k]) { S[k] = 1; amaFixTowns(fix); }
     if (S && S.clubs && !S.mig0970 && typeof fxAddLower === 'function') {   // V.0.96.0-0.97.0: categorie inferiori all'estero (idempotente)
       S.mig0970 = 1; const k = fxAddLower(); if (k && typeof DB !== 'undefined' && DB) DB._idx = null;

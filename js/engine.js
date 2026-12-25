@@ -1,7 +1,7 @@
 /* GPverse — Novanta — motore di gioco */
 'use strict';
 
-const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.116.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.117.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -145,7 +145,7 @@ function genWorld() {
       return;
     }
     // dilettanti: prima i club reali (Serie D: tutti, con i gironi veri), poi nomi generati
-    const pool = ti === 3 ? ((typeof AMA_CLUBS !== 'undefined' && AMA_CLUBS[3]) || []).filter(r => !used.has(r[0])) : amaPool(ti, used).concat(shuffle(spill.filter(r => !used.has(r[0]))));
+    const pool = ti === 3 ? ((typeof AMA_CLUBS !== 'undefined' && AMA_CLUBS[3]) || []).filter(r => !used.has(r[0])) : shuffle(spill.filter(r => !used.has(r[0]))).concat(amaPool(ti, used));   // V.0.117.0: chi scende entra per primo, così nessuno scende di più di una categoria
     for (let k = 0; k < n; k++) clubs.push(makeAmaClub(clubs.length, ti, used, pool[k]));
     spill = ti >= 4 ? pool.slice(n).filter(r => r && !used.has(r[0])) : [];
   });
