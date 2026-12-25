@@ -11,6 +11,7 @@ const AMA_FIX = {
     'Tamai': ['Udine', 'Brugnera'], 'San Luigi': ['Udine', 'Trieste'], 'Sanvitese': ['San Vito di Fagagna', 'San Vito al Tagliamento'], 'Ancona Lumignacco': ['Ancona', 'Pavia di Udine'],
     'Bujese': ['Udine', 'Buja'], 'Centro Sedia Natisone': ['Udine', 'San Giovanni al Natisone'], 'Corno': ['Udine', 'Corno di Rosazzo'], 'Corva': ['Udine', 'Azzano Decimo'],
     "Sant'Andrea San Vito": ['Udine', 'Trieste'], 'Sistiana Sesljan': ['Udine', 'Duino Aurisina'] },
+  mig1030: { 'Berton Bolzano Vicentino': ['Bolzano', 'Bolzano Vicentino'] },
 };
 function amaFixTowns(fix) {
   S.clubs.forEach(c => {

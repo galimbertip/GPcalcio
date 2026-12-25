@@ -1,0 +1,37 @@
+# GPverse · Novanta — V.0.103.0 — Trentino-Alto Adige, stagione 2026/27: Promozione, Prima, Seconda e (solo Alto Adige) Terza Categoria.
+# Formato: «@categoria Regione-Girone città-di-riferimento», poi «nome | comune» separati da «;» (col comune il nome resta com'è scritto).
+# Fonti: FIGC-LND Trento, Comunicato Ufficiale n. 10 del 30/7/2026; FIGC-LND Bolzano, Comunicato n. 9 del 30/7/2026 (gironi e campi di gioco).
+# Fuori le Under 23 e le squadre B. Bagolino e Caffarese sono bresciane ma giocano nei gironi trentini. In Trentino la Terza Categoria non c'è.
+# Nomi precisati per gli omonimi: Castelsangiorgio Ala, Audace Caldonazzo, Excelsior Bolzano, Azzurra San Bartolomeo.
+@4 Trentino-Eccellenza Trento
+Bruneck | Brunico; Rovereto | Rovereto; St. Georgen | Brunico; Berton Bolzano Vicentino | Bolzano Vicentino
+@5 Trento-Promozione Trento
+Alense | Ala; Aquila Trento | Trento; Arco 1895 | Arco; Athesis | Calliano (TN); Brenta Borgo | Borgo Valsugana; Calisio | Trento; Condinese | Borgo Chiese; Dro Cavedine | Cavedine; Lavis | Lavis; MolvenoSpor | Molveno; Nago Torbole | Nago-Torbole; Pergine | Pergine Valsugana; Primiero | Mezzano; Rotaliana | Mezzolombardo; Sacco San Giorgio | Rovereto; Settaurense 1934 | Storo
+@5 Bolzano-Promozione Bolzano
+Auer Ora | Ora; Brixen | Bressanone; Gargazon Gargazzone | Gargazzone; Gherdeina | Santa Cristina Valgardena; Gitschberg Jochtal | Rio di Pusteria; Kiens | Chienes; Lana | Lana; Latsch | Laces; Latzfons | Chiusa; Natz | Naz-Sciaves; Olimpia Merano | Merano; Salorno | Salorno; Terlan | Terlano; Tscherms Marling | Marlengo; Voran Leifers | Laives; Weinstrasse Süd | Magrè sulla strada del vino
+@6 Trento-A Trento
+Aldeno | Aldeno; Avio | Avio; Castelsangiorgio Ala | Ala; Gardolo | Trento; Tridentum | Trento; Iliria | Trento; Ledrense | Ledro; Marco | Rovereto; Montebaldo | Brentonico; Nogaredo | Nogaredo; Pieve di Bono | Pieve di Bono-Prezzo; Pinzolo Valrendena | Pinzolo; Riva del Garda | Riva del Garda; Sopramonte | Trento; Tione | Tione di Trento; Toblino | Dro
+@6 Trento-B Trento
+Alta Anaunia | Ronzone; Altavalsugana | Pergine Valsugana; Audace Caldonazzo | Caldonazzo; Calcio Fiemme | Cavalese; Bassa Anaunia | Denno; Dolasiana | Trento; Fassa | San Giovanni di Fassa; Garibaldina | San Michele all'Adige; Oltrefersina | Pergine Valsugana; Porfido Albiano | Albiano; Predaia | Predaia; Roncegno | Roncegno Terme; Telve | Telve; Monte Peller | Ville d'Anaunia; Val di Cembra | Giovo; Vigolana | Altopiano della Vigolana
+@6 Bolzano-A Bolzano
+Algund | Lagundo; Überetsch | Appiano sulla strada del vino; Kaltern | Caldaro sulla strada del vino; Laghetti | Egna; Nals | Nalles; Oltrisarco Juventus | Bolzano; Plaus | Plaus; Riffian Kuens | Rifiano; Ritten | Renon; Schenna | Scena; Schluderns | Sluderno; St. Martin Moos | San Martino in Passiria; Tirol | Tirolo; Ulten | Ultimo
+@6 Bolzano-B Bressanone
+Sterzing | Vipiteno; Albeins | Bressanone; Auswahl Ridnauntal | Racines; Campo Trens Freienfeld | Campo di Trens; Colle Casies Pichl Gsies | Valle di Casies; Luson Lüsen | Luson; Mareo | Marebbe; Milland | Bressanone; Schabs | Naz-Sciaves; Sciliar Schlern | Castelrotto; St. Lorenzen | San Lorenzo di Sebato; Stegen | Brunico; Taufers | Campo Tures; Vahrn | Varna
+@7 Trento-A Tione di Trento
+Alta Giudicarie | Sella Giudicarie; Bagolino | Bagolino; Baone | Arco; Caffarese | Bagolino; Calcio Bleggio | Bleggio Superiore; Carisolo | Carisolo; Castel Cimego | Borgo Chiese; Stivo | Arco; Virtus Giudicariese | Tre Ville; 3P Val Rendena | Caderzone Terme
+@7 Trento-B Trento
+Alpe Cimbra | Lavarone; Azzurra San Bartolomeo | Trento; Bolghera | Trento; Invicta Duomo | Trento; Leno | Rovereto; Mezzocorona | Mezzocorona; Union Trento Futuro | Trento; Vallagarina | Villa Lagarina; Virtus Rovere | Rovereto; Virtus Trento | Trento
+@7 Trento-C Borgo Valsugana
+Brenta Ortigaralefre | Castel Ivano; Cauriol | Ziano di Fiemme; Civezzano | Civezzano; Cornacci | Tesero; Dolomitica | Predazzo; Giovo | Giovo; Pinè | Bedollo; Tesino | Castello Tesino; Valsugana | Scurelle
+@7 Trento-D Trento
+Altopiano Paganella | Andalo; La Rovere | Roverè della Luna; Lizzana | Rovereto; Montevaccino | Trento; Paganella | Lavis; Redival | Peio; Robur Sporminore | Sporminore; Solandra Val di Sole | Dimaro Folgarida; Trambileno | Trambileno
+@7 Bolzano-A Bolzano
+Aldein Petersberg | Aldino; FC Gries | Bolzano; Girlan | Appiano sulla strada del vino; Haslacher | Bolzano; Jenesien | San Genesio Atesino; Kastelbell Tschars | Castelbello-Ciardes; Mölten | Meltina; Montan | Montagna; Neugries | Bolzano; Passeier | San Leonardo in Passiria; Sarntal | Sarentino; Schlanders | Silandro; Sinigo | Merano; Tscherms | Cermes
+@7 Bolzano-B Bressanone
+3 Zinnen | Sesto; Barbian | Barbiano; Gais | Gais; Gossensass | Brennero; Klausen | Chiusa; Napoli Club Bolzano | Bolzano; Plose | Bressanone; Raas | Naz-Sciaves; Reischach | Brunico; Steinegg | Cornedo all'Isarco; Steinhaus | Valle Aurina; Taisten | Monguelfo-Tesido; Velturno Feldthurns | Velturno; Wiesen | Val di Vizze
+@8 Bolzano-A Merano
+Andrian | Andriano; Burgstall | Postal; Eyrs | Lasa; Goldrain | Laces; Laas | Lasa; Laugen | Tesimo; Mals | Malles Venosta; Oberland | Curon Venosta; Prato allo Stelvio | Prato allo Stelvio; St. Pankraz | San Pancrazio; Untermais Meran | Merano
+@8 Bolzano-B Bolzano
+Celtic Don Bosco | Bolzano; Eggental | Nova Ponente; Excelsior Bolzano | Bolzano; Alpin Bolzano | Bolzano; Laives Bronzolo | Laives; Latino Americana Incas | Bolzano; Teis Tiso Villnöss Funes | Funes; Unterland Berg | Trodena nel parco naturale
+@8 Bolzano-C Brunico
+Dietenheim Aufhofen | Brunico; Jergina Amateure | Brunico; Mühlwald | Selva dei Molini; Olang | Valdaora; Percha | Perca; Pfalzen | Falzes; Predoi | Predoi; Rasen | Rasun-Anterselva; Terenten | Terento; Uttenheim | Gais; Val Badia | San Martino in Badia

@@ -56,7 +56,8 @@ if (typeof EVENTS !== 'undefined') EVENTS.push(
     o: [['«I miei soldi sono miei»', () => ({ _r: 'Hai ragione, ma il tono non piace.' + mdFx({ cur: -3, fol: 0.03 }) })], ['Mi scuso: «Capisco chi è arrabbiato»', () => ({ _r: 'Il pezzo si sgonfia.' + mdFx({ cur: 1 }) })], ['Ignoro', (c, m) => { webAdd('silenzio', { cid: m.data.cid }); return { _r: 'Silenzio.' }; }]] },
   { k: 'lr_testa', from: (c, d) => d.tv, when: () => false, t: 'La testa è altrove?', def: 2,
     b: (c, d) => `${d.gn} (${d.tv}): «Le voci dicono che negli ultimi tempi la sua testa è più a casa che al ${d.club}. È così?»`,
-    o: [['«La mia famiglia non si tocca»', () => ({ _r: 'Molti ti danno ragione, qualcuno no.' + mdFx({ rep: 1, cur: -1 }) })], ['«Avete ragione: da domani darò di più»', () => { webAdd('promessaLav', {}); return { _r: 'Una promessa pubblica: adesso la controllano tutti.' + mdFx({ conf: 2 }) }; }]] }
+    o: [['«La mia famiglia non si tocca»', () => ({ _r: 'Molti ti danno ragione, qualcuno no.' + mdFx({ rep: 1, cur: -1 }) })], ['«Avete ragione: da domani darò di più»', () => { webAdd('promessaLav', {}); return { _r: 'Una promessa pubblica: adesso la controllano tutti.' + mdFx({ conf: 2 }) }; }],
+        ['Non rispondo', (c, m) => { webAdd('silenzio', { cid: m.data.cid }); return { _r: 'Il giornalista prende nota del silenzio.' }; }]] }   // V.0.103.0: mancava, e la domanda senza risposta dava errore
 );
 
 /* ---------- procuratori e società: il tuo curriculum ---------- */
