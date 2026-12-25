@@ -1766,9 +1766,16 @@ Nella pagina Social, "Giornali e televisioni che ti seguono" e "Chi parla della 
 - **Comuni corretti** (`AMA_FIX.mig1110`): molte piemontesi di Eccellenza e Promozione stavano a Torino. Corretta anche l'Aurora Cantalupo, che è di Cerro Maggiore (Milano).
 - Sedi da confermare: Sporting 590, Real Granos, Morevilla, San Giorgio Beinasco, Quincitava, Circolo da Giau, San Remigio, Blu Action, Elledi, Boys e Girls Ovada.
 
+## V.0.112.0 — la Liguria fino alla Terza
+
+- **Seconda e Terza Categoria, stagione 2026/27**, in `data/ama/liguria_1120.txt`: i 6 gironi di Seconda (Imperia, Savona, Genova C e D, Chiavari, La Spezia) e i 3 di Terza (Genova A e B, Chiavari), dai comunicati LND Liguria coi campi di gioco. Imperia, Savona e La Spezia non hanno la Terza. Escluse seconde squadre e Under 21.
+- **Promozione completa** col girone B, che mancava del tutto. **Prima riallineata** ai 63 iscritti: tolte 19 squadre scomparse, fuse o doppie, spostate quelle che oggi giocano in un'altra categoria.
+- **Nomi e comuni corretti**: undici rinominate (`AMA_REN`, `S.renV` 1120) e i paesi in `AMA_FIX.mig1120`.
+- Sedi da confermare: Panchina, Colli 2024, Valsecca, Madonnetta, Real Betti, Athletic Betti, Leudi, Riese Chiavari, Virtus Don Bosco.
+
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
-  - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0). Nell'ordine: Liguria (Seconda e Terza); Emilia-Romagna, Toscana, Umbria, Marche; Lazio, Abruzzo, Molise; Campania, Puglia, Basilicata, Calabria; Sicilia, Sardegna. Dove Promozione e Prima sono parziali si completano nello stesso giro.
+  - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0). Nell'ordine: Emilia-Romagna, Toscana, Umbria, Marche; Lazio, Abruzzo, Molise; Campania, Puglia, Basilicata, Calabria; Sicilia, Sardegna. Dove Promozione e Prima sono parziali si completano nello stesso giro.
   - **Estero:** un paese alla volta, dalla prima categoria ancora generata in giù (`GEN` in `tools/build_world.py`), fin dove le federazioni pubblicano i gironi. Prima va misurato il peso: i club veri di tutti i livelli di 27 paesi sono molte decine di migliaia.
 - **Dalle note del 24/12:** ~~il mercato di allenatori e dirigenti; da calciatore il prestito al posto della cessione~~ (V.0.91.0).
 - ~~**Tattica come in FM27 (nota del 23/12)**~~ (V.0.69.0). Da allargare: ~~istruzioni per la nazionale (CT)~~ (V.0.77.0), ~~per l'Under 21 e le giovanili fino all'Under 15~~ (V.0.78.0); ~~da calciatore le istruzioni del mister che ricevi (ruolo e compiti) e quanto le rispetti; avversari IA con istruzioni proprie visibili nel prepartita; partitella titolari contro riserve per provare le istruzioni~~ (V.0.79.0); ~~schemi sui calci piazzati disegnati nella partita 2D~~ (V.0.81.0, gli angoli).
