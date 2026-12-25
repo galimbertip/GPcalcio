@@ -1,0 +1,38 @@
+# GPverse · Novanta — V.0.110.0 — Veneto fino alla Terza Categoria, stagione 2026/27: i 13 gironi veri di Terza e le squadre di Promozione che mancavano.
+# Formato: «@categoria Regione-Girone città-di-riferimento», poi «nome | comune» separati da «;» (col comune il nome resta com'è scritto).
+# Fonti: FIGC-LND Veneto, calendari e comunicati delle delegazioni con i campi di gioco, elenco regionale degli impianti; Venetogol e Calcio Vicentino (gironi, 26/8/2026).
+# Mancano di proposito le seconde squadre e le Under 21, che hanno la prima squadra più in alto (anche Riviera Berica, San Vitale, Junior Monticello, Montecchio San Pietro, Fossò, Usma Next Gen).
+# Da confermare: Destra Adige (Rosolina), Zona Marina (Porto Tolle), Valdadige (Brentino Belluno), Young Boys, Atlas, Evergrin, Independiente e Noi la Sorgente (Verona).
+# Belluno non ha un girone suo: le bellunesi giocano in quelli di Treviso.
+@8 Veneto-Bassano Bassano del Grappa
+Atletico Cassola | Cassola; Calcionovoledo Villaverla | Villaverla; Campolongo Valbrenta | Valbrenta; Cogitana | San Martino di Lupari; Facca | Cittadella; Marola | Torri di Quartesolo; Per Santa Maria | Cittadella; Real Lugo | Lugo di Vicenza; San Vito Bassano | Bassano del Grappa; Solagna | Solagna; Tre-Vi | Mussolente; Zanè 1931 | Zanè
+@8 Veneto-Padova-A Padova
+Atletico 2000 | Padova; Bronzola | Campodarsego; Dinamo Kave | Padova; Legnaro 84 | Legnaro; Nativitas | Padova; Olympia Cittadella | Cittadella; Pionca | Vigonza; San Giacomo Albignasego | Albignasego; San Marco Padova | Padova; San Precario | Padova; Vigonovo Tombelle | Vigonovo
+@8 Veneto-Padova-B Este
+Boara Pisani | Boara Pisani; Carceri | Carceri; Deserto 1989 | Este; Galzignano Terme | Galzignano Terme; Medoacus | Selvazzano Dentro; Merlara Castelbaldo | Castelbaldo; Pallalpiede | Padova; Polisportiva Tribano | Tribano; Santurbano Masi | Masi; Teolo | Teolo; Torreglia | Torreglia
+@8 Veneto-Rovigo Rovigo
+Audace Bagnolo Canda | Bagnolo di Po; Bergantino | Bergantino; Canalbianco | Costa di Rovigo; Destra Adige | Rosolina; La Fenice Lusia | Lusia; Piano | Ariano nel Polesine; Polesine Camerini | Porto Tolle; Portotollese | Porto Tolle; Sampietrese | Castelnovo Bariano; Stientese | Stienta; Trecenta | Trecenta; Voluntas Villadose | Villadose; Zona Marina | Porto Tolle
+@8 Veneto-SanDonà San Donà di Piave
+Aurora San Nicolò | Gruaro; Lido di Jesolo | Jesolo; Liventina | Motta di Livenza; Lugugnana | Portogruaro; Amatori Meduna | Meduna di Livenza; Roncade | Roncade; San Giuseppe San Donà | San Donà di Piave; Torre di Mosto | Torre di Mosto; Virtus Summaga | Portogruaro
+@8 Veneto-Treviso-A Castelfranco Veneto
+Albaredo Insieme | Vedelago; Arsiè | Arsiè; Arten Seren | Seren del Grappa; Bessica | Loria; Crocetta 1920 Academy | Crocetta del Montello; Dynamo Vellai | Feltre; Loria | Loria; Vidor | Vidor; Virtus Campigo | Castelfranco Veneto
+@8 Veneto-Treviso-B Treviso
+Arcade | Arcade; Belluno Summer Cup | Belluno; Fortogna | Longarone; Follinese | Follina; Longarone Alpina | Longarone; Parè | Conegliano; Socrates Treviso | Treviso; Unione LPVM | Vazzola
+@8 Veneto-Venezia Mira
+Bojon | Campolongo Maggiore; Borbiago | Mira; Borgo San Giovanni Chioggia | Chioggia; Cona Calcio Giovani | Cona; Fiesso d'Artico | Fiesso d'Artico; Gelsi | Pianiga; Nuovo Quadrifoglio Rottanova | Cavarzere; Pellestrina | Venezia; Pontelongo | Pontelongo; San Benedetto Campalto | Venezia; San Marco Stigliano | Santa Maria di Sala; Vetrego | Mirano
+@8 Veneto-Verona-A Verona
+Amatori Quinzano | Verona; Cavaion | Cavaion Veronese; Lovers Palazzolo | Sona; Mozzecane 1970 | Mozzecane; Pieve San Floriano | San Pietro in Cariano; Pizzoletta | Villafranca di Verona; San Zeno di Montagna | San Zeno di Montagna; Team San Lorenzo Pescantina | Pescantina; Valdadige | Brentino Belluno; Young Boys 545 | Verona
+@8 Veneto-Verona-B Verona
+Atlas Verona 83 | Verona; Città di Soave | Soave; Corbiolo | Bosco Chiesanuova; Crazy Verona | Verona; Evergrin | Verona; Independiente Verona | Verona; Intrepida 1938 | Verona; Noi la Sorgente | Verona; Spartak Augusta | Verona
+@8 Veneto-Verona-C Legnago
+Albaronco | Ronco all'Adige; Atze Menà | Castagnaro; Boys Buttapedra | Buttapietra; Ca' degli Oppi | Oppeano; GSP Vigo | Legnago; Nuova Cometa Santa Maria | Zevio; Reunion Sanguinetto | Sanguinetto; Sustinenza | Casaleone; Ter.Ni.Be. | Terrazzo
+@8 Veneto-Vicenza Vicenza
+Atletico Montebello | Montebello Vicentino; Gazzo Padovano | Gazzo; Concordia Schio | Schio; Lakota | Fara Vicentino; Lions Alto Chiampo | Altissimo; Ospedaletto Vicenza | Vicenza; Pedezzi 1950 | Vicenza; Piana 2025 | Valdagno; Recoaro | Recoaro Terme; Rino Toniolo | Thiene; San Bortolo Vicenza | Vicenza; Valli del Pasubio | Valli del Pasubio
+@5 Veneto-A Verona
+Union Cologna Minerbe | Cologna Veneta
+@5 Veneto-B Vicenza
+Academy Plateola 1911 | Piazzola sul Brenta; Tezze Arzignano | Arzignano; Camisano 1910 | Camisano Vicentino; Football Valbrenta | Valbrenta; Giorgione 1911 | Castelfranco Veneto; Malo 1908 | Malo; San Pietro Rosà | Rosà; Union Eurocassola | Cassola; Ardisci e Spera Arsego | San Giorgio delle Pertiche; Sarcedo | Sarcedo; Trissino | Trissino; Dueville | Dueville; Leodari Caldogno | Caldogno; San Giorgio in Bosco | San Giorgio in Bosco; Tombolo | Tombolo; Union Dese | Piombino Dese
+@5 Veneto-C Padova
+Casalserugo Maserà | Casalserugo; Cavarzere | Cavarzere; Euganea Rovolon Cervarese | Rovolon; Loreo | Loreo; Nuovo Monselice | Monselice; Solesinese | Solesino; Union Vis Lendinara | Lendinara; Unione Cadoneghe | Cadoneghe; Albignasego | Albignasego; Porto Viro | Porto Viro; Saonara Villatora | Saonara; La Rocca Monselice | Monselice; Robeganese Fulgor Salzano | Salzano; Rovigo | Rovigo; Tagliolese | Taglio di Po; Torre Padova | Padova
+@5 Veneto-D Treviso
+Vedelago | Vedelago; Barbisano Eclisse | Pieve di Soligo; Città di Caorle La Salute | Caorle; Fontanelle Treviso | Fontanelle; Julia Sagittaria | Concordia Sagittaria; Lovispresiano | Spresiano; San Vendemiano | San Vendemiano; Vittorio Falmec San Martino Colle | Vittorio Veneto; Alpago | Alpago; Istrana 1964 | Istrana; Cappella Maggiore Fregona | Cappella Maggiore; Carbonera Breda | Carbonera; Fiori Barp Mas | Sedico; Montello Volpago | Volpago del Montello; Noventa di Piave | Noventa di Piave; San Gaetano Montebelluna | Montebelluna

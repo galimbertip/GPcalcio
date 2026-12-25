@@ -1750,9 +1750,18 @@ Nella pagina Social, "Giornali e televisioni che ti seguono" e "Chi parla della 
 - **Salvataggi vecchi:** `AMA_REN` si allunga e la rinomina riparte quando sale `S.renV`; i nomi si correggono prima dei comuni (`AMA_FIX.mig1090`).
 - Sedi da confermare (si è usato il campo di gioco): Lario, Basso Garda, Leo Team, Zeta Milano, Nevada, Martesana, Valcuviana, Delfino Academy, Celtics United, Rugbio, Giemme, Aureliana, Brigantia, Milano Guardians, Serenissima 1964.
 
+## V.0.110.0 — il Veneto fino alla Terza
+
+- **Terza Categoria del Veneto, stagione 2026/27**, in `data/ama/veneto_1100.txt`: 125 squadre dei 13 gironi veri, coi campi dai calendari e dai comunicati delle delegazioni FIGC. Escluse seconde squadre e Under 21. Belluno non ha un girone suo: le bellunesi giocano in quelli di Treviso.
+- **Promozione veneta completa** (64 squadre): nel gioco ce n'erano una quindicina, 49 aggiunte. Eccellenza e Prima c'erano già.
+- **Comuni corretti:** molte venete di Eccellenza e Promozione stavano nel capoluogo sbagliato (Verona). Tre rinominate (`AMA_REN`, `S.renV` 1100, `AMA_FIX.mig1100`).
+- **Nomi inventati:** `makeAmaClub` non usa più nomi di club veri di altre categorie (`amaReal`): prima il club vero restava fuori dalla sua.
+- Resta aperto: l'Eccellenza ha 466 club veri per 448 posti, 18 a caso partono dalla Promozione. Si sistema allineando le altre regioni.
+- Sedi da confermare: Destra Adige, Zona Marina, Valdadige, Young Boys 545, Atlas Verona 83, Evergrin, Independiente, Noi la Sorgente.
+
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
-  - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0). Nell'ordine: Terza del Veneto; Piemonte e Valle d'Aosta, Liguria (Seconda e Terza); Emilia-Romagna, Toscana, Umbria, Marche; Lazio, Abruzzo, Molise; Campania, Puglia, Basilicata, Calabria; Sicilia, Sardegna. Dove Promozione e Prima sono parziali si completano nello stesso giro.
+  - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0). Nell'ordine: Piemonte e Valle d'Aosta, Liguria (Seconda e Terza); Emilia-Romagna, Toscana, Umbria, Marche; Lazio, Abruzzo, Molise; Campania, Puglia, Basilicata, Calabria; Sicilia, Sardegna. Dove Promozione e Prima sono parziali si completano nello stesso giro.
   - **Estero:** un paese alla volta, dalla prima categoria ancora generata in giù (`GEN` in `tools/build_world.py`), fin dove le federazioni pubblicano i gironi. Prima va misurato il peso: i club veri di tutti i livelli di 27 paesi sono molte decine di migliaia.
 - **Dalle note del 24/12:** ~~il mercato di allenatori e dirigenti; da calciatore il prestito al posto della cessione~~ (V.0.91.0).
 - ~~**Tattica come in FM27 (nota del 23/12)**~~ (V.0.69.0). Da allargare: ~~istruzioni per la nazionale (CT)~~ (V.0.77.0), ~~per l'Under 21 e le giovanili fino all'Under 15~~ (V.0.78.0); ~~da calciatore le istruzioni del mister che ricevi (ruolo e compiti) e quanto le rispetti; avversari IA con istruzioni proprie visibili nel prepartita; partitella titolari contro riserve per provare le istruzioni~~ (V.0.79.0); ~~schemi sui calci piazzati disegnati nella partita 2D~~ (V.0.81.0, gli angoli).

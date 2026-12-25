@@ -1,7 +1,7 @@
 /* GPverse — Novanta — motore di gioco */
 'use strict';
 
-const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.109.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.110.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -102,14 +102,20 @@ function initials(name) {
   return (w[0][0] + (w[1] ? w[1][0] : (w[0][1] || ''))).toUpperCase();
 }
 
+// V.0.110.0: i nomi inventati non devono coincidere con quelli dei club veri (che altrimenti sparirebbero dalla loro categoria)
+let AMA_REAL = null;
+function amaReal(name) {
+  if (!AMA_REAL) { AMA_REAL = new Set(); if (typeof AMA_CLUBS !== 'undefined') for (const t in AMA_CLUBS) AMA_CLUBS[t].forEach(r => AMA_REAL.add(r[0])); }
+  return AMA_REAL.has(name);
+}
 function makeAmaClub(id, ti, used, real) {
   const t = TIERS[ti];
   let name, cityName, gir = 0, isReal = false;
   if (real) { [name, cityName] = real; gir = real[2] != null && real[2] >= 0 ? real[2] : 0; isReal = true; }
   else {
     let city, tries = 0;
-    do { city = CITIES[rint(30, (typeof CITIES_BASE !== 'undefined' ? CITIES_BASE : CITIES.length) - 1)]; name = amaName(city[0]); tries++; } while (used.has(name) && tries < 50);
-    if (used.has(name)) name += ' ' + rint(1910, 2015);
+    do { city = CITIES[rint(30, (typeof CITIES_BASE !== 'undefined' ? CITIES_BASE : CITIES.length) - 1)]; name = amaName(city[0]); tries++; } while ((used.has(name) || amaReal(name)) && tries < 50);
+    if (used.has(name) || amaReal(name)) name += ' ' + rint(1910, 2015);
     cityName = city[0];
   }
   used.add(name);

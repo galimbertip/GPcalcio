@@ -40,6 +40,12 @@ const AMA_FIX = {
     'San Michele': ['Como', 'Varese'], 'Sesto 2012': ['Monza', 'Sesto San Giovanni'], 'Alto Lario': ['Lecco', 'Gravedona ed Uniti'], 'San Giorgio': ['Lecco', 'Molteno'],
     'Berbenno': ['Berbenno', 'Berbenno di Valtellina'], 'La Sportiva Ome': ['Brescia', 'Ome'], 'Oratorio San Michele': ['Brescia', 'Travagliato'], 'Nizza': ['Pavia', 'Ponte Nizza'],
     'Mocchetti SVO': ['Legnano', 'San Vittore Olona'], 'Locate Bergamasco': ['Locate di Triulzi', 'Ponte San Pietro'], 'Pontirolo Badalasco': ['Crema', "Fara Gera d'Adda"], 'Vigor Paderno': ['Monza', 'Paderno Dugnano'] },
+  mig1100: {
+    'Fratta Terme': ['Fratta Polesine', 'Bertinoro'], 'Ambrosiana': ['Verona', "Sant'Ambrogio di Valpolicella"], 'Piovese': ['Verona', 'Piove di Sacco'], 'Villafranchese': ['Verona', 'Villafranca Padovana'],
+    'PortoMansuè': ['Verona', 'Mansuè'], 'Union Monte': ['Verona', 'Montebelluna'], 'Eclisse Careni Pievigina': ['Verona', 'Pieve di Soligo'], 'Union Pro': ['Verona', 'Mogliano Veneto'],
+    'LiaPiave': ['Verona', 'San Polo di Piave'], 'Arcella': ['Verona', 'Padova'], 'Godigese': ['Verona', 'Castello di Godego'], 'Baldo Junior Team': ['Verona', 'Affi'],
+    'Isola Rizza Roverchiara': ['Roverchiara', 'Isola Rizza'], 'Pedemonte': ['Pedemonte', 'San Pietro in Cariano'], 'Real Valpolicella': ['Verona', 'Marano di Valpolicella'], 'Scaligera': ['Verona', 'Isola della Scala'],
+    'Union Cologna Minerbe': ['Minerbe', 'Cologna Veneta'], 'United Borgoricco Campetra': ['Verona', 'Borgoricco'], 'Galliera Veneta': ['Galliera', 'Galliera Veneta'] },
 };
 /* V.0.108.0: club che ora hanno il nome di oggi. Nei salvataggi di prima si rinominano, altrimenti a fine stagione,
    quando le categorie si completano coi club veri, entrerebbero una seconda volta col nome nuovo. */
@@ -55,7 +61,8 @@ const AMA_REN = {
   'Atletico Offlaga': 'Offlaga', 'Badalasco': 'Pontirolo Badalasco', 'Eden Esine': 'Eden Valgrigna', 'Ausonia 1931': 'Ausonia Academy',
   'Vigor': 'Vigor Paderno', 'Virtus Abbiatense': 'Virtus Abbiatense e Ozzero', 'Rivanazzanese': 'Rivanazzano Terme', 'San Luigi Albizzate': 'San Luigi Academy Visconti',
   'Hf Calcio': 'Albate HF', 'Don Bosco Bodio': 'Bodio Academy', 'Oratorio Lograto': 'Lograto', 'Santa Rita Vedetta': 'Santa Rita Milano',
-  'Fontanella': 'Aurora Fontanella', 'Real Calcinatese': 'Calcinatese Bergamo' };
+  'Fontanella': 'Aurora Fontanella', 'Real Calcinatese': 'Calcinatese Bergamo',
+  'Unione Minerbe': 'Union Cologna Minerbe', 'United BC': 'United Borgoricco Campetra', 'Galliera': 'Galliera Veneta' };
 function amaRename() {
   const has = new Set(S.clubs.map(c => c.name));
   S.clubs.forEach(c => {
@@ -82,7 +89,7 @@ function amaFixTowns(fix) {
         c.city = map[c.name]; c.geo = cg[1] + (R() - 0.5) * 0.6; c.lon = (LON[c.city] || c.lon); delete c.comTown;
       });
     }
-    if (S && S.clubs && (S.renV || 0) < 1090) { S.renV = 1090; amaRename(); }   // prima i nomi, poi i comuni; aumentare il numero quando si allunga AMA_REN
+    if (S && S.clubs && (S.renV || 0) < 1100) { S.renV = 1100; amaRename(); }   // prima i nomi, poi i comuni; aumentare il numero quando si allunga AMA_REN
     if (S && S.clubs) for (const [k, fix] of Object.entries(AMA_FIX)) if (!S[k]) { S[k] = 1; amaFixTowns(fix); }
     if (S && S.clubs && !S.mig0970 && typeof fxAddLower === 'function') {   // V.0.96.0-0.97.0: categorie inferiori all'estero (idempotente)
       S.mig0970 = 1; const k = fxAddLower(); if (k && typeof DB !== 'undefined' && DB) DB._idx = null;
