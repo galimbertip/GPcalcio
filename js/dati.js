@@ -36,6 +36,10 @@ const AMA_FIX = {
     'France Sport': ['Como', 'Maccagno con Pino e Veddasca'], 'Polisportiva Aurora': ['Como', 'Montano Lucino'], 'Rondo Dinamo': ['Monza', 'Sesto San Giovanni'], 'Rivoltana': ['Crema', "Rivolta d'Adda"],
     'La Piccola Atene': ['Mantova', 'Sabbioneta'], 'Deltapo': ['Lodi', 'Spinadesco'], 'Uggiatese Calcio': ['Calcio', 'Uggiate-Trevano'], 'Nino Ronco': ['Ronco Briantino', 'Ornago'],
     'Rapid United': ['Bozzolo', 'Rivarolo Mantovano'], 'Albosaggia Ponchiera': ['Sondrio', 'Albosaggia'] },
+  mig1090: {
+    'San Michele': ['Como', 'Varese'], 'Sesto 2012': ['Monza', 'Sesto San Giovanni'], 'Alto Lario': ['Lecco', 'Gravedona ed Uniti'], 'San Giorgio': ['Lecco', 'Molteno'],
+    'Berbenno': ['Berbenno', 'Berbenno di Valtellina'], 'La Sportiva Ome': ['Brescia', 'Ome'], 'Oratorio San Michele': ['Brescia', 'Travagliato'], 'Nizza': ['Pavia', 'Ponte Nizza'],
+    'Mocchetti SVO': ['Legnano', 'San Vittore Olona'], 'Locate Bergamasco': ['Locate di Triulzi', 'Ponte San Pietro'], 'Pontirolo Badalasco': ['Crema', "Fara Gera d'Adda"], 'Vigor Paderno': ['Monza', 'Paderno Dugnano'] },
 };
 /* V.0.108.0: club che ora hanno il nome di oggi. Nei salvataggi di prima si rinominano, altrimenti a fine stagione,
    quando le categorie si completano coi club veri, entrerebbero una seconda volta col nome nuovo. */
@@ -43,7 +47,15 @@ const AMA_REN = {
   'Giovanile Tralbe Calcio': 'Trealbe', 'Polisportiva Presezzo': 'Presezzo 1954', 'Clusone': 'Città di Clusone', 'Oratorio Albino Calcio': 'Oratorio Albino', 'Roncadelle': 'CSC Roncadelle',
   'Real Flero': 'Flero', 'Cavallasca': 'CDA e Cavallasca', 'Olimpic Cilavegna': 'Cilavegna Olimpic', 'Gambolò Gifra': 'Gambolò', 'Varedo': 'Aurora Varedo', 'Bugugiate': 'Buguggiate',
   'Lavena Tresiana': 'Olimpia Tresiana', 'Oratorio Zanetti': 'Futura Zanetti', 'Calcistica Valtenesi': 'Valtenesi', 'Pantigliate Calcio 1977': 'Panthers 1977', 'Gussago Calcio 1981': 'Gussago 1981',
-  'Sporting Valentinomazzola': 'Sporting Valentino Mazzola' };
+  'Sporting Valentinomazzola': 'Sporting Valentino Mazzola',
+  'Voluntas Osio Sotto': 'Voluntas Osio', 'Mozzanichese': 'Mozzanica', 'Pieranica 1970': 'Pieranica', 'Ombriano Aurora': 'Aurora Ombriano',
+  'PSG San Giovanni in Croce': 'Polisportiva San Giovanni in Croce', 'Boca Junior 2005': 'Boca Junior', 'Bariese': 'Barianese', 'Belgioioso Constantes': 'Rondine 1924 Belgioioso',
+  'Colnaghese': 'Colnago', 'Calcio Pro Paullo': 'Paullese', 'Certosa di Pavia': 'Real Certosa', 'Caravate': 'Accademia Verbano Caravate',
+  'Esperia Lomazzo Calcio': 'Lomazzo', 'Valmadrera Cg': 'Valmadrera', 'Immacolata Alzano': 'Città di Alzano 1921', 'Busnago': 'Città di Busnago',
+  'Atletico Offlaga': 'Offlaga', 'Badalasco': 'Pontirolo Badalasco', 'Eden Esine': 'Eden Valgrigna', 'Ausonia 1931': 'Ausonia Academy',
+  'Vigor': 'Vigor Paderno', 'Virtus Abbiatense': 'Virtus Abbiatense e Ozzero', 'Rivanazzanese': 'Rivanazzano Terme', 'San Luigi Albizzate': 'San Luigi Academy Visconti',
+  'Hf Calcio': 'Albate HF', 'Don Bosco Bodio': 'Bodio Academy', 'Oratorio Lograto': 'Lograto', 'Santa Rita Vedetta': 'Santa Rita Milano',
+  'Fontanella': 'Aurora Fontanella', 'Real Calcinatese': 'Calcinatese Bergamo' };
 function amaRename() {
   const has = new Set(S.clubs.map(c => c.name));
   S.clubs.forEach(c => {
@@ -70,8 +82,8 @@ function amaFixTowns(fix) {
         c.city = map[c.name]; c.geo = cg[1] + (R() - 0.5) * 0.6; c.lon = (LON[c.city] || c.lon); delete c.comTown;
       });
     }
+    if (S && S.clubs && (S.renV || 0) < 1090) { S.renV = 1090; amaRename(); }   // prima i nomi, poi i comuni; aumentare il numero quando si allunga AMA_REN
     if (S && S.clubs) for (const [k, fix] of Object.entries(AMA_FIX)) if (!S[k]) { S[k] = 1; amaFixTowns(fix); }
-    if (S && S.clubs && !S.mig1080) { S.mig1080 = 1; amaRename(); }
     if (S && S.clubs && !S.mig0970 && typeof fxAddLower === 'function') {   // V.0.96.0-0.97.0: categorie inferiori all'estero (idempotente)
       S.mig0970 = 1; const k = fxAddLower(); if (k && typeof DB !== 'undefined' && DB) DB._idx = null;
     }

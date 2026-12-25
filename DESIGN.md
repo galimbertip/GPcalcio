@@ -1743,9 +1743,16 @@ Nella pagina Social, "Giornali e televisioni che ti seguono" e "Chi parla della 
 - **Promozioni:** in Seconda le vincitrici dei playoff si affrontano in uno spareggio (come in Promozione): 240 promosse per 96 gironi di Prima invece di 320.
 - **Prestazioni:** settimana mediana circa 0,45 secondi (0,43 prima) nella simulazione di prova; stato della partita da 7,5 a 8,7 MB all'inizio.
 
+## V.0.109.0 — la Lombardia fino alla Terza
+
+- **Terza Categoria della Lombardia, stagione 2026/27**, in `data/ama/lombardia_1090.txt`: 328 squadre dei 23 gironi veri, dai calendari delle delegazioni (col campo di gioco). Tolto l'organico 2016/17 che faceva da riserva. Escluse le seconde squadre. Sondrio non ha un girone suo: le valtellinesi giocano in quelli di Lecco.
+- **Prima e Promozione allineate** agli organici ufficiali: 84 club in Prima e 9 in Promozione che mancavano o stavano in un'altra categoria; tolti i doppioni e i club non più iscritti.
+- **Salvataggi vecchi:** `AMA_REN` si allunga e la rinomina riparte quando sale `S.renV`; i nomi si correggono prima dei comuni (`AMA_FIX.mig1090`).
+- Sedi da confermare (si è usato il campo di gioco): Lario, Basso Garda, Leo Team, Zeta Milano, Nevada, Martesana, Valcuviana, Delfino Academy, Celtics United, Rugbio, Giemme, Aureliana, Brigantia, Milano Guardians, Serenissima 1964.
+
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
-  - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige. Nell'ordine: Terza di Lombardia (oggi c'è un organico del 2016/17) e del Veneto; Piemonte e Valle d'Aosta, Liguria (Seconda e Terza); Emilia-Romagna, Toscana, Umbria, Marche; Lazio, Abruzzo, Molise; Campania, Puglia, Basilicata, Calabria; Sicilia, Sardegna. Dove Promozione e Prima sono parziali si completano nello stesso giro.
+  - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0). Nell'ordine: Terza del Veneto; Piemonte e Valle d'Aosta, Liguria (Seconda e Terza); Emilia-Romagna, Toscana, Umbria, Marche; Lazio, Abruzzo, Molise; Campania, Puglia, Basilicata, Calabria; Sicilia, Sardegna. Dove Promozione e Prima sono parziali si completano nello stesso giro.
   - **Estero:** un paese alla volta, dalla prima categoria ancora generata in giù (`GEN` in `tools/build_world.py`), fin dove le federazioni pubblicano i gironi. Prima va misurato il peso: i club veri di tutti i livelli di 27 paesi sono molte decine di migliaia.
 - **Dalle note del 24/12:** ~~il mercato di allenatori e dirigenti; da calciatore il prestito al posto della cessione~~ (V.0.91.0).
 - ~~**Tattica come in FM27 (nota del 23/12)**~~ (V.0.69.0). Da allargare: ~~istruzioni per la nazionale (CT)~~ (V.0.77.0), ~~per l'Under 21 e le giovanili fino all'Under 15~~ (V.0.78.0); ~~da calciatore le istruzioni del mister che ricevi (ruolo e compiti) e quanto le rispetti; avversari IA con istruzioni proprie visibili nel prepartita; partitella titolari contro riserve per provare le istruzioni~~ (V.0.79.0); ~~schemi sui calci piazzati disegnati nella partita 2D~~ (V.0.81.0, gli angoli).
