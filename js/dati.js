@@ -188,6 +188,34 @@ const AMA_FIX = {
     'Vis Cerratina': ['Pescara', 'Pianella'], 'Ala Fidelis': ['Campobasso', 'Alfedena'], 'Real Santangiolese': ['Campobasso', "Sant'Angelo d'Alife"], 'Real Volturno': ['Campobasso', 'Pietramelara'],
     'Maronea': ['Campobasso', 'Montefalcone nel Sannio'], 'Polisportiva Fortore': ['Campobasso', 'San Bartolomeo in Galdo'], 'Molise United': ['Campobasso', 'Portocannone'], 'Casali Dauni': ['Campobasso', 'Casalvecchio di Puglia'],
     'Frentania': ['Campobasso', 'Serracapriola'], 'Polisportiva Civitate': ['Campobasso', 'San Paolo di Civitate'], 'Cerrese 1980': ['Campobasso', 'Cerro al Volturno'] },
+  mig1180: {
+    'Albanova': ['Napoli', 'Casal di Principe'], 'Virtus Puteolana': ['Napoli', 'Pozzuoli'], 'Virtus Stabia': ['Napoli', 'Castellammare di Stabia'], 'Heraclea': ['Napoli', 'Candela'],
+    'Alta Hirpinia': ['Napoli', 'Montella'], 'Folgore Cappella': ['Napoli', 'Bacoli'], 'Academy Pasquale Foggia': ['Foggia', 'Acerra'], 'Rione Terra': ['Napoli', 'Pozzuoli'],
+    'Marchesa': ['Napoli', 'Boscoreale'], 'Boca Academy': ['Napoli', 'Portici'], 'Viribus Unitis 1917': ['Napoli', 'Somma Vesuviana'], 'San Giorgio Calcio': ['Napoli', 'San Giorgio a Cremano'],
+    'Vico Calcio': ['Napoli', 'Palma Campania'], 'Agropoli': ['Sarno', 'Agropoli'], 'Prosangiorgese': ['San Giorgio a Cremano', 'Castel San Giorgio'], 'Victoria Marra': ['Pontecagnano Faiano', 'Scafati'],
+    'Poseidon 1958': ['Salerno', 'Capaccio Paestum'], 'New Ten Old Gen': ['Napoli', 'Aversa'], 'Nuova San Martino': ['Napoli', 'Grazzanise'], 'Ciro Caruso': ['Napoli', 'Giugliano'],
+    'CUS Vesevo': ['Napoli', 'Ercolano'], 'Real RF': ['Napoli', 'Succivo'], 'Real San Giovanni': ['Napoli', 'Frattamaggiore'], 'Stella Rossa Duemilasei': ['Rimini', 'Napoli'],
+    'Tavernanova Calcio': ['Napoli', 'Casalnuovo di Napoli'], 'Messercola': ['Napoli', 'Cervino'], 'Comprensorio Miscano': ['Napoli', 'Montecalvo Irpino'], 'Sporting Venticano Pietradefusi': ['Pietradefusi', 'Venticano'],
+    'Felice Scandone': ['Avellino', 'Montella'], 'Miuli': ['Avellino', 'Marigliano'], 'Piazzolla FC': ['Napoli', 'Nola'], "Sant'Andrea": ['Napoli', "Sant'Andrea di Conza"],
+    'FC Leopardi': ['Napoli', 'Torre del Greco'], 'Micri': ['Napoli', "Pomigliano d'Arco"], 'San Giovanni Battista': ['Napoli', 'Massa Lubrense'], 'Atletico Nuceria 2017': ['Nocera Inferiore', 'Nocera Superiore'],
+    'Bagnese Calcio': ['Napoli', 'Scafati'], 'Fidelis Agro': ['Sarno', 'Nocera Inferiore'], 'Piccolo Stadio Red Lions': ['Napoli', "Cava de' Tirreni"], 'Caprioli': ['Capri', 'Pisciotta'],
+    'Akropolis 2021': ['Napoli', 'Serre'], 'Faraone': ['Napoli', 'Rofrano'], 'Quadrivio': ['Napoli', 'Campagna'], 'Real Carillia': ['Napoli', 'Altavilla Silentina'],
+    'Atletico Agropoli': ['Sarno', 'Agropoli'], 'Giffonese': ['Grumo Nevano', 'Giffoni Valle Piana'], 'Lavorate Calcio': ['Battipaglia', 'Sarno'], 'Alessandro de Dominicis': ['Torre Le Nocelle', 'Bonito'],
+    'Andreolana Sport': ['Mugnano di Napoli', 'Santa Maria Capua Vetere'], 'Angels Episcopio': ['Gesualdo', 'Sarno'], 'Antonio Tedino': ['Baronissi', 'Foglianise'], 'Borbonia Felix': ['San Martino Valle Caudina', 'Mugnano di Napoli'],
+    'Boys Melito': ['Pontelandolfo', 'Melito di Napoli'], 'Casola Calcio': ['Vibonati', 'Casola di Napoli'], 'Club Pontecagnano': ['Maiori', 'Pontecagnano Faiano'], 'Dbfs San Pietro': ['Mariglianella', 'Napoli'],
+    'Ebvrvm 2024': ['Vairano Patenora', 'Eboli'], 'Football Club Lago Patria': ['Pozzuoli', 'Giugliano'], 'Football Club Montefalcone': ['Tramonti', 'Montefalcone di Val Fortore'], 'Fox Paestum': ['Torre Annunziata', 'Capaccio Paestum'],
+    'G. Carotenuto': ['Castelpagano', 'Monteforte Irpino'], 'Gaianese': ['Morigerati', 'Fisciano'], 'Mithraeum 2018': ['Piano di Sorrento', 'Santa Maria Capua Vetere'], 'Nova Spes': ['Contursi Terme', 'Montoro'],
+    'Olevanese 2025': ['Calitri', 'Olevano sul Tusciano'], 'Palinuro 2023': ['San Gregorio Matese', 'Centola'], 'Piano Pizzeria Lucia': ['Atripalda', 'Piano di Sorrento'], 'Picentina 2022': ['Serramezzana', 'Giffoni Sei Casali'],
+    'Piedimonte Calcio': ['Marzano di Nola', 'Nocera Inferiore'], 'Polisportiva Conza 2023': ['Roscigno', 'Conza della Campania'], 'Polisportiva Terminio': ['Castel San Giorgio', 'Volturara Irpina'], 'Pro Sala Football Club': ['Montoro', 'Sala Consilina'],
+    'Protopisani Soccer': ['Vietri sul Mare', 'Napoli'], 'Quinque de Roca': ['Castelvenere', 'Roccarainola'], 'Real Anzano 2023': ["Sant'Angelo a Fasanella", 'Anzano di Puglia'], 'Real Cilento 2022': ['Castellabate', 'Stella Cilento'],
+    'Real Gricignano': ['Marzano Appio', 'Gricignano di Aversa'], 'Real Spartacus': ['Corbara', 'Recale'], 'Rinascita Marzanese': ['Boscoreale', 'Marzano di Nola'], 'Rinascita Sanfeliciana': ['Castel Baronia', 'San Felice a Cancello'],
+    'Rufoli': ['San Marco dei Cavoti', 'Salerno'], 'Salzano Team Calcio': ['Marano di Napoli', 'Nocera Superiore'], 'Santa Tecla Calcio 2019': ['Montecorvino Rovella', 'Montecorvino Pugliano'], 'Serra 2007': ['San Giovanni a Piro', 'Pratola Serra'],
+    'Socrates Carpignano': ['Cervino', 'Grottaminarda'], 'Sol Sports Club': ['Alfano', 'Solofra'], 'Valanfra Football Club': ['Volla', 'Marigliano'], 'Valentino Mazzola': ['San Rufo', 'Pellezzano'],
+    'Dinamo San Felice': ['San Gregorio Matese', 'Montoro'], 'Vibinum Calcio': ['Pompei', 'Bovino'], 'Eclanese': ['Casapesenna', 'Mirabella Eclano'], 'Santangelo a Scala': ['Scala', "Sant'Angelo a Scala"],
+    'Banzano Football Club': ['Carinaro', 'Montoro'], 'Frasso Club 2014': ['Rofrano', 'Frasso Telesino'], 'Academy Brignola': ['Pisciotta', 'Telese Terme'], 'Sporting Santantimo': ['Chiusano di San Domenico', "Sant'Antimo"],
+    'Olimpia San Marco 2025': ['San Nicola Manfredi', 'San Marco Evangelista'], 'Atletico Speranza': ['Andretta', 'San Felice a Cancello'], 'Virtus Secondigliano': ['San Marcellino', 'Napoli'], 'Cortocircuito': ['Stio', 'Boscoreale'],
+    'Real Sanseverino': ['Ottaviano', 'Mercato San Severino'], 'Zenit Pontecagnano 2025': ['Caggiano', 'Pontecagnano Faiano'], 'Real Santa Cecilia 2025': ['Pago del Vallo di Lauro', 'Eboli'], 'Castelnuovo Cilento': ['San Giovanni a Piro', 'Castelnuovo Cilento'],
+    'Atletico San Marco': ['Roccapiemonte', 'Camerota'], 'Polisportiva Lorenzo Toriello': ['Napoli', 'San Michele di Serino'] },
 };
 /* V.0.108.0: club che ora hanno il nome di oggi. Nei salvataggi di prima si rinominano, altrimenti a fine stagione,
    quando le categorie si completano coi club veri, entrerebbero una seconda volta col nome nuovo. */
@@ -209,7 +237,8 @@ const AMA_REN = {
   'Petroniano Idea Calcio': 'Airone Petroniano', 'Sporting Pianorese 1955': 'Real Sporting Pianorese', 'Valsetta Lagaro': 'Sporting Valsetta', 'Bakia Cesenatico': 'Cesenatico FC', 'Quattro Castella Re': 'Borzanese Quattrocastella', 'Polivalente S.damaso': 'Monari Nasi San Damaso', 'Virtus Castelfrancocalcio': 'Virtus Castelfranco', 'Persiceto 85': 'Persiceto Calcio', 'Libertas Castel S.pietro': 'Libertas Castel San Pietro', 'Bazzanese Calcio 1923': 'United Valsamoggia', 'La Dozza Casalecchio 1921': 'Casalecchio 1921', 'Medla': 'Real Medla', 'Portuense Etrusca': 'Portomaggiore',
   'Portuali Dorica': 'Portuali Ancona', 'Cagliese': 'Cagli Sport Associati', 'San Costanzo': 'San Costanzo Marottese', 'Tavullia Vismara': 'Tavullia Valfoglia', 'Elpidiense Cascinare': 'Elpidiense 1930', 'Palmense': 'Palmense Fermana', 'Castellonese': 'Castelleonese', 'Torre Valfoglia': 'Valfoglia', 'Tevere Sansepolcro': 'Vivi Altotevere Sansepolcro',
   'World Sporting Academy': 'World Sportservice',
-  'Volturnia': 'Cerrese 1980' };
+  'Volturnia': 'Cerrese 1980',
+  'Loreto Toriello': 'Polisportiva Lorenzo Toriello', 'Pimonte Football Club': 'Pimonte 1970' };
 function amaRename() {
   const has = new Set(S.clubs.map(c => c.name));
   S.clubs.forEach(c => {
@@ -236,7 +265,7 @@ function amaFixTowns(fix) {
         c.city = map[c.name]; c.geo = cg[1] + (R() - 0.5) * 0.6; c.lon = (LON[c.city] || c.lon); delete c.comTown;
       });
     }
-    if (S && S.clubs && (S.renV || 0) < 1170) { S.renV = 1170; amaRename(); }   // prima i nomi, poi i comuni; aumentare il numero quando si allunga AMA_REN
+    if (S && S.clubs && (S.renV || 0) < 1180) { S.renV = 1180; amaRename(); }   // prima i nomi, poi i comuni; aumentare il numero quando si allunga AMA_REN
     if (S && S.clubs) for (const [k, fix] of Object.entries(AMA_FIX)) if (!S[k]) { S[k] = 1; amaFixTowns(fix); }
     if (S && S.clubs && !S.mig0970 && typeof fxAddLower === 'function') {   // V.0.96.0-0.97.0: categorie inferiori all'estero (idempotente)
       S.mig0970 = 1; const k = fxAddLower(); if (k && typeof DB !== 'undefined' && DB) DB._idx = null;

@@ -881,7 +881,7 @@ Le scelte degli imprevisti lasciano un segno che torna settimane dopo (come in V
 - **Altri club veri:** circa 980 in più, presi dagli elenchi ufficiali dei comitati regionali 2026/27:
   - Emilia-Romagna: Prima (128) e Seconda (190);
   - Toscana: Prima completa e Seconda (13 gironi);
-  - Campania: Seconda.
+  - ~~Campania: Seconda~~ (V.0.118.0).
   
   Per la Terza ci sono anche circa 350 club lombardi presi dagli organici di Seconda 2016/17, ognuno con il suo comune. Club veri raccolti finora: Promozione 705, Prima 714, Seconda 568, Terza 349. Il resto è generato.
 - **Limiti:** alcuni club hanno un comune approssimato, scelto nella regione giusta quando il nome non lo indica. I club lombardi di Terza vengono da un organico di qualche anno fa.
@@ -1809,9 +1809,17 @@ Nella pagina Social, "Giornali e televisioni che ti seguono" e "Chi parla della 
 - **Categorie piene** (`genWorld`): i club veri di Eccellenza sono 480 per 448 posti e quelli di Promozione 837 per 832. Chi non ci sta ora entra per primo nella categoria sotto: prima poteva scivolare dall'Eccellenza alla Seconda, ora scende al massimo di un gradino.
 - Sedi da confermare: Ala Fidelis, Real Volturno, Trauni, Am Juvenes, San Domenico D'Amico, Lions Villa Montaurei, Pretara, Gran Sasso Teramo, Piano Grande, Tre Borghi Frisa, Lorenzo Giangiacomo Villa, Odorisiana.
 
+## V.0.118.0 — Campania
+
+- **Dall'Eccellenza alla Terza 2026/27**, 38 gironi: 2 di Eccellenza, 4 di Promozione, 8 di Prima, 10 di Seconda e 14 di Terza (Avellino A-D, Benevento, Caserta A-B, Napoli A-B, Salerno A-E), dai gironi ufficiali di LND Campania. Tutto in `data/ama/campania_1180.txt` (520 squadre).
+- **Comuni veri** dal quadro gare LND (`gare.lnd.it`), che per ogni partita dà il campo e il comune: circa 100 correzioni (`AMA_FIX.mig1180`). Quando il nome dice il paese vale il nome, altrimenti vale il campo dove la squadra gioca. La fonte copre tutte le regioni: va usata anche per le prossime.
+- Loreto Toriello ora è Polisportiva Lorenzo Toriello e Pimonte Football Club è Pimonte 1970 (`AMA_REN`, `S.renV` 1180). Tolte 23 squadre che non sono in nessun girone. Le seconde squadre in Terza (Magma Napoli, Angri, Real Angri, Anacapri, Eclanese, Mugnano del Cardinale, San Giorgio la Molara) non entrano: nel gioco il nome è uno solo.
+- Nei gironi giocano anche squadre vicine di Foggia (Candela, Bovino, Anzano di Puglia, Panni, Celle di San Vito, Deliceto). Le squadre dell'Alto Casertano iscritte in Molise restano dove sono.
+- Sedi da confermare: Akropolis 2021, Real RF, Real San Giovanni, Vico Calcio, Folgore Cappella, Academy Pasquale Foggia, Ciro Caruso, Heraclea, Alta Hirpinia, New Ten Old Gen, G. Carotenuto, Giuseppe Siconolfi, Aurelio M. Pacillo, Real Spartacus, Borbonia Felix.
+
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
-  - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0), ~~Emilia-Romagna~~ (V.0.113.0), ~~Toscana~~ (V.0.114.0), ~~Umbria~~ (V.0.104.0, senza Terza), ~~Marche~~ (V.0.115.0), ~~Lazio~~ (V.0.116.0), ~~Abruzzo~~ e ~~Molise~~ (V.0.117.0, in Molise non c'è la Terza). Nell'ordine: Campania, Puglia, Basilicata, Calabria; Sicilia, Sardegna. Dove Promozione e Prima sono parziali si completano nello stesso giro.
+  - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0), ~~Emilia-Romagna~~ (V.0.113.0), ~~Toscana~~ (V.0.114.0), ~~Umbria~~ (V.0.104.0, senza Terza), ~~Marche~~ (V.0.115.0), ~~Lazio~~ (V.0.116.0), ~~Abruzzo~~ e ~~Molise~~ (V.0.117.0, in Molise non c'è la Terza), ~~Campania~~ (V.0.118.0). Nell'ordine: Puglia, Basilicata, Calabria; Sicilia, Sardegna. Dove Promozione e Prima sono parziali si completano nello stesso giro.
   - **Estero:** un paese alla volta, dalla prima categoria ancora generata in giù (`GEN` in `tools/build_world.py`), fin dove le federazioni pubblicano i gironi. Prima va misurato il peso: i club veri di tutti i livelli di 27 paesi sono molte decine di migliaia.
 - **Dalle note del 24/12:** ~~il mercato di allenatori e dirigenti; da calciatore il prestito al posto della cessione~~ (V.0.91.0).
 - ~~**Tattica come in FM27 (nota del 23/12)**~~ (V.0.69.0). Da allargare: ~~istruzioni per la nazionale (CT)~~ (V.0.77.0), ~~per l'Under 21 e le giovanili fino all'Under 15~~ (V.0.78.0); ~~da calciatore le istruzioni del mister che ricevi (ruolo e compiti) e quanto le rispetti; avversari IA con istruzioni proprie visibili nel prepartita; partitella titolari contro riserve per provare le istruzioni~~ (V.0.79.0); ~~schemi sui calci piazzati disegnati nella partita 2D~~ (V.0.81.0, gli angoli).
