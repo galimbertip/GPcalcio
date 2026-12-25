@@ -20,6 +20,8 @@ const AMA_FIX = {
     'Tuoro': ['Perugia', 'Tuoro sul Trasimeno'], 'Ventinella': ['Perugia', 'Magione'], 'Amerina': ['Perugia', 'Amelia'], 'Campitello': ['Perugia', 'Terni'],
     'Castello': ['Perugia', 'Montecastrilli'], 'Cerqueto': ['Perugia', 'Gualdo Tadino'], 'Clitunno Ducato': ['Perugia', 'Spoleto'], 'Gualdo': ['Gualdo', 'Gualdo Tadino'],
     'Petrignano': ['Perugia', 'Assisi'], 'Rivo Subasio': ['Perugia', 'Assisi'], 'S.Venanzo': ['Perugia', 'San Venanzo'] },
+  mig1050: { 'Virtus Francavilla': ['Francavilla in Sinni', 'Francavilla Fontana'], 'Sanseverinese': ['San Severino Lucano', 'Mercato San Severino'], 'Lykos': ['Lagonegro', 'Tolve'],
+    'ACS 09': ['Potenza', "Sant'Arcangelo"], 'Tito': ['Potenza', 'Tito'] },
 };
 function amaFixTowns(fix) {
   S.clubs.forEach(c => {

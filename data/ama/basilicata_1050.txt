@@ -1,0 +1,20 @@
+# GPverse · Novanta — V.0.105.0 — Basilicata, stagione 2026/27: Prima e Seconda Categoria, più i comuni giusti di alcuni club già presenti.
+# Formato: «@categoria Regione-Girone città-di-riferimento», poi «nome | comune» separati da «;» (col comune il nome resta com'è scritto).
+# Fonti: FIGC-LND Basilicata, Comunicati Ufficiali n. 23 dell'11/9/2026 e n. 24 del 15/9/2026 (Prima, gironi e campi); Delegazione di Potenza, Comunicati n. 24 del 25/9 e n. 25 del 28/9/2026 (Seconda, gironi e campi).
+# Fuori le seconde squadre di Lykos, ACS 09 e Santarcangiolese. Real Montesano e Tardiano sono salernitane ma giocano nei gironi lucani.
+@3 Fuori-regione-SerieD Potenza
+Virtus Francavilla | Francavilla Fontana
+@4 Fuori-regione-Eccellenza Potenza
+Sanseverinese | Mercato San Severino; Lykos | Tolve
+@5 Basilicata-Promozione Potenza
+ACS 09 | Sant'Arcangelo; Tito | Tito
+@6 Basilicata-A Potenza
+Filiano | Filiano; Acerenza | Acerenza; Unione Calcio Lavello | Lavello; Beato Bonaventura | Potenza; Candida 1984 | Ripacandida; Comprensorio Bradanico | Genzano di Lucania; F.S.T. Rionero | Rionero in Vulture; FC Cittadella Potenza | Potenza; Grassano | Grassano; La Fiasca | Oppido Lucano; Moving on the Green | Palazzo San Gervasio; Nova Castelgrande | Castelgrande; Possidente | Avigliano; Rapolla | Rapolla; Doria Lagopesole | Avigliano
+@6 Basilicata-B Policoro
+Latronico | Latronico; Nova Siri | Nova Siri; Real Montesano | Montesano sulla Marcellana; Lagonegrese | Lagonegro; Tramutola | Tramutola; Sporting Lucania | San Martino d'Agri; Avis Burgentia | Brienza; Borussia Eraclea Policoro | Policoro; Castrum Viggianello | Viggianello; Marsicovetere | Marsicovetere; Moliterno | Moliterno; Peppino Campagna Bernalda | Bernalda; Sporting Corleto | Corleto Perticara; Episcopia | Episcopia
+@7 Basilicata-A Potenza
+GAL Melfi | Melfi; Vaglio | Vaglio Basilicata; Atletico Ruoti | Ruoti; Atletico San Cataldo | Bella; Vietri di Potenza | Vietri di Potenza; Oriens Tito | Tito; Muro Wolves | Muro Lucano; Pescopagano 1926 | Pescopagano; Sporting Balvano | Balvano; Bellese | Bella; Sporting Venosa | Venosa; Sport Melfi | Melfi; Le Frazioni | Melfi; Atella | Atella
+@7 Basilicata-B Matera
+Accettura Colucci | Accettura; Atletico Senise | Senise; Grottole | Grottole; Before & After Gym | Tursi; Calvello Val Camastra | Calvello; Franco Selvaggi | Matera; Bernalda 2026 | Bernalda; Atletico Albano | Albano di Lucania; Roccanova | Roccanova; Tursi 2026 | Tursi; Pietrapertosa Dolomiti Lucane | Pietrapertosa; Football Tricarico | Tricarico; Tolve | Tolve
+@7 Basilicata-C Lagonegro
+JSS Nemoli | Nemoli; Atletico Marsico | Marsico Nuovo; Tardiano | Montesano sulla Marcellana; Academy Nerulum | Rotonda; Montemurro | Montemurro; Santangiolese 2024 | Sant'Angelo Le Fratte; Real Grumento | Grumento Nova; Virtus Francavilla in Sinni | Francavilla in Sinni; Savoia di Lucania | Savoia di Lucania; Sarconi | Sarconi; Spinoso | Spinoso; Nuova Rotonda | Rotonda; Castelsaraceno | Castelsaraceno
