@@ -1,0 +1,33 @@
+# GPverse · Novanta — V.0.119.0 — Puglia dall'Eccellenza alla Terza Categoria, stagione 2026/27.
+# Formato: «@categoria Regione-Girone città-di-riferimento», poi «nome | comune» separati da «;» (col comune il nome resta com'è scritto).
+# Fonte: quadro gare LND (gare.lnd.it), gironi, classifiche e campi di gioco di comitato e delegazioni.
+@4 Puglia-A Bari
+Atletico Acquaviva | Acquaviva delle Fonti; Atletico Racale | Racale; Bitonto | Bitonto; Brilla Campi | Campi Salentina; Canosa | Canosa di Puglia; Cosmano Foggia | Foggia; Galatina | Galatina; Novoli | Novoli; Nuova Spinazzola | Spinazzola; Ostuni | Ostuni; Polimnia | Polignano a Mare; Squinzano | Squinzano; Taranto | Taranto; Taurisano | Taurisano; Toma Maglie | Maglie; Ugento | Ugento; Unione Calcio Bisceglie | Bisceglie; Vigor Trani | Trani
+@5 Puglia-A Bari
+Arboris Belli | Alberobello; Atletico Gargano | Vieste; Corato | Corato; Don Uva | Bisceglie; Ideale Bari | Bari; Lucera | Lucera; Molfetta Sportiva | Molfetta; Molfetta | Molfetta; Noicattaro | Noicattaro; Norba Conversano | Conversano; Real Putignano | Putignano; San Marco | San Marco in Lamis; San Severo | San Severo; Triggiano | Triggiano; Virtus Bisceglie | Bisceglie; Virtus Palese | Bari
+@5 Puglia-B Lecce
+Atletico Tricase | Tricase; Ginosa | Ginosa; Latiano | Latiano; Leverano | Leverano; Manduria | Manduria; Mesagne | Mesagne; Real Virtus Grottaglie | Grottaglie; Ruffano | Ruffano; San Vito | San Vito dei Normanni; Sava | Sava; Sporting Oria | Oria; Taviano | Taviano; Terre di Acaya e Roca | Vernole; Virtus Erchie | Erchie; Virtus Locorotondo | Locorotondo; Virtus Matino | Matino
+@6 Puglia-A Foggia
+Accademia Calcio Monte | Monte Sant'Angelo; Atletico Apricena | Apricena; Audace Cagnano | Cagnano Varano; Carpediem Barletta | Barletta; Etra Barletta 2008 | Barletta; La Bari Sportiva | Bari; Olimpia Bitonto | Bitonto; Passionsport Manfredonia | Manfredonia; Polisportiva Trani 2006 | Trani; Real Olimpia Terlizzi | Terlizzi; Real Siti | Stornarella; Soccer Ruvo | Ruvo di Puglia; Troia | Troia; Uniti per Cerignola | Cerignola; Virtus Sammarco | San Marco in Lamis
+@6 Puglia-B Taranto
+Atletico Palagiano | Palagiano; Bitetto | Bitetto; Cedas Avio Brindisi | Brindisi; Città di Carovigno | Carovigno; FC Capurso | Capurso; Giovani Cryos | Taranto; Mola Futura | Mola di Bari; Polisportiva Noci | Noci; Pro Gioia | Gioia del Colle; Ragazzi Sprint Crispiano | Crispiano; Real Mottola | Mottola; Real Sannicandro | Sannicandro di Bari; San Giorgio Ionico | San Giorgio Ionico; Soccer Team Fasano | Fasano
+@6 Puglia-C Lecce
+Atletico Carmiano Magliano | Carmiano; Calcio Soleto | Soleto; Capo di Leuca | Castrignano del Capo; Città di Avetrana | Avetrana; Città di Melissano | Melissano; Città di Poggiardo | Poggiardo; Copertino Calcio | Copertino; Don Bosco Manduria 2012 | Manduria; Kale Polis Gallipoli | Gallipoli; Polisportiva Galatone | Galatone; Real Cellino | Cellino San Marco; Soccer Dream Parabita | Parabita; Supersano | Supersano; Virtus San Pancrazio | San Pancrazio Salentino
+@7 Puglia-A Foggia
+Academy Giovinazzo | Giovinazzo; Atletico Foggia | Foggia; Audace Ascoli Satriano | Ascoli Satriano; Elce | Deliceto; Football Acquaviva | Acquaviva delle Fonti; Footballite Adelfia | Adelfia; Gioventù Calcio San Severo | San Severo; Pugliese | Bitonto; Real San Giovanni Rotondo | San Giovanni Rotondo; Redheart Sannicandro Garganico | San Nicandro Garganico; San Giovanni Rotondo | San Giovanni Rotondo; Sant'Agata di Puglia | Sant'Agata di Puglia; Virtus Calcio Foggia | Foggia; Virtus Molfetta | Molfetta
+@7 Puglia-B Taranto
+Atletico Martina 2012 | Martina Franca; Atletico Pezze 2011 | Fasano; Avanti Altamura 1972 | Altamura; Azzurri Castellana | Castellana Grotte; Calcio Carosino | Carosino; Dimateam | Laterza; Football Club Santeramo | Santeramo in Colle; Fortitudo Castellaneta | Castellaneta; Gioventù Palagianello | Palagianello; Kids Club Conversano | Conversano; Leporano Soccer | Leporano; Monospolis | Monopoli; Monteiasi | Monteiasi; Pro Massafra 2022 | Massafra; TAF Ceglie Messapica | Ceglie Messapica
+@7 Puglia-C Lecce
+Alixias | Alezio; Gioventù Calcio Muro | Muro Leccese; Melpignano | Melpignano; Oria Calcio | Oria; Otranto Calcio | Otranto; Palmariggi | Palmariggi; Polisportiva Martius | Martano; Presicce Acquarica | Presicce-Acquarica; San Donaci Football Club | San Donaci; Soccer Green Surbo | Surbo; Soccer Veglie | Veglie; Spongano Calcio | Spongano; Virtus Collepasso | Collepasso; Virtus Latiano | Latiano
+@8 Bari-A Bari
+Atletico Gioia | Gioia del Colle; Fulgor Molfetta 2009 | Molfetta; Io Mola | Mola di Bari; Levante Bitritto | Bitritto; Liberty Bari | Bari; New Team Cellamare | Cellamare; Next Club | Bari; Real Capurso | Capurso; Real Molfetta | Molfetta; Warriors Calcio Bari | Bari
+@8 Brindisi-A Brindisi
+ASD Fasano | Fasano; Amatori Gioventù Sport | Torre Santa Susanna; Audace Fragagnano 2020 | Fragagnano; Cisternino Calcio | Cisternino; Orizon | Grottaglie; Paradiso Brindisi | Brindisi; San Martino Crispiano | Crispiano; Tre Colli | Montemesola; Valesio Sport Torchiarolo | Torchiarolo; Virtus Massafra | Massafra
+@8 Foggia-A Foggia
+Atletico Vieste | Vieste; Audax San Severo | San Severo; Gargano Academy | Vico del Gargano; Herdonia Calcio | Ordona; Joca Bonito Foggia | Foggia; Peschici Calcio | Peschici; Real Rodi Garganico | Rodi Garganico; Real Vico | Vico del Gargano; Sporting Foggia | Foggia; Squadra del Cuore | Rodi Garganico; Virtus Carpino Calcio | Carpino; Zeta Foggia | Foggia
+@8 Lecce-A Lecce
+Atletico Tuglie | Tuglie; Calimera | Calimera; Jesus Surbo | Surbo; Kick Off Academy | Cavallino; Levante Caprarica | Caprarica di Lecce; Lizzanello | Lizzanello; Merine | Lizzanello; San Donato di Lecce | San Donato di Lecce; Seclì 1974 | Seclì; Virtus Aradeo 2026 | Aradeo
+@8 Maglie-A Lecce
+Armando Picchi Specchia | Specchia; Atletico Melpignano | Melpignano; Atletico Salve | Salve; Calcio Cutrofiano A. Manco | Cutrofiano; Choriana | Corigliano d'Otranto; Città di Sannicola 2026 | Sannicola; Football Alliste | Alliste; Gioventù Carpignano | Carpignano Salentino; Lorenzo Mariano Scorrano | Scorrano; Morciano | Morciano di Leuca; Nextgen Miggiano | Miggiano; Virtus Neviano | Neviano
+@8 Trani-A Trani
+Atletico Bisceglie | Bisceglie; Borgovilla Calcio | Barletta; Football Academy Andria | Andria; Karasuno Trani | Trani; New Castle Bisceglie | Bisceglie; Next Gen Bisceglie | Bisceglie; Orta Nova | Orta Nova; Tiquitaca Orta Nova | Orta Nova; Trinitapoli 2024 | Trinitapoli

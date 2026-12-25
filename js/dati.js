@@ -216,6 +216,11 @@ const AMA_FIX = {
     'Olimpia San Marco 2025': ['San Nicola Manfredi', 'San Marco Evangelista'], 'Atletico Speranza': ['Andretta', 'San Felice a Cancello'], 'Virtus Secondigliano': ['San Marcellino', 'Napoli'], 'Cortocircuito': ['Stio', 'Boscoreale'],
     'Real Sanseverino': ['Ottaviano', 'Mercato San Severino'], 'Zenit Pontecagnano 2025': ['Caggiano', 'Pontecagnano Faiano'], 'Real Santa Cecilia 2025': ['Pago del Vallo di Lauro', 'Eboli'], 'Castelnuovo Cilento': ['San Giovanni a Piro', 'Castelnuovo Cilento'],
     'Atletico San Marco': ['Roccapiemonte', 'Camerota'], 'Polisportiva Lorenzo Toriello': ['Napoli', 'San Michele di Serino'] },
+  mig1190: {
+    'Brilla Campi': ['Bari', 'Campi Salentina'], 'Polimnia': ['Bari', 'Polignano a Mare'], 'Taurisano': ['Bari', 'Taurisano'], 'Ugento': ['Bari', 'Ugento'],
+    'Arboris Belli': ['Bari', 'Alberobello'], 'Atletico Gargano': ['Bari', 'Vieste'], 'Don Uva': ['Bari', 'Bisceglie'], 'San Marco': ['Bari', 'San Marco in Lamis'],
+    'Atletico Tricase': ['Bari', 'Tricase'], 'Ruffano': ['Bari', 'Ruffano'], 'San Vito': ['Bari', 'San Vito dei Normanni'], 'Sava': ['Bari', 'Sava'],
+    'Sporting Oria': ['Bari', 'Oria'], 'Terre di Acaya e Roca': ['Bari', 'Vernole'], 'Real Siti': ['Foggia', 'Stornarella'] },
 };
 /* V.0.108.0: club che ora hanno il nome di oggi. Nei salvataggi di prima si rinominano, altrimenti a fine stagione,
    quando le categorie si completano coi club veri, entrerebbero una seconda volta col nome nuovo. */
