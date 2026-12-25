@@ -1,0 +1,26 @@
+# GPverse · Novanta — V.0.104.0 — Umbria, stagione 2026/27: Prima e Seconda Categoria, più i comuni giusti di Serie D, Eccellenza e Promozione.
+# Formato: «@categoria Regione-Girone città-di-riferimento», poi «nome | comune» separati da «;» (col comune il nome resta com'è scritto).
+# Fonte: FIGC-LND Umbria, Comunicato Ufficiale n. 13 del 6/8/2026 (gironi e campi di gioco).
+# Fuori la seconda squadra dell'Ellera. Sulpizia (Arezzo) e Ortana (Viterbo) sono di fuori regione ma giocano nei gironi umbri. In Umbria la Terza Categoria non c'è.
+@3 Umbria-SerieD Perugia
+Angelana | Assisi; Montecchio Gallo | Vallefoglia
+@4 Umbria-Eccellenza Perugia
+Atletico BMG | Giano dell'Umbria; Ellera Calcio | Corciano; Nuova Alba | Perugia; Olympiathyrus S.Valentino | Terni; Padule | Gubbio; Tavernelle | Panicale
+@5 Umbria-Promozione-A Perugia
+Calzolaro | Umbertide; Capocavallo | Corciano; Castel del Piano | Perugia; Lama | San Giustino; San Feliciano | Magione; Mantignana Montemalbe | Corciano; Nestor | Marsciano; Selci Nardi | San Giustino; Tuoro | Tuoro sul Trasimeno; Ventinella | Magione
+@5 Umbria-Promozione-B Foligno
+Amerina | Amelia; Campitello | Terni; Castello | Montecastrilli; Cerqueto | Gualdo Tadino; Clitunno Ducato | Spoleto; Gualdo | Gualdo Tadino; Petrignano | Assisi; Rivo Subasio | Assisi; S.Venanzo | San Venanzo
+@6 Umbria-A Perugia
+Arna | Perugia; Cerbara | Città di Castello; Castello San Secondo | Città di Castello; Fontanelle | Gubbio; Fratticiola Selvatica | Perugia; Magione | Magione; Montecastelli | Umbertide; Parlesca | Perugia; Piccione | Perugia; Pistrino | Citerna; Ponte Pattoli | Perugia; Promano | Città di Castello; Real Padule | Gubbio; Sulpizia | Pieve Santo Stefano; Tigrotti Morra | Città di Castello; Valfabbrica | Valfabbrica
+@6 Umbria-B Perugia
+Castiglione del Lago | Castiglione del Lago; Junior Carpine Magione | Magione; Madonna Alta | Perugia; Moiano | Città della Pieve; Montemorcino | Perugia; Olimpia Umbria | Todi; Papiano | Marsciano; Passignano | Passignano sul Trasimeno; Piegaro | Piegaro; Pietrafitta | Piegaro; Pievese | Città della Pieve; San Marco Juventina | Perugia; San Sisto | Perugia; Settevalli Pila | Perugia; Valdipierle | Lisciano Niccone; Via Larga Marsciano | Marsciano
+@6 Umbria-C Foligno
+Athletic Club Bastia | Bastia Umbra; Calcio Palazzo | Assisi; Cascia | Cascia; Costano | Bastia Umbra; C4 Foligno | Foligno; Fit4You | Bevagna; Grifo Cannara | Cannara; Julia Spello Castello | Spello; La Castellana | Castel Ritaldi; Nocera Umbra | Nocera Umbra; Pontano | Cerreto di Spoleto; Real Virtus | Bettona; San Luca | Montefalco; Superga 48 | Spoleto; Vigor Nuova Gualdo Bastardo | Giano dell'Umbria; Vis Foligno | Foligno
+@6 Umbria-D Terni
+AMC 98 | Acquasparta; Ciconia | Orvieto; Del Nera | Narni; GRS Terni Papigno | Terni; Lugnano in Teverina | Lugnano in Teverina; Montecastello Vibio | Monte Castello di Vibio; Montefranco | Montefranco; Ortana | Orte; Polisportiva Ternana | Terni; Pro Ficulle | Ficulle; Real Avigliano | Avigliano Umbro; Romeo Menti | Allerona; Tiber | Fratta Todina; Todi | Todi; Alviano | Alviano; Virtus Baschi | Baschi
+@7 Umbria-A Perugia
+Agilla | Magione; Branca | Gubbio; Fontignano | Perugia; Grifo Tezio | Perugia; Juventina Ramazzano Colombella | Perugia; Luca Rosi Ramazzano | Perugia; Mongiovino | Panicale; Montepetriolo | Perugia; Po' Bandino | Città della Pieve; Don Bosco Gubbio | Gubbio; Ponte d'Assi | Gubbio; Sant'Arcangelo | Magione; San Savino | Magione; Sangiustino | San Giustino; Tiberis | Umbertide
+@7 Umbria-B Foligno
+Collestrada | Perugia; Don Bosco Perugia | Perugia; Gaifana | Nocera Umbra; Junior Santa Sabina | Perugia; Norcia 480 | Norcia; Prepo | Perugia; Sant'Eraclio | Foligno; Spina | Marsciano; Sporting MT 20 | Sant'Anatolia di Narco; Trevana | Trevi; Viole | Assisi; Virtus Collina | Perugia; Virtus Foligno | Foligno
+@7 Umbria-C Terni
+Alfina Lupi Orvieto | Castel Giorgio; Ammeto | Marsciano; Atletico Ferentillo Valnerina | Ferentillo; Campomaggio Collescipoli | Terni; Collepepe | Collazzone; Fabro Valdichiana | Fabro; Giove | Giove; Guardea | Guardea; Massa Martana | Massa Martana; Otricoli | Otricoli; Penna | Penna in Teverina; SGB Academy Campitello | Terni; Sparvieri Civitella | Montecchio; United Terni | Terni

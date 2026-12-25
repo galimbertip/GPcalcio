@@ -12,6 +12,14 @@ const AMA_FIX = {
     'Bujese': ['Udine', 'Buja'], 'Centro Sedia Natisone': ['Udine', 'San Giovanni al Natisone'], 'Corno': ['Udine', 'Corno di Rosazzo'], 'Corva': ['Udine', 'Azzano Decimo'],
     "Sant'Andrea San Vito": ['Udine', 'Trieste'], 'Sistiana Sesljan': ['Udine', 'Duino Aurisina'] },
   mig1030: { 'Berton Bolzano Vicentino': ['Bolzano', 'Bolzano Vicentino'] },
+  mig1040: {
+    'Montecchio Gallo': ['Montecchio', 'Vallefoglia'], 'Angelana': ['Ancona', 'Assisi'], 'Atletico BMG': ['Perugia', "Giano dell'Umbria"], 'Ellera Calcio': ['Perugia', 'Corciano'],
+    'Nuova Alba': ['Alba', 'Perugia'], 'Olympiathyrus S.Valentino': ['Perugia', 'Terni'], 'Padule': ['Perugia', 'Gubbio'], 'Tavernelle': ['Perugia', 'Panicale'],
+    'Calzolaro': ['Perugia', 'Umbertide'], 'Capocavallo': ['Perugia', 'Corciano'], 'Castel del Piano': ['Castel del Piano', 'Perugia'], 'Lama': ['Perugia', 'San Giustino'],
+    'San Feliciano': ['Perugia', 'Magione'], 'Mantignana Montemalbe': ['Perugia', 'Corciano'], 'Nestor': ['Perugia', 'Marsciano'], 'Selci Nardi': ['Selci', 'San Giustino'],
+    'Tuoro': ['Perugia', 'Tuoro sul Trasimeno'], 'Ventinella': ['Perugia', 'Magione'], 'Amerina': ['Perugia', 'Amelia'], 'Campitello': ['Perugia', 'Terni'],
+    'Castello': ['Perugia', 'Montecastrilli'], 'Cerqueto': ['Perugia', 'Gualdo Tadino'], 'Clitunno Ducato': ['Perugia', 'Spoleto'], 'Gualdo': ['Gualdo', 'Gualdo Tadino'],
+    'Petrignano': ['Perugia', 'Assisi'], 'Rivo Subasio': ['Perugia', 'Assisi'], 'S.Venanzo': ['Perugia', 'San Venanzo'] },
 };
 function amaFixTowns(fix) {
   S.clubs.forEach(c => {
