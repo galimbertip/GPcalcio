@@ -22,6 +22,16 @@ const AMA_FIX = {
     'Petrignano': ['Perugia', 'Assisi'], 'Rivo Subasio': ['Perugia', 'Assisi'], 'S.Venanzo': ['Perugia', 'San Venanzo'] },
   mig1050: { 'Virtus Francavilla': ['Francavilla in Sinni', 'Francavilla Fontana'], 'Sanseverinese': ['San Severino Lucano', 'Mercato San Severino'], 'Lykos': ['Lagonegro', 'Tolve'],
     'ACS 09': ['Potenza', "Sant'Arcangelo"], 'Tito': ['Potenza', 'Tito'] },
+  mig1060: {
+    'Burecorrubbio': ['Verona', 'San Pietro in Cariano'], 'Calmasino': ['Verona', 'Bardolino'], 'Colà Villa dei Cedri': ['Verona', 'Lazise'], 'Gargagnago': ['Verona', "Sant'Ambrogio di Valpolicella"],
+    'Nuova New Rangers': ['Verona', 'Bussolengo'], 'La Vetta': ['Verona', "Sant'Ambrogio di Valpolicella"], 'Real Valpolicella Academy': ['Verona', 'Negrar di Valpolicella'], 'Torri': ['Verona', 'Torri del Benaco'],
+    'Borgo San Pancrazio': ['San Pancrazio', 'Verona'], 'Pozzo IFA Verona': ['Verona', 'San Giovanni Lupatoto'], 'Raldon': ['Verona', 'San Giovanni Lupatoto'], 'San Martino': ['Verona', 'San Martino Buon Albergo'],
+    'Sommacustoza': ['Verona', 'Sommacampagna'], 'Alpo Lepanto': ['Verona', 'Villafranca di Verona'], 'Aurora Marchesino': ['Marcheno', 'Buttapietra'], 'Bonarubiana': ['Verona', 'San Pietro di Morubio'],
+    'Boys Gazzo': ['Gazzo', 'Gazzo Veronese'], 'Cherubine': ['Verona', 'Cerea'], 'Amatori Bonferraro': ['Verona', 'Sorgà'], 'Rosegaferro': ['Verona', 'Villafranca di Verona'],
+    'Porto': ['Verona', 'Legnago'], 'Quaderni': ['Verona', 'Villafranca di Verona'], 'Sampietrina': ['Verona', 'Legnago'], 'Union Best': ['Verona', 'Erbè'],
+    'La Masia': ['Verona', 'Val Liona'], 'Cavalponica Aurora': ['Verona', 'Veronella'], 'Gazzolo': ['Gazzo', 'Arcole'], 'La Contea': ['Verona', 'Montorso Vicentino'],
+    'Locara': ['Verona', 'San Bonifacio'], 'Napoleonica': ['Verona', 'Arcole'], 'Nova Gens': ['Verona', 'Noventa Vicentina'], 'San Vitale': ['Verona', 'Montecchio Maggiore'],
+    'Union MC': ['Verona', 'Mezzane di Sotto'] },
 };
 function amaFixTowns(fix) {
   S.clubs.forEach(c => {
