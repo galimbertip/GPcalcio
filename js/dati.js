@@ -169,6 +169,19 @@ const AMA_FIX = {
     'Piane MG': ['Montegranaro', 'Montegiorgio'], 'Salvano': ['Ascoli Piceno', 'Fermo'], 'Tirassegno 95': ['Ascoli Piceno', 'Fermo'], 'Cesane': ['Fossombrone', 'Isola del Piano'],
     'Furlo': ['Fermignano', 'Acqualagna'], 'Olimpya Villa Palombara': ['Pesaro', 'Montefelcino'], 'Babbucce': ['Pesaro', 'Tavullia'], 'Casa 33': ['Fano', 'Pesaro'],
     'Valfoglia': ['Vallefoglia', 'Montecalvo in Foglia'] },
+  mig1160: {
+    'Cittadella Modena': ['Cittadella', 'Modena'], "Sant'Angelo": ['Milano', "Sant'Angelo Lodigiano"], 'Budoni': ['Roma', 'Budoni'], 'Cos Sarrabus Ogliastra': ['Roma', 'Muravera'],
+    'Monastir': ['Roma', 'Monastir'], 'Ossese': ['Roma', 'Ossi'], 'Albalonga': ['Roma', 'Albano Laziale'], 'Aranova': ['Roma', 'Fiumicino'],
+    'Unipomezia': ['Roma', 'Pomezia'], 'Afragolese': ['Roma', 'Afragola'], 'Gelbison': ['Roma', 'Vallo della Lucania'], 'Paganese': ['Paganico Sabino', 'Pagani'],
+    'Sarnese': ['Roma', 'Sarno'], 'Turris': ['Bari', 'Torre del Greco'], 'Nocerina': ['Bari', 'Nocera Inferiore'], 'Palmese': ['Bari', 'Palma Campania'],
+    'Real Normanna': ['Bari', 'Aversa'], 'Ebolitana': ['Bari', 'Eboli'], 'Gladiator': ['Bari', 'Santa Maria Capua Vetere'], 'Castrumfavara': ['Palermo', 'Favara'],
+    'Nissa': ['Palermo', 'Caltanissetta'], 'Nuova Igea Virtus': ['Palermo', 'Barcellona Pozzo di Gotto'], 'Digiesse Praiatortora': ['Palermo', 'Praia a Mare'], 'Reggina': ['Palermo', 'Reggio Calabria'],
+    'Sambiase': ['Palermo', 'Lamezia Terme'], 'Vibonese': ['Palermo', 'Vibo Valentia'], 'Borgo Palidoro': ['Roma', 'Fiumicino'], 'Fregene': ['Roma', 'Fiumicino'],
+    'W3 Maccarese': ['Roma', 'Fiumicino'], 'Arce': ['Roma', 'Arce'], 'Città MSG Campano': ['Roma', 'Monte San Giovanni Campano'], 'Sterparo': ['Roma', 'Ripi'],
+    'A. Ferraris Villanova': ['Roma', 'Guidonia'], 'Anitrella': ['Roma', 'Monte San Giovanni Campano'], 'Atletico Lariano': ['Ariano Irpino', 'Lariano'], 'Campo di Carne': ['Roma', 'Aprilia'],
+    'Cynthia': ['Roma', 'Genzano di Roma'], 'Gregoriana': ['Roma', 'San Gregorio da Sassola'], 'Hermada': ['Roma', 'Terracina'], 'Nova 7': ['Roma', 'Guidonia'],
+    'Nuova Pescia Romana': ['Roma', 'Montalto di Castro'], "Campo dell'Oro": ['Roma', 'Civitavecchia'], 'Maremmana': ['Grosseto', 'Montalto di Castro'], 'Etrurians': ['Pontecagnano Faiano', 'Ladispoli'],
+    'Tirreno Sansa': ['Casalecchio di Reno', 'Roma'], 'FC Sassacci': ['Viterbo', 'Civita Castellana'] },
 };
 /* V.0.108.0: club che ora hanno il nome di oggi. Nei salvataggi di prima si rinominano, altrimenti a fine stagione,
    quando le categorie si completano coi club veri, entrerebbero una seconda volta col nome nuovo. */
@@ -188,7 +201,8 @@ const AMA_REN = {
   'Unione Minerbe': 'Union Cologna Minerbe', 'United BC': 'United Borgoricco Campetra', 'Galliera': 'Galliera Veneta',
   'Dianese & Golfo': 'Golfo Dianese 1923', 'Don Bosco Vallecrosia Intemelia': 'Vallecrosia Academy', 'Foce del Magra Ameglia': 'Iron Fox Amegliese', "Via dell'Acciaio": "Rabona Via dell'Acciaio", 'Bargagli': 'Bargagli San Siro', 'Segesta Special Service': 'Segesta Sestri Levante', "Olimpic Pra' Pegliese": 'Pegliese', 'San Bartolomeo': 'San Bartolomeo Cervo', 'Follo San Martino': 'Follo', 'Sciarborasca': 'Sciarbo & Cogo', 'Vecchiaudace Campomorone': 'Audace Campomorone',
   'Petroniano Idea Calcio': 'Airone Petroniano', 'Sporting Pianorese 1955': 'Real Sporting Pianorese', 'Valsetta Lagaro': 'Sporting Valsetta', 'Bakia Cesenatico': 'Cesenatico FC', 'Quattro Castella Re': 'Borzanese Quattrocastella', 'Polivalente S.damaso': 'Monari Nasi San Damaso', 'Virtus Castelfrancocalcio': 'Virtus Castelfranco', 'Persiceto 85': 'Persiceto Calcio', 'Libertas Castel S.pietro': 'Libertas Castel San Pietro', 'Bazzanese Calcio 1923': 'United Valsamoggia', 'La Dozza Casalecchio 1921': 'Casalecchio 1921', 'Medla': 'Real Medla', 'Portuense Etrusca': 'Portomaggiore',
-  'Portuali Dorica': 'Portuali Ancona', 'Cagliese': 'Cagli Sport Associati', 'San Costanzo': 'San Costanzo Marottese', 'Tavullia Vismara': 'Tavullia Valfoglia', 'Elpidiense Cascinare': 'Elpidiense 1930', 'Palmense': 'Palmense Fermana', 'Castellonese': 'Castelleonese', 'Torre Valfoglia': 'Valfoglia', 'Tevere Sansepolcro': 'Vivi Altotevere Sansepolcro' };
+  'Portuali Dorica': 'Portuali Ancona', 'Cagliese': 'Cagli Sport Associati', 'San Costanzo': 'San Costanzo Marottese', 'Tavullia Vismara': 'Tavullia Valfoglia', 'Elpidiense Cascinare': 'Elpidiense 1930', 'Palmense': 'Palmense Fermana', 'Castellonese': 'Castelleonese', 'Torre Valfoglia': 'Valfoglia', 'Tevere Sansepolcro': 'Vivi Altotevere Sansepolcro',
+  'World Sporting Academy': 'World Sportservice' };
 function amaRename() {
   const has = new Set(S.clubs.map(c => c.name));
   S.clubs.forEach(c => {
@@ -215,7 +229,7 @@ function amaFixTowns(fix) {
         c.city = map[c.name]; c.geo = cg[1] + (R() - 0.5) * 0.6; c.lon = (LON[c.city] || c.lon); delete c.comTown;
       });
     }
-    if (S && S.clubs && (S.renV || 0) < 1150) { S.renV = 1150; amaRename(); }   // prima i nomi, poi i comuni; aumentare il numero quando si allunga AMA_REN
+    if (S && S.clubs && (S.renV || 0) < 1160) { S.renV = 1160; amaRename(); }   // prima i nomi, poi i comuni; aumentare il numero quando si allunga AMA_REN
     if (S && S.clubs) for (const [k, fix] of Object.entries(AMA_FIX)) if (!S[k]) { S[k] = 1; amaFixTowns(fix); }
     if (S && S.clubs && !S.mig0970 && typeof fxAddLower === 'function') {   // V.0.96.0-0.97.0: categorie inferiori all'estero (idempotente)
       S.mig0970 = 1; const k = fxAddLower(); if (k && typeof DB !== 'undefined' && DB) DB._idx = null;

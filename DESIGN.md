@@ -1794,9 +1794,16 @@ Nella pagina Social, "Giornali e televisioni che ti seguono" e "Chi parla della 
 - **Umbria**: Eccellenza e Promozione riscontrate col comunicato del 10/8/2026, corretto solo Vivi Altotevere Sansepolcro (gioca nell'Eccellenza umbra). Prima e Seconda c'erano dalla V.0.104.0; la Terza non si gioca.
 - Sedi da confermare: Abbadiense, Faber United, Largo Europa Bocchini, Borgo Rosselli, Micio United, Petrus, Casa 33, Villa Musone.
 
+## V.0.116.0 — il Lazio fino alla Terza
+
+- **Dall'Eccellenza alla Terza, stagione 2026/27**, in `data/ama/lazio_1160.txt` (487 squadre): 2 gironi di Eccellenza, 4 di Promozione, 8 di Prima, 10 di Seconda e 7 di Terza (Roma A-B-C, Latina, Frosinone, Viterbo, Rieti), dai C.U. 19, 33 e 45 di LND Lazio e dai programmi gare di comitato e delegazioni.
+- **Comuni veri** dai campi di gioco (`AMA_FIX.mig1160`): molti erano a «Roma» o fuori regione (Tirreno Sansa, Etrurians, Atletico Lariano). Chi gioca su un campo in prestito resta nel suo paese. World Sporting Academy ora è World Sportservice (`AMA_REN`, `S.renV` 1160); tolta Alba Roma, che non è in nessun girone.
+- **Serie D**: corretti i comuni di 26 squadre finite in una città di riserva (Reggina, Turris, Nocerina, Budoni, Gelbison…).
+- Sedi da confermare: Sterparo, Etrurians, Virtus Rea, Valle del Salto, Gianluca Mistico, Quinzia 2025, Stelaudia, Sporting San Cesareo.
+
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
-  - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0), ~~Emilia-Romagna~~ (V.0.113.0), ~~Toscana~~ (V.0.114.0), ~~Umbria~~ (V.0.104.0, senza Terza), ~~Marche~~ (V.0.115.0). Nell'ordine: Lazio, Abruzzo, Molise; Campania, Puglia, Basilicata, Calabria; Sicilia, Sardegna. Dove Promozione e Prima sono parziali si completano nello stesso giro.
+  - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0), ~~Emilia-Romagna~~ (V.0.113.0), ~~Toscana~~ (V.0.114.0), ~~Umbria~~ (V.0.104.0, senza Terza), ~~Marche~~ (V.0.115.0), ~~Lazio~~ (V.0.116.0). Nell'ordine: Abruzzo, Molise; Campania, Puglia, Basilicata, Calabria; Sicilia, Sardegna. Dove Promozione e Prima sono parziali si completano nello stesso giro.
   - **Estero:** un paese alla volta, dalla prima categoria ancora generata in giù (`GEN` in `tools/build_world.py`), fin dove le federazioni pubblicano i gironi. Prima va misurato il peso: i club veri di tutti i livelli di 27 paesi sono molte decine di migliaia.
 - **Dalle note del 24/12:** ~~il mercato di allenatori e dirigenti; da calciatore il prestito al posto della cessione~~ (V.0.91.0).
 - ~~**Tattica come in FM27 (nota del 23/12)**~~ (V.0.69.0). Da allargare: ~~istruzioni per la nazionale (CT)~~ (V.0.77.0), ~~per l'Under 21 e le giovanili fino all'Under 15~~ (V.0.78.0); ~~da calciatore le istruzioni del mister che ricevi (ruolo e compiti) e quanto le rispetti; avversari IA con istruzioni proprie visibili nel prepartita; partitella titolari contro riserve per provare le istruzioni~~ (V.0.79.0); ~~schemi sui calci piazzati disegnati nella partita 2D~~ (V.0.81.0, gli angoli).
