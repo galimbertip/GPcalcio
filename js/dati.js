@@ -163,6 +163,12 @@ const AMA_FIX = {
     'Alta Maremma': ['Grosseto', 'Roccastrada'], 'Amiata': ['Signa', 'Abbadia San Salvatore'], 'Fonteblanda': ['Piancastagnaio', 'Orbetello'], 'Intercomunale S.fiora': ['Pratovecchio Stia', 'Santa Fiora'],
     'Magliano Santandrea': ['Pieve Santo Stefano', 'Orbetello'], 'Mancianomarsiliana': ['Castellina in Chianti', 'Manciano'], 'Paganico': ['Barga', 'Civitella Paganico'], 'Ribolla': ['Bagnone', 'Roccastrada'],
     'Sticciano': ['Lucca', 'Roccastrada'] },
+  mig1150: {
+    'Chiesanuova': ['Ancona', 'Treia'], 'Sangiustese': ['Ancona', 'Monte San Giusto'], 'Castelfrettese': ['Castelfidardo', 'Falconara Marittima'], 'Monturano Calcio': ['Fermo', 'Monte Urano'],
+    'Della Rovere Calcio': ['Senigallia', 'Terre Roveresche'], 'Maior': ['Senigallia', 'Colli al Metauro'], 'Osteria Nuova': ['Pesaro', 'Montelabbate'], 'Real Altofoglia': ['Lunano', "Belforte all'Isauro"],
+    'Piane MG': ['Montegranaro', 'Montegiorgio'], 'Salvano': ['Ascoli Piceno', 'Fermo'], 'Tirassegno 95': ['Ascoli Piceno', 'Fermo'], 'Cesane': ['Fossombrone', 'Isola del Piano'],
+    'Furlo': ['Fermignano', 'Acqualagna'], 'Olimpya Villa Palombara': ['Pesaro', 'Montefelcino'], 'Babbucce': ['Pesaro', 'Tavullia'], 'Casa 33': ['Fano', 'Pesaro'],
+    'Valfoglia': ['Vallefoglia', 'Montecalvo in Foglia'] },
 };
 /* V.0.108.0: club che ora hanno il nome di oggi. Nei salvataggi di prima si rinominano, altrimenti a fine stagione,
    quando le categorie si completano coi club veri, entrerebbero una seconda volta col nome nuovo. */
@@ -181,7 +187,8 @@ const AMA_REN = {
   'Fontanella': 'Aurora Fontanella', 'Real Calcinatese': 'Calcinatese Bergamo',
   'Unione Minerbe': 'Union Cologna Minerbe', 'United BC': 'United Borgoricco Campetra', 'Galliera': 'Galliera Veneta',
   'Dianese & Golfo': 'Golfo Dianese 1923', 'Don Bosco Vallecrosia Intemelia': 'Vallecrosia Academy', 'Foce del Magra Ameglia': 'Iron Fox Amegliese', "Via dell'Acciaio": "Rabona Via dell'Acciaio", 'Bargagli': 'Bargagli San Siro', 'Segesta Special Service': 'Segesta Sestri Levante', "Olimpic Pra' Pegliese": 'Pegliese', 'San Bartolomeo': 'San Bartolomeo Cervo', 'Follo San Martino': 'Follo', 'Sciarborasca': 'Sciarbo & Cogo', 'Vecchiaudace Campomorone': 'Audace Campomorone',
-  'Petroniano Idea Calcio': 'Airone Petroniano', 'Sporting Pianorese 1955': 'Real Sporting Pianorese', 'Valsetta Lagaro': 'Sporting Valsetta', 'Bakia Cesenatico': 'Cesenatico FC', 'Quattro Castella Re': 'Borzanese Quattrocastella', 'Polivalente S.damaso': 'Monari Nasi San Damaso', 'Virtus Castelfrancocalcio': 'Virtus Castelfranco', 'Persiceto 85': 'Persiceto Calcio', 'Libertas Castel S.pietro': 'Libertas Castel San Pietro', 'Bazzanese Calcio 1923': 'United Valsamoggia', 'La Dozza Casalecchio 1921': 'Casalecchio 1921', 'Medla': 'Real Medla', 'Portuense Etrusca': 'Portomaggiore' };
+  'Petroniano Idea Calcio': 'Airone Petroniano', 'Sporting Pianorese 1955': 'Real Sporting Pianorese', 'Valsetta Lagaro': 'Sporting Valsetta', 'Bakia Cesenatico': 'Cesenatico FC', 'Quattro Castella Re': 'Borzanese Quattrocastella', 'Polivalente S.damaso': 'Monari Nasi San Damaso', 'Virtus Castelfrancocalcio': 'Virtus Castelfranco', 'Persiceto 85': 'Persiceto Calcio', 'Libertas Castel S.pietro': 'Libertas Castel San Pietro', 'Bazzanese Calcio 1923': 'United Valsamoggia', 'La Dozza Casalecchio 1921': 'Casalecchio 1921', 'Medla': 'Real Medla', 'Portuense Etrusca': 'Portomaggiore',
+  'Portuali Dorica': 'Portuali Ancona', 'Cagliese': 'Cagli Sport Associati', 'San Costanzo': 'San Costanzo Marottese', 'Tavullia Vismara': 'Tavullia Valfoglia', 'Elpidiense Cascinare': 'Elpidiense 1930', 'Palmense': 'Palmense Fermana', 'Castellonese': 'Castelleonese', 'Torre Valfoglia': 'Valfoglia', 'Tevere Sansepolcro': 'Vivi Altotevere Sansepolcro' };
 function amaRename() {
   const has = new Set(S.clubs.map(c => c.name));
   S.clubs.forEach(c => {
@@ -208,7 +215,7 @@ function amaFixTowns(fix) {
         c.city = map[c.name]; c.geo = cg[1] + (R() - 0.5) * 0.6; c.lon = (LON[c.city] || c.lon); delete c.comTown;
       });
     }
-    if (S && S.clubs && (S.renV || 0) < 1130) { S.renV = 1130; amaRename(); }   // prima i nomi, poi i comuni; aumentare il numero quando si allunga AMA_REN
+    if (S && S.clubs && (S.renV || 0) < 1150) { S.renV = 1150; amaRename(); }   // prima i nomi, poi i comuni; aumentare il numero quando si allunga AMA_REN
     if (S && S.clubs) for (const [k, fix] of Object.entries(AMA_FIX)) if (!S[k]) { S[k] = 1; amaFixTowns(fix); }
     if (S && S.clubs && !S.mig0970 && typeof fxAddLower === 'function') {   // V.0.96.0-0.97.0: categorie inferiori all'estero (idempotente)
       S.mig0970 = 1; const k = fxAddLower(); if (k && typeof DB !== 'undefined' && DB) DB._idx = null;
