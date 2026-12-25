@@ -3,6 +3,8 @@
 Formato del file: righe «@categoria etichetta città-di-riferimento» seguite dai nomi separati da «;».
 I nomi si ripuliscono (via A.S.D., U.S., S.S.D. a r.l., «Calcio» quando c'è altro…), si saltano quelli già presenti
 in qualsiasi categoria, e la città di riferimento la corregge poi tools/fix_ama_towns.py cercando il paese vero.
+V.0.101.0: un nome può avere già il suo comune («nome | comune»): si tiene com'è scritto, e se il club c'è già in quella
+categoria gli si corregge il comune (in questo caso fix_ama_towns.py non serve).
 Uso: python3 tools/add_ama.py data/ama/aggiunte_0950.txt && python3 tools/fix_ama_towns.py"""
 import json, re, subprocess, sys, unicodedata
 SRC = sys.argv[1]
@@ -33,7 +35,7 @@ def clean(n):
     s = ' '.join(out).replace('S.giovanni', 'San Giovanni').replace('S.giacomo', 'San Giacomo').replace('S.agapito', 'Sant\'Agapito').replace('S.angelo', 'Sant\'Angelo').replace('S.anna', 'Sant\'Anna')
     s = re.sub(r'\bCitta\b', 'Città', s)
     return s.strip()
-tier, city, added, skipped = None, None, 0, 0
+tier, city, added, skipped, moved = None, None, 0, 0, 0
 for line in open(SRC, encoding='utf8'):
     line = line.strip()
     if not line or line.startswith('#'): continue
@@ -43,10 +45,20 @@ for line in open(SRC, encoding='utf8'):
         continue
     for raw in line.split(';'):
         if not raw.strip(): continue
+        if '|' in raw:   # comune preciso
+            n, town = (x.strip() for x in raw.split('|')); k = key(n)
+            if town not in cities: sys.exit('comune sconosciuto: ' + town + ' (' + n + ')')
+            old = next((r for r in A.get(tier, []) if key(r[0]) == k), None)
+            if old:
+                skipped += 1
+                if old[1] != town: print('  comune corretto:', old[0], old[1], '->', town, file=sys.stderr); old[1] = town; moved += 1
+            elif k in have: sys.exit('omonimo in un\'altra categoria: ' + n)
+            else: have.add(k); A.setdefault(tier, []).append([n, town]); added += 1
+            continue
         n = clean(raw); k = key(n)
         if not n or k in have: skipped += 1; continue
         have.add(k); A.setdefault(tier, []).append([n, city]); added += 1
-print('aggiunti', added, 'già presenti', skipped, file=sys.stderr)
+print('aggiunti', added, 'già presenti', skipped, 'comuni corretti', moved, file=sys.stderr)
 js = open(JS).read()
 a = js.index('const AMA_CLUBS = '); b = js.index(']]};', a) + 4
 body = 'const AMA_CLUBS = {' + ',\n'.join(json.dumps(k) + ':[' + ',\n'.join(json.dumps(x, ensure_ascii=False, separators=(',', ':')) for x in v) + ']' for k, v in A.items()) + '};'

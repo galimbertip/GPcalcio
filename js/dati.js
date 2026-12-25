@@ -13,6 +13,16 @@
         c.city = map[c.name]; c.geo = cg[1] + (R() - 0.5) * 0.6; c.lon = (LON[c.city] || c.lon); delete c.comTown;
       });
     }
+    if (S && S.clubs && !S.mig1010) {   // V.0.101.0: il paese giusto di 12 club veneti di Prima Categoria (solo se è rimasto quello sbagliato)
+      S.mig1010 = 1; const fix = { 'Caselle': ['Verona', 'Sommacampagna'], 'PGS Concordia': ['Concordia sulla Secchia', 'Verona'], 'Consolini': ['Verona', 'Costermano sul Garda'],
+        'Lugagnano': ['Verona', 'Sona'], 'Sona': ['Verona', 'Sona'], 'Olimpica Dossobuono': ['Verona', 'Villafranca di Verona'], 'Alpo Club 98': ['Verona', 'Villafranca di Verona'],
+        'Alte Ceccato': ['Verona', 'Montecchio Maggiore'], 'Sambonifacese': ['Verona', 'San Bonifacio'], 'Provese': ['Verona', 'San Bonifacio'], 'Valdalpone': ['Verona', 'Roncà'], 'Virtus Borgo Venezia': ['Venezia', 'Verona'] };
+      S.clubs.forEach(c => {
+        const f = !c.nat && !c.real && Object.prototype.hasOwnProperty.call(fix, c.name) && fix[c.name]; if (!f || c.city !== f[0]) return;
+        const cg = cityOf(f[1]); if (!cg) return;
+        c.city = f[1]; c.geo = cg[1] + (R() - 0.5) * 0.6; c.lon = (LON[c.city] || c.lon); delete c.comTown;
+      });
+    }
     if (S && S.clubs && !S.mig0970 && typeof fxAddLower === 'function') {   // V.0.96.0-0.97.0: categorie inferiori all'estero (idempotente)
       S.mig0970 = 1; const k = fxAddLower(); if (k && typeof DB !== 'undefined' && DB) DB._idx = null;
     }
