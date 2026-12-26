@@ -39,7 +39,7 @@ C = {
 }
 ORDER = list(C.keys())
 # regole dei livelli aggiunti con la seconda raccolta (V.0.24.1): retrocesse per girone del livello sopra
-RX = {'ENG': {5: [4, None], 6: [4, None], 7: [4, None], 8: [2, None]}, 'CZE': {0: [2, None]}, 'DEN': {0: [2, None], 1: [2, None]}, 'CRO': {0: [1, None]}, 'UKR': {0: [2, None], 1: [2, None]}, 'POL': {0: [3, None], 1: [3, None]},
+RX = {'ESP': {3: [4, None], 4: [4, None]}, 'ENG': {5: [4, None], 6: [4, None], 7: [4, None], 8: [2, None]}, 'CZE': {0: [2, None]}, 'DEN': {0: [2, None], 1: [2, None]}, 'CRO': {0: [1, None]}, 'UKR': {0: [2, None], 1: [2, None]}, 'POL': {0: [3, None], 1: [3, None]},
       'SRB': {0: [2, None]}, 'NOR': {0: [2, None], 1: [2, None]}, 'SWE': {0: [2, None]}, 'ROU': {0: [2, None], 1: [4, None]}, 'MEX': {0: [0, None], 1: [2, None]},
       'JPN': {0: [3, None], 1: [2, None]}, 'KSA': {0: [3, None]}, 'GRE': {1: [4, None]}, 'BRA': {2: [4, None]}, 'AUT': {1: [3, None]}, 'GER': {2: [4, None], 3: [3, None], 4: [4, None]},
       'SCO': {3: [1, None], 4: [1, None], 5: [3, None], 6: [3, None], 7: [3, None], 8: [2, None]}, 'USA': {0: [0, None], 1: [0, None], 2: [0, None], 3: [0, None]}}
@@ -116,7 +116,6 @@ ISO = {'ENG': 'GB', 'SCO': 'GB', 'ESP': 'ES', 'GER': 'DE', 'FRA': 'FR', 'POR': '
 def _L(*xs): return [(n, g, p, None, 0) for (n, g, p) in xs]
 GEN = {
  # ENG (V.0.125.0), SCO (V.0.126.0) e GER (V.0.127.0, fino al sesto livello): club veri fino all'ultimo livello (data/leagues, livelli con rv)
- 'ESP': _L(('Regional Preferente', 4, 18), ('Primera Regional', 4, 16), ('Segunda Regional', 4, 16), ('Tercera Regional', 3, 14)),
  'FRA': _L(('Régional 1', 4, 14), ('Régional 2', 4, 12), ('Régional 3', 4, 12), ('Départemental 1', 4, 12), ('Départemental 2', 4, 12), ('Départemental 3', 3, 12), ('Départemental 4', 3, 10)),
  'POR': _L(('Campeonatos Distritais — Divisão de Honra', 4, 16), ('1.ª Divisão Distrital', 4, 16), ('2.ª Divisão Distrital', 3, 14)),
  'NED': _L(('Vierde Divisie', 4, 16), ('Eerste Klasse', 4, 14), ('Tweede Klasse', 4, 14), ('Derde Klasse', 4, 12), ('Vierde Klasse', 3, 12), ('Vijfde Klasse', 3, 12)),
@@ -299,7 +298,8 @@ def main():
                     nm = cl['name']
                     if cl.get('bTeam'):
                         par = cl.get('parent') or max(realmap.keys(), key=lambda r: len(os.path.commonprefix([r, nm])), default=None)
-                        if cl.get('parent'): nm = realmap[par] + (' C' if nm.endswith(' III') else ' B')
+                        if cl.get('parent') is False: pass   # seconda squadra di un club non professionistico: resta il suo nome
+                        elif cl.get('parent'): nm = realmap[par] + (' C' if nm.endswith(' III') or cl.get('terza') else ' B')
                         elif par and len(os.path.commonprefix([par, nm])) >= 4: nm = realmap[par] + ' B'
                         elif li < prolv: nm = pro_name(cl, used, city_it(cl.get('city') or nm, code)) + ' B'
                     elif li < prolv: nm = realmap[nm]
@@ -307,12 +307,13 @@ def main():
                     used.add(nm)
                     z = (math.log(cl['capacity']) - mu) / (sd or 1) if cl.get('capacity') and caps else -0.3
                     cl_out.append([nm, city_it(cl.get('city') or ''), round(max(-3.5, min(4.5, 1.7 * z)), 1), hexes(cl.get('colors')), 1 if cl.get('bTeam') else 0] + ([cl['casa']] if cl.get('casa') is not None else []))   # casa: girone di casa (indice nel primo livello regionale) dei club dei livelli nazionali
-                groups.append([g.get('name') or '', cl_out] + ([1] if g.get('gen') else [0, g['at']] + ([[g['zona'], g['retro'], g['fam']] + ([1] if g.get('prima') else [])] if g.get('zona') else []) if g.get('at') else []))   # at: centro del girone (promosse e retrocesse vanno in quello vicino)
+                groups.append([g.get('name') or '', cl_out] + ([1] if g.get('gen') else [0, g['at']] + ([[g['zona'], g['retro'], g['fam']] + ([1] if g.get('prima') else [])] if 'zona' in g else []) if g.get('at') else []))   # at: centro del girone (promosse e retrocesse vanno in quello vicino)
             rule = rules[li] if li < len(rules) else None
             tiers.append({'n': t['name'], 'b': bases[li], 's': sals[li], 'g': groups, 'r': rule, 'pro': 1 if li < prolv else 0})
             if t.get('rv'): tiers[-1]['rv'] = 1   # livello con i club veri al posto di quelli generati
         out.append({'nat': code, 'paese': paese, 'lingua': lingua, 'ue': ue, 'eu': eu, 't': tiers, 'src': d.get('season')})
         if d.get('rv'): out[-1]['rv'] = d['rv']   # si alza a ogni raccolta: le partite già iniziate si aggiornano (fxRealize)
+        if d.get('ren'): out[-1]['ren'] = d['ren']   # nomi corretti: vecchio → nuovo, per i salvataggi
     js = '/* GP Calcio — campionati esteri generati da data/leagues con tools/build_world.py (V.0.24.0). Non modificare a mano. */\nconst WD = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n'
     open(os.path.join(ROOT, 'js', 'wdata.js'), 'w').write(js)
     print('paesi', len(out), 'club', sum(len(g[1]) for c in out for t in c['t'] for g in t['g']), 'bytes', len(js))

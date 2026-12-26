@@ -12,7 +12,9 @@
   "https://en.wikipedia.org/wiki/División_de_Honor_Juvenil_de_Fútbol",
   "https://rfef.es/es/noticias/aprobada-la-configuracion-de-los-grupos-de-division-de-honor-juvenil-2026-2027",
   "https://rfef.es/sites/default/files/2026-06/1._CNL_DHJ_y_Copa_de_Campeones.pdf",
-  "https://rfef.es/sites/default/files/2026-06/2._LNJ.pdf"
+  "https://rfef.es/sites/default/files/2026-06/2._LNJ.pdf",
+  "Wikipedia (es, en): campionati autonomici di sesto livello, stagione 2026/27 (Minorca e Ibiza 2025/26; Navarra in parte ricostruita)",
+  "Elenchi 2026/27 di Canarie, Estremadura e Castiglia-La Mancia dalla stampa locale e da Estadioteca"
  ],
  "transferWindows": {
   "summer": "2026-07-01..2026-09-01",
@@ -35,7 +37,8 @@
        ],
        "stadium": "Mendizorrotza",
        "capacity": 19840,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Athletic Bilbao",
@@ -46,7 +49,8 @@
        ],
        "stadium": "San Mamés",
        "capacity": 53289,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Atlético Madrid",
@@ -57,7 +61,8 @@
        ],
        "stadium": "Riyadh Air Metropolitano",
        "capacity": 70692,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Barcelona",
@@ -68,7 +73,8 @@
        ],
        "stadium": "Camp Nou",
        "capacity": 105000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Celta Vigo",
@@ -79,7 +85,8 @@
        ],
        "stadium": "Balaídos",
        "capacity": 24870,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Deportivo La Coruña",
@@ -90,7 +97,8 @@
        ],
        "stadium": "Riazor",
        "capacity": 32660,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Elche",
@@ -101,7 +109,8 @@
        ],
        "stadium": "Martínez Valero",
        "capacity": 31388,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Espanyol",
@@ -112,7 +121,8 @@
        ],
        "stadium": "RCDE Stadium",
        "capacity": 37776,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Getafe",
@@ -123,7 +133,8 @@
        ],
        "stadium": "Coliseum",
        "capacity": 16500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Levante",
@@ -134,7 +145,8 @@
        ],
        "stadium": "Ciutat de València",
        "capacity": 26354,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Málaga",
@@ -145,7 +157,8 @@
        ],
        "stadium": "La Rosaleda",
        "capacity": 30044,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Osasuna",
@@ -156,7 +169,8 @@
        ],
        "stadium": "El Sadar",
        "capacity": 23576,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 14
       },
       {
        "name": "Racing Santander",
@@ -167,7 +181,8 @@
        ],
        "stadium": "El Sardinero",
        "capacity": 22308,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Rayo Vallecano",
@@ -178,7 +193,8 @@
        ],
        "stadium": "Vallecas",
        "capacity": 14708,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Real Betis",
@@ -189,7 +205,8 @@
        ],
        "stadium": "Estadio de La Cartuja",
        "capacity": 70000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Real Madrid",
@@ -200,7 +217,8 @@
        ],
        "stadium": "Santiago Bernabéu",
        "capacity": 83186,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Real Sociedad",
@@ -211,7 +229,8 @@
        ],
        "stadium": "Reale Arena",
        "capacity": 39313,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Sevilla",
@@ -222,7 +241,8 @@
        ],
        "stadium": "Ramón Sánchez-Pizjuán",
        "capacity": 43883,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Valencia",
@@ -233,7 +253,8 @@
        ],
        "stadium": "Mestalla",
        "capacity": 49430,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Villarreal",
@@ -244,7 +265,8 @@
        ],
        "stadium": "Estadio de la Cerámica",
        "capacity": 23008,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       }
      ]
     }
@@ -274,7 +296,8 @@
        ],
        "stadium": "Carlos Belmonte",
        "capacity": 17524,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Almería",
@@ -285,7 +308,8 @@
        ],
        "stadium": "UD Almería Stadium",
        "capacity": 15000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Andorra",
@@ -296,7 +320,8 @@
        ],
        "stadium": "Nou Estadi Encamp",
        "capacity": 5108,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Burgos",
@@ -307,7 +332,8 @@
        ],
        "stadium": "El Plantío",
        "capacity": 12194,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Cádiz",
@@ -318,7 +344,8 @@
        ],
        "stadium": "Nuevo Mirandilla",
        "capacity": 20724,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Castellón",
@@ -329,7 +356,8 @@
        ],
        "stadium": "Castàlia",
        "capacity": 15500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Celta Fortuna",
@@ -340,7 +368,9 @@
        ],
        "stadium": "Balaídos",
        "capacity": 24870,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Celta Vigo",
+       "casa": 0
       },
       {
        "name": "Ceuta",
@@ -351,7 +381,8 @@
        ],
        "stadium": "Alfonso Murube",
        "capacity": 6500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Córdoba",
@@ -362,7 +393,8 @@
        ],
        "stadium": "Nuevo Arcángel",
        "capacity": 20989,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Eibar",
@@ -373,7 +405,8 @@
        ],
        "stadium": "Ipurua",
        "capacity": 8164,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Eldense",
@@ -384,7 +417,8 @@
        ],
        "stadium": "Pepico Amat",
        "capacity": 5776,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Girona",
@@ -395,7 +429,8 @@
        ],
        "stadium": "Montilivi",
        "capacity": 14624,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Granada",
@@ -406,7 +441,8 @@
        ],
        "stadium": "Nuevo Los Cármenes",
        "capacity": 19189,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Las Palmas",
@@ -417,7 +453,8 @@
        ],
        "stadium": "Estadio Gran Canaria",
        "capacity": 32392,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "Leganés",
@@ -428,7 +465,8 @@
        ],
        "stadium": "Butarque",
        "capacity": 14422,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Mallorca",
@@ -439,7 +477,8 @@
        ],
        "stadium": "Son Moix",
        "capacity": 23142,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 10
       },
       {
        "name": "Real Oviedo",
@@ -450,7 +489,8 @@
        ],
        "stadium": "Carlos Tartiere",
        "capacity": 30500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Real Sociedad B",
@@ -461,7 +501,9 @@
        ],
        "stadium": "Zubieta",
        "capacity": 4000,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Real Sociedad",
+       "casa": 3
       },
       {
        "name": "Sabadell",
@@ -472,7 +514,8 @@
        ],
        "stadium": "Nova Creu Alta",
        "capacity": 11908,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Sporting Gijón",
@@ -483,7 +526,8 @@
        ],
        "stadium": "El Molinón",
        "capacity": 29371,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Tenerife",
@@ -494,7 +538,8 @@
        ],
        "stadium": "Heliodoro Rodríguez López",
        "capacity": 22824,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "Real Valladolid",
@@ -505,7 +550,8 @@
        ],
        "stadium": "José Zorrilla",
        "capacity": 27618,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       }
      ]
     }
@@ -535,7 +581,8 @@
        ],
        "stadium": "Gobela",
        "capacity": 2000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Real Avilés Industrial",
@@ -546,7 +593,8 @@
        ],
        "stadium": "Román Suárez Puerta",
        "capacity": 5400,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Barakaldo",
@@ -557,7 +605,8 @@
        ],
        "stadium": "Lasesarre",
        "capacity": 7960,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Bilbao Athletic",
@@ -568,7 +617,9 @@
        ],
        "stadium": "Lezama",
        "capacity": 3250,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Athletic Bilbao",
+       "casa": 3
       },
       {
        "name": "Cacereño",
@@ -579,7 +630,8 @@
        ],
        "stadium": "Príncipe Felipe",
        "capacity": 7000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "Coria",
@@ -587,7 +639,8 @@
        "colors": null,
        "stadium": "La Isla",
        "capacity": 3000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "Cultural Leonesa",
@@ -598,7 +651,8 @@
        ],
        "stadium": "Reino de León",
        "capacity": 13346,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Deportivo Fabril",
@@ -609,7 +663,9 @@
        ],
        "stadium": "Cidade Deportiva de Abegondo",
        "capacity": 1000,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Deportivo La Coruña",
+       "casa": 0
       },
       {
        "name": "Extremadura",
@@ -620,7 +676,8 @@
        ],
        "stadium": "Francisco de la Hera",
        "capacity": 11580,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "UD Logroñés",
@@ -631,7 +688,8 @@
        ],
        "stadium": "Las Gaunas",
        "capacity": 16000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       },
       {
        "name": "Lugo",
@@ -642,7 +700,8 @@
        ],
        "stadium": "Anxo Carro",
        "capacity": 7070,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Mérida",
@@ -653,7 +712,8 @@
        ],
        "stadium": "Estadio Romano",
        "capacity": 14600,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "Mirandés",
@@ -664,7 +724,8 @@
        ],
        "stadium": "Anduva",
        "capacity": 5759,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "UD Ourense",
@@ -675,7 +736,8 @@
        ],
        "stadium": "O Couto",
        "capacity": 5659,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Ponferradina",
@@ -686,7 +748,8 @@
        ],
        "stadium": "El Toralín",
        "capacity": 8400,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Pontevedra",
@@ -697,7 +760,8 @@
        ],
        "stadium": "Pasarón",
        "capacity": 12000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Racing Ferrol",
@@ -708,7 +772,8 @@
        ],
        "stadium": "A Malata",
        "capacity": 12043,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Real Unión",
@@ -719,7 +784,8 @@
        ],
        "stadium": "Stadium Gal",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Unionistas de Salamanca",
@@ -730,7 +796,8 @@
        ],
        "stadium": "Reina Sofía",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Zamora",
@@ -741,8 +808,13 @@
        ],
        "stadium": "Ruta de la Plata",
        "capacity": 7813,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       }
+     ],
+     "at": [
+      42.55,
+      -5.19
      ]
     },
     {
@@ -757,7 +829,8 @@
        ],
        "stadium": "El Rubial",
        "capacity": 4000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "Alcorcón",
@@ -768,7 +841,8 @@
        ],
        "stadium": "Santo Domingo",
        "capacity": 5100,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Algeciras",
@@ -779,7 +853,8 @@
        ],
        "stadium": "Nuevo Mirador",
        "capacity": 7200,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Antequera",
@@ -790,7 +865,8 @@
        ],
        "stadium": "El Maulí",
        "capacity": 6000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Atlético Madrileño",
@@ -801,7 +877,9 @@
        ],
        "stadium": "Centro Deportivo Alcalá de Henares",
        "capacity": 2685,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Atlético Madrid",
+       "casa": 6
       },
       {
        "name": "Cartagena",
@@ -812,7 +890,8 @@
        ],
        "stadium": "Cartagonova",
        "capacity": 15105,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "Europa",
@@ -823,7 +902,8 @@
        ],
        "stadium": "Nou Sardenya",
        "capacity": 3000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Gimnàstic de Tarragona",
@@ -834,7 +914,8 @@
        ],
        "stadium": "Nou Estadi",
        "capacity": 14591,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Hércules",
@@ -845,7 +926,8 @@
        ],
        "stadium": "José Rico Pérez",
        "capacity": 30000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Huesca",
@@ -856,7 +938,8 @@
        ],
        "stadium": "El Alcoraz",
        "capacity": 9100,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       },
       {
        "name": "Ibiza",
@@ -867,7 +950,8 @@
        ],
        "stadium": "Can Misses",
        "capacity": 6000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 10
       },
       {
        "name": "Real Jaén",
@@ -878,7 +962,8 @@
        ],
        "stadium": "La Victoria",
        "capacity": 12569,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Juventud Torremolinos",
@@ -886,7 +971,8 @@
        "colors": null,
        "stadium": "El Pozuelo",
        "capacity": 3000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Real Murcia",
@@ -897,7 +983,8 @@
        ],
        "stadium": "Enrique Roca",
        "capacity": 31179,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "Rayo Majadahonda",
@@ -908,7 +995,8 @@
        ],
        "stadium": "Cerro del Espino",
        "capacity": 3865,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Real Madrid Castilla",
@@ -919,7 +1007,9 @@
        ],
        "stadium": "Alfredo di Stéfano",
        "capacity": 6000,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Real Madrid",
+       "casa": 6
       },
       {
        "name": "Sant Andreu",
@@ -930,7 +1020,8 @@
        ],
        "stadium": "Narcís Sala",
        "capacity": 6653,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Teruel",
@@ -941,7 +1032,8 @@
        ],
        "stadium": "Pinilla",
        "capacity": 4500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       },
       {
        "name": "Villarreal B",
@@ -952,7 +1044,9 @@
        ],
        "stadium": "Estadio de la Cerámica",
        "capacity": 23000,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Villarreal",
+       "casa": 5
       },
       {
        "name": "Real Zaragoza",
@@ -963,8 +1057,13 @@
        ],
        "stadium": "Ibercaja Stadium",
        "capacity": 20000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       }
+     ],
+     "at": [
+      40.0,
+      -1.17
      ]
     }
    ],
@@ -990,7 +1089,9 @@
        "colors": null,
        "stadium": "José Luis Compañón",
        "capacity": 2500,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Alavés",
+       "casa": 3
       },
       {
        "name": "Amorebieta",
@@ -998,7 +1099,8 @@
        "colors": null,
        "stadium": "Urritxe",
        "capacity": 3000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Arosa",
@@ -1006,7 +1108,8 @@
        "colors": null,
        "stadium": "A Lomba",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Atlético Astorga",
@@ -1014,7 +1117,8 @@
        "colors": null,
        "stadium": "La Eragudina",
        "capacity": 2332,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Basconia",
@@ -1022,7 +1126,9 @@
        "colors": null,
        "stadium": "Artunduaga",
        "capacity": 5000,
-       "bTeam": true
+       "bTeam": true,
+       "parent": false,
+       "casa": 3
       },
       {
        "name": "Bergantiños",
@@ -1030,7 +1136,8 @@
        "colors": null,
        "stadium": "As Eiroas",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Compostela",
@@ -1038,7 +1145,8 @@
        "colors": null,
        "stadium": "Vero Boquete",
        "capacity": 16666,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Coruxo",
@@ -1046,7 +1154,8 @@
        "colors": null,
        "stadium": "O Vao",
        "capacity": 2200,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Eibar B",
@@ -1054,7 +1163,9 @@
        "colors": null,
        "stadium": "Unbe",
        "capacity": 4000,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Eibar",
+       "casa": 3
       },
       {
        "name": "Gernika",
@@ -1062,7 +1173,8 @@
        "colors": null,
        "stadium": "Urbieta",
        "capacity": 3000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Gimnástica Torrelavega",
@@ -1070,7 +1182,8 @@
        "colors": null,
        "stadium": "El Malecón",
        "capacity": 6007,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Llanera",
@@ -1078,7 +1191,8 @@
        "colors": null,
        "stadium": "Pepe Quimarán",
        "capacity": 1000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Marino Luanco",
@@ -1086,7 +1200,8 @@
        "colors": null,
        "stadium": "Miramar",
        "capacity": 3500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Ourense CF",
@@ -1094,7 +1209,8 @@
        "colors": null,
        "stadium": "O Couto",
        "capacity": 5659,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Oviedo Vetusta",
@@ -1102,7 +1218,9 @@
        "colors": null,
        "stadium": "El Requexón",
        "capacity": 3000,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Real Oviedo",
+       "casa": 1
       },
       {
        "name": "Portugalete",
@@ -1110,7 +1228,8 @@
        "colors": null,
        "stadium": "La Florida",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Rayo Cantabria",
@@ -1118,7 +1237,9 @@
        "colors": null,
        "stadium": "La Albericia",
        "capacity": 600,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Racing Santander",
+       "casa": 2
       },
       {
        "name": "Sestao River",
@@ -1126,9 +1247,17 @@
        "colors": null,
        "stadium": "Las Llanas",
        "capacity": 8905,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       }
-     ]
+     ],
+     "at": [
+      43.2,
+      -4.32
+     ],
+     "zona": "",
+     "retro": 4,
+     "fam": ""
     },
     {
      "name": "Grupo 2",
@@ -1139,7 +1268,8 @@
        "colors": null,
        "stadium": "Sendero",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       },
       {
        "name": "Barbastro",
@@ -1147,7 +1277,8 @@
        "colors": null,
        "stadium": "Municipal de Deportes",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       },
       {
        "name": "Barcelona Atlètic",
@@ -1155,7 +1286,9 @@
        "colors": null,
        "stadium": "Johan Cruyff",
        "capacity": 6000,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Barcelona",
+       "casa": 4
       },
       {
        "name": "Calamocha",
@@ -1163,7 +1296,8 @@
        "colors": null,
        "stadium": "Jumaya",
        "capacity": 1000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       },
       {
        "name": "Ebro",
@@ -1171,7 +1305,8 @@
        "colors": null,
        "stadium": "El Carmen",
        "capacity": 400,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       },
       {
        "name": "Espanyol B",
@@ -1179,7 +1314,9 @@
        "colors": null,
        "stadium": "Dani Jarque",
        "capacity": 1520,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Espanyol",
+       "casa": 4
       },
       {
        "name": "Girona B",
@@ -1187,7 +1324,9 @@
        "colors": null,
        "stadium": "Torres de Palau",
        "capacity": 1000,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Girona",
+       "casa": 4
       },
       {
        "name": "SD Logroñés",
@@ -1195,7 +1334,8 @@
        "colors": null,
        "stadium": "Las Gaunas",
        "capacity": 16000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       },
       {
        "name": "UD Logroñés B",
@@ -1203,7 +1343,9 @@
        "colors": null,
        "stadium": "Ciudad Deportiva UD Logroñés",
        "capacity": 2000,
-       "bTeam": true
+       "bTeam": true,
+       "parent": false,
+       "casa": 15
       },
       {
        "name": "Manresa",
@@ -1211,7 +1353,8 @@
        "colors": null,
        "stadium": "Nou Congost",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Náxara",
@@ -1219,7 +1362,8 @@
        "colors": null,
        "stadium": "La Salera",
        "capacity": 1000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       },
       {
        "name": "Olot",
@@ -1227,7 +1371,8 @@
        "colors": null,
        "stadium": "Municipal d'Olot",
        "capacity": 3000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Osasuna B",
@@ -1235,7 +1380,9 @@
        "colors": null,
        "stadium": "Tajonar",
        "capacity": 4500,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Osasuna",
+       "casa": 14
       },
       {
        "name": "Peña Sport",
@@ -1243,7 +1390,8 @@
        "colors": null,
        "stadium": "San Francisco",
        "capacity": 4000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 14
       },
       {
        "name": "Reus FCR",
@@ -1251,7 +1399,8 @@
        "colors": null,
        "stadium": "Municipal de Reus",
        "capacity": 4300,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Terrassa",
@@ -1259,7 +1408,8 @@
        "colors": null,
        "stadium": "Olímpic",
        "capacity": 11500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Tudelano",
@@ -1267,7 +1417,8 @@
        "colors": null,
        "stadium": "Ciudad de Tudela",
        "capacity": 11000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 14
       },
       {
        "name": "Utebo",
@@ -1275,9 +1426,17 @@
        "colors": null,
        "stadium": "Santa Ana",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       }
-     ]
+     ],
+     "at": [
+      41.63,
+      -0.52
+     ],
+     "zona": "",
+     "retro": 3,
+     "fam": ""
     },
     {
      "name": "Grupo 3",
@@ -1288,7 +1447,8 @@
        "colors": null,
        "stadium": "El Collao",
        "capacity": 4850,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Atlético Baleares",
@@ -1296,7 +1456,8 @@
        "colors": null,
        "stadium": "Estadi Balear",
        "capacity": 6000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 10
       },
       {
        "name": "Castellón B",
@@ -1304,7 +1465,9 @@
        "colors": null,
        "stadium": "Gaetà Huguet",
        "capacity": 5000,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Castellón",
+       "casa": 5
       },
       {
        "name": "Castellonense",
@@ -1312,7 +1475,8 @@
        "colors": null,
        "stadium": "Camp Municipal de L'Almenà",
        "capacity": 1500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Cieza",
@@ -1320,7 +1484,8 @@
        "colors": null,
        "stadium": "La Arboleja",
        "capacity": 3500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "Elche Ilicitano",
@@ -1328,7 +1493,9 @@
        "colors": null,
        "stadium": "José Díaz Iborra",
        "capacity": 1500,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Elche",
+       "casa": 5
       },
       {
        "name": "Intercity",
@@ -1336,7 +1503,8 @@
        "colors": null,
        "stadium": "Antonio Solana",
        "capacity": 2500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "La Nucía",
@@ -1344,7 +1512,8 @@
        "colors": null,
        "stadium": "Camilo Cano",
        "capacity": 3000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Lorca Deportiva",
@@ -1352,7 +1521,8 @@
        "colors": null,
        "stadium": "Francisco Artés Carrasco",
        "capacity": 8120,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "Mallorca B",
@@ -1360,7 +1530,9 @@
        "colors": null,
        "stadium": "Son Bibiloni",
        "capacity": 1500,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Mallorca",
+       "casa": 10
       },
       {
        "name": "Minera",
@@ -1368,7 +1540,8 @@
        "colors": null,
        "stadium": "Ángel Cedrán",
        "capacity": 2000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "Murcia Imperial",
@@ -1376,7 +1549,9 @@
        "colors": null,
        "stadium": "Campus de Espinardo",
        "capacity": 3000,
-       "bTeam": true
+       "bTeam": true,
+       "parent": false,
+       "casa": 12
       },
       {
        "name": "Orihuela",
@@ -1384,7 +1559,8 @@
        "colors": null,
        "stadium": "Los Arcos",
        "capacity": 7000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Peña Deportiva",
@@ -1392,7 +1568,8 @@
        "colors": null,
        "stadium": "Municipal de Santa Eulària",
        "capacity": 1500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 10
       },
       {
        "name": "Poblense",
@@ -1400,7 +1577,8 @@
        "colors": null,
        "stadium": "Nou Camp",
        "capacity": 8000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 10
       },
       {
        "name": "UCAM Murcia",
@@ -1408,7 +1586,8 @@
        "colors": null,
        "stadium": "La Condomina",
        "capacity": 6000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "Valencia Mestalla",
@@ -1416,7 +1595,9 @@
        "colors": null,
        "stadium": "Antonio Puchades",
        "capacity": 2300,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Valencia",
+       "casa": 5
       },
       {
        "name": "Yeclano",
@@ -1424,9 +1605,17 @@
        "colors": null,
        "stadium": "La Constitución",
        "capacity": 4000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       }
-     ]
+     ],
+     "at": [
+      38.83,
+      -0.53
+     ],
+     "zona": "",
+     "retro": 4,
+     "fam": ""
     },
     {
      "name": "Grupo 4",
@@ -1437,7 +1626,8 @@
        "colors": null,
        "stadium": "Municipal de Lebrija",
        "capacity": 3500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Atlético Central",
@@ -1445,7 +1635,8 @@
        "colors": null,
        "stadium": "Centro Deportivo Vega de Triana",
        "capacity": 1000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Atlético Sanluqueño",
@@ -1453,7 +1644,8 @@
        "colors": null,
        "stadium": "El Palmar",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Badajoz",
@@ -1461,7 +1653,8 @@
        "colors": null,
        "stadium": "Nuevo Vivero",
        "capacity": 14898,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "Betis Deportivo",
@@ -1469,7 +1662,9 @@
        "colors": null,
        "stadium": "Luis del Sol",
        "capacity": 1300,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Real Betis",
+       "casa": 9
       },
       {
        "name": "Ciudad de Lucena",
@@ -1477,7 +1672,8 @@
        "colors": null,
        "stadium": "Ciudad de Lucena",
        "capacity": 5046,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Don Benito",
@@ -1485,7 +1681,8 @@
        "colors": null,
        "stadium": "Vicente Sanz",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "Estepona",
@@ -1493,7 +1690,8 @@
        "colors": null,
        "stadium": "Francisco Muñoz Pérez",
        "capacity": 3800,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Las Palmas Atlético",
@@ -1501,7 +1699,9 @@
        "colors": null,
        "stadium": "Anexo Gran Canaria",
        "capacity": 2000,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Las Palmas",
+       "casa": 11
       },
       {
        "name": "Linares",
@@ -1509,7 +1709,8 @@
        "colors": null,
        "stadium": "Linarejos",
        "capacity": 10000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Marbella",
@@ -1517,7 +1718,8 @@
        "colors": null,
        "stadium": "Municipal de Marbella",
        "capacity": 7300,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Mijas-Las Lagunas",
@@ -1525,7 +1727,8 @@
        "colors": null,
        "stadium": "Juan Gambero Culebra",
        "capacity": 1000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Puente Genil",
@@ -1533,7 +1736,8 @@
        "colors": null,
        "stadium": "Manuel Polinario",
        "capacity": 2000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Recreativo",
@@ -1541,7 +1745,8 @@
        "colors": null,
        "stadium": "Nuevo Colombino",
        "capacity": 21670,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Sevilla Atlético",
@@ -1549,7 +1754,9 @@
        "colors": null,
        "stadium": "Jesús Navas",
        "capacity": 8000,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Sevilla",
+       "casa": 9
       },
       {
        "name": "Tamaraceite",
@@ -1557,7 +1764,8 @@
        "colors": null,
        "stadium": "Juan Guedes",
        "capacity": 2000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "Tenerife B",
@@ -1565,7 +1773,9 @@
        "colors": null,
        "stadium": "Centro Insular",
        "capacity": 1000,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Tenerife",
+       "casa": 11
       },
       {
        "name": "Xerez",
@@ -1573,9 +1783,17 @@
        "colors": null,
        "stadium": "Chapín",
        "capacity": 20523,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       }
-     ]
+     ],
+     "at": [
+      37.27,
+      -6.05
+     ],
+     "zona": "",
+     "retro": 4,
+     "fam": ""
     },
     {
      "name": "Grupo 5",
@@ -1586,7 +1804,8 @@
        "colors": null,
        "stadium": "Municipal del Val",
        "capacity": 7000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Atlético Albacete",
@@ -1594,7 +1813,9 @@
        "colors": null,
        "stadium": "Ciudad Deportiva Andrés Iniesta",
        "capacity": 3000,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Albacete",
+       "casa": 17
       },
       {
        "name": "Atlético Madrid C",
@@ -1602,7 +1823,10 @@
        "colors": null,
        "stadium": "Cerro del Espino",
        "capacity": 3500,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Atlético Madrid",
+       "terza": true,
+       "casa": 6
       },
       {
        "name": "Atlético Paso",
@@ -1610,7 +1834,8 @@
        "colors": null,
        "stadium": "Municipal El Paso",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "Atlético Tordesillas",
@@ -1618,7 +1843,8 @@
        "colors": null,
        "stadium": "Las Salinas",
        "capacity": 3500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Real Ávila",
@@ -1626,7 +1852,8 @@
        "colors": null,
        "stadium": "Adolfo Suárez",
        "capacity": 6000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Calvo Sotelo",
@@ -1634,7 +1861,8 @@
        "colors": null,
        "stadium": "Ciudad de Puertollano",
        "capacity": 7240,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Conquense",
@@ -1642,7 +1870,8 @@
        "colors": null,
        "stadium": "La Fuensanta",
        "capacity": 6000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Getafe B",
@@ -1650,7 +1879,9 @@
        "colors": null,
        "stadium": "Ciudad Deportiva",
        "capacity": 1500,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Getafe",
+       "casa": 6
       },
       {
        "name": "Gimnástica Segoviana",
@@ -1658,7 +1889,8 @@
        "colors": null,
        "stadium": "La Albuera",
        "capacity": 6000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Guadalajara",
@@ -1666,7 +1898,8 @@
        "colors": null,
        "stadium": "Pedro Escartín",
        "capacity": 8000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Navalcarnero",
@@ -1674,7 +1907,8 @@
        "colors": null,
        "stadium": "Mariano González",
        "capacity": 2500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Numancia",
@@ -1682,7 +1916,8 @@
        "colors": null,
        "stadium": "Los Pajaritos",
        "capacity": 8261,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Real Madrid C",
@@ -1690,7 +1925,10 @@
        "colors": null,
        "stadium": "Ciudad Real Madrid",
        "capacity": 3000,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Real Madrid",
+       "terza": true,
+       "casa": 6
       },
       {
        "name": "Salamanca CF UDS",
@@ -1698,7 +1936,8 @@
        "colors": null,
        "stadium": "Helmántico",
        "capacity": 17341,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "San Sebastián de los Reyes",
@@ -1706,7 +1945,8 @@
        "colors": null,
        "stadium": "Matapiñonera",
        "capacity": 3000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Talavera de la Reina",
@@ -1714,7 +1954,8 @@
        "colors": null,
        "stadium": "El Prado",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Valladolid Promesas",
@@ -1722,9 +1963,18 @@
        "colors": null,
        "stadium": "Anexos José Zorrilla",
        "capacity": 1500,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Real Valladolid",
+       "casa": 7
       }
-     ]
+     ],
+     "at": [
+      40.42,
+      -3.73
+     ],
+     "zona": "",
+     "retro": 3,
+     "fam": ""
     }
    ],
    "teams": 90,
@@ -1837,7 +2087,8 @@
        "colors": null,
        "stadium": "A Xunqueira",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": false
       },
       {
        "name": "Portonovo",
@@ -1887,7 +2138,15 @@
        "capacity": null,
        "bTeam": false
       }
-     ]
+     ],
+     "at": [
+      42.65,
+      -8.4
+     ],
+     "zona": "GA",
+     "retro": 4,
+     "fam": "GA",
+     "prima": 1
     },
     {
      "name": "Grupo 2 (Asturias)",
@@ -2034,9 +2293,18 @@
        "colors": null,
        "stadium": "Pepe Ortiz",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Sporting Gijón"
       }
-     ]
+     ],
+     "at": [
+      43.41,
+      -5.67
+     ],
+     "zona": "AS",
+     "retro": 3,
+     "fam": "AS",
+     "prima": 1
     },
     {
      "name": "Grupo 3 (Cantabria)",
@@ -2185,7 +2453,15 @@
        "capacity": null,
        "bTeam": false
       }
-     ]
+     ],
+     "at": [
+      43.37,
+      -3.94
+     ],
+     "zona": "CB",
+     "retro": 3,
+     "fam": "CB",
+     "prima": 1
     },
     {
      "name": "Grupo 4 (País Vasco)",
@@ -2196,7 +2472,9 @@
        "colors": null,
        "stadium": "José Luis Compañón",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Alavés",
+       "terza": true
       },
       {
        "name": "Amurrio",
@@ -2252,7 +2530,9 @@
        "colors": null,
        "stadium": "Unbe",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Eibar",
+       "terza": true
       },
       {
        "name": "Erandio",
@@ -2292,7 +2572,9 @@
        "colors": null,
        "stadium": "José Luis Orbegozo",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Real Sociedad",
+       "terza": true
       },
       {
        "name": "Real Unión B",
@@ -2300,7 +2582,8 @@
        "colors": null,
        "stadium": "Anexo del Stadium Gal",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": false
       },
       {
        "name": "San Ignacio",
@@ -2334,7 +2617,15 @@
        "capacity": null,
        "bTeam": false
       }
-     ]
+     ],
+     "at": [
+      43.2,
+      -2.65
+     ],
+     "zona": "PV",
+     "retro": 3,
+     "fam": "PV",
+     "prima": 1
     },
     {
      "name": "Grupo 5 (Cataluña)",
@@ -2377,7 +2668,8 @@
        "colors": null,
        "stadium": "Nou Sardenya",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": false
       },
       {
        "name": "Grama",
@@ -2441,7 +2733,8 @@
        "colors": null,
        "stadium": "Municipal",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": false
       },
       {
        "name": "San Cristóbal",
@@ -2483,7 +2776,15 @@
        "capacity": null,
        "bTeam": false
       }
-     ]
+     ],
+     "at": [
+      41.47,
+      2.16
+     ],
+     "zona": "CT",
+     "retro": 3,
+     "fam": "CT",
+     "prima": 1
     },
     {
      "name": "Grupo 6 (Comunidad Valenciana)",
@@ -2510,7 +2811,8 @@
        "colors": null,
        "stadium": "Ciudad Deportiva de Buñol",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Levante"
       },
       {
        "name": "Atlético Saguntino",
@@ -2550,7 +2852,8 @@
        "colors": null,
        "stadium": "Anexo del Nuevo Pepico Amat",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Eldense"
       },
       {
        "name": "Español San Vicente",
@@ -2566,7 +2869,8 @@
        "colors": null,
        "stadium": "Juan Antonio Samaranch",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": false
       },
       {
        "name": "Ontinyent 1931",
@@ -2630,9 +2934,19 @@
        "colors": null,
        "stadium": "Pamesa Cerámica",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Villarreal",
+       "terza": true
       }
-     ]
+     ],
+     "at": [
+      38.83,
+      -0.53
+     ],
+     "zona": "VA",
+     "retro": 4,
+     "fam": "VA",
+     "prima": 1
     },
     {
      "name": "Grupo 7 (Comunidad de Madrid)",
@@ -2675,7 +2989,8 @@
        "colors": null,
        "stadium": "Instalación Deportiva Butarque",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Leganés"
       },
       {
        "name": "México FC",
@@ -2731,7 +3046,8 @@
        "colors": null,
        "stadium": "Ciudad Deportiva",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Rayo Vallecano"
       },
       {
        "name": "Real Aranjuez",
@@ -2747,7 +3063,8 @@
        "colors": null,
        "stadium": "Rafael Delgado Rosa",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": false
       },
       {
        "name": "Siello",
@@ -2781,7 +3098,15 @@
        "capacity": null,
        "bTeam": false
       }
-     ]
+     ],
+     "at": [
+      40.42,
+      -3.73
+     ],
+     "zona": "MA",
+     "retro": 4,
+     "fam": "MA",
+     "prima": 1
     },
     {
      "name": "Grupo 8 (Castilla y León)",
@@ -2824,7 +3149,8 @@
        "colors": null,
        "stadium": "Castañares",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Burgos"
       },
       {
        "name": "Calasanz",
@@ -2880,7 +3206,8 @@
        "colors": null,
        "stadium": "Ence",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": false
       },
       {
        "name": "Palencia",
@@ -2891,12 +3218,13 @@
        "bTeam": false
       },
       {
-       "name": "Salamanca UDS B",
+       "name": "Salamanca CF UDS B",
        "city": "Salamanca",
        "colors": null,
        "stadium": "Pistas del Helmántico",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": false
       },
       {
        "name": "Santa Marta",
@@ -2915,12 +3243,13 @@
        "bTeam": false
       },
       {
-       "name": "Unionistas B",
+       "name": "Unionistas de Salamanca B",
        "city": "Salamanca",
        "colors": null,
        "stadium": "Reina Sofía",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": false
       },
       {
        "name": "Villaralbo",
@@ -2930,7 +3259,15 @@
        "capacity": null,
        "bTeam": false
       }
-     ]
+     ],
+     "at": [
+      41.67,
+      -4.7
+     ],
+     "zona": "CL",
+     "retro": 4,
+     "fam": "CL",
+     "prima": 1
     },
     {
      "name": "Grupo 9 (Andalucía Oriental y Melilla)",
@@ -2949,7 +3286,8 @@
        "colors": null,
        "stadium": "Anexo al Power Horse Stadium",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Almería"
       },
       {
        "name": "Arenas",
@@ -2965,7 +3303,8 @@
        "colors": null,
        "stadium": "Ciudad Deportiva",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Málaga"
       },
       {
        "name": "Atlético Marbella",
@@ -3061,7 +3400,8 @@
        "colors": null,
        "stadium": "Ciudad Deportiva",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Granada"
       },
       {
        "name": "San Pedro",
@@ -3079,7 +3419,15 @@
        "capacity": null,
        "bTeam": false
       }
-     ]
+     ],
+     "at": [
+      36.84,
+      -3.96
+     ],
+     "zona": "A2",
+     "retro": 3,
+     "fam": "A2",
+     "prima": 1
     },
     {
      "name": "Grupo 10 (Andalucía Occidental y Ceuta)",
@@ -3090,7 +3438,8 @@
        "colors": null,
        "stadium": "Ciudad Deportiva",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": false
       },
       {
        "name": "Betis C",
@@ -3098,7 +3447,9 @@
        "colors": null,
        "stadium": "Luis del Sol",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Real Betis",
+       "terza": true
       },
       {
        "name": "Bollullos",
@@ -3114,7 +3465,8 @@
        "colors": null,
        "stadium": "Ramón Blanco Rodríguez",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Cádiz"
       },
       {
        "name": "Ceuta B",
@@ -3122,7 +3474,8 @@
        "colors": null,
        "stadium": "Alfonso Murube",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Ceuta"
       },
       {
        "name": "Chiclana",
@@ -3146,7 +3499,8 @@
        "colors": null,
        "stadium": "Rafael Gómez",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Córdoba"
       },
       {
        "name": "Dos Hermanas",
@@ -3202,7 +3556,9 @@
        "colors": null,
        "stadium": "José Ramón Cisneros Palacios",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Sevilla",
+       "terza": true
       },
       {
        "name": "Tomares",
@@ -3228,7 +3584,15 @@
        "capacity": null,
        "bTeam": false
       }
-     ]
+     ],
+     "at": [
+      37.27,
+      -6.05
+     ],
+     "zona": "A1",
+     "retro": 3,
+     "fam": "A1",
+     "prima": 1
     },
     {
      "name": "Grupo 11 (Islas Baleares)",
@@ -3377,7 +3741,15 @@
        "capacity": null,
        "bTeam": false
       }
-     ]
+     ],
+     "at": [
+      39.57,
+      2.89
+     ],
+     "zona": "BA",
+     "retro": 3,
+     "fam": "BA",
+     "prima": 1
     },
     {
      "name": "Grupo 12 (Canarias)",
@@ -3420,7 +3792,9 @@
        "colors": null,
        "stadium": "Anexo Gran Canaria",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Las Palmas",
+       "terza": true
       },
       {
        "name": "Los Llanos de Aridane",
@@ -3500,7 +3874,9 @@
        "colors": null,
        "stadium": "Centro Insular",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": "Tenerife",
+       "terza": true
       },
       {
        "name": "Unión Sur Yaiza",
@@ -3526,7 +3902,15 @@
        "capacity": null,
        "bTeam": false
       }
-     ]
+     ],
+     "at": [
+      28.47,
+      -15.54
+     ],
+     "zona": "CN",
+     "retro": 4,
+     "fam": "CN",
+     "prima": 1
     },
     {
      "name": "Grupo 13 (Región de Murcia)",
@@ -3537,7 +3921,8 @@
        "colors": null,
        "stadium": "El Rubial",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": false
       },
       {
        "name": "Alcantarilla",
@@ -3593,7 +3978,8 @@
        "colors": null,
        "stadium": "Ciudad Jardín",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": false
       },
       {
        "name": "Cotillas",
@@ -3665,7 +4051,8 @@
        "colors": null,
        "stadium": "El Mayayo",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": false
       },
       {
        "name": "Unión Molinense",
@@ -3675,7 +4062,15 @@
        "capacity": null,
        "bTeam": false
       }
-     ]
+     ],
+     "at": [
+      37.89,
+      -1.17
+     ],
+     "zona": "MU",
+     "retro": 3,
+     "fam": "MU",
+     "prima": 1
     },
     {
      "name": "Grupo 14 (Extremadura)",
@@ -3824,7 +4219,15 @@
        "capacity": null,
        "bTeam": false
       }
-     ]
+     ],
+     "at": [
+      38.81,
+      -6.01
+     ],
+     "zona": "EX",
+     "retro": 4,
+     "fam": "EX",
+     "prima": 1
     },
     {
      "name": "Grupo 15 (Navarra)",
@@ -3973,7 +4376,15 @@
        "capacity": null,
        "bTeam": false
       }
-     ]
+     ],
+     "at": [
+      42.82,
+      -1.64
+     ],
+     "zona": "NA",
+     "retro": 3,
+     "fam": "NA",
+     "prima": 1
     },
     {
      "name": "Grupo 16 (La Rioja)",
@@ -4122,7 +4533,15 @@
        "capacity": null,
        "bTeam": false
       }
-     ]
+     ],
+     "at": [
+      42.46,
+      -2.45
+     ],
+     "zona": "RI",
+     "retro": 3,
+     "fam": "RI",
+     "prima": 1
     },
     {
      "name": "Grupo 17 (Aragón)",
@@ -4197,7 +4616,8 @@
        "colors": null,
        "stadium": "Ciudad Deportiva",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": false
       },
       {
        "name": "Épila",
@@ -4229,7 +4649,8 @@
        "colors": null,
        "stadium": "San Jorge",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": false
       },
       {
        "name": "Illueca",
@@ -4271,7 +4692,15 @@
        "capacity": null,
        "bTeam": false
       }
-     ]
+     ],
+     "at": [
+      41.63,
+      -0.52
+     ],
+     "zona": "AR",
+     "retro": 4,
+     "fam": "AR",
+     "prima": 1
     },
     {
      "name": "Grupo 18 (Castilla-La Mancha)",
@@ -4290,7 +4719,8 @@
        "colors": null,
        "stadium": "Fuente de la Niña",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "parent": false
       },
       {
        "name": "Huracán Balazote",
@@ -4420,7 +4850,15 @@
        "capacity": null,
        "bTeam": false
       }
-     ]
+     ],
+     "at": [
+      39.51,
+      -3.21
+     ],
+     "zona": "CM",
+     "retro": 4,
+     "fam": "CM",
+     "prima": 1
     }
    ],
    "teams": 324,
@@ -4430,15 +4868,4705 @@
    "playoffs": "2nd-5th per group: single-leg semi-final (2nd v 5th, 3rd v 4th) and final at the higher-placed club; winners promoted. Group champions also qualify for the Copa del Rey.",
    "europe": null,
    "foreignerRules": "Amateur level: no non-EU limit beyond federation licensing rules; B teams follow age (U23) rules.",
-   "bTeamsAllowed": true
-  }
- ],
- "regionalBelow": [
+   "bTeamsAllowed": true,
+   "rv": 1
+  },
   {
    "level": 6,
-   "name": "Divisiones regionales (Preferente / Regional, by autonomous community)",
-   "groups": null,
-   "teamsPerGroup": null
+   "name": "Divisiones Autonómicas",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "Preferente Galicia Norte",
+     "at": [
+      43.11,
+      -8.38
+     ],
+     "zona": "GA",
+     "retro": 0,
+     "fam": "GA",
+     "clubs": [
+      {
+       "name": "AD Miño",
+       "city": "Miño",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Betanzos CF",
+       "city": "Betanzos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Dumbria",
+       "city": "Dumbría",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Noia",
+       "city": "Noia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CSD Arzúa",
+       "city": "Arzúa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Puebla FC",
+       "city": "A Pobra do Caramiñal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "San Tirso SD",
+       "city": "Abegondo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Burela",
+       "city": "Burela",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Chantada",
+       "city": "Chantada",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Dubra",
+       "city": "Val do Dubra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Negreira",
+       "city": "Negreira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Pol",
+       "city": "Pol",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Sofán",
+       "city": "Carballo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SDC Galicia de Mugardos",
+       "city": "Mugardos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SDC Órdenes",
+       "city": "Ordes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sigüeiro FC",
+       "city": "Oroso",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Carral",
+       "city": "Carral",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Paiosaco",
+       "city": "A Laracha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Preferente Galicia Sur",
+     "at": [
+      42.25,
+      -8.7
+     ],
+     "zona": "GA",
+     "retro": 0,
+     "fam": "GA",
+     "clubs": [
+      {
+       "name": "Atlético Arnoia",
+       "city": "Arnoia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Auriense CA",
+       "city": "Ourense",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Beluso",
+       "city": "Bueu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Cultural Áreas",
+       "city": "Ponteareas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Moaña",
+       "city": "Moaña",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Ribadumia",
+       "city": "Ribadumia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Valladares",
+       "city": "Vigo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Club Juventud Cambados",
+       "city": "Cambados",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Club Lemos",
+       "city": "Monforte de Lemos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CP Alertanavia",
+       "city": "Vigo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Marín CF",
+       "city": "Marín",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Porriño Industrial FC",
+       "city": "O Porriño",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SCD Atlántida de Matamá",
+       "city": "Vigo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Juvenil de Ponteareas",
+       "city": "Ponteareas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Atios",
+       "city": "O Porriño",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Barbadás",
+       "city": "Barbadás",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Verín CF",
+       "city": "Verín",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Villalonga FC",
+       "city": "Sanxenxo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Primera Asturfútbol",
+     "at": [
+      43.38,
+      -5.84
+     ],
+     "zona": "AS",
+     "retro": 0,
+     "fam": "AS",
+     "clubs": [
+      {
+       "name": "Candás CF",
+       "city": "Carreño",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Tineo",
+       "city": "Tineo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Tuilla",
+       "city": "Llangréu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Universidad de Oviedo",
+       "city": "Oviedo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Vallobín",
+       "city": "Oviedo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Club de Campo La Fresneda",
+       "city": "Siero",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Club Europa de Nava",
+       "city": "Nava",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Club Hispano",
+       "city": "Castrillón",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nalón CF",
+       "city": "Oviedo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Puerto de Vega CF",
+       "city": "Navia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pumarín CF",
+       "city": "Oviedo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Real Avilés Industrial B",
+       "city": "Avilés",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Real Sporting de Gijón C",
+       "city": "Gijón",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Sporting Gijón",
+       "terza": true
+      },
+      {
+       "name": "Real Titánico",
+       "city": "Laviana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ribadesella CF",
+       "city": "Ribadesella",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Lenense",
+       "city": "Lena ",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Navarro CF",
+       "city": "Avilés",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSK Roces",
+       "city": "Gijón",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD San Claudio",
+       "city": "Oviedo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Valdesoto CF",
+       "city": "Siero",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Regional Preferente de Cantabria",
+     "at": [
+      43.41,
+      -3.88
+     ],
+     "zona": "CB",
+     "retro": 0,
+     "fam": "CB",
+     "clubs": [
+      {
+       "name": "AD Estrella Roja",
+       "city": "Santander",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AD Siete Villas",
+       "city": "Meruelo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ayrón CF",
+       "city": "Vargas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Colindres",
+       "city": "Colindres",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Montañas del Pas",
+       "city": "Vega de Pas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Monte",
+       "city": "Santander",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Váldaliga",
+       "city": "Valdáliga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CDE Rayo Santa Cruz",
+       "city": "Santa Cruz de Bezana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Minerva FC",
+       "city": "Santander",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Revilla B",
+       "city": "Camargo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "SD Barreda Balompié",
+       "city": "Torrelavega",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Gama",
+       "city": "Gama",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Noja",
+       "city": "Noja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD San Martín de la Arena",
+       "city": "Suances",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Textil Escudo",
+       "city": "Cabezón de la Sal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Villaescusa",
+       "city": "Villaescusa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UC Cartes",
+       "city": "Cartes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vimenor B",
+       "city": "Vioño",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      }
+     ]
+    },
+    {
+     "name": "División de Honor de Vizcaya",
+     "at": [
+      43.26,
+      -2.93
+     ],
+     "zona": "PV",
+     "retro": 0,
+     "fam": "PV",
+     "clubs": [
+      {
+       "name": "Abanto Club",
+       "city": "Abanto Zierbena",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Amorebieta B",
+       "city": "Amorebieta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Aurrera KE",
+       "city": "Ondarroa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bermeo FT",
+       "city": "Bermeo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Galdakao",
+       "city": "Galdakao",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Getxo",
+       "city": "Getxo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Padura",
+       "city": "Arrigorriaga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Uritarra",
+       "city": "Bilbao",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dinamo de San Juan CF",
+       "city": "Bilbao",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "JD Somorrostro",
+       "city": "Muskiz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santutxu FC",
+       "city": "Bilbao",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Balmaseda FC",
+       "city": "Balmaseda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Deusto",
+       "city": "Bilbao",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Indautxu",
+       "city": "Bilbao",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Iturrigorri",
+       "city": "Bilbao",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Zamudio",
+       "city": "Zamudio",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sestao River B",
+       "city": "Sestao",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Zalla UC",
+       "city": "Zalla",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "División de Honor de Guipúzcoa",
+     "at": [
+      43.18,
+      -2.28
+     ],
+     "zona": "PV",
+     "retro": 0,
+     "fam": "PV",
+     "clubs": [
+      {
+       "name": "Aloña Mendi KE",
+       "city": "Oñati",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Amaikak Bat FT",
+       "city": "Deba",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Añorga KKE",
+       "city": "San Sebastián",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Beasain B",
+       "city": "Beasáin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Bergara KE",
+       "city": "Bergara",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Beti Gazte KJKE",
+       "city": "Lesaka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Anaitasuna",
+       "city": "Azkoitia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Elgoibar",
+       "city": "Elgóibar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Urki",
+       "city": "Éibar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hondarribia FE",
+       "city": "Hondarribia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mondragón CF",
+       "city": "Mondragón",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Oiartzun KE",
+       "city": "Oiartzun",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ordizia KE",
+       "city": "Ordizia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Orioko FT",
+       "city": "Orio",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Urola",
+       "city": "Zumárraga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tolosa CF",
+       "city": "Tolosa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Zarautz KE",
+       "city": "Zarautz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Zumaiako FT",
+       "city": "Zumaia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "División de Honor de Álava",
+     "at": [
+      42.85,
+      -2.67
+     ],
+     "zona": "PV",
+     "retro": 0,
+     "fam": "PV",
+     "clubs": [
+      {
+       "name": "AD Zuia",
+       "city": "Murguía",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ADC Abetxuko",
+       "city": "Vitoria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Ariznabarra",
+       "city": "Vitoria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Ayuda Condado de Treviño",
+       "city": "Condado de Treviño",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Hidroclima Marianistas",
+       "city": "Vitoria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD IPAR Arriaga Gasteiz",
+       "city": "Vitoria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Laudio",
+       "city": "Llodio",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Nanclares",
+       "city": "Nanclares de la Oca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD San Prudencio",
+       "city": "Vitoria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CDF San Martín",
+       "city": "Vitoria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Zaramaga",
+       "city": "Vitoria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lakua Arriaga CD",
+       "city": "Vitoria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mercedarias KE",
+       "city": "Vitoria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "San Ignacio B",
+       "city": "Vitoria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "SD Iru-Bat Santa Lucía",
+       "city": "Vitoria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Salvatierra",
+       "city": "Salvatierra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Lliga Elit",
+     "at": [
+      41.39,
+      2.09
+     ],
+     "zona": "CT",
+     "retro": 0,
+     "fam": "CT",
+     "clubs": [
+      {
+       "name": "AE Prat",
+       "city": "El Prat de Llobregat",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AEC Manlleu",
+       "city": "Manlleu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlètic Sant Just FC",
+       "city": "Sant Just Desvern",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CCD Turó de la Peira",
+       "city": "Barcelona",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CE Sabadell FC B",
+       "city": "Sabadell",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Sabadell"
+      },
+      {
+       "name": "CF Argentona",
+       "city": "Argentona",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Can Vidalet",
+       "city": "Esplugues de Llobregat",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Martorell",
+       "city": "Martorell",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Singuerlín",
+       "city": "Santa Coloma de Gramanet",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UA Horta",
+       "city": "Barcelona",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD San Mauro",
+       "city": "Santa Margarida de Montbui",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Viladecans",
+       "city": "Viladecans",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UE Castelldefels",
+       "city": "Castelldefels",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UE Rubí",
+       "city": "Rubí",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UE Valls",
+       "city": "Valls",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UE Vic",
+       "city": "Vic",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Lliga Comunitat Nord",
+     "at": [
+      39.55,
+      -0.4
+     ],
+     "zona": "VA",
+     "retro": 0,
+     "fam": "VA",
+     "clubs": [
+      {
+       "name": "Alqueries CF",
+       "city": "Alquerias del Niño Perdido",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Almazora",
+       "city": "Almazora",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Burriana",
+       "city": "Burriana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD L'Alcora",
+       "city": "Alcora",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Onda",
+       "city": "Onda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Atlètic Quart",
+       "city": "Quart de Poblet",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Atlético Barrio La Luz - Xirivella",
+       "city": "Xirivella",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Nou Jove Castelló",
+       "city": "Castellón de la Plana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Manises CF",
+       "city": "Manises",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Massanassa CF",
+       "city": "Masanasa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Odisea FC",
+       "city": "Castellón de la Plana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Paiporta CF",
+       "city": "Paiporta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Recambios Colón CD",
+       "city": "Catarroja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ribarroja CF",
+       "city": "Ribarroja del Turia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Silla CF",
+       "city": "Silla",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Aldaia CF",
+       "city": "Aldaya",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Lliga Comunitat Sud",
+     "at": [
+      38.64,
+      -0.5
+     ],
+     "zona": "VA",
+     "retro": 0,
+     "fam": "VA",
+     "clubs": [
+      {
+       "name": "Benigànim CF",
+       "city": "Benigánim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Almoradí",
+       "city": "Almoradí",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Jávea",
+       "city": "Jávea",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Olímpic",
+       "city": "Játiva",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Tháder",
+       "city": "Rojales",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CE Alberic",
+       "city": "Alberique",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Benidorm",
+       "city": "Benidorm",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Gandía",
+       "city": "Gandía",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CFI Alicante",
+       "city": "Alicante",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CFUD Calpe",
+       "city": "Calpe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CFUE Tavernes de la Valldigna",
+       "city": "Tabernes de Valldigna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FB Redován CF",
+       "city": "Redován",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Novelda UDCF",
+       "city": "Novelda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santa Pola CF",
+       "city": "Santa Pola",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Alzira",
+       "city": "Alcira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Rayo Ibense",
+       "city": "Ibi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Primera Autonómica de Madrid 1",
+     "at": [
+      40.42,
+      -3.7
+     ],
+     "zona": "MA",
+     "retro": 0,
+     "fam": "MA",
+     "clubs": [
+      {
+       "name": "Alcobendas",
+       "city": "Alcobendas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Aravaca",
+       "city": "Madrid",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Canillas",
+       "city": "Madrid",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Colmenar Viejo",
+       "city": "Colmenar Viejo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Coslada",
+       "city": "Coslada",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Daganzo",
+       "city": "Daganzo de Arriba",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ED Moratalaz",
+       "city": "Madrid",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Las Rozas B",
+       "city": "Las Rozas de Madrid",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Nuevo Baztán",
+       "city": "Nuevo Baztán",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Periso",
+       "city": "Madrid",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pozuelo de Alarcón B",
+       "city": "Pozuelo de Alarcón",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Robledo",
+       "city": "Robledo de Chavela",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "San Agustín",
+       "city": "San Agustín del Guadalix",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "San Fernando de Henares",
+       "city": "San Fernando de Henares",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting Hortaleza",
+       "city": "Madrid",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tres Cantos",
+       "city": "Tres Cantos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Unión Adarve B",
+       "city": "Madrid",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Vicálvaro",
+       "city": "Madrid",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Primera Autonómica de Madrid 2",
+     "at": [
+      40.34,
+      -3.77
+     ],
+     "zona": "MA",
+     "retro": 0,
+     "fam": "MA",
+     "clubs": [
+      {
+       "name": "AD Parla",
+       "city": "Parla",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Alcorcón B",
+       "city": "Alcorcón",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Arroyomolinos",
+       "city": "Arroyomolinos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Pinto",
+       "city": "Pinto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Valdeiglesias",
+       "city": "San Martín de Valdeiglesias",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Carabanchel",
+       "city": "Madrid",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Fortuna",
+       "city": "Leganés",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ciempozuelos",
+       "city": "Ciempozuelos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "El Álamo",
+       "city": "El Álamo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "EMF Aluche",
+       "city": "Madrid",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Griñón",
+       "city": "Griñón",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Inter Valdemoro",
+       "city": "Valdemoro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "MUD Usera",
+       "city": "Madrid",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Navalcarnero B",
+       "city": "Navalcarnero",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Racing Madrid FC",
+       "city": "Madrid",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Trival Valderas Promesas",
+       "city": "Alcorcón",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Villaverde San Andrés",
+       "city": "Madrid",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Villaviciosa Odón",
+       "city": "Villaviciosa de Odón",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Primera Regional de Castilla y León A",
+     "at": [
+      41.77,
+      -3.7
+     ],
+     "zona": "CL",
+     "retro": 0,
+     "fam": "CL",
+     "clubs": [
+      {
+       "name": "Briviesca CF",
+       "city": "Briviesca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Burgos International Football",
+       "city": "Burgos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Aranda Riber",
+       "city": "Aranda de Duero",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Astudillo",
+       "city": "Astudillo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Becerril",
+       "city": "Becerril de Campos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Belorado",
+       "city": "Belorado",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Cantalejo",
+       "city": "Cantalejo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Coca",
+       "city": "Coca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Golmayo-Camaretas",
+       "city": "Golmayo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Internacional Vista Alegre",
+       "city": "Burgos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD San José de Soria",
+       "city": "Soria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Villamuriel",
+       "city": "Villamuriel de Cerrato",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CyD Cebrereña",
+       "city": "Cebreros",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Numancia B",
+       "city": "Soria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Real Ávila B",
+       "city": "Ávila",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Villarcayo Nela CF",
+       "city": "Villarcayo de Merindad de Castilla la Vieja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Primera Regional de Castilla y León B",
+     "at": [
+      41.59,
+      -5.68
+     ],
+     "zona": "CL",
+     "retro": 0,
+     "fam": "CL",
+     "clubs": [
+      {
+       "name": "Betis CF",
+       "city": "Valladolid",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Béjar Industrial",
+       "city": "Béjar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD La Cistérniga CF",
+       "city": "La Cistérniga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Mojados",
+       "city": "Mojados",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Noname",
+       "city": "Zamora",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Ribert",
+       "city": "Salamanca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Sariegos del Bernesga",
+       "city": "Sariegos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Villa de Simancas",
+       "city": "Simancas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CDF Cubillos",
+       "city": "Cubillos del Sil",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ciudad Rodrigo CF",
+       "city": "Ciudad Rodrigo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "La Bañeza FC",
+       "city": "La Bañeza",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ponferradina B",
+       "city": "Ponferrada",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Veguellina CF",
+       "city": "Veguellina de Órbigo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Victoria CF",
+       "city": "Valladolid",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Villaralbo B",
+       "city": "Villaralbo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Zamora B",
+       "city": "Zamora",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      }
+     ]
+    },
+    {
+     "name": "División de Honor Andaluza — Occidental",
+     "at": [
+      37.38,
+      -6.02
+     ],
+     "zona": "A1",
+     "retro": 0,
+     "fam": "A1",
+     "clubs": [
+      {
+       "name": "AD Cartaya",
+       "city": "Cartaya",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Arcos CF",
+       "city": "Arcos de la Frontera",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Aroche CF",
+       "city": "Aroche",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Espeleño",
+       "city": "Espiel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Palma del Río CF",
+       "city": "Palma del Río",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cadiz CF C",
+       "city": "Cádiz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Cádiz",
+       "terza": true
+      },
+      {
+       "name": "Castilleja CF",
+       "city": "Castilleja de la Cuesta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Cabecense",
+       "city": "Las Cabezas de San Juan",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Inter Sevilla",
+       "city": "Sevilla",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Moguer",
+       "city": "Moguer",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Montalbeño",
+       "city": "Montalbán de Córdoba",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Rayo Sanluqueño",
+       "city": "Sanlúcar de Barrameda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Coria CF",
+       "city": "Coria del Río",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "La Palma CF",
+       "city": "La Palma del Condado",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Montilla CF",
+       "city": "Montilla",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UB Lebrijana",
+       "city": "Lebrija",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Rinconada",
+       "city": "La Rinconada",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UP Viso",
+       "city": "El Viso del Alcor",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "División de Honor Andaluza — Oriental",
+     "at": [
+      37.18,
+      -3.63
+     ],
+     "zona": "A2",
+     "retro": 0,
+     "fam": "A2",
+     "clubs": [
+      {
+       "name": "Alhaurín de la Torre CF",
+       "city": "Alhaurín de la Torre",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Jaén FC",
+       "city": "Jaén",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Baeza CF",
+       "city": "Baeza",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Benagalbón",
+       "city": "Rincón de la Victoria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Casabermeja",
+       "city": "Casabermeja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Huétor Tájar",
+       "city": "Huétor-Tájar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Málaga 1903",
+       "city": "Málaga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Rincón",
+       "city": "Rincón de la Victoria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Torreperogil",
+       "city": "Torreperogil",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CP Almería",
+       "city": "Almería",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CP El Ejido 1969",
+       "city": "El Ejido",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cuevas CF",
+       "city": "Cuevas del Almanzora",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Guadix CF",
+       "city": "Guadix",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Loja CD",
+       "city": "Loja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Martos CD",
+       "city": "Martos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "PD Garrucha",
+       "city": "Garrucha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UCD La Cañada Atlético",
+       "city": "Almería",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Maracena",
+       "city": "Maracena",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Villacarrillo CF",
+       "city": "Villacarrillo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "División de Honor de Mallorca",
+     "at": [
+      39.57,
+      2.65
+     ],
+     "zona": "BA",
+     "retro": 0,
+     "fam": "BA",
+     "clubs": [
+      {
+       "name": "Alcúdia B",
+       "city": "Alcudia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Andratx B",
+       "city": "Andrach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "C Santa Catalina Atlético",
+       "city": "Palma de Mallorca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Calviá",
+       "city": "Calviá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Esporlas",
+       "city": "Esporlas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Felanich",
+       "city": "Felanich",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Ferriolense",
+       "city": "Palma de Mallorca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Serverense",
+       "city": "Son Servera",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Son Cladera",
+       "city": "Palma de Mallorca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CE Campos",
+       "city": "Campos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CE Sant Jordi",
+       "city": "Palma de Mallorca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Sóller",
+       "city": "Sóller",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Platges de Calvià B",
+       "city": "Calviá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Pollensa y Puerto FC",
+       "city": "Pollença",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pórtol FC",
+       "city": "Pórtol",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Alaró",
+       "city": "Alaró",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Collerense",
+       "city": "Palma de Mallorca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Rotlet Molinar",
+       "city": "Palma de Mallorca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "División de Honor de Menorca",
+     "at": [
+      39.98,
+      4.09
+     ],
+     "zona": "BA",
+     "retro": 0,
+     "fam": "BA",
+     "clubs": [
+      {
+       "name": "Atlético Villacarlos CF",
+       "city": "Es Castell",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CCE Sant Lluís",
+       "city": "Sant Lluís",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Menorca",
+       "city": "Mahón",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CE Alaior",
+       "city": "Alaior",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CE Ferreries",
+       "city": "Ferreries",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Norteño",
+       "city": "Es Mercadal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Sporting de Mahón",
+       "city": "Mahón",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ciutadella CE",
+       "city": "Ciutadella",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Penya Ciutadella Esportiva",
+       "city": "Ciutadella",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Mahón",
+       "city": "Mahón",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "División de Honor de Ibiza y Formentera",
+     "at": [
+      38.98,
+      1.3
+     ],
+     "zona": "BA",
+     "retro": 0,
+     "fam": "BA",
+     "clubs": [
+      {
+       "name": "Bahía San Agustín",
+       "city": "Sant Josep de sa Talaia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Luchador",
+       "city": "Sant Antoni de Portmany",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Formentera B",
+       "city": "Sant Francesc Xavier",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Ibiza B",
+       "city": "Ibiza",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Peña Deportiva B",
+       "city": "Santa Eulària des Riu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Sant Josep",
+       "city": "Sant Josep de sa Talaia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sant Rafel",
+       "city": "Sant Antoni de Portmany",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santa Gertrudis",
+       "city": "Santa Eulària des Riu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Portmany",
+       "city": "Sant Antoni de Portmany",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ses Païsses",
+       "city": "Sant Antoni de Portmany",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Interinsular Preferente de Las Palmas",
+     "at": [
+      28.1,
+      -15.42
+     ],
+     "zona": "CN",
+     "retro": 0,
+     "fam": "CN",
+     "clubs": [
+      {
+       "name": "Atalaya",
+       "city": "Santa Brígida",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Gran Canaria CF",
+       "city": "Las Palmas de Gran Canaria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Doramas",
+       "city": "Moya",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD El Cotillo",
+       "city": "La Oliva",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Herbania",
+       "city": "Puerto del Rosario",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Tahíche",
+       "city": "Teguise",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Tinajo",
+       "city": "Tinajo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Unión Puerto",
+       "city": "Puerto del Rosario",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Unión Viera",
+       "city": "Las Palmas de Gran Canaria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Costa Ayala",
+       "city": "Las Palmas de Gran Canaria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "La Unión de Vecindario",
+       "city": "Vecindario",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting San José",
+       "city": "Las Palmas de Gran Canaria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting Tías",
+       "city": "Tías",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Balos",
+       "city": "Santa Lucía de Tirajana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Telde",
+       "city": "Telde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Teror Balompié",
+       "city": "Teror",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Universitario CD",
+       "city": "Las Palmas de Gran Canaria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Valkyrias Becerril",
+       "city": "Gáldar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Interinsular Preferente de Tenerife",
+     "at": [
+      28.39,
+      -16.58
+     ],
+     "zona": "CN",
+     "retro": 0,
+     "fam": "CN",
+     "clubs": [
+      {
+       "name": "Atlético Tacoronte",
+       "city": "Tacoronte",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Unión Güímar",
+       "city": "Güimar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Victoria",
+       "city": "La Matanza de Acentejo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Buzanada",
+       "city": "Arona",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Charco del Pino",
+       "city": "Granadilla de Abona",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD I'Gara Cabo Blanco",
+       "city": "Arona",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Puerto Cruz",
+       "city": "Puerto de la Cruz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Raqui San Isidro",
+       "city": "Granadilla de Abona",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD San Andrés",
+       "city": "Santa Cruz de Tenerife",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD San Lorenzo Constancia",
+       "city": "Arona",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Vera",
+       "city": "Puerto de la Cruz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Marino B",
+       "city": "Arona",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "SD Águilas Atlético",
+       "city": "Santa Cruz de Tenerife",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Tenisca",
+       "city": "Santa Cruz de la Palma",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Las Zocas",
+       "city": "San Miguel de Abona",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Norte",
+       "city": "Los Silos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Unión Tejina",
+       "city": "San Cristóbal de La Laguna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Victoria-Tazacorte",
+       "city": "Tazacorte",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Preferente Autonómica de Murcia",
+     "at": [
+      38.04,
+      -1.35
+     ],
+     "zona": "MU",
+     "retro": 0,
+     "fam": "MU",
+     "clubs": [
+      {
+       "name": "Abarán CF",
+       "city": "Abarán",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AD Lorquí",
+       "city": "Lorquí",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Algezares UD",
+       "city": "Algezares",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Archena FC",
+       "city": "Archena",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Beniel",
+       "city": "Beniel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Hoya del Campos",
+       "city": "Hoya del Campo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Lumbreras",
+       "city": "Puerto Lumbreras",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cieza B",
+       "city": "Cieza",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Ciudad de Calasparra CF",
+       "city": "Calasparra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Deportivo Murcia FC",
+       "city": "Murcia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "EF Alhama",
+       "city": "Alhama de Murcia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "EF Dolorense",
+       "city": "Cartagena",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lorca Deportiva B",
+       "city": "Lorca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Muleño CF",
+       "city": "Mula",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Real Murcia C",
+       "city": "Murcia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "UD Caravaca",
+       "city": "Caravaca de la Cruz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Pinatar",
+       "city": "San Pedro del Pinatar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Yeclano B",
+       "city": "Yecla",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      }
+     ]
+    },
+    {
+     "name": "Primera Extremeña 1",
+     "at": [
+      39.98,
+      -6.34
+     ],
+     "zona": "EX",
+     "retro": 0,
+     "fam": "EX",
+     "clubs": [
+      {
+       "name": "AD Ciudad de Plasencia CF",
+       "city": "Plasencia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Arroyo CP",
+       "city": "Arroyo de la Luz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Diocesano",
+       "city": "Cáceres",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD El Batán",
+       "city": "Guijo de Galisteo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Nuevo Cáceres",
+       "city": "Cáceres",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CP Amanecer",
+       "city": "Sierra de Fuentes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CP Cabezuela",
+       "city": "Cabezuela del Valle",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CP Chinato",
+       "city": "Malpartida de Plasencia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CP Malpartida",
+       "city": "Malpartida de Cáceres",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CP Montehermoso",
+       "city": "Montehermoso",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CP Moraleja",
+       "city": "Moraleja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CP Talayuela",
+       "city": "Talayuela",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CP Torreorgaz",
+       "city": "Torreorgaz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Aceituna",
+       "city": "Aceituna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Primera Extremeña 2",
+     "at": [
+      38.89,
+      -6.85
+     ],
+     "zona": "EX",
+     "retro": 0,
+     "fam": "EX",
+     "clubs": [
+      {
+       "name": "AD Lobón",
+       "city": "Lobón",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AD Obandina",
+       "city": "Obando",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AD Villar del Rey",
+       "city": "Villar del Rey",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AF Hernando de Soto",
+       "city": "Barcarrota",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Badajoz B",
+       "city": "Badajoz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "CD Valdelacalzada",
+       "city": "Valdelacalzada",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF San Jorge",
+       "city": "San Jorge de Alor",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CP Alburquerque",
+       "city": "Alburquerque",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CP Racing Valverdeño",
+       "city": "Valverde de Leganés",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CP Sanvicenteño",
+       "city": "San Vicente de Alcántara",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC La Garrovilla",
+       "city": "La Garrovilla",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Trujillanos CF",
+       "city": "Trujillanos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Talavera",
+       "city": "Talavera la Real",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Valdebótoa CF",
+       "city": "Valdebótoa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Primera Extremeña 3",
+     "at": [
+      38.96,
+      -5.87
+     ],
+     "zona": "EX",
+     "retro": 0,
+     "fam": "EX",
+     "clubs": [
+      {
+       "name": "CD Almoharín",
+       "city": "Almoharín",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Gimnástico Don Benito",
+       "city": "Don Benito",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Hernán Cortés",
+       "city": "Hernán Cortés",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Metelinense",
+       "city": "Medellín",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Monterrubio",
+       "city": "Monterrubio de la Serena",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Sport Villanovense",
+       "city": "Villanueva de la Serena",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Talarrubias",
+       "city": "Talarrubias",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Zarceño",
+       "city": "La Zarza",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Campanario",
+       "city": "Campanario",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Trujillo",
+       "city": "Trujillo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CP Guareña",
+       "city": "Guareña",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CP San Bartolomé",
+       "city": "Don Benito",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Miajadas CF",
+       "city": "Miajadas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Olympic Peleño CF",
+       "city": "Peleas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Primera Extremeña 4",
+     "at": [
+      38.61,
+      -6.38
+     ],
+     "zona": "EX",
+     "retro": 0,
+     "fam": "EX",
+     "clubs": [
+      {
+       "name": "AD Mérida Promesas",
+       "city": "Mérida",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Torremejía CF",
+       "city": "Torremejía",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Calamonte",
+       "city": "Calamonte",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Don Álvaro",
+       "city": "Don Álvaro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD San Serván",
+       "city": "Arroyo de San Serván",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Santa Marta",
+       "city": "Santa Marta de los Barros",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CP Gran Maestre",
+       "city": "Calera de León",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CP Oliva",
+       "city": "Oliva de la Frontera",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "EMD Aceuchal",
+       "city": "Aceuchal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "EMD Solana",
+       "city": "Solana de los Barros",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SP Ribereña",
+       "city": "Ribera del Fresno",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UC La Estrella",
+       "city": "Los Santos de Maimona",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Bienvenida",
+       "city": "Bienvenida",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Fuente de Cantos",
+       "city": "Fuente de Cantos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Primera Autonómica de Navarra",
+     "at": [
+      42.59,
+      -1.68
+     ],
+     "zona": "NA",
+     "retro": 0,
+     "fam": "NA",
+     "clubs": [
+      {
+       "name": "Atlético Artajonés",
+       "city": "Artajona",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Ardoi",
+       "city": "Zizur Mayor",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Azkoyen",
+       "city": "Peralta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Baztan",
+       "city": "Elizondo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Burladés",
+       "city": "Burlada",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Corellano",
+       "city": "Corella",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Erriberri",
+       "city": "Olite-Erriberri",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Gares",
+       "city": "Puente la Reina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Ilumberri",
+       "city": "Lumbier",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Injerto",
+       "city": "San Adrián",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Lerinés",
+       "city": "Lerín",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Lourdes",
+       "city": "Tudela",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Oberena",
+       "city": "Pamplona",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Ondalán",
+       "city": "Oyón",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Peña Azagresa",
+       "city": "Azagra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD River Ega",
+       "city": "Andosilla",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rotxapea CD",
+       "city": "Pamplona",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Lagunak",
+       "city": "Barañáin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Regional Preferente de La Rioja",
+     "at": [
+      42.43,
+      -2.45
+     ],
+     "zona": "RI",
+     "retro": 0,
+     "fam": "RI",
+     "clubs": [
+      {
+       "name": "AD Laurus",
+       "city": "Logroño",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Vianés B",
+       "city": "Viana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "CD Alberite",
+       "city": "Alberite",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Aldeano",
+       "city": "Aldeanueva de Ebro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Autol",
+       "city": "Autol",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Bañuelos",
+       "city": "Baños de Río Tobía",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Promesas EDF",
+       "city": "Logroño",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD San Lorenzo",
+       "city": "Ezcaray",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Tedeón",
+       "city": "Navarrete",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Villegas",
+       "city": "Logroño",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Rápid",
+       "city": "Murillo de Río Leza",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Inter La Rioja FC",
+       "city": "Logroño",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Náxara B",
+       "city": "Nájera",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Peña Balsamaiso CF",
+       "city": "Logroño",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "San Marcial B",
+       "city": "Lardero",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Varea B",
+       "city": "Logroño",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      }
+     ]
+    },
+    {
+     "name": "Regional Preferente de Aragón 1",
+     "at": [
+      41.86,
+      -0.88
+     ],
+     "zona": "AR",
+     "retro": 0,
+     "fam": "AR",
+     "clubs": [
+      {
+       "name": "AC Rozzano",
+       "city": "Zaragoza",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AD Magallón",
+       "city": "Magallón",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AD Sabiñánigo",
+       "city": "Sabiñánigo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Binéfar",
+       "city": "Binéfar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Gallur",
+       "city": "Gallur",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Mallén",
+       "city": "Mallén",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Peñas Oscenses",
+       "city": "Huesca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD San Agustín",
+       "city": "Zaragoza",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Tauste",
+       "city": "Tauste",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Zuera",
+       "city": "Zuera",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Santa Anastasia",
+       "city": "Ejea de los Caballeros",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Villa de Alagón",
+       "city": "Alagón",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lanaja CF",
+       "city": "Lanaja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ontiñena CF",
+       "city": "Ontiñena",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Borja",
+       "city": "Borja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Gurrea",
+       "city": "Gurrea de Gállego",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting Pradillano",
+       "city": "Pradilla de Ebro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Casetas",
+       "city": "Zaragoza",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Regional Preferente de Aragón 2",
+     "at": [
+      41.39,
+      -0.88
+     ],
+     "zona": "AR",
+     "retro": 0,
+     "fam": "AR",
+     "clubs": [
+      {
+       "name": "AD Alfindén",
+       "city": "La Puebla de Alfindén",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Alcañiz CF",
+       "city": "Alcañiz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Calatayud CF",
+       "city": "Calatayud",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Cariñena",
+       "city": "Cariñena",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Teruel CF",
+       "city": "Teruel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Cariñena",
+       "city": "Cariñena",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Fuentes",
+       "city": "Fuentes de Ebro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Maella",
+       "city": "Maella",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Morata",
+       "city": "Morata de Jalón",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Oliver",
+       "city": "Zaragoza",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Quinto",
+       "city": "Quinto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Utrillas",
+       "city": "Utrillas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Valdefierro",
+       "city": "Zaragoza",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cella CF",
+       "city": "Cella",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Chiprana CF",
+       "city": "Chiprana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "EF La Muela",
+       "city": "La Muela",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Montecarlo",
+       "city": "Zaragoza",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD San José",
+       "city": "Zaragoza",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Autonómica Preferente de Castilla-La Mancha 1",
+     "at": [
+      39.27,
+      -2.84
+     ],
+     "zona": "CM",
+     "retro": 0,
+     "fam": "CM",
+     "clubs": [
+      {
+       "name": "AD Campillo",
+       "city": "Campillo de Altobuey",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AD San José Obrero",
+       "city": "Cuenca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Calvo Sotelo B",
+       "city": "Puertollano",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "CD Atlético Tomelloso",
+       "city": "Tomelloso",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Minglanilla",
+       "city": "Minglanilla",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Pedroñeras",
+       "city": "Las Pedroñeras",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Valdepeñas",
+       "city": "Valdepeñas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Almodóvar",
+       "city": "Almodóvar del Campo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Conquense B",
+       "city": "Cuenca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Daimiel Racing",
+       "city": "Daimiel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hellín CF",
+       "city": "Hellín",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "La Roda CF",
+       "city": "La Roda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Manzanares CF",
+       "city": "Manzanares",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Motilla CF",
+       "city": "Motilla del Palancar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Quintanar del Rey B",
+       "city": "Quintanar del Rey",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Sporting de Alcázar CF",
+       "city": "Alcázar de San Juan",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Carrión",
+       "city": "Carrión de Calatrava",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD La Fuente",
+       "city": "La Fuente de Pedro Naharro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Autonómica Preferente de Castilla-La Mancha 2",
+     "at": [
+      39.97,
+      -3.8
+     ],
+     "zona": "CM",
+     "retro": 0,
+     "fam": "CM",
+     "clubs": [
+      {
+       "name": "AD Torpedo 66",
+       "city": "Cebolla",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Azuqueca",
+       "city": "Azuqueca de Henares",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Bargas",
+       "city": "Bargas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Cazalegas",
+       "city": "Cazalegas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Esquivias",
+       "city": "Esquivias",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Madridejos",
+       "city": "Madridejos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Pantoja",
+       "city": "Pantoja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Quintanar",
+       "city": "Quintanar de la Orden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Sigüenza",
+       "city": "Sigüenza",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Sonseca",
+       "city": "Sonseca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Yuncos",
+       "city": "Yuncos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Alovera",
+       "city": "Alovera",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Magán CF",
+       "city": "Magán",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mora CF",
+       "city": "Mora",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Orgaceño CF",
+       "city": "Orgaz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santa Cruz UJAF CF",
+       "city": "Santa Cruz de la Zarza",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting Cabanillas FC",
+       "city": "Cabanillas del Campo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Toledo B",
+       "city": "Toledo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      }
+     ]
+    }
+   ]
   }
  ],
  "cups": [
@@ -4530,5 +9658,33 @@
    "format": "National knockout cup for top Juvenil teams (División de Honor qualifiers) held in spring"
   }
  ],
- "youthNotes": "Spanish youth categories (by birth year, season starting 1 Jul): Querubín/Debutante U6-U7 (age 5-6), Prebenjamín U8 (7-8, Fútbol 5/7), Benjamín U10 (9-10, Fútbol 7), Alevín U12 (11-12, Fútbol 7 or 8), Infantil U14 (13-14, 11-a-side), Cadete U16 (15-16, 11-a-side), Juvenil U19 (17-19, 11-a-side). Each category is split into first and second year (e.g. Alevín de primer/segundo año). Only División de Honor and Liga Nacional Juvenil are national (RFEF); everything below Juvenil is organised by the 19 autonomous federations. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27. División de Honor Juvenil 2026-27 groups (114 clubs, group 4 has 18) and Liga Nacional Juvenil rules from RFEF official documents."
+ "youthNotes": "Spanish youth categories (by birth year, season starting 1 Jul): Querubín/Debutante U6-U7 (age 5-6), Prebenjamín U8 (7-8, Fútbol 5/7), Benjamín U10 (9-10, Fútbol 7), Alevín U12 (11-12, Fútbol 7 or 8), Infantil U14 (13-14, 11-a-side), Cadete U16 (15-16, 11-a-side), Juvenil U19 (17-19, 11-a-side). Each category is split into first and second year (e.g. Alevín de primer/segundo año). Only División de Honor and Liga Nacional Juvenil are national (RFEF); everything below Juvenil is organised by the 19 autonomous federations. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27. División de Honor Juvenil 2026-27 groups (114 clubs, group 4 has 18) and Liga Nacional Juvenil rules from RFEF official documents.",
+ "rv": 1,
+ "ren": {
+  "Bilbao Athletic": "Bilbao Rossa B",
+  "Oviedo Vetusta": "Oviedo Blu B",
+  "Madrid Biancorossa B": "Santander Verde B",
+  "Betis Deportivo": "Siviglia Verde B",
+  "Madrid Rossa B (Albacete)": "Albacete Bianconera B",
+  "Madrid Rossa B (Majadahonda)": "Madrid Rossa C",
+  "Madrid Bianca e viola B (Madrid)": "Madrid Bianca e viola C",
+  "Valladolid Promesas": "Valladolid Viola B",
+  "Vitoria-Gasteiz Blu B (Vitoria-Gasteiz)": "Vitoria-Gasteiz Blu C",
+  "Eibar Granata e blu B (Eibar)": "Eibar Granata e blu C",
+  "San Sebastián Blu B (San Sebastián)": "San Sebastián Blu C",
+  "Siviglia Verde B": "Real Unión B",
+  "Madrid Rossa B (Valencia)": "Valencia Granata e blu B",
+  "Villarreal Gialloblù B (Villarreal)": "Villarreal Gialloblù C",
+  "Madrid Biancorossa B (Madrid)": "Madrid Biancorossa B",
+  "Salamanca UDS B": "Salamanca CF UDS B",
+  "Unionistas B": "Unionistas de Salamanca B",
+  "Madrid Rossa B (Málaga)": "Málaga Blu B",
+  "Recreativo Granada": "Granada Rossa B",
+  "Madrid Rossa B (Huelva)": "Atlético Onubense",
+  "Betis C": "Siviglia Verde C",
+  "Siviglia Biancorossa B (Seville)": "Siviglia Biancorossa C",
+  "Las Palmas Gialloblù B (Las Palmas)": "Las Palmas Gialloblù C",
+  "Santa Cruz de Tenerife Biancoblù B (Santa Cruz de Tenerife)": "Santa Cruz de Tenerife Biancoblù C",
+  "La Coruña Blu B (Zaragoza)": "Deportivo Aragón"
+ }
 }
