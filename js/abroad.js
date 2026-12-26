@@ -46,9 +46,9 @@ const FX_EQ = b => { let k = 0; TIERS.forEach((t, i) => { if (Math.abs(t.base - 
 const FX_GRP = (g, t, L) => { const n = (g || '').trim(); if (!n || n === t) return 'Girone ' + L; return n.replace(/^Group\s*/i, 'Gruppo ').replace(/^Grupo\s*/i, 'Gruppo ').replace(/^Zone\s*/i, 'Zona '); };
 const FX = (typeof WD !== 'undefined' ? WD : []).map(w => {
   const o = FX_OLD.find(n => n.nat === w.nat), nm = typeof WN !== 'undefined' ? WN[w.nat] : null, lg = [];
-  w.t.forEach((t, ti) => t.g.forEach((g, gi) => { const many = t.g.length > 1, L = String.fromCharCode(65 + gi);
-    lg.push({ id: w.nat + (ti + 1) + (many ? L : ''), name: t.n + (many ? ' — ' + FX_GRP(g[0], t.n, L) : ''), lvName: t.n, size: g[1].length, base: t.b, eq: FX_EQ(t.b), sal: t.s, lv: ti, grp: gi, ng: t.g.length, rule: t.r, pro: t.pro, clubs: g[1], gen: g[2] ? 1 : 0 }); }));
-  return { nat: w.nat, paese: w.paese, lingua: w.lingua, ue: w.ue, eu: w.eu, lg, city: o ? o.city : lg.flatMap(l => l.clubs.map(c => c[1])).filter(Boolean),
+  w.t.forEach((t, ti) => t.g.forEach((g, gi) => { const many = t.g.length > 1, L = String.fromCharCode(65 + gi % 26) + (gi >= 26 ? Math.floor(gi / 26) : '');
+    lg.push({ id: w.nat + (ti + 1) + (many ? L : ''), name: t.n + (many ? ' — ' + FX_GRP(g[0], t.n, L) : ''), lvName: t.n, size: g[1].length, base: t.b, eq: FX_EQ(t.b), sal: t.s, lv: ti, grp: gi, ng: t.g.length, rule: t.r, pro: t.pro, clubs: g[1], gen: g[2] ? 1 : 0, rv: t.rv ? 1 : 0, at: g[3] || null }); }));
+  return { nat: w.nat, paese: w.paese, lingua: w.lingua, ue: w.ue, eu: w.eu, rv: w.rv || 0, lg, city: o ? o.city : lg.flatMap(l => l.clubs.map(c => c[1])).filter(Boolean),
     suf: o ? o.suf : ['FC'], nomi: o ? o.nomi : nm ? nm[0] : ['Alex'], cogn: o ? o.cogn : nm ? nm[1] : ['Smith'] };
 }).filter(n => n.lg.length);
 // V.0.96.0: le categorie inferiori aggiunte (gen) vanno in fondo all'elenco, così l'indice dei gironi dei salvataggi di prima non cambia
@@ -62,8 +62,9 @@ function natOf(c) { return c && c.nat ? FXN[c.nat] : null; }
 /* ---------- i club esteri: creati una volta, poi vivono come gli altri ---------- */
 function fxEnsure() {
   if (S.clubs.some(c => c.nat)) return false;
-  const names = new Set(S.clubs.map(c => c.name));
+  const names = new Set(S.clubs.map(c => c.name)); S.fxRv = S.fxRv || {};
   FX.forEach(n => {
+    if (n.rv) S.fxRv[n.nat] = n.rv;
     if (S.lg && S.lg[n.nat] === 'off') return;   // campionato ignorato
     n.lg.forEach(l => fxMakeClubs(n, l, names));
   });
@@ -89,6 +90,33 @@ function fxAddLower() {
     n.lg.forEach(l => { if (l.gen && !has.has(l.id)) fxMakeClubs(n, l, names); });
   });
   return S.clubs.length - n0;
+}
+/* V.0.125.0 — un paese passa dai club inventati a quelli veri (livelli con rv in js/wdata.js): nelle partite già iniziate i club
+   inventati di quei livelli prendono l'identità di quelli veri (restano rosa, punti e storia), i gironi che mancano nascono adesso e
+   giocano dalla stagione dopo. La squadra in cui sei non cambia nome. Si ripete solo quando cresce il numero rv del paese. */
+function fxRealize() {
+  if (!S || !S.clubs || !S.clubs.some(c => c.nat)) return 0;
+  S.fxRv = S.fxRv || {}; let n = 0; const mine = typeof vitaClubNow === 'function' ? vitaClubNow() : null;
+  FX.forEach(w => {
+    if (!w.rv || S.fxRv[w.nat] === w.rv) return; const was = S.fxRv[w.nat]; S.fxRv[w.nat] = w.rv;
+    if (!S.clubs.some(c => c.nat === w.nat)) return;
+    // alla prima raccolta sono veri solo i club dei livelli già raccolti (un nome inventato può coincidere con uno vero di un'altra categoria)
+    const known = new Set(w.lg.flatMap(l => was || !l.rv ? l.clubs.map(x => x[0]) : [])), names = new Set(S.clubs.map(c => c.name)), old = c => c.nat === w.nat && c.id !== mine && !known.has(c.name) && (FXL[c.lg] || {}).rv;
+    const todo = new Set(S.clubs.filter(old).map(c => { names.delete(c.name); return c.id; }));
+    w.lg.forEach(l => { if (!l.rv) return;
+      const now = S.clubs.filter(c => c.nat === w.nat && c.lg === l.id), free = l.clubs.filter(x => !names.has(x[0]));
+      now.forEach(c => { if (!todo.has(c.id) || !free.length) return; const x = free.shift(); todo.delete(c.id); names.add(x[0]); c.name = x[0]; c.city = x[1] || c.city; if (x[3]) c.col = x[3]; n++; });
+      const left = free.slice(0, Math.max(0, l.size - now.length)); if (left.length) { fxMakeClubs(w, Object.assign({}, l, { clubs: left }), names); n += left.length; }
+    });
+    todo.forEach(id => { const c = S.clubs[id]; if (names.has(c.name)) c.name += ' (' + c.city + ')'; names.add(c.name); });   // avanzati (gironi veri più piccoli): restano, senza omonimi
+    const lv = fxLevels(w);   // un girone che non c'è più: i suoi club passano a quello meno pieno dello stesso livello
+    S.clubs.forEach(c => { if (c.nat !== w.nat || FXL[c.lg]) return; const L = lv[Math.min(lv.length, parseInt(String(c.lg).slice(3), 10) || 1) - 1]; const q = L.map(l => [S.clubs.filter(z => z.lg === l.id).length, l]).sort((a, b) => a[0] - b[0])[0][1]; c.lg = q.id; c.tier = q.eq; });
+  });
+  // l'elenco dei campionati è cambiato: gli indici dei gironi si rifanno per tutti
+  const ix = {}; Object.keys(FXL).forEach((k, i) => ix[k] = 100 + i);
+  S.clubs.forEach(c => { if (c.nat && ix[c.lg]) c.girone = ix[c.lg]; });
+  [S.comps, S.nextComps].forEach(L => (L || []).forEach(x => { if (x && x.lg && ix[x.lg] && x.kind === 'senior') { x.girone = ix[x.lg]; x.name = FXL[x.lg].name; } }));
+  return n;
 }
 function fxRoster(c) {
   const n = FXN[c.nat]; if (typeof DB === 'undefined' || !DB || (typeof lgLive === 'function' && !lgLive(c))) return;
@@ -120,7 +148,7 @@ function fxPromote(tabs, notes) {
       const up = lv[L], dn = lv[L + 1], rule = up[0].rule; if (!rule || !rule[0]) continue;
       const T = up.map(l => tabs[l.id]), B = dn.map(l => tabs[l.id]).filter(t => t && t.length);
       if (T.some(t => !t || !t.length) || !B.length) continue;           // salvataggi di prima: la categoria sotto non c'è
-      const per = rule[0], kind = rule[1], Ln = up[0].lvName || up[0].name, Dn = dn[0].lvName || dn[0].name;
+      const per = B.length < dn.length ? Math.min(rule[0], Math.max(1, Math.floor(3 * B.length / T.length))) : rule[0], kind = rule[1], Ln = up[0].lvName || up[0].name, Dn = dn[0].lvName || dn[0].name;
       const down = T.flatMap(t => t.slice(-per).map(r => r.id)), need = down.length;
       const rank = []; B.forEach(t => t.forEach((r, i) => rank.push({ id: r.id, pos: i, ppg: r.pt / Math.max(1, r.g), dr: r.gf - r.gs })));
       rank.sort((a, b) => a.pos - b.pos || b.ppg - a.ppg || b.dr - a.dr);
@@ -142,13 +170,23 @@ function fxPromote(tabs, notes) {
       ups.forEach(id => { moves.push([id, L]); notes[id] = notes[id] || 'Promossa in ' + Ln; });
     }
     // i club che cambiano categoria vanno nei gironi rimasti scoperti (le dimensioni dei gironi restano quelle)
-    const moving = new Set(moves.map(m => m[0]));
-    moves.forEach(([id, L]) => {
-      const c = S.clubs[id], ls = lv[L], cnt = l => S.clubs.filter(z => z.lg === l.id && !moving.has(z.id)).length;
-      const l = ls.slice().sort((a, b) => (cnt(a) - a.size) - (cnt(b) - b.size))[0];
-      const wasUp = (FXL[c.lg] || {}).lv > L; c.lg = l.id; c.tier = l.eq; c.girone = 100 + Object.keys(FXL).indexOf(l.id); moving.delete(id);
-      const h = c.hist && c.hist[c.hist.length - 1]; if (h) h.e = wasUp ? 'P' : 'R';
+    // V.0.125.0: dove si conosce la zona del girone (at) si va nel più vicino con un posto libero, partendo dagli abbinamenti più corti
+    const moving = new Set(moves.map(m => m[0])), cnt = {}, ix = {}; Object.keys(FXL).forEach((k, i) => ix[k] = 100 + i);
+    S.clubs.forEach(z => { if (z.nat === n.nat && !moving.has(z.id)) cnt[z.lg] = (cnt[z.lg] || 0) + 1; });
+    const put = (id, L, l) => { const c = S.clubs[id], wasUp = (FXL[c.lg] || {}).lv > L; c.lg = l.id; c.tier = l.eq; c.girone = ix[l.id];
+      const h = c.hist && c.hist[c.hist.length - 1]; if (h) h.e = wasUp ? 'P' : 'R'; };
+    const far = (a, b) => ((a[0] - b[0]) * 111) ** 2 + ((a[1] - b[1]) * 70) ** 2, late = [];
+    lv.forEach((ls, L) => {
+      const mv = moves.filter(m => m[1] === L); if (!mv.length) return;
+      const pr = []; if (ls.length > 1) mv.forEach(([id]) => { const at = (FXL[S.clubs[id].lg] || {}).at; if (at) ls.forEach(l => { if (l.at) pr.push([far(at, l.at), id, l]); }); });
+      const done = new Set(); pr.sort((a, b) => a[0] - b[0]).forEach(([, id, l]) => { if (done.has(id) || (cnt[l.id] || 0) >= l.size) return; done.add(id); late.push([id, L, l]); cnt[l.id] = (cnt[l.id] || 0) + 1; });
+      mv.forEach(([id]) => { if (done.has(id)) return; const l = ls.slice().sort((a, b) => ((cnt[a.id] || 0) - a.size) - ((cnt[b.id] || 0) - b.size))[0]; late.push([id, L, l]); cnt[l.id] = (cnt[l.id] || 0) + 1; });
     });
+    // scambi a due finché i viaggi si accorciano (niente club dello Yorkshire in Cornovaglia)
+    const pos = late.map(([id]) => (FXL[S.clubs[id].lg] || {}).at), km = (i, l) => pos[i] && l.at ? far(pos[i], l.at) : 0;
+    for (let turn = 0, ch = 1; ch && turn < 12; turn++) { ch = 0; for (let i = 0; i < late.length; i++) for (let j = i + 1; j < late.length; j++) { const a = late[i], b = late[j]; if (a[1] !== b[1] || a[2] === b[2]) continue;
+      if (km(i, b[2]) + km(j, a[2]) < km(i, a[2]) + km(j, b[2]) - 1) { const l = a[2]; a[2] = b[2]; b[2] = l; ch = 1; } } }
+    late.forEach(([id, L, l]) => put(id, L, l));
   });
   FX.forEach(n => { const t = tabs[n.lg[0].id]; if (t && t.length && n.lg[0].ng === 1) notes[t[0].id] = 'Campione di ' + n.paese; });
   // forza dei club esteri senza rosa: tornano piano verso il livello del loro campionato

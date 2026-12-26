@@ -39,7 +39,7 @@ C = {
 }
 ORDER = list(C.keys())
 # regole dei livelli aggiunti con la seconda raccolta (V.0.24.1): retrocesse per girone del livello sopra
-RX = {'CZE': {0: [2, None]}, 'DEN': {0: [2, None], 1: [2, None]}, 'CRO': {0: [1, None]}, 'UKR': {0: [2, None], 1: [2, None]}, 'POL': {0: [3, None], 1: [3, None]},
+RX = {'ENG': {5: [4, None], 6: [4, None], 7: [4, None], 8: [2, None]}, 'CZE': {0: [2, None]}, 'DEN': {0: [2, None], 1: [2, None]}, 'CRO': {0: [1, None]}, 'UKR': {0: [2, None], 1: [2, None]}, 'POL': {0: [3, None], 1: [3, None]},
       'SRB': {0: [2, None]}, 'NOR': {0: [2, None], 1: [2, None]}, 'SWE': {0: [2, None]}, 'ROU': {0: [2, None], 1: [4, None]}, 'MEX': {0: [0, None], 1: [2, None]},
       'JPN': {0: [3, None], 1: [2, None]}, 'KSA': {0: [3, None]}, 'GRE': {1: [4, None]}, 'BRA': {2: [4, None]}, 'AUT': {1: [3, None]}, 'GER': {2: [4, None]},
       'SCO': {3: [1, None]}, 'USA': {0: [0, None], 1: [0, None], 2: [0, None], 3: [0, None]}}
@@ -115,7 +115,7 @@ ISO = {'ENG': 'GB', 'SCO': 'GB', 'ESP': 'ES', 'GER': 'DE', 'FRA': 'FR', 'POR': '
        'USA': 'US', 'JPN': 'JP', 'KSA': 'SA'}
 def _L(*xs): return [(n, g, p, None, 0) for (n, g, p) in xs]
 GEN = {
- 'ENG': _L(('Step 5 (campionati regionali)', 4, 20), ('Step 6', 4, 18), ('Step 7', 4, 16)),
+ # ENG: dalla V.0.125.0 i club veri fino allo Step 7 (data/leagues/ENG.json, livelli con rv)
  'SCO': _L(('East / West of Scotland League', 3, 16), ('East / West of Scotland — First Division', 3, 14), ('East / West of Scotland — Second Division', 3, 14), ('East / West of Scotland — Third Division', 2, 12)),
  'ESP': _L(('Regional Preferente', 4, 18), ('Primera Regional', 4, 16), ('Segunda Regional', 4, 16), ('Tercera Regional', 3, 14)),
  'FRA': _L(('Régional 1', 4, 14), ('Régional 2', 4, 12), ('Régional 3', 4, 12), ('Départemental 1', 4, 12), ('Départemental 2', 4, 12), ('Départemental 3', 3, 12), ('Départemental 4', 3, 10)),
@@ -309,10 +309,12 @@ def main():
                     used.add(nm)
                     z = (math.log(cl['capacity']) - mu) / (sd or 1) if cl.get('capacity') and caps else -0.3
                     cl_out.append([nm, city_it(cl.get('city') or ''), round(max(-3.5, min(4.5, 1.7 * z)), 1), hexes(cl.get('colors')), 1 if cl.get('bTeam') else 0])
-                groups.append([g.get('name') or '', cl_out] + ([1] if g.get('gen') else []))
+                groups.append([g.get('name') or '', cl_out] + ([1] if g.get('gen') else [0, g['at']] if g.get('at') else []))   # at: centro del girone (promosse e retrocesse vanno in quello vicino)
             rule = rules[li] if li < len(rules) else None
             tiers.append({'n': t['name'], 'b': bases[li], 's': sals[li], 'g': groups, 'r': rule, 'pro': 1 if li < prolv else 0})
+            if t.get('rv'): tiers[-1]['rv'] = 1   # livello con i club veri al posto di quelli generati
         out.append({'nat': code, 'paese': paese, 'lingua': lingua, 'ue': ue, 'eu': eu, 't': tiers, 'src': d.get('season')})
+        if d.get('rv'): out[-1]['rv'] = d['rv']   # si alza a ogni raccolta: le partite già iniziate si aggiornano (fxRealize)
     js = '/* GP Calcio — campionati esteri generati da data/leagues con tools/build_world.py (V.0.24.0). Non modificare a mano. */\nconst WD = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n'
     open(os.path.join(ROOT, 'js', 'wdata.js'), 'w').write(js)
     print('paesi', len(out), 'club', sum(len(g[1]) for c in out for t in c['t'] for g in t['g']), 'bytes', len(js))

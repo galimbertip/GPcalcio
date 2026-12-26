@@ -929,7 +929,7 @@ function pressLocId(c) { return 'L:' + c.id; }
 function pressFor() {
   const c = socClub(); if (!c) return [];
   const nat = pressNat(c), L = [pressGet(pressLocId(c))], nb = (PRESS_NAT[nat] || []).length;
-  const big = c.nat ? (c.lg ? +String(c.lg).replace(/\D/g, '').charAt(0) <= 2 : true) : c.tier <= 3;
+  const big = c.nat ? (c.lg ? (parseInt(String(c.lg).slice(3), 10) || 9) <= 2 : true) : c.tier <= 3;
   if (big) for (let i = 0; i < nb; i++) { if (!c.nat && c.tier === 3 && i >= 2) break; L.push(pressGet('N:' + nat + ':' + i)); }
   return L.filter(Boolean);
 }
