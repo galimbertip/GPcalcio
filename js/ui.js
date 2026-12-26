@@ -629,8 +629,8 @@ function persWhat(k, short) {
   return t.join(', ') || (short ? 'riposo' : 'solo riposo');
 }
 function persLegendHTML(pl) {
-  return `<div class="card"><h3>Cosa migliora ogni extra</h3><table class="stack">${pl.filter(k => k !== 'riposo').map(k => `<tr><td><b>${esc(PERS[k].s)}</b><br><span class="mute" style="font-size:.78rem">${esc(PERS[k].n)}</span></td><td style="font-size:.85rem">${esc(persWhat(k))}</td></tr>`).join('')}</table>
-    <p class="mute" style="font-size:.78rem">I pallini dicono quanto pesa l'extra su quella caratteristica. Gli extra si sbloccano con l'età.</p></div>`;
+  return `<details class="card"><summary><b>Cosa migliora ogni extra</b> <span class="mute">— ${pl.length - 1} attività</span></summary><table class="nostack">${pl.filter(k => k !== 'riposo').map(k => `<tr><td><b>${esc(PERS[k].s)}</b><br><span class="mute" style="font-size:.78rem">${esc(PERS[k].n)}</span></td><td style="font-size:.85rem">${esc(persWhat(k))}</td></tr>`).join('')}</table>
+    <p class="mute" style="font-size:.78rem">I pallini dicono quanto pesa l'extra su quella caratteristica. Gli extra si sbloccano con l'età.</p></details>`;
 }
 VIEWS.allen = () => {
   const p = S.player, c = myClub(), fid = p.fid, age = ageNow();
@@ -668,7 +668,7 @@ VIEWS.allen = () => {
    <div class="card"><div class="row" style="justify-content:space-between">
      <div><h3 style="margin:0">Programma — settimana ${wk}${tw.off ? ' · ' + esc(tw.plan.label) : ''}</h3><div class="mute" style="margin-top:4px">${c ? `Mister <b>${esc(misterName())}</b> · stile ${STILI[(myMister() || c).style]} · ${esc(tw.plan.label)}` : esc(tw.plan.label)}</div></div>
      <div class="row"><button id="wPrev" ${wk <= minW ? 'disabled' : ''}>◀</button><b style="min-width:11em;text-align:center">${dates[0].toLocaleDateString('it-IT', { day: 'numeric', month: 'short' })} – ${dates[6].toLocaleDateString('it-IT', { day: 'numeric', month: 'short' })}</b><button id="wNext" ${wk >= 52 ? 'disabled' : ''}>▶</button><button id="wNow">Prossima</button></div></div>
-     <div class="fmwrap"><table class="fm">
+     <div class="fmwrap"><table class="fm nostack">
        <tr><th></th>${tw.days.map((d, i) => `<th class="${d.edited ? 'ed' : ''}">${GIORNI[i]}<small>${dates[i].getDate()}/${dates[i].getMonth() + 1}</small></th>`).join('')}</tr>
        ${[0, 1].map(k => `<tr><td class="rl">${rowsLbl[k]}</td>${tw.days.map((d, i) => `<td>${slotSel(d.slots[k], i, k)}</td>`).join('')}</tr>`).join('')}
        <tr class="xr"><td class="rl">I miei extra</td>${tw.days.map((d, i) => `<td><select class="fsel ${d.x === 'riposo' || d.x === 'compiti' ? 'p-rest' : 's-solo'}" data-d="${i}" data-f="x" ${past ? 'disabled' : ''}>${persOpts(d.x, '', d.match.length > 0 || d.inj)}</select></td>`).join('')}</tr>
@@ -932,9 +932,9 @@ VIEWS.carriera = () => {
   const idols = Object.entries(S.clubStats).filter(([, v]) => v.pres > 0).sort((a, b) => b[1].pres - a[1].pres).slice(0, 5);
   if (S.coach || S.exec) return `<div class="grid">${lifeCareerCard()}${typeof exMatesHTML === 'function' ? exMatesHTML() : ''}${typeof bondsHTML === 'function' ? bondsHTML() : ''}</div>`;
   return `<div class="grid"><div class="card" style="grid-column:1/-1"><h3>Storico stagioni</h3>
-    ${h.length ? `<table><tr><th>Stagione</th><th>Età</th><th>Società</th><th class="hide-m">Squadra</th><th class="n">Pres</th><th class="n">Gol</th><th class="n hide-m">Ass</th><th class="n">Voto</th><th class="hide-m">Note</th></tr>
-    ${h.map(x => `<tr${x.live ? ' class="hl"' : ''}><td>${x.stagione}${x.live ? ` <span class="gold" style="font-size:.78rem">(${x.note && x.note.startsWith('fino') ? esc(x.note) : 'in corso'})</span>` : ''}</td><td>${x.eta}</td><td>${esc(x.club)}</td><td class="hide-m">${esc(x.squadra)}</td><td class="n">${x.pres}</td><td class="n">${x.gol}</td><td class="n hide-m">${x.ass}</td><td class="n">${x.voto ? x.voto.toFixed(2) : '—'}</td><td class="hide-m mute">${x.live ? '' : esc(x.note)}</td></tr>`).join('')}
-    <tr><td colspan="4"><b>Totale</b></td><td class="n"><b>${tot.pres}</b></td><td class="n"><b>${tot.gol}</b></td><td class="n hide-m"><b>${tot.ass}</b></td><td colspan="2"></td></tr></table>` : '<p class="mute">La prima stagione si chiude a giugno.</p>'}</div>
+    ${h.length ? `<table class="nostack stor"><tr><th>Stagione</th><th>Età</th><th>Società</th><th class="hide-m">Squadra</th><th class="n">Pres</th><th class="n">Gol</th><th class="n hide-m">Ass</th><th class="n">Voto</th><th class="hide-m">Note</th></tr>
+    ${h.map(x => `<tr${x.live ? ' class="hl"' : ''}><td>${x.stagione}${x.live ? ` <span class="gold" style="font-size:.78rem">(${x.note && x.note.startsWith('fino') ? esc(x.note) : 'in corso'})</span>` : ''}</td><td data-l="Età">${x.eta}</td><td>${esc(x.club)}</td><td class="hide-m">${esc(x.squadra)}</td><td class="n" data-l="Pres">${x.pres}</td><td class="n" data-l="Gol">${x.gol}</td><td class="n hide-m" data-l="Assist">${x.ass}</td><td class="n" data-l="Voto">${x.voto ? x.voto.toFixed(2) : '—'}</td><td class="hide-m mute">${x.live ? '' : esc(x.note)}</td></tr>`).join('')}
+    <tr class="st-t"><td colspan="4"><b>Totale</b></td><td class="n" data-l="Pres"><b>${tot.pres}</b></td><td class="n" data-l="Gol"><b>${tot.gol}</b></td><td class="n hide-m" data-l="Assist"><b>${tot.ass}</b></td><td colspan="2"></td></tr></table>` : '<p class="mute">La prima stagione si chiude a giugno.</p>'}</div>
    <div class="card"><h3>Trofei</h3>${S.player.trofei.length ? S.player.trofei.map(t => `<div>🏆 ${esc(t)}</div>`).join('') : '<p class="mute">Ancora nessuno</p>'}</div>
    <div class="card"><h3>Le tue maglie</h3>${idols.length ? `<table>${idols.map(([id, v]) => `<tr><td>${crest(S.clubs[id])}</td><td>${esc(S.clubs[id].name)}</td><td class="n">${v.pres} pres</td><td class="n">${v.gol} gol</td></tr>`).join('')}</table>` : '<p class="mute">—</p>'}
     <p class="mute" style="font-size:.8rem">Dove diventi un idolo, un giorno potrebbero chiamarti come allenatore, dirigente… o presidente.</p></div>${typeof nazHTML === 'function' ? nazHTML() : ''}${typeof exMatesHTML === 'function' ? exMatesHTML() : ''}${typeof bondsHTML === 'function' ? bondsHTML() : ''}</div>`;
@@ -992,6 +992,7 @@ async function importSave() {
 
 /* tabelle impilate su telefono: etichetta ogni cella con l'intestazione della colonna */
 new MutationObserver(() => {
+  for (const t of document.querySelectorAll('table.stack')) if (!t.querySelector('tr:first-child > th')) t.classList.replace('stack', 'nostack');   // V.0.123.0: senza intestazione la prima riga spariva e faceva da etichetta alle altre
   for (const c of document.querySelectorAll('table.stack td:not([data-l])')) {
     let i = 0, q = c; while ((q = q.previousElementSibling)) i += q.colSpan;
     const h = c.closest('table').rows[0].cells[i]; c.dataset.l = h ? h.textContent : '';
@@ -1528,6 +1529,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
+  ['V.0.123.0', ["La pagina resta dov'è: dopo un'azione non torni più in cima, da cellulare e da PC, in ogni modalità", 'Le schede di club, giocatori e allenatori hanno sempre la X in alto e «Chiudi» in basso; si chiudono anche con Esc o toccando fuori', 'Da cellulare: Famiglia e amici, Carriera e Allenamento rifatti; la settimana di allenamento si vede tutta senza scorrere di lato', 'Le pagine lunghe hanno in alto un indice per saltare alla sezione che cerchi; Calendario, rose e mercato occupano molto meno spazio']],
   ['V.0.122.0', ["La Sardegna è completa dall'Eccellenza alla Terza Categoria, coi gironi veri del 2026/27", '144 squadre nuove, da Santa Teresa Gallura a Carloforte: arrivano i 12 gironi di Terza, che mancavano del tutto', 'Molte squadre che stavano a Cagliari, Sassari, Nuoro o Olbia tornano nel loro paese: l\'Atletico Uri a Uri, l\'Ilvamaddalena a La Maddalena, il Supramonte a Orgosolo', 'Nelle partite già iniziate i paesi si correggono subito, i club nuovi entrano nelle categorie basse a fine stagione']],
   ['V.0.121.0', ["La Sicilia è completa dall'Eccellenza alla Terza Categoria, coi gironi veri del 2026/27", 'Ben 233 squadre nuove, da Lampedusa a Malfa: arrivano i 7 gironi di Seconda e i 13 di Terza, che mancavano del tutto', "L'Eccellenza siciliana ha le 32 squadre vere di quest'anno: escono 13 squadre che non ci giocano più", 'Molte squadre che stavano a Palermo o a Messina tornano nel loro paese: il Kamarat a Cammarata, il San Giorgio Piana a Piana degli Albanesi', 'Nelle partite già iniziate i paesi si correggono subito, i club nuovi entrano nelle categorie basse a fine stagione']],
   ['V.0.120.0', ["La Calabria è completa dall'Eccellenza alla Terza Categoria, coi gironi veri del 2026/27", 'Ben 150 squadre nuove, dal Pollino allo Stretto: arrivano i 5 gironi di Seconda e i 7 di Terza, che mancavano del tutto', "In Eccellenza arriva la Palmese di Palmi e sale il San Nicola Chiaravalle; la Deliese torna a Delianuova e l'Isola Capo Rizzuto al suo paese", 'La Basilicata è controllata: tutte le squadre di quest\'anno ci sono già', 'Nelle partite già iniziate i paesi si correggono subito, i club nuovi entrano nelle categorie basse a fine stagione']],

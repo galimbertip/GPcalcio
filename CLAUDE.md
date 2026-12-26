@@ -5,14 +5,14 @@ Gioco di calcio «una vita intera» di Paolo (GPverse). Il protagonista può ess
 ## Regole di Paolo (sempre)
 - **Rispondi sempre in italiano.**
 - **Marchio GPverse**: ogni file inizia con un commento che lo firma (`/* GPverse · Novanta — … */`); nell'app compare GPverse (titolo, messaggi «GPverse»).
-- **Versione V.major.minor.patch** (oggi V.0.122.0). All'avvio, se la versione è cambiata, l'app mostra le novità (`GP_NEWS` in `js/ui.js`).
+- **Versione V.major.minor.patch** (oggi V.0.123.0). All'avvio, se la versione è cambiata, l'app mostra le novità (`GP_NEWS` in `js/ui.js`).
 - **Ogni funzione deve funzionare in tutte le modalità** (calciatore, allenatore, DS/dirigente, presidente, procuratore) o essere chiaramente limitata a una.
 - **App leggera**: niente librerie, attenzione alle prestazioni (migliaia di club, settimane simulate in un attimo). Le categorie basse e i paesi non seguiti sono «solo risultati» (`lgMode` in `js/db.js`).
 - I testi del gioco sono in italiano naturale, senza emoji superflue (si usano le icone `uiIcon`).
 - Dopo ogni versione si dice «aggiornato», mai «pubblicato».
 
 ## Struttura
-- `index.html` carica gli script **in ordine** (in fondo: … `rivale, campo, execui, trattative, patrimonio, panchine, comune, letture, volto, dati, hof, merch, conti`). I file sono script classici: le `function` dichiarate sono globali e si possono riassegnare.
+- `index.html` carica gli script **in ordine** (in fondo: … `rivale, campo, execui, trattative, patrimonio, panchine, comune, letture, volto, dati, hof, merch, conti, schermo`; `schermo.js` resta sempre ultimo). I file sono script classici: le `function` dichiarate sono globali e si possono riassegnare.
 - `js/engine.js` motore (stato `S`, `GAME`, settimane: 1 = 1° settembre, `END_WEEK` 40 fine stagione, `JULY_W` 44); `js/data.js` dati italiani (`TIERS`, club, `AMA_CLUBS`); `js/wdata.js` campionati esteri **generato** da `tools/build_world.py` (non modificarlo a mano); `js/db.js` anagrafe giocatori (`DB`), mercato delle IA; `js/ui.js`, `js/coachui.js`, `js/execui.js` interfacce (`VIEWS`/`BIND`, `CVIEWS`, `XVIEWS`/`XBIND`); `js/flow.js` il flusso della settimana (posta → partita → avanti).
 - Le novità recenti stanno quasi sempre in un file proprio che **avvolge** funzioni esistenti:
   ```js
@@ -57,7 +57,7 @@ python3 tools/check_page.py       # atteso: "[]" e "V.x.y.z <numero club> functi
 Per guardare una schermata: un piccolo script Playwright che apre `http://localhost:8765/index.html` (con `python3 -m http.server 8765`), chiama `newGame({...})`, `bootGame()`, `render()` e fa lo screenshot.
 
 ## Rilascio di una versione (sempre in quest'ordine)
-1. **Versione**: `sed -i 's/V\.0\.122\.0/V.0.123.0/g' sw.js index.html manifest.webmanifest README.md` e `sed -i "s/version: 'V.0.122.0'/version: 'V.0.123.0'/" js/engine.js`.
+1. **Versione**: `sed -i 's/V\.0\.123\.0/V.0.124.0/g' sw.js index.html manifest.webmanifest README.md` e `sed -i "s/version: 'V.0.123.0'/version: 'V.0.124.0'/" js/engine.js`.
 2. **DESIGN.md**: nuova sezione `## V.x.y.z — titolo` subito prima di `## Roadmap`; barra le voci fatte della roadmap.
 3. **Novità**: voce in cima a `const GP_NEWS = [` in `js/ui.js` (`['V.x.y.z', ['frase', 'frase']]`), scritta per il giocatore.
 4. **Prove**: audit sopra + `tools/check_page.py`.

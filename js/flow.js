@@ -183,7 +183,7 @@ function calView() {
   const body = rows.map(r => `<tr class="${r.w === S.week ? 'me' : ''}"><td class="mute" style="white-space:nowrap">${dt(r)}</td><td>${esc(r.comp)}</td><td>${r.tbd ? '' : nm(r.h) + ' – ' + nm(r.a)}</td><td class="n">${res(r)}</td><td style="font-size:.85rem">${scorers(r)}</td></tr>`).join('');
   return `${typeof amHTML === 'function' && S.mode && S.mode !== 'player' ? amHTML() : ''}<div class="card"><h2>Calendario · ${esc(club(cid).name)} · ${seasonLabel(cc.next ? S.season + 1 : S.season)}</h2>${cc.next ? '<p class="ok-t" style="margin:0">Calendario della prossima stagione, sorteggiato a luglio.</p>' : ''}
     <p class="mute" style="margin-top:0">Le partite vere della stagione: campionato (la domenica), coppe (a metà settimana)${S.mode && S.mode !== 'player' ? ', amichevoli (le organizzi qui sopra)' : ''} e soste per le nazionali. I turni di coppa si conoscono dopo il sorteggio.</p>
-    <table class="nosort"><tr><th>Data</th><th>Competizione</th><th>Partita</th><th class="n">Risultato</th><th>Marcatori</th></tr>${body || '<tr><td colspan="5" class="mute">Il calendario esce all\'inizio della stagione.</td></tr>'}</table></div>`;
+    <table class="nosort nostack calt"><tr><th>Data</th><th>Competizione</th><th>Partita</th><th class="n">Risultato</th><th>Marcatori</th></tr>${body || '<tr><td colspan="5" class="mute">Il calendario esce all\'inizio della stagione.</td></tr>'}</table></div>`;
 }
 // messaggio con il calendario appena pubblicato
 function calPublish() {

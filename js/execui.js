@@ -518,7 +518,7 @@ XVIEWS.pstaff = () => {
     ${p.sack ? '<p class="gold">Hai deciso l\'esonero: scegli il sostituto qui sotto, oppure affida la squadra a un traghettatore.</p>' : ''}
     ${z ? `<div class="row" style="gap:6px;margin-top:8px"><button data-tragh="1" ${p.sack ? 'class="pri"' : ''}>Esonera e affida la squadra a un traghettatore</button></div>` : ''}${p.tragh && z && z.id === p.tragh ? '<p class="mute" style="font-size:.85rem">In panchina c\'è il traghettatore: puoi sempre scegliere un allenatore qui sotto.</p>' : ''}
     <h3 style="margin-top:14px">Allenatori liberi</h3><table class="stack"><tr><th>Nome</th><th class="n">Età</th><th>Qualità</th><th>Stile</th><th>Modulo</th><th class="n">Ingaggio</th><th></th></tr>
-    ${cands.map(x => `<tr><td><a class="lnk" data-lk="${x.id}">${esc(x.name)}</a></td><td class="n">${ageAtNato(x.nato)}</td><td>${starsOf(coachQ(x) * 5)}</td><td>${{ tat: 'tattico', tec: 'tecnico', fis: 'atletico' }[x.style]}</td><td>${x.mod}</td><td class="n">${eur(presCoachSal(x))}</td><td class="n"><button class="pri" data-hc="${x.id}">${z ? 'Esonera e prendi' : 'Prendi'}</button></td></tr>`).join('') || '<tr><td colspan="7" class="mute">Nessuno disponibile.</td></tr>'}</table>
+    ${cands.map(x => `<tr><td><a class="lnk" data-lk="${x.id}">${esc(x.name)}</a></td><td class="n">${Math.floor(ageAtNato(x.nato))}</td><td>${starsOf(coachQ(x) * 5)}</td><td>${{ tat: 'tattico', tec: 'tecnico', fis: 'atletico' }[x.style]}</td><td>${x.mod}</td><td class="n">${eur(presCoachSal(x))}</td><td class="n"><button class="pri" data-hc="${x.id}">${z ? 'Esonera e prendi' : 'Prendi'}</button></td></tr>`).join('') || '<tr><td colspan="7" class="mute">Nessuno disponibile.</td></tr>'}</table>
     <p class="mute" style="font-size:.8rem">Esonerare costa metà dell'ingaggio dell'allenatore (un quarto a stagione finita).</p></div>
    <div class="card"><h3>Direttore sportivo</h3><div class="kv"><span>Nome</span><span>${esc(p.ds.nome)}</span><span>Qualità</span><span>${starsOf(p.ds.q * 5)}</span><span>Ingaggio</span><span>${eur(p.ds.sal)}</span></div>
     <h3 style="margin-top:12px">Cosa fa il DS</h3><p style="font-size:.9rem;margin-top:0">Il mercato lo fa lui: compra, vende, firma gli svincolati e rinnova, dentro i limiti che gli dai tu: il <b>budget per i trasferimenti</b> e il <b>tetto ingaggi</b> (Bilancio), e la <b>linea</b> qui sotto. A fine sessione ti manda il resoconto; tutti i movimenti sono in «Mercato della società».</p>
@@ -615,7 +615,7 @@ function uiAfter() {
     if (/^(#|pos\.?)$/i.test(hs[0].textContent.trim()) && hs.some(h => /^(pt|punti)$/i.test(h.textContent.trim()))) return;   // classifica
     const lab = hs.map(h => h.textContent.trim());
     t.querySelectorAll('tr').forEach((r, i) => { if (!i) return; const cs = [...r.children]; if (cs.length !== lab.length) { r.classList.add('st-tot'); return; } cs.forEach((td, j) => { if (!td.dataset.l && lab[j]) td.dataset.l = lab[j]; }); });   // righe con celle unite (i totali): niente etichette
-    t.classList.add('stack2');
+    t.classList.add('stack2'); t.classList.remove('stack');   // V.0.123.0: i due stili insieme si pestavano i piedi
   });
 }
 document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (!g || !S) return; VIEW = g.dataset.go; SEL = {}; render(); window.scrollTo(0, 0); });
