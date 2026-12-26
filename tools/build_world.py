@@ -116,7 +116,6 @@ ISO = {'ENG': 'GB', 'SCO': 'GB', 'ESP': 'ES', 'GER': 'DE', 'FRA': 'FR', 'POR': '
 def _L(*xs): return [(n, g, p, None, 0) for (n, g, p) in xs]
 GEN = {
  # ENG (V.0.125.0), SCO (V.0.126.0) e GER (V.0.127.0, fino al sesto livello): club veri fino all'ultimo livello (data/leagues, livelli con rv)
- 'POR': _L(('Campeonatos Distritais — Divisão de Honra', 4, 16), ('1.ª Divisão Distrital', 4, 16), ('2.ª Divisão Distrital', 3, 14)),
  'NED': _L(('Vierde Divisie', 4, 16), ('Eerste Klasse', 4, 14), ('Tweede Klasse', 4, 14), ('Derde Klasse', 4, 12), ('Vierde Klasse', 3, 12), ('Vijfde Klasse', 3, 12)),
  'BEL': _L(('Eerste Provinciale / Première Provinciale', 4, 16), ('Tweede Provinciale / Deuxième Provinciale', 4, 16), ('Derde Provinciale / Troisième Provinciale', 4, 14), ('Vierde Provinciale / Quatrième Provinciale', 3, 14)),
  'TUR': _L(('Bölgesel Amatör Lig', 4, 14), ('Süper Amatör Lig', 4, 14), ('1. Amatör Lig', 4, 12), ('2. Amatör Lig', 3, 12)),

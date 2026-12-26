@@ -6,7 +6,8 @@
   "https://en.wikipedia.org/wiki/2026–27_Primeira_Liga",
   "https://en.wikipedia.org/wiki/2026–27_Liga_Portugal_2",
   "https://en.wikipedia.org/wiki/2026–27_Liga_3_(Portugal)",
-  "https://en.wikipedia.org/wiki/2026–27_Campeonato_de_Portugal"
+  "https://en.wikipedia.org/wiki/2026–27_Campeonato_de_Portugal",
+  "https://pt.wikipedia.org/wiki/Lista_de_clubes_de_futebol_de_Portugal (club, località e serie dei campionati distrettuali)"
  ],
  "transferWindows": {
   "summer": "2026-07-01..2026-09-01",
@@ -29,7 +30,8 @@
        ],
        "stadium": "Estádio Municipal do Fontelo",
        "capacity": 6912,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 25
       },
       {
        "name": "FC Alverca",
@@ -40,7 +42,8 @@
        ],
        "stadium": "Complexo Desportivo FC Alverca",
        "capacity": 6932,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "FC Arouca",
@@ -51,7 +54,8 @@
        ],
        "stadium": "Estádio Municipal de Arouca",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Benfica",
@@ -62,7 +66,8 @@
        ],
        "stadium": "Estádio da Luz",
        "capacity": 68100,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 14
       },
       {
        "name": "Sporting de Braga",
@@ -73,7 +78,8 @@
        ],
        "stadium": "Estádio Municipal de Braga",
        "capacity": 30286,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Casa Pia",
@@ -84,7 +90,8 @@
        ],
        "stadium": "Estádio Municipal de Rio Maior",
        "capacity": 7000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 14
       },
       {
        "name": "Estoril Praia",
@@ -95,7 +102,8 @@
        ],
        "stadium": "Estádio António Coimbra da Mota",
        "capacity": 5094,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 14
       },
       {
        "name": "Estrela da Amadora",
@@ -107,7 +115,8 @@
        ],
        "stadium": "Estádio José Gomes",
        "capacity": 9288,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 14
       },
       {
        "name": "Famalicão",
@@ -118,7 +127,8 @@
        ],
        "stadium": "Estádio Municipal de Famalicão",
        "capacity": 5186,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Gil Vicente",
@@ -129,7 +139,8 @@
        ],
        "stadium": "Estádio Cidade de Barcelos",
        "capacity": 12046,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Marítimo",
@@ -140,7 +151,8 @@
        ],
        "stadium": "Estádio do Marítimo",
        "capacity": 10600,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       },
       {
        "name": "Moreirense",
@@ -151,7 +163,8 @@
        ],
        "stadium": "Estádio Comendador Joaquim de Almeida Freitas",
        "capacity": 6150,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Nacional",
@@ -162,7 +175,8 @@
        ],
        "stadium": "Estádio da Madeira",
        "capacity": 5200,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       },
       {
        "name": "Porto",
@@ -173,7 +187,8 @@
        ],
        "stadium": "Estádio do Dragão",
        "capacity": 50033,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Rio Ave",
@@ -184,7 +199,8 @@
        ],
        "stadium": "Estádio dos Arcos",
        "capacity": 5300,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Santa Clara",
@@ -195,7 +211,8 @@
        ],
        "stadium": "Estádio de São Miguel",
        "capacity": 12500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Sporting CP",
@@ -206,7 +223,8 @@
        ],
        "stadium": "Estádio José Alvalade",
        "capacity": 52095,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 14
       },
       {
        "name": "Vitória de Guimarães",
@@ -217,7 +235,8 @@
        ],
        "stadium": "Estádio D. Afonso Henriques",
        "capacity": 30029,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       }
      ]
     }
@@ -247,7 +266,8 @@
        ],
        "stadium": "Estádio Cidade de Coimbra",
        "capacity": 29622,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "AFS (Aves)",
@@ -258,7 +278,8 @@
        ],
        "stadium": "Estádio do Clube Desportivo das Aves",
        "capacity": 6230,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Amarante",
@@ -266,7 +287,8 @@
        "colors": null,
        "stadium": "Estádio Municipal de Amarante",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Benfica B",
@@ -277,7 +299,8 @@
        ],
        "stadium": "Benfica Campus",
        "capacity": 2644,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 14
       },
       {
        "name": "Chaves",
@@ -288,7 +311,8 @@
        ],
        "stadium": "Estádio Municipal Eng. Manuel Branco Teixeira",
        "capacity": 8400,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 23
       },
       {
        "name": "Farense",
@@ -299,7 +323,8 @@
        ],
        "stadium": "Estádio de São Luís",
        "capacity": 7000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Feirense",
@@ -310,7 +335,8 @@
        ],
        "stadium": "Estádio Marcolino Castro",
        "capacity": 5401,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Felgueiras",
@@ -318,7 +344,8 @@
        "colors": null,
        "stadium": "Estádio Dr. Machado de Matos",
        "capacity": 7540,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Leixões",
@@ -329,7 +356,8 @@
        ],
        "stadium": "Estádio do Mar",
        "capacity": 6000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Lusitânia Lourosa",
@@ -337,7 +365,8 @@
        "colors": null,
        "stadium": "Estádio do Lusitânia de Lourosa FC",
        "capacity": 4900,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Penafiel",
@@ -348,7 +377,8 @@
        ],
        "stadium": "Estádio Municipal 25 de Abril",
        "capacity": 5230,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Portimonense",
@@ -359,7 +389,8 @@
        ],
        "stadium": "Estádio Municipal de Portimão",
        "capacity": 4961,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Porto B",
@@ -370,7 +401,8 @@
        ],
        "stadium": "Estádio Luís Filipe Menezes",
        "capacity": 3800,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 17
       },
       {
        "name": "Sporting CP B",
@@ -381,7 +413,8 @@
        ],
        "stadium": "Estádio Aurélio Pereira",
        "capacity": 1180,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 14
       },
       {
        "name": "Tondela",
@@ -392,7 +425,8 @@
        ],
        "stadium": "Estádio João Cardoso",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 25
       },
       {
        "name": "Torreense",
@@ -403,7 +437,8 @@
        ],
        "stadium": "Estádio Manuel Marques",
        "capacity": 2431,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "União de Leiria",
@@ -414,7 +449,8 @@
        ],
        "stadium": "Estádio Dr. Magalhães Pessoa",
        "capacity": 23888,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "Vizela",
@@ -425,7 +461,8 @@
        ],
        "stadium": "Estádio do Futebol Clube de Vizela",
        "capacity": 6000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       }
      ]
     }
@@ -452,7 +489,8 @@
        "colors": null,
        "stadium": "Estádio Municipal de Fafe",
        "capacity": 4000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Leça",
@@ -460,7 +498,8 @@
        "colors": null,
        "stadium": "Estádio do Leça FC",
        "capacity": 4529,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Marco 09",
@@ -468,7 +507,8 @@
        "colors": null,
        "stadium": "Estádio Municipal do Marco de Canaveses",
        "capacity": 6000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Paços de Ferreira",
@@ -479,7 +519,8 @@
        ],
        "stadium": "Estádio Capital do Móvel",
        "capacity": 8976,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Paredes",
@@ -487,7 +528,8 @@
        "colors": null,
        "stadium": "Estádio Municipal das Laranjeiras",
        "capacity": 3000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "São João de Ver",
@@ -495,7 +537,8 @@
        "colors": null,
        "stadium": "Estádio Sporting Clube São João de Ver",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Trofense",
@@ -503,7 +546,8 @@
        "colors": null,
        "stadium": "Estádio do Clube Desportivo Trofense",
        "capacity": 5017,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Varzim",
@@ -514,7 +558,8 @@
        ],
        "stadium": "Estádio do Varzim Sport Club",
        "capacity": 7280,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Vianense",
@@ -522,7 +567,8 @@
        "colors": null,
        "stadium": "Estádio Dr. José de Matos",
        "capacity": 3000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 21
       },
       {
        "name": "Vitória SC B",
@@ -533,7 +579,8 @@
        ],
        "stadium": "Academia Vitória Sport Clube",
        "capacity": 2500,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 6
       }
      ]
     },
@@ -546,7 +593,8 @@
        "colors": null,
        "stadium": "Estádio da Tapadinha",
        "capacity": 4000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 14
       },
       {
        "name": "Belenenses",
@@ -557,7 +605,8 @@
        ],
        "stadium": "Estádio do Restelo",
        "capacity": 19856,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 14
       },
       {
        "name": "Caldas",
@@ -565,7 +614,8 @@
        "colors": null,
        "stadium": "Campo da Mata",
        "capacity": 5700,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "Louletano",
@@ -573,7 +623,8 @@
        "colors": null,
        "stadium": "Estádio Algarve",
        "capacity": 22000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Lusitano Évora",
@@ -581,7 +632,8 @@
        "colors": null,
        "stadium": "Campo Estrela",
        "capacity": 4000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 26
       },
       {
        "name": "Mafra",
@@ -589,7 +641,8 @@
        "colors": null,
        "stadium": "Estádio Municipal de Mafra",
        "capacity": 1249,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "Oliveirense",
@@ -597,7 +650,8 @@
        "colors": null,
        "stadium": "Estádio Carlos Osório",
        "capacity": 1625,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Sporting da Covilhã",
@@ -605,7 +659,8 @@
        "colors": null,
        "stadium": "Estádio Municipal José dos Santos Pinto",
        "capacity": 3500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "União de Santarém",
@@ -613,7 +668,8 @@
        "colors": null,
        "stadium": "Campo Chã das Padeiras",
        "capacity": 2167,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 19
       },
       {
        "name": "Vitória Sernache",
@@ -621,7 +677,8 @@
        "colors": null,
        "stadium": "Estádio Municipal D. Nuno Álvares Pereira",
        "capacity": 2500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       }
      ]
     }
@@ -648,7 +705,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 23
       },
       {
        "name": "Braga B",
@@ -656,7 +714,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 5
       },
       {
        "name": "Limianos",
@@ -664,7 +723,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 21
       },
       {
        "name": "Bragança",
@@ -672,7 +732,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Tirsense",
@@ -680,7 +741,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Montalegre",
@@ -688,7 +750,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 23
       },
       {
        "name": "Vila Meã",
@@ -696,7 +759,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Celoricense",
@@ -704,7 +768,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Rebordosa",
@@ -712,7 +777,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Ponte da Barca",
@@ -720,7 +786,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 21
       },
       {
        "name": "Maria da Fonte",
@@ -728,7 +795,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Brito",
@@ -736,7 +804,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Maia",
@@ -744,7 +813,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Vinhais",
@@ -752,9 +822,18 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       }
-     ]
+     ],
+     "at": [
+      41.56,
+      -8.28
+     ],
+     "zona": "",
+     "retro": 5,
+     "fam": "",
+     "prima": 1
     },
     {
      "name": "Série B",
@@ -765,7 +844,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Machico",
@@ -773,7 +853,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       },
       {
        "name": "Camacha",
@@ -781,7 +862,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       },
       {
        "name": "Castro Daire",
@@ -789,7 +871,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 25
       },
       {
        "name": "Sanjoanense",
@@ -797,7 +880,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Salgueiros",
@@ -805,15 +889,17 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Florgrade",
-       "city": "Gondomar",
+       "city": "Rio Meão",
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Cinfães",
@@ -821,7 +907,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 25
       },
       {
        "name": "União de Lamas",
@@ -829,7 +916,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Calheta",
@@ -837,7 +925,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       },
       {
        "name": "Beira-Mar",
@@ -845,7 +934,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Alpendorada",
@@ -853,7 +943,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Guarda",
@@ -861,17 +952,27 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "Sousense",
-       "city": "Paredes",
+       "city": "Foz do Sousa",
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       }
-     ]
+     ],
+     "at": [
+      40.9,
+      -8.56
+     ],
+     "zona": "",
+     "retro": 5,
+     "fam": "",
+     "prima": 1
     },
     {
      "name": "Série C",
@@ -882,7 +983,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "União da Serra",
@@ -890,7 +992,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "Marialvas",
@@ -898,7 +1001,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Mortágua",
@@ -906,7 +1010,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 25
       },
       {
        "name": "O Elvas",
@@ -914,7 +1019,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       },
       {
        "name": "Benfica Castelo Branco",
@@ -922,7 +1028,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Naval 1893",
@@ -930,15 +1037,17 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Nogueirense",
-       "city": "Oliveira de Azeméis",
+       "city": "Nogueira do Cravo",
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Atlético da Malveira",
@@ -946,7 +1055,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "Fátima",
@@ -954,7 +1064,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 19
       },
       {
        "name": "Alverca B",
@@ -962,7 +1073,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 13
       },
       {
        "name": "Sertanense",
@@ -970,7 +1082,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Nazarenos",
@@ -978,7 +1091,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "Fazendense",
@@ -986,9 +1100,18 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 19
       }
-     ]
+     ],
+     "at": [
+      39.77,
+      -8.59
+     ],
+     "zona": "",
+     "retro": 5,
+     "fam": "",
+     "prima": 1
     },
     {
      "name": "Série D",
@@ -999,7 +1122,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "Imortal",
@@ -1007,7 +1131,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Serpa",
@@ -1015,7 +1140,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Juventude de Évora",
@@ -1023,7 +1149,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 26
       },
       {
        "name": "Amora",
@@ -1031,7 +1158,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 20
       },
       {
        "name": "Real",
@@ -1039,15 +1167,17 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "Lajense",
-       "city": "Lajes do Pico",
+       "city": "Lajes (Terceira)",
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Lagoa",
@@ -1055,7 +1185,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Alcochetense",
@@ -1063,7 +1194,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 20
       },
       {
        "name": "Vitória de Setúbal",
@@ -1071,7 +1203,8 @@
        "colors": null,
        "stadium": "Estádio do Bonfim",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 20
       },
       {
        "name": "1.º Dezembro",
@@ -1079,7 +1212,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "Santa Clara B",
@@ -1087,7 +1221,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 3
       },
       {
        "name": "Portel",
@@ -1095,7 +1230,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 26
       },
       {
        "name": "Mineiro Aljustrelense",
@@ -1103,9 +1239,18 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       }
-     ]
+     ],
+     "at": [
+      38.55,
+      -8.92
+     ],
+     "zona": "",
+     "retro": 5,
+     "fam": "",
+     "prima": 1
     }
    ],
    "teams": 56,
@@ -1115,15 +1260,7666 @@
    "playoffs": "Promotion play-offs among series winners for Liga 3 places; relegation play-offs for 11th-placed clubs",
    "europe": null,
    "foreignerRules": null,
-   "bTeamsAllowed": true
-  }
- ],
- "regionalBelow": [
+   "bTeamsAllowed": true,
+   "rv": 1
+  },
   {
    "level": 5,
-   "name": "Campeonatos Distritais (district FA leagues)",
-   "groups": null,
-   "teamsPerGroup": null
+   "name": "Distrital 1.º nível",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "Algarve",
+     "at": [
+      37.1,
+      -8.24
+     ],
+     "zona": "AL",
+     "retro": 1,
+     "fam": "AL",
+     "clubs": [
+      {
+       "name": "Armacenenses",
+       "city": "Armação de Pêra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Carvoeiro United",
+       "city": "Carvoeiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Odiáxere",
+       "city": "Odiáxere",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Esperança de Lagos",
+       "city": "Lagos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Ferreiras",
+       "city": "Ferreiras",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Louletano B",
+       "city": "Loulé",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Lusitano de Vila Real de Santo António",
+       "city": "Vila Real de Santo António",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Moncarapachense",
+       "city": "Moncarapacho",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Olhanense",
+       "city": "Olhão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Portimonense B",
+       "city": "Portimão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Portimonense"
+      },
+      {
+       "name": "Quarteirense",
+       "city": "Quarteira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Silves",
+       "city": "Silves",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Aveiro Norte",
+     "at": [
+      40.98,
+      -8.55
+     ],
+     "zona": "AV",
+     "retro": 1,
+     "fam": "AV",
+     "clubs": [
+      {
+       "name": "Atlético de Cucujães",
+       "city": "Cucujães",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Canedo",
+       "city": "Canedo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Carregosense",
+       "city": "Carregosa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Paços de Brandão",
+       "city": "Paços de Brandão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cesarense",
+       "city": "Cesar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Fiães",
+       "city": "Fiães",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São Vicente Pereira",
+       "city": "São Vicente de Pereira Jusã",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Esmoriz",
+       "city": "Esmoriz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Paivense",
+       "city": "Castelo de Paiva",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting de Espinho",
+       "city": "Espinho",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Aveiro Sul",
+     "at": [
+      40.58,
+      -8.49
+     ],
+     "zona": "AV",
+     "retro": 1,
+     "fam": "AV",
+     "clubs": [
+      {
+       "name": "AA Avanca",
+       "city": "Avanca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Águeda",
+       "city": "Águeda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Anadia",
+       "city": "Anadia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Estarreja",
+       "city": "Estarreja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Pampilhosa",
+       "city": "Pampilhosa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gafanha",
+       "city": "Gafanha da Nazaré",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "LAAC",
+       "city": "Aguada de Cima",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Oliveira do Bairro",
+       "city": "Oliveira do Bairro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Bustelo",
+       "city": "Bustelo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Fermentelos",
+       "city": "Fermentelos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vista Alegre",
+       "city": "Ílhavo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Açores",
+     "at": [
+      38.53,
+      -27.14
+     ],
+     "zona": "AC",
+     "retro": 2,
+     "fam": "AC",
+     "clubs": [
+      {
+       "name": "Angrense",
+       "city": "Angra do Heroísmo (Terceira)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Rabo de Peixe",
+       "city": "Rabo de Peixe (São Miguel)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Fayal",
+       "city": "Horta (Faial)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Calheta",
+       "city": "Calheta (São Jorge)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD São Roque (Ponta Delgada)",
+       "city": "São Roque (São Miguel)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ideal",
+       "city": "Ribeira Grande (São Miguel)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lusitânia",
+       "city": "Angra do Heroísmo (Terceira)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Operário de Lagoa",
+       "city": "Lagoa (São Miguel)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Praiense",
+       "city": "Praia da Vitória (Terceira)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santiago",
+       "city": "Vila de Água de Pau (São Miguel)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vitória do Pico",
+       "city": "São Roque do Pico (Pico)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Beja",
+     "at": [
+      37.98,
+      -7.89
+     ],
+     "zona": "BE",
+     "retro": 3,
+     "fam": "BE",
+     "clubs": [
+      {
+       "name": "ACD Penedo Gordo",
+       "city": "Penedo Gordo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Castrense",
+       "city": "Castro Verde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Almodôvar",
+       "city": "Almodôvar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Vasco da Gama",
+       "city": "Vidigueira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Despertar",
+       "city": "Beja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Moura",
+       "city": "Moura",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Piense",
+       "city": "Pias",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Renascente São Teotónio",
+       "city": "São Teotónio",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São Marcos",
+       "city": "São Marcos da Ataboeira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting de Cuba",
+       "city": "Cuba",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União Serpense",
+       "city": "Serpa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Braga A",
+     "at": [
+      41.55,
+      -8.47
+     ],
+     "zona": "BR",
+     "retro": 2,
+     "fam": "BR",
+     "clubs": [
+      {
+       "name": "Dumiense",
+       "city": "Dume",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Amares",
+       "city": "Amares",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Marinhas",
+       "city": "Marinhas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Forjães",
+       "city": "Forjães",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Martim",
+       "city": "Martim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Merelinense",
+       "city": "São Pedro de Merelim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ninense",
+       "city": "Nine",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pevidém",
+       "city": "Pevidém",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pousa",
+       "city": "Pousa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Prado",
+       "city": "Vila de Prado",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santa Maria FC",
+       "city": "Santa Maria de Galegos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São Paio de Arcos",
+       "city": "Braga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting de Cabreiros",
+       "city": "Cabreiros",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Vila Chã",
+       "city": "Vila Chã",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Braga B",
+     "at": [
+      41.44,
+      -8.35
+     ],
+     "zona": "BR",
+     "retro": 1,
+     "fam": "BR",
+     "clubs": [
+      {
+       "name": "Arões",
+       "city": "Fafe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Berço",
+       "city": "Guimarães",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Caçadores das Taipas",
+       "city": "Caldas das Taipas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CCD Santa Eulália",
+       "city": "Santa Eulália",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Ponte",
+       "city": "Ponte",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Desportivo de Ronfe",
+       "city": "Ronfe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Joane",
+       "city": "Joane",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Porto de Ave",
+       "city": "Porto de Ave",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Serzedelo",
+       "city": "Serzedelo (Guimarães)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Os Sandinenses",
+       "city": "São Martinho de Sande",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ribeirão 1968",
+       "city": "Ribeirão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União Torcatense",
+       "city": "São Torcato",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vieira",
+       "city": "Vieira do Minho",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vilaverdense",
+       "city": "Vila Verde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Bragança",
+     "at": [
+      41.5,
+      -6.76
+     ],
+     "zona": "BG",
+     "retro": 0,
+     "fam": "BG",
+     "clubs": [
+      {
+       "name": "ADC Rebordelo",
+       "city": "Rebordelo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Africanos",
+       "city": "Bragança",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Águia do Vimioso",
+       "city": "Vimioso",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CA Macedo de Cavaleiros",
+       "city": "Macedo de Cavaleiros",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CDC Carção",
+       "city": "Carção",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Sendim",
+       "city": "Sendim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Minas de Argozelo",
+       "city": "Argozelo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mirandês",
+       "city": "Miranda do Douro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Mirandela",
+       "city": "Mirandela",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vila Flor",
+       "city": "Vila Flor",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Castelo Branco",
+     "at": [
+      39.92,
+      -7.48
+     ],
+     "zona": "CB",
+     "retro": 0,
+     "fam": "CB",
+     "clubs": [
+      {
+       "name": "Académico do Fundão",
+       "city": "Fundão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ACR Atalaia do Campo",
+       "city": "Atalaia do Campo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ACRD Cabeçudo",
+       "city": "Cabeçudo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ADC Proença-a-Nova",
+       "city": "Proença-a-Nova",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ADRC Pedrógão de São Pedro",
+       "city": "Pedrógão de São Pedro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Águias do Moradal",
+       "city": "Estreito",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ARC Oleiros",
+       "city": "Oleiros",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Alcains",
+       "city": "Alcains",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Idanhense",
+       "city": "Idanha-a-Nova",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Belmonte",
+       "city": "Belmonte",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vitória Sernache B",
+       "city": "Cernache do Bonjardim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      }
+     ]
+    },
+    {
+     "name": "Coimbra",
+     "at": [
+      40.21,
+      -8.42
+     ],
+     "zona": "CO",
+     "retro": 2,
+     "fam": "CO",
+     "clubs": [
+      {
+       "name": "Académica SF",
+       "city": "Coimbra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ACD Vinha da Rainha",
+       "city": "Vinha da Rainha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ançã",
+       "city": "Ançã",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CA Gândaras",
+       "city": "Gândaras",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Carapinheirense",
+       "city": "Carapinheira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Clube União 1919",
+       "city": "Coimbra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Desportiva de Lagares",
+       "city": "Lagares da Beira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Eirense",
+       "city": "Eiras",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lousanense",
+       "city": "Lousã",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mocidade",
+       "city": "Cheira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pampilhosense",
+       "city": "Pampilhosa da Serra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Penelense",
+       "city": "Penela",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tourizense",
+       "city": "Touriz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União da Tocha",
+       "city": "Tocha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União de Gavinhos",
+       "city": "Gavinhos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Guarda A",
+     "at": [
+      40.89,
+      -7.24
+     ],
+     "zona": "GU",
+     "retro": 0,
+     "fam": "GU",
+     "clubs": [
+      {
+       "name": "ACDR Freixo de Numão",
+       "city": "Freixo de Numão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ACD Vila Franca das Naves",
+       "city": "Vila Franca das Naves",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ADRC Aguiar da Beira",
+       "city": "Aguiar da Beira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Desportiva do Soito",
+       "city": "Soito",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Estrela de Almeida",
+       "city": "Almeida",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Foz Côa",
+       "city": "Vila Nova de Foz Coa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GCR Casal de Cinza",
+       "city": "Casal de Cinza",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Trancoso",
+       "city": "Trancoso",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pinhelenses",
+       "city": "Pinhel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting de Mêda",
+       "city": "Meda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vila Cortez",
+       "city": "Vila Cortês do Mondego",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Guarda B",
+     "at": [
+      40.47,
+      -7.47
+     ],
+     "zona": "GU",
+     "retro": 0,
+     "fam": "GU",
+     "clubs": [
+      {
+       "name": "AD Fornos de Algodres",
+       "city": "Fornos de Algodres",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AD Manteigas",
+       "city": "Manteigas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AD São Romão",
+       "city": "São Romão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ARD Nespereira",
+       "city": "Nespereira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Gouveia",
+       "city": "Gouveia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Guarda Desportiva",
+       "city": "Guarda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Celoricense",
+       "city": "Celorico da Beira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Sabugal",
+       "city": "Sabugal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SCS Paços da Serra",
+       "city": "Paços da Serra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Vilar Formoso",
+       "city": "Vilar Formoso",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vilanovenses",
+       "city": "Vila Nova de Tazem",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Leiria",
+     "at": [
+      39.74,
+      -8.81
+     ],
+     "zona": "LE",
+     "retro": 2,
+     "fam": "LE",
+     "clubs": [
+      {
+       "name": "AD Figueiró dos Vinhos",
+       "city": "Figueiró dos Vinhos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Alegre e Unido",
+       "city": "Bajouca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ansião",
+       "city": "Ansião",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bombarralense",
+       "city": "Bombarral",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CCR Alqueidão da Serra",
+       "city": "Alqueidão da Serra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Pelariga",
+       "city": "Pelariga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Peniche",
+       "city": "Peniche",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ginásio de Alcobaça",
+       "city": "Alcobaça",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Guiense",
+       "city": "Guia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Leiria e Marrazes",
+       "city": "Leiria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Marinhense",
+       "city": "Marinha Grande",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Marinhense B",
+       "city": "Marinha Grande",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Mirense",
+       "city": "Mira de Aire",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Moita do Boi",
+       "city": "Moita do Boi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Portomosense",
+       "city": "Porto de Mós",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting de Pombal",
+       "city": "Pombal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vieirense",
+       "city": "Vieira de Leiria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Lisboa A",
+     "at": [
+      38.87,
+      -9.26
+     ],
+     "zona": "LI",
+     "retro": 1,
+     "fam": "LI",
+     "clubs": [
+      {
+       "name": "ACD Bocal",
+       "city": "Bocal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético do Cacém",
+       "city": "Agualva-Cacém",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CA Pêro Pinheiro",
+       "city": "Pero Pinheiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Coutada",
+       "city": "Torres Vedras",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ericeirense",
+       "city": "Ericeira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Vialonga",
+       "city": "Vialonga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Loures",
+       "city": "Loures",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lourinhanense",
+       "city": "Lourinhã",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ponterrolense",
+       "city": "Ponte do Rol",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santa Iria",
+       "city": "Santa Iria de Azoia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SRD Negrais",
+       "city": "Negrais",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Lisboa B",
+     "at": [
+      38.73,
+      -9.15
+     ],
+     "zona": "LI",
+     "retro": 1,
+     "fam": "LI",
+     "clubs": [
+      {
+       "name": "Alta de Lisboa",
+       "city": "Lisboa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Vila Franca do Rosário",
+       "city": "Vila Franca do Rosário",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Damaiense",
+       "city": "Damaia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Futebol Benfica",
+       "city": "Lisboa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Olivais e Moscavide",
+       "city": "Lisboa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Oriental",
+       "city": "Lisboa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Palmense",
+       "city": "Lisboa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sacavenense",
+       "city": "Sacavém",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Linda-a-Velha",
+       "city": "Linda-a-Velha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting de Lourel",
+       "city": "Lourel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União de Tires",
+       "city": "Tires",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Madeira",
+     "at": [
+      32.67,
+      -16.93
+     ],
+     "zona": "MA",
+     "retro": 1,
+     "fam": "MA",
+     "clubs": [
+      {
+       "name": "1.º de Maio Funchal",
+       "city": "Funchal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ACD São Vicente",
+       "city": "São Vicente",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Andorinha",
+       "city": "Santo António",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Ribeira Brava",
+       "city": "Ribeira Brava",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Caniçal",
+       "city": "Caniçal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cruzado Canicense",
+       "city": "Caniço",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CSD Câmara de Lobos",
+       "city": "Câmara de Lobos (Madeira)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Marítimo B",
+       "city": "Funchal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Marítimo"
+      },
+      {
+       "name": "Os Xavelhas",
+       "city": "Câmara de Lobos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pontassolense",
+       "city": "Ponta do Sol",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Portosantense",
+       "city": "Vila Baleira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Portalegre",
+     "at": [
+      39.29,
+      -7.55
+     ],
+     "zona": "PA",
+     "retro": 0,
+     "fam": "PA",
+     "clubs": [
+      {
+       "name": "AD Castelo de Vide",
+       "city": "Castelo de Vide",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Arronches e Benfica",
+       "city": "Arronches",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Eléctrico",
+       "city": "Ponte de Sor",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Estrela",
+       "city": "Portalegre",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Crato",
+       "city": "Crato",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Fronteirense",
+       "city": "Fronteira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gafetense",
+       "city": "Gáfete",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gavionenses",
+       "city": "Gavião",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mosteirense",
+       "city": "Mosteiros",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Portalegrense 1925",
+       "city": "Portalegre",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Porto A",
+     "at": [
+      41.15,
+      -8.61
+     ],
+     "zona": "PO",
+     "retro": 1,
+     "fam": "PO",
+     "clubs": [
+      {
+       "name": "AD Grijó",
+       "city": "Grijó",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Aparecida",
+       "city": "Torno",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Boavista Futebol SAD",
+       "city": "Porto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Candal",
+       "city": "Candal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Oliveira do Douro",
+       "city": "Oliveira do Douro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Perosinho",
+       "city": "Perosinho",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Lixa",
+       "city": "Lixa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Pedroso",
+       "city": "Pedroso",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Foz",
+       "city": "Porto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gens",
+       "city": "Gens",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Infesta",
+       "city": "São Mamede de Infesta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nogueirense de Nogueira",
+       "city": "Nogueira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Padroense",
+       "city": "Padrão da Légua",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pedrouços",
+       "city": "Pedrouços",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sport Canidelo",
+       "city": "Canidelo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Valadares Gaia",
+       "city": "Valadares",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Varzim B",
+       "city": "Póvoa de Varzim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Vila",
+       "city": "Vila Nova de Gaia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Porto B",
+     "at": [
+      41.21,
+      -8.44
+     ],
+     "zona": "PO",
+     "retro": 1,
+     "fam": "PO",
+     "clubs": [
+      {
+       "name": "AD Lousada",
+       "city": "Lousada",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AD São Pedro da Cova",
+       "city": "São Pedro da Cova",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Aliados de Lordelo",
+       "city": "Lordelo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Aliança de Gandra",
+       "city": "Gandra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Sobrado",
+       "city": "Sobrado",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CRP Barrosas",
+       "city": "Barrosas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ermesinde 1936",
+       "city": "Ermesinde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Avintes",
+       "city": "Avintes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Vilarinho",
+       "city": "Vilarinho",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Felgueiras B",
+       "city": "Felgueiras",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Felgueiras"
+      },
+      {
+       "name": "GCD Vila Caiz",
+       "city": "Vila Caiz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gondomar",
+       "city": "Gondomar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gondomar B",
+       "city": "Gondomar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "São Martinho do Campo",
+       "city": "São Martinho do Campo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Coimbrões",
+       "city": "Coimbrões",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Freamunde",
+       "city": "Freamunde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Rio Tinto",
+       "city": "Rio Tinto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Santarém",
+     "at": [
+      39.46,
+      -8.53
+     ],
+     "zona": "SA",
+     "retro": 2,
+     "fam": "SA",
+     "clubs": [
+      {
+       "name": "Abrantes e Benfica",
+       "city": "Abrantes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AD Mação",
+       "city": "Mação",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Alcanenense",
+       "city": "Alcanena",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Amiense",
+       "city": "Amiais de Baixo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Riachense",
+       "city": "Riachos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Torres Novas",
+       "city": "Torres Novas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Coruchense",
+       "city": "Coruche",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Entroncamento",
+       "city": "Entroncamento",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Samora Correia",
+       "city": "Samora Correia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Glória do Ribatejo",
+       "city": "Glória do Ribatejo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Moçarriense",
+       "city": "Moçarria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rio Maior",
+       "city": "Rio Maior",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Ferreira do Zêzere",
+       "city": "Ferreira do Zêzere",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SL Cartaxo",
+       "city": "Cartaxo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União de Tomar",
+       "city": "Tomar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Setúbal",
+     "at": [
+      38.63,
+      -8.98
+     ],
+     "zona": "SE",
+     "retro": 1,
+     "fam": "SE",
+     "clubs": [
+      {
+       "name": "CDR Águas de Moura",
+       "city": "Águas de Moura",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Charneca de Caparica",
+       "city": "Charneca de Caparica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Comércio e Indústria",
+       "city": "Setúbal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CUF Barreiro",
+       "city": "Barreiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Barreirense",
+       "city": "Barreiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Setúbal",
+       "city": "Setúbal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Alfarim",
+       "city": "Alfarim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Sesimbra",
+       "city": "Sesimbra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Moitense",
+       "city": "Moita",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "O Grandolense",
+       "city": "Grândola",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Olímpico do Montijo",
+       "city": "Montijo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Oriental Dragon",
+       "city": "Moita",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Palmelense",
+       "city": "Palmela",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pescadores da Costa de Caparica",
+       "city": "Costa de Caparica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pinhalnovense",
+       "city": "Pinhal Novo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Seixal 1925",
+       "city": "Seixal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União de Santiago do Cacém",
+       "city": "Santiago do Cacém",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vasco da Gama de Sines",
+       "city": "Sines",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Viana do Castelo A",
+     "at": [
+      41.8,
+      -8.6
+     ],
+     "zona": "VC",
+     "retro": 1,
+     "fam": "VC",
+     "clubs": [
+      {
+       "name": "AD Barroselas",
+       "city": "Barroselas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AD Campos",
+       "city": "Campos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ADC Correlhã",
+       "city": "Correlhã",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Âncora Praia",
+       "city": "Vila Praia de Âncora",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ancorense",
+       "city": "Âncora",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cardielense",
+       "city": "Cardielos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cerveira",
+       "city": "Vila Nova de Cerveira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Távora",
+       "city": "Santa Maria de Távora",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vitorino de Piães",
+       "city": "Vitorino dos Piães",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Viana do Castelo B",
+     "at": [
+      41.97,
+      -8.52
+     ],
+     "zona": "VC",
+     "retro": 0,
+     "fam": "VC",
+     "clubs": [
+      {
+       "name": "Atlético dos Arcos",
+       "city": "Arcos de Valdevez",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Castelense",
+       "city": "Castelo do Neiva",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Courense",
+       "city": "Paredes de Coura",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Melgacense",
+       "city": "Melgaço",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Monção",
+       "city": "Monção",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Neves",
+       "city": "Vila de Punhe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Lanheses",
+       "city": "Lanheses",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Valenciano",
+       "city": "Valença",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Vila Real A",
+     "at": [
+      41.52,
+      -7.64
+     ],
+     "zona": "VR",
+     "retro": 0,
+     "fam": "VR",
+     "clubs": [
+      {
+       "name": "Abambres",
+       "city": "Abambres",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ADC Constantim",
+       "city": "Constantim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atei",
+       "city": "Atei",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Fontelas",
+       "city": "Fontelas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Cerva",
+       "city": "Cerva",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Ribeira de Pena",
+       "city": "Ribeira de Pena",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Valpaços",
+       "city": "Valpaços",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Cumieira",
+       "city": "Cumieira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Lordelo",
+       "city": "Lordelo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vidago",
+       "city": "Vidago",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vila Pouca",
+       "city": "Vila Pouca de Aguiar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Vila Real B",
+     "at": [
+      41.27,
+      -7.74
+     ],
+     "zona": "VR",
+     "retro": 0,
+     "fam": "VR",
+     "clubs": [
+      {
+       "name": "AUD Sabrosa",
+       "city": "Sabrosa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Diogo Cão",
+       "city": "Vila Real",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GDC Salto",
+       "city": "Salto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Vilar de Perdizes",
+       "city": "Vilar de Perdizes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mondinense",
+       "city": "Mondim do Basto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pedras Salgadas",
+       "city": "Pedras Salgadas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Régua",
+       "city": "Peso da Régua",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sabroso",
+       "city": "Sabroso de Aguiar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santa Marta",
+       "city": "Santa Marta de Penaguião",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vila Real",
+       "city": "Vila Real",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Viseu",
+     "at": [
+      40.74,
+      -7.81
+     ],
+     "zona": "VI",
+     "retro": 2,
+     "fam": "VI",
+     "clubs": [
+      {
+       "name": "AD Sátão",
+       "city": "Sátão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CA Molelos",
+       "city": "Molelos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Carvalhais",
+       "city": "Carvalhais",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Carregal do Sal",
+       "city": "Carregal do Sal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CR Ferreira de Aves",
+       "city": "Ferreira de Aves",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GDC Roriz",
+       "city": "Roriz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Mangualde",
+       "city": "Mangualde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Oliveira de Frades",
+       "city": "Oliveira de Frades",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Resende",
+       "city": "Resende",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lamelas",
+       "city": "Lamelas de Cá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lusitano de Vildemoinhos",
+       "city": "Vildemoinhos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Moimenta da Beira",
+       "city": "Moimenta da Beira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nelas",
+       "city": "Nelas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nespereira",
+       "city": "Nespereira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Paivense de Vila Nova de Paiva",
+       "city": "Vila Nova de Paiva",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Penalva do Castelo",
+       "city": "Penalva do Castelo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Vale de Açores",
+       "city": "Vale de Açores",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting de Lamego",
+       "city": "Lamego",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Évora",
+     "at": [
+      38.65,
+      -7.98
+     ],
+     "zona": "EV",
+     "retro": 1,
+     "fam": "EV",
+     "clubs": [
+      {
+       "name": "Alcaçovense",
+       "city": "Alcáçovas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Arraiolense",
+       "city": "Arraiolos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Associação Lusitano de Évora 1911",
+       "city": "Évora",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético",
+       "city": "Reguengos de Monsaraz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Corval",
+       "city": "Corval",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Escouralense",
+       "city": "Santiago do Escoural",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Estrela de Vendas Novas",
+       "city": "Vendas Novas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GCD Aguiar",
+       "city": "Aguiar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GCD Fazendas do Cortiço",
+       "city": "Fazendas do Cortiço",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Monte do Trigo",
+       "city": "Monte do Trigo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GDR Canaviais",
+       "city": "Canaviais",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Redondense",
+       "city": "Redondo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting de Viana",
+       "city": "Viana do Alentejo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União de Montemor",
+       "city": "Montemor-o-Novo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 6,
+   "name": "Distrital 2.º nível",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "Algarve",
+     "at": [
+      37.13,
+      -8.1
+     ],
+     "zona": "AL",
+     "retro": 0,
+     "fam": "AL",
+     "clubs": [
+      {
+       "name": "11 Esperanças",
+       "city": "Faro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Almancilense",
+       "city": "Almancil",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Alvorense",
+       "city": "Alvor",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bensafrim",
+       "city": "Bensafrim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Culatrense",
+       "city": "Ilha da Culatra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Guia",
+       "city": "Guia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Juventude Campinense",
+       "city": "Loulé",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Marítimo Olhanense",
+       "city": "Olhão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Messinense",
+       "city": "São Bartolomeu de Messines",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Padernense",
+       "city": "Albufeira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Quarteira",
+       "city": "Quarteira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sambrasense",
+       "city": "São Brás de Alportel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Aveiro Norte",
+     "at": [
+      40.98,
+      -8.54
+     ],
+     "zona": "AV",
+     "retro": 1,
+     "fam": "AV",
+     "clubs": [
+      {
+       "name": "ACRD Mosteirô",
+       "city": "São Miguel do Mato",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ADC Lobão",
+       "city": "Lobão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AD Nogueira da Regedoura",
+       "city": "Nogueira da Regedoura",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Arrifanense",
+       "city": "Arrifana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lusitânia Lourosa B",
+       "city": "Lourosa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Lusitânia Lourosa"
+      },
+      {
+       "name": "Macieirense",
+       "city": "Macieira de Sarnes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mosteirô FC",
+       "city": "Mosteirô",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rui Dolores",
+       "city": "Santa Maria da Feira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Argoncilhe",
+       "city": "Argoncilhe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Mansores",
+       "city": "Mansores",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Aveiro Sul",
+     "at": [
+      40.84,
+      -8.47
+     ],
+     "zona": "AV",
+     "retro": 1,
+     "fam": "AV",
+     "clubs": [
+      {
+       "name": "Aguinense",
+       "city": "Aguim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Alba",
+       "city": "Albergaria-a-Velha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CCR Válega",
+       "city": "Válega",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CR Antes",
+       "city": "Antes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Calvão",
+       "city": "Calvão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Mealhada",
+       "city": "Mealhada",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD São Roque",
+       "city": "São Roque",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "JuveForce",
+       "city": "Ponte de Vagos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mourisquense",
+       "city": "Mourisca do Vouga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pinheirense",
+       "city": "Pinheiro da Bemposta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Bustos",
+       "city": "Bustos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Valonguense",
+       "city": "Arrancada do Vouga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Valecambrense",
+       "city": "Vale de Cambra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Açores — São Miguel",
+     "at": [
+      37.74,
+      -25.67
+     ],
+     "zona": "AC",
+     "retro": 0,
+     "fam": "AC",
+     "clubs": [
+      {
+       "name": "Águia",
+       "city": "Arrifes (São Miguel)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Benfica Águia",
+       "city": "Ribeira Grande (São Miguel)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Vasco da Gama de Vila Franca do Campo",
+       "city": "Vila Franca do Campo (São Miguel)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Marítimo de Ponta Delgada",
+       "city": "Ponta Delgada (São Miguel)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mira Mar",
+       "city": "Povoação (São Miguel)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Os Oliveirenses",
+       "city": "Ponta Delgada (São Miguel)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santo António",
+       "city": "Ponta Delgada (São Miguel)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União Micaelense",
+       "city": "Ponta Delgada (São Miguel)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vale Formoso",
+       "city": "Furnas (São Miguel)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vitória do Pico da Pedra",
+       "city": "Pico da Pedra (São Miguel)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Açores — Terceira, Faial e Pico",
+     "at": [
+      38.54,
+      -28.53
+     ],
+     "zona": "AC",
+     "retro": 0,
+     "fam": "AC",
+     "clubs": [
+      {
+       "name": "Atlético Angústias",
+       "city": "Horta (Faial)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Boavista Ribeirinha",
+       "city": "Ribeirinha (Terceira)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Clube Fraternidade",
+       "city": "Castelo Branco (Faial)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Madalena",
+       "city": "Madalena (Pico)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Flamengos",
+       "city": "Horta (Faial)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Guadalupe",
+       "city": "Guadalupe (Graciosa)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Marítimo",
+       "city": "Santa Cruz da Graciosa (Graciosa)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Velense",
+       "city": "Velas (São Jorge)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Beja A",
+     "at": [
+      37.95,
+      -7.77
+     ],
+     "zona": "BE",
+     "retro": 0,
+     "fam": "BE",
+     "clubs": [
+      {
+       "name": "Albernoense",
+       "city": "Albernoa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Aldenovense",
+       "city": "Vila Nova de São Bento",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Amarelejense",
+       "city": "Amareleja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bairro da Conceição",
+       "city": "Beja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Barrancos",
+       "city": "Barrancos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CRD Cabeça Gorda",
+       "city": "Cabeça Gorda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GDC Alvito",
+       "city": "Alvito",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Salvadense",
+       "city": "Salvada",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São Domingos",
+       "city": "Mina de São Domingos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Serpa B",
+       "city": "Serpa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      }
+     ]
+    },
+    {
+     "name": "Beja B",
+     "at": [
+      37.93,
+      -7.95
+     ],
+     "zona": "BE",
+     "retro": 0,
+     "fam": "BE",
+     "clubs": [
+      {
+       "name": "ACD Santa Clara-a-Nova",
+       "city": "Santa Clara-a-Nova",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Aldeia dos Fernandes",
+       "city": "Aldeia dos Fernandes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Alvorada",
+       "city": "Ervidel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CCD Alfundão",
+       "city": "Alfundão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Entradense",
+       "city": "Entradas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ferreirense",
+       "city": "Ferreira do Alentejo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GDC Sete",
+       "city": "Sete",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Odivelas",
+       "city": "Odivelas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Messejanense",
+       "city": "Messejana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Negrilhos",
+       "city": "São João de Negrilhos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Beja C",
+     "at": [
+      37.63,
+      -8.43
+     ],
+     "zona": "BE",
+     "retro": 0,
+     "fam": "BE",
+     "clubs": [
+      {
+       "name": "GDR Amoreiras-Gare",
+       "city": "Amoreiras-Gare",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Santa Luzia",
+       "city": "Santa Luzia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Naverredondense",
+       "city": "Nave Redonda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Odemirense",
+       "city": "Odemira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ourique",
+       "city": "Ourique",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pereirense",
+       "city": "Pereiras-Gare",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Praia de Milfontes",
+       "city": "Vila Nova de Milfontes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sabóia",
+       "city": "Saboia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santaclarense",
+       "city": "Santa Clara-a-Velha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Braga A",
+     "at": [
+      41.54,
+      -8.6
+     ],
+     "zona": "BR",
+     "retro": 2,
+     "fam": "BR",
+     "clubs": [
+      {
+       "name": "AD Carreira",
+       "city": "Carreira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AD Esposende",
+       "city": "Esposende",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Águias de Alvelos",
+       "city": "Alvelos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CDC Viatodos",
+       "city": "Viatodos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Roriz",
+       "city": "Roriz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Fradelos",
+       "city": "Fradelos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Louro",
+       "city": "Louro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Granja",
+       "city": "Areias de Vilar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "MARCA",
+       "city": "Vila Cova",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Os Ceramistas",
+       "city": "Galegos (São Martinho)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Ucha",
+       "city": "Ucha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Calendário",
+       "city": "Calendário",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Braga B",
+     "at": [
+      41.55,
+      -8.38
+     ],
+     "zona": "BR",
+     "retro": 1,
+     "fam": "BR",
+     "clubs": [
+      {
+       "name": "ACR Guilhofrei",
+       "city": "Guilhofrei",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ADRC Terras de Bouro",
+       "city": "Terras de Bouro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bairro",
+       "city": "Bairro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Celeirós",
+       "city": "Celeirós",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Lousado",
+       "city": "Lousado",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Este",
+       "city": "São Pedro de Este",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Sobreposta",
+       "city": "Sobreposta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Caldelas",
+       "city": "Caldelas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Guisande",
+       "city": "Guisande",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GDR Esporões",
+       "city": "Esporões",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ruivanense",
+       "city": "Ruivães",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sequeirense",
+       "city": "Sequeira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Braga C",
+     "at": [
+      41.56,
+      -8.4
+     ],
+     "zona": "BR",
+     "retro": 1,
+     "fam": "BR",
+     "clubs": [
+      {
+       "name": "ACD Pica",
+       "city": "Pica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AC Gonça",
+       "city": "Gonça",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Airão",
+       "city": "Santa Maria de Airão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Amigos de Urgeses",
+       "city": "Urgezes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Antime",
+       "city": "Antime",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GCD Regadas",
+       "city": "Regadas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Operário de Campelos",
+       "city": "Campelos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São Paio",
+       "city": "São Paio de Vizela",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Selho",
+       "city": "São Lourenço de Selho",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Polvoreira",
+       "city": "Polvoreira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Coimbra A",
+     "at": [
+      40.21,
+      -8.42
+     ],
+     "zona": "CO",
+     "retro": 0,
+     "fam": "CO",
+     "clubs": [
+      {
+       "name": "AA Arganil",
+       "city": "Arganil",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Académica de Coimbra B",
+       "city": "Coimbra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Académica de Coimbra"
+      },
+      {
+       "name": "Brasfemes",
+       "city": "Coimbra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Clube União 1919 B",
+       "city": "Coimbra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Condeixa",
+       "city": "Condeixa-a-Nova",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Condeixa B",
+       "city": "Condeixa-a-Nova",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Esperança Atlético",
+       "city": "Coimbra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Góis",
+       "city": "Góis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Juventude de Arzila",
+       "city": "Arzila",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mirandense",
+       "city": "Miranda do Corvo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Moinhos",
+       "city": "Miranda do Corvo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pedrulhense",
+       "city": "Coimbra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Poiares",
+       "city": "Vila Nova de Poiares",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Coimbra B",
+     "at": [
+      40.15,
+      -8.74
+     ],
+     "zona": "CO",
+     "retro": 0,
+     "fam": "CO",
+     "clubs": [
+      {
+       "name": "Ala-Arriba",
+       "city": "Mira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cova-Gala",
+       "city": "Figueira da Foz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC São Silvestre",
+       "city": "São Silvestre",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Febres",
+       "city": "Febres",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Sepins",
+       "city": "Sepins",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Góis B",
+       "city": "Góis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Naval 1893 B",
+       "city": "Figueira da Foz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Os Águias",
+       "city": "Faíscas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sourense",
+       "city": "Soure",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Touring",
+       "city": "Praia de Mira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Leiria A",
+     "at": [
+      39.92,
+      -8.63
+     ],
+     "zona": "LE",
+     "retro": 0,
+     "fam": "LE",
+     "clubs": [
+      {
+       "name": "AR Meirinhas",
+       "city": "Meirinhas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Avelarense",
+       "city": "Avelar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Caseirinhos",
+       "city": "Pombal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Chão de Couce",
+       "city": "Chão de Couce",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Alvaiázere",
+       "city": "Alvaiázere",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Ilha",
+       "city": "Ilha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GRAP",
+       "city": "Leiria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mata Mourisquense",
+       "city": "Mata Mourisca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Motor Clube",
+       "city": "Leiria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pedroguense",
+       "city": "Pedrógão Grande",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santo Amaro",
+       "city": "Ortigosa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting de Pombal B",
+       "city": "Pombal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Unidos",
+       "city": "Casal dos Claros",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Leiria B",
+     "at": [
+      39.42,
+      -9.07
+     ],
+     "zona": "LE",
+     "retro": 0,
+     "fam": "LE",
+     "clubs": [
+      {
+       "name": "ACR Maceirinha",
+       "city": "Maceirinha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atouguiense",
+       "city": "Atouguia da Baleia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Beneditense",
+       "city": "Benedita",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bombarralense B",
+       "city": "Bombarral",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Caldas B",
+       "city": "Caldas da Rainha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "CD Caranguejeira",
+       "city": "Caranguejeira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Peniche B",
+       "city": "Peniche",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "GD Peso",
+       "city": "Peso",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nazaré",
+       "city": "Nazaré",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União de Leiria B",
+       "city": "Leiria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "União de Leiria"
+      }
+     ]
+    },
+    {
+     "name": "Lisboa 1",
+     "at": [
+      38.86,
+      -9.1
+     ],
+     "zona": "LI",
+     "retro": 1,
+     "fam": "LI",
+     "clubs": [
+      {
+       "name": "ACDR Arneiros",
+       "city": "Arneiros",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AD Carregado",
+       "city": "Carregado",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Alcainça",
+       "city": "São Miguel de Alcainça",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Associação Murteirense",
+       "city": "Murteira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético do Tojal",
+       "city": "Santo Antão do Tojal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Povoense",
+       "city": "Póvoa de Santa Iria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bobadelense",
+       "city": "Bobadela",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Catujalense",
+       "city": "Catujal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD A-dos-Cunhados",
+       "city": "A-dos-Cunhados",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Jerumelo",
+       "city": "Jerumelo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Sobreirense",
+       "city": "Sobreiro Curvo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Os Bucelenses",
+       "city": "Bucelas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ponte de Frielas",
+       "city": "Frielas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Frielas",
+       "city": "Frielas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Sanjoanense",
+       "city": "São João da Talha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Lisboa 2",
+     "at": [
+      38.72,
+      -9.27
+     ],
+     "zona": "LI",
+     "retro": 1,
+     "fam": "LI",
+     "clubs": [
+      {
+       "name": "1.º Dezembro B",
+       "city": "Sintra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Abóboda",
+       "city": "Abóboda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AC Porto Salvo",
+       "city": "Porto Salvo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ADCEO",
+       "city": "Lisboa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AD Oeiras",
+       "city": "Oeiras",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Águias da Musgueira",
+       "city": "Lisboa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Águias de Camarate",
+       "city": "Camarate",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Associação da Torre",
+       "city": "Torre",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cascais",
+       "city": "Cascais",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Estoril Praia B",
+       "city": "Estoril",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Estoril Praia"
+      },
+      {
+       "name": "Fontainhas",
+       "city": "Cascais",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mem Martins",
+       "city": "Algueirão-Mem Martins",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santo António de Lisboa",
+       "city": "Lisboa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Linda-a-Velha B",
+       "city": "Linda-a-Velha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "UDR Algés",
+       "city": "Algés",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Madeira",
+     "at": [
+      32.67,
+      -16.93
+     ],
+     "zona": "MA",
+     "retro": 0,
+     "fam": "MA",
+     "clubs": [
+      {
+       "name": "AD Porto da Cruz",
+       "city": "Porto da Cruz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bairro da Argentina",
+       "city": "Câmara de Lobos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Carvalheiro",
+       "city": "Funchal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Barreirense",
+       "city": "Funchal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Choupana",
+       "city": "Funchal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Juventude de Gaula",
+       "city": "Gaula",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Santacruzense",
+       "city": "Santa Cruz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Porto 1",
+     "at": [
+      41.15,
+      -8.61
+     ],
+     "zona": "PO",
+     "retro": 1,
+     "fam": "PO",
+     "clubs": [
+      {
+       "name": "ADC Balasar",
+       "city": "Balasar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Serzedo",
+       "city": "Serzedo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Clube Desportivo de Portugal",
+       "city": "Porto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Custóias",
+       "city": "Custoias",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dragões Sandinenses",
+       "city": "Sandim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Crestuma",
+       "city": "Crestuma",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Pedras Rubras",
+       "city": "Pedras Rubras",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Folgosa da Maia",
+       "city": "Folgosa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gondim-Maia",
+       "city": "Gondim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gulpilhares",
+       "city": "Gulpilhares",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Inter Milheirós",
+       "city": "Milheirós",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lavrense",
+       "city": "Lavra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Leça do Balio",
+       "city": "Leça do Balio",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Leverense",
+       "city": "Lever",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Milheirós",
+       "city": "Milheirós",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Arcozelo",
+       "city": "Vila Nova de Gaia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Castêlo da Maia",
+       "city": "Castêlo da Maia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Porto 2",
+     "at": [
+      41.21,
+      -8.51
+     ],
+     "zona": "PO",
+     "retro": 1,
+     "fam": "PO",
+     "clubs": [
+      {
+       "name": "AD Lousada B",
+       "city": "Lousada",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Águias de Eiriz",
+       "city": "Eiriz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Alfenense",
+       "city": "Alfena",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ARC São Lourenço do Douro",
+       "city": "São Lourenço do Douro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bougadense",
+       "city": "Bougado",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Caíde de Rei",
+       "city": "Caíde de Rei",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CA Rio Tinto",
+       "city": "Rio Tinto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Citânia de Sanfins",
+       "city": "Sanfins de Ferreira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Estrelas de Fânzeres",
+       "city": "Fânzeres",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Lagares",
+       "city": "Lagares",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GDC Ferreira",
+       "city": "Ferreira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nun'Álvares",
+       "city": "Recarei",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Salvadorense",
+       "city": "Salvador do Monte",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Rio de Moinhos",
+       "city": "Rio de Moinhos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UDS Roriz",
+       "city": "Roriz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Valonguense de Valongo",
+       "city": "Valongo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Santarém A",
+     "at": [
+      39.45,
+      -8.28
+     ],
+     "zona": "SA",
+     "retro": 0,
+     "fam": "SA",
+     "clubs": [
+      {
+       "name": "Abrantes e Benfica B",
+       "city": "Abrantes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "ADRC Vasco da Gama",
+       "city": "Boleiros",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Aldeiense",
+       "city": "Santa Margarida da Coutada",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atalaiense",
+       "city": "Atalaia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Ouriense",
+       "city": "Ourém",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Caxarias",
+       "city": "Caxarias",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Espinheirense",
+       "city": "Espinheiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ortiga",
+       "city": "Ortiga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tramagal",
+       "city": "Tramagal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União de Almeirim",
+       "city": "Almeirim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Santarém B",
+     "at": [
+      39.04,
+      -8.75
+     ],
+     "zona": "SA",
+     "retro": 0,
+     "fam": "SA",
+     "clubs": [
+      {
+       "name": "Águias",
+       "city": "Alpiarça",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AR Porto Alto",
+       "city": "Porto Alto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Fazendense B",
+       "city": "Fazendas de Almeirim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Forense",
+       "city": "Foros de Salvaterra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Benavente",
+       "city": "Benavente",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Benfica do Ribatejo",
+       "city": "Benfica do Ribatejo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Marinhais",
+       "city": "Marinhais",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Rebocho",
+       "city": "Rebocho",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Samora Correia B",
+       "city": "Samora Correia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Salvaterrense",
+       "city": "Salvaterra de Magos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Setúbal",
+     "at": [
+      38.64,
+      -9.0
+     ],
+     "zona": "SE",
+     "retro": 0,
+     "fam": "SE",
+     "clubs": [
+      {
+       "name": "Alcacerense",
+       "city": "Alcácer do Sal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Alcochetense B",
+       "city": "Alcochete",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Almada",
+       "city": "Almada",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Botafogo de Cabanas",
+       "city": "Cabanas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CCD Brejos de Azeitão",
+       "city": "Brejos de Azeitão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Cova da Piedade",
+       "city": "Cova da Piedade",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Trafaria",
+       "city": "Trafaria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Comércio e Indústria B",
+       "city": "Setúbal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Corroios",
+       "city": "Corroios",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Estrela de Santo André",
+       "city": "Vila Nova de Santo André",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Lagameças",
+       "city": "Lagameças",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Lagoa da Palha",
+       "city": "Lagoa da Palha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Monte de Caparica",
+       "city": "Monte de Caparica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Quinta do Conde",
+       "city": "Quinta do Conde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Samouquense",
+       "city": "Samouco",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sonho XXI",
+       "city": "Setúbal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União Banheirense",
+       "city": "Baixa da Banheira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vitória de Setúbal B",
+       "city": "Setúbal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Zambujalense",
+       "city": "Zambujal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Viana do Castelo",
+     "at": [
+      41.8,
+      -8.6
+     ],
+     "zona": "VC",
+     "retro": 0,
+     "fam": "VC",
+     "clubs": [
+      {
+       "name": "ACR Arcozelo",
+       "city": "Arcozelo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ADC Alvarães",
+       "city": "Alvarães",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AD Chafé",
+       "city": "Chafé",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ADECAS",
+       "city": "Sabadim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Darquense",
+       "city": "Darque",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Deucriste",
+       "city": "Deocriste",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Fachense",
+       "city": "Facha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Vila Franca",
+       "city": "Vila Franca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Os Torreenses",
+       "city": "São Pedro da Torre",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Valenciano B",
+       "city": "Valença",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Vila Fria",
+       "city": "Vila Fria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Viseu Norte",
+     "at": [
+      40.76,
+      -8.11
+     ],
+     "zona": "VI",
+     "retro": 0,
+     "fam": "VI",
+     "clubs": [
+      {
+       "name": "Alvite",
+       "city": "Alvite",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ARCD Boassas",
+       "city": "Boassas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Arcos",
+       "city": "Arcos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Oliveira do Douro",
+       "city": "Oliveira do Douro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Os Ceireiros",
+       "city": "Beselga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Parada de Ester",
+       "city": "Parada de Ester",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Piães",
+       "city": "Santiago de Piães",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sampedrense",
+       "city": "São Pedro do Sul",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santacruzense da Trapa",
+       "city": "Santa Cruz da Trapa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tarouquense",
+       "city": "Tarouca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Travanca",
+       "city": "Travanca de Bodiosa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vilamaiorense",
+       "city": "Vila Maior",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vouzelenses",
+       "city": "Vouzela",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Viseu Sul",
+     "at": [
+      40.53,
+      -7.94
+     ],
+     "zona": "VI",
+     "retro": 0,
+     "fam": "VI",
+     "clubs": [
+      {
+       "name": "Besteiros",
+       "city": "Campo de Besteiros",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cabanas de Viriato",
+       "city": "Cabanas de Viriato",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Campia",
+       "city": "Campia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Canas de Senhorim",
+       "city": "Canas de Senhorim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Moimenta do Dão",
+       "city": "Moimenta de Maceira Dão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Os Ciências",
+       "city": "Mangualde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Os Repesenses",
+       "city": "Repeses",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santacombadense",
+       "city": "Santa Comba Dão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Nandufe",
+       "city": "Nandufe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Santar",
+       "city": "Santar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sezurense",
+       "city": "Sezures",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vale de Madeiros",
+       "city": "Vale de Madeiros",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vila Chã de Sá",
+       "city": "Vila Chã de Sá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Viseu e Benfica",
+       "city": "Viseu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Évora",
+     "at": [
+      38.6,
+      -7.9
+     ],
+     "zona": "EV",
+     "retro": 0,
+     "fam": "EV",
+     "clubs": [
+      {
+       "name": "Arcoense",
+       "city": "Arcos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bencatelense",
+       "city": "Bencatel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Borbense",
+       "city": "Borba",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Estremoz",
+       "city": "Estremoz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Santana do Campo",
+       "city": "Santana do Campo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Vera Cruz",
+       "city": "Vera Cruz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Cabrela",
+       "city": "Cabrela",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GDC São Bartolomeu do Outeiro",
+       "city": "São Bartolomeu do Outeiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Tourega",
+       "city": "Tourega",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lusitano Évora B",
+       "city": "Évora",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "O Calipolense",
+       "city": "Vila Viçosa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Oriolenses",
+       "city": "Oriola",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Perolivense",
+       "city": "Perolivas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 7,
+   "name": "Distrital 3.º nível",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "Aveiro Norte",
+     "at": [
+      40.92,
+      -8.47
+     ],
+     "zona": "AV",
+     "retro": 0,
+     "fam": "AV",
+     "clubs": [
+      {
+       "name": "ADC Sanguedo",
+       "city": "Sanguedo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Beira Vouga",
+       "city": "Frossos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CCR São Martinho",
+       "city": "São Martinho de Sardoura",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CCR Vila Viçosa",
+       "city": "Vila Viçosa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CDC Macieira de Cambra",
+       "city": "Macieira de Cambra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Tarei",
+       "city": "Tarei",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Milheiroense",
+       "city": "Milheirós de Poiares",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Relâmpago Nogueirense",
+       "city": "Nogueira da Regedoura",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rocas do Vouga",
+       "city": "Rocas do Vouga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Romariz FC",
+       "city": "Romariz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santiais",
+       "city": "Estarreja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Fermedo",
+       "city": "Fermedo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Aveiro Sul",
+     "at": [
+      40.65,
+      -8.62
+     ],
+     "zona": "AV",
+     "retro": 0,
+     "fam": "AV",
+     "clubs": [
+      {
+       "name": "AC Famalicão",
+       "city": "Famalicão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ADC Vila Nova de Monsarros",
+       "city": "Vila Nova de Monsarros",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bom Sucesso",
+       "city": "Aveiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Luso",
+       "city": "Luso",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Águas Boas",
+       "city": "Águas Boas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mamarrosa",
+       "city": "Mamarrosa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ribeira da Azenha",
+       "city": "Azenha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santo André",
+       "city": "Santo André de Vagos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Carqueijo",
+       "city": "Carqueijo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sosense",
+       "city": "Sosa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vaguense",
+       "city": "Vagos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Braga A",
+     "at": [
+      41.55,
+      -8.49
+     ],
+     "zona": "BR",
+     "retro": 0,
+     "fam": "BR",
+     "clubs": [
+      {
+       "name": "AD Carreira B",
+       "city": "Carreira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "AD Gondifelos",
+       "city": "Gondifelos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ADRC Fonte Boa",
+       "city": "Fonte Boa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Alegrienses",
+       "city": "Braga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Antas",
+       "city": "Antas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Desportivo de São Cosme",
+       "city": "São Cosme do Vale",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Marinhas B",
+       "city": "Marinhas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "FC Tadim",
+       "city": "Tadim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Figueiredo",
+       "city": "Figueiredo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Louro B",
+       "city": "Louro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Martim B",
+       "city": "Martim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Operário de Vila Nova de Famalicão",
+       "city": "Vila Nova de Famalicão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São Veríssimo",
+       "city": "Tamel (São Veríssimo)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sete Fontes",
+       "city": "Adaúfe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Braga B",
+     "at": [
+      41.58,
+      -8.39
+     ],
+     "zona": "BR",
+     "retro": 0,
+     "fam": "BR",
+     "clubs": [
+      {
+       "name": "Aboim",
+       "city": "Aboim da Nóbrega",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ACDR Pico de Regalados",
+       "city": "Pico de Regalados",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AGD Cabanelas",
+       "city": "Cabanelas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Arsenal Crespos",
+       "city": "Crespos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Associação Merelim São Paio",
+       "city": "São Paio de Merelim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CDRC Rendufe",
+       "city": "Rendufe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Emilianos",
+       "city": "Santo Emilião",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GCDR Lanhas",
+       "city": "Lanhas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Gerês",
+       "city": "Gerês",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Pedralva",
+       "city": "Pedralva",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Porto de Ave B",
+       "city": "Porto de Ave",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Maria da Fonte B",
+       "city": "Póvoa de Lanhoso",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Palmeiras",
+       "city": "Braga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Serzedelo São Pedro",
+       "city": "Serzedelo (Póvoa de Lanhoso)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Braga C",
+     "at": [
+      41.56,
+      -8.4
+     ],
+     "zona": "BR",
+     "retro": 0,
+     "fam": "BR",
+     "clubs": [
+      {
+       "name": "AD Oliveirense",
+       "city": "Santa Maria de Oliveira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Águias Negras",
+       "city": "Tabuadelo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ases de Santa Eufémia",
+       "city": "Santa Eufémia de Prazins",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Brito B",
+       "city": "Brito",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "CRP Delães",
+       "city": "Delães",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Desportivo de Ronfe B",
+       "city": "Ronfe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "GD Longos",
+       "city": "Longos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Os Sandinenses B",
+       "city": "São Martinho de Sande",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Prazins e Corvite",
+       "city": "Santo Tirso de Prazins",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santo Estêvão",
+       "city": "Santo Estêvão de Briteiros",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São Cristóvão",
+       "city": "São Cristóvão de Selho",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Souto e Gondomar",
+       "city": "São Salvador de Souto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Unidos Aldão Cano",
+       "city": "Aldão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Braga D",
+     "at": [
+      41.59,
+      -8.4
+     ],
+     "zona": "BR",
+     "retro": 0,
+     "fam": "BR",
+     "clubs": [
+      {
+       "name": "Águias de Alvite",
+       "city": "Alvite",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Caçadores das Taipas B",
+       "city": "Caldas das Taipas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Cepanense",
+       "city": "Cepães",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Tagilde",
+       "city": "Tagilde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Fermilense",
+       "city": "Fermil de Basto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gandarela",
+       "city": "Gandarela de Basto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Cavez",
+       "city": "Cavez",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Pinheiro",
+       "city": "Pinheiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santiago Mascotelos",
+       "city": "Santiago de Candoso",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santo Adrião",
+       "city": "Santo Adrião de Vizela",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Lisboa 1",
+     "at": [
+      38.89,
+      -9.16
+     ],
+     "zona": "LI",
+     "retro": 0,
+     "fam": "LI",
+     "clubs": [
+      {
+       "name": "ADCEO B",
+       "city": "Lisboa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Alenquer e Benfica",
+       "city": "Alenquer",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Algueirão",
+       "city": "Algueirão-Mem Martins",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Arrudense",
+       "city": "Arruda dos Vinhos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético da Malveira B",
+       "city": "Malveira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Bragadense",
+       "city": "Póvoa de Santa Iria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CA Pêro Pinheiro B",
+       "city": "Pero Pinheiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "CD Venda do Pinheiro",
+       "city": "Venda do Pinheiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Rio de Mouro",
+       "city": "Rio de Mouro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Juventude da Castanheira",
+       "city": "Castanheira do Ribatejo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Loures B",
+       "city": "Loures",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Monte Agraço",
+       "city": "Sobral de Monte Agraço",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mucifalense",
+       "city": "Mucifal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Os Montelavarenses",
+       "city": "Montelavar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ponte de Frielas B",
+       "city": "Frielas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Sabuguense",
+       "city": "Sabugo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sintrense B",
+       "city": "Sintra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "UDR Santa Maria",
+       "city": "Odivelas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vilafranquense",
+       "city": "Vila Franca de Xira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Lisboa 2",
+     "at": [
+      38.73,
+      -9.23
+     ],
+     "zona": "LI",
+     "retro": 0,
+     "fam": "LI",
+     "clubs": [
+      {
+       "name": "9 de Abril de Trajouce",
+       "city": "Trajouce",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Agualva",
+       "city": "Agualva-Cacém",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético do Cacém B",
+       "city": "Agualva-Cacém",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "CAC",
+       "city": "Pontinha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Carcavelos",
+       "city": "Carcavelos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Estrela da Amadora B",
+       "city": "Amadora",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Estrela da Amadora"
+      },
+      {
+       "name": "Fundação Salesianos",
+       "city": "Lisboa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Malveira da Serra",
+       "city": "Malveira da Serra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nova SBE",
+       "city": "Carcavelos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Olivais Sul",
+       "city": "Lisboa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Operário de Lisboa",
+       "city": "Lisboa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Real B",
+       "city": "Queluz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Respira O2",
+       "city": "Porto Salvo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SL Olivais",
+       "city": "Lisboa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Talaíde",
+       "city": "Talaíde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União de Tires B",
+       "city": "Tires",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "União dos Santos",
+       "city": "Sintra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Porto 1",
+     "at": [
+      41.19,
+      -8.58
+     ],
+     "zona": "PO",
+     "retro": 2,
+     "fam": "PO",
+     "clubs": [
+      {
+       "name": "Aldeia Nova",
+       "city": "Perafita",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ataense",
+       "city": "Jovim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF São Félix da Marinha",
+       "city": "São Félix da Marinha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CF Vandoma",
+       "city": "Vandoma",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Parada",
+       "city": "Parada de Todeia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Pedras Rubras B",
+       "city": "Pedras Rubras",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "FC Perafita",
+       "city": "Perafita",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Águas Santas",
+       "city": "Águas Santas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mocidade Sangemil",
+       "city": "Águas Santas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Os Lusitanos",
+       "city": "Santa Cruz do Bispo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ramaldense",
+       "city": "Porto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Campo",
+       "city": "Campo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Senhora da Hora",
+       "city": "Senhora da Hora",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sobreirense de Sobreira",
+       "city": "Sobreira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tirsense B",
+       "city": "Santo Tirso",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Torrão",
+       "city": "Vila Nova de Gaia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Porto 2",
+     "at": [
+      41.23,
+      -8.45
+     ],
+     "zona": "PO",
+     "retro": 1,
+     "fam": "PO",
+     "clubs": [
+      {
+       "name": "ADC Penamaior",
+       "city": "Penamaior",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AD Lustosa",
+       "city": "Lustosa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ADR Aveleda",
+       "city": "Aveleda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AD Várzea",
+       "city": "Várzea",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Águias de Figueiras",
+       "city": "Figueiras",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AJ Lamoso",
+       "city": "Lamoso",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ARD Macieira",
+       "city": "Macieira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CCD Sobrosa",
+       "city": "Sobrosa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CCR Raimonda",
+       "city": "Raimonda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CRCD Varziela",
+       "city": "Varziela",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Lixa B",
+       "city": "Lixa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "FC Nespereira",
+       "city": "Nespereira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Vila Boa do Bispo",
+       "city": "Vila Boa do Bispo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GD Livração",
+       "city": "Livração",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São Vicente do Pinheiro",
+       "city": "Pinheiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "UD Torrados",
+       "city": "Torrados",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 8,
+   "name": "Distrital 4.º nível",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "Porto 1",
+     "at": [
+      41.15,
+      -8.61
+     ],
+     "zona": "PO",
+     "retro": 0,
+     "fam": "PO",
+     "clubs": [
+      {
+       "name": "Canelas 2010",
+       "city": "Canelas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CD Sobrado B",
+       "city": "Sobrado",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Desportivo das Aves 1930",
+       "city": "Vila das Aves",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dower Sports",
+       "city": "Trofa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Escola Futebol 115",
+       "city": "São Pedro de Fins",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gatões",
+       "city": "Guifões",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gervide",
+       "city": "Vila Nova de Gaia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Invicta",
+       "city": "Vila Nova de Gaia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lusos de Bitarães",
+       "city": "Bitarães",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Marechal Gomes da Costa",
+       "city": "Porto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pasteleira",
+       "city": "Porto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São Pedro de Fins",
+       "city": "São Pedro de Fins",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting da Cruz",
+       "city": "Porto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "USC Baltar",
+       "city": "Baltar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ventura",
+       "city": "Matosinhos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Porto 2",
+     "at": [
+      41.28,
+      -8.51
+     ],
+     "zona": "PO",
+     "retro": 0,
+     "fam": "PO",
+     "clubs": [
+      {
+       "name": "1.º de Maio Figueiró",
+       "city": "Figueiró",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AD Airães",
+       "city": "Airães",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ADC Frazão",
+       "city": "Frazão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ADC Lodares",
+       "city": "Lodares",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AD Várzea B",
+       "city": "Várzea",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Airães FC",
+       "city": "Airães",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Campo do Lírio",
+       "city": "Carvalhosa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CDC Codessos",
+       "city": "Codessos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lagoas",
+       "city": "Nevogilde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Leões de Seroa",
+       "city": "Seroa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nevogilde",
+       "city": "Porto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Os Pienses",
+       "city": "Pias",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rio Ave B",
+       "city": "Vila do Conde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Rio Ave"
+      },
+      {
+       "name": "UCR Boim",
+       "city": "Boim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Porto 3",
+     "at": [
+      41.26,
+      -8.45
+     ],
+     "zona": "PO",
+     "retro": 0,
+     "fam": "PO",
+     "clubs": [
+      {
+       "name": "Abragonense",
+       "city": "Abragão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AC Croca",
+       "city": "Croca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AD Baião",
+       "city": "Baião",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ADC Várzea do Douro",
+       "city": "Várzea do Douro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Calçada",
+       "city": "Oldrões",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Paço de Sousa",
+       "city": "Paço de Sousa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Paços de Gaiolo",
+       "city": "Paços de Gaiolo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Vila Boa de Quires",
+       "city": "Vila Boa de Quires",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GDC Castelões",
+       "city": "Castelões",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GDR Soalhães",
+       "city": "Soalhães",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GRD Rans",
+       "city": "Rans",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lomba de Amarante",
+       "city": "Lomba",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Melres",
+       "city": "Melres",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São Vicente de Irivo",
+       "city": "Irivo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ]
   }
  ],
  "cups": [
@@ -1144,7 +8940,7 @@
   }
  ],
  "youth": "Campeonato Nacional Sub-19 / Sub-17 / Sub-15; UEFA Youth League participation; Liga Revelação (U23) for pro clubs' U23 teams.",
- "notes": "B teams (Benfica B, Porto B, Sporting B, Vitória B) play in LP2/Liga 3 but cannot be promoted to the same division as their first team. Madeira (Marítimo, Nacional) and Azores (Santa Clara) clubs play in the national league. Short Christmas break. Promotion stage details of Liga 3 are summarized. Winter window dates indicative. Campeonato de Portugal (level 4) club lists from the 2026-27 Wikipedia page (56 clubs: 4 relegated from Liga 3, 32 retained, 20 promoted from districts). Stadiums/capacities/colors not on that page (null); cities from general knowledge. District leagues remain structure only.",
+ "notes": "B teams (Benfica B, Porto B, Sporting B, Vitória B) play in LP2/Liga 3 but cannot be promoted to the same division as their first team. Madeira (Marítimo, Nacional) and Azores (Santa Clara) clubs play in the national league. Short Christmas break. Promotion stage details of Liga 3 are summarized. Winter window dates indicative. Campeonato de Portugal (level 4) club lists from the 2026-27 Wikipedia page (56 clubs: 4 relegated from Liga 3, 32 retained, 20 promoted from districts). Stadiums/capacities/colors not on that page (null); cities from general knowledge. Distretti (V.0.130.0): club veri; le serie seguono l'ultimo elenco disponibile (in gran parte 2024/25), corretto con i campionati nazionali 2026/27.",
  "youthLeagues": [
   {
    "name": "Liga Revelação (U23)",
@@ -1195,5 +8991,6 @@
    "format": "22 district associations run Juniores, Juvenis, Iniciados, Infantis, Benjamins, Traquinas and Petizes competitions"
   }
  ],
- "youthNotes": "Portuguese categories: Petizes (U7, age 5-6, futebol de 3/5), Traquinas (U9, 7-8, futebol de 5), Benjamins (U11, 9-10, futebol de 7), Infantis (U13, 11-12, futebol de 7/9), Iniciados (U15, 13-14, 11-a-side), Juvenis (U17, 15-16, 11), Juniores (U19, 17-18, 11). B teams play in the senior Liga 2/Liga 3/Campeonato de Portugal. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
+ "youthNotes": "Portuguese categories: Petizes (U7, age 5-6, futebol de 3/5), Traquinas (U9, 7-8, futebol de 5), Benjamins (U11, 9-10, futebol de 7), Infantis (U13, 11-12, futebol de 7/9), Iniciados (U15, 13-14, 11-a-side), Juvenis (U17, 15-16, 11), Juniores (U19, 17-18, 11). B teams play in the senior Liga 2/Liga 3/Campeonato de Portugal. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27.",
+ "rv": 1
 }
