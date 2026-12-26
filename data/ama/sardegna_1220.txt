@@ -1,0 +1,57 @@
+# GPverse · Novanta — V.0.122.0 — Sardegna dall'Eccellenza alla Terza Categoria, stagione 2026/27.
+# Formato: «@categoria Regione-Girone città-di-riferimento», poi «nome | comune» separati da «;» (col comune il nome resta com'è scritto).
+# Fonte: quadro gare LND (gare.lnd.it), gironi, classifiche e campi di gioco di comitato e delegazioni.
+@4 Sardegna-A Cagliari
+Alghero | Alghero; Atletico Uri | Uri; Bonorva | Bonorva; Calangianus | Calangianus; Iglesias | Iglesias; Ilvamaddalena | La Maddalena; Lanusei | Lanusei; Nuorese | Nuoro; Santa Teresa Gallura | Santa Teresa Gallura; Taloro Gavoi | Gavoi; Tempio | Tempio Pausania; Terralba | Terralba; Tortolì | Tortolì; Usinese | Usini; Villacidrese | Villacidro; Villasimius | Villasimius
+@5 Sardegna-A Cagliari
+Accademia Sulcitana | Villa San Pietro; Antiochense Sant'Antioco | Sant'Antioco; Arborea | Arborea; Arbus Guspini Costa Verde | Guspini; Atletico Cagliari | Cagliari; Atletico Masainas | Masainas; CUS Cagliari | Cagliari; Cannonau Jerzu Picchi | Jerzu; Castiadas 1973 | Castiadas; Ferrini Cagliari | Cagliari; Samugheo | Samugheo; Sant'Elena Quartu | Quartu Sant'Elena; Selargius Calcio | Selargius; Tharros | Oristano; Uta Calcio 2020 | Uta; Vecchio Borgo Sant'Elia | Cagliari
+@5 Sardegna-B Sassari
+Arzachena Costa Smeralda | Arzachena; Bosa | Bosa; Buddusò | Buddusò; Campanedda | Sassari; Castelsardo | Castelsardo; Coghinas Calcio | Santa Maria Coghinas; Fonni Calcio | Fonni; Li Punti Calcio | Sassari; Luogosanto | Luogosanto; Macomer Calcio | Macomer; Macomerese 1974 | Macomer; Monte Alma | Nulvi; Ovodda | Ovodda; Ozierese 1926 | Ozieri; San Giorgio Perfugas | Perfugas; Thiesi | Thiesi
+@6 Sardegna-A Cagliari
+Azzurra Monserrato | Monserrato; Baunese | Baunei; Calcio Pirri | Cagliari; Capoterra | Capoterra; Cardedu | Cardedu; Decimo 07 | Decimomannu; Gioventù Sarroch | Sarroch; Himalaya Mulinu Becciu | Cagliari; Idolo | Arzana; La Palma | Cagliari; La Salle | Monserrato; San Basilio | San Basilio; San Vito Sarrabus | San Vito; Sestu | Sestu; Tertenia | Tertenia; Ulassai | Ulassai
+@6 Sardegna-B Oristano
+Cr Arborea | Arborea; Decimoputzu | Decimoputzu; Freccia Parte Montis | Mogoro; Gialeto | Serramanna; Gonnosfanadiga | Gonnosfanadiga; Isili | Isili; Orrolese | Orroli; Perdaxius | Perdaxius; Sadali | Sadali; Santa Giusta | Santa Giusta; Sanverese | San Vero Milis; Segariu | Segariu; Tonara | Tonara; Verde Isola | Carloforte; Villamassargia | Villamassargia; Virtus Furtei | Furtei
+@6 Sardegna-C Nuoro
+Abbasanta | Abbasanta; Atletico Bono | Bono; Bittese | Bitti; Bottidda | Bottidda; Corrasi Junior Oliena | Oliena; Dorgalese | Dorgali; Fanum Orosei | Orosei; Ghilarza | Ghilarza; Golfo Aranci | Golfo Aranci; Lulese | Lula; Oschirese | Oschiri; Santu Predu | Nuoro; Silanus | Silanus; Supramonte | Orgosolo; Tavolara | Olbia; Tuttavista Galtellì | Galtellì
+@6 Sardegna-D Sassari
+Atletico Castelsardo | Castelsardo; Badesi | Badesi; Bonnanaro | Bonnanaro; Ittiri | Ittiri; Lanteri Sassari | Sassari; Lauras | Luras; Malaspina | Osilo; Olmedo | Olmedo; Ottava | Sassari; Ploaghe | Ploaghe; Porto Torres | Porto Torres; San Paolo Sassari | Sassari; Siligo | Siligo; Sorso 1930 | Sorso; Stintino | Stintino; Valledoria | Valledoria
+@7 Sardegna-A Cagliari
+Accademia Sarrabese | Villaputzu; Belvedere Villasalto | Villasalto; Burcei | Burcei; Castiadese | Castiadas; Frassinetti Elmas | Elmas; Jupiter | Cagliari; Kalagonis | Maracalagonis; La Pineta Sinnai | Sinnai; Mulinu Becciu | Cagliari; PGS San Paolo Cagliari | Cagliari; Pula | Pula; Settimo | Settimo San Pietro; Sinnai | Sinnai; Uragano Pirri | Cagliari
+@7 Sardegna-B Carbonia
+Asseminese | Assemini; Atletico Cortoghiana | Carbonia; Atletico Uta | Uta; Barbusi | Carbonia; Bindua | Iglesias; Carbonia 1939 | Carbonia; Carloforte | Carloforte; Decimomannu Calcio | Decimomannu; Domusnovas | Domusnovas; Matzaccarese | San Giovanni Suergiu; Pgs Audax | Capoterra; Sant'Anna Arresi | Sant'Anna Arresi; Teulada | Teulada; Ussana | Ussana; Villaperuccio | Villaperuccio
+@7 Sardegna-C Cagliari
+Don Bosco Fortitudo | Guspini; Escalaplano | Escalaplano; Gesturi | Gesturi; Havana San Basilio | San Basilio; Libertas Barumini | Barumini; Monreale | San Gavino Monreale; Pabillonis | Pabillonis; Perdasdefogu | Perdasdefogu; S. Vittoria Esterzili | Esterzili; Sardara | Sardara; Senorbì | Senorbì; Seulo | Seulo; Sini Masullas | Masullas; Unione Sportiva Mandas | Mandas
+@7 Sardegna-D Oristano
+Ales | Ales; Arcidano Calcio 2020 | San Nicolò d'Arcidano; Atzara | Atzara; Barbagia Sport | Aritzo; Busachese | Busachi; Marrubiu | Marrubiu; Meana Sardo | Meana Sardo; Narboliese | Narbolia; Nurachi | Nurachi; Oratorio Terralba | Terralba; Polisportiva Allai | Allai; Ruinas | Ruinas; San Marco Cabras | Cabras; Simaxis | Simaxis
+@7 Sardegna-E Nuoro
+Atletico Sarule | Sarule; Bariese | Bari Sardo; Calagonone | Dorgali; Folgore Mamoiada | Mamoiada; Girasole | Girasole; Ilbono | Ilbono; Irgolese | Irgoli; Lodine | Lodine; Ollolai | Ollolai; Orani | Orani; Orunese | Orune; Osini | Osini; Triei | Triei; Villagrande | Villagrande Strisaili
+@7 Sardegna-F Nuoro
+Alà dei Sardi | Alà dei Sardi; Borore | Borore; Bortigali | Bortigali; Bultei | Bultei; Burgos | Burgos; Monterra | Santu Lussurgiu; Nulese | Nule; Ottana | Ottana; Pattada | Pattada; Polisportiva Frassati Ozieri | Ozieri; Pozzomaggiore | Pozzomaggiore; San Nicola Ozieri | Ozieri; Sedilo | Sedilo; Turralva | Torralba
+@7 Sardegna-G Sassari
+Atletico Sorso | Sorso; CUS Sassari | Sassari; Centro Storico Sassari | Sassari; Florinas | Florinas; Folgore Tissi | Tissi; Gsa Laerru | Laerru; La Palma Sporting Alghero | Alghero; Minerva | Villanova Monteleone; Santa Lucia Sennori | Sennori; Sennori | Sennori; Sporting Sassari | Sassari; Turritana | Porto Torres; Tzaramonte | Chiaramonti; Viddalbese | Viddalba
+@7 Sardegna-H Olbia
+Atletico Maddalena 2009 | La Maddalena; Berchidda | Berchidda; Budonese | Budoni; Footballclub Biasì | Padru; Funtanaliras Monti | Monti; La Salette Olbia | Olbia; Loiri | Loiri Porto San Paolo; Olbia Calcio | Olbia; Palau | Palau; Porto Cervo | Arzachena; Porto San Paolo | Loiri Porto San Paolo; Sant'Antonio Calcio | Sant'Antonio di Gallura; Siniscola Montalbo | Siniscola; Sporting Paduledda | Trinità d'Agultu e Vignola; Trinità | Trinità d'Agultu e Vignola
+@8 Cagliari-B Cagliari
+Antas Calcio | Iglesias; Atletico Audace | Capoterra; Atletico Capoterra 2025 | Capoterra; Gonnesa Calcio | Gonnesa; Nova Domus 2022 | Domusnovas; Runtobewild | Villaspeciosa; San Sperate | San Sperate; Sporting Vigor Capoterra | Capoterra
+@8 Cagliari-C Cagliari
+Accademia Dolianova | Dolianova; Futura Mellow | Selargius; Nivea Sport | Cagliari; Nora Nuraminis | Nuraminis; Pimentel | Pimentel; San Biagio Villasor | Villasor; Serrenti | Serrenti; Soleminis | Soleminis; Su Planu Calcio 1985 | Selargius
+@8 Cagliari-D Cagliari
+Burcerese | Burcei; Città di Settimo | Settimo San Pietro; Dolianova Calcio | Dolianova; Gairo | Gairo; Lotzorai | Lotzorai; Maracalagonis | Maracalagonis; Muravera Calcio 1965 | Muravera; Quartucciu Calcio | Quartucciu; S.G. Flumini Quartu | Quartu Sant'Elena; Villasimius Calcio 2026 | Villasimius
+@8 Cagliari-E Cagliari
+Andreana SAF | Sant'Andrea Frius; Andromeda Siurgus Donigala | Siurgus Donigala; Armungia Calcio | Armungia; F.C. Nurri | Nurri; F.C. United Guasila | Guasila; Fulgor Senorbì | Senorbì; San Giorgio Suelli | Suelli; Santa Lucia Barrali | Barrali; Stella Azzurra Guasila | Guasila; WS10 | Senorbì
+@8 Carbonia-A Carbonia
+Calasetta | Calasetta; Fermassenti San Giovanni Suergiu | San Giovanni Suergiu; Fluminese Calcio | Fluminimaggiore; Is Urigus | San Giovanni Suergiu; Nuxis | Nuxis; Portoscuso Calcio | Portoscuso; San Giovanni Suergiu | San Giovanni Suergiu; Sant'Antioco Calcio | Sant'Antioco; Santadi | Santadi; Sporting Santadi 2026 | Santadi
+@8 Nuoro-H Nuoro
+Anela | Anela; Benetutti | Benetutti; Bolotanese | Bolotana; Gennargentu Desulo | Desulo; La Caletta | Siniscola; Oniferi Calcio 2025 | Oniferi; Orotelli 2013 | Orotelli; Posada | Posada; Siniscola 2010 | Siniscola; Sorgono | Sorgono; Torpè | Torpè
+@8 Oristano-F Oristano
+Colonia Julia | Usellus; Emmeci Football Academy | San Gavino Monreale; Laconi | Laconi; Lunamatrona | Lunamatrona; Olimpia Arbus | Arbus; Santa Barbara Nureci | Nureci; Seddori | Sanluri; Strovina | Sanluri; Villacidro Soccer 24 | Villacidro; Virtus Villamar | Villamar
+@8 Oristano-G Oristano
+Arriora | Cuglieri; Bonarcado Calcio | Bonarcado; Cuglieri 1952 | Cuglieri; Folgore Oristano | Oristano; Mogorella Calcio | Mogorella; Montiferru | Scano di Montiferro; Nikeyon 1962 | Bosa; Norbello | Norbello; Palmas Calcio | Palmas Arborea; Sant'Anna 2010 | Marrubiu; Silì Calcio | Oristano; Tirso Grighine | Siamanna
+@8 Sassari-I Sassari
+1976 Audax Alghero | Alghero; Ale.Castiglia | Porto Torres; Boyl di Putifigari | Putifigari; Caniga Sassari | Sassari; Deportivo Baddelonga | Sassari; Fertilia | Alghero; Gymnasium Sassari 2022 | Sassari; La Nurrese 2023 | Sassari; San Giovanni Sassari | Sassari; Sant'Orsola Sassari | Sassari; Santa Maria Regina Tottubella | Sassari; Tergu | Tergu
+@8 Sassari-L Sassari
+Atletico Cossoine | Cossoine; Bantine Football Club | Pattada; Ebadottu Carlo Fresu | Sassari; Fulgor 1953 Sassari | Sassari; Marzio Lepri Torres | Sassari; Monserrato Sassari | Sassari; Monte Muros | Muros; Morese | Mores; Nughedu | Nughedu San Nicolò; Sporting Sorso | Sorso; Supporter Ardara | Ardara; Tottubella Academy | Sassari; Wilier | Sassari
+@8 Tempio-M Tempio Pausania
+Aggius | Aggius; Aglientu | Aglientu; Arzachena 2015 | Arzachena; Bassacutena 2020 | Tempio Pausania; Controsterzo | Sant'Antonio di Gallura; Lungoni 2026 | Santa Teresa Gallura; Pausania | Tempio Pausania; Tre Monti | Arzachena
+@8 Tempio-N Olbia
+Atletico Tomi's Oschiri | Oschiri; Audax Padru | Padru; Berchiddeddu | Olbia; La Tulese | Tula; Loculese | Loculi; Polisportiva Erula | Erula; Rudalza | Olbia; San Paolo Loiri | Loiri Porto San Paolo; Selleri Città di Olbia | Olbia; Telti | Telti

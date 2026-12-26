@@ -232,6 +232,16 @@ const AMA_FIX = {
     'Alkantara': ['Messina', 'Castiglione di Sicilia'], 'Città di Santa Teresa': ['Messina', 'Santa Teresa di Riva'], 'D. Stella Nascente': ['Messina', "Aci Sant'Antonio"], 'Virtus Russocalcio': ['Messina', 'Santa Venerina'],
     'Motta': ['Catania', "Motta Sant'Anastasia"], 'San Pietro': ['Catania', 'San Pietro Clarenza'], 'Sporting Casale': ['Catania', 'Catenanuova'], 'Città di Santa Croce': ['Ragusa', 'Santa Croce Camerina'],
     'Don Bosco 2000': ['Ragusa', 'Aidone'] },
+  mig1220: {
+    'Atletico Uri': ['Cagliari', 'Uri'], 'Ilvamaddalena': ['Cagliari', 'La Maddalena'], 'Accademia Sulcitana': ['Carbonia', 'Villa San Pietro'], 'Tharros': ['Cabras', 'Oristano'],
+    'Monte Alma': ['Sassari', 'Nulvi'], 'Gialeto': ['Cagliari', 'Serramanna'], 'Idolo': ['Cagliari', 'Arzana'], 'Don Bosco Fortitudo': ['Cagliari', 'Guspini'],
+    'Verde Isola': ['Cagliari', 'Carloforte'], 'Lulese': ['Nuoro', 'Lula'], 'Supramonte': ['Nuoro', 'Orgosolo'], 'Lauras': ['Sassari', 'Luras'],
+    'Malaspina': ['Sassari', 'Osilo'], 'Accademia Sarrabese': ['Cagliari', 'Villaputzu'], 'Kalagonis': ['Cagliari', 'Maracalagonis'], 'La Salle': ['Cagliari', 'Monserrato'],
+    'Atletico Cortoghiana': ['Cagliari', 'Carbonia'], 'Bindua': ['Cagliari', 'Iglesias'], 'Matzaccarese': ['Cagliari', 'San Giovanni Suergiu'], 'Pgs Audax': ['Cagliari', 'Capoterra'],
+    'Pula': ['Cagliari', 'Pula'], 'Monreale': ['Cagliari', 'San Gavino Monreale'], 'Ales': ['Oristano', 'Ales'], 'Minerva': ['Nuoro', 'Villanova Monteleone'],
+    'Turralva': ['Nuoro', 'Torralba'], 'Sporting Paduledda': ['Sassari', "Trinità d'Agultu e Vignola"], 'Turritana': ['Turri', 'Porto Torres'], 'Tzaramonte': ['Sassari', 'Chiaramonti'],
+    'Calagonone': ['Nuoro', 'Dorgali'], 'Footballclub Biasì': ['Olbia', 'Padru'], 'Loiri': ['Olbia', 'Loiri Porto San Paolo'], 'Porto Cervo': ['Olbia', 'Arzachena'],
+    'Porto San Paolo': ['Olbia', 'Loiri Porto San Paolo'], 'Frassinetti Elmas': ['Villasor', 'Elmas'], 'Santa Lucia Barrali': ['Cagliari', 'Barrali'] },
 };
 /* V.0.108.0: club che ora hanno il nome di oggi. Nei salvataggi di prima si rinominano, altrimenti a fine stagione,
    quando le categorie si completano coi club veri, entrerebbero una seconda volta col nome nuovo. */
@@ -255,7 +265,8 @@ const AMA_REN = {
   'World Sporting Academy': 'World Sportservice',
   'Volturnia': 'Cerrese 1980',
   'Loreto Toriello': 'Polisportiva Lorenzo Toriello', 'Pimonte Football Club': 'Pimonte 1970',
-  'Lipari': 'Ludica Lipari' };
+  'Lipari': 'Ludica Lipari',
+  'Next Generation Himalaya': 'Himalaya Mulinu Becciu', 'Frassinettielmas Villasor': 'Frassinetti Elmas', 'Santa Lucia': 'Santa Lucia Barrali', 'Sporting Mandas': 'Unione Sportiva Mandas', 'Sporting Alghero': 'La Palma Sporting Alghero', 'Antiochense Calasetta': 'Calasetta' };
 function amaRename() {
   const has = new Set(S.clubs.map(c => c.name));
   S.clubs.forEach(c => {
@@ -282,7 +293,7 @@ function amaFixTowns(fix) {
         c.city = map[c.name]; c.geo = cg[1] + (R() - 0.5) * 0.6; c.lon = (LON[c.city] || c.lon); delete c.comTown;
       });
     }
-    if (S && S.clubs && (S.renV || 0) < 1210) { S.renV = 1210; amaRename(); }   // prima i nomi, poi i comuni; aumentare il numero quando si allunga AMA_REN
+    if (S && S.clubs && (S.renV || 0) < 1220) { S.renV = 1220; amaRename(); }   // prima i nomi, poi i comuni; aumentare il numero quando si allunga AMA_REN
     if (S && S.clubs) for (const [k, fix] of Object.entries(AMA_FIX)) if (!S[k]) { S[k] = 1; amaFixTowns(fix); }
     if (S && S.clubs && !S.mig0970 && typeof fxAddLower === 'function') {   // V.0.96.0-0.97.0: categorie inferiori all'estero (idempotente)
       S.mig0970 = 1; const k = fxAddLower(); if (k && typeof DB !== 'undefined' && DB) DB._idx = null;
