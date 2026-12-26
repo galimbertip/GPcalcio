@@ -8,7 +8,8 @@
   "https://en.wikipedia.org/wiki/2026–27_Scottish_League_One",
   "https://en.wikipedia.org/wiki/2026–27_Scottish_League_Two",
   "https://en.wikipedia.org/wiki/2026–27_Highland_Football_League",
-  "https://en.wikipedia.org/wiki/2026–27_Lowland_Football_League"
+  "https://en.wikipedia.org/wiki/2026–27_Lowland_Football_League",
+  "Wikipedia (en): Scottish football league system e pagine delle leghe di livello 6-10, stagione 2026–27"
  ],
  "transferWindows": {
   "summer": "2026-06-15..2026-09-01",
@@ -704,7 +705,14 @@
        "capacity": 2412,
        "bTeam": false
       }
-     ]
+     ],
+     "at": [
+      57.58,
+      -2.96
+     ],
+     "zona": "N",
+     "retro": 1,
+     "fam": "L5N"
     },
     {
      "name": "Lowland Football League East",
@@ -849,7 +857,14 @@
        "capacity": 3800,
        "bTeam": false
       }
-     ]
+     ],
+     "at": [
+      55.98,
+      -3.2
+     ],
+     "zona": "E",
+     "retro": 2,
+     "fam": "L5E"
     },
     {
      "name": "Lowland Football League West",
@@ -996,7 +1011,14 @@
        "capacity": 2000,
        "bTeam": false
       }
-     ]
+     ],
+     "at": [
+      55.79,
+      -4.29
+     ],
+     "zona": "W",
+     "retro": 2,
+     "fam": "L5W"
     }
    ],
    "teams": 51,
@@ -1008,6 +1030,1825 @@
    "foreignerRules": null,
    "bTeamsAllowed": true,
    "notes": "Lowland League split into East and West conferences from 2026-27 (Wikipedia). Celtic B (and other B teams) ineligible for promotion."
+  },
+  {
+   "name": "Livello 6 (leghe regionali)",
+   "level": 6,
+   "rv": 1,
+   "groups": [
+    {
+     "name": "North Caledonian League",
+     "at": [
+      57.75,
+      -4.14
+     ],
+     "zona": "N",
+     "retro": 0,
+     "fam": "NC",
+     "clubs": [
+      {
+       "name": "Alness United",
+       "city": "Alness",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bonar Bridge",
+       "city": "Bonar Bridge",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bunillidh Thistle",
+       "city": "Helmsdale",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Clachnacuddin A",
+       "city": "Inverness",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dingwall",
+       "city": "Dingwall",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Fort William",
+       "city": "Fort William",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Golspie Sutherland",
+       "city": "Golspie",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Halkirk United",
+       "city": "Halkirk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Inverness Athletic",
+       "city": "Inverness",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Inverness Thistle",
+       "city": "North Kessock",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Orkney",
+       "city": "Kirkwall",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "St Duthus",
+       "city": "Tain",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Thurso",
+       "city": "Thurso",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "North of Scotland League Premier Division",
+     "at": [
+      57.28,
+      -2.13
+     ],
+     "zona": "N",
+     "retro": 2,
+     "fam": "NS",
+     "clubs": [
+      {
+       "name": "Banks o' Dee A",
+       "city": "Aberdeen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bridge of Don Thistle",
+       "city": "Aberdeen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Buchanhaven Hearts",
+       "city": "Peterhead",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Colony Park",
+       "city": "Inverurie",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Culter",
+       "city": "Peterculter",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dyce",
+       "city": "Dyce",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "East End",
+       "city": "Aberdeen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ellon United",
+       "city": "Ellon",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hermes",
+       "city": "Bridge of Don",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Islavale",
+       "city": "Keith",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Longside",
+       "city": "Longside",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lossiemouth United",
+       "city": "Lossiemouth",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Maud",
+       "city": "Maud",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rothie Rovers",
+       "city": "Rothienorman",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Stonehaven",
+       "city": "Stonehaven",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sunnybank",
+       "city": "Aberdeen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "East of Scotland League Premier Division",
+     "at": [
+      55.96,
+      -3.24
+     ],
+     "zona": "E",
+     "retro": 3,
+     "fam": "EO",
+     "clubs": [
+      {
+       "name": "Armadale Thistle",
+       "city": "Armadale",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Blackburn United",
+       "city": "Blackburn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Camelon Juniors",
+       "city": "Falkirk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dunbar United",
+       "city": "Dunbar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dundonald Bluebell",
+       "city": "Cardenden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Edinburgh South",
+       "city": "Edinburgh",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Edinburgh University",
+       "city": "Edinburgh",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Haddington Athletic",
+       "city": "Haddington",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Jeanfield Swifts",
+       "city": "Perth",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Newtongrange Star",
+       "city": "Newtongrange",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Penicuik Athletic",
+       "city": "Penicuik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Preston Athletic",
+       "city": "Prestonpans",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sauchie Juniors",
+       "city": "Sauchie",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "St Andrews United",
+       "city": "St Andrews",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Thornton Hibs",
+       "city": "Thornton",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Whitburn",
+       "city": "Whitburn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Midlands League",
+     "at": [
+      56.47,
+      -2.97
+     ],
+     "zona": "E",
+     "retro": 0,
+     "fam": "MI",
+     "clubs": [
+      {
+       "name": "Arbroath Victoria",
+       "city": "Arbroath",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Blairgowrie",
+       "city": "Blairgowrie",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Brechin Victoria",
+       "city": "Brechin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Broughty Athletic",
+       "city": "Dundee",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Carnoustie Panmure",
+       "city": "Carnoustie",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Coupar Angus",
+       "city": "Coupar Angus",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Downfield",
+       "city": "Dundee",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dundee North End",
+       "city": "Dundee",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dundee St James",
+       "city": "Dundee",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dundee Violet",
+       "city": "Dundee",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "East Craigie",
+       "city": "Dundee",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Forfar United",
+       "city": "Forfar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Forfar West End",
+       "city": "Forfar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kirriemuir Thistle",
+       "city": "Kirriemuir",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Letham",
+       "city": "Perth",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lochee Harp",
+       "city": "Dundee",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Montrose Roselea",
+       "city": "Montrose",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Scone Thistle",
+       "city": "Scone",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tayport",
+       "city": "Tayport",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "South of Scotland League",
+     "at": [
+      54.99,
+      -3.83
+     ],
+     "zona": "W",
+     "retro": 0,
+     "fam": "SO",
+     "clubs": [
+      {
+       "name": "Abbey Vale",
+       "city": "New Abbey",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Annan Athletic Reserves",
+       "city": "Annan",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Creetown",
+       "city": "Creetown",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gretna 2008 Reserves",
+       "city": "Gretna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lochar Thistle",
+       "city": "Dumfries",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lochmaben",
+       "city": "Lochmaben",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mid-Annandale",
+       "city": "Lockerbie",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nithsdale Wanderers",
+       "city": "Sanquhar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Saltire City",
+       "city": "Carluke",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "St Cuthbert Wanderers",
+       "city": "Kirkcudbright",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Stranraer Reserves",
+       "city": "Stranraer",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Wigtown & Bladnoch",
+       "city": "Wigtown",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "West of Scotland League Premier Division",
+     "at": [
+      55.82,
+      -4.26
+     ],
+     "zona": "W",
+     "retro": 3,
+     "fam": "WE",
+     "clubs": [
+      {
+       "name": "Ardrossan Winton Rovers",
+       "city": "Ardrossan",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Arthurlie",
+       "city": "Barrhead",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Benburb",
+       "city": "Glasgow",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cumbernauld United",
+       "city": "Cumbernauld",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Darvel",
+       "city": "Darvel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Drumchapel United",
+       "city": "Glasgow",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Glenafton Athletic",
+       "city": "New Cumnock",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hurlford United",
+       "city": "Hurlford",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Irvine Meadow XI",
+       "city": "Irvine",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kilbirnie Ladeside",
+       "city": "Kilbirnie",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kirkintilloch Rob Roy",
+       "city": "Kirkintilloch",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rutherglen Glencairn",
+       "city": "Rutherglen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Shotts Bon Accord",
+       "city": "Shotts",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "St Cadoc's",
+       "city": "Newton Mearns",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "St Roch's",
+       "city": "Glasgow",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vale of Clyde",
+       "city": "Glasgow",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Livello 7",
+   "level": 7,
+   "rv": 1,
+   "groups": [
+    {
+     "name": "North of Scotland League Championship",
+     "at": [
+      57.6,
+      -2.55
+     ],
+     "zona": "N",
+     "retro": 0,
+     "fam": "NS",
+     "clubs": [
+      {
+       "name": "Banchory St Ternan",
+       "city": "Banchory",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Burghead Thistle",
+       "city": "Burghead",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cruden Bay",
+       "city": "Cruden Bay",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Deveronside",
+       "city": "Banff",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dufftown",
+       "city": "Dufftown",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Forres Thistle",
+       "city": "Forres",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Fraserburgh United",
+       "city": "Fraserburgh",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Glentanar",
+       "city": "Woodside",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hall Russell United",
+       "city": "Bridge of Don",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nairn St Ninian",
+       "city": "Nairn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "New Elgin",
+       "city": "Elgin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Newmachar United",
+       "city": "Newmachar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Stoneywood Parkvale",
+       "city": "Aberdeen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Westdyke",
+       "city": "Westhill",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Whitehills",
+       "city": "Whitehills",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "East of Scotland League First Division",
+     "at": [
+      56.02,
+      -3.2
+     ],
+     "zona": "E",
+     "retro": 3,
+     "fam": "EO",
+     "clubs": [
+      {
+       "name": "Bathgate Thistle",
+       "city": "Bathgate",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Coldstream",
+       "city": "Coldstream",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Crossgates Primrose",
+       "city": "Crossgates",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Easthouses Lily Miners Welfare",
+       "city": "Easthouses",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Glenrothes",
+       "city": "Glenrothes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Heriot-Watt University",
+       "city": "Edinburgh",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kennoway Star Hearts",
+       "city": "Kennoway",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kinnoull",
+       "city": "Perth",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kirkcaldy & Dysart",
+       "city": "Kirkcaldy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Leith Athletic",
+       "city": "Edinburgh",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lochgelly Albert",
+       "city": "Lochgelly",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lochore Welfare",
+       "city": "Lochore",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lothian Thistle Hutchison Vale",
+       "city": "Edinburgh",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Oakley United",
+       "city": "Oakley",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "West Calder United",
+       "city": "West Calder",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Whitehill Welfare",
+       "city": "Rosewell",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "West of Scotland League First Division",
+     "at": [
+      55.8,
+      -4.13
+     ],
+     "zona": "W",
+     "retro": 3,
+     "fam": "WE",
+     "clubs": [
+      {
+       "name": "Bellshill Athletic",
+       "city": "Bellshill",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Blantyre Victoria",
+       "city": "Blantyre",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bonnyton Thistle",
+       "city": "Kilmarnock",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cambuslang Rangers",
+       "city": "Cambuslang",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gartcairn",
+       "city": "Airdrie",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kilsyth Rangers",
+       "city": "Kilsyth",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lanark United",
+       "city": "Lanark",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lesmahagow Juniors",
+       "city": "Lesmahagow",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Maryhill",
+       "city": "Glasgow",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Maybole Juniors",
+       "city": "Maybole",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Neilston",
+       "city": "Neilston",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Petershill",
+       "city": "Glasgow",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Thorn Athletic",
+       "city": "Johnstone",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Thorniewood United",
+       "city": "Viewpark",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Threave Rovers",
+       "city": "Castle Douglas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Whitletts Victoria",
+       "city": "Ayr",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Livello 8",
+   "level": 8,
+   "rv": 1,
+   "groups": [
+    {
+     "name": "East of Scotland League Second Division Conference North West",
+     "at": [
+      55.97,
+      -3.52
+     ],
+     "zona": "E",
+     "retro": 0,
+     "fam": "EO",
+     "clubs": [
+      {
+       "name": "Burntisland Shipyard",
+       "city": "Burntisland",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cowdenbeath Central",
+       "city": "Cowdenbeath",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Fauldhouse United",
+       "city": "Fauldhouse",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Harthill Royal",
+       "city": "Harthill",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Inverkeithing Hillfield Swifts",
+       "city": "Inverkeithing",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Livingston Community",
+       "city": "Livingston",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Livingston United",
+       "city": "Livingston",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Luncarty",
+       "city": "Luncarty",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Newburgh",
+       "city": "Newburgh",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pumpherston",
+       "city": "Livingston",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Stirling University Reserves",
+       "city": "Stirling",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Stoneyburn",
+       "city": "Stoneyburn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "East of Scotland League Second Division Conference South East",
+     "at": [
+      55.9,
+      -3.13
+     ],
+     "zona": "E",
+     "retro": 0,
+     "fam": "EO",
+     "clubs": [
+      {
+       "name": "Arniston Rangers",
+       "city": "Gorebridge",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dalkeith Thistle",
+       "city": "Dalkeith",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Edinburgh College",
+       "city": "Edinburgh",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Edinburgh Community",
+       "city": "Edinburgh",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Edinburgh United",
+       "city": "Edinburgh",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hawick Royal Albert",
+       "city": "Hawick",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Linton Hotspur",
+       "city": "West Linton",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ormiston Primrose",
+       "city": "Ormiston",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tweedmouth Rangers",
+       "city": "Berwick upon Tweed",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tynecastle",
+       "city": "Edinburgh",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vale of Leithen",
+       "city": "Innerleithen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "West of Scotland League Second Division",
+     "at": [
+      55.87,
+      -4.26
+     ],
+     "zona": "W",
+     "retro": 3,
+     "fam": "WE",
+     "clubs": [
+      {
+       "name": "Ardeer Thistle",
+       "city": "Stevenston",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ashfield",
+       "city": "Glasgow",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Craigmark Burntonians",
+       "city": "Dalmellington",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dalry Thistle",
+       "city": "Dalry",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Easterhouse",
+       "city": "Glasgow",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Finnart",
+       "city": "Glasgow",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Forth Wanderers",
+       "city": "Forth",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Girvan",
+       "city": "Girvan",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Glasgow United",
+       "city": "Glasgow",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Glasgow University",
+       "city": "Glasgow",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Greenock Juniors",
+       "city": "Greenock",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kilsyth Athletic",
+       "city": "Kilsyth",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Knightswood",
+       "city": "Glasgow",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Larkhall Thistle",
+       "city": "Larkhall",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Port Glasgow Juniors",
+       "city": "Port Glasgow",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Yoker Athletic",
+       "city": "Clydebank",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Livello 9",
+   "level": 9,
+   "rv": 1,
+   "groups": [
+    {
+     "name": "West of Scotland League Third Division",
+     "at": [
+      55.76,
+      -4.26
+     ],
+     "zona": "W",
+     "retro": 2,
+     "fam": "WE",
+     "clubs": [
+      {
+       "name": "Carluke Rovers",
+       "city": "Carluke",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "East Kilbride Thistle",
+       "city": "East Kilbride",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "East Kilbride YM",
+       "city": "East Kilbride",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Eglinton",
+       "city": "Kilwinning",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Giffnock SC",
+       "city": "Giffnock",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Glasgow Perthshire",
+       "city": "Glasgow",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Glenvale",
+       "city": "Paisley",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Irvine Victoria",
+       "city": "Irvine",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kello Rovers",
+       "city": "Kirkconnel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lugar Boswell Thistle",
+       "city": "Lugar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Newmains United",
+       "city": "Newmains",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Royal Albert",
+       "city": "Stonehouse",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Saltcoats Victoria",
+       "city": "Saltcoats",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "St Anthony's",
+       "city": "Glasgow",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vale of Leven",
+       "city": "Alexandria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "West Park United",
+       "city": "Bishopbriggs",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Livello 10",
+   "level": 10,
+   "rv": 1,
+   "groups": [
+    {
+     "name": "West of Scotland League Fourth Division",
+     "at": [
+      55.82,
+      -4.24
+     ],
+     "zona": "W",
+     "retro": 0,
+     "fam": "WE",
+     "clubs": [
+      {
+       "name": "Annbank United",
+       "city": "Annbank",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Campbeltown Pupils",
+       "city": "Campbeltown",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Castlemilk",
+       "city": "Glasgow",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Eddlewood",
+       "city": "Hamilton",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gartcosh United",
+       "city": "Gartcosh",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rossvale",
+       "city": "Bishopbriggs",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "St Patrick's FP",
+       "city": "Dumbarton",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Wishaw",
+       "city": "Wishaw",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ]
   }
  ],
  "regionalBelow": [
@@ -1071,5 +2912,6 @@
    "format": "Regional youth leagues and the Scottish Youth Cup (U18)"
   }
  ],
- "youthNotes": "Scottish youth age groups U7-U19. Formats: U7-U8 4v4/5v5, U9-U11 7v7, U12 9v9, U13 and above 11v11. Old Firm B teams (Celtic B, Rangers B) play in the senior Lowland League. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
+ "youthNotes": "Scottish youth age groups U7-U19. Formats: U7-U8 4v4/5v5, U9-U11 7v7, U12 9v9, U13 and above 11v11. Old Firm B teams (Celtic B, Rangers B) play in the senior Lowland League. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27.",
+ "rv": 1
 }

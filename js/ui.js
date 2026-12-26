@@ -898,7 +898,7 @@ function cupsOverview() {
 VIEWS.mondo = () => {
   const my = (S.mode === 'coach' && S.coach && S.coach.job) ? club(S.coach.job.clubId) : (S.mode === 'exec' && S.exec && S.exec.job) ? club(S.exec.job.clubId) : myClub();
   if (SEL.tier == null && SEL.lg == null && my && my.nat) SEL.lg = my.lg;
-  const fx = SEL.lg && S.comps.find(c => c.lg === SEL.lg);
+  const fx = SEL.lg && FXL[SEL.lg] && S.comps.find(c => c.lg === SEL.lg);
   const ti = SEL.tier != null ? SEL.tier : (my && !my.nat ? my.tier : 0);
   const t = TIERS[ti];
   const comps = fx ? [fx] : S.comps.filter(c => c.tier === ti && !c.nat);
@@ -1529,6 +1529,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
+  ['V.0.126.0', ['Scozia con i club veri fino in fondo: 202 squadre nuove della stagione 2026/27, dalle Orcadi al confine inglese', 'In Scozia Nord, Est e Ovest hanno ognuna le proprie promozioni e retrocessioni', 'In Inghilterra e in Scozia le squadre riserve non possono salire nella categoria della prima squadra', 'Vale anche per la partita già iniziata: la tua squadra non cambia']],
   ['V.0.125.0', ['Inghilterra con i club veri fino alle leghe di contea: 1.442 squadre della stagione 2026/27 in 82 gironi, dalla Northern League alla Cornovaglia', 'In Inghilterra chi sale o scende finisce nel girone più vicino a casa, con le promozioni e le retrocessioni vere', 'Vale anche per la partita già iniziata: i club inventati diventano quelli veri, la tua squadra non cambia']],
   ['V.0.124.0', ['Vita: scegli chi vuoi fra parenti e amici (anche «Tutta la famiglia») e fate qualcosa insieme, dalla cena alla vacanza. Chi si trova bene si avvicina, chi non si sopporta discute', "Le amicizie crescono e cambiano: conoscente, amico, amico vero, amico di una vita. Si litiga, si fa pace, ci si perde e ci si ritrova", "Gli amori cominciano dai primi appuntamenti, a volte da un'amicizia, e hanno la loro storia con tappe, alti e bassi e ritorni", 'La pagina Vita ha due parti: «Le persone» e «Tu e il tempo libero». Tocca il nome di un amico per la vostra storia']],
   ['V.0.123.0', ["La pagina resta dov'è: dopo un'azione non torni più in cima, da cellulare e da PC, in ogni modalità", 'Le schede di club, giocatori e allenatori hanno sempre la X in alto e «Chiudi» in basso; si chiudono anche con Esc o toccando fuori', 'Da cellulare: Famiglia e amici, Carriera e Allenamento rifatti; la settimana di allenamento si vede tutta senza scorrere di lato', 'Le pagine lunghe hanno in alto un indice per saltare alla sezione che cerchi; Calendario, rose e mercato occupano molto meno spazio']],
