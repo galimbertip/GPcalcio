@@ -559,3 +559,15 @@ details.card>summary{cursor:pointer;min-height:28px}
   table.stack2{min-width:0 !important}
   table.stack2 td:has(button){flex-wrap:wrap;white-space:normal !important;gap:6px;justify-content:flex-end}
 }
+
+/* V.0.124.0 — gli affetti */
+.aff-tabs{display:flex;gap:6px;margin-bottom:12px}.aff-tabs button{flex:0 1 auto;border-radius:999px;padding:8px 16px}.aff-tabs button.on{background:#6d4ee6;color:#fff}
+.aff-q{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.aff-q button{border-radius:999px;padding:5px 12px;font-size:.82rem}
+.aff-ps{display:flex;flex-wrap:wrap;gap:8px}
+.aff-p{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:999px;border:1px solid var(--line);background:#1a1e2c;text-align:left;font-size:.9rem}
+.aff-p small{display:block;color:var(--mute);font-size:.72rem;line-height:1.1}.aff-p.on{border-color:#8b6cff;background:#6d4ee640;box-shadow:0 0 0 1px #8b6cff inset}
+.aff-a{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.aff-o{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:.88rem}
+.aff-b{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}.aff-b button{text-align:left;line-height:1.25}.aff-b small{display:block;color:var(--mute);font-size:.76rem}
+.aff-l{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.aff-tp{border-left:2px solid #6d4ee6;margin:8px 0 8px 6px;padding-left:12px}.aff-tp>div{display:flex;gap:10px;padding:3px 0;font-size:.88rem}.aff-tp .mute{flex:none;min-width:62px}
+@media (max-width:760px){.aff-tabs button{flex:1}.aff-b{grid-template-columns:1fr 1fr}}

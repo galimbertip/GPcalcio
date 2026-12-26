@@ -65,8 +65,8 @@ function scrFit() {
   tds.forEach(td => { const n = td.textContent.trim().length, l = (td.dataset.l || '').length; if (td.querySelector('button,select,input') || n + l > 21) td.classList.add('wide'); else if (n && n < 4 && l && l < 4) td.classList.add('tiny'); });
   tds.filter(td => td.scrollWidth > td.clientWidth + 1).forEach(td => td.classList.add('wide'));   // prima si misura tutto, poi si cambia
   // indice: solo nelle pagine lunghe con tante schede
-  if (/^(posta|partita|tattica|form|squadra)$/.test(VIEW)) return;
-  const L = []; v.querySelectorAll('h3').forEach(h => { const c = h.closest('.card'); if (!c || L.some(x => x[1].contains(c)) || (c.parentElement && c.parentElement.closest('.card'))) return; const t = h.textContent.replace(/\(.*?\)|[—·:].*$/g, '').replace(/^[^\p{L}\d]+/u, '').trim(); if (t) L.push([t, c]); });
+  if (/^(posta|partita|tattica|form|squadra|vita)$/.test(VIEW)) return;
+  const L = []; v.querySelectorAll('h3').forEach(h => { const c = h.closest('.card'); if (!c || !c.offsetParent || L.some(x => x[1].contains(c)) || (c.parentElement && c.parentElement.closest('.card'))) return; const t = h.textContent.replace(/\(.*?\)|[—·:].*$/g, '').replace(/^[^\p{L}\d]+/u, '').trim(); if (t) L.push([t, c]); });
   if (L.length < 4 || v.scrollHeight < v.clientHeight * 2.2) return;
   const n = document.createElement('nav'); n.className = 'sez';
   L.forEach(([t, c]) => { const b = document.createElement('button'); b.textContent = t; b.onclick = () => v.scrollTo({ top: v.scrollTop + c.getBoundingClientRect().top - v.getBoundingClientRect().top - n.offsetHeight - 8, behavior: 'smooth' }); n.appendChild(b); });

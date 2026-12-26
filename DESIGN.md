@@ -1854,6 +1854,16 @@ Nella pagina Social, "Giornali e televisioni che ti seguono" e "Chi parla della 
 - **Telefono:** la settimana di allenamento gira (giorni in verticale, sedute in orizzontale), anche nel programma dell'allenatore; Famiglia e amici, storico della Carriera, Simpatie e Calendario hanno schede basse; le tabelle a schede mettono due valori per riga (`stack2`, quattro per gli attributi). Nelle pagine lunghe con almeno quattro sezioni c'è l'indice in alto.
 - **Errori corretti:** le tabelle `stack` senza intestazione perdevano la prima riga e la usavano come etichetta (Richieste alla società, Cosa migliora ogni extra, Dirigenza); `stack` e `stack2` insieme si sovrapponevano (Rosa del DS); il pulsante «Offerta» usciva dallo schermo nel mercato; l'età degli allenatori liberi aveva i decimali.
 
+## V.0.124.0 — gli affetti
+
+File nuovo `js/affetti.js` (dati in `S.vita`, uguale in tutte le modalità; dopo `conti.js`, prima di `schermo.js`).
+- **Insieme (azioni di gruppo).** In Vita si toccano le persone (chi ti sta accanto, figli, genitori, fratelli, amici; scorciatoie «Tutta la famiglia», «Chi vive con te», «Tutti gli amici») e si sceglie fra 13 attività (`AFF_G`). Contano età, distanza, stagione e soldi; gli amici pagano per sé, se non offri tu. Qualcuno può non venire. Effetti su ognuno e **fra di loro**: `S.vita.trio` tiene quanto vanno d'accordo a due a due. Al massimo due uscite di gruppo a settimana; vedersi due volte nella stessa settimana vale la metà.
+- **Amicizie a tappe** (`st` 1-4): conoscente, amico, amico vero, amico di una vita. Servono rapporto (`v`) e cose vissute insieme (`pt`, che non si perdono). Più il legame è forte, più lentamente si raffredda; trascurato, scende di tappa fino a «Persi di vista» (`S.vita.persi`), da cui si può ricontattare. Ogni amico ha un carattere.
+- **Momenti:** ha bisogno di te, un litigio, la pace, chi si rivede, due che non si parlano (anche in famiglia), due amici che si mettono insieme (e a volte si lasciano).
+- **Amori:** si comincia frequentandosi (`partner.fq`), poi si decide se stare insieme; se non scatta finisce lì. Un'amicizia può diventare amore («Un'uscita a due», «Le dici cosa provi») o no. Fasi della storia, abitudine, gelosia, ritorni di fiamma, e la linea del tempo «La vostra storia». Solo fra maggiorenni.
+- **Pagina Vita** in due linguette. Le vecchie azioni «Tutti insieme» della famiglia sono confluite nelle azioni di gruppo.
+- **Salvataggi di prima:** gli amici prendono tappa e carattere al primo caricamento (`affFix`), senza perdere nessuno.
+
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
   - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0), ~~Emilia-Romagna~~ (V.0.113.0), ~~Toscana~~ (V.0.114.0), ~~Umbria~~ (V.0.104.0, senza Terza), ~~Marche~~ (V.0.115.0), ~~Lazio~~ (V.0.116.0), ~~Abruzzo~~ e ~~Molise~~ (V.0.117.0, in Molise non c'è la Terza), ~~Campania~~ (V.0.118.0), ~~Puglia~~ (V.0.119.0), ~~Basilicata~~ (V.0.105.0, controllata in V.0.120.0: non c'è la Terza), ~~Calabria~~ (V.0.120.0), ~~Sicilia~~ (V.0.121.0), ~~Sardegna~~ (V.0.122.0). Dove Promozione e Prima sono parziali si completano nello stesso giro.
@@ -1906,8 +1916,8 @@ Nella pagina Social, "Giornali e televisioni che ti seguono" e "Chi parla della 
   - ~~**Revisione da cellulare.** Le pagine Famiglia e amicizie, Carriera e Allenamenti si vedono male da smartphone: vanno riviste per lo schermo stretto, e poi controllate tutte le altre, in ogni modalità.~~ (V.0.123.0)
   - ~~**Sempre un tasto per uscire.** A volte, aprendo un club o un personaggio (PNG), manca il pulsante per chiudere la schermata: ogni scheda deve averlo, sempre visibile, da cellulare e da PC.~~ (V.0.123.0)
   - ~~**La pagina resta dov'è.** In qualsiasi schermata, cliccando un'azione l'app torna in cima (esempio: in Vita passi una giornata con tuo padre e devi riscendere per scegliere il familiare dopo). Dopo un'azione lo scorrimento resta dov'era; si torna su solo cambiando pagina. Da cellulare e da PC.~~ (V.0.123.0)
-  - **Azioni di gruppo con parenti e amici.** Oggi ci sono solo azioni individuali: poter selezionare più parenti o più amici (o «tutta la famiglia») e fare una cosa insieme, con effetti su ognuno e tra di loro.
-  - **Le relazioni che evolvono.** Manca l'evoluzione delle amicizie: conoscente, amico, amico vero, oppure una storia d'amore, con tappe, alti e bassi, allontanamenti e ritorni. Da ripensare insieme alla pagina Vita.
+  - ~~**Azioni di gruppo con parenti e amici.** Oggi ci sono solo azioni individuali: poter selezionare più parenti o più amici (o «tutta la famiglia») e fare una cosa insieme, con effetti su ognuno e tra di loro.~~ (V.0.124.0)
+  - ~~**Le relazioni che evolvono.** Manca l'evoluzione delle amicizie: conoscente, amico, amico vero, oppure una storia d'amore, con tappe, alti e bassi, allontanamenti e ritorni. Da ripensare insieme alla pagina Vita.~~ (V.0.124.0)
 
 ## Note tecniche
 - JavaScript puro, nessuna libreria. PWA installabile con icona. GitHub Pages.
