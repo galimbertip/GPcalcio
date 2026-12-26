@@ -157,7 +157,7 @@ function fxPromote(tabs, notes) {
     const steps = []; for (let L = 0; L < lv.length - 1; L++) { const u = lv[L], d = lv[L + 1]; if (u.every(l => l.z) && d.every(l => l.z)) [...new Set(u.map(l => l.z))].forEach(z => steps.push([L, u.filter(l => l.z === z), d.filter(l => l.z === z)]));
       else if (wing && u.every(l => l.fam) && d.every(l => l.fam)) [...new Set(u.map(l => l.fam))].forEach(f => steps.push([L, u.filter(l => l.fam === f), d.filter(l => l.fam === f)])); else steps.push([L, u, d]); }
     // le squadre riserve non salgono nella categoria della prima squadra (o sopra)
-    const fall = new Map(), byName = new Map(), stuck = (id, L) => { const c = S.clubs[id], m = /^(.*) (Reserves|Development|Colts|U2\d|II|III|[A-D2-6])$/.exec(c.name); if (!m) return false; if (!byName.size) S.clubs.forEach(z => { if (z.nat === n.nat) byName.set(z.name, z); }); const p = byName.get(m[1]); return !!p && (fall.has(p.id) ? fall.get(p.id) : (FXL[p.lg] || {}).lv) >= L; };
+    const fall = new Map(), byName = new Map(), stuck = (id, L) => { const c = S.clubs[id], m = /^(.*) (Reserves|Development|Colts|U2\d|II|III|1[b-e]|[A-F2-6])$/.exec(c.name); if (!m) return false; if (!byName.size) S.clubs.forEach(z => { if (z.nat === n.nat) byName.set(z.name, z); }); const p = byName.get(m[1]); return !!p && (fall.has(p.id) ? fall.get(p.id) : (FXL[p.lg] || {}).lv) >= L; };
     // V.0.129.0: conta anche la prima squadra appena retrocessa (fall): se scende nella categoria della seconda, è la seconda a retrocedere
     const last = (t, k, L) => { const f = t.filter(x => stuck(x.id, L)).slice(-k).map(x => x.id); for (let i = t.length - 1; i >= 0 && f.length < k; i--) if (!f.includes(t[i].id)) f.push(t[i].id); return f; };
     // V.0.127.0: nei paesi divisi per zone ogni club ha un girone «di casa» (il suo Land): quando cambia categoria torna lì, non dove l'ha portato l'ultimo posto libero
@@ -221,8 +221,10 @@ function fxPromote(tabs, notes) {
       if (km(i, b[2]) + km(j, a[2]) < km(i, a[2]) + km(j, b[2]) - 1) { const l = a[2]; a[2] = b[2]; b[2] = l; ch = 1; } } }
     late.forEach(([id, L, l]) => put(id, L, l));
     // V.0.133.0: nelle zone chiuse i gironi dell'ultimo livello restano pari tra loro (Turchia: una provincia con due gironi non ne ha uno mezzo vuoto)
-    if (flex) { const ls = lv[lv.length - 1], me = typeof vitaClubNow === 'function' ? vitaClubNow() : null, gap = l => (cnt[l.id] || 0) - l.size;
-      [...new Set(ls.map(l => l.z))].forEach(z => { const g = ls.filter(l => l.z === z); for (let k = 0; z && g.length > 1 && k < 9; k++) { g.sort((x, y) => gap(x) - gap(y)); const lo = g[0], hi = g[g.length - 1]; if (gap(hi) - gap(lo) < 2) break;
+    // V.0.135.0: ogni zona ha il suo ultimo livello (Austria: Vienna si ferma al settimo, il Vorarlberg arriva all'undicesimo)
+    if (flex) { const lz = {}, me = typeof vitaClubNow === 'function' ? vitaClubNow() : null, gap = l => (cnt[l.id] || 0) - l.size;
+      lv.forEach(ls => ls.forEach(l => { if (l.z) lz[l.z] = l.lv; }));
+      Object.keys(lz).forEach(z => { const g = lv[lz[z]].filter(l => l.z === z); for (let k = 0; z && g.length > 1 && k < 9; k++) { g.sort((x, y) => gap(x) - gap(y)); const lo = g[0], hi = g[g.length - 1]; if (gap(hi) - gap(lo) < 2) break;
         const c = S.clubs.filter(q => q.lg === hi.id && q.id !== me).pop(); if (!c) break; c.lg = lo.id; c.tier = lo.eq; c.girone = ix[lo.id]; cnt[lo.id] = (cnt[lo.id] || 0) + 1; cnt[hi.id]--; } }); }
   });
   FX.forEach(n => { const t = tabs[n.lg[0].id]; if (t && t.length && n.lg[0].ng === 1) notes[t[0].id] = 'Campione di ' + n.paese; });
