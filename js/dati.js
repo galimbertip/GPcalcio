@@ -221,6 +221,9 @@ const AMA_FIX = {
     'Arboris Belli': ['Bari', 'Alberobello'], 'Atletico Gargano': ['Bari', 'Vieste'], 'Don Uva': ['Bari', 'Bisceglie'], 'San Marco': ['Bari', 'San Marco in Lamis'],
     'Atletico Tricase': ['Bari', 'Tricase'], 'Ruffano': ['Bari', 'Ruffano'], 'San Vito': ['Bari', 'San Vito dei Normanni'], 'Sava': ['Bari', 'Sava'],
     'Sporting Oria': ['Bari', 'Oria'], 'Terre di Acaya e Roca': ['Bari', 'Vernole'], 'Real Siti': ['Foggia', 'Stornarella'] },
+  mig1200: {
+    'Admo Pro Pellaro': ['Cosenza', 'Reggio Calabria'], 'Deliese': ['Cosenza', 'Delianuova'], 'Isola Capo Rizzuto': ['Cosenza', 'Isola di Capo Rizzuto'], 'Nuova Ada': ['Catanzaro', 'Dasà'],
+    'Prasar': ['Lamezia Terme', 'Catanzaro'] },
 };
 /* V.0.108.0: club che ora hanno il nome di oggi. Nei salvataggi di prima si rinominano, altrimenti a fine stagione,
    quando le categorie si completano coi club veri, entrerebbero una seconda volta col nome nuovo. */
