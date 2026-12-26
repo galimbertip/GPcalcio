@@ -152,7 +152,10 @@ function fxPromote(tabs, notes) {
   FX.forEach(n => {
     const lv = fxLevels(n), moves = [];
     // V.0.126.0: piramidi separate per zona (Scozia: Nord, Est, Ovest): ognuna promuove e retrocede per conto suo; rel = retrocesse di quel girone
-    const steps = []; for (let L = 0; L < lv.length - 1; L++) { const u = lv[L], d = lv[L + 1]; if (u.every(l => l.z) && d.every(l => l.z)) [...new Set(u.map(l => l.z))].forEach(z => steps.push([L, u.filter(l => l.z === z), d.filter(l => l.z === z)])); else steps.push([L, u, d]); }
+    // V.0.132.0: ali separate anche nei livelli nazionali (Belgio: fiamminga e vallona): le province sotto stanno ognuna in un'ala
+    const wing = lv.some(ls => ls.every(l => !l.z && l.fam));
+    const steps = []; for (let L = 0; L < lv.length - 1; L++) { const u = lv[L], d = lv[L + 1]; if (u.every(l => l.z) && d.every(l => l.z)) [...new Set(u.map(l => l.z))].forEach(z => steps.push([L, u.filter(l => l.z === z), d.filter(l => l.z === z)]));
+      else if (wing && u.every(l => l.fam) && d.every(l => l.fam)) [...new Set(u.map(l => l.fam))].forEach(f => steps.push([L, u.filter(l => l.fam === f), d.filter(l => l.fam === f)])); else steps.push([L, u, d]); }
     // le squadre riserve non salgono nella categoria della prima squadra (o sopra)
     const fall = new Map(), byName = new Map(), stuck = (id, L) => { const c = S.clubs[id], m = /^(.*) (Reserves|Development|Colts|U2\d|II|III|[ABC2-4])$/.exec(c.name); if (!m) return false; if (!byName.size) S.clubs.forEach(z => { if (z.nat === n.nat) byName.set(z.name, z); }); const p = byName.get(m[1]); return !!p && (fall.has(p.id) ? fall.get(p.id) : (FXL[p.lg] || {}).lv) >= L; };
     // V.0.129.0: conta anche la prima squadra appena retrocessa (fall): se scende nella categoria della seconda, è la seconda a retrocedere
@@ -163,15 +166,21 @@ function fxPromote(tabs, notes) {
     const from = id => home.get(S.clubs[id].name) || FXL[S.clubs[id].lg] || {};
     // V.0.128.0: comunità chiuse sotto un livello nazionale (Spagna): se a una comunità ne arrivano più di quante ne salgono, ne retrocedono altrettante in più (e viceversa)
     const flex = lv.some((ls, i) => i && ls.every(l => l.z) && lv[i - 1].every(l => !l.z && l.rel != null)), bal = {};
-    if (flex) reg.forEach(l => { bal[l.z] = (bal[l.z] || 0) + S.clubs.filter(c => c.lg === l.id).length - l.size; });   // un girone rimasto più grande o più piccolo torna alla misura giusta
     const quota = (b, i, n) => Math.trunc(b / n) + (i < Math.abs(b % n) ? Math.sign(b) : 0);   // V.0.129.0: una regione con più gironi (Francia) divide tra loro le retrocesse in più o in meno
+    const side = (id, ls) => { const h = from(id); if (h.z && ls.every(l => l.z)) return h.z; return ls.some(l => l.fam === h.fam) ? h.fam : ls[0].fam; };
     for (const [L, up, dn] of steps) {
+      const key = flex && (up[0].z || (wing && up[0].fam)) || null;
+      if (key) {   // la zona (o l'ala) torna alla misura giusta: quante squadre ha in più o in meno, contati i passaggi già decisi con la categoria sopra e i gironi rimasti storti
+        const now = id => FXL[S.clubs[id].lg] || {}, mine = new Set(up.map(l => l.id));
+        bal[key] = S.clubs.filter(c => mine.has(c.lg)).length - up.reduce((s, l) => s + l.size, 0)
+          + moves.filter(m => m[1] === L && now(m[0]).lv < L && side(m[0], lv[L]) === key).length - moves.filter(m => m[1] === L - 1 && mine.has(S.clubs[m[0]].lg)).length;
+      }
       const rule = up[0].rule; if (!rule || !rule[0] || !dn.length) continue;
       const own = l => tabs[l.id] && tabs[l.id].filter(r => (S.clubs[r.id] || {}).lg === l.id);   // nell'anno di una raccolta nuova un club può essere già passato altrove
       const T = up.map(own), B = dn.map(own).filter(t => t && t.length);
       if (T.some(t => !t || !t.length) || !B.length) continue;           // salvataggi di prima: la categoria sotto non c'è
       const per = B.length < dn.length ? Math.min(rule[0], Math.max(1, Math.floor(3 * B.length / T.length))) : rule[0], kind = rule[1], Ln = up[0].lvName || up[0].name, Dn = dn[0].lvName || dn[0].name;
-      const down = T.flatMap((t, i) => { const k = up[i].rel == null ? per : flex && up[i].z ? Math.max(0, up[i].rel + quota(bal[up[i].z] || 0, i, up.length)) : Math.min(per, up[i].rel); return k ? last(t, k, L) : []; }), need = flex && up[0].z ? Math.max(0, down.length - (bal[up[0].z] || 0)) : down.length;
+      const down = T.flatMap((t, i) => { const k = up[i].rel == null ? per : key ? Math.max(0, up[i].rel + quota(bal[key] || 0, i, up.length)) : Math.min(per, up[i].rel); return k ? last(t, k, L) : []; }), need = key ? Math.max(0, down.length - (bal[key] || 0)) : down.length;
       const rank = []; B.forEach(t => t.forEach((r, i) => rank.push({ id: r.id, pos: i, ppg: r.pt / Math.max(1, r.g), dr: r.gf - r.gs })));
       rank.sort((a, b) => a.pos - b.pos || b.ppg - a.ppg || b.dr - a.dr);
       for (let i = rank.length - 1; i >= 0; i--) if (stuck(rank[i].id, L)) rank.splice(i, 1);
@@ -189,7 +198,6 @@ function fxPromote(tabs, notes) {
         if (s.w === b) { down.push(a); ups.push(b); notes[b] = 'Promossa in ' + Ln + ' vincendo lo spareggio'; notes[a] = 'Retrocessa in ' + Dn + ' dopo lo spareggio'; }
         else notes[a] = 'Salva allo spareggio';
       }
-      if (flex && !up[0].z && dn[0].z) { down.forEach(id => { const z = from(id).z; bal[z] = (bal[z] || 0) + 1; }); ups.forEach(id => { const z = (FXL[S.clubs[id].lg] || {}).z; bal[z] = (bal[z] || 0) - 1; }); }
       down.forEach(id => { fall.set(id, L + 1); moves.push([id, L + 1]); notes[id] = notes[id] || 'Retrocessa in ' + Dn; });
       ups.forEach(id => { moves.push([id, L]); notes[id] = notes[id] || 'Promossa in ' + Ln; });
     }
@@ -199,12 +207,13 @@ function fxPromote(tabs, notes) {
     S.clubs.forEach(z => { if (z.nat === n.nat && !moving.has(z.id)) cnt[z.lg] = (cnt[z.lg] || 0) + 1; });
     const put = (id, L, l) => { const c = S.clubs[id], wasUp = (FXL[c.lg] || {}).lv > L; c.lg = l.id; c.tier = l.eq; c.girone = ix[l.id];
       const h = c.hist && c.hist[c.hist.length - 1]; if (h) h.e = wasUp ? 'P' : 'R'; };
-    const far = (a, b) => (a.fam && a.fam === b.fam ? 0.01 : 1) * (((a.at[0] - b.at[0]) * 111) ** 2 + ((a.at[1] - b.at[1]) * 70) ** 2) + (a.z && b.z && a.z !== b.z ? 1e7 : 0), late = [];
+    const split = (a, b) => wing && a.fam && b.fam && a.fam !== b.fam;
+    const far = (a, b) => (a.fam && a.fam === b.fam ? 0.01 : 1) * (((a.at[0] - b.at[0]) * 111) ** 2 + ((a.at[1] - b.at[1]) * 70) ** 2) + ((a.z && b.z && a.z !== b.z) || split(a, b) ? 1e7 : 0), late = [];
     lv.forEach((ls, L) => {
       const mv = moves.filter(m => m[1] === L); if (!mv.length) return;
-      const pr = []; if (ls.length > 1) mv.forEach(([id]) => { const o = from(id); if (o.at) ls.forEach(l => { if (l.at && !(flex && o.z && l.z && o.z !== l.z)) pr.push([far(o, l), id, l]); }); });
+      const pr = []; if (ls.length > 1) mv.forEach(([id]) => { const o = from(id); if (o.at) ls.forEach(l => { if (l.at && !(flex && o.z && l.z && o.z !== l.z) && !split(o, l)) pr.push([far(o, l), id, l]); }); });
       const done = new Set(); pr.sort((a, b) => a[0] - b[0]).forEach(([, id, l]) => { if (done.has(id) || (cnt[l.id] || 0) >= l.size) return; done.add(id); late.push([id, L, l]); cnt[l.id] = (cnt[l.id] || 0) + 1; });
-      mv.forEach(([id]) => { if (done.has(id)) return; const z = flex && from(id).z, in_ = z ? ls.filter(l => l.z === z) : [], l = (in_.length ? in_ : ls).slice().sort((a, b) => ((cnt[a.id] || 0) - a.size) - ((cnt[b.id] || 0) - b.size))[0]; late.push([id, L, l]); cnt[l.id] = (cnt[l.id] || 0) + 1; });
+      mv.forEach(([id]) => { if (done.has(id)) return; const z = flex && from(id).z, own = z ? ls.filter(l => l.z === z) : [], in_ = own.length || !wing ? own : ls.filter(l => !split(from(id), l)), l = (in_.length ? in_ : ls).slice().sort((a, b) => ((cnt[a.id] || 0) - a.size) - ((cnt[b.id] || 0) - b.size))[0]; late.push([id, L, l]); cnt[l.id] = (cnt[l.id] || 0) + 1; });
     });
     // scambi a due finché i viaggi si accorciano (niente club dello Yorkshire in Cornovaglia)
     const pos = late.map(([id]) => from(id)), km = (i, l) => pos[i].at && l.at ? far(pos[i], l) : 0;
