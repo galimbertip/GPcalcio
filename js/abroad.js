@@ -220,6 +220,10 @@ function fxPromote(tabs, notes) {
     for (let turn = 0, ch = 1; ch && turn < 12; turn++) { ch = 0; for (let i = 0; i < late.length; i++) for (let j = i + 1; j < late.length; j++) { const a = late[i], b = late[j]; if (a[1] !== b[1] || a[2] === b[2]) continue;
       if (km(i, b[2]) + km(j, a[2]) < km(i, a[2]) + km(j, b[2]) - 1) { const l = a[2]; a[2] = b[2]; b[2] = l; ch = 1; } } }
     late.forEach(([id, L, l]) => put(id, L, l));
+    // V.0.133.0: nelle zone chiuse i gironi dell'ultimo livello restano pari tra loro (Turchia: una provincia con due gironi non ne ha uno mezzo vuoto)
+    if (flex) { const ls = lv[lv.length - 1], me = typeof vitaClubNow === 'function' ? vitaClubNow() : null, gap = l => (cnt[l.id] || 0) - l.size;
+      [...new Set(ls.map(l => l.z))].forEach(z => { const g = ls.filter(l => l.z === z); for (let k = 0; z && g.length > 1 && k < 9; k++) { g.sort((x, y) => gap(x) - gap(y)); const lo = g[0], hi = g[g.length - 1]; if (gap(hi) - gap(lo) < 2) break;
+        const c = S.clubs.filter(q => q.lg === hi.id && q.id !== me).pop(); if (!c) break; c.lg = lo.id; c.tier = lo.eq; c.girone = ix[lo.id]; cnt[lo.id] = (cnt[lo.id] || 0) + 1; cnt[hi.id]--; } }); }
   });
   FX.forEach(n => { const t = tabs[n.lg[0].id]; if (t && t.length && n.lg[0].ng === 1) notes[t[0].id] = 'Campione di ' + n.paese; });
   // forza dei club esteri senza rosa: tornano piano verso il livello del loro campionato

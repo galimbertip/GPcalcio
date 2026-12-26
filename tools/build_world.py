@@ -41,7 +41,7 @@ ORDER = list(C.keys())
 # regole dei livelli aggiunti con la seconda raccolta (V.0.24.1): retrocesse per girone del livello sopra
 RX = {'ESP': {3: [4, None], 4: [4, None]}, 'ENG': {5: [4, None], 6: [4, None], 7: [4, None], 8: [2, None]}, 'CZE': {0: [2, None]}, 'DEN': {0: [2, None], 1: [2, None]}, 'CRO': {0: [1, None]}, 'UKR': {0: [2, None], 1: [2, None]}, 'POL': {0: [3, None], 1: [3, None]},
       'SRB': {0: [2, None]}, 'NOR': {0: [2, None], 1: [2, None]}, 'SWE': {0: [2, None]}, 'ROU': {0: [2, None], 1: [4, None]}, 'MEX': {0: [0, None], 1: [2, None]},
-      'JPN': {0: [3, None], 1: [2, None]}, 'KSA': {0: [3, None]}, 'GRE': {1: [4, None]}, 'BRA': {2: [4, None]}, 'AUT': {1: [3, None]}, 'GER': {2: [4, None], 3: [3, None], 4: [4, None]},
+      'JPN': {0: [3, None], 1: [2, None]}, 'KSA': {0: [3, None]}, 'GRE': {1: [4, None]}, 'TUR': {3: [2, None], 4: [4, None]}, 'BRA': {2: [4, None]}, 'AUT': {1: [3, None]}, 'GER': {2: [4, None], 3: [3, None], 4: [4, None]},
       'SCO': {3: [1, None], 4: [1, None], 5: [3, None], 6: [3, None], 7: [3, None], 8: [2, None]}, 'USA': {0: [0, None], 1: [0, None], 2: [0, None], 3: [0, None]}}
 
 HEX = {'white': '#ffffff', 'red': '#c8102e', 'blue': '#003da5', 'black': '#111111', 'yellow': '#ffd100', 'green': '#00843d', 'navy': '#14254a', 'sky blue': '#6cabdd',
@@ -116,7 +116,6 @@ ISO = {'ENG': 'GB', 'SCO': 'GB', 'ESP': 'ES', 'GER': 'DE', 'FRA': 'FR', 'POR': '
 def _L(*xs): return [(n, g, p, None, 0) for (n, g, p) in xs]
 GEN = {
  # ENG (V.0.125.0), SCO (V.0.126.0) e GER (V.0.127.0, fino al sesto livello): club veri fino all'ultimo livello (data/leagues, livelli con rv)
- 'TUR': _L(('Bölgesel Amatör Lig', 4, 14), ('Süper Amatör Lig', 4, 14), ('1. Amatör Lig', 4, 12), ('2. Amatör Lig', 3, 12)),
  'SUI': _L(('1. Liga Classic', 3, 16), ('2. Liga Interregional', 4, 14), ('2. Liga', 4, 14), ('3. Liga', 4, 12), ('4. Liga', 3, 12), ('5. Liga', 3, 10)),
  'AUT': [('Landesliga', 4, 16, [('Landesliga Niederösterreich', ['03']), ('Landesliga Oberösterreich', ['04']), ('Landesliga Steiermark', ['06']), ('Tiroler Liga', ['07'])], 0)]
         + _L(('Gebietsliga / Oberliga', 4, 14), ('Unterliga', 4, 14), ('1. Klasse', 4, 12), ('2. Klasse', 3, 12)),
