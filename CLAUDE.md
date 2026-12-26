@@ -56,6 +56,13 @@ python3 tools/check_page.py       # atteso: "[]" e "V.x.y.z <numero club> functi
 ```
 Per guardare una schermata: un piccolo script Playwright che apre `http://localhost:8765/index.html` (con `python3 -m http.server 8765`), chiama `newGame({...})`, `bootGame()`, `render()` e fa lo screenshot.
 
+## Grafica con GPverse Graphics Service
+- Gli strumenti `gpverse-graphics` (collegati da `.mcp.json`) servono per i disegni: copertine, sfondi, personaggi, trofei. Prima di ogni disegno controlla `quota_status`, di' a Paolo il costo in neuroni e aspetta il suo sì.
+- **Non sostituire** ciò che il gioco ha già: icone `uiIcon`, marchio `nvMark`, logo GPverse, stemmi, maglie, volti (`volto.js`).
+- Colori: fondo #14161d, viola #2a1458 e #7c4dff, oro #d4a017. Niente loghi, stemmi o divise riconoscibili di squadre vere.
+- App leggera: ogni disegno in WebP sotto i 150 KB, dentro `img/`, aggiunto a `FILES` in `sw.js` e a `tools/build_artifact.py` (che oggi incorpora solo CSS, font e JS).
+- Sul computer serve `gpverse-engine` nella cartella personale (o la variabile `GPVERSE_ENGINE`) e la chiave salvata con `client/salva_chiave.py`. La chiave non va mai scritta nel progetto.
+
 ## Rilascio di una versione (sempre in quest'ordine)
 1. **Versione**: `sed -i 's/V\.0\.134\.0/V.0.135.0/g' sw.js index.html manifest.webmanifest README.md` e `sed -i "s/version: 'V.0.134.0'/version: 'V.0.135.0'/" js/engine.js`.
 2. **DESIGN.md**: nuova sezione `## V.x.y.z — titolo` subito prima di `## Roadmap`; barra le voci fatte della roadmap.
