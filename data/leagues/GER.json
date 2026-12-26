@@ -12,7 +12,9 @@
   "https://www.diefalsche9.de/die-teilnehmer-der-regionalliga-west-2026-27/",
   "https://www.dfb.de/news/vorrundengruppen-in-dfb-nachwuchsligen-stehen-fest",
   "https://www.diefalsche9.de/die-teilnehmer-der-bayernliga-2026-27/",
-  "https://www.diefalsche9.de/die-teilnehmer-der-oberliga-baden-wuerttemberg-2026-27/"
+  "https://www.diefalsche9.de/die-teilnehmer-der-oberliga-baden-wuerttemberg-2026-27/",
+  "Wikipedia (en): 2026–27 Oberliga",
+  "Wikipedia (de): pagine dei campionati di sesto livello, stagione 2026/27 (Südbaden ricostruita da 2025/26, promozioni e retrocessioni)"
  ],
  "transferWindows": {
   "summer": "2026-07-01..2026-09-01",
@@ -36,7 +38,8 @@
        ],
        "stadium": "WWK Arena",
        "capacity": 30660,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "1. FC Union Berlin",
@@ -47,7 +50,8 @@
        ],
        "stadium": "Stadion An der Alten Försterei",
        "capacity": 22012,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Werder Bremen",
@@ -58,7 +62,8 @@
        ],
        "stadium": "Weserstadion",
        "capacity": 42100,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 10
       },
       {
        "name": "Borussia Dortmund",
@@ -69,7 +74,8 @@
        ],
        "stadium": "Signal Iduna Park",
        "capacity": 81365,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "SV Elversberg",
@@ -80,7 +86,8 @@
        ],
        "stadium": "Waldstadion an der Kaiserlinde",
        "capacity": 10000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "Eintracht Frankfurt",
@@ -92,7 +99,8 @@
        ],
        "stadium": "Deutsche Bank Park",
        "capacity": 59500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "SC Freiburg",
@@ -103,7 +111,8 @@
        ],
        "stadium": "Europa-Park Stadion",
        "capacity": 34700,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Hamburger SV",
@@ -115,7 +124,8 @@
        ],
        "stadium": "Volksparkstadion",
        "capacity": 57000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "TSG Hoffenheim",
@@ -126,7 +136,8 @@
        ],
        "stadium": "PreZero Arena",
        "capacity": 30150,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "1. FC Köln",
@@ -137,7 +148,8 @@
        ],
        "stadium": "RheinEnergieStadion",
        "capacity": 49698,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "RB Leipzig",
@@ -148,7 +160,8 @@
        ],
        "stadium": "Red Bull Arena",
        "capacity": 47800,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Bayer Leverkusen",
@@ -159,7 +172,8 @@
        ],
        "stadium": "BayArena",
        "capacity": 30210,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "1. FSV Mainz 05",
@@ -170,7 +184,8 @@
        ],
        "stadium": "MEWA Arena",
        "capacity": 33305,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "Borussia Mönchengladbach",
@@ -182,7 +197,8 @@
        ],
        "stadium": "Borussia-Park",
        "capacity": 54057,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "Bayern Munich",
@@ -193,7 +209,8 @@
        ],
        "stadium": "Allianz Arena",
        "capacity": 75000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "SC Paderborn 07",
@@ -204,7 +221,8 @@
        ],
        "stadium": "Home Deluxe Arena",
        "capacity": 15000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Schalke 04",
@@ -215,7 +233,8 @@
        ],
        "stadium": "Veltins-Arena",
        "capacity": 62271,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "VfB Stuttgart",
@@ -226,7 +245,8 @@
        ],
        "stadium": "MHPArena",
        "capacity": 60058,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       }
      ]
     }
@@ -256,7 +276,8 @@
        ],
        "stadium": "Olympiastadion",
        "capacity": 74649,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Arminia Bielefeld",
@@ -268,7 +289,8 @@
        ],
        "stadium": "Schüco-Arena",
        "capacity": 27332,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "VfL Bochum",
@@ -279,7 +301,8 @@
        ],
        "stadium": "Vonovia Ruhrstadion",
        "capacity": 26000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Eintracht Braunschweig",
@@ -290,7 +313,8 @@
        ],
        "stadium": "Eintracht-Stadion",
        "capacity": 23325,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Energie Cottbus",
@@ -301,7 +325,8 @@
        ],
        "stadium": "LEAG Energie Stadion",
        "capacity": 22528,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "SV Darmstadt 98",
@@ -312,7 +337,8 @@
        ],
        "stadium": "Merck-Stadion am Böllenfalltor",
        "capacity": 17650,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Dynamo Dresden",
@@ -323,7 +349,8 @@
        ],
        "stadium": "Rudolf-Harbig-Stadion",
        "capacity": 32249,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "SpVgg Greuther Fürth",
@@ -334,7 +361,8 @@
        ],
        "stadium": "Sportpark Ronhof Thomas Sommer",
        "capacity": 16626,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Hannover 96",
@@ -346,7 +374,8 @@
        ],
        "stadium": "Heinz von Heiden Arena",
        "capacity": 49000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "1. FC Heidenheim",
@@ -357,7 +386,8 @@
        ],
        "stadium": "Voith-Arena",
        "capacity": 15000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "1. FC Kaiserslautern",
@@ -368,7 +398,8 @@
        ],
        "stadium": "Fritz-Walter-Stadion",
        "capacity": 49327,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "Karlsruher SC",
@@ -379,7 +410,8 @@
        ],
        "stadium": "BBBank Wildpark",
        "capacity": 34302,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Holstein Kiel",
@@ -391,7 +423,8 @@
        ],
        "stadium": "Holstein-Stadion",
        "capacity": 15034,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "1. FC Magdeburg",
@@ -402,7 +435,8 @@
        ],
        "stadium": "Avnet Arena",
        "capacity": 30098,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "1. FC Nürnberg",
@@ -413,7 +447,8 @@
        ],
        "stadium": "Max-Morlock-Stadion",
        "capacity": 49923,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "VfL Osnabrück",
@@ -424,7 +459,8 @@
        ],
        "stadium": "Stadion an der Bremer Brücke",
        "capacity": 15741,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "FC St. Pauli",
@@ -435,7 +471,8 @@
        ],
        "stadium": "Millerntor-Stadion",
        "capacity": 29546,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "VfL Wolfsburg",
@@ -446,7 +483,8 @@
        ],
        "stadium": "Volkswagen Arena",
        "capacity": 30000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       }
      ]
     }
@@ -476,7 +514,8 @@
        ],
        "stadium": "Tivoli",
        "capacity": 32960,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "MSV Duisburg",
@@ -487,7 +526,8 @@
        ],
        "stadium": "Schauinsland-Reisen-Arena",
        "capacity": 31514,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "Fortuna Düsseldorf",
@@ -498,7 +538,8 @@
        ],
        "stadium": "Merkur Spiel-Arena",
        "capacity": 54600,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "Rot-Weiss Essen",
@@ -509,7 +550,8 @@
        ],
        "stadium": "Stadion an der Hafenstraße",
        "capacity": 19962,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "SG Sonnenhof Großaspach",
@@ -517,7 +559,8 @@
        "colors": null,
        "stadium": "WIRmachenDRUCK Arena",
        "capacity": 10001,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "TSV Havelse",
@@ -525,7 +568,8 @@
        "colors": null,
        "stadium": "Eilenriedestadion",
        "capacity": 5001,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "TSG Hoffenheim II",
@@ -536,7 +580,8 @@
        ],
        "stadium": "Dietmar-Hopp-Stadion",
        "capacity": 6350,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 2
       },
       {
        "name": "FC Ingolstadt 04",
@@ -547,7 +592,8 @@
        ],
        "stadium": "Audi Sportpark",
        "capacity": 15200,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "SC Fortuna Köln",
@@ -558,7 +604,8 @@
        ],
        "stadium": "Südstadion",
        "capacity": 11748,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "Viktoria Köln",
@@ -569,7 +616,8 @@
        ],
        "stadium": "Sportpark Höhenberg",
        "capacity": 8343,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "SV Waldhof Mannheim",
@@ -580,7 +628,8 @@
        ],
        "stadium": "Carl-Benz-Stadion",
        "capacity": 24302,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "SV Meppen",
@@ -591,7 +640,8 @@
        ],
        "stadium": "Hänsch-Arena",
        "capacity": 13241,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Preußen Münster",
@@ -603,7 +653,8 @@
        ],
        "stadium": "LVM-Preußenstadion",
        "capacity": 14300,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Jahn Regensburg",
@@ -614,7 +665,8 @@
        ],
        "stadium": "Jahnstadion Regensburg",
        "capacity": 15210,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Hansa Rostock",
@@ -625,7 +677,8 @@
        ],
        "stadium": "Ostseestadion",
        "capacity": 29000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "1. FC Saarbrücken",
@@ -636,7 +689,8 @@
        ],
        "stadium": "Ludwigsparkstadion",
        "capacity": 16003,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "VfB Stuttgart II",
@@ -647,7 +701,8 @@
        ],
        "stadium": "WIRmachenDRUCK Arena",
        "capacity": 10001,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 2
       },
       {
        "name": "SC Verl",
@@ -658,7 +713,8 @@
        ],
        "stadium": "Sportclub Arena",
        "capacity": 5207,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "SV Wehen Wiesbaden",
@@ -669,7 +725,8 @@
        ],
        "stadium": "BRITA-Arena",
        "capacity": 15295,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Würzburger Kickers",
@@ -680,7 +737,8 @@
        ],
        "stadium": "Akon Arena",
        "capacity": 13090,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       }
      ]
     }
@@ -696,7 +754,7 @@
   },
   {
    "level": 4,
-   "name": "Regionalliga (Nord, Nordost, West, Südwest, Bayern)",
+   "name": "Regionalliga",
    "groups": [
     {
      "name": "Regionalliga Nord",
@@ -707,7 +765,8 @@
        "colors": null,
        "stadium": "Eilenriedestadion",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 3
       },
       {
        "name": "Weiche Flensburg",
@@ -715,7 +774,8 @@
        "colors": null,
        "stadium": "Manfred-Werner-Stadion",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "VfB Oldenburg",
@@ -726,7 +786,8 @@
        ],
        "stadium": "Marschweg-Stadion",
        "capacity": 15200,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "SV Drochtersen/Assel",
@@ -734,7 +795,8 @@
        "colors": null,
        "stadium": "Kehdinger Stadion",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Phönix Lübeck",
@@ -742,7 +804,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "FSV Schöningen",
@@ -750,7 +813,8 @@
        "colors": null,
        "stadium": "Elmstadion",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "VfB Lübeck",
@@ -761,7 +825,8 @@
        ],
        "stadium": "Stadion an der Lohmühle",
        "capacity": 17849,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Kickers Emden",
@@ -772,7 +837,8 @@
        ],
        "stadium": "Ostfriesland-Stadion",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Atlas Delmenhorst",
@@ -783,7 +849,8 @@
        ],
        "stadium": "Stadion an der Düsternortstraße",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "SSV Jeddeloh",
@@ -791,7 +858,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Hamburger SV II",
@@ -802,7 +870,8 @@
        ],
        "stadium": null,
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 8
       },
       {
        "name": "Eimsbütteler TV",
@@ -810,7 +879,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Werder Bremen II",
@@ -821,7 +891,8 @@
        ],
        "stadium": "Weserstadion Platz 11",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 10
       },
       {
        "name": "Bremer SV",
@@ -829,7 +900,8 @@
        "colors": null,
        "stadium": "Stadion am Panzenberg",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 10
       },
       {
        "name": "HSC Hannover",
@@ -837,7 +909,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "FC St. Pauli II",
@@ -848,7 +921,8 @@
        ],
        "stadium": null,
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 8
       },
       {
        "name": "SV Todesfelde",
@@ -856,7 +930,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Eintracht Norderstedt",
@@ -864,9 +939,17 @@
        "colors": null,
        "stadium": "Edmund-Plambeck-Stadion",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       }
-     ]
+     ],
+     "at": [
+      53.46,
+      9.73
+     ],
+     "zona": "N",
+     "retro": 3,
+     "fam": "RN"
     },
     {
      "name": "Regionalliga Nordost",
@@ -880,7 +963,8 @@
        ],
        "stadium": "Steigerwaldstadion",
        "capacity": 18599,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Chemnitzer FC",
@@ -891,7 +975,8 @@
        ],
        "stadium": "Stadion an der Gellertstraße",
        "capacity": 15000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Hallescher FC",
@@ -902,7 +987,8 @@
        ],
        "stadium": "Leuna-Chemie-Stadion",
        "capacity": 15057,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Erzgebirge Aue",
@@ -913,7 +999,8 @@
        ],
        "stadium": "Erzgebirgsstadion",
        "capacity": 16485,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Greifswalder FC",
@@ -921,7 +1008,8 @@
        "colors": null,
        "stadium": "Volksstadion",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "BFC Dynamo",
@@ -932,7 +1020,8 @@
        ],
        "stadium": "Sportforum Hohenschönhausen",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Lokomotive Leipzig",
@@ -943,7 +1032,8 @@
        ],
        "stadium": "Bruno-Plache-Stadion",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "VSG Altglienicke",
@@ -951,7 +1041,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Carl Zeiss Jena",
@@ -962,7 +1053,8 @@
        ],
        "stadium": "Ernst-Abbe-Sportfeld",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "1. FC Magdeburg II",
@@ -973,7 +1065,8 @@
        ],
        "stadium": null,
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 7
       },
       {
        "name": "FSV Zwickau",
@@ -984,7 +1077,8 @@
        ],
        "stadium": "GGZ-Arena",
        "capacity": 10134,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "BFC Preussen",
@@ -992,7 +1086,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Chemie Leipzig",
@@ -1003,7 +1098,8 @@
        ],
        "stadium": "Alfred-Kunze-Sportpark",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "SV Babelsberg",
@@ -1014,7 +1110,8 @@
        ],
        "stadium": "Karl-Liebknecht-Stadion",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Hertha BSC II",
@@ -1025,7 +1122,8 @@
        ],
        "stadium": "Amateurstadion",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 6
       },
       {
        "name": "Tasmania Berlin",
@@ -1033,7 +1131,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "RSV Eintracht",
@@ -1041,7 +1140,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "FSV Luckenwalde",
@@ -1049,9 +1149,17 @@
        "colors": null,
        "stadium": "Werner-Seelenbinder-Stadion",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       }
-     ]
+     ],
+     "at": [
+      52.11,
+      13.0
+     ],
+     "zona": "O",
+     "retro": 2,
+     "fam": "RO"
     },
     {
      "name": "Regionalliga West",
@@ -1065,7 +1173,8 @@
        ],
        "stadium": "Stadion Niederrhein",
        "capacity": 21318,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "Borussia Dortmund II",
@@ -1076,7 +1185,8 @@
        ],
        "stadium": "Stadion Rote Erde",
        "capacity": 9999,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 4
       },
       {
        "name": "Sportfreunde Siegen",
@@ -1087,7 +1197,8 @@
        ],
        "stadium": "Leimbachstadion",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Borussia Mönchengladbach II",
@@ -1098,7 +1209,8 @@
        ],
        "stadium": "Grenzlandstadion",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 11
       },
       {
        "name": "FC Gütersloh",
@@ -1106,7 +1218,8 @@
        "colors": null,
        "stadium": "Heidewaldstadion",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Bonner SC",
@@ -1117,7 +1230,8 @@
        ],
        "stadium": "Sportpark Nord",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "1. FC Köln II",
@@ -1128,7 +1242,8 @@
        ],
        "stadium": "Franz-Kremer-Stadion",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 12
       },
       {
        "name": "Westfalia Rhynern",
@@ -1136,7 +1251,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "VfB Hilden",
@@ -1144,7 +1260,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "1. FC Bocholt",
@@ -1152,7 +1269,8 @@
        "colors": null,
        "stadium": "Stadion am Hünting",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "SC Paderborn II",
@@ -1163,7 +1281,8 @@
        ],
        "stadium": null,
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 4
       },
       {
        "name": "Schalke 04 II",
@@ -1174,7 +1293,8 @@
        ],
        "stadium": "Parkstadion",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 4
       },
       {
        "name": "VfL Bochum II",
@@ -1185,7 +1305,8 @@
        ],
        "stadium": null,
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 4
       },
       {
        "name": "SV Rödinghausen",
@@ -1193,7 +1314,8 @@
        "colors": null,
        "stadium": "Häcker Wiehenstadion",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "SV Bergisch Gladbach",
@@ -1201,7 +1323,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "SG Wattenscheid",
@@ -1209,7 +1332,8 @@
        "colors": null,
        "stadium": "Lohrheidestadion",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "SC Wiedenbrück",
@@ -1217,7 +1341,8 @@
        "colors": null,
        "stadium": "Jahnstadion",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Sportfreunde Lotte",
@@ -1225,20 +1350,29 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       }
-     ]
+     ],
+     "at": [
+      51.49,
+      7.34
+     ],
+     "zona": "W",
+     "retro": 3,
+     "fam": "RW"
     },
     {
      "name": "Regionalliga Südwest",
      "clubs": [
       {
        "name": "SGV Heilbronn-Freiberg",
-       "city": null,
+       "city": "Heilbronn",
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "VfR Mannheim",
@@ -1246,7 +1380,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "VfR Aalen",
@@ -1257,7 +1392,8 @@
        ],
        "stadium": "Ostalb Arena",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Kickers Offenbach",
@@ -1268,7 +1404,8 @@
        ],
        "stadium": "Stadion am Bieberer Berg",
        "capacity": 20500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Stuttgarter Kickers",
@@ -1279,7 +1416,8 @@
        ],
        "stadium": "Gazi-Stadion auf der Waldau",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Eintracht Trier",
@@ -1287,7 +1425,8 @@
        "colors": null,
        "stadium": "Moselstadion",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "FC 08 Homburg",
@@ -1298,7 +1437,8 @@
        ],
        "stadium": "Waldstadion",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "TSV Steinbach Haiger",
@@ -1306,7 +1446,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "SC Freiburg II",
@@ -1317,7 +1458,8 @@
        ],
        "stadium": "Dreisamstadion",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 2
       },
       {
        "name": "Eintracht Frankfurt II",
@@ -1328,7 +1470,8 @@
        ],
        "stadium": null,
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 5
       },
       {
        "name": "FSV Frankfurt",
@@ -1339,7 +1482,8 @@
        ],
        "stadium": "PSD Bank Arena",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Astoria Walldorf",
@@ -1347,7 +1491,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "SV Sandhausen",
@@ -1358,7 +1503,8 @@
        ],
        "stadium": "Hardtwaldstadion",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Hessen Kassel",
@@ -1366,7 +1512,8 @@
        "colors": null,
        "stadium": "Auestadion",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "SSV Ulm",
@@ -1377,7 +1524,8 @@
        ],
        "stadium": "Donaustadion",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "1. FC Kaiserslautern II",
@@ -1388,7 +1536,8 @@
        ],
        "stadium": null,
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 13
       },
       {
        "name": "Mainz 05 II",
@@ -1399,7 +1548,8 @@
        ],
        "stadium": "Bruchwegstadion",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 13
       },
       {
        "name": "Barockstadt Fulda-Lehnerz",
@@ -1407,9 +1557,17 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       }
-     ]
+     ],
+     "at": [
+      49.49,
+      8.66
+     ],
+     "zona": "S",
+     "retro": 3,
+     "fam": "RS"
     },
     {
      "name": "Regionalliga Bayern",
@@ -1420,7 +1578,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "1860 Munich",
@@ -1431,7 +1590,8 @@
        ],
        "stadium": "Grünwalder Stadion",
        "capacity": 15000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "TSV Buchbach",
@@ -1439,7 +1599,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "1. FC Nürnberg II",
@@ -1450,7 +1611,8 @@
        ],
        "stadium": null,
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 0
       },
       {
        "name": "FV Illertissen",
@@ -1458,7 +1620,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "SpVgg Unterhaching",
@@ -1469,7 +1632,8 @@
        ],
        "stadium": "Sportpark Unterhaching",
        "capacity": 15053,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "FC Augsburg II",
@@ -1481,7 +1645,8 @@
        ],
        "stadium": null,
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 1
       },
       {
        "name": "SpVgg Bayreuth",
@@ -1489,7 +1654,8 @@
        "colors": null,
        "stadium": "Hans-Walter-Wild-Stadion",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Schwaben Augsburg",
@@ -1497,7 +1663,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "VfB Eichstätt",
@@ -1505,7 +1672,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Bayern Munich II",
@@ -1516,7 +1684,8 @@
        ],
        "stadium": "Grünwalder Stadion",
        "capacity": 15000,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 1
       },
       {
        "name": "1. FC Schweinfurt",
@@ -1524,7 +1693,8 @@
        "colors": null,
        "stadium": "Willy-Sachs-Stadion",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Wacker Burghausen",
@@ -1532,7 +1702,8 @@
        "colors": null,
        "stadium": "Wacker-Arena",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "SC Eltersdorf",
@@ -1540,7 +1711,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "DJK Vilzing",
@@ -1548,7 +1720,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "SpVgg Ansbach",
@@ -1556,7 +1729,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "TSV Aubstadt",
@@ -1564,7 +1738,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Greuther Fürth II",
@@ -1575,7 +1750,8 @@
        ],
        "stadium": null,
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 0
       },
       {
        "name": "TSV Landsberg",
@@ -1583,9 +1759,17 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       }
-     ]
+     ],
+     "at": [
+      48.37,
+      11.01
+     ],
+     "zona": "B",
+     "retro": 2,
+     "fam": "RB"
     }
    ],
    "teams": 91,
@@ -1599,7 +1783,7 @@
   },
   {
    "level": 5,
-   "name": "Oberliga (partial: Bayernliga Nord/Süd, Oberliga Baden-Württemberg)",
+   "name": "Oberliga",
    "groups": [
     {
      "name": "Bayernliga Nord",
@@ -1748,7 +1932,15 @@
        "capacity": null,
        "bTeam": false
       }
-     ]
+     ],
+     "at": [
+      49.51,
+      11.44
+     ],
+     "zona": "B",
+     "retro": 3,
+     "fam": "BY",
+     "prima": 1
     },
     {
      "name": "Bayernliga Süd",
@@ -1897,7 +2089,15 @@
        "capacity": null,
        "bTeam": false
       }
-     ]
+     ],
+     "at": [
+      48.23,
+      11.76
+     ],
+     "zona": "B",
+     "retro": 2,
+     "fam": "BY",
+     "prima": 1
     },
     {
      "name": "Oberliga Baden-Württemberg",
@@ -2046,10 +2246,1651 @@
        "capacity": null,
        "bTeam": false
       }
+     ],
+     "at": [
+      48.49,
+      8.84
+     ],
+     "zona": "S",
+     "retro": 3,
+     "fam": "BW",
+     "prima": 1
+    },
+    {
+     "name": "Oberliga Niedersachsen",
+     "at": [
+      52.58,
+      9.29
+     ],
+     "zona": "N",
+     "retro": 4,
+     "fam": "NI",
+     "clubs": [
+      {
+       "name": "1. FC Germania Egestorf/Langreder",
+       "city": "Barsinghausen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Blau-Weiß Lohne",
+       "city": "Lohne",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "BSV Schwarz-Weiß Rehden",
+       "city": "Rehden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Eintracht Braunschweig II",
+       "city": "Braunschweig",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Eintracht Braunschweig"
+      },
+      {
+       "name": "FC Verden 04",
+       "city": "Verden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Heeslinger SC",
+       "city": "Heeslingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lüneburger SK Hansa",
+       "city": "Lüneburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Hemmingen-Westerfeld",
+       "city": "Hemmingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Spelle-Venhaus",
+       "city": "Spelle",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SSV Vorsfelde",
+       "city": "Wolfsburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Drochtersen/Assel II",
+       "city": "Drochtersen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Meppen II",
+       "city": "Meppen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "SV Meppen"
+      },
+      {
+       "name": "SV Vorwärts Nordhorn",
+       "city": "Nordhorn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Wilhelmshaven",
+       "city": "Wilhelmshaven",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Bersenbrück",
+       "city": "Bersenbrück",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfV 06 Hildesheim",
+       "city": "Hildesheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Oberliga Westfalen",
+     "at": [
+      51.92,
+      7.55
+     ],
+     "zona": "W",
+     "retro": 2,
+     "fam": "WF",
+     "clubs": [
+      {
+       "name": "1. FC Gievenbeck",
+       "city": "Münster",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Arminia Bielefeld II",
+       "city": "Bielefeld",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Arminia Bielefeld"
+      },
+      {
+       "name": "ASC 09 Dortmund",
+       "city": "Dortmund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "DJK TuS Hordel",
+       "city": "Bochum",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Eintracht Rheine",
+       "city": "Rheine",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rot-Weiß Maaslingen",
+       "city": "Petershagen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Preußen Münster II",
+       "city": "Münster",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Preußen Münster"
+      },
+      {
+       "name": "SC Verl II",
+       "city": "Verl",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "SC Verl"
+      },
+      {
+       "name": "SC Westfalia Kinderhaus",
+       "city": "Münster",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SpVgg Erkenschwick",
+       "city": "Oer-Erkenschwick",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SpVgg Horsthausen",
+       "city": "Herne",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SpVgg Vreden",
+       "city": "Vreden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Lippstadt 08",
+       "city": "Lippstadt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Schermbeck 2020",
+       "city": "Schermbeck",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSG Sprockhövel",
+       "city": "Sprockhövel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Victoria Clarholz",
+       "city": "Harsewinkel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Ennepetal",
+       "city": "Ennepetal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Hiltrup",
+       "city": "Münster",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Hessenliga",
+     "at": [
+      50.52,
+      8.84
+     ],
+     "zona": "S",
+     "retro": 3,
+     "fam": "HE",
+     "clubs": [
+      {
+       "name": "Bayern Alzenau",
+       "city": "Alzenau in Unterfranken",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CSC 03 Kassel",
+       "city": "Kassel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Eddersheim",
+       "city": "Hattersheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Gießen",
+       "city": "Gießen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC TuBa Pohlheim",
+       "city": "Pohlheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FSV 1926 Fernwald",
+       "city": "Fernwald",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hessen Kassel II",
+       "city": "Kassel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hünfelder SV",
+       "city": "Hünfeld",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "KSV Baunatal",
+       "city": "Baunatal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rot-Weiß Walldorf",
+       "city": "Mörfelden-Walldorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC 1960 Hanau",
+       "city": "Hanau am Main",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Darmstadt 98 II",
+       "city": "Darmstadt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "SV Darmstadt 98"
+      },
+      {
+       "name": "SV Hummetroth",
+       "city": "Brombachtal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Rot-Weiß Hadamar",
+       "city": "Hadamar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Unter-Flockenbach",
+       "city": "Gorxheimertal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Eintracht Stadtallendorf",
+       "city": "Stadtallendorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Türk Gücü Friedberg",
+       "city": "Friedberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfB Marburg",
+       "city": "Marburg an der Lahn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "NOFV-Oberliga Nord",
+     "at": [
+      52.52,
+      13.41
+     ],
+     "zona": "O",
+     "retro": 3,
+     "fam": "NN",
+     "clubs": [
+      {
+       "name": "1. FC Lok Stendal",
+       "city": "Stendal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Berliner AK 07",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Eintracht Mahlsdorf",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Anker Wismar",
+       "city": "Wismar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Mecklenburg Schwerin",
+       "city": "Schwerin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FSV Optik Rathenow",
+       "city": "Rathenow",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Füchse Berlin Reinickendorf",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hansa Rostock II",
+       "city": "Rostock",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Hansa Rostock"
+      },
+      {
+       "name": "Hertha Zehlendorf",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Union Klosterfelde",
+       "city": "Wandlitz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Lichtenberg 47",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Siedenbollentin",
+       "city": "Siedenbollentin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Sparta Lichtenberg",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tennis Borussia Berlin",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSG Neustrelitz",
+       "city": "Neustrelitz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Makkabi Berlin",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "NOFV-Oberliga Süd",
+     "at": [
+      51.19,
+      12.35
+     ],
+     "zona": "O",
+     "retro": 3,
+     "fam": "NS",
+     "clubs": [
+      {
+       "name": "1. FC Frankfurt",
+       "city": "Frankfurt (Oder)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dynamo Dresden II",
+       "city": "Dresden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Dynamo Dresden"
+      },
+      {
+       "name": "FC Eilenburg",
+       "city": "Eilenburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Einheit Rudolstadt",
+       "city": "Rudolstadt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Einheit Wernigerode",
+       "city": "Wernigerode",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FSV Budissa Bautzen",
+       "city": "Bautzen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Freital",
+       "city": "Freital",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Union Sandersdorf",
+       "city": "Sandersdorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SSC Weißenfels",
+       "city": "Weißenfels",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfB Auerbach",
+       "city": "Auerbach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfB Empor Glauchau",
+       "city": "Glauchau",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfB Germania Halberstadt",
+       "city": "Halberstadt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfB Krieschow",
+       "city": "Kolkwitz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VFC Plauen",
+       "city": "Plauen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfL Halle 1896",
+       "city": "Halle (Saale)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ZFC Meuselwitz",
+       "city": "Meuselwitz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Oberliga Hamburg",
+     "at": [
+      53.55,
+      9.99
+     ],
+     "zona": "N",
+     "retro": 2,
+     "fam": "HH",
+     "clubs": [
+      {
+       "name": "Altona 93",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Eintracht Norderstedt II",
+       "city": "Norderstedt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ETSV Hamburg",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Süderelbe",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Teutonia Ottensen",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "HEBC Hamburg",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "HT 16 Hamburg",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Niendorfer TSV",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Vorwärts-Wacker 04",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SSG Nikola Tesla",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TBS Pinneberg",
+       "city": "Pinneberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Buchholz 08",
+       "city": "Buchholz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Sasel",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuRa Harksheide",
+       "city": "Norderstedt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Dassendorf",
+       "city": "Dassendorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "USC Paloma",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Victoria Hamburg",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Wandsbeker TSV Concordia",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Oberliga Schleswig-Holstein",
+     "at": [
+      54.14,
+      9.97
+     ],
+     "zona": "N",
+     "retro": 2,
+     "fam": "SH",
+     "clubs": [
+      {
+       "name": "Eckernförder SV",
+       "city": "Eckernförde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Kilia Kiel",
+       "city": "Kiel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Heider SV",
+       "city": "Heide",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Holstein Kiel II",
+       "city": "Kiel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Holstein Kiel"
+      },
+      {
+       "name": "Kaltenkirchener TS",
+       "city": "Kaltenkirchen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "MTSV Hohenwestedt",
+       "city": "Hohenwestedt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Oldenburger SV",
+       "city": "Oldenburg in Holstein",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Phönix Lübeck II",
+       "city": "Lübeck",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "PSV Union Neumünster",
+       "city": "Neumünster",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Rapid Lübeck",
+       "city": "Lübeck",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Eichede",
+       "city": "Steinburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSB Flensburg",
+       "city": "Flensburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Nordmark Satrup",
+       "city": "Satrup",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Rotenhof",
+       "city": "Rendsburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfB Lübeck II",
+       "city": "Lübeck",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfR Neumünster",
+       "city": "Neumünster",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Bremen-Liga",
+     "at": [
+      53.08,
+      8.81
+     ],
+     "zona": "N",
+     "retro": 1,
+     "fam": "HB",
+     "clubs": [
+      {
+       "name": "Blumenthaler SV",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bremer TS Neustadt",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Brinkumer SV",
+       "city": "Stuhr",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ESC Geestemünde",
+       "city": "Bremerhaven",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Oberneuland",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Union 60 Bremen",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Leher Turnerschaft",
+       "city": "Bremerhaven",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "OSC Bremerhaven",
+       "city": "Bremerhaven",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Aumund-Vegesack",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Grohn",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Hemelingen",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TS Woltmershausen",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Schwachhausen",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TV Eiche Horn",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vatan Sport Bremen",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Werder Bremen III",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Werder Bremen"
+      }
+     ]
+    },
+    {
+     "name": "Oberliga Niederrhein",
+     "at": [
+      51.28,
+      6.73
+     ],
+     "zona": "W",
+     "retro": 2,
+     "fam": "NR",
+     "clubs": [
+      {
+       "name": "1. FC Monheim",
+       "city": "Monheim am Rhein",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Büderich",
+       "city": "Meerbusch",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Fortuna Düsseldorf II",
+       "city": "Düsseldorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Fortuna Düsseldorf"
+      },
+      {
+       "name": "Holzheimer SG",
+       "city": "Neuss",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "KFC Uerdingen 05",
+       "city": "Krefeld",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ratingen 04/19",
+       "city": "Ratingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC St. Tönis",
+       "city": "Tönisvorst",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Schwarz-Weiß Essen",
+       "city": "Essen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Solingen 03",
+       "city": "Solingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sportfreunde Baumberg",
+       "city": "Monheim am Rhein",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SpVg Schonnebeck",
+       "city": "Essen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SSVg Velbert",
+       "city": "Velbert",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Blau-Weiß Dingden",
+       "city": "Hamminkeln",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Scherpenberg",
+       "city": "Moers",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Sonsbeck",
+       "city": "Sonsbeck",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Meerbusch",
+       "city": "Meerbusch",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfL Jüchen-Garzweiler",
+       "city": "Jüchen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Wuppertaler SV",
+       "city": "Wuppertal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Oberliga Mittelrhein",
+     "at": [
+      50.84,
+      6.95
+     ],
+     "zona": "W",
+     "retro": 2,
+     "fam": "MR",
+     "clubs": [
+      {
+       "name": "1. FC Düren",
+       "city": "Düren",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Borussia Lindenthal-Hohenlind",
+       "city": "Köln",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Hennef 05",
+       "city": "Hennef (Sieg)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Hürth",
+       "city": "Hürth",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Wegberg-Beeck",
+       "city": "Wegberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FSV Neunkirchen-Seelscheid",
+       "city": "Neunkirchen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Fortuna Köln II",
+       "city": "Köln",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "SC Fortuna Köln"
+      },
+      {
+       "name": "Siegburger SV 04",
+       "city": "Siegburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SpVg Frechen",
+       "city": "Frechen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SpVg Porz 1919",
+       "city": "Köln",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SSV Bornheim",
+       "city": "Bornheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SSV Merten",
+       "city": "Bornheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Eintracht Hohkeppel",
+       "city": "Lindlar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Chlodwig Zülpich",
+       "city": "Zülpich",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Königsdorf",
+       "city": "Frechen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfL 08 Vichttal",
+       "city": "Stolberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Oberliga Rheinland-Pfalz/Saar",
+     "at": [
+      49.98,
+      7.58
+     ],
+     "zona": "S",
+     "retro": 3,
+     "fam": "RS",
+     "clubs": [
+      {
+       "name": "Ahrweiler BC",
+       "city": "Bad Neuenahr-Ahrweiler",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Eisbachtaler Sportfreunde",
+       "city": "Nentershausen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Cosmos Koblenz",
+       "city": "Koblenz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Emmelshausen-Karbach",
+       "city": "Emmelshausen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Hertha Wiesbach",
+       "city": "Eppelborn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Pirmasens",
+       "city": "Pirmasens",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FV 07 Diefflen",
+       "city": "Dillingen/Saar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FV Engers 07",
+       "city": "Neuwied",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rot-Weiß Koblenz",
+       "city": "Koblenz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV 07 Elversberg II",
+       "city": "Spiesen-Elversberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "SV Elversberg"
+      },
+      {
+       "name": "SV Auersmacher",
+       "city": "Kleinblittersdorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Gonsenheim",
+       "city": "Mainz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Rot-Weiss Wittlich",
+       "city": "Wittlich",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Gau-Odernheim",
+       "city": "Gau-Odernheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Schott Mainz",
+       "city": "Mainz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Koblenz",
+       "city": "Koblenz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Mechtersheim",
+       "city": "Römerberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Wormatia Worms",
+       "city": "Worms",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
      ]
     }
    ],
-   "teams": 54,
+   "teams": 240,
    "rounds": 34,
    "promotion": "Bayernliga Nord and Süd champions promoted to the Regionalliga Bayern, runners-up to promotion play-offs; Oberliga Baden-Württemberg champion promoted to the Regionalliga Südwest, runner-up to the promotion round",
    "relegation": "Bayernliga: bottom clubs relegated to the Landesligen (number depends on movements above, with relegation play-offs); Oberliga BW: at least 3 and up to 5 relegated to the Verbandsligen",
@@ -2057,15 +3898,5102 @@
    "europe": null,
    "foreignerRules": null,
    "bTeamsAllowed": true,
-   "notes": "Only 3 of the 14 Oberliga divisions have published 2026-27 lists in the sources reached (diefalsche9.de); the other 11 remain structure only. Cities from general knowledge; stadiums null."
-  }
- ],
- "regionalBelow": [
+   "rv": 1
+  },
   {
-   "level": 5,
-   "name": "Oberliga – remaining 11 divisions (Niedersachsen, Hamburg, Schleswig-Holstein, Bremen-Liga, NOFV Nord/Süd, Westfalen, Niederrhein, Mittelrhein, Hessenliga, Rheinland-Pfalz/Saar)",
-   "groups": 11,
-   "teamsPerGroup": 18
+   "level": 6,
+   "name": "Verbandsliga / Landesliga",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "Landesliga Bayern Nordwest",
+     "at": [
+      50.01,
+      9.83
+     ],
+     "zona": "B",
+     "retro": 0,
+     "fam": "BY",
+     "clubs": [
+      {
+       "name": "1. FC 06 Bad Kissingen",
+       "city": "Bad Kissingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "DJK Hain",
+       "city": "Laufach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "DJK Schwebenried/Schwemmelsbach",
+       "city": "Schwemmelsbach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Coburg",
+       "city": "Coburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FT Schweinfurt",
+       "city": "Schweinfurt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Sylvia Ebersdorf",
+       "city": "Ebersdorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SpVgg Hösbach-Bahnhof",
+       "city": "Hösbach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Alemannia Haibach",
+       "city": "Haibach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Vatan Spor Aschaffenburg",
+       "city": "Aschaffenburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Abtswind",
+       "city": "Abtswind",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Aubstadt II",
+       "city": "Aubstadt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Eisingen",
+       "city": "Eisingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Karlburg",
+       "city": "Karlstadt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Mönchröden",
+       "city": "Rödental",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Windeck 1861 Burgebrach",
+       "city": "Burgebrach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Aschaffenburg-Leider",
+       "city": "Aschaffenburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Frammersbach",
+       "city": "Frammersbach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Röllbach",
+       "city": "Röllbach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Landesliga Bayern Nordost",
+     "at": [
+      49.56,
+      11.06
+     ],
+     "zona": "B",
+     "retro": 0,
+     "fam": "BY",
+     "clubs": [
+      {
+       "name": "1. FC Herzogenaurach",
+       "city": "Herzogenaurach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "1. FC Kalchreuth",
+       "city": "Kalchreuth",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "1. SC Feucht",
+       "city": "Feucht",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ASV Weisendorf",
+       "city": "Weisendorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ATSV Erlangen",
+       "city": "Erlangen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Eintracht Münchberg",
+       "city": "Münchberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Wendelstein",
+       "city": "Wendelstein",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FSV Erlangen-Bruck",
+       "city": "Erlangen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC 04 Schwabach",
+       "city": "Schwabach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Großschwarzenlohe",
+       "city": "Schwanstetten",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Quelle Fürth",
+       "city": "Fürth",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SpVgg Bayreuth U23",
+       "city": "Bayreuth",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SpVgg Jahn Forchheim",
+       "city": "Forchheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SpVgg Mögeldorf 2000",
+       "city": "Nürnberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Buckenhofen",
+       "city": "Forchheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Unterreichenbach",
+       "city": "Schwabach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSC Neuendettelsau",
+       "city": "Neuendettelsau",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Nürnberg-Buch",
+       "city": "Nürnberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Landesliga Bayern Mitte",
+     "at": [
+      49.02,
+      12.49
+     ],
+     "zona": "B",
+     "retro": 0,
+     "fam": "BY",
+     "clubs": [
+      {
+       "name": "1. FC Bad Kötzting",
+       "city": "Kötzting",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "1. FC Passau",
+       "city": "Passau",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ASV Burglengenfeld",
+       "city": "Burglengenfeld",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "DJK Vornbach",
+       "city": "Vornbach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Amberg",
+       "city": "Amberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Dingolfing",
+       "city": "Dingolfing",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Sturm Hauzenberg",
+       "city": "Hauzenberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Tegernheim",
+       "city": "Tegernheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Luhe-Wildenau",
+       "city": "Luhe-Wildenau",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SpVgg Lam",
+       "city": "Lam",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Grainet",
+       "city": "Grainet",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Schwandorf-Ettmannsdorf",
+       "city": "Schwandorf in Bayern",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Türk Gücü Straubing",
+       "city": "Straubing",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Wenzenbach",
+       "city": "Wenzenbach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Bad Abbach",
+       "city": "Bad Abbach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Bogen",
+       "city": "Bogen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Kareth-Lappersdorf",
+       "city": "Lappersdorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Seebach",
+       "city": "Deggendorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Landesliga Bayern Südwest",
+     "at": [
+      48.36,
+      10.91
+     ],
+     "zona": "B",
+     "retro": 0,
+     "fam": "BY",
+     "clubs": [
+      {
+       "name": "1. FC Sonthofen",
+       "city": "Sonthofen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Kempten",
+       "city": "Kempten (Allgäu)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Memmingen II",
+       "city": "Memmingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Stätzling",
+       "city": "Friedberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FV Illertissen II",
+       "city": "Illertissen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Olching",
+       "city": "Olching",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Cosmos Aystetten",
+       "city": "Aystetten",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Manching",
+       "city": "Manching",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV 1860 Weißenburg",
+       "city": "Weißenburg in Bayern",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV 1896 Rain",
+       "city": "Rain",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Aindling",
+       "city": "Aindling",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Bobingen",
+       "city": "Bobingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Dachau 1865",
+       "city": "Dachau",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Gersthofen",
+       "city": "Gersthofen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Jetzendorf",
+       "city": "Jetzendorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Türkspor Augsburg",
+       "city": "Augsburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfB Durach",
+       "city": "Durach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfR Neuburg",
+       "city": "Neuburg an der Donau",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Landesliga Bayern Südost",
+     "at": [
+      48.14,
+      11.63
+     ],
+     "zona": "B",
+     "retro": 0,
+     "fam": "BY",
+     "clubs": [
+      {
+       "name": "ESV Freilassing",
+       "city": "Freilassing",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Moosinning",
+       "city": "Moosinning",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Schwabing 56",
+       "city": "München",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Unterföhring",
+       "city": "Unterföhring",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Wacker München",
+       "city": "München",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kirchheimer SC",
+       "city": "Kirchheim bei München",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SB Chiemgau Traunstein",
+       "city": "Traunstein",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SpVgg Unterhaching II",
+       "city": "Unterhaching",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SSV Eggenfelden",
+       "city": "Eggenfelden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Aubing",
+       "city": "München",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Nord München-Lerchenau",
+       "city": "München",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Planegg-Krailling",
+       "city": "Planegg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Grünwald",
+       "city": "Grünwald",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Kastl",
+       "city": "Kastl",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Murnau",
+       "city": "Murnau am Staffelsee",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Türkgücü München",
+       "city": "München",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfB Forstinning",
+       "city": "Forstinning",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfB Hallbergmoos",
+       "city": "Hallbergmoos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Verbandsliga Baden",
+     "at": [
+      49.39,
+      8.65
+     ],
+     "zona": "S",
+     "retro": 0,
+     "fam": "BW",
+     "clubs": [
+      {
+       "name": "1. FC Bruchsal",
+       "city": "Bruchsal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Astoria Walldorf II",
+       "city": "Walldorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ASV Eppelheim",
+       "city": "Eppelheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "DJK/FC Ziegelhausen/Peterstal",
+       "city": "Heidelberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Zuzenhausen",
+       "city": "Zuzenhausen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FV Fortuna Heddesheim",
+       "city": "Heddesheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Heidelberg-Kirchheim",
+       "city": "Heidelberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SpVgg Durlach-Aue",
+       "city": "Karlsruhe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Spielberg",
+       "city": "Karlsbad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Waldhof Mannheim II",
+       "city": "Mannheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "SV Waldhof Mannheim"
+      },
+      {
+       "name": "TSG Weinheim",
+       "city": "Weinheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Türkspor Mosbach",
+       "city": "Mosbach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfB Eppingen",
+       "city": "Eppingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfR Gommersdorf",
+       "city": "Krautheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfR Mannheim II",
+       "city": "Mannheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Verbandsliga Südbaden",
+     "at": [
+      48.0,
+      8.0
+     ],
+     "zona": "S",
+     "retro": 0,
+     "fam": "BW",
+     "clubs": [
+      {
+       "name": "1. FC Rielasingen-Arlen",
+       "city": "Rielasingen-Worblingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Auggen",
+       "city": "Auggen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Denzlingen",
+       "city": "Denzlingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Rot-Weiß Salem",
+       "city": "Salem",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Wolfenweiler-Schallstadt",
+       "city": "Schallstadt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Hofstetten",
+       "city": "Hofstetten",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Konstanz-Wollmatingen",
+       "city": "Konstanz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Lahr",
+       "city": "Lahr",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Pfullendorf",
+       "city": "Pfullendorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Wyhl",
+       "city": "Wyhl",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SpVgg Gundelfingen/Wildtal",
+       "city": "Gundelfingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV 08 Kuppenheim",
+       "city": "Kuppenheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV 08 Laufenburg",
+       "city": "Laufenburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Bühlertal",
+       "city": "Bühlertal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Linx",
+       "city": "Rheinau",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfR Hausen",
+       "city": "Bad Krozingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Verbandsliga Württemberg",
+     "at": [
+      48.7,
+      9.41
+     ],
+     "zona": "S",
+     "retro": 0,
+     "fam": "BW",
+     "clubs": [
+      {
+       "name": "1. Göppinger SV",
+       "city": "Göppingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Calcio Leinfelden-Echterdingen",
+       "city": "Leinfelden-Echterdingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Rottenburg",
+       "city": "Rottenburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FSV 08 Bietigheim-Bissingen",
+       "city": "Bietigheim-Bissingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FSV Hollenbach",
+       "city": "Mulfingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SKV Rutesheim",
+       "city": "Rutesheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sportfreunde Dorfmerkingen",
+       "city": "Neresheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sportfreunde Schwäbisch Hall",
+       "city": "Schwäbisch Hall",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Fellbach",
+       "city": "Fellbach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSG Balingen II",
+       "city": "Balingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSG Hofherrnweiler-Unterrombach",
+       "city": "Aalen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Berg",
+       "city": "Berg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Ehningen",
+       "city": "Ehningen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Oberensingen",
+       "city": "Nürtingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Türkspor Neu-Ulm",
+       "city": "Neu-Ulm",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfB Friedrichshafen",
+       "city": "Friedrichshafen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Verbandsliga Hessen Nord",
+     "at": [
+      51.1,
+      9.48
+     ],
+     "zona": "S",
+     "retro": 0,
+     "fam": "HE",
+     "clubs": [
+      {
+       "name": "1. FC Schwalmstadt",
+       "city": "Schwalmstadt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Barockstadt Fulda-Lehnerz II",
+       "city": "Fulda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Britannia Eichenzell",
+       "city": "Eichenzell",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FSV Dörnberg",
+       "city": "Habichtswald",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FSV Wolfhagen",
+       "city": "Wolfhagen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lichtenauer FV",
+       "city": "Hessisch Lichtenau",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "OSC Vellmar",
+       "city": "Vellmar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Bad Soden",
+       "city": "Bad Soden-Salmünster",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Bronnzell",
+       "city": "Fulda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Calden/Meimbressen",
+       "city": "Calden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Kleinalmerode/Hundelshausen/Dohrenbach",
+       "city": "Witzenhausen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Adler Weidenhausen",
+       "city": "Meißner",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Buchonia Flieden",
+       "city": "Flieden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Steinbach",
+       "city": "Burghaun",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV 1900 Wabern",
+       "city": "Wabern",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuSpo Grebenstein",
+       "city": "Grebenstein",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuSpo Rengershausen",
+       "city": "Baunatal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Verbandsliga Hessen Mitte",
+     "at": [
+      50.43,
+      8.51
+     ],
+     "zona": "S",
+     "retro": 0,
+     "fam": "HE",
+     "clubs": [
+      {
+       "name": "FC Ederbergland",
+       "city": "Allendorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Waldbrunn",
+       "city": "Waldbrunn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FV Biebrich 02",
+       "city": "Wiesbaden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Waldgirmes",
+       "city": "Lahnau",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Obbornhofen/Bellersheim",
+       "city": "Hungen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Walluf",
+       "city": "Walluf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sportfreunde Blau-Gelb Marburg",
+       "city": "Marburg an der Lahn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SSC Juno Burg",
+       "city": "Herborn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Zeilsheim",
+       "city": "Frankfurt am Main",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSF Heuchelheim",
+       "city": "Heuchelheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSG Wieseck",
+       "city": "Gießen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Steinbach Haiger II",
+       "city": "Haiger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuRa Niederhöchstadt",
+       "city": "Eschborn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Dietkirchen",
+       "city": "Limburg an der Lahn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Hornau",
+       "city": "Kelkheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Türkischer SV Wiesbaden",
+       "city": "Wiesbaden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfB Unterliederbach",
+       "city": "Frankfurt am Main",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Verbandsliga Hessen Süd",
+     "at": [
+      50.07,
+      8.68
+     ],
+     "zona": "S",
+     "retro": 0,
+     "fam": "HE",
+     "clubs": [
+      {
+       "name": "DJK Sportfreunde Bad Homburg",
+       "city": "Bad Homburg vor der Höhe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Hanau 93",
+       "city": "Hanau am Main",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Kalbach",
+       "city": "Frankfurt am Main",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Germania Ober-Roden",
+       "city": "Rödermark",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kickers Offenbach II",
+       "city": "Offenbach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rot-Weiss Frankfurt",
+       "city": "Frankfurt am Main",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rot-Weiß Darmstadt",
+       "city": "Darmstadt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rot-Weiß Walldorf II",
+       "city": "Mörfelden-Walldorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Dortelweil",
+       "city": "Bad Vilbel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Bornheim Grün-Weiss",
+       "city": "Frankfurt am Main",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sportfreunde Seligenstadt",
+       "city": "Seligenstadt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Spvgg. 03 Neu-Isenburg",
+       "city": "Neu-Isenburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Bosnien-Herzegowina Frankfurt",
+       "city": "Frankfurt am Main",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Pars Neu-Isenburg",
+       "city": "Neu-Isenburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfB Ginsheim",
+       "city": "Ginsheim-Gustavsburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfR Fehlheim",
+       "city": "Bensheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfR Groß-Gerau",
+       "city": "Groß-Gerau",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Rheinlandliga",
+     "at": [
+      50.26,
+      7.17
+     ],
+     "zona": "S",
+     "retro": 0,
+     "fam": "RS",
+     "clubs": [
+      {
+       "name": "Eintracht Trier II",
+       "city": "Trier",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Bitburg",
+       "city": "Bitburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FSV Trier-Tarforst",
+       "city": "Trier",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FV Hunsrückhöhe Morbach",
+       "city": "Morbach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG 06 Betzdorf",
+       "city": "Betzdorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG 2000 Mülheim-Kärlich",
+       "city": "Mülheim-Kärlich",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG 99 Andernach",
+       "city": "Andernach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Hochwald",
+       "city": "Zerf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Malberg",
+       "city": "Malberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Schneifel 2006",
+       "city": "Stadtkyll",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Vordereifel Müllenbach",
+       "city": "Müllenbach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SpVgg EGC Wirges",
+       "city": "Wirges",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Untermosel Kobern",
+       "city": "Kobern-Gondorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Immendorf",
+       "city": "Koblenz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Kirchberg",
+       "city": "Kirchberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Mayen",
+       "city": "Mayen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Mosella Schweich",
+       "city": "Schweich",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfB Linz",
+       "city": "Linz am Rhein",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Verbandsliga Südwest",
+     "at": [
+      49.51,
+      8.16
+     ],
+     "zona": "S",
+     "retro": 0,
+     "fam": "RS",
+     "clubs": [
+      {
+       "name": "Arminia Ludwigshafen",
+       "city": "Ludwigshafen am Rhein",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Eintracht Bad Kreuznach",
+       "city": "Bad Kreuznach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Basara Mainz",
+       "city": "Mainz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Bienwald Kandel",
+       "city": "Kandel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Pirmasens II",
+       "city": "Pirmasens",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FV Dudenhofen",
+       "city": "Dudenhofen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Jahn Zeiskam",
+       "city": "Zeiskam",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Idar-Oberstein",
+       "city": "Idar-Oberstein",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Hüffelsheim",
+       "city": "Hüffelsheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV 1950 Büchelberg",
+       "city": "Wörth am Rhein",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Alemannia Waldalgesheim",
+       "city": "Waldalgesheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Steinwenden",
+       "city": "Steinwenden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Viktoria Herxheim",
+       "city": "Herxheim bei Landau",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Hohenecken",
+       "city": "Kaiserslautern",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Marienborn",
+       "city": "Mainz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfR Baumholder",
+       "city": "Baumholder",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfR Grünstadt",
+       "city": "Grünstadt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Saarlandliga",
+     "at": [
+      49.29,
+      7.01
+     ],
+     "zona": "S",
+     "retro": 0,
+     "fam": "RS",
+     "clubs": [
+      {
+       "name": "1. FC Saarbrücken II",
+       "city": "Saarbrücken",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "1. FC Saarbrücken"
+      },
+      {
+       "name": "FC Freisen",
+       "city": "Freisen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Palatia Limbach",
+       "city": "Kirkel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Rastpfuhl",
+       "city": "Saarbrücken",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FSV Jägersburg",
+       "city": "Homburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FV 09 Schwalbach",
+       "city": "Schwalbach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FV Bischmisheim",
+       "city": "Saarbrücken",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FV Eppelborn",
+       "city": "Eppelborn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rot-Weiß Hasborn-Dautweiler",
+       "city": "Tholey",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Halberg Brebach",
+       "city": "Saarbrücken",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Reisbach",
+       "city": "Saarwellingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Ballweiler-Wecklingen",
+       "city": "Blieskastel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Marpingen-Urexweiler",
+       "city": "Marpingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sportfreunde Köllerbach",
+       "city": "Püttlingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SpVgg Quierschied",
+       "city": "Quierschied",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Geislautern",
+       "city": "Völklingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Preußen Merchweiler",
+       "city": "Merchweiler",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Herrensohr",
+       "city": "Saarbrücken",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Westfalenliga 1",
+     "at": [
+      52.03,
+      8.15
+     ],
+     "zona": "W",
+     "retro": 0,
+     "fam": "WF",
+     "clubs": [
+      {
+       "name": "Eintracht Ahaus",
+       "city": "Ahaus",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Kaunitz",
+       "city": "Verl",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Nordkirchen",
+       "city": "Nordkirchen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FSC Rheda",
+       "city": "Rheda-Wiedenbrück",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Grün-Weiß Nottuln",
+       "city": "Nottuln",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lüner SV",
+       "city": "Lünen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rot Weiss Ahlen",
+       "city": "Ahlen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rot-Weiß Kirchlengern",
+       "city": "Kirchlengern",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Herford",
+       "city": "Herford",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Peckeloh",
+       "city": "Versmold",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sportfreunde Ostinghausen",
+       "city": "Lippetal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SuS Bad Westernkotten",
+       "city": "Erwitte",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SuS Neuenkirchen",
+       "city": "Neuenkirchen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Mesum",
+       "city": "Rheine",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Rödinghausen II",
+       "city": "Rödinghausen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfL Theesen",
+       "city": "Bielefeld",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Westfalenliga 2",
+     "at": [
+      51.5,
+      7.47
+     ],
+     "zona": "W",
+     "retro": 0,
+     "fam": "WF",
+     "clubs": [
+      {
+       "name": "BSV Schüren",
+       "city": "Dortmund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Concordia Wiemelhausen",
+       "city": "Bochum",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "DSC Wanne-Eickel",
+       "city": "Herne",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Iserlohn 46/49",
+       "city": "Iserlohn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Roj Dortmund",
+       "city": "Dortmund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Germania Salchendorf",
+       "city": "Netphen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Holzwickeder SC",
+       "city": "Holzwickede",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "RSV Meinerzhagen",
+       "city": "Meinerzhagen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Obersprockhövel",
+       "city": "Sprockhövel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Finnentrop/Bamenohl",
+       "city": "Finnentrop",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SpVg Hagen",
+       "city": "Hagen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SSV Buer 07/28",
+       "city": "Gelsenkirchen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Türkspor Dortmund",
+       "city": "Dortmund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vestia Disteln",
+       "city": "Herten",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfL Kamen",
+       "city": "Kamen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Wacker Obercastrop",
+       "city": "Castrop-Rauxel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Landesliga Niederrhein 1",
+     "at": [
+      51.43,
+      6.61
+     ],
+     "zona": "W",
+     "retro": 0,
+     "fam": "NR",
+     "clubs": [
+      {
+       "name": "1. FC Kleve",
+       "city": "Kleve",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "1. FC Lintfort",
+       "city": "Kamp-Lintfort",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ASV Einigkeit Süchteln",
+       "city": "Viersen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "DJK Arminia Klosterhardt",
+       "city": "Oberhausen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Duisburger FV 08",
+       "city": "Duisburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mülheimer FC 97",
+       "city": "Mülheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rheinland Hamborn",
+       "city": "Duisburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Union Nettetal",
+       "city": "Nettetal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Victoria Mennrath",
+       "city": "Mönchengladbach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sportfreunde Neuwerk",
+       "city": "Mönchengladbach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Biemenhorst",
+       "city": "Bocholt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Budberg",
+       "city": "Rheinberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfB Bottrop",
+       "city": "Bottrop",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfB Homberg",
+       "city": "Duisburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfB Speldorf",
+       "city": "Mülheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfL Rhede",
+       "city": "Rhede",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Viktoria Goch",
+       "city": "Goch",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VSF Amern",
+       "city": "Schwalmtal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Landesliga Niederrhein 2",
+     "at": [
+      51.28,
+      7.01
+     ],
+     "zona": "W",
+     "retro": 0,
+     "fam": "NR",
+     "clubs": [
+      {
+       "name": "Adler Union Frintrop",
+       "city": "Essen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "DJK Blau-Weiß Mintard",
+       "city": "Mülheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "DJK Neuss-Gnadental",
+       "city": "Neuss",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "DJK Sportfreunde Katernberg",
+       "city": "Essen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "DV Solingen",
+       "city": "Solingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ESC Rellinghausen 06",
+       "city": "Essen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Kosova Düsseldorf",
+       "city": "Düsseldorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Kray",
+       "city": "Essen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rot-Weiss Essen II",
+       "city": "Essen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Rot-Weiss Essen"
+      },
+      {
+       "name": "SC Kapellen-Erft",
+       "city": "Grevenbroich",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Velbert",
+       "city": "Velbert",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Werden-Heidhausen",
+       "city": "Essen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Unterrath",
+       "city": "Düsseldorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sportfreunde Niederwenigern",
+       "city": "Hattingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SSV Bergisch Born",
+       "city": "Remscheid",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Solingen 08/10",
+       "city": "Solingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Eller",
+       "city": "Düsseldorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Solingen-Aufderhöhe",
+       "city": "Solingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Landesliga Mittelrhein 1",
+     "at": [
+      50.89,
+      7.1
+     ],
+     "zona": "W",
+     "retro": 0,
+     "fam": "MR",
+     "clubs": [
+      {
+       "name": "1. FC Spich",
+       "city": "Troisdorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Blau-Weiß Friesdorf",
+       "city": "Bonn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Pesch",
+       "city": "Köln",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FV Bad Honnef",
+       "city": "Bad Honnef",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FV Bonn-Endenich",
+       "city": "Bonn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FV Wiehl 2000",
+       "city": "Wiehl",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Grün-Weiß Brauweiler",
+       "city": "Pulheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Blau-Weiß 06 Köln",
+       "city": "Köln",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Rheinbach",
+       "city": "Rheinbach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SSV Homburg-Nümbrecht",
+       "city": "Nümbrecht",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Deutz 05",
+       "city": "Köln",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Schlebusch",
+       "city": "Leverkusen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Schönenbach",
+       "city": "Waldbröl",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Marialinden",
+       "city": "Overath",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Mondorf",
+       "city": "Niederkassel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Oberpleis",
+       "city": "Königswinter",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Landesliga Mittelrhein 2",
+     "at": [
+      50.81,
+      6.29
+     ],
+     "zona": "W",
+     "retro": 0,
+     "fam": "MR",
+     "clubs": [
+      {
+       "name": "Eintracht Verlautenheide",
+       "city": "Aachen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Teutonia Weiden",
+       "city": "Würselen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Germania Lich-Steinstraß",
+       "city": "Jülich",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Germania Teveren",
+       "city": "Geilenkirchen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rasensport Brand",
+       "city": "Aachen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Elsdorf",
+       "city": "Elsdorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Fliesteden",
+       "city": "Bergheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Türkischer SV Düren",
+       "city": "Düren",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sportfreunde Düren",
+       "city": "Düren",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sportfreunde Uevekoven",
+       "city": "Wegberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV 1914 Eilendorf",
+       "city": "Aachen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Breinig",
+       "city": "Stolberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Germania Eicherscheid",
+       "city": "Simmerath",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Helpenstein",
+       "city": "Neuss",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Kurdistan Düren",
+       "city": "Düren",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Union Schafhausen",
+       "city": "Heinsberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Landesliga Braunschweig",
+     "at": [
+      52.22,
+      10.53
+     ],
+     "zona": "N",
+     "retro": 0,
+     "fam": "NI",
+     "clubs": [
+      {
+       "name": "1. SC Göttingen 05",
+       "city": "Göttingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bovender SV",
+       "city": "Bovenden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Eintracht Northeim",
+       "city": "Northeim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Germania Bleckenstedt",
+       "city": "Salzgitter",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FT Braunschweig",
+       "city": "Braunschweig",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lehndorfer TSV",
+       "city": "Braunschweig",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lupo Martini Wolfsburg",
+       "city": "Wolfsburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "MTV Gifhorn",
+       "city": "Gifhorn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "MTV Wolfenbüttel",
+       "city": "Wolfenbüttel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Rot-Weiß Volkmarode",
+       "city": "Braunschweig",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SSV Kästorf",
+       "city": "Gifhorn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SSV Vorsfelde II",
+       "city": "Wolfsburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SVG Göttingen 07",
+       "city": "Göttingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSG Bad Harzburg",
+       "city": "Bad Harzburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Landolfshausen/Seulingen",
+       "city": "Seulingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfB Fallersleben",
+       "city": "Wolfsburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Landesliga Hannover",
+     "at": [
+      52.37,
+      9.73
+     ],
+     "zona": "N",
+     "retro": 0,
+     "fam": "NI",
+     "clubs": [
+      {
+       "name": "1. FC Wunstorf",
+       "city": "Wunstorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "OSV Hannover",
+       "city": "Hannover",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG 74 Hannover",
+       "city": "Hannover",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SSG Halvestorf-Herkendorf",
+       "city": "Hameln",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "STK Eilvese",
+       "city": "Neustadt am Rübenberge",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Arminia Hannover",
+       "city": "Hannover",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Bavenstedt",
+       "city": "Hildesheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Iraklis Hellas",
+       "city": "Hannover",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Ramlingen-Ehlershausen",
+       "city": "Burgdorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Godshorn",
+       "city": "Langenhagen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Krähenwinkel/Kaltenweide",
+       "city": "Langenhagen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Mühlenfeld",
+       "city": "Neustadt am Rübenberge",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Pattensen",
+       "city": "Pattensen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Wetschen",
+       "city": "Wetschen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfR Evesen",
+       "city": "Bückeburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Landesliga Lüneburg",
+     "at": [
+      53.24,
+      9.55
+     ],
+     "zona": "N",
+     "retro": 0,
+     "fam": "NI",
+     "clubs": [
+      {
+       "name": "Blau-Weiß Bornreihe",
+       "city": "Gnarrenburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Cuxhaven",
+       "city": "Cuxhaven",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Hagen/Uthlede",
+       "city": "Hagen im Bremischen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "MTV Eintracht Celle",
+       "city": "Celle",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "MTV Römstedt",
+       "city": "Römstedt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "MTV Treubund Lüneburg",
+       "city": "Lüneburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rotenburger SV",
+       "city": "Rotenburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Scharmbeck",
+       "city": "Winsen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Ahlerstedt/Ottendorf",
+       "city": "Ahlerstedt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Lindwedel-Hope",
+       "city": "Lindwedel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Vorwärts Hülsen",
+       "city": "Hodenhagen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Elstorf",
+       "city": "Neu Wulmstorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Etelsen",
+       "city": "Achim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Harsefeld",
+       "city": "Harsefeld",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TV Jahn Schneverdingen",
+       "city": "Schneverdingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VSK Osterholz-Scharmbeck",
+       "city": "Osterholz-Scharmbeck",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Landesliga Weser-Ems",
+     "at": [
+      52.66,
+      8.08
+     ],
+     "zona": "N",
+     "retro": 0,
+     "fam": "NI",
+     "clubs": [
+      {
+       "name": "Blau-Weiß Hollage",
+       "city": "Wallenhorst",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Blau-Weiß Lohne II",
+       "city": "Lohne",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "BV Garrel",
+       "city": "Garrel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Eintracht Nordhorn",
+       "city": "Nordhorn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Schüttorf 09",
+       "city": "Schüttorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Grün-Weiß Mühlen",
+       "city": "Steinfeld",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Blau-Weiß Papenburg",
+       "city": "Papenburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Melle 03",
+       "city": "Melle",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Altenoythe",
+       "city": "Friesoythe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Bevern",
+       "city": "Bevern",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Holthausen/Biene",
+       "city": "Geeste",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Pewsum",
+       "city": "Pewsum",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TV Dinklage",
+       "city": "Dinklage",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Union Lohne",
+       "city": "Lohne",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfL Oldenburg",
+       "city": "Oldenburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfL Wittekind Wildeshausen",
+       "city": "Wildeshausen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Landesliga Hamburg 1",
+     "at": [
+      53.55,
+      9.99
+     ],
+     "zona": "N",
+     "retro": 0,
+     "fam": "HH",
+     "clubs": [
+      {
+       "name": "ASV Hamburg",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Barsbütteler SV",
+       "city": "Barsbüttel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bramfelder SV",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dersimspor Hamburg",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Türkiye Wilhelmsburg",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Voran Ohe",
+       "city": "Reinbek",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hamm United",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "HSV Barmbek-Uhlenhorst II",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Meiendorfer SV",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rahlstedter SC",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Condor",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Vier- und Marschlande",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Wentorf",
+       "city": "Wentorf bei Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Altengamme",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Curslack-Neuengamme",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfL Lohbrügge",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Landesliga Hamburg 2",
+     "at": [
+      53.55,
+      9.99
+     ],
+     "zona": "N",
+     "retro": 0,
+     "fam": "HH",
+     "clubs": [
+      {
+       "name": "Altona 93 II",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Eimsbütteler TV II",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Eintracht Lokstedt",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Alsterbrüder",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Elmshorn",
+       "city": "Elmshorn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC St. Pauli III",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "FC St. Pauli"
+      },
+      {
+       "name": "FC Union Tornesch",
+       "city": "Tornesch",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Germania Schnelsen",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hetlinger MTV",
+       "city": "Hetlingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "HSV Barmbek-Uhlenhorst",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Nienstedten",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SSV Rantzau",
+       "city": "Barmstedt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Halstenbek-Rellingen",
+       "city": "Halstenbek",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Rugenbergen",
+       "city": "Bönningstedt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Osdorf",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "USC Paloma II",
+       "city": "Hamburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Landesliga Schleswig",
+     "at": [
+      54.37,
+      9.55
+     ],
+     "zona": "N",
+     "retro": 0,
+     "fam": "SH",
+     "clubs": [
+      {
+       "name": "Heikendorfer SV",
+       "city": "Heikendorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Husumer SV",
+       "city": "Husum",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Inter Türkspor Kiel",
+       "city": "Kiel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SpVg Eidertal Molfsee",
+       "city": "Molfsee",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SSG Rot-Schwarz Kiel",
+       "city": "Kiel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Dörpum",
+       "city": "Dörpum",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Frisia 03 Risum-Lindholm",
+       "city": "Risum-Lindholm",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Friedrichsberg-Busdorf",
+       "city": "Busdorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Hattstedt",
+       "city": "Hattstedt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Heiligenstedten",
+       "city": "Heiligenstedten",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Klausdorf",
+       "city": "Klausdorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Kronshagen",
+       "city": "Kronshagen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Kropp",
+       "city": "Kropp",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Rantrum",
+       "city": "Rantrum",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Nortorf",
+       "city": "Nortorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Weiche Flensburg II",
+       "city": "Flensburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Landesliga Holstein",
+     "at": [
+      53.87,
+      10.43
+     ],
+     "zona": "N",
+     "retro": 0,
+     "fam": "SH",
+     "clubs": [
+      {
+       "name": "Eichholzer SV",
+       "city": "Lübeck",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Eutin 08",
+       "city": "Eutin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Dornbreite Lübeck",
+       "city": "Lübeck",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Rönnau 74",
+       "city": "Bad Segeberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SSC Hagen Ahrensburg",
+       "city": "Ahrensburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Azadi Lübeck",
+       "city": "Lübeck",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Preußen Reinfeld",
+       "city": "Reinfeld",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Todesfelde II",
+       "city": "Todesfelde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SVG Pönitz",
+       "city": "Scharbeutz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SVT Bad Oldesloe",
+       "city": "Bad Oldesloe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV 1982 Lübeck",
+       "city": "Lübeck",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Bargteheide",
+       "city": "Bargteheide",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Lägerdorf",
+       "city": "Lägerdorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Pansdorf",
+       "city": "Timmendorfer Strand",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Hartenholm",
+       "city": "Hartenholm",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfR Horst",
+       "city": "Horst",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Landesliga Bremen",
+     "at": [
+      53.08,
+      8.81
+     ],
+     "zona": "N",
+     "retro": 0,
+     "fam": "HB",
+     "clubs": [
+      {
+       "name": "1. FC Burg",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ATS Buntentor",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ATSV Sebaldsbrück",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bremen United",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "BSC Hastedt",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Huchting",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Sparta Bremerhaven",
+       "city": "Bremerhaven",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Habenhauser FV",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Borgfeld",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Vahr-Blockdiek",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Findorff",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Hasenbüren",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuRa Bremen",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS Komet Arsten",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuSpo Surheide",
+       "city": "Bremerhaven",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfL 07 Bremen",
+       "city": "Bremen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Verbandsliga Mecklenburg-Vorpommern",
+     "at": [
+      54.08,
+      12.17
+     ],
+     "zona": "O",
+     "retro": 0,
+     "fam": "NN",
+     "clubs": [
+      {
+       "name": "1. FC Neubrandenburg 04",
+       "city": "Neubrandenburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Doberaner FC",
+       "city": "Bad Doberan",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Förderkader René Schneider Rostock",
+       "city": "Rostock",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Schönberg 95",
+       "city": "Schönberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FSV Bentwisch",
+       "city": "Bentwisch",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FSV Kühlungsborn",
+       "city": "Kühlungsborn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Greifswalder FC II",
+       "city": "Greifswald",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Malchower SV",
+       "city": "Malchow",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "MSV Pampow",
+       "city": "Pampow",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Penzliner SV",
+       "city": "Penzlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rostocker FC",
+       "city": "Rostock",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Dynamo Schwerin",
+       "city": "Schwerin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Hafen Rostock",
+       "city": "Rostock",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Pastow",
+       "city": "Broderstorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Warnemünde",
+       "city": "Rostock",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfL Bergen 94",
+       "city": "Bergen auf Rügen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Brandenburg-Liga",
+     "at": [
+      52.42,
+      13.25
+     ],
+     "zona": "O",
+     "retro": 0,
+     "fam": "NN",
+     "clubs": [
+      {
+       "name": "Brandenburger SC Süd 05",
+       "city": "Brandenburg an der Havel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "BSC Preußen 07 Blankenfelde-Mahlow",
+       "city": "Blankenfelde-Mahlow",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "BSG Stahl Brandenburg",
+       "city": "Brandenburg an der Havel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FSV Luckenwalde II",
+       "city": "Luckenwalde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FSV Union Fürstenwalde",
+       "city": "Fürstenwalde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ludwigsfelder FC",
+       "city": "Ludwigsfelde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Märkischer SV 1919 Neuruppin",
+       "city": "Neuruppin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Oranienburger FC Eintracht 1901",
+       "city": "Oranienburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Eintracht Miersdorf/Zeuthen",
+       "city": "Zeuthen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV 1908 Grün-Weiß Ahrensfelde",
+       "city": "Ahrensfelde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Altlüdersdorf",
+       "city": "Gransee",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Germania 90 Schöneiche",
+       "city": "Schöneiche",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Viktoria Potsdam",
+       "city": "Potsdam",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSG Einheit Bernau",
+       "city": "Bernau bei Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TuS 1896 Sachsenhausen",
+       "city": "Oranienburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Werderaner FC Viktoria 1920",
+       "city": "Werder",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Berlin-Liga",
+     "at": [
+      52.52,
+      13.41
+     ],
+     "zona": "O",
+     "retro": 0,
+     "fam": "NN",
+     "clubs": [
+      {
+       "name": "1. FC Wilmersdorf",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Berliner SC",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "BFC Meteor 06",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Blau-Weiß 90",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Blau-Weiß Hohen Neuendorf",
+       "city": "Hohen Neuendorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Internationale Berlin",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Viktoria 1889 Berlin",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Fortuna Biesdorf",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Frohnauer SC",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FSV Spandauer Kickers",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Charlottenburg",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Staaken",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SD Croatia Berlin",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SF Johannisthal",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SFC Stern 1900",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Empor Berlin",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Mariendorf 1897",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Rudow 1888",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Türkspor Berlin",
+       "city": "Berlin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Verbandsliga Sachsen-Anhalt",
+     "at": [
+      51.75,
+      11.97
+     ],
+     "zona": "O",
+     "retro": 0,
+     "fam": "NS",
+     "clubs": [
+      {
+       "name": "1. FC Bitterfeld-Wolfen",
+       "city": "Bitterfeld-Wolfen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "BSV Halle-Ammendorf",
+       "city": "Halle (Saale)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cöthener FC Germania 03",
+       "city": "Köthen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FSV Barleben",
+       "city": "Barleben",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Haldensleber SC",
+       "city": "Haldensleben",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Bernburg",
+       "city": "Bernburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Reppichau",
+       "city": "Osternienburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV 1890 Westerhausen",
+       "city": "Westerhausen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Blau-Weiß Dölau",
+       "city": "Halle (Saale)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Blau-Weiß Zorbau",
+       "city": "Zorbau",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Dessau 05",
+       "city": "Dessau",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Eintracht Emseloh",
+       "city": "Emseloh",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Fortuna Magdeburg",
+       "city": "Magdeburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfB Merseburg",
+       "city": "Merseburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfB Ottersleben",
+       "city": "Magdeburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfB Sangerhausen",
+       "city": "Sangerhausen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Thüringenliga",
+     "at": [
+      50.88,
+      11.1
+     ],
+     "zona": "O",
+     "retro": 0,
+     "fam": "NS",
+     "clubs": [
+      {
+       "name": "1. FC Eichsfeld",
+       "city": "Leinefelde-Worbis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "1. SC 1911 Heiligenstadt",
+       "city": "Heilbad Heiligenstadt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "1. Suhler SV",
+       "city": "Suhl",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC An der Fahner Höhe",
+       "city": "Gräfentonna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Einheit Bad Berka",
+       "city": "Bad Berka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Saalfeld",
+       "city": "Saalfeld",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Thüringen Weida",
+       "city": "Weida",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FSV Preußen Bad Langensalza",
+       "city": "Bad Langensalza",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FSV Schleiz",
+       "city": "Schleiz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FSV Wacker 90 Nordhausen",
+       "city": "Nordhausen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SpVgg Geratal",
+       "city": "Geraberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV 09 Arnstadt",
+       "city": "Arnstadt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Blau-Weiß 90 Neustadt/Orla",
+       "city": "Neustadt an der Orla",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV BW 91 Bad Frankenhausen",
+       "city": "Bad Frankenhausen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Schott Jena",
+       "city": "Jena",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TSV Gera-Westvororte",
+       "city": "Gera",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Sachsenliga",
+     "at": [
+      51.09,
+      13.47
+     ],
+     "zona": "O",
+     "retro": 0,
+     "fam": "NS",
+     "clubs": [
+      {
+       "name": "Bischofswerdaer FV",
+       "city": "Bischofswerda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "BSG Stahl Riesa",
+       "city": "Riesa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dresdner SC 1898",
+       "city": "Dresden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Grimma",
+       "city": "Grimma",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Oberlausitz Neugersdorf",
+       "city": "Neugersdorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FSV 1990 Neusalza-Spremberg",
+       "city": "Neusalza-Spremberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FV Dresden 06 Laubegast",
+       "city": "Dresden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kickers 94 Markkleeberg",
+       "city": "Markkleeberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Reichenbacher FC",
+       "city": "Reichenbach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Borea Dresden",
+       "city": "Dresden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Freital II",
+       "city": "Freital",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Handwerk Rabenstein",
+       "city": "Chemnitz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SG Taucha 99",
+       "city": "Taucha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SSV Markranstädt",
+       "city": "Markranstädt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SV Tapfer 06 Leipzig",
+       "city": "Leipzig",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VfB Schöneck 1912",
+       "city": "Schöneck",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ]
   }
  ],
  "cups": [
@@ -2161,5 +9089,6 @@
    "format": "National U19 cup (regional cup winners + Bundesliga academies)"
   }
  ],
- "youthNotes": "German youth classes (Altersklassen, by calendar year of birth): G-Junioren/Bambini U7 (age 5-6), F-Junioren U9 (7-8), E-Junioren U11 (9-10), D-Junioren U13 (11-12), C-Junioren U15 (13-14), B-Junioren U17 (15-16), A-Junioren U19 (17-18). Player numbers: since the 2024-25 Kinderfußball reform G and F play 2v2/3v3 (Funino), E 5v5, D 7v7 (9v9 in some regions), C to A 11v11. Reserve (II) teams play in the senior pyramid (Regionalliga and below). Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
+ "youthNotes": "German youth classes (Altersklassen, by calendar year of birth): G-Junioren/Bambini U7 (age 5-6), F-Junioren U9 (7-8), E-Junioren U11 (9-10), D-Junioren U13 (11-12), C-Junioren U15 (13-14), B-Junioren U17 (15-16), A-Junioren U19 (17-18). Player numbers: since the 2024-25 Kinderfußball reform G and F play 2v2/3v3 (Funino), E 5v5, D 7v7 (9v9 in some regions), C to A 11v11. Reserve (II) teams play in the senior pyramid (Regionalliga and below). Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27.",
+ "rv": 1
 }

@@ -47,7 +47,7 @@ const FX_GRP = (g, t, L) => { const n = (g || '').trim(); if (!n || n === t) ret
 const FX = (typeof WD !== 'undefined' ? WD : []).map(w => {
   const o = FX_OLD.find(n => n.nat === w.nat), nm = typeof WN !== 'undefined' ? WN[w.nat] : null, lg = [];
   w.t.forEach((t, ti) => t.g.forEach((g, gi) => { const many = t.g.length > 1, L = String.fromCharCode(65 + gi % 26) + (gi >= 26 ? Math.floor(gi / 26) : '');
-    lg.push({ id: w.nat + (ti + 1) + (many ? L : ''), name: t.n + (many ? ' — ' + FX_GRP(g[0], t.n, L) : ''), lvName: t.n, size: g[1].length, base: t.b, eq: FX_EQ(t.b), sal: t.s, lv: ti, grp: gi, ng: t.g.length, rule: t.r, pro: t.pro, clubs: g[1], gen: g[2] ? 1 : 0, rv: t.rv ? 1 : 0, at: g[3] || null, z: g[4] ? g[4][0] : null, rel: g[4] ? g[4][1] : null, fam: g[4] ? g[4][2] : null }); }));
+    lg.push({ id: w.nat + (ti + 1) + (many ? L : ''), name: t.n + (many ? ' — ' + FX_GRP(g[0], t.n, L) : ''), lvName: t.n, size: g[1].length, base: t.b, eq: FX_EQ(t.b), sal: t.s, lv: ti, grp: gi, ng: t.g.length, rule: t.r, pro: t.pro, clubs: g[1], gen: g[2] ? 1 : 0, rv: t.rv ? 1 : 0, at: g[3] || null, z: g[4] ? g[4][0] : null, rel: g[4] ? g[4][1] : null, fam: g[4] ? g[4][2] : null, old: g[4] && g[4][3] ? 1 : 0 }); }));
   return { nat: w.nat, paese: w.paese, lingua: w.lingua, ue: w.ue, eu: w.eu, rv: w.rv || 0, lg, city: o ? o.city : lg.flatMap(l => l.clubs.map(c => c[1])).filter(Boolean),
     suf: o ? o.suf : ['FC'], nomi: o ? o.nomi : nm ? nm[0] : ['Alex'], cogn: o ? o.cogn : nm ? nm[1] : ['Smith'] };
 }).filter(n => n.lg.length);
@@ -101,7 +101,7 @@ function fxRealize() {
     if (!w.rv || S.fxRv[w.nat] === w.rv) return; const was = S.fxRv[w.nat]; S.fxRv[w.nat] = w.rv;
     if (!S.clubs.some(c => c.nat === w.nat)) return;
     // alla prima raccolta sono veri solo i club dei livelli già raccolti (un nome inventato può coincidere con uno vero di un'altra categoria)
-    const known = new Set(w.lg.flatMap(l => was || !l.rv ? l.clubs.map(x => x[0]) : [])), names = new Set(S.clubs.map(c => c.name)), old = c => c.nat === w.nat && c.id !== mine && !known.has(c.name) && (FXL[c.lg] ? FXL[c.lg].rv : 1);
+    /* old: girone già vero prima della raccolta */ const known = new Set(w.lg.flatMap(l => was || !l.rv || l.old ? l.clubs.map(x => x[0]) : [])), names = new Set(S.clubs.map(c => c.name)), old = c => c.nat === w.nat && c.id !== mine && !known.has(c.name) && (FXL[c.lg] ? FXL[c.lg].rv : 1);
     const todo = new Set(S.clubs.filter(old).map(c => { names.delete(c.name); return c.id; }));
     const be = (c, x) => { todo.delete(c.id); names.add(x[0]); c.name = x[0]; c.city = x[1] || c.city; if (x[3]) c.col = x[3]; n++; }, open = [];
     w.lg.forEach(l => { if (!l.rv) return;
@@ -151,10 +151,11 @@ function fxPromote(tabs, notes) {
     // V.0.126.0: piramidi separate per zona (Scozia: Nord, Est, Ovest): ognuna promuove e retrocede per conto suo; rel = retrocesse di quel girone
     const steps = []; for (let L = 0; L < lv.length - 1; L++) { const u = lv[L], d = lv[L + 1]; if (u.every(l => l.z) && d.every(l => l.z)) [...new Set(u.map(l => l.z))].forEach(z => steps.push([L, u.filter(l => l.z === z), d.filter(l => l.z === z)])); else steps.push([L, u, d]); }
     // le squadre riserve non salgono nella categoria della prima squadra (o sopra)
-    const byName = new Map(), stuck = (id, L) => { const c = S.clubs[id], m = /^(.*) (Reserves|Development|Colts|U2\d|[AB])$/.exec(c.name); if (!m) return false; if (!byName.size) S.clubs.forEach(z => { if (z.nat === n.nat) byName.set(z.name, z); }); const p = byName.get(m[1]); return !!p && (FXL[p.lg] || {}).lv >= L; };
+    const byName = new Map(), stuck = (id, L) => { const c = S.clubs[id], m = /^(.*) (Reserves|Development|Colts|U2\d|II|III|[ABC])$/.exec(c.name); if (!m) return false; if (!byName.size) S.clubs.forEach(z => { if (z.nat === n.nat) byName.set(z.name, z); }); const p = byName.get(m[1]); return !!p && (FXL[p.lg] || {}).lv >= L; };
     for (const [L, up, dn] of steps) {
       const rule = up[0].rule; if (!rule || !rule[0] || !dn.length) continue;
-      const T = up.map(l => tabs[l.id]), B = dn.map(l => tabs[l.id]).filter(t => t && t.length);
+      const own = l => tabs[l.id] && tabs[l.id].filter(r => (S.clubs[r.id] || {}).lg === l.id);   // nell'anno di una raccolta nuova un club può essere già passato altrove
+      const T = up.map(own), B = dn.map(own).filter(t => t && t.length);
       if (T.some(t => !t || !t.length) || !B.length) continue;           // salvataggi di prima: la categoria sotto non c'è
       const per = B.length < dn.length ? Math.min(rule[0], Math.max(1, Math.floor(3 * B.length / T.length))) : rule[0], kind = rule[1], Ln = up[0].lvName || up[0].name, Dn = dn[0].lvName || dn[0].name;
       const down = T.flatMap((t, i) => { const k = up[i].rel == null ? per : Math.min(per, up[i].rel); return k ? t.slice(-k).map(r => r.id) : []; }), need = down.length;
@@ -184,15 +185,19 @@ function fxPromote(tabs, notes) {
     S.clubs.forEach(z => { if (z.nat === n.nat && !moving.has(z.id)) cnt[z.lg] = (cnt[z.lg] || 0) + 1; });
     const put = (id, L, l) => { const c = S.clubs[id], wasUp = (FXL[c.lg] || {}).lv > L; c.lg = l.id; c.tier = l.eq; c.girone = ix[l.id];
       const h = c.hist && c.hist[c.hist.length - 1]; if (h) h.e = wasUp ? 'P' : 'R'; };
-    const far = (a, b) => a.fam && a.fam === b.fam ? 0 : (a.z && b.z && a.z !== b.z ? 1e7 : 0) + ((a.at[0] - b.at[0]) * 111) ** 2 + ((a.at[1] - b.at[1]) * 70) ** 2, late = [];
+    const far = (a, b) => (a.fam && a.fam === b.fam ? 0.01 : 1) * (((a.at[0] - b.at[0]) * 111) ** 2 + ((a.at[1] - b.at[1]) * 70) ** 2) + (a.z && b.z && a.z !== b.z ? 1e7 : 0), late = [];
+    // V.0.127.0: nei paesi divisi per zone ogni club ha un girone «di casa» (il suo Land): quando cambia categoria torna lì, non dove l'ha portato l'ultimo posto libero
+    const home = new Map(), reg = lv.find(ls => ls.every(l => l.rv && l.z)) || [];
+    n.lg.forEach(l => l.clubs.forEach(x => { const h = x[5] != null ? reg[x[5]] : l.rv && l.z ? l : null; if (h && h.at) home.set(x[0], h); }));
+    const from = id => home.get(S.clubs[id].name) || FXL[S.clubs[id].lg] || {};
     lv.forEach((ls, L) => {
       const mv = moves.filter(m => m[1] === L); if (!mv.length) return;
-      const pr = []; if (ls.length > 1) mv.forEach(([id]) => { const o = FXL[S.clubs[id].lg] || {}; if (o.at) ls.forEach(l => { if (l.at) pr.push([far(o, l), id, l]); }); });
+      const pr = []; if (ls.length > 1) mv.forEach(([id]) => { const o = from(id); if (o.at) ls.forEach(l => { if (l.at) pr.push([far(o, l), id, l]); }); });
       const done = new Set(); pr.sort((a, b) => a[0] - b[0]).forEach(([, id, l]) => { if (done.has(id) || (cnt[l.id] || 0) >= l.size) return; done.add(id); late.push([id, L, l]); cnt[l.id] = (cnt[l.id] || 0) + 1; });
       mv.forEach(([id]) => { if (done.has(id)) return; const l = ls.slice().sort((a, b) => ((cnt[a.id] || 0) - a.size) - ((cnt[b.id] || 0) - b.size))[0]; late.push([id, L, l]); cnt[l.id] = (cnt[l.id] || 0) + 1; });
     });
     // scambi a due finché i viaggi si accorciano (niente club dello Yorkshire in Cornovaglia)
-    const pos = late.map(([id]) => FXL[S.clubs[id].lg] || {}), km = (i, l) => pos[i].at && l.at ? far(pos[i], l) : 0;
+    const pos = late.map(([id]) => from(id)), km = (i, l) => pos[i].at && l.at ? far(pos[i], l) : 0;
     for (let turn = 0, ch = 1; ch && turn < 12; turn++) { ch = 0; for (let i = 0; i < late.length; i++) for (let j = i + 1; j < late.length; j++) { const a = late[i], b = late[j]; if (a[1] !== b[1] || a[2] === b[2]) continue;
       if (km(i, b[2]) + km(j, a[2]) < km(i, a[2]) + km(j, b[2]) - 1) { const l = a[2]; a[2] = b[2]; b[2] = l; ch = 1; } } }
     late.forEach(([id, L, l]) => put(id, L, l));
