@@ -50,7 +50,9 @@ function dbNewCoach(o) {
    Se una squadra sale in un campionato giocato, o ci arrivi tu, la rosa si crea in quel momento. */
 let LG_NEW = null;
 function lgMode(c) {
-  const L = S && S.lg; if (!L || !c) return 'play';
+  const L = S && S.lg;
+  if (S && c && c.nat && typeof FXL !== 'undefined' && FXL[c.lg] && FXL[c.lg].rv && (!L || L[c.nat] !== 'play')) return 'view';   // V.0.131.0: vale anche dove i club inventati sono diventati veri, e nei salvataggi senza scelta dei campionati
+  if (!L || !c) return 'play';
   if (!c.nat) return (L.ITA || {})[c.tier] || 'play';
   if (typeof FXL !== 'undefined' && FXL[c.lg] && FXL[c.lg].gen && L[c.nat] !== 'play') return 'view';   // V.0.97.0: le categorie inferiori estere hanno la rosa solo se il paese è «tutto giocato»
   const m = L[c.nat] || 'play', lv = typeof FXL !== 'undefined' && FXL[c.lg] ? FXL[c.lg].lv : 0;
@@ -333,6 +335,8 @@ function amaFar(c, x) {
   if (z.nat) return R() > 0.03;
   return cityDist(c, z) * 11 > AMA_KM[c.tier] && R() > 0.03;
 }
+// V.0.131.0: ordine crescente di livello senza confronti a coppie (l'ovr ha un solo decimale): sono decine di migliaia di giocatori ogni settimana
+function dbByOvr(l) { const b = [], o = []; for (const x of l) { const k = Math.max(0, Math.round(x.ovr * 10)) || 0; (b[k] || (b[k] = [])).push(x); } for (let k = 0; k < b.length; k++) if (b[k]) for (const x of b[k]) o.push(x); return o; }
 function dbMarketWeek() {
   if (!dbOn()) return;
   if (S.week === 19 && typeof bSeasonMoves === 'function') bSeasonMoves(true);   // gennaio: la prima squadra pesca dalla seconda
@@ -343,7 +347,7 @@ function dbMarketWeek() {
   // candidati per ruolo, ordinati per livello (una volta a settimana)
   const byRole = { P: [], D: [], C: [], A: [] }, free = { P: [], D: [], C: [], A: [] };
   for (const id in DB.pl) { const x = DB.pl[id]; if (busy.has(x.id)) continue; if (x.cl === -1) { if (ageAtNato(x.nato) <= 34 && !x.ext) free[x.ruolo].push(x); } else if (x.cl >= 0 && x.cl !== mine && !x.ln && !x.pre) byRole[x.ruolo].push(x); }
-  for (const r in byRole) { byRole[r].sort((a, b) => a.ovr - b.ovr); free[r].sort((a, b) => b.ovr - a.ovr); }
+  for (const r in byRole) { byRole[r] = dbByOvr(byRole[r]); free[r].sort((a, b) => b.ovr - a.ovr); }
   const descIdx = (arr, v) => { let lo = 0, hi = arr.length; while (lo < hi) { const m = (lo + hi) >> 1; if (arr[m].ovr > v) lo = m + 1; else hi = m; } return lo; };   // lista decrescente: primo con ovr <= v
   const lowIdx = (arr, v) => { let lo = 0, hi = arr.length; while (lo < hi) { const m = (lo + hi) >> 1; if (arr[m].ovr < v) lo = m + 1; else hi = m; } return lo; };
   const touched = new Set();
