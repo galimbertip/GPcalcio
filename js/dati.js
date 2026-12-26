@@ -224,6 +224,14 @@ const AMA_FIX = {
   mig1200: {
     'Admo Pro Pellaro': ['Cosenza', 'Reggio Calabria'], 'Deliese': ['Cosenza', 'Delianuova'], 'Isola Capo Rizzuto': ['Cosenza', 'Isola di Capo Rizzuto'], 'Nuova Ada': ['Catanzaro', 'Dasà'],
     'Prasar': ['Lamezia Terme', 'Catanzaro'] },
+  mig1210: {
+    'Kamarat': ['Palermo', 'Cammarata'], 'San Giorgio Piana': ['Palermo', 'Piana degli Albanesi'], 'Gemini Calcio': ['Palermo', 'San Giovanni Gemini'], 'Oratorio San Ciro e Giorgio': ['Palermo', 'Marineo'],
+    'Aluntina': ["Sant'Agata di Militello", "San Marco d'Alunzio"], 'Pro Mende': ['Palermo', 'Santa Lucia del Mela'], 'Nuova Rinascita': ['Palermo', 'Patti'], 'Etnea Calcio Club': ['Catania', 'Linguaglossa'],
+    'Futura': ['Catania', 'Taormina'], 'Real Rocchenere': ['Mongiuffi Melia', 'Pagliara'], 'Belsitana': ['Palermo', 'Montemaggiore Belsito'], 'Club Sportivo': ['Messina', 'Oliveri'],
+    'Melas': ['Messina', 'Santa Lucia del Mela'], 'Polisportiva Orsa': ['Messina', 'Barcellona Pozzo di Gotto'], 'Rocca 2023 Dil': ['Messina', 'Capri Leone'], 'Aci e Galatea': ['Messina', 'Acireale'],
+    'Alkantara': ['Messina', 'Castiglione di Sicilia'], 'Città di Santa Teresa': ['Messina', 'Santa Teresa di Riva'], 'D. Stella Nascente': ['Messina', "Aci Sant'Antonio"], 'Virtus Russocalcio': ['Messina', 'Santa Venerina'],
+    'Motta': ['Catania', "Motta Sant'Anastasia"], 'San Pietro': ['Catania', 'San Pietro Clarenza'], 'Sporting Casale': ['Catania', 'Catenanuova'], 'Città di Santa Croce': ['Ragusa', 'Santa Croce Camerina'],
+    'Don Bosco 2000': ['Ragusa', 'Aidone'] },
 };
 /* V.0.108.0: club che ora hanno il nome di oggi. Nei salvataggi di prima si rinominano, altrimenti a fine stagione,
    quando le categorie si completano coi club veri, entrerebbero una seconda volta col nome nuovo. */
@@ -246,7 +254,8 @@ const AMA_REN = {
   'Portuali Dorica': 'Portuali Ancona', 'Cagliese': 'Cagli Sport Associati', 'San Costanzo': 'San Costanzo Marottese', 'Tavullia Vismara': 'Tavullia Valfoglia', 'Elpidiense Cascinare': 'Elpidiense 1930', 'Palmense': 'Palmense Fermana', 'Castellonese': 'Castelleonese', 'Torre Valfoglia': 'Valfoglia', 'Tevere Sansepolcro': 'Vivi Altotevere Sansepolcro',
   'World Sporting Academy': 'World Sportservice',
   'Volturnia': 'Cerrese 1980',
-  'Loreto Toriello': 'Polisportiva Lorenzo Toriello', 'Pimonte Football Club': 'Pimonte 1970' };
+  'Loreto Toriello': 'Polisportiva Lorenzo Toriello', 'Pimonte Football Club': 'Pimonte 1970',
+  'Lipari': 'Ludica Lipari' };
 function amaRename() {
   const has = new Set(S.clubs.map(c => c.name));
   S.clubs.forEach(c => {
@@ -273,7 +282,7 @@ function amaFixTowns(fix) {
         c.city = map[c.name]; c.geo = cg[1] + (R() - 0.5) * 0.6; c.lon = (LON[c.city] || c.lon); delete c.comTown;
       });
     }
-    if (S && S.clubs && (S.renV || 0) < 1180) { S.renV = 1180; amaRename(); }   // prima i nomi, poi i comuni; aumentare il numero quando si allunga AMA_REN
+    if (S && S.clubs && (S.renV || 0) < 1210) { S.renV = 1210; amaRename(); }   // prima i nomi, poi i comuni; aumentare il numero quando si allunga AMA_REN
     if (S && S.clubs) for (const [k, fix] of Object.entries(AMA_FIX)) if (!S[k]) { S[k] = 1; amaFixTowns(fix); }
     if (S && S.clubs && !S.mig0970 && typeof fxAddLower === 'function') {   // V.0.96.0-0.97.0: categorie inferiori all'estero (idempotente)
       S.mig0970 = 1; const k = fxAddLower(); if (k && typeof DB !== 'undefined' && DB) DB._idx = null;

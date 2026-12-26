@@ -1,0 +1,67 @@
+# GPverse · Novanta — V.0.121.0 — Sicilia dall'Eccellenza alla Terza Categoria, stagione 2026/27.
+# Formato: «@categoria Regione-Girone città-di-riferimento», poi «nome | comune» separati da «;» (col comune il nome resta com'è scritto).
+# Fonte: quadro gare LND (gare.lnd.it), gironi, classifiche e campi di gioco di comitato e delegazioni.
+@4 Sicilia-A Palermo
+1959 Partinicaudace | Partinico; 90011 Bagheria | Bagheria; Castellammare Calcio 94 | Castellammare del Golfo; Città di San Vito Lo Capo | San Vito Lo Capo; Don Carlo Lauri Misilmeri | Misilmeri; FC Alcamo 1928 | Alcamo; Kamarat | Cammarata; Lascari | Lascari; Marsala 1912 | Marsala; Montelepre | Montelepre; Parmonval | Palermo; San Giorgio Piana | Piana degli Albanesi; Sancataldese Calcio | San Cataldo; Unitas Sciacca Calcio | Sciacca; Vigor Borgetto | Borgetto; Virtus Akragas | Agrigento
+@4 Sicilia-B Catania
+Acireale Football Club | Acireale; Athletic Gioiosa | Gioiosa Marea; Atletico Catania 1994 Viagrande | Viagrande; Augusta Football Club | Augusta; FC Gymnica Scordia | Scordia; Football Club Vittoria | Vittoria; Giarre Calcio | Giarre; Jonica F.C. | Santa Teresa di Riva; Leonzio 1909 | Lentini; Mazzarrone Calcio | Mazzarrone; Melilli | Melilli; Messana Riviera | Messina; Messina | Messina; Nebros | Capizzi; Niscemi Football Club | Niscemi; Sport Club Palazzolo | Palazzolo Acreide
+@5 Sicilia-A Palermo
+Aragona Calcio | Aragona; Atletico Partinico | Partinico; Camporeale Calcio 2018 | Camporeale; Casteltermini | Casteltermini; Castelvetrano 2024 | Castelvetrano; Cianciana | Cianciana; Città di Casteldaccia | Casteldaccia; Città di Cinisi | Cinisi; Empedoclina | Porto Empedocle; Fulgatore | Trapani; Gemini Calcio | San Giovanni Gemini; Margheritese 2018 | Santa Margherita di Belice; Mazara 1946 | Mazara del Vallo; Oratorio San Ciro e Giorgio | Marineo; Sferracavallo | Palermo; Valderice | Valderice
+@5 Sicilia-B Messina
+Aluntina | San Marco d'Alunzio; CUS Palermo | Palermo; Città di Mistretta | Mistretta; Comprensorio del Tindari | Patti; Fada Football Club | Palermo; Gangi | Gangi; JSL Brolo | Brolo; Nuova Rinascita | Patti; Orlandina Calcio | Capo d'Orlando; Polisportiva Nicosia | Nicosia; Pro Falcone | Falcone; Pro Mende | Santa Lucia del Mela; Sicilia Football Club | Palermo; Sinagra Calcio | Sinagra; Sport Palermo | Palermo; Tirrenica Football Club | Acquedolci
+@5 Sicilia-C Catania
+Acibonaccorsi | Aci Bonaccorsi; Atletico Calcio Bronte | Bronte; Atletico Messina Provincia | Messina; Calcio Furci | Furci Siculo; Città di Aci Sant'Antonio | Aci Sant'Antonio; Città di Misterbianco | Misterbianco; Città di Villafranca | Villafranca Tirrena; Club Calcio San Gregorio | San Gregorio di Catania; Etnea Calcio Club | Linguaglossa; FC Belpasso 2014 | Belpasso; Futura | Taormina; Nuova Peloro | Messina; Polisportiva Sant'Alessio Tre Torri | Sant'Alessio Siculo; Real Rocchenere | Pagliara; Torregrotta 1973 | Torregrotta; Valdinisi Calcio Nizza | Nizza di Sicilia
+@5 Sicilia-D Ragusa
+Atletico Megara 1908 | Augusta; Barrese | Barrafranca; Casmenarum Comiso | Comiso; Cassibile Fontane Bianche | Siracusa; Città di Canicattini | Canicattini Bagni; Frigintini | Modica; Megarese | Augusta; Noto | Noto; Pro Ragusa | Ragusa; Qal At | Caltagirone; Ragusa Boys | Ragusa; Real Gela | Gela; Sant'Anna Enna | Enna; Santa Croce Soccer | Santa Croce Camerina; Serradifalco | Serradifalco; Sommatinese | Sommatino
+@6 Sicilia-A Palermo
+Atletico Marsala | Marsala; Calatafimi Don Bosco | Calatafimi-Segesta; Città Isola delle Femmine | Isola delle Femmine; Città di Monreale | Monreale; Colomba Bianca | Palermo; Delfini Sporting Arenella | Palermo; Fronte Mare Sferracavallo | Palermo; Polisportiva Belmontese | Belmonte Mezzagno; Primavera Marsala | Marsala; Renzo Lo Piccolo Terrasini | Terrasini; Terrasini Mundi | Terrasini; Villabate | Villabate
+@6 Sicilia-B Caltanissetta
+Accademia Mazzarinese | Mazzarino; Alessandria della Rocca 2016 | Alessandria della Rocca; Animosa Civitas Corleone | Corleone; Atletico Caccamo | Caccamo; Atletico Nissa | Caltanissetta; Belsitana | Montemaggiore Belsito; Campofranco | Campofranco; Città di Castellana | Castellana Sicula; Giovanile Collesano | Collesano; Prizzi | Prizzi; Riesi 2002 | Riesi; Sporting Termini | Termini Imerese
+@6 Sicilia-C Messina
+Città di Galati | Galati Mamertino; Città di Sant'Angelo di Brolo | Sant'Angelo di Brolo; Club Sportivo | Oliveri; Ludica Lipari | Lipari; Mazzarrà Calcio | Mazzarrà Sant'Andrea; Melas | Santa Lucia del Mela; Patti Calcio | Patti; Polisp Torrenovese 1971 | Torrenova; Polisportiva Orsa | Barcellona Pozzo di Gotto; Rocca 2023 Dil | Capri Leone; San Pier Niceto | San Pier Niceto; Scuola Calcio San Benedetto | Acquedolci; Tortorici | Tortorici
+@6 Sicilia-D Messina
+Academy Jonica | Santa Teresa di Riva; Alkantara | Castiglione di Sicilia; Atletico Contesse | Messina; Città di Santa Teresa | Santa Teresa di Riva; Città di Taormina | Taormina; Football Club Alì Terme | Alì Terme; Football Club Taormina | Taormina; Monforte Marina | Monforte San Giorgio; Real Gescal | Messina; Real Itala Franco Zagami | Itala; SP Torregrotta | Torregrotta; Santa Domenica Vittoria | Santa Domenica Vittoria; Virtus Messina | Messina
+@6 Sicilia-E Enna
+Agira | Agira; Atletico Biancavilla | Biancavilla; Città di Riposto | Riposto; Città di Troina | Troina; D. Stella Nascente | Aci Sant'Antonio; Don Bosco 2000 | Aidone; Lagoreal 1981 | Enna; Pedara | Pedara; Piazza Armerina | Piazza Armerina; Sporting Casale | Catenanuova; Valguarnera | Valguarnera Caropepe; Virtus Russocalcio | Santa Venerina; Zafferana | Zafferana Etnea
+@6 Sicilia-F Catania
+Atletico Catania | Catania; Atletico Siracusa | Siracusa; CR Scicli | Scicli; CUS Catania | Catania; Campanarazzu | Misterbianco; Città di Santa Croce | Santa Croce Camerina; Club Real Sicilia 2024 | Catania; Motta | Motta Sant'Anastasia; Nbi Misterbianco | Misterbianco; Pozzallo | Pozzallo; SP Carlentini | Carlentini; San Pietro | San Pietro Clarenza; Tremestieri Etneo | Tremestieri Etneo
+@7 Sicilia-A Palermo
+Academy Lampedusa | Lampedusa e Linosa; Castellammare Calcio | Castellammare del Golfo; Città Balestrate Trappeto | Balestrate; Città di Giuliana | Giuliana; Città di Trapani | Trapani; Giuliana Calcio | Giuliana; Mokarta Calcio | Mazara del Vallo; Palermo Calcio Popolare | Palermo; Rangers 1986 | Palermo; Real Pioppo | Monreale; Sporting Alcamo | Alcamo; Vis Athena | Palermo
+@7 Sicilia-B Agrigento
+Atletico Agrigento | Agrigento; Bovo Marina Montallegro | Montallegro; Caterinese 2023 | Santa Caterina Villarmosa; Città di Campofelice di Roccella | Campofelice di Roccella; Delia | Delia; Polisportiva Saraceno San Giovanni Bosco | Ravanusa; Real Favara | Favara; Ribera 1954 | Ribera; River Platani | San Biagio Platani; Rokkalia | Roccapalumba; Soccer Tirrenia Cerda | Cerda; Unione Sportiva Trabia | Trabia
+@7 Sicilia-C Messina
+Academy Sant'Agata 2018 | Sant'Agata di Militello; Città di Petralia Soprana | Petralia Soprana; F.C. Castelbuono | Castelbuono; Ficarra | Ficarra; Fitalese 1981 | San Salvatore di Fitalia; Fondachelli | Fondachelli-Fantina; Furnari | Furnari; Longi | Longi; Mirto | Mirto; Pro Tonnarella | Furnari; Sant'Antonino Barcellona | Barcellona Pozzo di Gotto; Sfarandina | Castell'Umberto; Tusa | Tusa
+@7 Sicilia-D Messina
+Calcio Rometta Marea | Rometta; Calcio Saponarese | Saponara; Castanea Calcio | Messina; Don Peppino Cutropia | Milazzo; Garden Club | Messina; La Cantera Futbol | Messina; Limina Calcio | Limina; Lipari I.C. | Lipari; Nizza Calcio | Nizza di Sicilia; Pellegrino | Monforte San Giorgio; Roccalumera Calcio | Roccalumera; Vigor Itala | Itala; Virtus Rometta | Rometta
+@7 Sicilia-E Catania
+Atletico Branciforti 2023 | Leonforte; Atletico Leonfortese | Leonforte; Città di Castiglione | Castiglione di Sicilia; Città di Kaggi | Gaggi; GSC 1981 Naxos | Giardini-Naxos; Gagliano | Gagliano Castelferrato; Maletto United | Maletto; Real Torre 2020 | Riposto; Robur Letojanni 2022 | Letojanni; Sporting Giarre 2025 | Giarre; Taormina Calcio | Taormina; Viola Futsal Cerami | Cerami; Virtus Calcio Maletto | Maletto
+@7 Sicilia-F Catania
+Aci e Galatea | Acireale; Aitna Pedara Soccer | Pedara; Atletico Raddusa | Raddusa; Canalicchio Catania | Catania; Castel di Iudica | Castel di Iudica; F.C. Gravina di Catania | Gravina di Catania; Philbordon | Misterbianco; Piano Tavola Calcio 2022 | Belpasso; Raddusa | Raddusa; Real Biancavilla | Biancavilla; Real Trinacria Catania | Catania; San Leone Calcio 2020 | Catania; Scordiense | Scordia; Villaggio Sant'Agata 2016 | Catania
+@7 Sicilia-G Ragusa
+Academy Sport Eubea | Licodia Eubea; Atletico Dream Soccer | Ragusa; Atletico Rosolini | Rosolini; Borgo B Vittoria | Vittoria; Canicattinese | Canicattini Bagni; Football Club Rosolini 25 | Rosolini; Motia Futura | Modica; New Erea | Ragusa; Real Pachino | Pachino; Real Villasmundo | Melilli; Sanconitana | San Cono; Scicli Bruffalori | Scicli; US Terranova Gela | Gela; Vittoria Football Club | Vittoria
+@8 Agrigento-A Agrigento
+Atletico Gattopardo | Licata; Burgio | Burgio; Canicattì Calcio 2025 | Canicattì; Cattolica Eraclea | Cattolica Eraclea; Chiaramonte Favara | Favara; F.C. Camastra | Camastra; Linosa | Lampedusa e Linosa; Muxar Raffadali | Raffadali; Racalmuto Hamilton | Racalmuto; Sporting Akragas | Agrigento; Tre Torri Campobello | Campobello di Licata
+@8 Barcellona-A Messina
+Atletico Sant'Agata Calcio | Sant'Agata di Militello; Caronia Calcio | Caronia; Ciappazzi Calcio | Terme Vigliatore; Città di Gioiosa Marea | Gioiosa Marea; Futsal Merì | Merì; Nebrodi CST | San Teodoro (ME); Pettineo Calcio | Pettineo; Real Academy Acquedolci | Acquedolci; Stefanese | Santo Stefano di Camastra
+@8 Caltanissetta-A Caltanissetta
+Acquaviva Platani | Acquaviva Platani; Altariva Riesi | Riesi; Atletico Mussomeli | Mussomeli; Atletico San Cataldo Nisseno | San Cataldo; Bompensiere Family | Bompensiere; Buterese | Butera; Don Bosco Mussomeli | Mussomeli; Montedoro Calcio | Montedoro; Polisportiva La Riesina | Riesi; Vallelunga | Vallelunga Pratameno
+@8 Catania-A Catania
+Atletico Militello | Militello in Val di Catania; Casa del Fanciullo | Licodia Eubea; Centro Attività Motorie Integrate | Ragalna; Città di Belpasso 2026 | Belpasso; Città di Paternò | Paternò; Città di Ramacca 1962 | Ramacca; Fenice Belpassese | Belpasso; Iudica Calcio | Castel di Iudica; Mineo | Mineo; Pistacchio Bronte | Bronte; Sporting Calcio Belpasso | Belpasso
+@8 Catania-B Catania
+Atletico Sicilia | Catania; Città di San Gregorio | San Gregorio di Catania; Città di Zafferana | Zafferana Etnea; Etna Nord Piedimonte | Piedimonte Etneo; F.C. Librino | Catania; FC Aci Catena | Aci Catena; Nesima 2000 | Catania; Nexus Lab | Catania; Play Soccer School | Catania; Salamanca Football Club | Catania; Sporting Fiumefreddo | Fiumefreddo di Sicilia
+@8 Enna-A Enna
+Armerina 2000 | Piazza Armerina; Crisas Assoro | Assoro; Polisportiva Pietrina | Pietraperzia; San Sebastiano Enna | Calascibetta; Sporting Valguarnera | Valguarnera Caropepe
+@8 Messina-A Messina
+Arci Grazia | Milazzo; La Nuova Spadaforese | Spadafora; Malfa | Malfa; Roccavaldina Calcio | Roccavaldina; San Paolo Messina | Messina; Sporting Club Villafranca | Villafranca Tirrena; Sporting Milazzo | Milazzo; Stromboli | Lipari; Zancle Football Club | Messina
+@8 Messina-B Messina
+Antillo | Antillo; Astro Pappottello | Messina; Città di Francavilla di Sicilia | Francavilla di Sicilia; FC Barracca | Santa Teresa di Riva; Juvenilia 1958 | Messina; Kaggi 1972 | Gaggi; Olimpia Messina | Messina; Passion Sport | Messina; Pompei Messina | Messina; Rafael Furci Siculo | Furci Siculo; Sporting Savoca | Savoca; Unime | Messina
+@8 Palermo-A Palermo
+Club Finale | Pollina; Geraci Football Club | Geraci Siculo; San Mauro Castelverde | San Mauro Castelverde; Sciara | Sciara; Sporting Cefalù | Cefalù; Sporting Ficarazzi | Ficarazzi; Valledolmo | Valledolmo; Villafrati Calcio | Villafrati; Virtus Calcio Palermo | Palermo; Vis Bompietro | Bompietro
+@8 Palermo-B Palermo
+Academy Palermo Calcio | Palermo; Altofonte Football Club | Altofonte; Atletico Hippana Prizzi | Prizzi; Borgo Vecchio Molo Sant'Agata | Palermo; Lercara | Lercara Friddi; Nou Camp Capaci | Capaci; Palazzo Adriano | Palazzo Adriano; Polisportiva Gonzaga | Palermo; Tommaso Natale | Palermo
+@8 Siracusa-A Siracusa
+Atletico San Paolo Solarino | Solarino; Belvedere Città Giardino | Siracusa; Club Atletico Carlentini | Carlentini; Marzamemi | Pachino; Priolo Football Club | Priolo Gargallo; Rinascita Netina 2008 | Noto; Sortino | Sortino; Sportland 2000 | Augusta; Unione Sportiva Floridia | Floridia
+@8 Siracusa-B Ragusa
+Cassaro Calcio 2026 | Cassaro; Dreams Club | Palazzolo Acreide; Ferla | Ferla; Marina di Ragusa | Ragusa; Polisportiva Pedalino | Comiso; Real Calcio Monterosso | Monterosso Almo; Real Ragusa | Ragusa
+@8 Trapani-A Trapani
+91025 Marsala | Marsala; Athena Marsala 2026 | Marsala; Athletic Camporeale | Camporeale; Athletic Partanna | Partanna; Atletico Trapani | Trapani; Bosco 1970 | Marsala; Galactic Paolini Marsala | Marsala; Gesan Alcamo | Alcamo; Nuova Campobello 2026 | Campobello di Mazara; Salemi Polisportiva | Salemi; Shakalab | Calatafimi-Segesta; Virtus Strasatti | Marsala
