@@ -5,7 +5,7 @@ Gioco di calcio «una vita intera» di Paolo (GPverse). Il protagonista può ess
 ## Regole di Paolo (sempre)
 - **Rispondi sempre in italiano.**
 - **Marchio GPverse**: ogni file inizia con un commento che lo firma (`/* GPverse · Novanta — … */`); nell'app compare GPverse (titolo, messaggi «GPverse»).
-- **Versione V.major.minor.patch** (oggi V.0.128.0). All'avvio, se la versione è cambiata, l'app mostra le novità (`GP_NEWS` in `js/ui.js`).
+- **Versione V.major.minor.patch** (oggi V.0.129.0). All'avvio, se la versione è cambiata, l'app mostra le novità (`GP_NEWS` in `js/ui.js`).
 - **Ogni funzione deve funzionare in tutte le modalità** (calciatore, allenatore, DS/dirigente, presidente, procuratore) o essere chiaramente limitata a una.
 - **App leggera**: niente librerie, attenzione alle prestazioni (migliaia di club, settimane simulate in un attimo). Le categorie basse e i paesi non seguiti sono «solo risultati» (`lgMode` in `js/db.js`).
 - I testi del gioco sono in italiano naturale, senza emoji superflue (si usano le icone `uiIcon`).
@@ -33,7 +33,7 @@ Le migrazioni stanno in `js/dati.js` (wrapper su `migrate`, flag `S.migXXXX`). S
 ## Dati
 - Il repo è **pubblico**: i salvataggi personali (`GPverse_GPCalcio_*.json`) non si caricano in chiaro, prima si criptano con `tools/cripta_salvataggio.js` (la chiave la tiene Paolo).
 - Dilettanti italiani: file `data/ama/*.txt` (righe `@tier etichetta cittàDiRiserva`, poi i nomi separati da `;`; meglio `nome | comune`, così `fix_ama_towns.py` non serve) → `python3 tools/add_ama.py data/ama/file.txt` → `python3 tools/fix_ama_towns.py` (corregge i comuni).
-- Esteri: `data/leagues/*.json` + `tools/build_world.py` → `js/wdata.js`. Le categorie inferiori estere sono **generate** (config `GEN`/`GEN_PAT`, città da `pip install geonamescache`): vanno sostituite pian piano con i club veri (Wikipedia, siti federali, Tuttocampo). Le leghe aggiunte hanno il flag `gen` e stanno in fondo a `FXL`, così l'indice dei gironi dei salvataggi non cambia. **Paese con i club veri** (Inghilterra V.0.125.0, Scozia V.0.126.0, Germania V.0.127.0 e Spagna V.0.128.0 fino al sesto livello): i livelli nuovi stanno in `data/leagues/XXX.json` con `rv: 1` (e `rv` anche sul paese, da alzare a ogni nuova raccolta), i gironi hanno `at: [lat, lon]` (e, se la piramide è divisa per zone, `zona`, `retro`, `fam`; `prima: 1` per i gironi già veri in un livello che diventa `rv`; `casa` sui club dei livelli nazionali e `parent` sulle seconde squadre, `false` se il club non è professionistico, `terza` per le « C»; se sotto un livello nazionale le zone sono chiuse, come in Spagna, i gironi nazionali hanno `zona: ''` e solo `retro`), e il paese esce da `GEN`; le partite già iniziate si convertono da sole (`fxRealize` in `js/abroad.js`).
+- Esteri: `data/leagues/*.json` + `tools/build_world.py` → `js/wdata.js`. Le categorie inferiori estere sono **generate** (config `GEN`/`GEN_PAT`, città da `pip install geonamescache`): vanno sostituite pian piano con i club veri (Wikipedia, siti federali, Tuttocampo). Le leghe aggiunte hanno il flag `gen` e stanno in fondo a `FXL`, così l'indice dei gironi dei salvataggi non cambia. **Paese con i club veri** (Inghilterra V.0.125.0, Scozia V.0.126.0, Germania V.0.127.0 e Spagna V.0.128.0 fino al sesto livello, Francia V.0.129.0 fino al settimo): i livelli nuovi stanno in `data/leagues/XXX.json` con `rv: 1` (e `rv` anche sul paese, da alzare a ogni nuova raccolta), i gironi hanno `at: [lat, lon]` (e, se la piramide è divisa per zone, `zona`, `retro`, `fam`; `prima: 1` per i gironi già veri in un livello che diventa `rv`; `casa` sui club dei livelli nazionali e `parent` sulle seconde squadre, `false` se il club non è professionistico, `terza` per le « C»; se sotto un livello nazionale le zone sono chiuse, come in Spagna, i gironi nazionali hanno `zona: ''` e solo `retro`), e il paese esce da `GEN`; le partite già iniziate si convertono da sole (`fxRealize` in `js/abroad.js`).
 - Italia completa fino alla Terza, regione per regione (V.0.122.0). Ancora da raccogliere: i club veri di tutte le categorie estere; i campionati giovanili di ogni paese.
 
 ## Prove (da fare prima di ogni commit)
@@ -57,7 +57,7 @@ python3 tools/check_page.py       # atteso: "[]" e "V.x.y.z <numero club> functi
 Per guardare una schermata: un piccolo script Playwright che apre `http://localhost:8765/index.html` (con `python3 -m http.server 8765`), chiama `newGame({...})`, `bootGame()`, `render()` e fa lo screenshot.
 
 ## Rilascio di una versione (sempre in quest'ordine)
-1. **Versione**: `sed -i 's/V\.0\.128\.0/V.0.129.0/g' sw.js index.html manifest.webmanifest README.md` e `sed -i "s/version: 'V.0.128.0'/version: 'V.0.129.0'/" js/engine.js`.
+1. **Versione**: `sed -i 's/V\.0\.129\.0/V.0.130.0/g' sw.js index.html manifest.webmanifest README.md` e `sed -i "s/version: 'V.0.129.0'/version: 'V.0.130.0'/" js/engine.js`.
 2. **DESIGN.md**: nuova sezione `## V.x.y.z — titolo` subito prima di `## Roadmap`; barra le voci fatte della roadmap.
 3. **Novità**: voce in cima a `const GP_NEWS = [` in `js/ui.js` (`['V.x.y.z', ['frase', 'frase']]`), scritta per il giocatore.
 4. **Prove**: audit sopra + `tools/check_page.py`.

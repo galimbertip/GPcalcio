@@ -53,7 +53,7 @@ ADJ = {'white': ('bianca', 'Bianco'), 'red': ('rossa', 'Rosso'), 'crimson': ('ro
        'claret': ('granata', 'Granata'), 'maroon': ('granata', 'Granata'), 'burgundy': ('granata', 'Granata'), 'orange': ('arancio', 'Arancio'), 'purple': ('viola', 'Viola'),
        'violet': ('viola', 'Viola'), 'pink': ('rosa', 'Rosa'), 'brown': ('marrone', 'Marrone'), 'grey': ('grigia', 'Grigio'), 'silver': ('argento', 'Argento')}
 SUF2 = {'blu': 'blù', 'bianca': 'bianca', 'rossa': 'rossa', 'nera': 'nera'}
-CITY_IT = {'London': 'Londra', 'Munich': 'Monaco', 'München': 'Monaco', 'Cologne': 'Colonia', 'Köln': 'Colonia', 'Frankfurt': 'Francoforte', 'Stuttgart': 'Stoccarda', 'Hamburg': 'Amburgo',
+CITY_IT = {'Dunkirk': 'Dunkerque', 'London': 'Londra', 'Munich': 'Monaco', 'München': 'Monaco', 'Cologne': 'Colonia', 'Köln': 'Colonia', 'Frankfurt': 'Francoforte', 'Stuttgart': 'Stoccarda', 'Hamburg': 'Amburgo',
   'Berlin': 'Berlino', 'Bremen': 'Brema', 'Nuremberg': 'Norimberga', 'Nürnberg': 'Norimberga', 'Seville': 'Siviglia', 'Sevilla': 'Siviglia', 'Barcelona': 'Barcellona', 'Zaragoza': 'Saragozza',
   'A Coruña': 'La Coruña', 'Cádiz': 'Cadice', 'Córdoba': 'Cordova', 'Lisbon': 'Lisbona', 'Lisboa': 'Lisbona', 'Marseille': 'Marsiglia', 'Lyon': 'Lione', 'Nice': 'Nizza', 'Paris': 'Parigi',
   'Toulouse': 'Tolosa', 'Strasbourg': 'Strasburgo', 'Lille': 'Lilla', 'Dijon': 'Digione', 'The Hague': "L'Aia", 'Den Haag': "L'Aia", 'Groningen': 'Groninga', 'Nijmegen': 'Nimega',
@@ -116,7 +116,6 @@ ISO = {'ENG': 'GB', 'SCO': 'GB', 'ESP': 'ES', 'GER': 'DE', 'FRA': 'FR', 'POR': '
 def _L(*xs): return [(n, g, p, None, 0) for (n, g, p) in xs]
 GEN = {
  # ENG (V.0.125.0), SCO (V.0.126.0) e GER (V.0.127.0, fino al sesto livello): club veri fino all'ultimo livello (data/leagues, livelli con rv)
- 'FRA': _L(('Régional 1', 4, 14), ('Régional 2', 4, 12), ('Régional 3', 4, 12), ('Départemental 1', 4, 12), ('Départemental 2', 4, 12), ('Départemental 3', 3, 12), ('Départemental 4', 3, 10)),
  'POR': _L(('Campeonatos Distritais — Divisão de Honra', 4, 16), ('1.ª Divisão Distrital', 4, 16), ('2.ª Divisão Distrital', 3, 14)),
  'NED': _L(('Vierde Divisie', 4, 16), ('Eerste Klasse', 4, 14), ('Tweede Klasse', 4, 14), ('Derde Klasse', 4, 12), ('Vierde Klasse', 3, 12), ('Vijfde Klasse', 3, 12)),
  'BEL': _L(('Eerste Provinciale / Première Provinciale', 4, 16), ('Tweede Provinciale / Deuxième Provinciale', 4, 16), ('Derde Provinciale / Troisième Provinciale', 4, 14), ('Vierde Provinciale / Quatrième Provinciale', 3, 14)),

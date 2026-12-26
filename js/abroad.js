@@ -154,7 +154,9 @@ function fxPromote(tabs, notes) {
     // V.0.126.0: piramidi separate per zona (Scozia: Nord, Est, Ovest): ognuna promuove e retrocede per conto suo; rel = retrocesse di quel girone
     const steps = []; for (let L = 0; L < lv.length - 1; L++) { const u = lv[L], d = lv[L + 1]; if (u.every(l => l.z) && d.every(l => l.z)) [...new Set(u.map(l => l.z))].forEach(z => steps.push([L, u.filter(l => l.z === z), d.filter(l => l.z === z)])); else steps.push([L, u, d]); }
     // le squadre riserve non salgono nella categoria della prima squadra (o sopra)
-    const byName = new Map(), stuck = (id, L) => { const c = S.clubs[id], m = /^(.*) (Reserves|Development|Colts|U2\d|II|III|[ABC])$/.exec(c.name); if (!m) return false; if (!byName.size) S.clubs.forEach(z => { if (z.nat === n.nat) byName.set(z.name, z); }); const p = byName.get(m[1]); return !!p && (FXL[p.lg] || {}).lv >= L; };
+    const fall = new Map(), byName = new Map(), stuck = (id, L) => { const c = S.clubs[id], m = /^(.*) (Reserves|Development|Colts|U2\d|II|III|[ABC2-4])$/.exec(c.name); if (!m) return false; if (!byName.size) S.clubs.forEach(z => { if (z.nat === n.nat) byName.set(z.name, z); }); const p = byName.get(m[1]); return !!p && (fall.has(p.id) ? fall.get(p.id) : (FXL[p.lg] || {}).lv) >= L; };
+    // V.0.129.0: conta anche la prima squadra appena retrocessa (fall): se scende nella categoria della seconda, è la seconda a retrocedere
+    const last = (t, k, L) => { const f = t.filter(x => stuck(x.id, L)).slice(-k).map(x => x.id); for (let i = t.length - 1; i >= 0 && f.length < k; i--) if (!f.includes(t[i].id)) f.push(t[i].id); return f; };
     // V.0.127.0: nei paesi divisi per zone ogni club ha un girone «di casa» (il suo Land): quando cambia categoria torna lì, non dove l'ha portato l'ultimo posto libero
     const home = new Map(), reg = lv.find(ls => ls.every(l => l.rv && l.z)) || [];
     n.lg.forEach(l => l.clubs.forEach(x => { const h = x[5] != null ? reg[x[5]] : l.rv && l.z ? l : null; if (h && h.at) { home.set(x[0], h); home.set(x[0] + ' (' + n.paese + ')', h); } }));   /* con il paese: omonimi di club di altri paesi */
@@ -162,13 +164,14 @@ function fxPromote(tabs, notes) {
     // V.0.128.0: comunità chiuse sotto un livello nazionale (Spagna): se a una comunità ne arrivano più di quante ne salgono, ne retrocedono altrettante in più (e viceversa)
     const flex = lv.some((ls, i) => i && ls.every(l => l.z) && lv[i - 1].every(l => !l.z && l.rel != null)), bal = {};
     if (flex) reg.forEach(l => { bal[l.z] = (bal[l.z] || 0) + S.clubs.filter(c => c.lg === l.id).length - l.size; });   // un girone rimasto più grande o più piccolo torna alla misura giusta
+    const quota = (b, i, n) => Math.trunc(b / n) + (i < Math.abs(b % n) ? Math.sign(b) : 0);   // V.0.129.0: una regione con più gironi (Francia) divide tra loro le retrocesse in più o in meno
     for (const [L, up, dn] of steps) {
       const rule = up[0].rule; if (!rule || !rule[0] || !dn.length) continue;
       const own = l => tabs[l.id] && tabs[l.id].filter(r => (S.clubs[r.id] || {}).lg === l.id);   // nell'anno di una raccolta nuova un club può essere già passato altrove
       const T = up.map(own), B = dn.map(own).filter(t => t && t.length);
       if (T.some(t => !t || !t.length) || !B.length) continue;           // salvataggi di prima: la categoria sotto non c'è
       const per = B.length < dn.length ? Math.min(rule[0], Math.max(1, Math.floor(3 * B.length / T.length))) : rule[0], kind = rule[1], Ln = up[0].lvName || up[0].name, Dn = dn[0].lvName || dn[0].name;
-      const down = T.flatMap((t, i) => { const k = up[i].rel == null ? per : flex && up[i].z ? Math.max(0, up[i].rel + (bal[up[i].z] || 0)) : Math.min(per, up[i].rel); return k ? t.slice(-k).map(r => r.id) : []; }), need = flex && up[0].z ? Math.max(0, down.length - (bal[up[0].z] || 0)) : down.length;
+      const down = T.flatMap((t, i) => { const k = up[i].rel == null ? per : flex && up[i].z ? Math.max(0, up[i].rel + quota(bal[up[i].z] || 0, i, up.length)) : Math.min(per, up[i].rel); return k ? last(t, k, L) : []; }), need = flex && up[0].z ? Math.max(0, down.length - (bal[up[0].z] || 0)) : down.length;
       const rank = []; B.forEach(t => t.forEach((r, i) => rank.push({ id: r.id, pos: i, ppg: r.pt / Math.max(1, r.g), dr: r.gf - r.gs })));
       rank.sort((a, b) => a.pos - b.pos || b.ppg - a.ppg || b.dr - a.dr);
       for (let i = rank.length - 1; i >= 0; i--) if (stuck(rank[i].id, L)) rank.splice(i, 1);
@@ -182,12 +185,12 @@ function fxPromote(tabs, notes) {
       }
       if (kind === 'bar' && B.length === 1 && T.length === 1 && T[0].length > per + 1 && B[0].length > per) {
         // spareggio andata e ritorno tra la prima delle salve e la prima delle non promosse
-        const a = T[0][T[0].length - per - 1].id, b = (rank[need] || B[0][need]).id, s = tie(a, b, 2, 'Spareggio ' + Ln + '/' + Dn);
+        const a = T[0].filter(r => !down.includes(r.id)).pop().id, b = (rank[need] || B[0][need]).id, s = tie(a, b, 2, 'Spareggio ' + Ln + '/' + Dn);
         if (s.w === b) { down.push(a); ups.push(b); notes[b] = 'Promossa in ' + Ln + ' vincendo lo spareggio'; notes[a] = 'Retrocessa in ' + Dn + ' dopo lo spareggio'; }
         else notes[a] = 'Salva allo spareggio';
       }
       if (flex && !up[0].z && dn[0].z) { down.forEach(id => { const z = from(id).z; bal[z] = (bal[z] || 0) + 1; }); ups.forEach(id => { const z = (FXL[S.clubs[id].lg] || {}).z; bal[z] = (bal[z] || 0) - 1; }); }
-      down.forEach(id => { moves.push([id, L + 1]); notes[id] = notes[id] || 'Retrocessa in ' + Dn; });
+      down.forEach(id => { fall.set(id, L + 1); moves.push([id, L + 1]); notes[id] = notes[id] || 'Retrocessa in ' + Dn; });
       ups.forEach(id => { moves.push([id, L]); notes[id] = notes[id] || 'Promossa in ' + Ln; });
     }
     // i club che cambiano categoria vanno nei gironi rimasti scoperti (le dimensioni dei gironi restano quelle)
