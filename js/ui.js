@@ -239,7 +239,8 @@ async function openLocal() {
 }
 function rawSave() {   // la partita così com'è nell'archivio, senza aprirla: stesso formato di «Esporta»
   let s = null; try { s = localStorage.getItem(GAME.saveKey); } catch (e) { } if (s && s.startsWith('@idb')) s = IDB.scache; if (!s) return null;
-  const d = IDB.cache; return d ? s.slice(0, -1) + ',"_db":' + JSON.stringify(d[0] === '{' ? lzwPack(d) : d) + '}' : s;
+  if (s.parts) s = JSON.stringify(sJoin(s));
+  let d = IDB.cache; if (d && d.parts) d = d.parts[0].replace('"pl":0', () => '"pl":[' + d.parts.slice(1).map(p => p.slice(1, -1)).filter(Boolean).join(',') + ']'); return d ? s.slice(0, -1) + ',"_db":' + JSON.stringify(d[0] === '{' ? lzwPack(d) : d) + '}' : s;
 }
 async function openFail(k, e) {
   const cod = typeof gpErr === 'function' ? gpErr({ wait: 201, none: 301, err: 302 }[k], e, false) : '';
@@ -1600,6 +1601,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
+  ['V.0.139.3', ['Il salvataggio occupa molta meno memoria: la partita va in archivio a pezzi, uno per volta', 'Se il telefono chiude il gioco mentre salva, resta buono il salvataggio di prima', 'Nell\'avanti veloce si salva fra una settimana e l\'altra e sempre prima del 1° luglio', 'Il codice d\'errore dice se il problema è successo con una versione precedente']],
   ['V.0.139.2', ['Il passaggio di luglio non blocca più il telefono: rose complete fino alla Prima Categoria in Italia e al terzo livello all\'estero, più in basso solo il tuo girone', 'Le partite già iniziate troppo pesanti si alleggeriscono da sole all\'apertura: restano società, risultati e storia', '«Ferma» risponde subito e si ferma alla fine della settimana in corso', 'Nelle settimane più lunghe un avviso dice che cosa sta succedendo']],
   ['V.0.139.1', ['Se il telefono tarda ad aprire la partita, il gioco ritenta da solo; se non ci riesce te lo dice, e la partita resta al sicuro', 'Errori parlanti: ogni errore ha un codice (per esempio NV-0.139.1-201) da copiare e mandare a GPverse', 'Gli ultimi errori si trovano nel Menu e nella schermata iniziale']],
   ['V.0.139.0', ['Repubblica Ceca: terza e quarta serie con i club veri della stagione 2026/27, 145 squadre', 'La terza serie ha i suoi tre gironi veri (due di ČFL e la MSFL) e la quarta le sei Divize: Boemia e Moravia salgono e scendono ognuna per conto suo', 'Dalla quinta serie in giù i club cechi sono ancora inventati. Vale anche per la partita già iniziata: la tua squadra non cambia']],

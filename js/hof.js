@@ -110,6 +110,11 @@ function avReached() {
   if (AV.t === 'market' && typeof mkSess === 'function') { const s = mkSess(AV.tier); if (!s.open) AV.closed = true; return s.open && AV.closed ? s.open.n + ' aperta' : ''; }
   return '';
 }
+// V.0.139.3: si salva fra una settimana e l'altra, aspettando la fine; prima i salvataggi partivano mentre il gioco correva e si buttavano via a metà
+function avSave(next) {
+  const go = () => setTimeout(next, 30); let f = false; const fin = () => { if (!f) { f = true; go(); } };
+  try { saveLocalNow(); if (typeof dbSaveSoon === 'function') clearTimeout(dbSaveSoon.t); if (DB && typeof IDB !== 'undefined' && IDB.ok) { setTimeout(fin, 20000); dbFase(dbSaveCalm()).then(fin, fin); } else fin(); } catch (e) { if (typeof gpErr === 'function') gpErr(202, e, false); fin(); }
+}
 function avStep() {
   if (!AV.on) return;
   if (AV.stop) return avDone('Fermato');
@@ -123,17 +128,17 @@ function avStep() {
     if (st.k === 'dec') { VIEW = 'posta'; SEL.msg = st.m.id; return avDone('Da decidere: ' + st.m.title); }
     if (st.k === 'news') { st.m.read = true; if (S.flow && st.m.day != null) S.flow.day = Math.max(S.flow.day || 0, st.m.day); return setTimeout(avStep, 0); }
     if (st.k === 'match') {
-      if (AV.t === 'match') { AV.on = false; const o = $('#avOv'); if (o) o.remove(); flowCont(); toast('C\'è la partita'); return; }
+      if (AV.t === 'match') { AV.on = false; const o = $('#avOv'); if (o) o.remove(); flowCont(); saveLocal(); toast('C\'è la partita'); return; }
       const nm = flowNext(), i = nm ? flowLMi(nm.k) : -1, LM = i >= 0 ? S.weekMatches[i] : null;
       if (LM) { LM.seen = LM.M.len * 60; if (S.lastMatch === LM && typeof LMV !== 'undefined') LMV.t = LM.M.len * 60; flowMatchDone(mtKey(LM)); } else flowMatchDone(nm ? nm.k : undefined);
       return setTimeout(avStep, 0);
     }
     const why = avReached(); if (why) return avDone(why);
     const hv = weekHeavy(); if (hv && AV.hv !== S.season + ':' + S.week) {   // prima l'avviso a schermo, poi il lavoro
-      AV.hv = S.season + ':' + S.week; const t = $('#avTx'); if (t) t.textContent = hv + '…'; return setTimeout(avStep, 80); }
+      AV.hv = S.season + ':' + S.week; const t = $('#avTx'); if (t) t.textContent = hv + '…'; return avSave(avStep); }
     weekGo(); AV.weeks++;
     const tx = $('#avTx'); if (tx) tx.textContent = fmtDate(curDate());
-    if (AV.weeks % 4 === 0) saveLocal();
+    if (AV.weeks % 8 === 0) return avSave(avStep);
     setTimeout(avStep, 30);   // un respiro fra le settimane: lo schermo si aggiorna e «Ferma» risponde
   } catch (e) { console.error(e); avDone('Fermato per un errore'); }
 }

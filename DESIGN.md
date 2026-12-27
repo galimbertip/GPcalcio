@@ -2011,6 +2011,14 @@ Primo paese estero completo con i club veri, al posto di quelli inventati.
 - **Più veloce:** l'indice dei vivai non si rifà per ogni squadra femminile (`ytIxAdd`); i calendari si sorteggiano con un giro solo sui club.
 - **«Ferma»** prende il tocco appena si appoggia il dito e lo mostra; un respiro di 30 ms fra le settimane. Avviso nelle settimane pesanti (`weekHeavy`). Codice 205 se una settimana supera i 20 secondi, e la fase nel 203.
 
+## V.0.139.3 — salvataggio a pezzi
+
+- **Perché:** codice 203 dal telefono di Paolo, «fase gioco». Poteva essere la coda del blocco della 0.139.1 (il segno non diceva la versione) o la memoria: a ogni salvataggio tutta la partita diventava un testo di 50 MB, copiato più volte.
+- **Archivio:** sotto la chiave c'è un indice `{ v: 2, n, slot, keys }`, i pezzi in `chiave#slot+numero` (`idbPutParts`, `idbRead`). `S` in un'unica operazione (`sParts`, `sJoin`); l'anagrafe in due scomparti a/b (`dbSaveCalm`, `dbSaveNow`): quello buono si lascia solo quando l'altro è completo. I salvataggi vecchi (un testo solo) si leggono ancora e si convertono al primo salvataggio.
+- **Misura** (stessa partita riaperta): memoria aggiunta dal salvataggio da 155 a 60 MB, picco della pagina da circa 460 a 380 MB.
+- **Avanti veloce:** `avSave` ogni 8 settimane e prima di quelle pesanti, aspettando la fine.
+- **Errori:** il segno di vita porta la versione (`fase@versione`) e c'è la fase «salvataggio».
+
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
   - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0), ~~Emilia-Romagna~~ (V.0.113.0), ~~Toscana~~ (V.0.114.0), ~~Umbria~~ (V.0.104.0, senza Terza), ~~Marche~~ (V.0.115.0), ~~Lazio~~ (V.0.116.0), ~~Abruzzo~~ e ~~Molise~~ (V.0.117.0, in Molise non c'è la Terza), ~~Campania~~ (V.0.118.0), ~~Puglia~~ (V.0.119.0), ~~Basilicata~~ (V.0.105.0, controllata in V.0.120.0: non c'è la Terza), ~~Calabria~~ (V.0.120.0), ~~Sicilia~~ (V.0.121.0), ~~Sardegna~~ (V.0.122.0). Dove Promozione e Prima sono parziali si completano nello stesso giro.

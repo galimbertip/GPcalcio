@@ -427,31 +427,21 @@ function dbHead() { return JSON.stringify({ g: DB.gid, n: DB.next, v: DB.v, tm: 
 function dbEncode() {
   return dbHead().replace('"pl":0', '"pl":' + JSON.stringify(Object.values(DB.pl).map(dbPlRow)));
 }
-// V.0.40.0: lo stesso salvataggio a pezzi da 6.000 giocatori, uno per volta, così il gioco non si blocca. Se nel frattempo la partita cambia, si lascia perdere e si rifà dopo
 let DB_ASY = 0;
-function dbEncodeAsync(done) {
-  const tok = ++DB_ASY, d = DB, key = () => DB.v + ':' + DB.next + ':' + S.season + ':' + S.week, k0 = key(), ids = Object.keys(d.pl), parts = [];
-  let i = 0;
-  const step = () => {
-    if (tok !== DB_ASY || DB !== d || key() !== k0) return done(null);
-    const t0 = Date.now();
-    while (i < ids.length && Date.now() - t0 < 30) { const sl = ids.slice(i, i + 1500).map(id => d.pl[id]).filter(Boolean); i += 1500; if (sl.length) parts.push(JSON.stringify(sl.map(dbPlRow)).slice(1, -1)); }
-    if (i < ids.length) return setTimeout(step, 0);
-    done(dbHead().replace('"pl":0', '"pl":[' + parts.join(',') + ']'));
-  };
-  setTimeout(step, 0);
-}
-function dbDecode(json) {
-  const o = JSON.parse(json), D = { gid: o.g, next: o.n, v: o.v || 1, tierMean: o.tm, pl: {}, co: {}, news: o.nw || [], tr: o.tr || [] };
-  o.pl.forEach(a => { const h = []; for (let i = 0; i < a[11].length; i += 4) h.push(a[11].slice(i, i + 4));
-    const x = { id: a[0], nome: a[1], cognome: a[2], ruolo: a[3], lato: a[4], nato: a[5] / 100, pa: a[6] / 10, at: atDec(a[7], AK), cl: a[8], ct: a[9], js: a[10], h };
-    if (a[12] & 1) x.amico = 1; if (a[12] & 2) x.mate = 1; if (a[13]) x.rit = a[13];
-    if (a[14]) Object.assign(x, a[14]);
-    x.ovr = Math.round(ovrOf(x.at, x.ruolo) * 10) / 10; D.pl[x.id] = x; });
+function dbDecHead(o) {
+  const D = { gid: o.g, next: o.n, v: o.v || 1, tierMean: o.tm, pl: {}, co: {}, news: o.nw || [], tr: o.tr || [] };
   o.co.forEach(a => { const h = []; for (let i = 0; i < a[9].length; i += 3) h.push(a[9].slice(i, i + 3));
     D.co[a[0]] = { id: a[0], name: a[1], style: a[2], mod: a[3], nato: a[4] / 100, a: atDec(a[5], CAK.map(c => c[0])), cl: a[6], job: a[7], since: a[8], h }; });
   return D;
 }
+function dbDecPl(D, l) {
+  l.forEach(a => { const h = []; for (let i = 0; i < a[11].length; i += 4) h.push(a[11].slice(i, i + 4));
+    const x = { id: a[0], nome: a[1], cognome: a[2], ruolo: a[3], lato: a[4], nato: a[5] / 100, pa: a[6] / 10, at: atDec(a[7], AK), cl: a[8], ct: a[9], js: a[10], h };
+    if (a[12] & 1) x.amico = 1; if (a[12] & 2) x.mate = 1; if (a[13]) x.rit = a[13];
+    if (a[14]) Object.assign(x, a[14]);
+    x.ovr = Math.round(ovrOf(x.at, x.ruolo) * 10) / 10; D.pl[x.id] = x; });
+}
+function dbDecode(json) { const o = JSON.parse(json), D = dbDecHead(o); dbDecPl(D, o.pl); return D; }
 // LZW → testo compatto (sincrono, nessuna libreria)
 function lzwPack(s) {
   const alpha = [...new Set(s)], ai = new Map(); alpha.forEach((ch, i) => ai.set(ch.charCodeAt(0), i));
@@ -504,27 +494,73 @@ function idbTry(mode, run, bad, again) {
 }
 function idbGet(k) { return idbTry('readonly', (tx, res, ko) => { const q = tx.objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = ko; tx.onabort = ko; }, undefined); }
 function idbPut(k, v) { return idbTry('readwrite', (tx, res, ko) => { tx.objectStore('kv').put(v, k); tx.oncomplete = () => res(true); tx.onabort = () => tx.error && tx.error.name === 'QuotaExceededError' ? res(false) : ko(); }, false); }
+/* V.0.139.3: il salvataggio va in archivio a pezzi. Prima tutta la partita diventava un testo solo da decine di MB, copiato più volte: sul telefono la memoria non bastava.
+   Sotto la chiave resta un indice { v: 2, n, slot, keys }, i pezzi stanno in «chiave#slot+numero». L'anagrafe usa due scomparti (a, b): quello buono si lascia solo quando l'altro è completo */
+const pkKey = (k, slot, i) => k + '#' + slot + String(i).padStart(5, '0'), pkAll = (k, slot) => IDBKeyRange.bound(k + '#' + slot, k + '#' + slot + '\uffff');
+function idbRead(k) {
+  return idbTry('readonly', (tx, res, ko) => { const st = tx.objectStore('kv'), q = st.get(k); q.onerror = ko; tx.onabort = ko;
+    q.onsuccess = () => { const m = q.result; if (!m || typeof m !== 'object' || m.v !== 2) return res(typeof m === 'string' ? m : null);
+      const g = st.getAll(pkAll(k, m.slot)); g.onerror = ko; g.onsuccess = () => res(g.result.length === m.n ? { m, parts: g.result } : null); }; }, null);
+}
+const idbReadAll = () => Promise.all([idbRead(DB_KEY).then(v => { IDB.cache = v; if (v && v.m) IDB.slot = v.m.slot; }), idbRead('S:' + GAME.saveKey).then(v => { IDB.scache = v; })]);
+// un'unica operazione: o passa tutta o resta il salvataggio di prima. gen() dà i pezzi uno per volta, così ognuno si può buttare subito
+function idbPutParts(k, slot, gen, old) {
+  return idbTry('readwrite', (tx, res, ko) => {
+    const st = tx.objectStore('kv'), m = { v: 2, slot, n: 0 }; tx.oncomplete = () => res(true); tx.onabort = () => tx.error && tx.error.name === 'QuotaExceededError' ? res(false) : ko();
+    try {
+      st.delete(pkAll(k, slot)); for (const p of gen(m)) st.put(p, pkKey(k, slot, m.n++));
+      st.put(m, k); if (old) st.delete(pkAll(k, old));
+    } catch (e) { if (typeof gpErr === 'function') gpErr(202, e, false); try { tx.abort(); } catch (x) { ko(); } }   // mai un salvataggio a metà
+  }, false);
+}
+// la partita (S): gli elenchi lunghi (club, campionati) a pezzi, il resto insieme
+function sParts(s) {
+  return function* (m) {
+    const big = Object.keys(s).filter(k => Array.isArray(s[k]) && s[k].length > 400), base = Object.assign({}, s); big.forEach(k => { base[k] = []; }); m.keys = [null];
+    yield JSON.stringify(base);
+    for (const k of big) for (let i = 0; i < s[k].length; i += 400) { m.keys.push(k); yield JSON.stringify(s[k].slice(i, i + 400)); }
+  };
+}
+function sJoin(c) { const o = JSON.parse(c.parts[0]); for (let i = 1; i < c.parts.length; i++) { const l = o[c.m.keys[i]]; for (const x of JSON.parse(c.parts[i])) l.push(x); } return o; }
+function sSave() { const s = S; return dbFase(idbPutParts('S:' + GAME.saveKey, 's', sParts(s))); }
+const DB_CH = 1500, dbChunk = (d, ids, i) => JSON.stringify(ids.slice(i, i + DB_CH).map(id => d.pl[id]).filter(Boolean).map(dbPlRow));
+function dbJoin(c) { const D = dbDecHead(JSON.parse(c.parts[0])); for (let i = 1; i < c.parts.length; i++) dbDecPl(D, JSON.parse(c.parts[i])); return D; }
+// se l'app muore mentre salva, il codice d'errore lo dice
+let SAVE_N = 0;
+function dbFase(p) { if (typeof gpFase !== 'function' || typeof GPE === 'undefined') return p; if (GPE.fase === 'gioco' || SAVE_N) { SAVE_N++; gpFase('salvataggio'); return p.then(r => { SAVE_N--; if (!SAVE_N && GPE.fase === 'salvataggio') gpFase('gioco'); return r; }); } return p; }
 // V.0.40.0: le copie in memoria dei salvataggi (decine di MB) servono solo per aprire la partita: dopo si buttano e, se serve riaprire, si rileggono
-function dbReadyFresh() { return DB_READY.then(() => IDB.dropped && IDB.ok ? Promise.all([idbGet(DB_KEY).then(v => { IDB.cache = typeof v === 'string' ? v : null; }), idbGet('S:' + GAME.saveKey).then(v => { IDB.scache = typeof v === 'string' ? v : null; })]).then(() => { IDB.dropped = false; }).catch(() => { }) : null); }
+function dbReadyFresh() { return DB_READY.then(() => IDB.dropped && IDB.ok ? idbReadAll().then(() => { IDB.dropped = false; }).catch(() => { }) : null); }
 function idbDrop() { if (IDB.ok) { IDB.cache = null; IDB.scache = null; IDB.dropped = true; } }
-const DB_READY = IDB.ok ? Promise.all([idbGet(DB_KEY).then(v => { IDB.cache = typeof v === 'string' ? v : null; }), idbGet('S:' + GAME.saveKey).then(v => { IDB.scache = typeof v === 'string' ? v : null; })]).catch(() => { IDB.cache = null; }) : Promise.resolve();
-function dbSaveNow(pre) {
-  if (!DB) return;
-  let j = pre; if (j == null) { DB_ASY++; try { j = dbEncode(); } catch (e) { return; } }
-  DB.dirty = false;
-  // in localStorage serve compresso (lento con tante squadre); in IndexedDB va così com'è
-  const ls = () => { try { const t = lzwPack(j); localStorage.setItem(DB_KEY, t); IDB.cache = t; } catch (e) { if (typeof toast === 'function') toast('⚠ Spazio del browser pieno: esporta la partita dal Menu.'); } };
-  if (!IDB.ok) return ls();
-  if (!IDB.dropped) IDB.cache = j;
-  idbPut(DB_KEY, j).then(ok => { if (ok) { try { localStorage.removeItem(DB_KEY); } catch (e) { } } else { IDB.ok = false; ls(); } });
+const DB_READY = IDB.ok ? idbReadAll().catch(() => { IDB.cache = null; }) : Promise.resolve();
+// in localStorage serve compresso (lento con tante squadre)
+function dbSaveLs() { try { const t = lzwPack(dbEncode()); localStorage.setItem(DB_KEY, t); IDB.cache = t; } catch (e) { if (typeof gpErr === 'function') gpErr(202, e, false); if (typeof toast === 'function') toast('⚠ Spazio del browser pieno: esporta la partita dal Menu.'); } }
+function dbSaved(ok, d, old) { if (ok) { try { localStorage.removeItem(DB_KEY); } catch (e) { } return true; } IDB.slot = old; IDB.ok = false; if (DB === d) dbSaveLs(); return false; }
+// subito, tutto insieme (quando la pagina si chiude o prima di cambiare carriera)
+function dbSaveNow() {
+  if (!DB) return Promise.resolve(false);
+  DB_ASY++; const d = DB; d.dirty = false;
+  if (!IDB.ok) { dbSaveLs(); return Promise.resolve(true); }
+  const old = IDB.slot, slot = old === 'a' ? 'b' : 'a'; IDB.slot = slot; idbDrop();
+  return dbFase(idbPutParts(DB_KEY, slot, function* () { yield dbHead(); const ids = Object.keys(d.pl); for (let i = 0; i < ids.length; i += DB_CH) yield dbChunk(d, ids, i); }, old)).then(ok => dbSaved(ok, d, old));
+}
+// con calma, un pezzo per volta. Se nel frattempo la partita cambia si lascia perdere (vale ancora l'altro scomparto) e si rifà dopo
+async function dbSaveCalm() {
+  const tok = ++DB_ASY, d = DB, key = () => DB.v + ':' + DB.next + ':' + S.season + ':' + S.week, k0 = key(), ids = Object.keys(d.pl), old = IDB.slot, slot = old === 'a' ? 'b' : 'a';
+  const live = () => tok === DB_ASY && DB === d && S && key() === k0, put = (i, p) => idbTry('readwrite', (tx, res, ko) => { const st = tx.objectStore('kv'); if (!i) st.delete(pkAll(DB_KEY, slot)); st.put(p, pkKey(DB_KEY, slot, i)); tx.oncomplete = () => res(true); tx.onabort = () => tx.error && tx.error.name === 'QuotaExceededError' ? res(false) : ko(); }, false);
+  let n = 0;
+  if (!(await put(n++, dbHead()))) return live() ? dbSaved(false, d, old) : null;
+  for (let i = 0; i < ids.length; i += DB_CH) { await new Promise(r => setTimeout(r, 0)); if (!live()) return null; if (!(await put(n++, dbChunk(d, ids, i)))) return live() ? dbSaved(false, d, old) : null; }
+  if (!live()) return null;
+  d.dirty = false; IDB.slot = slot; idbDrop();
+  return idbTry('readwrite', (tx, res, ko) => { const st = tx.objectStore('kv'); st.put({ v: 2, slot, n }, DB_KEY); if (old) st.delete(pkAll(DB_KEY, old)); tx.oncomplete = () => res(true); tx.onabort = ko; }, false).then(ok => dbSaved(ok, d, old));
 }
 function dbSaveSoon() {
   if (!DB || !DB.dirty) return; clearTimeout(dbSaveSoon.t);
   if (typeof window === 'undefined' || !IDB.ok) { dbSaveSoon.t = setTimeout(dbSaveNow, 60); return; }
-  dbSaveSoon.t = setTimeout(() => { dbSaveSoon.t = null; dbEncodeAsync(j => { if (j != null) dbSaveNow(j); else if (DB && DB.dirty) dbSaveSoon(); }); }, 60);
+  dbSaveSoon.t = setTimeout(() => { dbSaveSoon.t = null; dbFase(dbSaveCalm()).then(r => { if (r == null && DB && DB.dirty && !dbSaveSoon.t) dbSaveSoon(); }); }, 60);
 }
 function dbLoad() {
-  try { const t = IDB.cache != null ? IDB.cache : localStorage.getItem(DB_KEY); if (!t) return null; const D = dbDecode(t[0] === '{' ? t : lzwUnpack(t)); return D.gid === S.gameId ? D : null; } catch (e) { return null; }
+  try { const t = IDB.cache != null ? IDB.cache : localStorage.getItem(DB_KEY); if (!t) return null; const D = t.parts ? dbJoin(t) : dbDecode(t[0] === '{' ? t : lzwUnpack(t)); return D.gid === S.gameId ? D : null; } catch (e) { return null; }
 }
 function dbExport() { return DB ? lzwPack(dbEncode()) : null; }
 function dbImport(t) { DB = t ? dbDecode(lzwUnpack(t)) : null; if (DB) { DB.gid = S.gameId; DB.dirty = true; } }

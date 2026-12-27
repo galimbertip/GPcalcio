@@ -57,7 +57,8 @@ function gpErrBar(cod, n) {
   document.body ? go() : addEventListener('DOMContentLoaded', go);
 }
 // in che punto siamo: se l'app muore, alla riapertura si sa durante che cosa
-function gpFase(f) { GPE.fase = f || ''; try { if (document.visibilityState === 'visible') localStorage.setItem(GP_ERR_APP.key + '_vivo', f || 'uso'); } catch (e) { } }
+const gpVivo = f => localStorage.setItem(GP_ERR_APP.key + '_vivo', (f || 'uso') + '@' + GP_ERR_APP.ver());   // con la versione: dopo un aggiornamento si sa se è successo con quella vecchia
+function gpFase(f) { GPE.fase = f || ''; try { if (document.visibilityState === 'visible') gpVivo(f); } catch (e) { } }
 if (typeof window !== 'undefined' && typeof document !== 'undefined' && window.addEventListener) {
   document.addEventListener('DOMContentLoaded', () => { GPE.js = gpErrJs(); });
   window.addEventListener('error', e => {
@@ -70,9 +71,9 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined' && window.a
   // chiusura improvvisa: il segno resta solo se la pagina è morta mentre era davanti agli occhi
   try {
     const k = GP_ERR_APP.key + '_vivo', era = localStorage.getItem(k); localStorage.removeItem(k);
-    if (era) window.addEventListener('load', () => { const f = GPE.fase; GPE.fase = era; gpErr(203, null); GPE.fase = f; });
+    if (era) window.addEventListener('load', () => { const f = GPE.fase; const [p, v] = era.split('@'); GPE.fase = p + (v === GP_ERR_APP.ver() ? '' : ' (successo con ' + (v || 'una versione precedente') + ')'); gpErr(203, null); GPE.fase = f; });
     window.addEventListener('pagehide', () => localStorage.removeItem(k));
-    document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' ? localStorage.removeItem(k) : localStorage.setItem(k, GPE.fase || 'uso'));
-    if (document.visibilityState === 'visible') localStorage.setItem(k, 'avvio'); window.addEventListener('load', () => { if (!GPE.fase) gpFase('titolo'); });
+    document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' ? localStorage.removeItem(k) : gpVivo(GPE.fase));
+    if (document.visibilityState === 'visible') gpVivo('avvio'); window.addEventListener('load', () => { if (!GPE.fase) gpFase('titolo'); });
   } catch (e) { window.addEventListener('load', () => gpErr(204, e)); }
 }
