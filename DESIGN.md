@@ -2051,6 +2051,13 @@ Primo paese estero completo con i club veri, al posto di quelli inventati.
   - **L'aspetto del personaggio.** Alla creazione si scelgono colore della pelle, occhi, capelli, taglio, barba e il resto, con i volti realistici nati da gpverse-engine (V.0.137.0); il viso scelto invecchia con il personaggio. Più avanti «scatta una tua foto», adattata allo stile del gioco: la foto resta sul dispositivo se non si dice di sì a un invio.
   - **Studio: World League Football.** Analizzare il possibile rivale di Football Manager e capire quali idee servono a Novanta.
   - **Studio: le alternative a FM (elenco da alternativeto.net).** DanFootball, Manager League, Bygfoot Football Manager, Goal Legends, Soccer Manager, SCM - Soccer Club Manager, Project XI, Eleven Kings, Fifa Manager, Catenaccio Football Manager, Dinasty XI, Tattorn Football Manager, PManager. Per ognuna: funzioni utili, cosa abbiamo già (vedi STUDIO-ALTERNATIVE.md), cosa conviene fare. Si prendono le idee, non testi, grafica o marchi.
+  - **I momenti difficili della vita.** Oggi ci sono solo influenze, infortuni, amici in difficoltà e storie con alti e bassi: manca il resto. In tutte le modalità, e per tutte le persone vicine (famiglia, partner, amici, compagni), non solo per il protagonista:
+    - **malattie** più o meno leggere, con cure, tempi, ricadute e guarigioni; anche il disagio psicologico, con l'aiuto di chi sta vicino o di uno specialista;
+    - **lutti**: nonni e genitori che invecchiano, un addio improvviso, il permesso dal club, il minuto di silenzio, gli anniversari, l'eredità;
+    - **tradimenti** (tuoi o subiti) scoperti subito, dopo anni o mai, con il perdono possibile;
+    - **crisi, separazioni e divorzi**: casa, soldi, affidamento dei figli, amici che si schierano;
+    - **nuovi compagni e famiglie allargate**: il nuovo partner tuo, di un genitore o dell'ex, i figli di entrambi;
+    - **conseguenze che durano**: morale, rendimento, bilancio, rapporti, giornali e social, collegate al registro delle scelte. Eventi rari e proporzionati all'età, raccontati con rispetto, e un'opzione per ridurli o spegnerli.
   - **Per ultimo, il 3D.**
 
 ## Note tecniche
