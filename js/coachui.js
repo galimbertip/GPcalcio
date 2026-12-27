@@ -257,8 +257,8 @@ CBIND.allenOld = () => {
     cur[n] = s.value || null; t.plan.d[d] = cur.filter(Boolean); if (!t.plan.d[d].length) delete t.plan.d[d];
     saveLocal(); toast('Programma aggiornato');
   });
-  const mv = d => { const [y, m] = SEL.cm; const n = new Date(y, m + d, 1); SEL.cm = [n.getFullYear(), n.getMonth()]; render(); };
-  $('#cPrev').onclick = () => mv(-1); $('#cNext').onclick = () => mv(1); $('#cToday').onclick = () => { SEL.cm = null; render(); };
+  const mv = d => { const [y, m] = SEL.calMese; const n = new Date(y, m + d, 1); SEL.calMese = [n.getFullYear(), n.getMonth()]; render(); };
+  $('#cPrev').onclick = () => mv(-1); $('#cNext').onclick = () => mv(1); $('#cToday').onclick = () => { SEL.calMese = null; render(); };
 };
 
 CVIEWS.comp = () => {
