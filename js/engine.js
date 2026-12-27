@@ -1,7 +1,7 @@
 /* GPverse — Novanta — motore di gioco */
 'use strict';
 
-const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.139.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.139.1', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -1671,11 +1671,22 @@ function saveLocalNow() {
   if (SAVE_STALE) return;
   // V.0.25.2: con tanti campionati la partita può superare lo spazio di localStorage: allora va in IndexedDB (e localStorage tiene solo il segnaposto)
   let t = null; try { S.savedAt = Date.now(); t = JSON.stringify(S); if (t.length > SAVE_LS_MAX) throw 0; localStorage.setItem(GAME.saveKey, t); }
-  catch (e) { if (t && typeof IDB !== 'undefined' && IDB.ok) { if (!IDB.dropped) IDB.scache = t; idbPut('S:' + GAME.saveKey, t); try { localStorage.setItem(GAME.saveKey, '@idb:' + S.savedAt); } catch (e2) { } if (typeof dbSaveSoon === 'function') dbSaveSoon(); if (typeof slotTouch === 'function') slotTouch(); return; } if (Date.now() - SAVE_WARNED > 60000 && typeof toast === 'function') { SAVE_WARNED = Date.now(); toast('⚠ Salvataggio non riuscito: lo spazio del browser è pieno. Esporta la partita da Salvataggi.'); } }
+  catch (e) { if (t && typeof IDB !== 'undefined' && IDB.ok) { if (!IDB.dropped) IDB.scache = t; idbPut('S:' + GAME.saveKey, t).then(ok => { if (!ok && typeof gpErr === 'function') gpErr(202, null, false); if (!ok && Date.now() - SAVE_WARNED > 60000 && typeof toast === 'function') { SAVE_WARNED = Date.now(); toast('⚠ Salvataggio non riuscito: esporta la partita dal Menu.'); } }); try { localStorage.setItem(GAME.saveKey, '@idb:' + S.savedAt); } catch (e2) { } if (typeof dbSaveSoon === 'function') dbSaveSoon(); if (typeof slotTouch === 'function') slotTouch(); return; } if (typeof gpErr === 'function' && S) gpErr(202, e, false); if (Date.now() - SAVE_WARNED > 60000 && typeof toast === 'function') { SAVE_WARNED = Date.now(); toast('⚠ Salvataggio non riuscito: lo spazio del browser è pieno. Esporta la partita da Salvataggi.'); } }
   if (typeof dbSaveSoon === 'function') dbSaveSoon();
   if (typeof slotTouch === 'function') slotTouch();
 }
-function loadLocal() { try { let t = localStorage.getItem(GAME.saveKey); if (t && t.startsWith('@idb')) t = typeof IDB !== 'undefined' ? IDB.scache : null; if (t) { S = JSON.parse(t); migrate(); dbAfterLoad(); if (typeof idbDrop === 'function') idbDrop(); return true; } } catch (e) { } return false; }
+let LOAD_ERR = null;   // V.0.139.1: perché la partita non si è aperta (prima l'errore spariva e restava la schermata iniziale)
+function loadLocal() {
+  LOAD_ERR = null;
+  try {
+    let t = localStorage.getItem(GAME.saveKey);
+    if (t && t.startsWith('@idb')) t = typeof IDB !== 'undefined' ? IDB.scache : null;
+    if (!t) return false;
+    S = JSON.parse(t);
+    try { migrate(); } catch (e) { LOAD_ERR = e; if (typeof gpErr === 'function') gpErr(303, e, false); console.error(e); }   // un aggiornamento non riuscito non deve impedire di giocare
+    dbAfterLoad(); if (typeof idbDrop === 'function') idbDrop(); return true;
+  } catch (e) { LOAD_ERR = e; S = null; if (typeof DB !== 'undefined') DB = null; return false; }
+}
 // l'anagrafe va con la partita: se manca (salvataggio di prima della V.0.6.2) si crea adesso
 function dbAfterLoad() {
   if (typeof dbLoad !== 'function') return;

@@ -464,11 +464,27 @@ function lzwUnpack(t) {
 const IDB = { db: null, ready: null, cache: undefined, ok: typeof indexedDB !== 'undefined' };
 function idbOpen() {
   if (IDB.ready) return IDB.ready;
-  IDB.ready = new Promise(res => { try { const r = indexedDB.open('gpverse_gpcalcio', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => { IDB.db = r.result; res(IDB.db); }; r.onerror = () => { IDB.ok = false; res(null); }; } catch (e) { IDB.ok = false; res(null); } });
-  return IDB.ready;
+  // V.0.139.1: sul telefono a volte l'archivio non risponde (dopo un aggiornamento o una pausa lunga): si ritenta da soli, poi IDB.hang dice che non è una partita vuota
+  const me = IDB.ready = new Promise(res => {
+    let done = false, n = 0; const fin = (d, hang) => { if (done) { if (d) d.close(); return; } done = true; IDB.db = d; IDB.hang = !!hang; res(d); };
+    const go = () => {
+      if (done) return; if (n++ >= 4) return fin(null, true);
+      try { const r = indexedDB.open('gpverse_gpcalcio', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => { const d = r.result; d.onclose = () => { if (IDB.db === d) { IDB.db = null; IDB.ready = null; } }; fin(d); }; r.onerror = () => { if (!done) IDB.ok = false; fin(null); }; } catch (e) { IDB.ok = false; return fin(null); }
+      setTimeout(go, 2500);
+    };
+    go();
+  });
+  return me;
 }
-function idbGet(k) { return idbOpen().then(db => db ? new Promise(res => { try { const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = () => res(undefined); } catch (e) { res(undefined); } }) : undefined); }
-function idbPut(k, v) { return idbOpen().then(db => db ? new Promise(res => { try { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(v, k); tx.oncomplete = () => res(true); tx.onerror = () => res(false); tx.onabort = () => res(false); } catch (e) { res(false); } }) : false); }
+// una richiesta all'archivio; se il collegamento era caduto (il telefono lo chiude quando l'app resta in pausa) si riapre e si riprova una volta
+function idbTry(mode, run, bad, again) {
+  return idbOpen().then(db => db ? new Promise(res => {
+    const ko = () => { if (again) { if (mode === 'readonly') IDB.hang = true; return res(bad); } if (IDB.db === db) { IDB.db = null; IDB.ready = null; } res(idbTry(mode, run, bad, true)); };
+    try { run(db.transaction('kv', mode), res, ko); } catch (e) { ko(); }
+  }) : bad);
+}
+function idbGet(k) { return idbTry('readonly', (tx, res, ko) => { const q = tx.objectStore('kv').get(k); q.onsuccess = () => res(q.result); q.onerror = ko; tx.onabort = ko; }, undefined); }
+function idbPut(k, v) { return idbTry('readwrite', (tx, res, ko) => { tx.objectStore('kv').put(v, k); tx.oncomplete = () => res(true); tx.onabort = () => tx.error && tx.error.name === 'QuotaExceededError' ? res(false) : ko(); }, false); }
 // V.0.40.0: le copie in memoria dei salvataggi (decine di MB) servono solo per aprire la partita: dopo si buttano e, se serve riaprire, si rileggono
 function dbReadyFresh() { return DB_READY.then(() => IDB.dropped && IDB.ok ? Promise.all([idbGet(DB_KEY).then(v => { IDB.cache = typeof v === 'string' ? v : null; }), idbGet('S:' + GAME.saveKey).then(v => { IDB.scache = typeof v === 'string' ? v : null; })]).then(() => { IDB.dropped = false; }).catch(() => { }) : null); }
 function idbDrop() { if (IDB.ok) { IDB.cache = null; IDB.scache = null; IDB.dropped = true; } }

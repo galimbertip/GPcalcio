@@ -210,13 +210,46 @@ function showTitle() {
       <button id="bImp">Importa salvataggio</button>
     </div>
     <div id="tSlots" style="display:none;max-width:720px;margin:18px auto;text-align:left" class="card"><h3>Le tue carriere</h3><div id="slotBox">${slotsHTML()}</div></div>
-    <p class="mute" id="tCloud" style="max-width:560px;margin:14px auto;font-size:.8rem">${CLOUD.st === 'on' ? cloudStHTML() : ''}</p>
+    ${errHTML()}<p class="mute" id="tCloud" style="max-width:560px;margin:14px auto;font-size:.8rem">${CLOUD.st === 'on' ? cloudStHTML() : ''}</p>
     </div></div>${verTag()}`;
-  if ($('#bLoad')) $('#bLoad').onclick = async () => { if (typeof DB_READY !== 'undefined') await dbReadyFresh(); const a = slotsGet().find(x => x.act); if (a && CLOUD.idx && CLOUD.idx[a.gid]) return slotOpen(a.gid); loadLocal(); bootGame(); };   // l'anagrafe arriva da IndexedDB
+  if ($('#bLoad')) $('#bLoad').onclick = () => { const a = slotsGet().find(x => x.act); if (a && CLOUD.idx && CLOUD.idx[a.gid]) return slotOpen(a.gid); return openLocal(); };   // l'anagrafe arriva da IndexedDB
+  errBind();
   $('#bNew').onclick = async () => { if (hasLocal() && !(await slotStash())) return; S = null; DB = null; showCreate(); };
   if ($('#bSlots')) $('#bSlots').onclick = () => { const t = $('#tSlots'); t.style.display = t.style.display === 'none' ? '' : 'none'; };
   slotsBind(showTitle);
   $('#bImp').onclick = async () => { if (hasLocal() && !(await slotStash())) return; importSave(); };
+}
+
+/* V.0.139.1: apre la partita di questo dispositivo; se non ci riesce lo dice, e la partita non si tocca */
+async function openWait() {   // l'archivio del telefono può metterci un po' o non rispondere: dopo 25 secondi si smette di aspettare
+  if (typeof DB_READY === 'undefined') return true;
+  let t; const late = new Promise(r => t = setTimeout(() => r('late'), 25000)), r = await Promise.race([dbReadyFresh(), late]); clearTimeout(t);
+  return r !== 'late' && !IDB.hang;
+}
+async function openLocal() {
+  if (typeof gpFase === 'function') gpFase('apertura');
+  const b = $('#bLoad'), lab = b && b.innerHTML; if (b) { b.disabled = true; b.textContent = 'Apro la partita…'; await new Promise(r => setTimeout(r, 40)); }
+  const back = () => { if (typeof gpFase === 'function') gpFase('titolo'); const q = $('#bLoad'); if (q && lab) { q.disabled = false; q.innerHTML = lab; } };
+  if (!(await openWait())) { back(); return openFail('wait'); }
+  if (!loadLocal()) { back(); return openFail(LOAD_ERR ? 'err' : 'none', LOAD_ERR); }
+  const warn = LOAD_ERR;
+  try { bootGame(); } catch (e) { console.error(e); S = null; DB = null; showTitle(); await openWait(); return openFail('err', e); }
+  setTimeout(() => { if (typeof gpFase === 'function') gpFase('gioco'); }, 3000);   // i primi secondi sono i più pesanti per la memoria
+  if (warn) toast('⚠ Aggiornamento della partita non completo: ' + esc(warn.message || warn));
+}
+function rawSave() {   // la partita così com'è nell'archivio, senza aprirla: stesso formato di «Esporta»
+  let s = null; try { s = localStorage.getItem(GAME.saveKey); } catch (e) { } if (s && s.startsWith('@idb')) s = IDB.scache; if (!s) return null;
+  const d = IDB.cache; return d ? s.slice(0, -1) + ',"_db":' + JSON.stringify(d[0] === '{' ? lzwPack(d) : d) + '}' : s;
+}
+async function openFail(k, e) {
+  const cod = typeof gpErr === 'function' ? gpErr({ wait: 201, none: 301, err: 302 }[k], e, false) : '';
+  const raw = k === 'err' && rawSave(), T = {
+    wait: 'La memoria del telefono non risponde. La partita non è persa: tocca Riprova; se non basta, chiudi del tutto l\'app o il browser e riaprilo.',
+    none: 'La partita non si trova nella memoria di questo browser. Tocca Riprova; se non basta, chiudi e riapri il browser. Non iniziare una nuova carriera: se hai un salvataggio esportato, usa Importa salvataggio.',
+    err: 'La partita c\'è, ma aprendola il gioco si è fermato. Tocca Esporta per metterla al sicuro e manda a GPverse questo codice:' }[k];
+  const r = await modal('La partita non si apre', `<p>${T}</p>${cod ? `<p><b style="user-select:all;-webkit-user-select:all">${esc(cod)}</b></p>` : ''}${e ? `<p class="mute" style="font-size:.8rem;word-break:break-word">${esc(String(e.message || e))}<br>${esc(String(e.stack || '').split('\n').slice(0, 4).join(' · ').slice(0, 400))}</p>` : ''}<p class="mute" style="font-size:.8rem">${GAME.name} ${GAME.version}</p>`, [['Chiudi'], ...(raw ? [['Esporta']] : []), ['Riprova', 'pri']]);
+  if (raw && r.i === 1) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([raw], { type: 'application/json' })); a.download = 'GPverse_GPCalcio_recupero.json'; document.body.appendChild(a); a.click(); a.remove(); }
+  else if (r.i > 0) location.reload();
 }
 
 /* ================= campionati da caricare (V.0.23.2, come in FM) ================= */
@@ -985,7 +1018,7 @@ function loadData(t) {
   try { const d = JSON.parse(t); if (!d.player || !d.clubs) throw 0; const dbt = d._db; delete d._db; S = d; migrate();
     if (typeof dbImport === 'function') { DB = null; if (dbt) dbImport(dbt); else if ((S.mode === 'player' || !S.mode) && S.player.status !== 'retired') dbInit(); if (DB) dbSaveNow(); }
     saveLocal(); bootGame(); toast('Salvataggio caricato'); }
-  catch (e) { toast('Salvataggio non valido'); }
+  catch (e) { const cod = typeof gpErr === 'function' ? gpErr(304, e instanceof Error ? e : null, false) : ''; toast('Salvataggio non valido' + (cod ? ' · ' + cod : '')); }
 }
 async function importSave() {
   const r = await modal('Importa salvataggio', 'Scegli il file .json esportato, oppure incolla qui il codice copiato.<textarea style="width:100%;height:110px;margin-top:10px" placeholder="Incolla qui il codice"></textarea>', [['Annulla'], ['Scegli file…'], ['Carica codice', 'pri']]);
@@ -1035,8 +1068,10 @@ function slotTouch() {          // dopo ogni salvataggio automatico: aggiorna l'
 function slotParts() { return { s: JSON.stringify(S), d: DB && typeof dbEncode === 'function' ? dbEncode() : '' }; }
 // la carriera aperta va nel suo cassetto prima di aprirne un'altra (se in memoria non c'è, la si legge dal salvataggio automatico)
 async function slotStash() {
-  if (typeof DB_READY !== 'undefined') await dbReadyFresh();
-  if (!S && hasLocal()) loadLocal();
+  const okW = await openWait();
+  if (!S && hasLocal() && !(okW && loadLocal())) {   // la partita c'è ma non si legge: non si sostituisce senza chiederlo
+    const r = await modal('La partita attuale non si legge', 'In questo momento la carriera salvata su questo dispositivo non si apre. Se vai avanti verrà sostituita per sempre.', [['Annulla', 'pri'], ['Vai avanti', 'danger']]); return r.i === 1;
+  }
   if (!S || !S.gameId) return true;
   saveLocalNow(); if (typeof dbSaveNow === 'function') dbSaveNow();
   const ok = IDB.ok ? await idbPut('slot:' + S.gameId, slotParts()) : false;
@@ -1059,7 +1094,7 @@ async function slotOpen(gid) {
     if (x && x.loc) { const r = await modal('Carica carriera', `Nel cloud c'è una versione più recente, salvata da ${esc(cl.devn || 'un altro dispositivo')} il ${new Date(cl.ver).toLocaleString('it-IT')} (${esc(seasonLabel(cl.season))}, settimana ${cl.week}). Quale apri?`, [['Annulla'], ['Quella di questo dispositivo'], ['Quella del cloud', 'pri']]); if (r.i === 0 || r.i < 0) return; if (r.i === 2) return cloudLoad(gid); }
     else return cloudLoad(gid);
   }
-  if (x && x.act && hasLocal()) { if (typeof DB_READY !== 'undefined') await dbReadyFresh(); if (S && S.gameId === gid) { bootGame(); return; } loadLocal(); bootGame(); return; }
+  if (x && x.act && hasLocal()) { if (S && S.gameId === gid) { bootGame(); return; } return openLocal(); }
   if (!(await slotStash())) return;
   const t = IDB.ok ? await idbGet('slot:' + gid) : null;
   if (!t || !t.s) { toast('Questa carriera non è più su questo dispositivo'); return; }
@@ -1184,8 +1219,18 @@ VIEWS.salva = () => `<div class="grid"><div class="card"><h3>Menu</h3>
    <div class="card"><h3>Le tue carriere</h3><div id="slotBox">${slotsHTML()}</div><p class="mute" style="font-size:.82rem;margin-top:10px" id="cloudSt">${cloudStHTML()}</p></div>
    <div class="card"><h3>File</h3><p class="mute">Per portare la carriera dove il cloud non c'è (o tenerne una copia), esporta il file e importalo sull'altro dispositivo.</p>
    <div class="row"><button id="bExp">Esporta salvataggio</button><button id="bImp2">Importa salvataggio</button></div>
-   <p class="mute" style="margin-top:12px">${GAME.name} ${GAME.version} · GPverse</p></div></div>`;
+   <p class="mute" style="margin-top:12px">${GAME.name} ${GAME.version} · GPverse</p></div>${errHTML()}</div>`;
+// V.0.139.1: gli errori parlanti (js/errori.js): i codici da dare a GPverse
+function errHTML() {
+  const l = typeof gpErrLog === 'function' ? gpErrLog() : []; if (!l.length) return '';
+  return `<div class="card" style="max-width:720px;margin:18px auto;text-align:left"><h3>Errori recenti</h3>${l.slice(0, 5).map(x => `<div style="margin-bottom:8px"><b style="user-select:all;-webkit-user-select:all">${esc(x.cod)}</b><div class="mute" style="font-size:.82rem">${esc(GP_ERR[x.cod.split('-')[2]] || '')} · ${esc(x.t.replace('T', ' '))}</div></div>`).join('')}<div class="row"><button id="bErrC">Copia per GPverse</button><button id="bErrX">Svuota</button></div></div>`;
+}
+function errBind() {
+  if ($('#bErrC')) $('#bErrC').onclick = () => gpErrCopia();
+  if ($('#bErrX')) $('#bErrX').onclick = () => { try { localStorage.removeItem(GP_ERR_APP.key); } catch (e) { } GPE.log = []; GPE.seen = {}; $('#bErrX').closest('.card').remove(); };
+}
 BIND.salva = () => {
+  errBind();
   $('#bExp').onclick = exportSave; $('#bImp2').onclick = async () => { if (await slotStash()) importSave(); };
   $('#gmSave').onclick = () => gameSave();
   $('#gmNew').onclick = async () => { const r = await modal('Nuova carriera', 'La carriera in corso resta salvata: la ritrovi in Carica carriera.', [['Annulla'], ['Inizia', 'pri']]); if (r.i !== 1) return; await gameSave(true); if (!(await slotStash())) return; S = null; DB = null; CREATE = null; showCreate(); };
@@ -1540,6 +1585,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
+  ['V.0.139.1', ['Se il telefono tarda ad aprire la partita, il gioco ritenta da solo; se non ci riesce te lo dice, e la partita resta al sicuro', 'Errori parlanti: ogni errore ha un codice (per esempio NV-0.139.1-201) da copiare e mandare a GPverse', 'Gli ultimi errori si trovano nel Menu e nella schermata iniziale']],
   ['V.0.139.0', ['Repubblica Ceca: terza e quarta serie con i club veri della stagione 2026/27, 145 squadre', 'La terza serie ha i suoi tre gironi veri (due di ČFL e la MSFL) e la quarta le sei Divize: Boemia e Moravia salgono e scendono ognuna per conto suo', 'Dalla quinta serie in giù i club cechi sono ancora inventati. Vale anche per la partita già iniziata: la tua squadra non cambia']],
   ['V.0.138.0', ['Grecia con i club veri dalla Super League all’ultima categoria di ogni federazione: 2.103 squadre', 'Sotto la Gamma Ethniki si gioca dentro le federazioni locali, da Salonicco a Creta fino a Lemno, Chio e Samo: ognuna ha i suoi livelli, da uno a quattro', 'Chi retrocede dalla Gamma torna nella federazione di casa; le federazioni piccole non si svuotano più con il passare degli anni', 'I livelli inventati greci non ci sono più. Vale anche per la partita già iniziata: la tua squadra non cambia']],
   ['V.0.137.0', ['Volti realistici per tutti: ritratti di persone inventate, con la maglia del club, la tuta o la giacca', 'Ogni persona cresce e invecchia con lo stesso viso: bambino, giovane, adulto, anziano', 'Corretto: gli amici erano disegnati da bambini a qualsiasi età. Ora l\'età è scritta accanto al nome', 'Corretto: Allenamento dava errore se prima si era aperto il Mercato']],
