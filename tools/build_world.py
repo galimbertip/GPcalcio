@@ -116,7 +116,6 @@ ISO = {'ENG': 'GB', 'SCO': 'GB', 'ESP': 'ES', 'GER': 'DE', 'FRA': 'FR', 'POR': '
 def _L(*xs): return [(n, g, p, None, 0) for (n, g, p) in xs]
 GEN = {
  # ENG (V.0.125.0), SCO (V.0.126.0) e GER (V.0.127.0, fino al sesto livello): club veri fino all'ultimo livello (data/leagues, livelli con rv)
- 'GRE': _L(('Campionati regionali (EPS) — A', 4, 14), ('Campionati regionali (EPS) — B', 4, 14), ('Campionati regionali (EPS) — C', 3, 12)),
  'CZE': _L(('ČFL / MSFL', 2, 18), ('Divize', 4, 16), ('Krajský přebor', 4, 16), ('I. A třída', 4, 14), ('I. B třída', 4, 14), ('Okresní přebor', 3, 14), ('III. třída', 3, 12), ('IV. třída', 2, 12)),
  'DEN': _L(('3. division', 1, 12), ('Danmarksserien', 4, 10), ('Serie 1', 3, 10), ('Serie 2', 3, 10), ('Serie 3', 3, 10), ('Serie 4', 2, 10)),
  'CRO': _L(('Druga NL', 1, 16), ('Treća NL', 3, 16), ('1. ŽNL', 3, 14), ('2. ŽNL', 3, 12), ('3. ŽNL', 2, 12)),

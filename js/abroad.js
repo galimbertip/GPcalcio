@@ -182,7 +182,10 @@ function fxPromote(tabs, notes) {
       const per = B.length < dn.length ? Math.min(rule[0], Math.max(1, Math.floor(3 * B.length / T.length))) : rule[0], kind = rule[1], Ln = up[0].lvName || up[0].name, Dn = dn[0].lvName || dn[0].name;
       const down = T.flatMap((t, i) => { const k = up[i].rel == null ? per : key ? Math.max(0, up[i].rel + quota(bal[key] || 0, i, up.length)) : Math.min(per, up[i].rel); return k ? last(t, k, L) : []; }), need = key ? Math.max(0, down.length - (bal[key] || 0)) : down.length;
       const rank = []; B.forEach(t => t.forEach((r, i) => rank.push({ id: r.id, pos: i, ppg: r.pt / Math.max(1, r.g), dr: r.gf - r.gs })));
-      rank.sort((a, b) => a.pos - b.pos || b.ppg - a.ppg || b.dr - a.dr);
+      // V.0.138.0: da un livello tutto a zone chiuse a uno nazionale (Grecia: 53 federazioni, 30 promosse) salgono prima le zone con squadre in più e per ultime quelle che si stanno svuotando
+      const zg = {}; if (flex && !key && dn.every(l => l.z)) { lv.forEach(ls => ls.forEach(l => { if (l.z) zg[l.z] = (zg[l.z] || 0) - l.size; })); S.clubs.forEach(c => { const l = FXL[c.lg]; if (c.nat === n.nat && l && l.z) zg[l.z]++; }); down.forEach(id => { const z = from(id).z; if (z in zg) zg[z]++; }); }
+      rank.forEach(x => { const g = zg[(FXL[S.clubs[x.id].lg] || {}).z] || 0; x.zg = g > 0 ? 1 : g < 0 ? -1 : 0; });
+      rank.sort((a, b) => a.pos - b.pos || b.zg - a.zg || b.ppg - a.ppg || b.dr - a.dr);
       for (let i = rank.length - 1; i >= 0; i--) if (stuck(rank[i].id, L)) rank.splice(i, 1);
       let ups = rank.slice(0, need).map(x => x.id);
       if (kind === 'ko4' && B.length === 1 && B[0].length >= need + 3 && need >= 2) {
