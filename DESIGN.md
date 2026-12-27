@@ -1957,6 +1957,14 @@ Primo paese estero completo con i club veri, al posto di quelli inventati.
 - **Squadre dello stesso club:** in ogni associazione quella nella categoria più alta è la prima, le altre sono «II», «III», «4»… I club delle prime due serie hanno B, C, D con il nome di gioco (`sig` nel JSON).
 - **Zone:** ogni associazione è chiusa (`zona`); tre retrocesse per girone dalla 2. Liga interregional, due dalla 1. Liga Classic e dalla Promotion League. Comprende i club del Liechtenstein, Büsingen (Germania) e Campione d'Italia.
 
+## V.0.135.0 — la grafica rifatta
+
+- **Copertina:** `img/copertina.webp` (110 KB), disegnata con GPverse Graphics Service. È lo sfondo di `.screen.cover` in `showTitle()`; sul PC riempie lo schermo, sul telefono in verticale occupa la parte bassa. È in `FILES` di `sw.js` e `tools/build_artifact.py` la mette dentro al file unico.
+- **Volti** (`js/volto.js`): `faceBody` disegna testa, mandibola, occhi, naso, bocca, barba e circa venti acconciature. Il generatore `r` decide carnagione e capelli come nella V.0.94.0, `r2` i lineamenti nuovi. I vestiti (`fClothes`): maglia del club per chi gioca (`kit`), tuta o giacca per chi allena e dirige (`wear`), maglioni per amici e parenti. Memoria di 400 volti (`FACE_CACHE`).
+- **Maglie** (`js/ui.js`): `kitBody` è la sagoma unica di fronte e retro; `kitInk` sceglie numero e scritte leggibili. Disegni e colori di `clubKits` non cambiano.
+- **Stemmi** (`js/ui.js`): simboli a due toni, su un tondo pieno quando sotto ci sono strisce o quarti; cornice d'oro in A e B, d'argento in C e D, semplice nei dilettanti (cambia con la categoria).
+- **Pulsanti** (`css/style.css`, blocco «pulsanti»): secondario, `.pri`, `.ok`, `.danger`/`.no`, `.ghost`, `.has-cost`; 44 px sul telefono.
+
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
   - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0), ~~Emilia-Romagna~~ (V.0.113.0), ~~Toscana~~ (V.0.114.0), ~~Umbria~~ (V.0.104.0, senza Terza), ~~Marche~~ (V.0.115.0), ~~Lazio~~ (V.0.116.0), ~~Abruzzo~~ e ~~Molise~~ (V.0.117.0, in Molise non c'è la Terza), ~~Campania~~ (V.0.118.0), ~~Puglia~~ (V.0.119.0), ~~Basilicata~~ (V.0.105.0, controllata in V.0.120.0: non c'è la Terza), ~~Calabria~~ (V.0.120.0), ~~Sicilia~~ (V.0.121.0), ~~Sardegna~~ (V.0.122.0). Dove Promozione e Prima sono parziali si completano nello stesso giro.
@@ -2016,11 +2024,3 @@ Primo paese estero completo con i club veri, al posto di quelli inventati.
 - JavaScript puro, nessuna libreria. PWA installabile con icona. GitHub Pages.
 - Versione in `GAME.version`. Formato V.maior.minor.patch.
 - Persone di fantasia, città reali. Club professionistici reali con nome modificato; club dilettanti con il nome vero (organici 2026/27).
-
-## Grafica rifatta (sul ramo `claude/grafica-novanta`, senza numero di versione finché non esce)
-
-- **Copertina:** `img/copertina.webp` (110 KB), disegnata con GPverse Graphics Service. È lo sfondo di `.screen.cover` in `showTitle()`; sul PC riempie lo schermo, sul telefono in verticale occupa la parte bassa. È in `FILES` di `sw.js` e `tools/build_artifact.py` la mette dentro al file unico.
-- **Volti** (`js/volto.js`): `faceBody` disegna testa, mandibola, occhi, naso, bocca, barba e circa venti acconciature. Il generatore `r` decide carnagione e capelli come nella V.0.94.0, `r2` i lineamenti nuovi. I vestiti (`fClothes`): maglia del club per chi gioca (`kit`), tuta o giacca per chi allena e dirige (`wear`), maglioni per amici e parenti. Memoria di 400 volti (`FACE_CACHE`).
-- **Maglie** (`js/ui.js`): `kitBody` è la sagoma unica di fronte e retro; `kitInk` sceglie numero e scritte leggibili. Disegni e colori di `clubKits` non cambiano.
-- **Stemmi** (`js/ui.js`): simboli a due toni, su un tondo pieno quando sotto ci sono strisce o quarti; cornice d'oro in A e B, d'argento in C e D, semplice nei dilettanti (cambia con la categoria).
-- **Pulsanti** (`css/style.css`, blocco «pulsanti»): secondario, `.pri`, `.ok`, `.danger`/`.no`, `.ghost`, `.has-cost`; 44 px sul telefono.
