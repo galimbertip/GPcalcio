@@ -2016,3 +2016,11 @@ Primo paese estero completo con i club veri, al posto di quelli inventati.
 - JavaScript puro, nessuna libreria. PWA installabile con icona. GitHub Pages.
 - Versione in `GAME.version`. Formato V.maior.minor.patch.
 - Persone di fantasia, città reali. Club professionistici reali con nome modificato; club dilettanti con il nome vero (organici 2026/27).
+
+## Grafica rifatta (sul ramo `claude/grafica-novanta`, senza numero di versione finché non esce)
+
+- **Copertina:** `img/copertina.webp` (110 KB), disegnata con GPverse Graphics Service. È lo sfondo di `.screen.cover` in `showTitle()`; sul PC riempie lo schermo, sul telefono in verticale occupa la parte bassa. È in `FILES` di `sw.js` e `tools/build_artifact.py` la mette dentro al file unico.
+- **Volti** (`js/volto.js`): `faceBody` disegna testa, mandibola, occhi, naso, bocca, barba e circa venti acconciature. Il generatore `r` decide carnagione e capelli come nella V.0.94.0, `r2` i lineamenti nuovi. I vestiti (`fClothes`): maglia del club per chi gioca (`kit`), tuta o giacca per chi allena e dirige (`wear`), maglioni per amici e parenti. Memoria di 400 volti (`FACE_CACHE`).
+- **Maglie** (`js/ui.js`): `kitBody` è la sagoma unica di fronte e retro; `kitInk` sceglie numero e scritte leggibili. Disegni e colori di `clubKits` non cambiano.
+- **Stemmi** (`js/ui.js`): simboli a due toni, su un tondo pieno quando sotto ci sono strisce o quarti; cornice d'oro in A e B, d'argento in C e D, semplice nei dilettanti (cambia con la categoria).
+- **Pulsanti** (`css/style.css`, blocco «pulsanti»): secondario, `.pri`, `.ok`, `.danger`/`.no`, `.ghost`, `.has-cost`; 44 px sul telefono.

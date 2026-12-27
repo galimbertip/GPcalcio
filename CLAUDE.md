@@ -58,7 +58,7 @@ Per guardare una schermata: un piccolo script Playwright che apre `http://localh
 
 ## Grafica con GPverse Graphics Service
 - Gli strumenti `gpverse-graphics` (collegati da `.mcp.json`) servono per i disegni: copertine, sfondi, personaggi, trofei. Prima di ogni disegno controlla `quota_status`, di' a Paolo il costo in neuroni e aspetta il suo sì.
-- **Non sostituire** ciò che il gioco ha già: icone `uiIcon`, marchio `nvMark`, logo GPverse, stemmi, maglie, volti (`volto.js`).
+- **Non sostituire** ciò che il gioco ha già: icone `uiIcon`, marchio `nvMark`, logo GPverse, stemmi, maglie, volti (`volto.js`): si migliorano nel codice che li disegna, perché persone e società sono migliaia.
 - Colori: fondo #14161d, viola #2a1458 e #7c4dff, oro #d4a017. Niente loghi, stemmi o divise riconoscibili di squadre vere.
 - App leggera: ogni disegno in WebP sotto i 150 KB, dentro `img/`, aggiunto a `FILES` in `sw.js` e a `tools/build_artifact.py` (che oggi incorpora solo CSS, font e JS).
 - Sul computer serve `gpverse-engine` nella cartella personale (o la variabile `GPVERSE_ENGINE`) e la chiave salvata con `client/salva_chiave.py`. La chiave non va mai scritta nel progetto.

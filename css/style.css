@@ -298,7 +298,7 @@ tr.lm-sub td{background:rgba(127,127,127,.07)}
 
 /* V.0.25.2: comandi della partita grandi e leggibili */
 .lm-ctl{gap:10px;margin-top:10px}
-.lm-btn{font-size:1rem;padding:9px 16px;min-height:42px}
+.lm-btn{font-size:1rem;padding:9px 16px;min-height:44px}
 .lm-sel{display:flex;align-items:center;gap:6px;width:auto;margin:0;font-size:.95rem;background:var(--panel2);padding:6px 10px;border-radius:8px}
 .lm-sel select{font-size:.95rem;padding:6px 8px;width:auto}
 .lm-sel input[type=checkbox]{width:18px;height:18px;margin:0}
@@ -571,3 +571,28 @@ details.card>summary{cursor:pointer;min-height:28px}
 .aff-l{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
 .aff-tp{border-left:2px solid #6d4ee6;margin:8px 0 8px 6px;padding-left:12px}.aff-tp>div{display:flex;gap:10px;padding:3px 0;font-size:.88rem}.aff-tp .mute{flex:none;min-width:62px}
 @media (max-width:760px){.aff-tabs button{flex:1}.aff-b{grid-template-columns:1fr 1fr}}
+
+/* ---------- pulsanti: uno stile solo in tutto il gioco ----------
+   secondario (nessuna classe), principale .pri, conferma .ok, pericolo .danger/.no, leggero .ghost, con il costo .has-cost */
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;border-radius:9px;font-weight:600;line-height:1.2;color:#eef0f6;background:linear-gradient(#323949,#272d3a);box-shadow:inset 0 0 0 1px #ffffff1f,inset 0 1px 0 #ffffff14,0 1px 2px #0006}
+button.pri{background:linear-gradient(#7a52ee,#6236d8);color:#fff;font-weight:700;box-shadow:inset 0 0 0 1px #ffffff2e,inset 0 1px 0 #ffffff3d,0 2px 10px #6236d859}
+button.ok{background:linear-gradient(#1c7a42,#14602f);color:#fff}
+button.no,button.danger{background:linear-gradient(#9b2a2a,#7a1c1c);color:#fff;box-shadow:inset 0 0 0 1px #fca5a559,inset 0 1px 0 #ffffff1f,0 1px 2px #0006}
+button.ghost{background:none;box-shadow:inset 0 0 0 1px #ffffff40}
+button:hover:not(:disabled){filter:brightness(1.14)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:1;color:#9aa1b2;background:#232834;box-shadow:inset 0 0 0 1px #ffffff12;filter:none}
+button .cost{background:#0000005c;color:#fff;font-weight:700}
+/* le voci dei menu non sono pulsanti a rilievo */
+#side button,#bnav button{background:none;box-shadow:none;border-radius:0;font-weight:500}
+#side button{justify-content:flex-start}#side button.on{background:var(--panel2);box-shadow:inset 3px 0 var(--acc)}
+.aff-b button{display:block;text-align:left}
+.aff-tabs button.on{background:linear-gradient(#7a52ee,#6236d8)}
+@media (max-width:760px){button,select{min-height:44px}.tctl button,.sez button,button.lm-btn,.lm-btn button{min-height:44px}#side button.on{box-shadow:inset 3px 0 var(--acc)}}
+
+/* ---------- schermata iniziale con la copertina ---------- */
+.screen.cover{min-height:100vh;min-height:100dvh;max-width:none;margin:0;background:linear-gradient(#211135 7vh,#21113500 34vh),url("../img/copertina.webp") center calc(100% + 7vh)/cover no-repeat #211135}
+.cover .hero{padding-top:clamp(12px,3vh,40px)}
+@media (max-width:760px) and (orientation:portrait){.screen.cover{background:linear-gradient(#211135 30vh,#21113500 52vh),url("../img/copertina.webp") center bottom/auto 72vh no-repeat #211135}}
+.cover .hero h1,.cover .hero .mute{color:#fff;text-shadow:0 1px 3px #0d0618,0 0 14px #0d0618cc}
+button.mode{display:block;text-align:left}
