@@ -151,18 +151,21 @@ function dbCalibrate() {
     cl.forEach(c => rosterOf(c.id).forEach(x => { AK.forEach(a => { x.at[a] = Math.round(clamp(x.at[a] * k, 1, 20) * 4) / 4; }); x.ovr = plOvr(x); }));
   });
 }
-function dbFill() {
-  S.clubs.forEach(c => {
-    if (!lgLive(c)) return;   // campionato solo visualizzato: niente rosa
+function dbFill() { genAll(dbFillG()); }
+function* dbFillG() {
+  let nn = 0;
+  for (const c of S.clubs) {
+    if (++nn % 100 === 0) yield;
+    if (!lgLive(c)) continue;   // campionato solo visualizzato: niente rosa
     const l = rosterOf(c.id), cnt = { P: 0, D: 0, C: 0, A: 0 }; l.forEach(x => cnt[x.ruolo]++);
-    if (typeof coachCid === 'function' && c.id === coachCid()) return;   // la squadra dell'allenatore: la rosa la decide lui
+    if (typeof coachCid === 'function' && c.id === coachCid()) continue;   // la squadra dell'allenatore: la rosa la decide lui
     const em = c.id === dbMine();         // la squadra del DS: solo in emergenza, con i ragazzi del vivaio
     for (const r in DB_TARGET) while (cnt[r] < (em ? XI_N[r] + 1 : Math.max(XI_N[r] + 1, DB_TARGET[r] - 2))) {
       if (em) { const n = dbNewPlayer({ ruolo: r, ovr: c.youth * interp(AGE_CURVE, 18.5), age: 18 + R(), cl: c.id, ct: 2 }); n.w = Math.round(salaryFor(c.tier, n.ovr) * 0.4 / 100) * 100; dbNews(n, -3, c.id, 'vivaio'); cnt[r]++;
         addMsg('Segreteria — ' + c.name, 'Rosa corta: sale un ragazzo', `Mancavano giocatori nel ruolo di ${ROLES[r].name.toLowerCase()}: ${n.nome} ${n.cognome} sale dal vivaio in prima squadra.`); continue; }
       { const n = dbNewPlayer({ ruolo: r, ovr: (c.nat && typeof fxBase === 'function' ? fxBase(c) : TIERS[c.tier].base) - 3 + gauss() * 2.5, age: c.parent != null ? 18 + R() * 4.5 : seniorAge(), cl: c.id }); if (!c.nat && typeof dbForeignize === 'function') dbForeignize(n, c); if (c.nat && typeof fxName === 'function') fxName(n, FXN[c.nat]); dbNews(n, -1, c.id, 'firma'); } cnt[r]++;
     }
-  });
+  }
   DB._idx = null;
 }
 function dbSyncStr(first) {
@@ -217,13 +220,29 @@ function coachHist(z) {
 }
 
 /* ---------- fine stagione: statistiche, storico, crescita, ritiri, contratti, vivai ---------- */
-function dbSeasonEnd() {
+// V.0.139.4: a bocconi (function*): ogni yield è un punto in cui il gioco può lasciare respirare il telefono; un testo dice a che punto siamo
+let WK_BUSY = false;   // lavoro a metà: non si salva
+function genAll(g) { while (!g.next().done); }
+async function genSlow(g, wk, fz) {   // al massimo 40 ms di fila; wk = settimana da far vedere al lavoro
+  for (;;) {
+    const t = Date.now(), w = S.week; let r; if (wk != null) S.week = wk;
+    try { do { r = g.next(); if (r.value && fz) fz(r.value); } while (!r.done && Date.now() - t < 40); } finally { S.week = w; }
+    if (r.done) return; await new Promise(k => setTimeout(k, 4));
+  }
+}
+function dbSeasonEnd() { genAll(dbSeasonEndG()); }
+function* dbSeasonEndG() {
   if (!dbOn()) return;
+  let nn = 0;
+  yield 'premi';
   const idx = dbIndex();
   if (typeof pcLeagueTrophies === 'function') pcLeagueTrophies();   // i campionati vinti, nei trofei dei giocatori
+  yield;
   if (typeof seasonAwards === 'function') seasonAwards();             // Pallone d'Oro, Golden Boy, capocannonieri
   // presenze e gol (stima) per chi non sei tu, e storico
-  idx.forEach((list, cid) => {
+  yield 'storico';
+  for (const [cid, list] of idx) {
+    if (++nn % 8 === 0) yield;
     const xi = new Set(dbBestXI(list).map(x => x.id)), c = club(cid);
     list.slice().sort((a, b) => b.ovr - a.ovr).forEach((x, i) => {
       if (typeof pcSeasonSave === 'function') pcSeasonSave(x);   // assist, media e titolarità nello storico
@@ -233,12 +252,14 @@ function dbSeasonEnd() {
       x.h.push([S.season, cid, apps, Math.round(gf)]); if (x.h.length > 25) x.h.shift();
       x._apps = apps;
     });
-  });
+  }
+  yield 'crescita';
   Object.values(DB.co).forEach(coachHist);
   dbTrPrune();
   // crescita e declino
   const gone = [], ccid = typeof coachCid === 'function' ? coachCid() : null;
   for (const id in DB.pl) {
+    if (++nn % 400 === 0) yield;
     const x = DB.pl[id], a = ageAtNato(x.nato);
     if (ccid != null && x.cl === ccid) continue;   // la squadra dell'allenatore cresce e invecchia con la sua rosa
     const exp = x.pa * interp(AGE_CURVE, a), r = x.ovr / Math.max(1, exp);
@@ -252,9 +273,11 @@ function dbSeasonEnd() {
   }
   gone.forEach(x => { if (x.mate) { x.cl = -2; x.rit = S.season; } else delete DB.pl[x.id]; });
   DB._idx = null;
+  yield 'prestiti';
   if (typeof mkSeasonEnd === 'function') mkSeasonEnd();     // prestiti che finiscono, riscatti
-  // contratti
+  yield 'contratti';
   for (const id in DB.pl) {
+    if (++nn % 800 === 0) yield;
     const x = DB.pl[id]; if (x.cl < 0 || (ccid != null && x.cl === ccid)) continue;
     if (--x.ct > 0) continue;
     if (typeof mkExpiry === 'function' && mkExpiry(x)) continue;   // precontratti e squadra del DS
@@ -264,13 +287,16 @@ function dbSeasonEnd() {
   }
   DB._idx = null;
   if (typeof mkExpiryMsg === 'function') mkExpiryMsg();
-  if (typeof ytSeasonEnd === 'function') ytSeasonEnd();   // V.0.25.0: il settore giovanile vero (chi sale in prima squadra, chi esce, i nuovi)
+  yield 'vivai';
+  if (typeof ytSeasonEnd === 'function') yield* ytSeasonEnd();   // V.0.25.0: il settore giovanile vero (chi sale in prima squadra, chi esce, i nuovi)
   // vivai: ragazzi che salgono in prima squadra (nella tua società i compagni della tua Juniores)
   const me = dbMe(), yr = me && S.rosters && S.rosters.Y && me && S.rosters.Y.clubId === me.id ? S.rosters.Y : null;
-  S.clubs.forEach(c => {
-    if (ccid != null && c.id === ccid) return;   // la squadra dell'allenatore: il vivaio lo gestisce lui
-    if (!lgLive(c)) return;
-    if (typeof ytLive === 'function' && ytLive(c) && ytOn()) return;   // ci pensa il settore giovanile vero
+  yield 'giovani';
+  for (const c of S.clubs) {
+    if (++nn % 200 === 0) yield;
+    if (ccid != null && c.id === ccid) continue;   // la squadra dell'allenatore: il vivaio lo gestisce lui
+    if (!lgLive(c)) continue;
+    if (typeof ytLive === 'function' && ytLive(c) && ytOn()) continue;   // ci pensa il settore giovanile vero
     if (yr && c.id === me.id) {
       yr.list.filter(x => !x.gone && x.eta >= 18).sort((a, b) => b.ovr - a.ovr).slice(0, 3).forEach(x => {
         const n = dbNewPlayer({ ruolo: x.ruolo, ovr: x.ovr, age: x.eta + 0.3, cl: c.id, nome: x.nome, cognome: x.cognome, lato: x.lato, ct: 2 });
@@ -280,9 +306,11 @@ function dbSeasonEnd() {
       const o = c.youth * interp(AGE_CURVE, 18.6) * rnd(0.85, 1.12);
       dbNews(dbNewPlayer({ ruolo: pick(['P', 'D', 'D', 'C', 'C', 'A', 'A']), ovr: o, age: 18 + R(), cl: c.id, ct: rint(1, 3) }), -3, c.id, 'vivaio');
     }
-  });
+  }
   // allenatori: chi va male rischia, qualcuno cambia comunque
-  S.comps.filter(cm => cm.kind === 'senior').forEach(cm => {
+  yield 'panchine';
+  for (const cm of S.comps.filter(cm => cm.kind === 'senior')) {
+    yield;
     const t = sortedTable(cm);
     t.forEach((r, i) => {
       if (r.id === dbLock()) return;                                  // l'allenatore lo scegli tu (DS o presidente)
@@ -290,7 +318,7 @@ function dbSeasonEnd() {
       const bad = i >= t.length * 0.75, age = ageAtNato(z.nato);
       if ((bad && R() < 0.5) || R() < 0.1 || age > 68) { releaseCoach(z); const n = dbHireCoach(r.id, 'S'); if (r.id === (me && me.id)) S.misterNews = n.id; }
     });
-  });
+  }
   // pulizia: non più di 1500 svincolati
   const fa = freeAgents().sort((a, b) => b.ovr - a.ovr); fa.slice(2500).forEach(x => { if (!x.mate) delete DB.pl[x.id]; });
   dbTouch();
@@ -356,8 +384,12 @@ function amaFar(c, x) {
 }
 // V.0.131.0: ordine crescente di livello senza confronti a coppie (l'ovr ha un solo decimale): sono decine di migliaia di giocatori ogni settimana
 function dbByOvr(l) { const b = [], o = []; for (const x of l) { const k = Math.max(0, Math.round(x.ovr * 10)) || 0; (b[k] || (b[k] = [])).push(x); } for (let k = 0; k < b.length; k++) if (b[k]) for (const x of b[k]) o.push(x); return o; }
-function dbMarketWeek() {
+// dall'interfaccia il mercato estivo si fa dopo la settimana, a bocconi (DB_LATER)
+let DB_LATER = null;
+function dbMarketWeek() { if (DB_LATER) { DB_LATER.push(dbMarketG); return; } genAll(dbMarketG()); }
+function* dbMarketG() {
   if (!dbOn()) return;
+  let nn = 0;
   if (S.week === 19 && typeof bSeasonMoves === 'function') bSeasonMoves(true);   // gennaio: la prima squadra pesca dalla seconda
   const T = TIERS.map((t, i) => mkSess(i));
   if (!T.some(s => s.open || s.free)) return;
@@ -365,7 +397,7 @@ function dbMarketWeek() {
   const cc = typeof coachCid === 'function' ? coachCid() : null, mine = dbMine() != null ? dbMine() : cc, busy = new Set(S.mk && S.mk.neg ? S.mk.neg.filter(n => n.st !== 'ok' && n.st !== 'ko').map(n => n.pid) : []);   // chi è in trattativa con te resta fermo
   // candidati per ruolo, ordinati per livello (una volta a settimana)
   const byRole = { P: [], D: [], C: [], A: [] }, free = { P: [], D: [], C: [], A: [] };
-  for (const id in DB.pl) { const x = DB.pl[id]; if (busy.has(x.id)) continue; if (x.cl === -1) { if (ageAtNato(x.nato) <= 34 && !x.ext) free[x.ruolo].push(x); } else if (x.cl >= 0 && x.cl !== mine && !x.ln && !x.pre) byRole[x.ruolo].push(x); }
+  for (const id in DB.pl) { if (++nn % 3000 === 0) yield; const x = DB.pl[id]; if (busy.has(x.id)) continue; if (x.cl === -1) { if (ageAtNato(x.nato) <= 34 && !x.ext) free[x.ruolo].push(x); } else if (x.cl >= 0 && x.cl !== mine && !x.ln && !x.pre) byRole[x.ruolo].push(x); }
   for (const r in byRole) { byRole[r] = dbByOvr(byRole[r]); free[r].sort((a, b) => b.ovr - a.ovr); }
   const descIdx = (arr, v) => { let lo = 0, hi = arr.length; while (lo < hi) { const m = (lo + hi) >> 1; if (arr[m].ovr > v) lo = m + 1; else hi = m; } return lo; };   // lista decrescente: primo con ovr <= v
   const lowIdx = (arr, v) => { let lo = 0, hi = arr.length; while (lo < hi) { const m = (lo + hi) >> 1; if (arr[m].ovr < v) lo = m + 1; else hi = m; } return lo; };
@@ -373,7 +405,9 @@ function dbMarketWeek() {
   let clubs = shuffle(S.clubs.filter(c => c.id !== mine && (T[c.tier].open || T[c.tier].free) && lgLive(c)));
   const big = clubs.filter(c => T[c.tier].open && T[c.tier].open.k === 'est').length;
   if (!big) clubs = clubs.slice(0, 150);
+  yield;
   for (const c of clubs) {
+    if (++nn % 5 === 0) yield;
     const sess = T[c.tier], open = !!sess.open, reps = open && sess.open.k === 'est' ? (S.week > END_WEEK ? 2 : 1) : 1;
     if (!open && R() > 0.3) continue;                     // fuori sessione: solo qualche svincolato
     for (let rep = 0; rep < reps; rep++) {
@@ -393,8 +427,8 @@ function dbMarketWeek() {
           for (let k = from, lim = from + Math.min(to - from, 60); k < lim && pool.length < 8; k++) {   // V.0.40.0: al massimo 60 tentativi a caso (prima anche decine di migliaia)
             const x = arr[(from + Math.floor(R() * (to - from)))]; if (!x || x.cl < 0 || x.cl === c.id || x.cl === mine || x.noSell || x.ln || x.pre) continue;
             const z = club(x.cl); if (z.str >= target - 0.5 || Math.abs(z.tier - c.tier) > 2 || !T[z.tier].open) continue;
-            if (typeof crBlock === 'function' && crBlock(c.id, z.id)) continue;   // V.0.89.0: tra rivali storici non si tratta
-            if (rosterOf(z.id).filter(y => y.ruolo === r).length <= XI_N[r] + 1) continue;
+            let nr = 0; for (const y of rosterOf(z.id)) if (y.ruolo === r) nr++; if (nr <= XI_N[r] + 1) continue;
+            if (typeof crBlock === 'function' && crBlock(c.id, z.id)) continue;   // V.0.89.0: tra rivali storici non si tratta (per ultimo: è il controllo più lungo)
             if (c.tier >= 3 && amaFar(c, x)) continue;
             pool.push(x);
           }
@@ -537,7 +571,7 @@ function dbSaveLs() { try { const t = lzwPack(dbEncode()); localStorage.setItem(
 function dbSaved(ok, d, old) { if (ok) { try { localStorage.removeItem(DB_KEY); } catch (e) { } return true; } IDB.slot = old; IDB.ok = false; if (DB === d) dbSaveLs(); return false; }
 // subito, tutto insieme (quando la pagina si chiude o prima di cambiare carriera)
 function dbSaveNow() {
-  if (!DB) return Promise.resolve(false);
+  if (!DB || WK_BUSY) return Promise.resolve(false);
   DB_ASY++; const d = DB; d.dirty = false;
   if (!IDB.ok) { dbSaveLs(); return Promise.resolve(true); }
   const old = IDB.slot, slot = old === 'a' ? 'b' : 'a'; IDB.slot = slot; idbDrop();
@@ -546,7 +580,7 @@ function dbSaveNow() {
 // con calma, un pezzo per volta. Se nel frattempo la partita cambia si lascia perdere (vale ancora l'altro scomparto) e si rifà dopo
 async function dbSaveCalm() {
   const tok = ++DB_ASY, d = DB, key = () => DB.v + ':' + DB.next + ':' + S.season + ':' + S.week, k0 = key(), ids = Object.keys(d.pl), old = IDB.slot, slot = old === 'a' ? 'b' : 'a';
-  const live = () => tok === DB_ASY && DB === d && S && key() === k0, put = (i, p) => idbTry('readwrite', (tx, res, ko) => { const st = tx.objectStore('kv'); if (!i) st.delete(pkAll(DB_KEY, slot)); st.put(p, pkKey(DB_KEY, slot, i)); tx.oncomplete = () => res(true); tx.onabort = () => tx.error && tx.error.name === 'QuotaExceededError' ? res(false) : ko(); }, false);
+  const live = () => tok === DB_ASY && DB === d && S && !WK_BUSY && key() === k0, put = (i, p) => idbTry('readwrite', (tx, res, ko) => { const st = tx.objectStore('kv'); if (!i) st.delete(pkAll(DB_KEY, slot)); st.put(p, pkKey(DB_KEY, slot, i)); tx.oncomplete = () => res(true); tx.onabort = () => tx.error && tx.error.name === 'QuotaExceededError' ? res(false) : ko(); }, false);
   let n = 0;
   if (!(await put(n++, dbHead()))) return live() ? dbSaved(false, d, old) : null;
   for (let i = 0; i < ids.length; i += DB_CH) { await new Promise(r => setTimeout(r, 0)); if (!live()) return null; if (!(await put(n++, dbChunk(d, ids, i)))) return live() ? dbSaved(false, d, old) : null; }
@@ -557,7 +591,7 @@ async function dbSaveCalm() {
 function dbSaveSoon() {
   if (!DB || !DB.dirty) return; clearTimeout(dbSaveSoon.t);
   if (typeof window === 'undefined' || !IDB.ok) { dbSaveSoon.t = setTimeout(dbSaveNow, 60); return; }
-  dbSaveSoon.t = setTimeout(() => { dbSaveSoon.t = null; dbFase(dbSaveCalm()).then(r => { if (r == null && DB && DB.dirty && !dbSaveSoon.t) dbSaveSoon(); }); }, 60);
+  dbSaveSoon.t = setTimeout(() => { if (!DB) return; dbSaveSoon.t = null; if (WK_BUSY) return dbSaveSoon(); dbFase(dbSaveCalm()).then(r => { if (r == null && DB && DB.dirty && !dbSaveSoon.t) dbSaveSoon(); }); }, WK_BUSY ? 1500 : 60);
 }
 function dbLoad() {
   try { const t = IDB.cache != null ? IDB.cache : localStorage.getItem(DB_KEY); if (!t) return null; const D = t.parts ? dbJoin(t) : dbDecode(t[0] === '{' ? t : lzwUnpack(t)); return D.gid === S.gameId ? D : null; } catch (e) { return null; }

@@ -455,23 +455,39 @@ function lmExit() {
 }
 function cont() {
   if (flowCont()) return;          // prossima notizia, partita da guardare o decisione da prendere
-  if (!weekHeavy()) return contGo();
+  if (!weekHeavy()) return contAfter(weekGo());
   if ($('#avOv')) return;
-  const o = document.createElement('div'); o.id = 'avOv'; o.innerHTML = `<div><b>${weekHeavy()}</b><span>Può volerci qualche secondo.</span></div>`; document.body.appendChild(o);
-  setTimeout(() => { try { contGo(); } finally { o.remove(); } }, 60);   // prima si vede l'avviso, poi si lavora
+  const o = document.createElement('div'); o.id = 'avOv'; o.innerHTML = `<div><b>${weekHeavy()}</b><span>Può volerci qualche secondo.</span><span id="avTx"></span></div>`; document.body.appendChild(o);
+  setTimeout(() => weekGoA().then(r => { const go = () => { o.remove(); contAfter(r); }; if (S.week !== JULY_W || typeof avSave !== 'function') return go(); const t = $('#avTx'); if (t) t.textContent = 'Salvo la partita…'; avSave(go); }, e => { o.remove(); console.error(e); saveLocal(); render(); }), 60);   // prima si vede l'avviso, poi si lavora
 }
 // V.0.139.2: le settimane in cui si muove tutto il mondo del calcio
-function weekHeavy() { return S.week === JULY_W - 1 ? 'Primo luglio: contratti, ritiri e vivai' : S.week === JULY_W + 1 ? 'Si sorteggiano i calendari' : S.week >= SEASON_WEEKS ? 'Comincia la nuova stagione' : ''; }
+function weekHeavy() { return S.week === JULY_W - 1 ? 'Primo luglio: contratti, ritiri e vivai' : S.week === JULY_W + 1 ? 'Si sorteggiano i calendari' : S.week >= SEASON_WEEKS ? 'Comincia la nuova stagione' : S.week >= END_WEEK ? 'Calciomercato estivo' : ''; }
 // una settimana, con il segno di dove siamo: se l'app si ferma o ci mette troppo resta un codice
 function weekGo() {
   const k = S.season + ':' + S.week, t = Date.now(); if (typeof gpFase === 'function') gpFase('settimana ' + k);
-  flowBegin(); const rec = advanceWeek(); flowSetup();
-  if (typeof gpFase === 'function') gpFase('gioco');
-  const s = Math.round((Date.now() - t) / 1000); if (s >= 20 && typeof gpErr === 'function') gpErr(205, { message: `settimana ${k}: ${s} secondi, ${S.clubs.length} club, ${DB && DB.pl ? Object.keys(DB.pl).length : 0} giocatori` }, false);
-  return rec;
+  flowBegin(); const rec = advanceWeek(); flowSetup(); weekEnd(k, t); return rec;
 }
-function contGo() {
-  const rec = weekGo();
+function weekEnd(k, t) {
+  if (typeof gpFase === 'function') gpFase('gioco');
+  const s = Math.round((Date.now() - t) / 1000); if (s >= 60 && typeof gpErr === 'function') gpErr(205, { message: `settimana ${k}: ${s} secondi, ${S.clubs.length} club, ${DB && DB.pl ? Object.keys(DB.pl).length : 0} giocatori` }, false);
+}
+// V.0.139.4: la settimana pesante a bocconi: prima il 1° luglio, poi la settimana, poi il mercato; intanto lo schermo e «Ferma» rispondono e non si salva
+async function weekGoA() {
+  if (typeof genSlow !== 'function' || typeof dbOn !== 'function' || !dbOn()) return weekGo();
+  const k = S.season + ':' + S.week, t = Date.now(), fz = x => { if (typeof gpFase === 'function') gpFase('settimana ' + k + ' ' + x); const e = $('#avTx'); if (e && !(AV && AV.stop)) e.textContent = WK_LAB[x] || e.textContent; };
+  WK_BUSY = true; let rec;
+  try {
+    fz('avvio'); flowBegin();
+    if (S.week === JULY_W - 1) await genSlow(julyG(), JULY_W, fz);
+    fz('settimana'); DB_LATER = []; let l; try { rec = advanceWeek(); } finally { l = DB_LATER; DB_LATER = null; }
+    await new Promise(r => setTimeout(r, 4));
+    for (const g of l) { fz('mercato'); await genSlow(g(), null, fz); }
+    flowSetup();
+  } finally { WK_BUSY = false; }
+  weekEnd(k, t); return rec;
+}
+const WK_LAB = { premi: 'I premi della stagione…', storico: 'Le statistiche dei giocatori…', crescita: 'I giocatori crescono e invecchiano…', prestiti: 'Prestiti e riscatti…', contratti: 'I contratti in scadenza…', vivai: 'I settori giovanili…', femminile: 'Il calcio femminile…', panchine: 'Le panchine…', rose: 'Si completano le rose…', mercato: 'Il calciomercato…' };
+function contAfter(rec) {
   saveLocal(); render();
   const f = flowCur();
   if (f && f.match) toast('Settimana di partita: prima le notizie, poi la partita');
@@ -1601,6 +1617,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
+  ['V.0.139.4', ['Il 1° luglio e il calciomercato estivo si calcolano a piccoli passi: lo schermo non si blocca più e dice che cosa sta succedendo', '«Ferma» risponde anche durante queste settimane', 'Mentre una settimana è a metà non si salva: se il telefono chiude il gioco si riparte da prima', 'Il codice d\'errore dice in quale passaggio e quanta memoria ha il telefono']],
   ['V.0.139.3', ['Il salvataggio occupa molta meno memoria: la partita va in archivio a pezzi, uno per volta', 'Se il telefono chiude il gioco mentre salva, resta buono il salvataggio di prima', 'Nell\'avanti veloce si salva fra una settimana e l\'altra e sempre prima del 1° luglio', 'Il codice d\'errore dice se il problema è successo con una versione precedente']],
   ['V.0.139.2', ['Il passaggio di luglio non blocca più il telefono: rose complete fino alla Prima Categoria in Italia e al terzo livello all\'estero, più in basso solo il tuo girone', 'Le partite già iniziate troppo pesanti si alleggeriscono da sole all\'apertura: restano società, risultati e storia', '«Ferma» risponde subito e si ferma alla fine della settimana in corso', 'Nelle settimane più lunghe un avviso dice che cosa sta succedendo']],
   ['V.0.139.1', ['Se il telefono tarda ad aprire la partita, il gioco ritenta da solo; se non ci riesce te lo dice, e la partita resta al sicuro', 'Errori parlanti: ogni errore ha un codice (per esempio NV-0.139.1-201) da copiare e mandare a GPverse', 'Gli ultimi errori si trovano nel Menu e nella schermata iniziale']],

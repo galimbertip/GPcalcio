@@ -1,7 +1,7 @@
 /* GPverse — Novanta — motore di gioco */
 'use strict';
 
-const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.139.3', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.139.4', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -1669,7 +1669,7 @@ function saveLocal() {
 function saveFlush() { if (SAVE_T || (typeof AV !== 'undefined' && AV.on)) { clearTimeout(SAVE_T); SAVE_T = null; saveLocalNow(); } if (typeof DB !== "undefined" && DB && DB.dirty) { clearTimeout(dbSaveSoon.t); dbSaveSoon.t = null; dbSaveNow(); } }
 if (typeof window !== 'undefined' && window.addEventListener) { window.addEventListener('pagehide', saveFlush); window.addEventListener('beforeunload', saveFlush); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveFlush(); }); }
 function saveLocalNow() {
-  if (SAVE_STALE) return;
+  if (SAVE_STALE || (typeof WK_BUSY !== 'undefined' && WK_BUSY)) return;   // mai una settimana a metà
   // V.0.25.2: con tanti campionati la partita può superare lo spazio di localStorage: allora va in IndexedDB (e localStorage tiene solo il segnaposto)
   const warn = (e, tx) => { if (typeof gpErr === 'function' && S) gpErr(202, e, false); if (Date.now() - SAVE_WARNED > 60000 && typeof toast === 'function') { SAVE_WARNED = Date.now(); toast(tx); } };
   S.savedAt = Date.now(); let big = S.clubs.length > 3000, t = null;
@@ -1728,15 +1728,19 @@ if (typeof module !== 'undefined') module.exports = { get S() { return S; }, new
    - metà luglio: sorteggio dei calendari della stagione successiva (si vedono subito e poi vengono rispettati). */
 function seasonNow() { return S.week >= JULY_W ? S.season + 1 : S.season; }
 function seasonTop() { return 'Stagione ' + seasonLabel(seasonNow()) + (S.week >= JULY_W ? ' · precampionato' : ' · settimana ' + S.week); }
-function julyWeek() {
+// V.0.139.4: il lavoro del 1° luglio sull'anagrafe, a bocconi; dall'interfaccia si fa un attimo prima della settimana (weekGoA), altrimenti tutto insieme
+function julyFz(k) { if (typeof gpFase === 'function') gpFase('settimana ' + S.season + ':' + S.week + ' ' + k); }   // se il telefono si ferma qui, il codice d'errore dice dove
+function* julyG() {
   if (S.week >= JULY_W && S.pJuly !== S.season && S.player && (!S.mode || S.mode === 'player') && S.player.status !== 'retired') playerJuly(false);
-  if (S.dbEndDue && S.week >= JULY_W) {
-    S.dbEndDue = false;
-    if (typeof dbOn === 'function' && dbOn()) {
-      const fz = k => { if (typeof gpFase === 'function') gpFase('settimana ' + S.season + ':' + S.week + ' ' + k); };   // se il telefono si ferma qui, il codice d'errore dice dove
-      fz('fine stagione'); dbSeasonEnd(); if (typeof bSeasonMoves === 'function') bSeasonMoves(); fz('rose'); if (typeof dbFill === 'function') dbFill(); fz('allenatori'); if (typeof coachDbSync === 'function') coachDbSync(); fz('luglio');
-    }
-  }
+  if (!S.dbEndDue || S.week < JULY_W) return;
+  S.dbEndDue = false;
+  if (typeof dbOn !== 'function' || !dbOn()) return;
+  yield* dbSeasonEndG(); yield 'seconde squadre'; if (typeof bSeasonMoves === 'function') bSeasonMoves();
+  yield 'rose'; if (typeof dbFillG === 'function') yield* dbFillG();
+  yield 'allenatori'; if (typeof coachDbSync === 'function') coachDbSync(); yield 'luglio';
+}
+function julyWeek() {
+  for (const k of julyG()) if (k) julyFz(k);
   if (S.week === JULY_W + 2 && S.nextS !== S.season + 1) {   // sorteggio dei calendari
     const old = S.comps; buildSeniorComps(); S.nextComps = S.comps; S.comps = old; S.nextS = S.season + 1;
     if (typeof calPublishNext === 'function') calPublishNext();

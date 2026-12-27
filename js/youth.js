@@ -193,7 +193,7 @@ function ytFinals() {
 }
 
 /* ---------- fine stagione (1° luglio): promozioni, chi sale di categoria, chi esce dal vivaio, i nuovi ---------- */
-function ytSeasonEnd() {
+function* ytSeasonEnd() {   // a bocconi: la chiama dbSeasonEndG
   if (!ytOn() || !S.yt) return;
   const my = typeof myClubNow === 'function' ? myClubNow() : null, lines = [];
   // Primavera: le ultime due della 1 scendono, le prime dei gironi della 2 salgono; tra 2-3 e 3-4 le ultime due di ogni girone e le prime due
@@ -211,7 +211,9 @@ function ytSeasonEnd() {
   // i ragazzi: chi cambia squadra per età, chi esce dal vivaio (in prima squadra o libero)
   const nextS = S.season + 1, ccid = typeof coachCid === 'function' ? coachCid() : null, myUp = [], myOut = [], myQuit = [], myCut = [], myMove = [], myIn = [], myUpC = [];
   const gradN = {}, grads = Object.values(DB.pl).filter(x => x.cl === -3).sort((a, b) => b.ovr - a.ovr);   // i migliori per primi
+  let nn = 0;
   for (const x of grads) {
+    if (++nn % 100 === 0) yield;
     const c = club(x.yc), d = ytD(x, nextS), k = c && ytLive(c) ? ytKeyFor(c, d) : null;
     if (k) {
       // V.0.25.2: la squadra resta quella della sua annata; solo qualche caso: chi smette, chi viene lasciato andare, chi passa a un club più grande, chi gioca sotto età
@@ -240,7 +242,7 @@ function ytSeasonEnd() {
     else { x.cl = -1; x.ct = 0; if (c && c.id === my) myOut.push(x); }
   }
   DB._idx = null; ytDirty();
-  S.clubs.forEach(c => { if (ytLive(c)) { const s = S.season; S.season = nextS; ytGen(c); S.season = s; } });   // l'annata nuova (e chi completa le squadre)
+  for (const c of S.clubs) if (ytLive(c)) { const s = S.season; S.season = nextS; ytGen(c); S.season = s; yield; }   // l'annata nuova (e chi completa le squadre)
   if (my != null && ytLive(club(my))) {
     const nm = l => l.map(x => `${x.nome} ${x.cognome} (${x.ruolo}, ${x.ovr.toFixed(0)})`).join(', ');
     addMsg('Settore giovanile — ' + club(my).name, 'Il vivaio della nuova stagione', (lines.length ? lines.join('\n') + '\n\n' : '') +
@@ -583,7 +585,7 @@ function femComps() {
 { const _ys = ytStr; ytStr = function (cid, k) { if (k === 'fem') { const c = club(cid), l = ytTeam(cid, 'fem'); if (l.length < 11) return c.fs ? c.fs.str : 30; } return _ys.apply(this, arguments); }; }
 { const _yb2 = ytBuild; ytBuild = function () { const r = _yb2.apply(this, arguments); try { S.yt.comps = S.yt.comps.concat(femComps()); } catch (e) { if (typeof console !== 'undefined') console.warn('fem', e.message); } return r; }; }
 // a fine stagione: promozioni e retrocessioni, sezioni nuove, le giocatrici crescono, calano, smettono
-{ const _ye = ytSeasonEnd; ytSeasonEnd = function () {
+{ const _ye = ytSeasonEnd; ytSeasonEnd = function* () {
   const my = typeof myClubNow === 'function' ? myClubNow() : null, lines = [];
   try {
     const C = lv => (S.yt ? S.yt.comps : []).filter(c => c.yk === 'fem' && c.lvl === lv), mv = (id, lv, t) => { const c = club(id); if (!c.fs) return; const was = c.fs.lv; c.fs.lv = lv; if (lv > 1 && was <= 1 && ytTeam(id, 'fem').length) c.fs.on = 1; if (id === my || (c.fs && c.fs.coach)) lines.push(`${c.name} femminile: ${t} in ${FEM_LV[lv][0]}.`); };
@@ -601,13 +603,14 @@ function femComps() {
   } catch (e) { }
   // il vivaio non deve vedere le giocatrici
   const fem = Object.values(DB.pl || {}).filter(x => x.cl === -3 && x.yk === 'fem'); fem.forEach(x => x.cl = -6);
-  try { _ye.apply(this, arguments); } finally { fem.forEach(x => x.cl = -3); }
+  try { yield* _ye.apply(this, arguments); } finally { fem.forEach(x => x.cl = -3); }
   const nextS = S.season + 1; let ret = 0;
   fem.forEach(x => { const a = nextS - x.nato; if (a < 24 && x.pa > x.ovr) x.ovr = Math.round((x.ovr + (x.pa - x.ovr) * 0.3) * 10) / 10; else if (a > 30) x.ovr = Math.max(3, Math.round((x.ovr - rnd(0.4, 2)) * 10) / 10);
     if (a >= 36 || (a >= 31 && R() < 0.18)) { x.cl = -2; x.ret = nextS; delete x.yc; delete x.yk; ret++; }
     else if (club(x.yc) && !femLive(club(x.yc))) { x.cl = -2; delete x.yc; delete x.yk; } });
   ytDirty(); DB._idx = null;
-  { const s = S.season; S.season = nextS; S.clubs.forEach(c => femGen(c)); S.season = s; }
+  yield 'femminile';
+  for (const c of S.clubs) if (femLive(c)) { const s = S.season; S.season = nextS; femGen(c); S.season = s; yield; }
   if (lines.length) addMsg('Calcio femminile', 'Verdetti della stagione', lines.join('\n'));
 }; }
 // le giocatrici non sono ragazzi del vivaio da promuovere in prima squadra maschile

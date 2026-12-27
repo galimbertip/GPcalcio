@@ -135,12 +135,16 @@ function avStep() {
     }
     const why = avReached(); if (why) return avDone(why);
     const hv = weekHeavy(); if (hv && AV.hv !== S.season + ':' + S.week) {   // prima l'avviso a schermo, poi il lavoro
-      AV.hv = S.season + ':' + S.week; const t = $('#avTx'); if (t) t.textContent = hv + '…'; return avSave(avStep); }
-    weekGo(); AV.weeks++;
-    const tx = $('#avTx'); if (tx) tx.textContent = fmtDate(curDate());
-    if (AV.weeks % 8 === 0) return avSave(avStep);
-    setTimeout(avStep, 30);   // un respiro fra le settimane: lo schermo si aggiorna e «Ferma» risponde
-  } catch (e) { console.error(e); avDone('Fermato per un errore'); }
+      AV.hv = S.season + ':' + S.week; const t = $('#avTx'); if (t) t.textContent = hv + '…'; return S.week === JULY_W - 1 || S.week === JULY_W + 1 ? avSave(avStep) : setTimeout(avStep, 30); }
+    if (hv) { weekGoA().then(avNext, avKo); return; }
+    weekGo(); avNext();
+  } catch (e) { avKo(e); }
+}
+function avKo(e) { console.error(e); avDone('Fermato per un errore'); }
+function avNext() {
+  AV.weeks++; const tx = $('#avTx'); if (tx) tx.textContent = fmtDate(curDate());
+  if (AV.weeks % 8 === 0) return avSave(avStep);
+  setTimeout(avStep, 30);   // un respiro fra le settimane: lo schermo si aggiorna e «Ferma» risponde
 }
 if (typeof contHTML === 'function') { const _ch = contHTML; contHTML = function (dis) {
   const h = _ch.apply(this, arguments); if (dis) return h;

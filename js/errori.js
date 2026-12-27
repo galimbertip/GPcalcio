@@ -33,7 +33,7 @@ function gpErr(n, e, mostra) {
     cod = GP_ERR_APP.sigla + '-' + String(GP_ERR_APP.ver()).replace(/^V\./, '') + '-' + n + (dove ? '-' + dove : '');
     const k = GPE.seen[cod] = (GPE.seen[cod] || 0) + 1;
     if (k === 1) {
-      const m = performance && performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1e6) + ' MB' : '';
+      const m = gpMem().replace(/^, /, '');
       GPE.log = [{ cod, t: new Date().toISOString().slice(0, 16), txt: e ? String(e.message || e).slice(0, 200) : '', st: e && e.stack ? String(e.stack).split('\n').slice(0, 5).map(x => x.trim().replace(/https?:\/\/[^/]+/g, '')).join(' < ').slice(0, 500) : '', s: String(GP_ERR_APP.stato()), f: GPE.fase, m, rete: navigator.onLine === false ? 'no' : 'sì' }].concat(gpErrLog()).slice(0, 20);
       try { localStorage.setItem(GP_ERR_APP.key, JSON.stringify(GPE.log)); } catch (x) { }
       if (mostra !== false) gpErrBar(cod, n);
@@ -57,7 +57,9 @@ function gpErrBar(cod, n) {
   document.body ? go() : addEventListener('DOMContentLoaded', go);
 }
 // in che punto siamo: se l'app muore, alla riapertura si sa durante che cosa
-const gpVivo = f => localStorage.setItem(GP_ERR_APP.key + '_vivo', (f || 'uso') + '@' + GP_ERR_APP.ver());   // con la versione: dopo un aggiornamento si sa se è successo con quella vecchia
+// limite di memoria del browser e memoria del dispositivo (quella usata Chrome non la dice davvero: è arrotondata e vecchia di minuti)
+function gpMem() { const m = typeof performance !== 'undefined' && performance.memory, d = navigator.deviceMemory; return (m ? ', limite ' + Math.round(m.jsHeapSizeLimit / 1e6) + ' MB' : '') + (d ? ', dispositivo ' + d + ' GB' : ''); }
+const gpVivo = f => localStorage.setItem(GP_ERR_APP.key + '_vivo', (f || 'uso') + gpMem() + '@' + GP_ERR_APP.ver());   // con la versione: dopo un aggiornamento si sa se è successo con quella vecchia
 function gpFase(f) { GPE.fase = f || ''; try { if (document.visibilityState === 'visible') gpVivo(f); } catch (e) { } }
 if (typeof window !== 'undefined' && typeof document !== 'undefined' && window.addEventListener) {
   document.addEventListener('DOMContentLoaded', () => { GPE.js = gpErrJs(); });
