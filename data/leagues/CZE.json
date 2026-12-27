@@ -4,7 +4,8 @@
  "season": "2026/27",
  "sources": [
   "https://en.wikipedia.org/wiki/2026–27_Czech_First_League",
-  "https://en.wikipedia.org/wiki/2026–27_Czech_National_Football_League"
+  "https://en.wikipedia.org/wiki/2026–27_Czech_National_Football_League",
+  "https://cs.wikipedia.org — Česká fotbalová liga, Moravskoslezská fotbalová liga, Divize A-F 2026/2027"
  ],
  "transferWindows": {
   "summer": null,
@@ -24,7 +25,8 @@
        "colors": null,
        "stadium": "Městský fotbalový stadion Srbská",
        "capacity": 10785,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Bohemians 1905",
@@ -35,7 +37,8 @@
        ],
        "stadium": "Ďolíček",
        "capacity": 6300,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "FC Hradec Králové",
@@ -46,7 +49,8 @@
        ],
        "stadium": "Malšovická aréna",
        "capacity": 9300,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "FK Jablonec",
@@ -57,7 +61,8 @@
        ],
        "stadium": "Stadion Střelnice",
        "capacity": 5690,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "FC Slovan Liberec",
@@ -68,7 +73,8 @@
        ],
        "stadium": "Stadion u Nisy",
        "capacity": 9900,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "FK Mladá Boleslav",
@@ -79,7 +85,8 @@
        ],
        "stadium": "Lokotrans Aréna",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "SK Sigma Olomouc",
@@ -90,7 +97,8 @@
        ],
        "stadium": "Andrův stadion",
        "capacity": 12474,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "FC Baník Ostrava",
@@ -101,7 +109,8 @@
        ],
        "stadium": "Městský stadion Ostrava",
        "capacity": 15081,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "FK Pardubice",
@@ -112,7 +121,8 @@
        ],
        "stadium": "CFIG Arena",
        "capacity": 4620,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "FC Viktoria Plzeň",
@@ -123,7 +133,8 @@
        ],
        "stadium": "Doosan Arena",
        "capacity": 11597,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "SK Slavia Prague",
@@ -134,7 +145,8 @@
        ],
        "stadium": "Fortuna Arena",
        "capacity": 19370,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "1. FC Slovácko",
@@ -145,7 +157,8 @@
        ],
        "stadium": "Městský fotbalový stadion Miroslava Valenty",
        "capacity": 8000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "AC Sparta Prague",
@@ -156,7 +169,8 @@
        ],
        "stadium": "epet ARENA",
        "capacity": 18349,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "FK Teplice",
@@ -167,7 +181,8 @@
        ],
        "stadium": "Na Stínadlech",
        "capacity": 17078,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "FC Zbrojovka Brno",
@@ -178,7 +193,8 @@
        ],
        "stadium": "Městský fotbalový stadion Srbská",
        "capacity": 10785,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "FC Zlín",
@@ -189,7 +205,8 @@
        ],
        "stadium": "Letná Stadion",
        "capacity": 5898,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       }
      ]
     }
@@ -216,7 +233,8 @@
        "colors": null,
        "stadium": "Městský stadion Karviná",
        "capacity": 4833,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "FK Dukla Prague",
@@ -227,7 +245,8 @@
        ],
        "stadium": "Stadion Juliska",
        "capacity": 8150,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "FC Silon Táborsko",
@@ -235,7 +254,8 @@
        "colors": null,
        "stadium": "Stadion v Kvapilově ulici",
        "capacity": 1500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "FK Viagem Ústí nad Labem",
@@ -243,7 +263,8 @@
        "colors": null,
        "stadium": "Městský stadion",
        "capacity": 4000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "FC Baník Ostrava B",
@@ -254,7 +275,8 @@
        ],
        "stadium": "Městský stadion Ostrava",
        "capacity": 15123,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 2
       },
       {
        "name": "FK Příbram",
@@ -262,7 +284,8 @@
        "colors": null,
        "stadium": "Na Litavce",
        "capacity": 9100,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "SFC Opava",
@@ -270,7 +293,8 @@
        "colors": null,
        "stadium": "Stadion v Městských sadech",
        "capacity": 7524,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "FK Viktoria Žižkov",
@@ -281,7 +305,8 @@
        ],
        "stadium": "FK Viktoria Stadion",
        "capacity": 2799,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "FC Sellier & Bellot Vlašim",
@@ -289,7 +314,8 @@
        "colors": null,
        "stadium": "Stadion Kollárova ulice",
        "capacity": 3000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "SK Slavia Prague B",
@@ -300,7 +326,8 @@
        ],
        "stadium": "FK Viktoria Stadion",
        "capacity": 2799,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 0
       },
       {
        "name": "SK Hanácká Slavia Kroměříž",
@@ -308,7 +335,8 @@
        "colors": null,
        "stadium": "Stadion Jožky Silného",
        "capacity": 1529,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "1. SK Prostějov",
@@ -316,7 +344,8 @@
        "colors": null,
        "stadium": "Stadion Za Místním nádražím",
        "capacity": 3500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "FC Vysočina Jihlava",
@@ -324,7 +353,8 @@
        "colors": null,
        "stadium": "Stadion v Jiráskově ulici",
        "capacity": 4500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "SK Kladno",
@@ -332,7 +362,8 @@
        "colors": null,
        "stadium": "Stadion Františka Kloze",
        "capacity": 3804,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "FK Arsenal Česká Lípa",
@@ -340,7 +371,8 @@
        "colors": null,
        "stadium": "Městský stadion u Ploučnice",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "FK Třinec",
@@ -348,9 +380,17 @@
        "colors": null,
        "stadium": "Stadion Rudolfa Labaje",
        "capacity": 2200,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       }
-     ]
+     ],
+     "at": [
+      49.8,
+      15.6
+     ],
+     "zona": "",
+     "retro": 2,
+     "fam": ""
     }
    ],
    "teams": 16,
@@ -361,14 +401,1328 @@
    "europe": null,
    "foreignerRules": null,
    "bTeamsAllowed": true
-  }
- ],
- "regionalBelow": [
+  },
   {
    "level": 3,
-   "name": "ČFL / MSFL (Bohemian / Moravian-Silesian)",
-   "groups": 2,
-   "teamsPerGroup": 18
+   "name": "ČFL / MSFL",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "ČFL gr. A",
+     "at": [
+      50.01,
+      14.44
+     ],
+     "zona": "C",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "TJ Jiskra Domažlice",
+       "city": "Domažlice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Benešov",
+       "city": "Benešov",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Povltavská FA",
+       "city": "Štěchovice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Loko Praha",
+       "city": "Prague",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Králův Dvůr",
+       "city": "Králův Dvůr",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Motorlet Praha",
+       "city": "Prague",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SK Slavia Prague C",
+       "city": "Prague",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "SK Slavia Prague",
+       "sig": "C"
+      },
+      {
+       "name": "SK Dynamo České Budějovice",
+       "city": "České Budějovice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Admira Praha",
+       "city": "Prague",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Příbram B",
+       "city": "Příbram",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Bohemians 1905 B",
+       "city": "Prague",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Bohemians 1905",
+       "sig": "B"
+      },
+      {
+       "name": "FC Viktoria Plzeň B",
+       "city": "Plzeň",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "FC Viktoria Plzeň",
+       "sig": "B"
+      },
+      {
+       "name": "FK Dukla Prague B",
+       "city": "Prague",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "FC Písek",
+       "city": "Písek",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SK Aritma Praha",
+       "city": "Prague",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AC Sparta Prague B",
+       "city": "Prague",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "AC Sparta Prague",
+       "sig": "B"
+      }
+     ]
+    },
+    {
+     "name": "ČFL gr. B",
+     "at": [
+      50.35,
+      14.98
+     ],
+     "zona": "C",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "TJ Velké Hamry",
+       "city": "Velké Hamry",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SK Zápy",
+       "city": "Zápy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Jablonec B",
+       "city": "Jablonec nad Nisou",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "FK Jablonec",
+       "sig": "B"
+      },
+      {
+       "name": "FK Mladá Boleslav B",
+       "city": "Mladá Boleslav",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "FK Mladá Boleslav",
+       "sig": "B"
+      },
+      {
+       "name": "FK Varnsdorf",
+       "city": "Varnsdorf",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Hradec Králové B",
+       "city": "Hradec Králové",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "FC Hradec Králové",
+       "sig": "B"
+      },
+      {
+       "name": "FK Baník Most-Souš",
+       "city": "Most",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SK Sokol Brozany",
+       "city": "Brozany nad Ohří",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Čáslav",
+       "city": "Čáslav",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Teplice B",
+       "city": "Teplice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "FK Teplice",
+       "sig": "B"
+      },
+      {
+       "name": "FK Pardubice B",
+       "city": "Pardubice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "FK Pardubice",
+       "sig": "B"
+      },
+      {
+       "name": "SK Benátky nad Jizerou",
+       "city": "Benátky nad Jizerou",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "MFK Chrudim",
+       "city": "Chrudim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Horní Ředice",
+       "city": "Horní Ředice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Neratovice-Byškovice",
+       "city": "Neratovice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Slovan Liberec B",
+       "city": "Liberec",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "FC Slovan Liberec",
+       "sig": "B"
+      }
+     ]
+    },
+    {
+     "name": "MSFL",
+     "at": [
+      49.55,
+      17.66
+     ],
+     "zona": "M",
+     "retro": 3,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "FK Hodonín",
+       "city": "Hodonín",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SK Uničov",
+       "city": "Uničov",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Zbrojovka Brno B",
+       "city": "Brno",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "FC Zbrojovka Brno",
+       "sig": "B"
+      },
+      {
+       "name": "SK Sigma Olomouc B",
+       "city": "Olomouc",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "SK Sigma Olomouc",
+       "sig": "B"
+      },
+      {
+       "name": "FK Frýdek-Místek",
+       "city": "Frýdek-Místek",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SFK Vrchovina Nové Město na Moravě",
+       "city": "Nové Město na Moravě",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TJ Unie Hlubina",
+       "city": "Ostrava",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Vsetín",
+       "city": "Vsetín",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "MFK Vítkovice",
+       "city": "Ostrava",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Zlín B",
+       "city": "Zlín",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "FC Zlín",
+       "sig": "B"
+      },
+      {
+       "name": "1. FC Slovácko B",
+       "city": "Uherské Hradiště",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "1. FC Slovácko",
+       "sig": "B"
+      },
+      {
+       "name": "FK SK Polanka nad Odrou",
+       "city": "Ostrava",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Blansko",
+       "city": "Blansko",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "MFK Karviná B",
+       "city": "Karviná",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "SK Hranice",
+       "city": "Hranice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "MFK Havířov",
+       "city": "Havířov",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ČSK Uherský Brod",
+       "city": "Uherský Brod",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SK Artis Brno B",
+       "city": "Brno",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "SK Artis Brno",
+       "sig": "B"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 4,
+   "name": "Divize",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "Divize A",
+     "at": [
+      49.45,
+      13.9
+     ],
+     "zona": "C",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "SK Petřín Plzeň",
+       "city": "Plzeň",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Silon Táborsko B",
+       "city": "Tábor",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "FK Spartak Soběslav",
+       "city": "Soběslav",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Křimice",
+       "city": "Plzeň",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TJ Hluboká nad Vltavou",
+       "city": "Hluboká nad Vltavou",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Rokycany",
+       "city": "Rokycany",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Komárov",
+       "city": "Komárov",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SK Hořovice",
+       "city": "Hořovice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Slavoj Český Krumlov",
+       "city": "Český Krumlov",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TJ Jiskra Domažlice B",
+       "city": "Domažlice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "SK Doubravka",
+       "city": "Plzeň",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Milevsko",
+       "city": "Milevsko",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SK Strakonice 1908",
+       "city": "Strakonice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SK Spartak Příbram",
+       "city": "Příbram",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Okula Nýrsko",
+       "city": "Nýrsko",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Divize B",
+     "at": [
+      50.19,
+      14.22
+     ],
+     "zona": "C",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "SK Újezd Praha 4",
+       "city": "Prague",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Chomutov",
+       "city": "Chomutov",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Ostrov",
+       "city": "Ostrov",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Tempo Praha",
+       "city": "Prague",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Slavia Karlovy Vary",
+       "city": "Karlovy Vary",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SK Slaný",
+       "city": "Slaný",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Meteor Praha VIII",
+       "city": "Prague",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SK Rapid Psáry",
+       "city": "Psáry",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Baník Sokolov",
+       "city": "Sokolov",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Brandýs nad Labem",
+       "city": "Brandýs nad Labem",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Viagem Ústí nad Labem B",
+       "city": "Ústí nad Labem",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "SK Štětí",
+       "city": "Štětí",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sokol Hostouň",
+       "city": "Hostouň",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TJ Slovan Velvary",
+       "city": "Velvary",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Hvězda Cheb",
+       "city": "Cheb",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Slavoj Vyšehrad",
+       "city": "Prague",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Divize C",
+     "at": [
+      50.14,
+      15.82
+     ],
+     "zona": "C",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "SK Sparta Kolín",
+       "city": "Kolín",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TJ Jiskra Ústí nad Orlicí",
+       "city": "Ústí nad Orlicí",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SK Vysoké Mýto",
+       "city": "Vysoké Mýto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Přepeře",
+       "city": "Přepeře",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Turnov",
+       "city": "Turnov",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SK Kosmonosy",
+       "city": "Kosmonosy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "MFK Trutnov",
+       "city": "Trutnov",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TJ Spartak Police nad Metují",
+       "city": "Police nad Metují",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Chlumec nad Cidlinou",
+       "city": "Chlumec nad Cidlinou",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Čechie Vykáň",
+       "city": "Vykáň",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "MFK Chrudim B",
+       "city": "Chrudim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "FC Hlinsko",
+       "city": "Hlinsko",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TJ Svitavy",
+       "city": "Svitavy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Letohrad",
+       "city": "Letohrad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TJ Dvůr Králové nad Labem",
+       "city": "Dvůr Králové nad Labem",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Slavia Hradec Králové",
+       "city": "Hradec Králové",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Divize D",
+     "at": [
+      49.33,
+      15.98
+     ],
+     "zona": "M",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "FC Kuřim",
+       "city": "Kuřim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TJ Tatran Bohunice",
+       "city": "Brno",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Velká Bíteš",
+       "city": "Velká Bíteš",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "1. SC Znojmo FK",
+       "city": "Znojmo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Velké Meziříčí",
+       "city": "Velké Meziříčí",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SK Tatran Ždírec nad Doubravou",
+       "city": "Ždírec nad Doubravou",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Maraton Pelhřimov",
+       "city": "Pelhřimov",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TJ Sokol Tasovice",
+       "city": "Tasovice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Žďár nad Sázavou",
+       "city": "Žďár nad Sázavou",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Sparta Brno",
+       "city": "Brno",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Chotěboř",
+       "city": "Chotěboř",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AFC Humpolec",
+       "city": "Humpolec",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SK FŠ Třebíč",
+       "city": "Třebíč",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Slovan Havlíčkův Brod",
+       "city": "Havlíčkův Brod",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Bystrc-Kníničky",
+       "city": "Brno",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TJ Sokol Bedřichov",
+       "city": "Jihlava",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Divize E",
+     "at": [
+      49.15,
+      17.46
+     ],
+     "zona": "M",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "FK Kozlovice",
+       "city": "Kozlovice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Strání",
+       "city": "Strání",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TJ Tatran Všechovice",
+       "city": "Všechovice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TJ Sokol Lanžhot",
+       "city": "Lanžhot",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Slavičín",
+       "city": "Slavičín",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Brumov",
+       "city": "Brumov-Bylnice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TJ Slovan Bzenec",
+       "city": "Bzenec",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SK Baťov",
+       "city": "Otrokovice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TJ Slovan Břeclav",
+       "city": "Břeclav",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SK Hanácká Slavia Kroměříž B",
+       "city": "Kroměříž",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "SFK Holešov",
+       "city": "Holešov",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Šternberk",
+       "city": "Šternberk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Nové Sady",
+       "city": "Olomouc",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Spartak Hluk",
+       "city": "Hluk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "1. SK Prostějov B",
+       "city": "Prostějov",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "SK Krumvíř",
+       "city": "Krumvíř",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Divize F",
+     "at": [
+      49.87,
+      18.01
+     ],
+     "zona": "M",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "FC Hlučín",
+       "city": "Hlučín",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Vratimov",
+       "city": "Vratimov",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Bospor Bohumín",
+       "city": "Bohumín",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ŠSK Bílovec",
+       "city": "Bílovec",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SK Stonava",
+       "city": "Stonava",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SK Zábřeh",
+       "city": "Zábřeh",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TJ Valašské Meziříčí",
+       "city": "Valašské Meziříčí",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Šumperk",
+       "city": "Šumperk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SFC Opava B",
+       "city": "Opava",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "1. BFK Frýdlant nad Ostravicí",
+       "city": "Frýdlant nad Ostravicí",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TJ Petřvald na Moravě",
+       "city": "Petřvald",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SK Jiskra Rýmařov",
+       "city": "Rýmařov",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FK Nový Jičín",
+       "city": "Nový Jičín",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "TJ Břidličná",
+       "city": "Břidličná",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SC Pustá Polom",
+       "city": "Pustá Polom",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "MFK Kravaře",
+       "city": "Kravaře",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ]
   }
  ],
  "cups": [
@@ -379,7 +1733,7 @@
   }
  ],
  "youth": "U19 Czech youth league; reserve (B) teams play in third tier.",
- "notes": "Long winter break (mid December - early February). European allocation not stated on source page. FNL (level 2) club list from the 2026-27 Wikipedia page (16 clubs). The page is inconsistent about Karviná (relegated administratively but also shown as promoted); it is kept as listed. ČFL/MSFL (level 3) remain structure only.",
+ "notes": "Long winter break (mid December - early February). European allocation not stated on source page. FNL (level 2) club list from the 2026-27 Wikipedia page (16 clubs). The page is inconsistent about Karviná (relegated administratively but also shown as promoted); it is kept as listed. V.0.139.0: livelli 3 e 4 con i club veri 2026/27 (Divize A con 15 squadre: il České Budějovice B si è ritirato). Dal livello 5 in giù ancora club generati.",
  "youthLeagues": [
   {
    "name": "Česká liga dorostu U19",
@@ -414,5 +1768,6 @@
    "format": "Regional youth leagues"
   }
  ],
- "youthNotes": "Czech categories: Mladší přípravka (U9, 4+1), Starší přípravka (U11, 5+1), Mladší žáci (U13, 7+1), Starší žáci (U15, 10+1), Mladší dorost (U17, 10+1), Starší dorost (U19, 10+1). B teams play in the senior FNL/ČFL/MSFL. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
+ "youthNotes": "Czech categories: Mladší přípravka (U9, 4+1), Starší přípravka (U11, 5+1), Mladší žáci (U13, 7+1), Starší žáci (U15, 10+1), Mladší dorost (U17, 10+1), Starší dorost (U19, 10+1). B teams play in the senior FNL/ČFL/MSFL. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27.",
+ "rv": 1
 }

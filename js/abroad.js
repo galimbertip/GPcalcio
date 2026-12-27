@@ -169,7 +169,7 @@ function fxPromote(tabs, notes) {
     const quota = (b, i, n) => Math.trunc(b / n) + (i < Math.abs(b % n) ? Math.sign(b) : 0);   // V.0.129.0: una regione con più gironi (Francia) divide tra loro le retrocesse in più o in meno
     const side = (id, ls) => { const h = from(id); if (h.z && ls.every(l => l.z)) return h.z; return ls.some(l => l.fam === h.fam) ? h.fam : ls[0].fam; };
     for (const [L, up, dn] of steps) {
-      const key = flex && (up[0].z || (wing && up[0].fam)) || null;
+      const key = flex && (up.every(l => l.z === up[0].z) && up[0].z || (wing && up[0].fam)) || null;   // V.0.139.0: sotto le zone un livello comune (Cechia): lì niente conti di zona
       if (key) {   // la zona (o l'ala) torna alla misura giusta: quante squadre ha in più o in meno, contati i passaggi già decisi con la categoria sopra e i gironi rimasti storti
         const now = id => FXL[S.clubs[id].lg] || {}, mine = new Set(up.map(l => l.id));
         bal[key] = S.clubs.filter(c => mine.has(c.lg)).length - up.reduce((s, l) => s + l.size, 0)
