@@ -5,7 +5,7 @@ Gioco di calcio «una vita intera» di Paolo (GPverse). Il protagonista può ess
 ## Regole di Paolo (sempre)
 - **Rispondi sempre in italiano.**
 - **Marchio GPverse**: ogni file inizia con un commento che lo firma (`/* GPverse · Novanta — … */`); nell'app compare GPverse (titolo, messaggi «GPverse»).
-- **Versione V.major.minor.patch** (oggi V.0.136.0). All'avvio, se la versione è cambiata, l'app mostra le novità (`GP_NEWS` in `js/ui.js`).
+- **Versione V.major.minor.patch** (oggi V.0.137.0). All'avvio, se la versione è cambiata, l'app mostra le novità (`GP_NEWS` in `js/ui.js`).
 - **Ogni funzione deve funzionare in tutte le modalità** (calciatore, allenatore, DS/dirigente, presidente, procuratore) o essere chiaramente limitata a una.
 - **App leggera**: niente librerie, attenzione alle prestazioni (migliaia di club, settimane simulate in un attimo). Le categorie basse e i paesi non seguiti sono «solo risultati» (`lgMode` in `js/db.js`).
 - I testi del gioco sono in italiano naturale, senza emoji superflue (si usano le icone `uiIcon`).
@@ -58,13 +58,14 @@ Per guardare una schermata: un piccolo script Playwright che apre `http://localh
 
 ## Grafica con GPverse Graphics Service
 - Gli strumenti `gpverse-graphics` (collegati da `.mcp.json`) servono per i disegni: copertine, sfondi, personaggi, trofei. Prima di ogni disegno controlla `quota_status`, di' a Paolo il costo in neuroni e aspetta il suo sì.
-- **Non sostituire** ciò che il gioco ha già: icone `uiIcon`, marchio `nvMark`, logo GPverse, stemmi, maglie, volti (`volto.js`): si migliorano nel codice che li disegna, perché persone e società sono migliaia.
+- **Non sostituire** ciò che il gioco ha già: icone `uiIcon`, marchio `nvMark`, logo GPverse, stemmi, maglie: si migliorano nel codice che li disegna, perché le società sono migliaia.
+- **Volti**: sono ritratti veri (`generate_portraits`), una persona inventata a quattro età in `img/volti/pNN.webp`, preparati con `tools/build_volti.py`; `js/volto.js` sceglie la persona e disegna i vestiti sotto. I file non si rinominano: il numero è segnato nei salvataggi (`S.volti`). Persone nuove solo in coda.
 - Colori: fondo #14161d, viola #2a1458 e #7c4dff, oro #d4a017. Niente loghi, stemmi o divise riconoscibili di squadre vere.
-- App leggera: ogni disegno in WebP sotto i 150 KB, dentro `img/`, aggiunto a `FILES` in `sw.js` e a `tools/build_artifact.py` (che oggi incorpora solo CSS, font e JS).
+- App leggera: ogni disegno in WebP sotto i 150 KB, dentro `img/`, aggiunto a `FILES` in `sw.js` (non i volti: si salvano quando servono) e a `tools/build_artifact.py` (che oggi incorpora solo CSS, font e JS).
 - Sul computer serve `gpverse-engine` nella cartella personale (o la variabile `GPVERSE_ENGINE`) e la chiave salvata con `client/salva_chiave.py`. La chiave non va mai scritta nel progetto.
 
 ## Rilascio di una versione (sempre in quest'ordine)
-1. **Versione**: `sed -i 's/V\.0\.136\.0/V.0.137.0/g' sw.js index.html manifest.webmanifest README.md` e `sed -i "s/version: 'V.0.136.0'/version: 'V.0.137.0'/" js/engine.js`.
+1. **Versione**: `sed -i 's/V\.0\.137\.0/V.0.138.0/g' sw.js index.html manifest.webmanifest README.md` e `sed -i "s/version: 'V.0.137.0'/version: 'V.0.138.0'/" js/engine.js`.
 2. **DESIGN.md**: nuova sezione `## V.x.y.z — titolo` subito prima di `## Roadmap`; barra le voci fatte della roadmap.
 3. **Novità**: voce in cima a `const GP_NEWS = [` in `js/ui.js` (`['V.x.y.z', ['frase', 'frase']]`), scritta per il giocatore.
 4. **Prove**: audit sopra + `tools/check_page.py`.

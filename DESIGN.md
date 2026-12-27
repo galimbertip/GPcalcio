@@ -1973,6 +1973,15 @@ Primo paese estero completo con i club veri, al posto di quelli inventati.
 - **Nomi:** in Bassa Austria, Alta Austria e Stiria i documenti riportano spesso solo il paese («Kilb»): resta così, senza inventare sigle. Tolti gli sponsor; le squadre dello stesso club sono «1b», «1c» («II», «III» in Bassa Austria e Stiria).
 - **Zone:** ogni regione è chiusa; nella Regionalliga i quattro raggruppamenti (`fam`: Ost, Nord, West e Süd diviso in Stiria e Carinzia) scambiano squadre solo con le proprie regioni. `fxPromote`: i gironi si pareggiano nell'ultimo livello di ogni zona, non più solo nell'ultimo del paese.
 
+## V.0.137.0 — i volti veri
+
+- **Ritratti:** 47 persone inventate (34 uomini, 13 donne) disegnate da GPverse Graphics Service, ognuna a quattro età (circa 6, 20, 38 e 68 anni). File `img/volti/pNN.webp`, circa 10 KB l'uno, caricati solo quando si vedono. Il file unico li ha dentro (`FACE_DATA`).
+- **Chi ha quale volto** (`fWho`): giocatori e allenatori dal nome e dalla provenienza; tu, famiglia, amici e amore hanno un volto segnato in `S.volti`, senza doppioni finché ce ne sono. `F_ALBUM` elenca le persone: solo aggiunte in coda.
+- **Vestiti** (`fClothes`): stanno sotto la foto; la maglietta originale è diventata un'ombra trasparente (`tools/build_volti.py`).
+- **Età:** gli amici hanno `eta` + anni di conoscenza (`affAge`); prima si contavano solo gli anni di conoscenza.
+- **Limiti:** tra migliaia di giocatori i volti si ripetono; poche persone per Africa e Asia orientale; gli anziani dalla pelle scura (tranne il 31) usano il ritratto di mezza età perché il disegno era troppo chiaro.
+- **Allenamento:** `SEL.calMese` al posto di `SEL.cm`, usato anche dal Mercato.
+
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
   - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0), ~~Emilia-Romagna~~ (V.0.113.0), ~~Toscana~~ (V.0.114.0), ~~Umbria~~ (V.0.104.0, senza Terza), ~~Marche~~ (V.0.115.0), ~~Lazio~~ (V.0.116.0), ~~Abruzzo~~ e ~~Molise~~ (V.0.117.0, in Molise non c'è la Terza), ~~Campania~~ (V.0.118.0), ~~Puglia~~ (V.0.119.0), ~~Basilicata~~ (V.0.105.0, controllata in V.0.120.0: non c'è la Terza), ~~Calabria~~ (V.0.120.0), ~~Sicilia~~ (V.0.121.0), ~~Sardegna~~ (V.0.122.0). Dove Promozione e Prima sono parziali si completano nello stesso giro.
