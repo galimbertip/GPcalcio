@@ -2027,6 +2027,12 @@ Primo paese estero completo con i club veri, al posto di quelli inventati.
 - **Misura** (partita a giugno 2030): blocco più lungo del 1° luglio da oltre 2 secondi a 0,25 sul computer.
 - **Errori:** le fasi sono più precise (premi, storico, crescita, vivai, mercato…) e il codice riporta limite di memoria del browser e memoria del dispositivo (non più quella usata: Chrome la arrotonda, il «16 MB» non diceva niente).
 
+## V.0.139.5 — le panchine
+
+- **Codice di Paolo:** `NV-0.139.4-203`, fase «panchine», telefono da 8 GB: non era memoria ma tempo. `coachOfClub` riscorreva tutti i 30.000 allenatori per ogni squadra senza mister, `dbHireCoach` confrontava tutti gli allenatori liberi a ogni assunzione: con 13.000 squadre scoperte o 13.000 liberi (carriere passate per tanti aggiornamenti) 27-42 secondi sul computer, minuti sul telefono.
+- **Ora:** `CO_ALL` (indice rifatto una volta e poi creduto nei giri su tutte le società), allenatori liberi divisi per paese (`fcBy`) e al massimo 60 tentativi a caso (`fcTake`). Stesse partite: meno di 2 secondi.
+- **Lezione per le prove:** le partite nate oggi sono troppo pulite; per i blocchi si provano anche partite con dati mancanti o in eccesso.
+
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
   - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0), ~~Emilia-Romagna~~ (V.0.113.0), ~~Toscana~~ (V.0.114.0), ~~Umbria~~ (V.0.104.0, senza Terza), ~~Marche~~ (V.0.115.0), ~~Lazio~~ (V.0.116.0), ~~Abruzzo~~ e ~~Molise~~ (V.0.117.0, in Molise non c'è la Terza), ~~Campania~~ (V.0.118.0), ~~Puglia~~ (V.0.119.0), ~~Basilicata~~ (V.0.105.0, controllata in V.0.120.0: non c'è la Terza), ~~Calabria~~ (V.0.120.0), ~~Sicilia~~ (V.0.121.0), ~~Sardegna~~ (V.0.122.0). Dove Promozione e Prima sono parziali si completano nello stesso giro.

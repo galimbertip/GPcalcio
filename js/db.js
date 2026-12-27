@@ -181,31 +181,46 @@ function dbSyncStr(first) {
 function coachById(id) { return DB && DB.co[id]; }
 // V.0.40.0: indice degli allenatori per società (prima si scorrevano tutti i 9.000 allenatori per ogni squadra). Si verifica a ogni uso: se è vecchio si rifà; se manca, ricerca completa
 let CO_IX = null, CO_IXD = null;
+// V.0.139.5: quando si passano tutte le società (fine stagione, gennaio) l'indice si rifà una volta e poi ci si fida: se una squadra non ha l'allenatore, non si riscorrono 30.000 nomi per ognuna
+let CO_ALL = false;
 function coIxBuild() { CO_IX = new Map(); CO_IXD = DB; for (const id in DB.co) { const z = DB.co[id]; if (z.cl != null && z.cl >= 0 && z.job) { const k = z.cl + ':' + z.job; if (!CO_IX.has(k)) CO_IX.set(k, z); } } }
 function coachOfClub(cid, job) {
   if (!CO_IX || CO_IXD !== DB) coIxBuild();
   const k = cid + ':' + job; let z = CO_IX.get(k);
   if (z && z.cl === cid && z.job === job && DB.co[z.id] === z) return z;
+  if (CO_ALL) return null;
   if (z) { coIxBuild(); z = CO_IX.get(k); return z && z.cl === cid && z.job === job ? z : null; }
   for (const id in DB.co) { const y = DB.co[id]; if (y.cl === cid && y.job === job) { CO_IX.set(k, y); return y; } }
   return null;
 }
-// V.0.40.0: elenco degli allenatori liberi tenuto per la settimana (a fine stagione si assumono centinaia di allenatori)
+function freeCoaches() { const o = []; for (const id in DB.co) { const z = DB.co[id]; if (z.cl === -1 && ageAtNato(z.nato) < 70) o.push(z); } return o; }
+// V.0.139.5: gli allenatori liberi divisi per paese, tenuti per la settimana; se ne provano alcuni a caso invece di confrontarli tutti a ogni assunzione
 let FC_C = null;
-function freeCoaches() {
+function fcBy() {
   const k = S.season + ':' + S.week;
-  if (!FC_C || FC_C.d !== DB || FC_C.k !== k) { const o = []; for (const id in DB.co) { const z = DB.co[id]; if (z.cl === -1 && ageAtNato(z.nato) < 70) o.push(z); } FC_C = { d: DB, k, l: o }; }
-  FC_C.l = FC_C.l.filter(z => z.cl === -1); return FC_C.l.slice();
+  if (!FC_C || FC_C.d !== DB || FC_C.k !== k) { FC_C = { d: DB, k, m: new Map() }; freeCoaches().forEach(fcPut); }
+  return FC_C.m;
 }
-function fcAdd(z) { if (FC_C && FC_C.d === DB && z.cl === -1 && ageAtNato(z.nato) < 70 && !FC_C.l.includes(z)) FC_C.l.push(z); }
+function fcPut(z) { const n = z.naz || 'ITA', l = FC_C.m.get(n); if (l) l.push(z); else FC_C.m.set(n, [z]); }
+function fcAdd(z) { if (FC_C && FC_C.d === DB && z.cl === -1 && ageAtNato(z.nato) < 70) fcPut(z); }
+function fcTake(naz, ok) {   // un allenatore libero adatto, a caso: al massimo 60 tentativi
+  const l = fcBy().get(naz); if (!l) return null;
+  const all = l.length <= 60, n0 = all ? Math.floor(R() * l.length) : 0;
+  for (let i = 0, t = all ? l.length : 60; i < t && l.length; i++) {
+    const j = all ? (n0 + i) % l.length : Math.floor(R() * l.length), z = l[j];
+    if (z.cl !== -1 || DB.co[z.id] !== z) { l[j] = l[l.length - 1]; l.pop(); continue; }   // non più libero
+    if (ok(z)) { l[j] = l[l.length - 1]; l.pop(); return z; }
+  }
+  return null;
+}
 function dbHireCoach(cid, job, youth) {
-  const c = club(cid), lv = coachLevel(c.tier) - (youth ? 2.5 : 0);
+  const c = club(cid), lv = coachLevel(c.tier) - (youth ? 2.5 : 0), naz = c.nat || 'ITA';
   // mai richiamare chi è appena stato mandato via dallo stesso club (prima l'esonerato poteva tornare subito al suo posto)
-  const recent = z => z.h.some(h => h[1] === cid && h[0] >= S.season - 1);
-  const pool = freeCoaches().filter(z => Math.abs(coachQ(z) - lv) < 3.5 && !recent(z));
-  const fxPool = c.nat ? pool.filter(z => z.naz === c.nat || (z.naz === 'ITA' && R() < 0.1)) : pool.filter(z => !z.naz || z.naz === 'ITA');   // V.0.25.7: all'estero allenatori del paese
-  const z = fxPool.length ? pick(fxPool) : dbNewCoach({ level: lv, youth, name: c.nat && typeof natPerson === 'function' ? natPerson(c.nat) : null });
-  z.naz = c.nat || 'ITA';
+  const ok = z => Math.abs(coachQ(z) - lv) < 3.5 && !z.h.some(h => h[1] === cid && h[0] >= S.season - 1);
+  let z = null;
+  if (naz !== 'ITA') { const m = fcBy(), it = 0.1 * (m.get('ITA') || []).length, own = (m.get(naz) || []).length; if (it && R() < it / (it + own + 1)) z = fcTake('ITA', ok); }   // V.0.25.7: all'estero allenatori del paese, qualche italiano
+  z = z || fcTake(naz, ok) || dbNewCoach({ level: lv, youth, name: c.nat && typeof natPerson === 'function' ? natPerson(c.nat) : null });
+  z.naz = naz;
   z.cl = cid; z.job = job; z.since = S.season; if (CO_IX && CO_IXD === DB) CO_IX.set(cid + ':' + job, z);
   if (job === 'S') { c.coach = z.name; c.style = z.style; c.mod = z.mod; }
   dbTouch(); return z;
@@ -309,8 +324,9 @@ function* dbSeasonEndG() {
   }
   // allenatori: chi va male rischia, qualcuno cambia comunque
   yield 'panchine';
+  coIxBuild();
   for (const cm of S.comps.filter(cm => cm.kind === 'senior')) {
-    yield;
+    CO_ALL = false; yield; CO_ALL = true;
     const t = sortedTable(cm);
     t.forEach((r, i) => {
       if (r.id === dbLock()) return;                                  // l'allenatore lo scegli tu (DS o presidente)
@@ -319,6 +335,7 @@ function* dbSeasonEndG() {
       if ((bad && R() < 0.5) || R() < 0.1 || age > 68) { releaseCoach(z); const n = dbHireCoach(r.id, 'S'); if (r.id === (me && me.id)) S.misterNews = n.id; }
     });
   }
+  CO_ALL = false;
   // pulizia: non più di 1500 svincolati
   const fa = freeAgents().sort((a, b) => b.ovr - a.ovr); fa.slice(2500).forEach(x => { if (!x.mate) delete DB.pl[x.id]; });
   dbTouch();
@@ -327,13 +344,14 @@ function* dbSeasonEndG() {
 function dbMidSeason() {
   if (!dbOn()) return;
   const me = dbMe();
-  S.comps.filter(cm => cm.kind === 'senior').forEach(cm => {
+  coIxBuild(); CO_ALL = true;
+  try { S.comps.filter(cm => cm.kind === 'senior').forEach(cm => {
     const t = sortedTable(cm);
     t.forEach((r, i) => {
       if ((me && r.id === me.id) || r.id === dbLock()) return;                       // la tua squadra ha la sua logica (misterSacking)
       if (i >= t.length * 0.8 && R() < 0.22) { releaseCoach(coachOfClub(r.id, 'S')); dbHireCoach(r.id, 'S'); }
     });
-  });
+  }); } finally { CO_ALL = false; }
 }
 
 /* ---------- calciomercato (estate: settimane 41-52; gennaio: 21-24) ---------- */

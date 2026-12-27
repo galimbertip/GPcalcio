@@ -483,7 +483,7 @@ async function weekGoA() {
     await new Promise(r => setTimeout(r, 4));
     for (const g of l) { fz('mercato'); await genSlow(g(), null, fz); }
     flowSetup();
-  } finally { WK_BUSY = false; }
+  } finally { WK_BUSY = false; CO_ALL = false; }
   weekEnd(k, t); return rec;
 }
 const WK_LAB = { premi: 'I premi della stagione…', storico: 'Le statistiche dei giocatori…', crescita: 'I giocatori crescono e invecchiano…', prestiti: 'Prestiti e riscatti…', contratti: 'I contratti in scadenza…', vivai: 'I settori giovanili…', femminile: 'Il calcio femminile…', panchine: 'Le panchine…', rose: 'Si completano le rose…', mercato: 'Il calciomercato…' };
@@ -1617,6 +1617,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
+  ['V.0.139.5', ['Trovato il blocco del 1° luglio alla scritta «Le panchine»: nelle carriere con tante squadre senza allenatore, o tanti allenatori liberi, la ricerca durava minuti; ora è immediata']],
   ['V.0.139.4', ['Il 1° luglio e il calciomercato estivo si calcolano a piccoli passi: lo schermo non si blocca più e dice che cosa sta succedendo', '«Ferma» risponde anche durante queste settimane', 'Mentre una settimana è a metà non si salva: se il telefono chiude il gioco si riparte da prima', 'Il codice d\'errore dice in quale passaggio e quanta memoria ha il telefono']],
   ['V.0.139.3', ['Il salvataggio occupa molta meno memoria: la partita va in archivio a pezzi, uno per volta', 'Se il telefono chiude il gioco mentre salva, resta buono il salvataggio di prima', 'Nell\'avanti veloce si salva fra una settimana e l\'altra e sempre prima del 1° luglio', 'Il codice d\'errore dice se il problema è successo con una versione precedente']],
   ['V.0.139.2', ['Il passaggio di luglio non blocca più il telefono: rose complete fino alla Prima Categoria in Italia e al terzo livello all\'estero, più in basso solo il tuo girone', 'Le partite già iniziate troppo pesanti si alleggeriscono da sole all\'apertura: restano società, risultati e storia', '«Ferma» risponde subito e si ferma alla fine della settimana in corso', 'Nelle settimane più lunghe un avviso dice che cosa sta succedendo']],
