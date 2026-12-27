@@ -20,59 +20,69 @@ const CREST_SHAPES = {
   inglese: 'M4 6c15 5 31 5 46-2 15 7 31 7 46 2v40c0 28-20 44-46 52C24 90 4 74 4 46z',
   gotico: 'M50 2l44 10v28c0 32-20 48-44 58C26 88 6 72 6 40V12z',
 };
+// simboli a due toni: F è il colore del simbolo, D il dettaglio scuro
 const CREST_ICONS = {
-  stella: 'M50 30l5.9 12 13.1 1.9-9.5 9.3 2.2 13.1L50 60.1l-11.7 6.2 2.2-13.1-9.5-9.3 13.1-1.9z',
-  torre: 'M38 68V44h-4v-10h6v5h5v-5h10v5h5v-5h6v10h-4v24zM47 68v-9a3 3 0 0 1 6 0v9z',
-  corona: 'M32 62l-3-22 11 9 10-14 10 14 11-9-3 22zM32 66h36v5H32z',
-  monti: 'M26 66l14-22 7 10 9-16 18 28z',
-  onde: 'M28 48q5.5-6 11 0t11 0 11 0 11 0v6q-5.5-6-11 0t-11 0-11 0-11 0zM28 60q5.5-6 11 0t11 0 11 0 11 0v6q-5.5-6-11 0t-11 0-11 0-11 0z',
-  sole: 'M50 40a10 10 0 1 0 .01 0zM50 26v8M50 66v8M26 50h8M66 50h8M33 33l6 6M61 61l6 6M33 67l6-6M61 39l6-6',
-  pallone: 'M50 34a16 16 0 1 0 .01 0zM50 42l6 4-2 7h-8l-2-7z',
-  croce: 'M45 32h10v13h13v10H55v15H45V55H32V45h13z',
-  giglio: 'M50 30c5 6 6 14 0 22-6-8-5-16 0-22zM36 44c6 0 10 5 11 12-7 0-11-5-11-12zM64 44c-6 0-10 5-11 12 7 0 11-5 11-12zM38 58h24v4H38zM47 62h6v8h-6z',
-  aquila: 'M50 36c4 0 6 3 6 6l14-6-6 10 8 2-12 6 2 10-6-4-6 10-6-10-6 4 2-10-12-6 8-2-6-10 14 6c0-3 2-6 6-6z',
-  // V.0.42.0: simboli più disegnati
-  leone: 'M50 32l4 5 6-3 1 6 6 1-3 6 5 4-5 4 3 6-6 1-1 6-6-3-4 5-4-5-6 3-1-6-6-1 3-6-5-4 5-4-3-6 6-1 1-6 6 3zM44 49a2 2 0 1 0 .01 0zM56 49a2 2 0 1 0 .01 0zM46 56q4 4 8 0l-4 4z',
-  grifone: 'M38 68l4-14-8-6 10-2 2-12 6 6 4-8 2 8 10-2-6 8 8 4-10 2-4 8 6 8H52l-4-6-4 6z',
-  spiga: 'M50 72V34M50 40l-7-6M50 40l7-6M50 48l-8-6M50 48l8-6M50 56l-8-6M50 56l8-6M50 64l-7-6M50 64l7-6',
-  campanile: 'M44 70V42l6-10 6 10v28zM47 50h6v6h-6zM40 70h20v3H40zM50 26v6',
-  antico: 'M50 33a17 17 0 1 0 .01 0zM50 33v34M36 41c8 6 20 6 28 0M36 59c8-6 20-6 28 0M46 47h8M46 53h8',
-  ancora: 'M50 30a4 4 0 1 0 .01 0zM50 36v32M42 42h16M34 58c2 8 8 12 16 12s14-4 16-12l-5 3M34 58l5 3',
-  albero: 'M50 72V56M50 30c10 0 16 8 16 16 0 6-6 10-16 10s-16-4-16-10c0-8 6-16 16-16z',
+  stella: '<path fill="F" d="M50 27l7 15 16 2-12 11.5 3 16.5-14-8-14 8 3-16.500L27 44l16-2z"/><path fill="D" opacity=".35" d="M50 27v37l14 8-3-16.500L73 44l-16-2z"/>',
+  torre: '<path fill="F" d="M32 28h8v6h6v-6h8v6h6v-6h8v15l-5 4v19h5v7H32v-7h5V47l-5-4z"/><path fill="D" d="M45 73V61a5 5 0 0 1 10 0v12zM48 45h4v8h-4z"/><path fill="D" opacity=".3" d="M54 47h9v19h-5V61a8 8 0 0 0-4-7z"/>',
+  corona: '<path fill="F" d="M29 36l11 10 10-17 10 17 11-10-5 26H34zM33 65h34v7H33z"/><g fill="F"><circle cx="29" cy="34" r="3.5"/><circle cx="50" cy="27" r="3.5"/><circle cx="71" cy="34" r="3.5"/></g><g fill="D"><circle cx="50" cy="54" r="3"/><circle cx="39.5" cy="55" r="2"/><circle cx="60.5" cy="55" r="2"/></g>',
+  monti: '<path fill="F" d="M23 69l17-28 8 12 11-22 18 38z"/><path fill="D" opacity=".4" d="M59 31l18 38H60l-4-20zM40 41l8 12-5 16h-7z"/><path fill="#fff" d="M59 31l7 14-5-2-3 4-4-5zM40 41l5 7.5-3-.5-3 3-3-3.500z"/>',
+  onde: '<g fill="none" stroke="F" stroke-width="6" stroke-linecap="round"><path d="M27 40q6-8 12 0t12 0 12 0 10-2M27 53q6-8 12 0t12 0 12 0 10-2M27 66q6-8 12 0t12 0 12 0 10-2"/></g>',
+  sole: '<g stroke="F" stroke-width="5" stroke-linecap="round"><path d="M50 25v7M50 68v7M25 50h7M68 50h7M32.3 32.300l5 5M62.7 62.700l5 5M32.3 67.700l5-5M62.7 37.300l5-5"/></g><circle cx="50" cy="50" r="13" fill="F"/><path fill="D" opacity=".3" d="M50 37a13 13 0 0 1 0 26 17 17 0 0 0 0-26z"/>',
+  pallone: '<circle cx="50" cy="50" r="22" fill="#fff" stroke="#141a28" stroke-width="2.5"/><path fill="#141a28" d="M50 40l9 6.6-3.4 10.700H44.400L41 46.600zM50 28.500l6 4-6 4.2-6-4.200zM70.5 43.500l-2 7.5-6-4 1.5-7zM29.5 43.500l2 7.5 6-4-1.5-7zM63 67l-7.5 1.5.5-7 6.5-1.500zM37 67l7.5 1.5-.5-7-6.5-1.500z"/>',
+  croce: '<path fill="F" d="M43 27h14l-3 16 16-3v14l-16-3 3 22H43l3-22-16 3V40l16 3z"/><circle cx="50" cy="47" r="4" fill="D"/>',
+  giglio: '<path fill="F" d="M50 24c8 8 9 19 3 30h-6c-6-11-5-22 3-30zM45 56c-3-13-12-19-19-13-6 6 0 15 7 12-2-3-1-6 2-6 4 0 5 4 5 7zM55 56c3-13 12-19 19-13 6 6 0 15-7 12 2-3 1-6-2-6-4 0-5 4-5 7zM35 57h30v6H35zM47 63h6l4 11-7 4-7-4z"/><path fill="D" opacity=".3" d="M50 24c8 8 9 19 3 30h-3zM50 63h3l4 11-7 4z"/>',
+  aquila: '<path fill="F" d="M50 33c5-4 9-1 9 3l5-2c5-2 11-6 15-11 1 9-1 15-5 19l3 0c-2 5-6 8-10 9l2 1c-3 4-8 5-12 4l-2 6 6 10-7-3-4 6-4-6-7 3 6-10-2-6c-4 1-9 0-12-4l2-1c-4-1-8-4-10-9h3c-4-4-6-10-5-19 4 5 10 9 15 11l5 2c0-4 4-7 9-3z"/><path fill="D" d="M50 37c3-2 5-1 6 1l-4 2-2 5-2-5-4-2c1-2 3-3 6-1z"/><g stroke="D" stroke-width="1.6" fill="none" opacity=".65"><path d="M25 32c6 6 11 8 17 9M27 41c6 4 10 5 15 5M75 32c-6 6-11 8-17 9M73 41c-6 4-10 5-15 5M46 52l4 4 4-4M46 58l4 4 4-4"/></g>',
+  leone: '<path fill="F" d="M50 22l7 5 8-1 2 8 7 4-2 8 4 7-6 5-1 8-8 1-4 7-7-3-7 3-4-7-8-1-1-8-6-5 4-7-2-8 7-4 2-8 8 1z"/><path fill="D" opacity=".28" d="M50 32c10 0 15 6 14 14-1 6-4 9-5 14-1 4-5 7-9 7s-8-3-9-7c-1-5-4-8-5-14-1-8 4-14 14-14z"/><path fill="D" d="M41 43l7 3-1 3c-3 1-6-1-6-6zM59 43l-7 3 1 3c3 1 6-1 6-6zM45 54h10l-5 5zM49 59h2v3c3 1 5 0 6-2 0 5-4 6-7 4-3 2-7 1-7-4 1 2 3 3 6 2z"/>',
+  lupo: '<path fill="F" d="M28 24l14 11h16l14-11 1 21-6 11-9 8-8 12-8-12-9-8-6-11z"/><path fill="D" opacity=".3" d="M50 35h8l14-11 1 21-6 11-9 8-8 12z"/><path fill="D" d="M33 46l11 4-2 4c-5 0-8-3-9-8zM67 46l-11 4 2 4c5 0 8-3 9-8zM45 65h10l-5 6zM32 30l6 5-5 6zM68 30l-6 5 5 6z"/>',
+  toro: '<path fill="F" d="M22 27c0 9 5 13 13 13 4-5 26-5 30 0 8 0 13-4 13-13 5 11 1 21-11 22l-3 10-4 12c-2 5-18 5-20 0l-4-12-3-10C21 48 17 38 22 27z"/><path fill="D" d="M38 49l8 3-2 3c-3 0-5-2-6-6zM62 49l-8 3 2 3c3 0 5-2 6-6zM43 65c3-2 11-2 14 0-1 2-2 3-4 3l-3-1-3 1c-2 0-3-1-4-3z"/><path fill="D" opacity=".25" d="M50 36c6 0 13 1 15 4l-1 19-4 12c-1 3-5 4-10 4z"/>',
+  grifone: '<path fill="F" d="M36 74c2-7 2-12-2-17-5-6-5-14 0-20 2 4 4 6 7 7-2-8 2-16 11-19l-1 5c8 0 14 4 15 11l-8 1c-2 3-1 5 2 7 7-2 12-8 14-16 5 13 1 25-10 30l5 11H58l-4-8-5 3 2 5z"/><circle cx="55" cy="35" r="2" fill="D"/><g stroke="D" stroke-width="1.7" fill="none" opacity=".6"><path d="M73 44c-3 6-6 9-11 11M72 52c-3 4-6 6-10 7M42 44c3 5 3 10 0 15"/></g>',
+  spiga: '<path fill="none" stroke="F" stroke-width="3.5" stroke-linecap="round" d="M50 76V34"/><g fill="F"><path d="M50 22q6 7 0 14-6-7 0-14z"/><path d="M49 45q-11-1-12-11 11 0 12 11zM51 45q11-1 12-11-11 0-12 11zM49 56q-12-1-13-12 12 0 13 12zM51 56q12-1 13-12-12 0-13 12zM49 67q-12-1-13-12 12 0 13 12zM51 67q12-1 13-12-12 0-13 12z"/></g>',
+  campanile: '<path fill="F" d="M50 20l9 15v8h2v5h-2v24h5v5H36v-5h5V48h-2v-5h2v-8z"/><path fill="D" d="M46 46a4 4 0 0 1 8 0v7h-8zM47 72v-8a3 3 0 0 1 6 0v8z"/><circle cx="50" cy="36" r="2.6" fill="D"/>',
+  ancora: '<g fill="none" stroke="F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="29" r="5"/><path d="M50 34v39M39 43h22M29 56c1 11 9 17 21 17s20-6 21-17M25 61l4-6 6 5M75 61l-4-6-6 5"/></g>',
+  albero: '<path fill="D" d="M46 58h8l2 18H44z"/><path fill="F" d="M50 23c8 0 12 5 12 10 6 1 10 6 9 12-1 7-7 10-12 9-3 5-15 5-18 0-5 1-11-2-12-9-1-6 3-11 9-12 0-5 4-10 12-10z"/><path fill="D" opacity=".25" d="M62 33c6 1 10 6 9 12-1 7-7 10-12 9-3 5-9 4-9 4 8-4 13-14 12-25z"/>',
+  spade: '<g fill="F"><path d="M26 24l6 1 32 36-5 5-32-36zM74 24l-6 1-32 36 5 5 32-36z"/><path d="M55 69l14-13 3 3-5 5 7 8-4 4-8-7-4 4zM45 69L31 56l-3 3 5 5-7 8 4 4 8-7 4 4z"/></g>',
 };
-const CREST_LINE = new Set(['sole', 'spiga', 'campanile', 'antico', 'ancora']);   // simboli disegnati a tratto
+// i simboli rimasti con il nome della V.0.42.0 e quelli nuovi: ogni società tiene il suo
+const CREST_KEYS = ['stella', 'torre', 'corona', 'monti', 'onde', 'sole', 'pallone', 'croce', 'giglio', 'aquila', 'leone', 'grifone', 'spiga', 'campanile', 'antico', 'ancora', 'albero'];
 function crestSVG(c, big) {
-  const key = c.id + (big ? 'b' : 's') + c.col.join(); if (CREST_CACHE.has(key)) return CREST_CACHE.get(key);
-  const r = crestRng(crestHash(c.name + '|' + (c.founded || 0))), pk = a => a[Math.floor(r() * a.length)];
-  const c1 = c.col[0], c2 = c.col[1], gold = '#d8b24a', silver = '#c9d1dc', pro = c.tier <= 2, rim = c.tier <= 1 ? gold : c.tier <= 3 ? silver : null;   // V.0.42.0: cornice oro in A, argento in B e C
-  const shape = pk(Object.keys(CREST_SHAPES)), round = shape === 'tondo' || shape === 'ovale';
+  const lv = c.tier <= 1 ? 2 : c.tier <= 3 ? 1 : 0;   // A e B: oro e doppia cornice; C e D: argento; dilettanti: cornice semplice
+  const key = c.id + (big ? 'b' : 's') + lv + c.col.join() + c.name; if (CREST_CACHE.has(key)) return CREST_CACHE.get(key);
+  const h0 = crestHash(c.name + '|' + (c.founded || 0)), r = crestRng(h0), q = crestRng(h0 ^ 0x5bd1e995), pk = a => a[Math.floor(r() * a.length)], pq = a => a[Math.floor(q() * a.length)];
+  const c1 = c.col[0], c2 = c.col[1], shape = pk(Object.keys(CREST_SHAPES)), round = shape === 'tondo' || shape === 'ovale';
   const pat = pk(['pieno', 'strisce', 'strisce', 'bande', 'diagonale', 'meta', 'quarti', 'cuneo', 'palo', 'croce', 'cerchi']);
-  const coast = /mare|marina|porto|lido|riva|bari|napoli|genova|livorno|palermo|ancona|pescara|venezia|trieste|salerno|cagliari|rimini|catania|taranto|messina|siracusa|brindisi|savona/i.test(c.name + ' ' + (c.city || ''));
-  const icon = coast && r() < 0.6 ? pk(['onde', 'ancora', 'onde']) : c.geo < 22 && r() < 0.3 ? 'monti' : /real|reggina|regia|reale/i.test(c.name) && r() < 0.5 ? 'corona' : pk(Object.keys(CREST_ICONS));
-  const id = 'k' + c.id + (big ? 'b' : 's'), P = CREST_SHAPES[shape];
-  let fill = '';
-  const n = pk([3, 5, 7]), w = 100 / n;
-  if (pat === 'pieno') fill = `<rect width="100" height="100" fill="${c1}"/>`;
-  if (pat === 'strisce') fill = `<rect width="100" height="100" fill="${c1}"/>` + Array.from({ length: n }, (_, i) => i % 2 ? `<rect x="${i * w}" width="${w}" height="100" fill="${c2}"/>` : '').join('');
-  if (pat === 'bande') fill = `<rect width="100" height="100" fill="${c1}"/>` + Array.from({ length: n }, (_, i) => i % 2 ? `<rect y="${i * w}" height="${w}" width="100" fill="${c2}"/>` : '').join('');
-  if (pat === 'diagonale') fill = `<rect width="100" height="100" fill="${c1}"/><path d="${r() < 0.5 ? 'M0 70L70 0h30L0 100z' : 'M30 0h30L100 40v30z'}" fill="${c2}"/>`;
-  if (pat === 'meta') fill = `<rect width="100" height="100" fill="${c1}"/><rect x="50" width="50" height="100" fill="${c2}"/>`;
-  if (pat === 'quarti') fill = `<rect width="100" height="100" fill="${c1}"/><rect x="50" width="50" height="50" fill="${c2}"/><rect y="50" width="50" height="50" fill="${c2}"/>`;
-  if (pat === 'cuneo') fill = `<rect width="100" height="100" fill="${c1}"/><path d="M0 40L50 72 100 40v22L50 94 0 62z" fill="${c2}"/>`;
-  if (pat === 'palo') fill = `<rect width="100" height="100" fill="${c1}"/><rect x="36" width="28" height="100" fill="${c2}"/>`;
-  if (pat === 'croce') fill = `<rect width="100" height="100" fill="${c1}"/><rect x="42" width="16" height="100" fill="${c2}"/><rect y="38" width="100" height="16" fill="${c2}"/>`;
-  if (pat === 'cerchi') fill = `<rect width="100" height="100" fill="${c1}"/><circle cx="50" cy="50" r="30" fill="${c2}"/><circle cx="50" cy="50" r="22" fill="${c1}"/>`;
-  // il simbolo: sul colore che contrasta di più
-  const iconCol = ['pieno', 'meta', 'quarti', 'diagonale'].includes(pat) ? c2 : pat === 'palo' || pat === 'croce' || pat === 'cerchi' ? (pro ? gold : '#fff') : '#fff';
-  const ic = CREST_ICONS[icon], stroke = CREST_LINE.has(icon);
-  const iconSvg = `<g transform="translate(50 ${big ? (round ? 42 : 37) : (round ? 48 : 44)}) scale(${big ? 0.82 : 1.15}) translate(-50 -50)">${stroke ? `<path d="${ic}" fill="none" stroke="${iconCol}" stroke-width="5" stroke-linecap="round"/>` : `<path d="${ic}" fill="${iconCol}" stroke="#0007" stroke-width="1.2"/>`}</g>`;
-  const ini = initials(c.name).slice(0, 3), border = rim || (c2 === '#ffffff' || c2 === '#fff' ? '#0009' : c2);
-  const band = big ? `<rect x="${round ? 14 : 8}" y="${round ? 64 : 58}" width="${round ? 72 : 84}" height="17" rx="3" fill="#000a"/><text x="50" y="${round ? 77 : 71}" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="800" font-size="12.5" fill="#fff" letter-spacing="1">${esc(ini)}</text>` : '';
-  const year = '';
-  // V.0.42.0: il nastro con l'anno di fondazione, sopra lo stemma grande
-  const ribbon = big && c.founded ? `<g><path d="M14 84h72l-5 6 5 6H14l5-6z" fill="${rim || '#20263a'}" stroke="#0008" stroke-width="1"/><text x="50" y="93.2" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="8.5" fill="${rim ? '#1b1405' : '#fff'}" letter-spacing=".5">${c.founded}</text></g>` : '';
-  const svg = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="${esc(c.name)}"><defs><clipPath id="${id}"><path d="${P}"/></clipPath><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>
-    <g clip-path="url(#${id})">${fill}${iconSvg}${band}${year}<rect width="100" height="100" fill="url(#${id}g)"/></g><path d="${P}" fill="none" stroke="${border}" stroke-width="${big ? 4 : 6}"/>${rim && big ? `<path d="${P}" fill="none" stroke="#0006" stroke-width="1" transform="translate(50 50) scale(.9) translate(-50 -50)"/>` : ''}${ribbon}</svg>`;
+  const nm = c.name + ' ' + (c.city || ''), coast = /mare|marina|porto|lido|riva|bari|napoli|genova|livorno|palermo|ancona|pescara|venezia|trieste|salerno|cagliari|rimini|catania|taranto|messina|siracusa|brindisi|savona/i.test(nm);
+  let icon = coast && r() < 0.6 ? pk(['onde', 'ancora', 'onde']) : c.geo < 22 && r() < 0.2 ? 'monti' : /real|reggina|regia|reale/i.test(c.name) && r() < 0.5 ? 'corona' : pk(CREST_KEYS);
+  if (icon === 'antico') icon = pq(['lupo', 'toro', 'spade']);
+  const n = pk([3, 5, 7]), w = 100 / n, flip = r() < 0.5, id = 'k' + key.length + h0.toString(36) + lv + (big ? 'b' : 's') + crestHash(key).toString(36), P = CREST_SHAPES[shape];
+  const bg = `<rect width="100" height="100" fill="${c1}"/>`;
+  const fill = bg + ({
+    strisce: () => Array.from({ length: n }, (_, i) => i % 2 ? `<rect x="${(i * w).toFixed(1)}" width="${w.toFixed(1)}" height="100" fill="${c2}"/>` : '').join(''),
+    bande: () => Array.from({ length: n }, (_, i) => i % 2 ? `<rect y="${(i * w).toFixed(1)}" height="${w.toFixed(1)}" width="100" fill="${c2}"/>` : '').join(''),
+    diagonale: () => `<path d="${flip ? 'M0 70L70 0h30L0 100z' : 'M30 0h30L100 40v30z'}" fill="${c2}"/>`,
+    meta: () => `<rect x="50" width="50" height="100" fill="${c2}"/>`,
+    quarti: () => `<path d="M50 0h50v50H50zM0 50h50v50H0z" fill="${c2}"/>`,
+    cuneo: () => `<path d="M0 40L50 72 100 40v22L50 94 0 62z" fill="${c2}"/>`,
+    palo: () => `<rect x="34" width="32" height="100" fill="${c2}"/>`,
+    croce: () => `<path d="M42 0h16v38h42v16H58v46H42V54H0V38h42z" fill="${c2}"/>`,
+    cerchi: () => `<circle cx="50" cy="50" r="33" fill="${c2}"/>`,
+  }[pat] || (() => ''))();
+  const metal = lv === 2 ? ['#f6dd8a', '#c8962e', '#8a5f14'] : lv === 1 ? ['#f3f6fa', '#aab4c2', '#6b7685'] : null;
+  const far = (from, l) => l.slice().sort((a, b) => colDist(b, from) - colDist(a, from))[0], ink = lum(c1) < lum(c2) ? c1 : c2, deep = lum(ink) < 0.35 ? ink : '#1b2233';
+  // il simbolo sta su un tondo o su uno scudetto pieno, così si legge sopra strisce e quarti
+  const plain = pat === 'pieno' || pat === 'cerchi', medal = !plain, base = plain ? (pat === 'cerchi' ? c2 : c1) : pq([0, 1]) && lum(deep) < 0.35 ? deep : lum(deep) < 0.35 && q() < 0.5 ? '#f6f4ee' : deep;
+  let F = far(base, [c1, c2, '#ffffff']); if (colDist(F, base) < 150) F = lum(base) > 0.5 ? '#1b2233' : '#ffffff'; if (lv === 2 && lum(base) < 0.42 && q() < 0.45) F = '#ecc65c';
+  const D = lum(F) > 0.45 ? (lum(base) < 0.35 ? base : '#1b2233') : lum(base) > 0.5 ? base : '#f6f4ee';
+  const ini = initials(c.name).slice(0, 3), my = big ? (round ? 36 : 35) : (round ? 50 : 46), mr = big ? 22 : 31;
+  const small = !big, sc = (big ? (medal ? 0.68 : 0.86) : (medal ? 0.94 : 1.2)).toFixed(2);
+  const med = medal ? `<circle cx="50" cy="${my}" r="${mr}" fill="${base}" stroke="${metal && big ? metal[1] : F}" stroke-width="${small ? 3 : 2.2}"/>` : '';
+  const ic = `<g transform="translate(50 ${my}) scale(${sc}) translate(-50 -50)">${CREST_ICONS[icon].replace(/"F"/g, `"${F}"`).replace(/"D"/g, `"${D}"`)}</g>`;
+  const y0 = round ? 59 : 58, band = big ? `<path d="M0 ${y0}Q50 ${y0 + 5} 100 ${y0}V${y0 + 18}Q50 ${y0 + 23} 0 ${y0 + 18}z" fill="${deep}" stroke="${metal ? metal[1] : '#fff'}" stroke-width="1.6"/><text x="50" y="${y0 + 17}" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="15" fill="#fff" letter-spacing="1.5">${esc(ini)}</text>` : '';
+  // il nastro con l'anno di fondazione, sopra lo stemma grande
+  const year = big && c.founded ? `<path d="M10 84h12v12H10l4-6zM90 84H78v12h12l-4-6z" fill="${metal ? metal[2] : '#0d1018'}"/><path d="M18 81h64v14H18z" fill="${metal ? metal[1] : '#28304a'}" stroke="#0d1018" stroke-width="1.2"/><text x="50" y="92" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="11" fill="${metal ? '#17130a' : '#fff'}" letter-spacing=".6">${c.founded}</text>` : '';
+  const rim = metal ? `url(#${id}r)` : lum(c2) > 0.93 || lum(c2) < 0.12 ? '#8f98a8' : c2;
+  const sw = big ? (lv === 2 ? 7 : 5.5) : 7;
+  const svg = `<svg viewBox="-1 -1 102 102" xmlns="http://www.w3.org/2000/svg" aria-label="${esc(c.name)}"><defs><clipPath id="${id}"><path d="${P}"/></clipPath><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>${metal ? `<linearGradient id="${id}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${metal[0]}"/><stop offset=".5" stop-color="${metal[1]}"/><stop offset=".75" stop-color="${metal[0]}"/><stop offset="1" stop-color="${metal[2]}"/></linearGradient>` : ''}</defs><g clip-path="url(#${id})">${fill}<rect width="100" height="100" fill="url(#${id}g)"/>${med}${ic}${band}</g><path d="${P}" fill="none" stroke="#0d1018" stroke-width="${sw + 2.5}"/><path d="${P}" fill="none" stroke="${rim}" stroke-width="${sw}"/>${lv === 2 && big ? `<path d="${P}" fill="none" stroke="#0d1018" stroke-opacity=".55" stroke-width="1.2" transform="translate(50 49) scale(.915) translate(-50 -49)"/>` : ''}${year}</svg>`;
+  if (CREST_CACHE.size > 3000) CREST_CACHE.clear();
   CREST_CACHE.set(key, svg); return svg;
 }
 /* ---------- maglie (V.0.9.0): prima, seconda e terza per i giocatori, due per il portiere ---------- */
@@ -108,23 +118,34 @@ function kitSponsor(c, r) {
 }
 const KIT_N = { home: 'Prima maglia', away: 'Seconda maglia', third: 'Terza maglia', gk1: 'Portiere (prima)', gk2: 'Portiere (seconda)' };
 let KIT_ID = 0;
+// la sagoma della maglia, uguale davanti e dietro: maniche con il bordo, pieghe, ombre, colletto
+const KIT_P = 'M21 4.500C15 6 10 8 7.5 10.5 5 14 3 20 1.5 25.500L10.5 29.5 15 22.500C15.6 34 15.3 48 14.5 61Q30 64.5 45.5 61C44.7 48 44.4 34 45 22.500L49.5 29.5 58.5 25.500C57 20 55 14 52.5 10.5 50 8 45 6 39 4.500Q30 9.5 21 4.500Z';
+function kitBody(k, id, back) {
+  const x = back ? 1 : -1, s = k.s, line = colDist(s, k.b) < 60 ? (lum(k.b) > 0.5 ? '#1b2233' : '#ffffff') : s;
+  const fill = `<rect width="60" height="66" fill="${k.b}"/>` + ({
+    strisce: () => [16.5, 26.8, 37.1].map(v => `<rect x="${v}" width="6.4" height="66" fill="${s}"/>`).join('') + `<path d="M0 0h9L0 32zM60 0h-9l9 32z" fill="${s}"/>`,
+    righine: () => [18, 24, 30, 36, 42].map(v => `<rect x="${v - 0.7}" width="1.4" height="66" fill="${s}" opacity=".85"/>`).join(''),
+    bande: () => [23, 37, 51].map(v => `<rect y="${v}" width="60" height="6.5" fill="${s}"/>`).join(''),
+    meta: () => `<rect x="${back ? 30 : 0}" width="30" height="66" fill="${s}"/>`,
+    diagonale: () => back ? `<path d="M10 66L50 4h9L20 66z" fill="${s}"/>` : `<path d="M50 66L10 4H1l39 62z" fill="${s}"/>`,
+    fascia: () => `<rect y="27" width="60" height="11" fill="${s}"/>`,
+    maniche: () => `<path d="M19 0Q14 12 15 23L10 34H0V0zM41 0Q46 12 45 23L50 34H60V0z" fill="${s}"/>`,
+  }[k.p] || (() => ''))();
+  const cuff = k.p === 'maniche' ? k.b : line;
+  return `<defs><clipPath id="${id}"><path d="${KIT_P}"/></clipPath><linearGradient id="${id}g"><stop offset="0" stop-color="#000" stop-opacity=".1"/><stop offset=".26" stop-color="#000" stop-opacity=".2"/><stop offset=".42" stop-color="#fff" stop-opacity=".14"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs><g clip-path="url(#${id})">${fill}<path d="M0 22.600L13 28.500M60 22.600L47 28.5" stroke="${cuff}" stroke-width="2.2"/><rect width="60" height="66" fill="url(#${id}g)"/><path d="M15 23Q16 15 20 9M45 23Q44 15 40 9" stroke="#000" stroke-opacity=".3" stroke-width=".9" fill="none"/><path d="M17 58Q22 50 20 42M43 58Q38 51 40 44M24 60Q27 55 26 51" stroke="#000" stroke-opacity=".16" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M14 59.300Q30 62.8 46 59.3" stroke="#000" stroke-opacity=".22" stroke-width=".8" fill="none"/></g>` +
+    (back ? `<path d="M21 4.500Q30 9 39 4.500Q30 6 21 4.500Z" fill="${fMixKit(k.b)}"/><path d="M21 4.700Q30 9.3 39 4.7" fill="none" stroke="${line}" stroke-width="${k.cl === 'polo' ? 3 : 1.8}"/>`
+      : `<path d="${k.cl === 'v' ? 'M21 4.500L30 14 39 4.500Q30 6 21 4.500Z' : 'M21 4.500Q30 13.5 39 4.500Q30 6 21 4.500Z'}" fill="${fMixKit(k.b)}"/>` + (k.cl === 'v' ? `<path d="M21 4.500L30 14 39 4.5" fill="none" stroke="${line}" stroke-width="2.2" stroke-linejoin="round"/>` : k.cl === 'polo' ? `<path d="M21 4L30 10.5 39 4 41 8.5 34 13.5 30 10.8 26 13.5 19 8.500Z" fill="${line}" stroke="#0007" stroke-width=".7" stroke-linejoin="round"/><path d="M30 11v7" stroke="#0007" stroke-width=".8"/>` : `<path d="M21 4.500Q30 13.5 39 4.5" fill="none" stroke="${line}" stroke-width="2.2"/>`)) +
+    `<path d="${KIT_P}" fill="none" stroke="#0b0e15" stroke-width="1.5" stroke-linejoin="round"/>`;
+}
+function fMixKit(h) { const [r, g, b] = hexRgb(h); return `rgb(${r * 0.45 | 0},${g * 0.45 | 0},${b * 0.45 | 0})`; }
+// numero e scritte: bianchi o neri, quello che si legge meglio sul disegno della maglia, con il contorno opposto
+function kitInk(k, x) { const l = ['strisce', 'bande', 'diagonale', 'righine'].includes(k.p) ? (lum(k.b) * 0.6 + lum(k.s) * 0.4) : k.p === 'meta' ? (lum(k.b) + lum(k.s)) / 2 : k.p === 'fascia' && x === 'sp' ? lum(k.s) : lum(k.b); return l > 0.55 ? ['#12151d', '#ffffffd0'] : ['#ffffff', '#0b0e15d8']; }
 // il retro di una maglia, con il numero
 function kitSVG(k, num, size, name) {
-  const id = 'kt' + (++KIT_ID), P = 'M20 4L25 2Q30 5 35 2L40 4L57 13L51 27L45 23L45 62L15 62L15 23L9 27L3 13Z';
-  let fill = `<rect width="60" height="64" fill="${k.b}"/>`;
-  if (k.p === 'strisce') fill += [17, 27, 37].map(x => `<rect x="${x}" width="6" height="64" fill="${k.s}"/>`).join('');
-  if (k.p === 'righine') fill += [18, 24, 30, 36, 42].map(x => `<rect x="${x}" width="1.6" height="64" fill="${k.s}" opacity=".8"/>`).join('');
-  if (k.p === 'bande') fill += [24, 38, 52].map(y => `<rect y="${y}" width="60" height="6" fill="${k.s}"/>`).join('');
-  if (k.p === 'meta') fill += `<rect x="30" width="30" height="64" fill="${k.s}"/>`;
-  if (k.p === 'diagonale') fill += `<path d="M0 50L50 0h12L0 62z" fill="${k.s}"/>`;
-  if (k.p === 'fascia') fill += `<rect y="28" width="60" height="9" fill="${k.s}"/>`;
-  if (k.p === 'maniche') fill += `<path d="M0 0h16v64H0zM44 0h16v64H44z" fill="${k.s}"/>`;
-  const nc = lum(k.p === 'meta' ? k.s : k.b) > 0.55 ? '#111' : '#fff', ns = nc === '#fff' ? '#0008' : '#fff8';
-  return `<svg viewBox="0 0 60 64" width="${size || 34}" height="${Math.round((size || 34) * 64 / 60)}" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="${id}"><path d="${P}"/></clipPath></defs>
-    <g clip-path="url(#${id})">${fill}<rect x="9" y="22" width="6" height="40" fill="#0002"/><rect x="45" y="22" width="6" height="40" fill="#0002"/></g>
-    ${k.cl === 'polo' ? `<path d="M23 3Q30 8 37 3l1 4Q30 11 22 7z" fill="${k.s}"/>` : `<path d="M25 2Q30 6 35 2" fill="none" stroke="${k.s}" stroke-width="2"/>`}<path d="${P}" fill="none" stroke="#000a" stroke-width="1.6"/>
-    ${name ? `<text x="30" y="20" text-anchor="middle" font-family="${KIT_FONTS[k.f || 0]}" font-weight="800" font-size="${Math.min(7, 70 / Math.max(5, name.length))}" fill="${nc}" stroke="${ns}" stroke-width="1.2" paint-order="stroke" letter-spacing=".4">${esc(name.toUpperCase())}</text>` : ''}
-    ${num != null ? `<text x="30" y="${name ? 50 : 47}" text-anchor="middle" font-family="${KIT_FONTS[k.f || 0]}" font-weight="900" font-size="${num > 9 ? 21 : 24}" fill="${nc}" stroke="${ns}" stroke-width=".8">${num}</text>` : ''}</svg>`;
+  const id = 'kt' + (++KIT_ID), [nc, ns] = kitInk(k), w = size || 34, ff = KIT_FONTS[k.f || 0];
+  return `<svg viewBox="0 0 60 64" width="${w}" height="${Math.round(w * 64 / 60)}" xmlns="http://www.w3.org/2000/svg">${kitBody(k, id, true)}
+    ${name ? `<text x="30" y="19" text-anchor="middle" font-family="${ff}" font-weight="800" font-size="${Math.min(6.4, 58 / Math.max(5, name.length)).toFixed(1)}" fill="${nc}" stroke="${ns}" stroke-width="1.6" paint-order="stroke" letter-spacing=".3">${esc(name.toUpperCase())}</text>` : ''}
+    ${num != null ? `<text x="30" y="${name ? 45 : 44}" text-anchor="middle" font-family="${ff}" font-weight="900" font-size="${num > 9 ? 23 : 26}" fill="${nc}" stroke="${ns}" stroke-width="2.4" paint-order="stroke" stroke-linejoin="round">${num}</text>` : ''}</svg>`;
 }
 // quale maglia: in casa la prima, fuori la seconda (la terza se si confonde con quella degli avversari)
 function kitFor(c, opp, home) {
@@ -142,20 +163,10 @@ function shirtNumbers(list) {
 }
 // V.0.42.0: il davanti della maglia, con colletto, stemma e sponsor
 function kitFrontSVG(k, c, size, sp) {
-  const id = 'kf' + (++KIT_ID), P = 'M20 4L25 2Q30 5 35 2L40 4L57 13L51 27L45 23L45 62L15 62L15 23L9 27L3 13Z', w = size || 40;
-  let fill = `<rect width="60" height="64" fill="${k.b}"/>`;
-  if (k.p === 'strisce') fill += [17, 27, 37].map(x => `<rect x="${x}" width="6" height="64" fill="${k.s}"/>`).join('');
-  if (k.p === 'righine') fill += [18, 24, 30, 36, 42].map(x => `<rect x="${x}" width="1.6" height="64" fill="${k.s}" opacity=".8"/>`).join('');
-  if (k.p === 'bande') fill += [24, 38, 52].map(y => `<rect y="${y}" width="60" height="6" fill="${k.s}"/>`).join('');
-  if (k.p === 'meta') fill += `<rect width="30" height="64" fill="${k.s}"/>`;
-  if (k.p === 'diagonale') fill += `<path d="M60 50L10 0h-12L60 62z" fill="${k.s}"/>`;
-  if (k.p === 'fascia') fill += `<rect y="28" width="60" height="9" fill="${k.s}"/>`;
-  if (k.p === 'maniche') fill += `<path d="M0 0h16v64H0zM44 0h16v64H44z" fill="${k.s}"/>`;
-  const collar = k.cl === 'v' ? `<path d="M25 2L30 10 35 2" fill="${k.s}" stroke="#0006" stroke-width=".8"/>` : k.cl === 'polo' ? `<path d="M23 2Q30 4 37 2l1 5-6 3-2-4-2 4-6-3z" fill="${k.s}" stroke="#0006" stroke-width=".8"/><path d="M30 6v7" stroke="#0006" stroke-width=".8"/>` : `<path d="M25 2Q30 7 35 2" fill="none" stroke="${k.s}" stroke-width="2.2"/>`;
-  const plate = lum(k.b) > 0.55 ? '#111' : '#fff', text = sp ? `<text x="30" y="36" text-anchor="middle" font-family="${KIT_FONTS[k.f || 0]}" font-weight="800" font-size="${Math.min(6.5, 64 / Math.max(6, sp.length))}" fill="${plate}" stroke="${plate === '#fff' ? '#000b' : '#fffb'}" stroke-width="1.1" paint-order="stroke" letter-spacing=".2">${esc(sp.toUpperCase())}</text>` : '';
-  const badge = c ? `<svg x="35.5" y="11" width="7" height="7" viewBox="0 0 100 100">${crestSVG(c, false).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')}</svg>` : '';
-  return `<svg viewBox="0 0 60 64" width="${w}" height="${Math.round(w * 64 / 60)}" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="${id}"><path d="${P}"/></clipPath><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
-    <g clip-path="url(#${id})">${fill}<rect x="9" y="22" width="6" height="40" fill="#0002"/><rect x="45" y="22" width="6" height="40" fill="#0002"/>${text}${badge}<rect width="60" height="64" fill="url(#${id}g)"/></g>${collar}<path d="${P}" fill="none" stroke="#000a" stroke-width="1.6"/></svg>`;
+  const id = 'kf' + (++KIT_ID), w = size || 40, [nc, ns] = kitInk(k, 'sp');
+  const text = sp ? `<text x="30" y="35" text-anchor="middle" font-family="${KIT_FONTS[k.f || 0]}" font-weight="800" font-size="${Math.min(6.5, 44 / Math.max(6, sp.length)).toFixed(1)}" fill="${nc}" stroke="${ns}" stroke-width="1.5" paint-order="stroke">${esc(sp.toUpperCase())}</text>` : '';
+  const badge = c ? `<svg x="34.5" y="14.5" width="9" height="9" viewBox="-1 -1 102 102">${crestSVG(c, false).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')}</svg>` : '';
+  return `<svg viewBox="0 0 60 64" width="${w}" height="${Math.round(w * 64 / 60)}" xmlns="http://www.w3.org/2000/svg">${kitBody(k, id, false)}${text}${badge}</svg>`;
 }
 function kitsCard(c) {
   const k = clubKits(c);
@@ -187,7 +198,7 @@ function logoHTML() { return `<div class="gp">${nvMark(34)}<div>${GAME.name}<sma
 function showTitle() {
   TITLE_ON = true;
   const act = slotsGet().find(x => x.act), many = slotsAll().filter(x => x.loc || x.act || x.cl);
-  document.body.innerHTML = `<div class="screen"><div class="hero">
+  document.body.innerHTML = `<div class="screen cover"><div class="hero">
     <div class="herologo">${nvMark(110)}</div>
     <h1>${GAME.name}</h1>
     <div class="mute">${GAME.tag} · GPverse ${gpMark(16)} · ${GAME.version}</div>
@@ -1529,7 +1540,8 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
-  ['V.0.135.0', ['Austria con i club veri dalla Bundesliga all’ultima categoria di ogni regione: 1.985 squadre della stagione 2026/27', 'Sotto la Regionalliga si gioca dentro le nove regioni: Vienna, Bassa e Alta Austria, Burgenland, Salisburghese, Stiria, Carinzia, Tirolo e Vorarlberg. Il Vorarlberg arriva fino all’undicesimo livello', 'Le due Regionalliga Süd restano una della Stiria e una della Carinzia; chi retrocede torna nella sua regione', 'I livelli inventati austriaci non ci sono più. Vale anche per la partita già iniziata: la tua squadra non cambia']],
+  ['V.0.136.0', ['Austria con i club veri dalla Bundesliga all’ultima categoria di ogni regione: 1.985 squadre della stagione 2026/27', 'Sotto la Regionalliga si gioca dentro le nove regioni: Vienna, Bassa e Alta Austria, Burgenland, Salisburghese, Stiria, Carinzia, Tirolo e Vorarlberg. Il Vorarlberg arriva fino all’undicesimo livello', 'Le due Regionalliga Süd restano una della Stiria e una della Carinzia; chi retrocede torna nella sua regione', 'I livelli inventati austriaci non ci sono più. Vale anche per la partita già iniziata: la tua squadra non cambia']],
+  ['V.0.135.0', ['Una copertina per la schermata iniziale: il campetto al tramonto e, lontano, le luci dello stadio', 'Volti nuovi per tutti: lineamenti, pettinature ed espressioni diverse, con la maglia del club, la tuta o la giacca', 'Maglie e stemmi ridisegnati: stemmi leggibili anche in piccolo, cornice d\'oro in A e B, d\'argento in C e D', 'Pulsanti con uno stile unico in tutto il gioco, più comodi sul telefono']],
   ['V.0.134.0', ['Svizzera con i club veri fino al nono livello: 2.225 squadre della stagione 2026/27, dalla Super League alla 5. Liga', 'Dalla 2. Liga in giù si gioca dentro le 13 associazioni regionali: Ticino, Vaud, Zürich e le altre. Chi retrocede torna nella sua', 'Ci sono anche le seconde, terze e quarte squadre dei club: una riserva non può salire nella categoria della prima', 'I livelli inventati svizzeri non ci sono più. Vale anche per la partita già iniziata: la tua squadra non cambia']],
   ['V.0.133.0', ['Turchia con i club veri fino al sesto livello: 1.323 squadre della stagione 2026/27, da Edirne a Hakkari', 'Sotto la 3. Lig c’è la nuova Profesyonelliğe Geçiş Ligi (la vecchia BAL), poi il Süper Amatör di 76 province: chi retrocede torna a giocare nella sua', 'Nei paesi divisi per zone i gironi della stessa zona restano pari: non ce n’è più uno pieno e uno mezzo vuoto', 'I livelli inventati turchi non ci sono più. Vale anche per la partita già iniziata: la tua squadra non cambia']],
   ['V.0.132.0', ['Belgio completo con i club veri: 1.927 squadre in nove livelli, dalla Pro League alla quarta provinciale', 'Ogni provincia belga ha i propri campionati, e fiamminghi e valloni salgono ognuno per la propria strada fino alla Division 1', 'Le seconde squadre belghe portano il nome del club giusto: in Division 2 giocano le B, non società sconosciute', 'I livelli inventati belgi non ci sono più. Vale anche per la partita già iniziata: la tua squadra non cambia']],

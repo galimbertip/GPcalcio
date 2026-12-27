@@ -221,7 +221,7 @@ function fxPromote(tabs, notes) {
       if (km(i, b[2]) + km(j, a[2]) < km(i, a[2]) + km(j, b[2]) - 1) { const l = a[2]; a[2] = b[2]; b[2] = l; ch = 1; } } }
     late.forEach(([id, L, l]) => put(id, L, l));
     // V.0.133.0: nelle zone chiuse i gironi dell'ultimo livello restano pari tra loro (Turchia: una provincia con due gironi non ne ha uno mezzo vuoto)
-    // V.0.135.0: ogni zona ha il suo ultimo livello (Austria: Vienna si ferma al settimo, il Vorarlberg arriva all'undicesimo)
+    // V.0.136.0: ogni zona ha il suo ultimo livello (Austria: Vienna si ferma al settimo, il Vorarlberg arriva all'undicesimo)
     if (flex) { const lz = {}, me = typeof vitaClubNow === 'function' ? vitaClubNow() : null, gap = l => (cnt[l.id] || 0) - l.size;
       lv.forEach(ls => ls.forEach(l => { if (l.z) lz[l.z] = l.lv; }));
       Object.keys(lz).forEach(z => { const g = lv[lz[z]].filter(l => l.z === z); for (let k = 0; z && g.length > 1 && k < 9; k++) { g.sort((x, y) => gap(x) - gap(y)); const lo = g[0], hi = g[g.length - 1]; if (gap(hi) - gap(lo) < 2) break;
