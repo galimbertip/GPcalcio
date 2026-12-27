@@ -139,9 +139,10 @@ function fxFixNames() {
   S.clubs.forEach(c => { if (!c.nat) return; const n = FXN[c.nat]; rosterOf(c.id).forEach(x => { if (x.js === S.season && !x.naz && !x.h.length) fxName(x, n); }); });
 }
 function fxComps() {
+  const by = {}, ix = {}; S.clubs.forEach(c => { if (c.lg) (by[c.lg] = by[c.lg] || []).push(c.id); }); Object.keys(FXL).forEach((k, i) => ix[k] = 100 + i);   // V.0.139.2: un giro solo su tutti i club
   FX.forEach(n => n.lg.forEach(l => {
-    const teams = S.clubs.filter(c => c.lg === l.id).map(c => c.id); if (teams.length < 4) return;
-    const gi = 100 + Object.keys(FXL).indexOf(l.id); teams.forEach(id => S.clubs[id].girone = gi);
+    const teams = by[l.id] || []; if (teams.length < 4) return;
+    const gi = ix[l.id]; teams.forEach(id => S.clubs[id].girone = gi);
     S.comps.push(makeComp(l.id, l.name, teams, 2, teams.length >= 20 ? 40 : 38, 'senior', { tier: l.eq, girone: gi, nat: n.nat, lg: l.id, legs: teams.length <= 10 ? 4 : 2,
       skip: n.nat === 'GER' && l.lv === 0 ? FIFA_W.concat(XMAS_W) : n.nat === 'ENG' && l.lv > 0 ? [] : l.lv >= 2 ? [] : FIFA_W }));
   }));

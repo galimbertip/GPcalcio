@@ -49,6 +49,8 @@ function ytIdx() {
   m.forEach(l => l.sort((a, b) => b.ovr - a.ovr));
   YT_IX = m; YT_IXK = k; return m;
 }
+function ytIxOk() { return !!YT_IX && YT_IXK === (DB.gid || '') + ':' + DB.next + ':' + YT_REV; }   // da chiedere prima di creare il giocatore
+function ytIxAdd(x) { const key = x.yc + ':' + x.yk; let l = YT_IX.get(key); if (!l) YT_IX.set(key, l = []); let i = l.findIndex(z => z.ovr < x.ovr); if (i < 0) i = l.length; l.splice(i, 0, x); YT_IXK = (DB.gid || '') + ':' + DB.next + ':' + YT_REV; }
 function ytTeam(cid, k) { return ytOn() ? (ytIdx().get(cid + ':' + k) || []) : []; }
 function ytAll(cid) { return ytCats(club(cid)).flatMap(z => ytTeam(cid, z[0])); }
 function ytStr(cid, k) {
@@ -61,12 +63,12 @@ function ytStr(cid, k) {
 function ytNewKid(c, k, d) {
   const r = pick(['P', 'D', 'D', 'D', 'C', 'C', 'C', 'A', 'A', 'D', 'C']), age = d + 0.45, cur = interp(AGE_CURVE, age);
   const o = Math.max(2, c.youth * cur * rnd(0.86, 1.1) + gauss() * 1.6);
-  const k0 = (DB.gid || '') + ':' + DB.next + ':' + YT_REV, ok0 = YT_IX && YT_IXK === k0;   // V.0.40.0: l'indice si aggiorna, non si ricostruisce a ogni ragazzo
+  const ok0 = ytIxOk();   // V.0.40.0: l'indice si aggiorna, non si ricostruisce a ogni ragazzo
   const x = dbNewPlayer({ ruolo: r, ovr: o, age, cl: -3, ct: 0 });
   x.nato = Math.round((S.season - d + 0.03 + R() * 0.94) * 100) / 100;
   x.pa = Math.round(clamp(x.ovr / interp(AGE_CURVE, Math.max(13, ageAtNato(x.nato))) * rnd(0.86, 1.22), x.ovr, 99) * 10) / 10;
   x.yc = c.id; x.yk = k; delete x.js;
-  if (ok0) { const key = c.id + ':' + k; let l = YT_IX.get(key); if (!l) YT_IX.set(key, l = []); let i = l.findIndex(z => z.ovr < x.ovr); if (i < 0) i = l.length; l.splice(i, 0, x); YT_IXK = (DB.gid || '') + ':' + DB.next + ':' + YT_REV; }
+  if (ok0) ytIxAdd(x);
   return x;
 }
 function ytGen(c, roles) {
@@ -563,12 +565,12 @@ function femEnsure() {
 function femGen(c) {
   if (!ytOn() || !femLive(c)) return 0; const l = ytTeam(c.id, 'fem'), need = { P: 3, D: 7, C: 7, A: 5 }, cnt = { P: 0, D: 0, C: 0, A: 0 }; l.forEach(x => cnt[x.ruolo]++); let n = 0;
   for (let i = l.length; i < 22; i++) {
-    const r = Object.keys(need).find(k => cnt[k] < need[k]) || pick(['D', 'C', 'A']), age = i < 4 ? rint(17, 19) : rint(18, 33);
+    const r = Object.keys(need).find(k => cnt[k] < need[k]) || pick(['D', 'C', 'A']), age = i < 4 ? rint(17, 19) : rint(18, 33), ok0 = ytIxOk();
     const x = dbNewPlayer({ ruolo: r, ovr: Math.max(4, c.fs.str * rnd(0.84, 1.1) * interp(AGE_CURVE, age) / interp(AGE_CURVE, 26)), age, cl: -3, ct: rint(1, 2) });
     x.nome = pick(VITA_NF); x.fem = 1; x.yc = c.id; x.yk = 'fem'; delete x.js; cnt[r]++; n++;
     if (typeof dbForeignize === 'function' && R() < (c.fs.lv === 0 ? 0.25 : 0.06)) { dbForeignize(x, c); if (!/a$/.test(x.nome)) x.nome = pick(VITA_NF); }
+    if (ok0) ytIxAdd(x); else ytDirty();   // V.0.139.2: l'indice si aggiorna, non si rifà per ogni società
   }
-  if (n) { ytDirty(); DB._idx = null; }
   return n;
 }
 function femComps() {

@@ -2003,6 +2003,14 @@ Primo paese estero completo con i club veri, al posto di quelli inventati.
 - **Errori parlanti** (`js/errori.js`, primo script): codice `NV-versione-numero-file.riga`. 1xx connessione, 2xx dispositivo, 3xx salvataggio, 4xx programma. Elenco degli ultimi 20 sul dispositivo, senza nomi. 203 = l'app è morta mentre era aperta (memoria), con la fase in cui era. `node tools/errore.js CODICE` mostra la riga del programma di quella versione. Il modulo è autonomo: nelle altre app GPverse si copia e si cambia `GP_ERR_APP`.
 - **Aggiornamenti:** il service worker chiede sempre la versione nuova di pagina e programma, così non si mescolano file di due versioni.
 
+## V.0.139.2 — il 1° luglio che bloccava il telefono
+
+- **Il blocco:** settimana 43 → 44, `dbFill` crea le rose dei club «giocati» che non ce l'hanno. Con «Tutto giocato» e i club veri di tutti i paesi si passava da 430.000 a 627.000 giocatori in un colpo.
+- **Tetto** (`LG_DEEP`, `lgDeep` in `js/db.js`): rose complete fino al terzo livello all'estero e alla Prima Categoria in Italia; più in basso solo il girone della tua squadra (`lgWake`). Al massimo circa 5.000 club e 150.000 giocatori.
+- **Partite già iniziate:** `dbSlim` (da `bootGame`) toglie le rose oltre il tetto quando i club con la rosa sono più di 6.500; restano le tue persone, il tuo girone e chi è in prestito.
+- **Più veloce:** l'indice dei vivai non si rifà per ogni squadra femminile (`ytIxAdd`); i calendari si sorteggiano con un giro solo sui club.
+- **«Ferma»** prende il tocco appena si appoggia il dito e lo mostra; un respiro di 30 ms fra le settimane. Avviso nelle settimane pesanti (`weekHeavy`). Codice 205 se una settimana supera i 20 secondi, e la fase nel 203.
+
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
   - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0), ~~Emilia-Romagna~~ (V.0.113.0), ~~Toscana~~ (V.0.114.0), ~~Umbria~~ (V.0.104.0, senza Terza), ~~Marche~~ (V.0.115.0), ~~Lazio~~ (V.0.116.0), ~~Abruzzo~~ e ~~Molise~~ (V.0.117.0, in Molise non c'è la Terza), ~~Campania~~ (V.0.118.0), ~~Puglia~~ (V.0.119.0), ~~Basilicata~~ (V.0.105.0, controllata in V.0.120.0: non c'è la Terza), ~~Calabria~~ (V.0.120.0), ~~Sicilia~~ (V.0.121.0), ~~Sardegna~~ (V.0.122.0). Dove Promozione e Prima sono parziali si completano nello stesso giro.

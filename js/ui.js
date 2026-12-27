@@ -256,15 +256,15 @@ async function openFail(k, e) {
 const LG_LBL = { play: 'Giocato', top2: 'Prime due giocate', top: 'Prima divisione giocata', view: 'Solo risultati', off: 'Ignorato' };
 const LG_DEF = { ENG: 'top2', ESP: 'top2', GER: 'top2', FRA: 'top2', POR: 'top2', NED: 'top2', BEL: 'top', SCO: 'top', TUR: 'top', SUI: 'top', AUT: 'top', GRE: 'top' };
 function lgDefault() { const o = { ITA: {} }; TIERS.forEach((t, i) => o.ITA[i] = i >= 6 ? 'view' : 'play'); /* V.0.31.0: Prima, Seconda e Terza solo risultati (sono migliaia di club) */ FX.forEach(n => o[n.nat] = LG_DEF[n.nat] || 'view'); return o; }
-function lgCount(n, m) { const lv = fxLevels(n); return lv.reduce((a, ls, i) => a + ((m === 'play' || (m === 'top2' && i <= 1) || (m === 'top' && i === 0)) ? ls.reduce((b, l) => b + l.size, 0) : 0), 0); }
+function lgCount(n, m) { const lv = fxLevels(n); return lv.reduce((a, ls, i) => a + (i < LG_DEEP.fx && (m === 'play' || (m === 'top2' && i <= 1) || (m === 'top' && i === 0)) ? ls.reduce((b, l) => b + l.size, 0) : 0), 0); }
 function lgPickHTML(c) {
   const L = c.lg || (c.lg = lgDefault()), sel = (id, v, opts) => `<select data-lg="${id}" style="width:auto">${opts.map(k => `<option value="${k}" ${v === k ? 'selected' : ''}>${LG_LBL[k]}</option>`).join('')}</select>`;
-  const it = TIERS.map((t, i) => `<tr><td>${esc(t.name)}</td><td class="n mute">${t.gironi * t.size}</td><td>${i <= 2 ? '<span class="mute">Giocato (sempre)</span>' : sel('ITA:' + i, L.ITA[i], ['play', 'view'])}</td></tr>`).join('');
+  const it = TIERS.map((t, i) => `<tr><td>${esc(t.name)}</td><td class="n mute">${t.gironi * t.size}</td><td>${i <= 2 ? '<span class="mute">Giocato (sempre)</span>' : i >= LG_DEEP.ita ? '<span class="mute">Solo risultati (e il tuo girone)</span>' : sel('ITA:' + i, L.ITA[i], ['play', 'view'])}</td></tr>`).join('');
   const fx = FX.map(n => { const lv = fxLevels(n), opts = lv.length > 2 ? ['play', 'top2', 'top', 'view', 'off'] : lv.length > 1 ? ['play', 'top', 'view', 'off'] : ['play', 'view', 'off'];
     if (!opts.includes(L[n.nat])) L[n.nat] = L[n.nat] === 'top2' ? 'play' : 'view';
     return `<tr><td>${typeof flagOf === 'function' ? flagOf(n.nat) + ' ' : ''}<b>${esc(n.paese)}</b><div class="mute" style="font-size:.75rem">${lv.map(ls => esc(ls[0].lvName) + (ls.length > 1 ? ' (' + ls.length + ' gironi)' : '')).join(' · ')}</div></td><td class="n mute">${lgCount(n, 'play')}</td><td>${sel(n.nat, L[n.nat], opts)}</td></tr>`; }).join('');
   return `<div class="card" style="margin-top:14px"><h3>4 · Campionati</h3>
-   <div class="mute" style="font-size:.82rem;margin-bottom:8px">Come in FM: un campionato <b>giocato</b> ha le rose complete, i giocatori con le statistiche, il mercato; <b>solo risultati</b> si gioca con la forza dei club (classifiche, promozioni, coppe) senza giocatori; <b>ignorato</b> non c'è (le sue squadre in Europa diventano squadre generiche). Meno campionati giocati = partita più leggera e salvataggi più veloci. Se tu o la tua squadra arrivate in un campionato «solo risultati», la rosa del vostro girone nasce in quel momento. Club veri; nei campionati professionistici con il nome modificato.</div>
+   <div class="mute" style="font-size:.82rem;margin-bottom:8px">Come in FM: un campionato <b>giocato</b> ha le rose complete, i giocatori con le statistiche, il mercato; <b>solo risultati</b> si gioca con la forza dei club (classifiche, promozioni, coppe) senza giocatori; <b>ignorato</b> non c'è (le sue squadre in Europa diventano squadre generiche). Meno campionati giocati = partita più leggera e salvataggi più veloci. Se tu o la tua squadra arrivate in un campionato «solo risultati», la rosa del vostro girone nasce in quel momento. All'estero le rose complete arrivano al terzo livello, in Italia alla Prima Categoria: più in basso solo il tuo girone. Club veri; nei campionati professionistici con il nome modificato.</div>
    <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:8px"><button data-lgp="all">Tutto giocato</button><button data-lgp="def">Consigliato</button><button data-lgp="mid">Equilibrato</button><button data-lgp="light">Leggero</button><span class="mute" id="lgEst" style="align-self:center"></span></div>
    <div class="f2"><div><table class="nosort"><tr><th>Italia</th><th class="n">Club</th><th></th></tr>${it}</table></div><div style="max-height:420px;overflow-y:auto"><table class="nosort"><tr><th>Estero</th><th class="n">Club</th><th></th></tr>${fx}</table></div></div></div>`;
 }
@@ -274,7 +274,7 @@ function lgPickRead(c) {
   c.lg = L; return JSON.parse(JSON.stringify(L));
 }
 function lgPickBind(c) {
-  const est = () => { const L = lgPickRead(c); let n = 0; TIERS.forEach((t, i) => { if (L.ITA[i] === 'play') n += t.gironi * t.size; }); FX.forEach(f => { n += lgCount(f, L[f.nat]); });
+  const est = () => { const L = lgPickRead(c); let n = 0; TIERS.forEach((t, i) => { if (L.ITA[i] === 'play' && i < LG_DEEP.ita) n += t.gironi * t.size; }); FX.forEach(f => { n += lgCount(f, L[f.nat]); });
     if ($('#lgEst')) $('#lgEst').textContent = `≈ ${n} club con la rosa, circa ${Math.round(n * 27 / 1000)}.000 giocatori` + (n > 2600 ? ' · ⚠ pesante: salvataggi più lenti, meglio su computer' : ''); };
   document.querySelectorAll('[data-lg]').forEach(s => s.onchange = est);
   document.querySelectorAll('[data-lgp]').forEach(b => b.onclick = () => {
@@ -404,6 +404,7 @@ const MENU = [['home', 'Panoramica'], ['posta', 'Posta'], ['gioc', 'Giocatore'],
 
 function bootGame() {
   TITLE_ON = false;
+  if (S && typeof dbSlim === 'function') { const n = dbSlim(); if (n) { if (typeof dbSaveSoon === 'function') dbSaveSoon(); setTimeout(() => toast('Partita alleggerita: tolte le rose di campionati lontani dal tuo'), 600); } }
   if (S && S.lg && typeof lgWake === 'function' && typeof myClubNow === 'function') lgWake(myClubNow());
   if (S && typeof ytRelink === 'function') { ytFixB(); ytRelink(); }
   if (S && typeof fxCoachFix === 'function') fxCoachFix();   // V.0.25.7: allenatori del paese nei club esteri
@@ -453,9 +454,23 @@ function lmExit() {
 }
 function cont() {
   if (flowCont()) return;          // prossima notizia, partita da guardare o decisione da prendere
-  flowBegin();
-  const rec = advanceWeek();
-  flowSetup();
+  if (!weekHeavy()) return contGo();
+  if ($('#avOv')) return;
+  const o = document.createElement('div'); o.id = 'avOv'; o.innerHTML = `<div><b>${weekHeavy()}</b><span>Può volerci qualche secondo.</span></div>`; document.body.appendChild(o);
+  setTimeout(() => { try { contGo(); } finally { o.remove(); } }, 60);   // prima si vede l'avviso, poi si lavora
+}
+// V.0.139.2: le settimane in cui si muove tutto il mondo del calcio
+function weekHeavy() { return S.week === JULY_W - 1 ? 'Primo luglio: contratti, ritiri e vivai' : S.week === JULY_W + 1 ? 'Si sorteggiano i calendari' : S.week >= SEASON_WEEKS ? 'Comincia la nuova stagione' : ''; }
+// una settimana, con il segno di dove siamo: se l'app si ferma o ci mette troppo resta un codice
+function weekGo() {
+  const k = S.season + ':' + S.week, t = Date.now(); if (typeof gpFase === 'function') gpFase('settimana ' + k);
+  flowBegin(); const rec = advanceWeek(); flowSetup();
+  if (typeof gpFase === 'function') gpFase('gioco');
+  const s = Math.round((Date.now() - t) / 1000); if (s >= 20 && typeof gpErr === 'function') gpErr(205, { message: `settimana ${k}: ${s} secondi, ${S.clubs.length} club, ${DB && DB.pl ? Object.keys(DB.pl).length : 0} giocatori` }, false);
+  return rec;
+}
+function contGo() {
+  const rec = weekGo();
   saveLocal(); render();
   const f = flowCur();
   if (f && f.match) toast('Settimana di partita: prima le notizie, poi la partita');
@@ -1585,6 +1600,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
+  ['V.0.139.2', ['Il passaggio di luglio non blocca più il telefono: rose complete fino alla Prima Categoria in Italia e al terzo livello all\'estero, più in basso solo il tuo girone', 'Le partite già iniziate troppo pesanti si alleggeriscono da sole all\'apertura: restano società, risultati e storia', '«Ferma» risponde subito e si ferma alla fine della settimana in corso', 'Nelle settimane più lunghe un avviso dice che cosa sta succedendo']],
   ['V.0.139.1', ['Se il telefono tarda ad aprire la partita, il gioco ritenta da solo; se non ci riesce te lo dice, e la partita resta al sicuro', 'Errori parlanti: ogni errore ha un codice (per esempio NV-0.139.1-201) da copiare e mandare a GPverse', 'Gli ultimi errori si trovano nel Menu e nella schermata iniziale']],
   ['V.0.139.0', ['Repubblica Ceca: terza e quarta serie con i club veri della stagione 2026/27, 145 squadre', 'La terza serie ha i suoi tre gironi veri (due di ČFL e la MSFL) e la quarta le sei Divize: Boemia e Moravia salgono e scendono ognuna per conto suo', 'Dalla quinta serie in giù i club cechi sono ancora inventati. Vale anche per la partita già iniziata: la tua squadra non cambia']],
   ['V.0.138.0', ['Grecia con i club veri dalla Super League all’ultima categoria di ogni federazione: 2.103 squadre', 'Sotto la Gamma Ethniki si gioca dentro le federazioni locali, da Salonicco a Creta fino a Lemno, Chio e Samo: ognuna ha i suoi livelli, da uno a quattro', 'Chi retrocede dalla Gamma torna nella federazione di casa; le federazioni piccole non si svuotano più con il passare degli anni', 'I livelli inventati greci non ci sono più. Vale anche per la partita già iniziata: la tua squadra non cambia']],

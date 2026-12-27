@@ -1,7 +1,7 @@
 /* GPverse — Novanta — motore di gioco */
 'use strict';
 
-const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.139.1', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.139.2', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -225,9 +225,10 @@ function buildSeniorComps() {
   S.comps = [];
   if (!S.lg && typeof LG_NEW !== 'undefined' && LG_NEW) { S.lg = LG_NEW; LG_NEW = null; }   // V.0.25.2: campionati scelti all'avvio
   if (!S.lg) S.lg = { ITA: { 6: 'view', 7: 'view', 8: 'view' } };   // V.0.31.0: senza scelta, Prima, Seconda e Terza solo risultati (chi ha già la rosa la tiene)
+  const by = {}; itc().forEach(c => { const k = c.tier + ':' + c.girone; (by[k] = by[k] || []).push(c.id); });
   TIERS.forEach((t, ti) => {
     for (let g = 0; g < t.gironi; g++) {
-      const teams = itc().filter(c => c.tier === ti && c.girone === g).map(c => c.id);
+      const teams = by[ti + ':' + g] || [];
       const nm = t.name + (t.gironi > 1 ? ' — Girone ' + GIRONI[g] : '');
       S.comps.push(makeComp('S' + ti + '-' + g, nm, teams, t.size >= 20 ? 2 : 4, t.size >= 20 ? 40 : 35, 'senior', { tier: ti, girone: g, skip: ti <= 1 ? FIFA_W : ti >= 3 ? XMAS_W : [] }));
     }
@@ -1724,7 +1725,10 @@ function julyWeek() {
   if (S.week >= JULY_W && S.pJuly !== S.season && S.player && (!S.mode || S.mode === 'player') && S.player.status !== 'retired') playerJuly(false);
   if (S.dbEndDue && S.week >= JULY_W) {
     S.dbEndDue = false;
-    if (typeof dbOn === 'function' && dbOn()) { dbSeasonEnd(); if (typeof bSeasonMoves === 'function') bSeasonMoves(); if (typeof dbFill === 'function') dbFill(); if (typeof coachDbSync === 'function') coachDbSync(); }
+    if (typeof dbOn === 'function' && dbOn()) {
+      const fz = k => { if (typeof gpFase === 'function') gpFase('settimana ' + S.season + ':' + S.week + ' ' + k); };   // se il telefono si ferma qui, il codice d'errore dice dove
+      fz('fine stagione'); dbSeasonEnd(); if (typeof bSeasonMoves === 'function') bSeasonMoves(); fz('rose'); if (typeof dbFill === 'function') dbFill(); fz('allenatori'); if (typeof coachDbSync === 'function') coachDbSync(); fz('luglio');
+    }
   }
   if (S.week === JULY_W + 2 && S.nextS !== S.season + 1) {   // sorteggio dei calendari
     const old = S.comps; buildSeniorComps(); S.nextComps = S.comps; S.comps = old; S.nextS = S.season + 1;

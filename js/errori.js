@@ -9,6 +9,7 @@ const GP_ERR_APP = { sigla: 'NV', key: 'gpcalcio_err', ver: () => typeof GAME !=
 const GP_ERR = {
   101: 'Connessione: il dispositivo è senza rete', 102: 'Connessione: un file dell\'app non si è scaricato', 103: 'Connessione: il servizio non risponde',
   201: 'Dispositivo: la memoria del browser non risponde', 202: 'Dispositivo: spazio esaurito, il salvataggio non è riuscito', 203: 'Dispositivo: l\'app si è chiusa da sola (di solito memoria insufficiente)', 204: 'Dispositivo: il browser non permette di salvare',
+  205: 'Dispositivo: una settimana ci ha messo troppo tempo',
   301: 'Salvataggio: la partita non si trova', 302: 'Salvataggio: la partita c\'è ma non si apre', 303: 'Salvataggio: aggiornamento della partita non completo', 304: 'Salvataggio: file importato non valido',
   401: 'Programma: errore imprevisto', 402: 'Programma: errore in un\'operazione in attesa', 403: 'Programma: errore gestito, il gioco è andato avanti'
 };

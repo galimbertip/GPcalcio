@@ -94,7 +94,9 @@ function avStart(t, d) {
 function avOverlay() {
   let o = $('#avOv'); if (!o) { o = document.createElement('div'); o.id = 'avOv'; document.body.appendChild(o); }
   o.innerHTML = `<div><b>⏩ Si va avanti…</b><span id="avTx">${esc(fmtDate(curDate()))}</span><button id="avStop">Ferma</button></div>`;
-  $('#avStop').onclick = () => { AV.stop = true; };
+  // V.0.139.2: basta appoggiare il dito, e si vede subito che è stato preso; ci si ferma alla fine della settimana in corso
+  const b = $('#avStop'), st = () => { if (AV.stop) return; AV.stop = true; b.textContent = 'Mi fermo…'; b.disabled = true; };
+  b.onpointerdown = st; b.onclick = st;
 }
 function avDone(why) {
   AV.on = false; const o = $('#avOv'); if (o) o.remove();
@@ -127,10 +129,12 @@ function avStep() {
       return setTimeout(avStep, 0);
     }
     const why = avReached(); if (why) return avDone(why);
-    flowBegin(); advanceWeek(); flowSetup(); AV.weeks++;
+    const hv = weekHeavy(); if (hv && AV.hv !== S.season + ':' + S.week) {   // prima l'avviso a schermo, poi il lavoro
+      AV.hv = S.season + ':' + S.week; const t = $('#avTx'); if (t) t.textContent = hv + '…'; return setTimeout(avStep, 80); }
+    weekGo(); AV.weeks++;
     const tx = $('#avTx'); if (tx) tx.textContent = fmtDate(curDate());
     if (AV.weeks % 4 === 0) saveLocal();
-    setTimeout(avStep, 0);
+    setTimeout(avStep, 30);   // un respiro fra le settimane: lo schermo si aggiorna e «Ferma» risponde
   } catch (e) { console.error(e); avDone('Fermato per un errore'); }
 }
 if (typeof contHTML === 'function') { const _ch = contHTML; contHTML = function (dis) {

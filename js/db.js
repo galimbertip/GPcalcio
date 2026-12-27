@@ -49,7 +49,26 @@ function dbNewCoach(o) {
    Nei campionati «solo risultati» i club non hanno rosa nell'anagrafe: si giocano le partite e le classifiche con la forza del club.
    Se una squadra sale in un campionato giocato, o ci arrivi tu, la rosa si crea in quel momento. */
 let LG_NEW = null;
+// V.0.139.2: con i club veri di tutti i paesi «tutto giocato» voleva dire 27.000 rose (oltre 600.000 giocatori) e il 1° luglio il telefono si fermava.
+// Le rose complete arrivano fino al terzo livello all'estero e alla Prima Categoria in Italia; più in basso solo il tuo girone (lgWake)
+const LG_DEEP = { fx: 3, ita: 7 };
+function lgDeep(c) { return !!c && (c.nat ? (typeof FXL !== 'undefined' && FXL[c.lg] ? FXL[c.lg].lv : 0) >= LG_DEEP.fx : c.tier >= LG_DEEP.ita); }
+// alleggerisce le partite già gonfie: via le rose delle categorie basse lontane da te (restano club, risultati e storia); le tue persone non si toccano
+function dbSlim() {
+  if (!DB || !S || !S.clubs) return 0;
+  const ix = dbIndex(); if (ix.size < 6500) return 0;
+  const keep = new Set(), mine = [typeof myClubNow === 'function' ? myClubNow() : null, typeof coachCid === 'function' ? coachCid() : null, typeof dbMine === 'function' ? dbMine() : null, S.player && S.player.clubId, S.player && S.player.loan && S.player.loan.o].filter(z => z != null);
+  mine.forEach(z => keep.add(z));
+  [S.comps, S.nextComps].forEach(l => (l || []).forEach(k => { if (k && k.teams && k.teams.some(t => mine.includes(t))) k.teams.forEach(t => keep.add(t)); }));
+  let n = 0; ix.forEach((l, cid) => {
+    const c = S.clubs[cid]; if (!c || keep.has(cid) || !lgDeep(c)) return;
+    l.forEach(x => { if (x.mate || x.amico || x.me || x.ln) return; delete DB.pl[x.id]; n++; });
+  });
+  if (n) { DB._idx = null; dbTouch(); if (typeof ytDirty === 'function') ytDirty(); }
+  return n;
+}
 function lgMode(c) {
+  if (S && lgDeep(c)) return 'view';
   const L = S && S.lg;
   if (S && c && c.nat && typeof FXL !== 'undefined' && FXL[c.lg] && FXL[c.lg].rv && (!L || L[c.nat] !== 'play')) return 'view';   // V.0.131.0: vale anche dove i club inventati sono diventati veri, e nei salvataggi senza scelta dei campionati
   if (!L || !c) return 'play';
