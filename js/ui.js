@@ -729,16 +729,16 @@ BIND.allen = () => {
   $('#bReset').onclick = () => { resetWeek(SEL.wk); saveLocal(); render(); toast('Settimana ripristinata'); };
   $('#wPrev').onclick = () => { SEL.wk--; render(); }; $('#wNext').onclick = () => { SEL.wk++; render(); }; $('#wNow').onclick = () => { SEL.wk = S.week + 1; render(); };
   document.querySelectorAll('.cd[data-w]').forEach(c => c.onclick = () => { const w = +c.dataset.w; if (w > S.week) { SEL.wk = w; render(); } });
-  const mv = d => { const [y, m] = SEL.cm; const n = new Date(y, m + d, 1); SEL.cm = [n.getFullYear(), n.getMonth()]; render(); };
+  const mv = d => { const [y, m] = SEL.calMese; const n = new Date(y, m + d, 1); SEL.calMese = [n.getFullYear(), n.getMonth()]; render(); };
   $('#cPrev').onclick = () => mv(-1); $('#cNext').onclick = () => mv(1);
-  $('#cToday').onclick = () => { SEL.cm = null; render(); };
+  $('#cToday').onclick = () => { SEL.calMese = null; render(); };
 };
 function fidTxt(f) { return f > 80 ? '<span class="ok-t">Punto fermo</span>' : f > 60 ? '<span class="ok-t">Ti apprezza</span>' : f > 40 ? 'Ti valuta' : f > 25 ? '<span class="bad-t">Poco convinto</span>' : '<span class="bad-t">Ai margini</span>'; }
 function calendarHTML(planFn, decor) {
   planFn = planFn || myWeekPlan;
   const today = curDate(), s0 = seasonStart(S.season);
-  if (!SEL.cm) SEL.cm = [today.getFullYear(), today.getMonth()];
-  const [y, m] = SEL.cm, first = new Date(y, m, 1), lead = (first.getDay() + 6) % 7, nd = new Date(y, m + 1, 0).getDate();
+  if (!SEL.calMese) SEL.calMese = [today.getFullYear(), today.getMonth()];
+  const [y, m] = SEL.calMese, first = new Date(y, m, 1), lead = (first.getDay() + 6) % 7, nd = new Date(y, m + 1, 0).getDate();
   const mesi = ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'];
   const plans = {}, res = {};
   S.myRes.filter(r => r.season === S.season).forEach(r => res[r.week + (r.senior && S.player.status === 'youth' ? 's' : '')] = r);
