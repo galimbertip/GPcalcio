@@ -539,7 +539,7 @@ function femCardHTML(c) {
     ${cp ? `<table class="nosort" style="margin-top:8px"><tr><th class="n">#</th><th>Squadra</th><th class="n">G</th><th class="n">Pt</th></tr>${sortedTable(cp).map((r, i) => `<tr class="${r.id === c.id ? 'me' : ''}"><td class="n">${i + 1}</td><td>${crest(club(r.id))} <a class="lnk" data-ytc="${r.id}">${esc(club(r.id).name)}</a></td><td class="n">${r.g}</td><td class="n">${r.pt}</td></tr>`).join('')}</table>` : ''}</div>`;
 }
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('change', e => {
-  const t = e.target; if (!t || !t.dataset) return; const my = typeof myClubNow === 'function' ? myClubNow() : null; if (my == null) return; const c = club(my);
+  const t = e.target; if (!S || !t || !t.dataset) return; const my = typeof myClubNow === 'function' ? myClubNow() : null; if (my == null) return; const c = club(my);
   if (t.dataset.yreg) { toast(ytPlanSet(c, t.dataset.yreg, t.checked)); saveLocal(); render(); }
   else if (t.dataset.ysq) { ytSqSet(c, t.dataset.ysq, +t.value); saveLocal(); render(); }
 });

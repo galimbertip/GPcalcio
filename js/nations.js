@@ -890,7 +890,7 @@ if (typeof document !== 'undefined') document.addEventListener('click', e => {
   else { u21End('Dimissioni'); toast('Hai lasciato l\'Under 21'); }
   saveLocal(); render();
 });
-if (typeof document !== 'undefined') document.addEventListener('change', e => { const t = u21Of(); if (!t || !e.target) return; if (e.target.id === 'u21Mod') { t.mod = e.target.value; t.xi = null; saveLocal(); render(); } if (e.target.id === 'u21Ment') { t.ment = e.target.value; saveLocal(); render(); } });
+if (typeof document !== 'undefined') document.addEventListener('change', e => { if (!S) return; const t = u21Of(); if (!t || !e.target) return; if (e.target.id === 'u21Mod') { t.mod = e.target.value; t.xi = null; saveLocal(); render(); } if (e.target.id === 'u21Ment') { t.ment = e.target.value; saveLocal(); render(); } });
 { const _cw3 = ctWeek; ctWeek = function () { const r = _cw3.apply(this, arguments); try { u21Week(); } catch (x) { console.error(x); } return r; }; }
 
 // statistiche e premi dei tornei

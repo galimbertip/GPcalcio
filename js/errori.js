@@ -8,6 +8,7 @@
 const GP_ERR_APP = { sigla: 'NV', key: 'gpcalcio_err', ver: () => typeof GAME !== 'undefined' ? GAME.version : (((document.title || '').match(/V\.[\d.]+/) || [])[0] || '0'), stato: () => typeof S !== 'undefined' && S ? [S.mode || 'player', S.season, S.week, typeof VIEW !== 'undefined' ? VIEW : ''].join('/') : 'nessuna partita' };
 const GP_ERR = {
   101: 'Connessione: il dispositivo è senza rete', 102: 'Connessione: un file dell\'app non si è scaricato', 103: 'Connessione: il servizio non risponde',
+  104: 'Sincronizzazione: GitHub non accetta la chiave (scaduta, cancellata o sbagliata)', 105: 'Sincronizzazione: la chiave non può leggere o scrivere il repository', 106: 'Sincronizzazione: la password non corrisponde', 107: 'Sincronizzazione: un altro dispositivo ha inviato nello stesso momento',
   201: 'Dispositivo: la memoria del browser non risponde', 202: 'Dispositivo: spazio esaurito, il salvataggio non è riuscito', 203: 'Dispositivo: l\'app si è chiusa da sola (di solito memoria insufficiente)', 204: 'Dispositivo: il browser non permette di salvare',
   205: 'Dispositivo: una settimana ci ha messo troppo tempo',
   301: 'Salvataggio: la partita non si trova', 302: 'Salvataggio: la partita c\'è ma non si apre', 303: 'Salvataggio: aggiornamento della partita non completo', 304: 'Salvataggio: file importato non valido',
