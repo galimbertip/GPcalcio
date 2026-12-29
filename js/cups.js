@@ -59,6 +59,7 @@ function cupMine(o, h, a, gh, ga, leg) {
   if ((S.mode === 'player' || !S.mode) && p && p.clubId === me) {
     const rec = { season: S.season, week: S.week, comp: o.comp + ' · ' + o.round, opp: cupName(opp), home, gf, ga: gs, played: false, mins: 0, senior: true, g: 0, a: 0, voto: null, why: '', cup: 1 };
     if (p.injury > 0) rec.why = 'infortunato';
+    else if (inPerm(wkBond(S.week))) rec.why = 'in permesso';
     else if (p.squal > 0 && o.post) { rec.why = 'squalificato'; p.squal--; }
     else {
       const sc = typeof compOfClub === 'function' && compOfClub(me), g = sc && sc.table[me] ? sc.table[me].g : 0;

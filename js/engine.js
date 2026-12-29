@@ -1,7 +1,7 @@
 /* GPverse — Novanta — motore di gioco */
 'use strict';
 
-const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.153.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.154.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -470,8 +470,10 @@ const LIGHT_PERS = ['riposo', 'video', 'piscina', 'yoga', 'fisio', 'analisi', 'c
 // la settimana "week" cade durante l'infortunio? (p.injury = settimane che restano, scala a fine settimana)
 // perché non puoi giocare la partita di quella settimana: 'inj' infortunio, 'squal' squalifica, 'bench' punizione del mister
 function hasMatchIn(w) { const pl = myWeekPlan(w); return !!(pl && pl.days && pl.days.some(d => d.m.length)); }
+const wkBond = w => S.season * 52 + w, inPerm = b => (S.player.perm || 0) >= b;
 function unavailIn(week) {
   if (injuredIn(week)) return 'inj';
+  if (week >= S.week && inPerm(wkBond(week))) return 'perm';
   const p = S.player, n = p.squal || 0, b = p.benched || 0, k = week - S.week;
   if ((!n && !b) || k < 0) return null;
   let before = 0; for (let w = S.week + 1; w < week; w++) if (hasMatchIn(w)) before++;
@@ -802,7 +804,7 @@ function pickLineup(ros, f, base, noise) {
 function planPlayerMatch() {
   const p = S.player, c = myClub(); if (!c || p.status === 'retired' || p.status === 'free') return null;
   ensureRosters();
-  S._absent = trainingWeek().skipMatch || p.squal > 0 || p.benched > 0;
+  S._absent = trainingWeek().skipMatch || p.squal > 0 || p.benched > 0 || inPerm(wkBond(S.week));
   const o = ovr(), wk = S.week;
   const sc = compOfClub(c.id), seniorToday = sc && sc.weeks.includes(wk);
   const youthToday = S.youth && S.youth.weeks.includes(wk);
@@ -826,6 +828,7 @@ function planPlayerMatch() {
   if (p.injury > 0) why = 'infortunato';
   else if (p.squal > 0) why = 'squalificato';
   else if (p.benched > 0) why = 'fuori per scelta del mister';
+  else if (inPerm(wkBond(wk))) why = 'in permesso';   // V.0.154.0: un lutto, una persona cara in ospedale
   else if (tw0.skipMatch) why = 'assente (scelta tua)';
   else if (base && (isStart || isBench)) {   // attività di base: tutti in campo per un tempo intero nei primi due tempi, il terzo lo decide il mister
     tempi = isStart ? [1, 0, R() < 0.6 ? 1 : 0] : [0, 1, R() < 0.4 ? 1 : 0]; played = true; starter = isStart; mins = Math.round(f.min * tempi.filter(Boolean).length / 3);
@@ -920,7 +923,7 @@ function weekly(pm) {
   if (tw.cost) p.money = Math.max(0, p.money - tw.cost);
   if (pm) {
     if (pm.played) p.morale += pm.starter ? 2.5 : 1;
-    else if (age >= 13 && pm.why !== 'infortunato') p.morale -= 2.5;
+    else if (age >= 13 && pm.why !== 'infortunato' && pm.why !== 'in permesso') p.morale -= 2.5;
     if (pm.result) p.morale += pm.result.gf > pm.result.ga ? 1 : pm.result.gf < pm.result.ga ? -1 : 0;
   }
   if (p.status === 'free' && inSeason() && !p.disc) { p.morale -= 1.5; S.freeWeeks++; }

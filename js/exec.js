@@ -296,6 +296,7 @@ function execSacked() {
 }
 function execWeekly() {
   const e = E_(), j = e.job;
+  if (typeof amWeek === 'function') amWeek();   // V.0.154.0: le amichevoli fissate da DS e presidenti si giocano davvero
   if (S.agency && typeof agyWeek === 'function') agyWeek();   // V.0.39.0: la modalità procuratore
   if (j && j.role === 'pres') { e.orgW++; e.rep = clamp(e.rep + 0.01, 0, 100); const k = pick(['eco', 'ret', 'lea']); e.attrs[k] = clamp(e.attrs[k] + 0.04, 1, 20); presWeek(); }
   else if (j) {

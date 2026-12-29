@@ -600,3 +600,6 @@ button.mode{display:block;text-align:left}
 .love-c{display:grid;grid-template-columns:minmax(260px,2fr) minmax(0,3fr);gap:6px 28px}.love-c h4,.love-t{margin:0 0 6px;font-size:.88rem}.love-c .love-b+h4{margin-top:14px}
 .love-b{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.love-b button{display:block;text-align:left;line-height:1.25;overflow-wrap:break-word}.love-b small{display:block;color:var(--mute);font-size:.76rem}
 @media (max-width:760px){.love-c{grid-template-columns:minmax(0,1fr)}.love-c h4{margin-top:10px}.love-b{grid-template-columns:1fr 1fr}}
+.mm-r{cursor:default}
+.aff-tabs ~ .card{margin-top:14px}
+.aff-tabs ~ .grid{margin-top:14px}

@@ -7,7 +7,7 @@
 { const _pm = planPlayerMatch; planPlayerMatch = function () { const r = _pm.apply(this, arguments); try { const p = S.player; if (r && p && p.chanceN > 0) p.chanceN--; } catch (x) { } return r; }; }
 
 /* ——— le amichevoli infrasettimanali ——— */
-function amWeek() {
+function amGioWeek() {
   const p = S.player, c = myClub(); if (!p || !c || (S.mode && S.mode !== 'player') || !['youth', 'senior'].includes(p.status) || p.injury > 0 || p.loanOut || ageNow() < 12) return;
   const L = S.lastLineup; if (!L || L.season !== S.season || L.week < S.week - 1 || L.played || L.week > END_WEEK || p.amW === S.season * 100 + L.week) return; p.amW = S.season * 100 + L.week;
   if (!(p.amichOn === S.season || R() < 0.3)) return;
@@ -43,7 +43,7 @@ REQS_P.push(
 function presYWeek() { const p = S.player, c = myClub(); if (!p || p.req !== 'presY' || !c || p.loan || !p.contract || typeof dbOn !== 'function' || !dbOn()) return; if (!mkSess(c.tier).open || R() > 0.35) return;
   if (S.msgs.some(m => m.type === 'offer' && m.state === 'open' && m.offer.loan)) return; const o = ovr();
   const pool = orSoc().filter(x => x.id !== c.id && x.tier > c.tier && x.tier <= c.tier + 3 && x.str <= o + 4 && mkSess(x.tier).open); if (!pool.length) return; pLoanOffer(pick(pool), false, false); }
-{ const _aw = advanceWeek; advanceWeek = function () { const r = _aw.apply(this, arguments); try { if (S && (!S.mode || S.mode === 'player')) { amWeek(); presYWeek(); } } catch (x) { console.error(x); } return r; }; }
+{ const _aw = advanceWeek; advanceWeek = function () { const r = _aw.apply(this, arguments); try { if (S && (!S.mode || S.mode === 'player')) { amGioWeek(); presYWeek(); } } catch (x) { console.error(x); } return r; }; }
 
 /* ——— V.0.84.0: i messaggi della prima squadra non arrivano a chi gioca nelle giovanili ———
    Il pronostico e il bilancio dell'opinionista (con il voto al giocatore), gli obiettivi della società per la stagione e i

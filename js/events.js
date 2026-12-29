@@ -48,7 +48,7 @@ function nearPro(maxTier) { const p = S.player; return ytc().filter(x => x.tier 
 function catNextSeason(x) { const s = S.season; if (S.week > END_WEEK) S.season = s + 1; const y = youthCat(x); S.season = s; return y; }
 function aCity(c) { return (/^[AEIOUÈ]/i.test(c) ? 'ad ' : 'a ') + c; }
 function clubTxt(x) { return `${x.name} (${lgName(x)}, ${x.city})`; }
-const OUTW = { inj: 'sei infortunato', squal: 'sei squalificato', bench: 'il mister ti ha lasciato fuori' };
+const OUTW = { inj: 'sei infortunato', squal: 'sei squalificato', bench: 'il mister ti ha lasciato fuori', perm: 'sei in permesso' };
 
 /* Elenco delle situazioni.
    when(c): se può capitare · prep(c): prepara i dati (compagno, club...), null = non ora
@@ -405,7 +405,7 @@ function amicoEsito(d) {
 
 function evCtx() {
   const p = S.player, c = myClub(), last = S.myRes.slice(-4), lr = last[last.length - 1];
-  let benchRun = 0; for (let i = S.myRes.length - 1; i >= 0 && i >= S.myRes.length - 6; i--) { const r = S.myRes[i]; if (!r.senior || r.why === 'infortunato' || r.why === 'squalificato') break; if (r.played && r.mins >= 60) break; benchRun++; }
+  let benchRun = 0; for (let i = S.myRes.length - 1; i >= 0 && i >= S.myRes.length - 6; i--) { const r = S.myRes[i]; if (!r.senior || r.why === 'infortunato' || r.why === 'squalificato' || r.why === 'in permesso') break; if (r.played && r.mins >= 60) break; benchRun++; }
   const votes = last.filter(r => r.voto != null).map(r => r.voto);
   let nextW = null; if (c) for (let w = S.week + 1; w <= Math.min(52, S.week + 2); w++) if (hasMatchIn(w)) { nextW = w; break; }
   return { age: ageNow(), hasClub: !!c, clubName: c ? c.name : '', youth: p.status === 'youth', senior: p.status === 'senior', free: p.status === 'free', tier: c ? c.tier : 9,
