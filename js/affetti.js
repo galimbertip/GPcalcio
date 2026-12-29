@@ -156,11 +156,12 @@ function affWeek() {
   const pa = v.partner;
   if (pa && !pa.fq && !pa.dist && pa.v >= 38 && pa.v < 66 && now - pa.since >= 104 && ok('v_affRout', 60)) L.push('v_affRout');
   if (pa && age >= 18 && near.some(affRival) && ok('v_affGel', 80)) L.push('v_affGel');
-  if (!pa && age >= 18 && (v.ex || []).some(x => x.g && !x.back && now - x.fine >= 40) && ok('v_affEx', 80)) L.push('v_affEx');
+  if (!pa && age >= 18 && (v.ex || []).some(x => x.g && !x.back && x.eta + Math.floor((now - x.fine) / 52) >= 18 && now - x.fine >= 40) && ok('v_affEx', 80)) L.push('v_affEx');
   if (L.length) affSpawn(pick(L));
 }
 function affSpawn(k, d) { const ok = vitaSpawn(k, d || {}); if (ok) V().lastG = bondNow(); return ok; }
-function affLoveable(a) { const v = V(), c = v.cerca; return ageNow() >= 18 && affAge(a) >= 18 && Math.abs(affAge(a) - ageNow()) <= 15 && !affCous(a) && !a.sp && !a.fid && !a.lite && !(a.no && bondNow() - a.no < 104) && (c === 'b' || c === a.g); }
+function affLoveable(a) { const v = V(), c = v.cerca; const me = ageNow(), e = affAge(a), okE = me >= 18 ? e >= 18 && Math.abs(e - me) <= 15 : me >= 13 && e >= 13 && e < 18 && Math.abs(e - me) <= 2;   // V.0.141.0: anche fra ragazzi, solo coetanei
+  return okE && !v.cotta && !affCous(a) && !a.sp && !a.fid && !a.lite && !(a.no && bondNow() - a.no < 104) && (c === 'b' || c === a.g); }
 function affRival(a) { const c = V().cerca; return !affCous(a) && !a.sp && a.v >= 72 && affAge(a) >= 18 && (c === 'b' || c === a.g) && affPair({ id: 'PA', ty: 'pa', o: V().partner }, { id: a.id, ty: 'am', o: a }) < 55; }
 function affMatch() { const l = V().amici.filter(a => !a.sp && !a.fid && !affCous(a) && !a.lontano && affAge(a) >= 18); for (const a of l) for (const b of l) if (a.g === 'f' && b.g === 'm' && Math.abs(affAge(a) - affAge(b)) <= 12 && affPair({ id: a.id, ty: 'am', o: a }, { id: b.id, ty: 'am', o: b }) >= 58) return [a, b]; return null; }
 function affDuel() { const l = affAll().filter(x => x.eta >= 14 && x.ty !== 'kid' && !x.o.lite && (x.ty !== 'am' || x.o.st >= 2)), c = []; for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) if ((V().trio || {})[[l[i].id, l[j].id].sort().join('|')] != null || (l[i].ty !== 'am' && l[j].ty !== 'am')) c.push([l[i], l[j]]); if (!c.length) return null; c.sort((a, b) => affPair(...a) - affPair(...b)); return pick(c.slice(0, 3)); }
@@ -178,21 +179,23 @@ Object.assign(VA_ACT, {
   if (p && p.lite && k !== 'chiar') return `Con ${p.n} hai litigato: prima dovete chiarirvi`;
   if (!p || !/^(chiar|sfogo|due)$/.test(k)) return _va.apply(this, arguments);
   if (v.cd[ck] && now - v.cd[ck] < a.cd) return 'Lo hai fatto da poco: aspetta qualche settimana';
-  if (a.cost > (S.player.money || 0)) return 'Non hai abbastanza soldi';
+  const teen = ageNow() < 18, cost = !a.cost ? 0 : ageNow() < 16 ? 0 : teen ? 15 : a.cost;
+  if (cost > (S.player.money || 0)) return 'Non hai abbastanza soldi';
   if (k === 'due' && (!affLoveable(p) || v.partner)) return '';
-  v.cd[ck] = now; p.lc = now; if (a.cost) S.player.money -= a.cost;
+  v.cd[ck] = now; p.lc = now; if (cost) S.player.money -= cost;
   if (k === 'chiar') {
     if (R() < (p.car === 'per' ? 0.45 : 0.7) + p.st * 0.05) { p.lite = null; p.pt += 6; p.v = clamp(p.v + 10, 0, 100); v.ser = clamp(v.ser + 3, 0, 100); affTp(p, 'Avete litigato e fatto pace'); return `Tu e ${p.n} vi siete chiariti: un abbraccio e tutto passa (rapporto +10, serenità +3)`; }
     p.v = clamp(p.v - 2, 0, 100); return `${p.n} è ancora arrabbiat${p.g === 'f' ? 'a' : 'o'}: serve un po' di tempo`;
   }
   if (k === 'sfogo') { const g = v.ser < 45 ? 8 : 4; v.ser = clamp(v.ser + g, 0, 100); p.v = clamp(p.v + 4, 0, 100); return pick([`Racconti tutto a ${p.n}. Non ha una soluzione, ma ascolta fino in fondo`, `${p.n} ti dice quello che nessun altro ti direbbe. Avevi bisogno di sentirlo`]) + ` (rapporto +4, serenità +${g})`; }
   p.v = clamp(p.v + a.dv, 0, 100); v.ser = clamp(v.ser + 3, 0, 100); const was = p.am; p.am = clamp((p.am || 0) + (p.at ? rint(12, 20) : rint(1, 6)), 0, 100);
+  if (teen) return (p.at ? pick([`Un gelato con ${p.n}: gli altri dovevano venire, ma non vi siete accorti che mancavano`, `Tornate a casa insieme, e la strada sembra troppo corta`]) : pick([`Un pomeriggio con ${p.n}, a ridere di niente`, `${p.n} ti chiede consiglio su una persona che ${affGli(p.g)} piace. Non sei tu`])) + ` (rapporto +${a.dv}${cost ? ', ' + eur(cost) : ''})` + (was < 30 && p.am >= 30 ? '. Fra voi c\'è qualcosa' : '');
   return (p.at ? pick([`Cena con ${p.n}: vi accorgete che il locale sta chiudendo solo quando spengono le luci`, `Una passeggiata con ${p.n}. A un certo punto smettete di parlare, e va bene così`]) : pick([`Una bella serata con ${p.n}, da amici`, `${p.n} ti racconta di una persona che ${affGli(p.g)} piace. Non sei tu`])) + ` (rapporto +${a.dv}, ${eur(a.cost)})` + (was < 30 && p.am >= 30 ? '. Fra voi c\'è qualcosa' : '');
 }; }
 /* dirlo o non dirlo */
-function affDeclare(id) {
+function affDeclare(id, sure) {
   const v = VF(), a = v.amici.find(z => z.id === id); if (!a || v.partner) return {};
-  if (R() < (a.at ? clamp(0.4 + (a.am || 0) / 130 + (a.v - 60) / 300, 0.2, 0.95) : 0.03)) {
+  if (sure || R() < (a.at ? clamp(0.4 + (a.am || 0) / 130 + (a.v - 60) / 300, 0.2, 0.95) : 0.03)) {
     v.amici = v.amici.filter(z => z !== a); AFF_SEL.delete(a.id); const now = bondNow(), eta = affAge(a);
     v.partner = { n: a.n, g: a.g, eta, job: a.job || vitaJob(a.g, eta), since: now, v: clamp(Math.round(a.v), 58, 84), am0: Object.assign({}, a, { am: 0 }), tpK: 1, tp: [{ s: Math.floor(a.b / 52), t: 'Vi siete conosciuti: ' + vaHowG(a.how, a.g), k: 'con' }, { s: S.season, t: 'Da amici a qualcosa di più', k: 'ins' }] };
     return vitaFx({ ser: 10, _r: `${a.n} ti guarda e ride: «Ce ne hai messo di tempo.» State insieme.` });
@@ -251,7 +254,7 @@ EVENTS.push(
   { k: 'v_affProva', once: 999, from: (c, d) => d.n || 'Amici', when: () => false,
     prep: (c, d) => { const l = V().amici.filter(a => !a.lite && !a.lontano && a.st >= 2), a = pick(l.filter(z => z.st === 2 && z.v >= 68 && z.pt >= 40)) || pick(l.filter(z => z.st >= 3)); if (!a) return null; return Object.assign(d, { id: a.id, n: a.n, g: a.g, e: affEta(), w: pick(AFF_BIS[affEta()])[a.g === 'f' ? 1 : 0], far: vgFriendKm(a) > 60 }); },
     t: (c, d) => d.n + ' ha bisogno di te', b: (c, d) => `Ti chiama ${d.n}, e capisci subito che qualcosa non va: ${d.w}. «Lo so che è tardi… hai un momento?»`, def: 1,
-    o: [[(c, d) => d.e === 'kid' ? 'Vado subito da ' + (d.g === 'f' ? 'lei' : 'lui') : d.far ? 'Mi metto in viaggio' : 'Arrivo', (c, m) => { const a = affFr(m.data.id), up = a && a.st === 2; const r = affFxA(m.data.id, 12, 25, { ser: 3, cond: vitaWho() === 'player' && m.data.e !== 'kid' ? -3 : 0, money: m.data.far ? -80 : 0, _r: `Restate a parlare fino a notte. «Non me lo dimentico.»${up ? ` Da stasera ${m.data.n} è ${m.data.g === 'f' ? 'un\'amica vera' : 'un amico vero'}.` : ''}` }); if (up) affStep(a, 3); return r; }],
+    o: [[(c, d) => d.e === 'kid' ? 'Vado subito da ' + (d.g === 'f' ? 'lei' : 'lui') : d.far ? 'Mi metto in viaggio' : 'Arrivo', (c, m) => { const a = affFr(m.data.id), up = a && a.st === 2; const r = affFxA(m.data.id, 12, 25, { ser: 3, cond: vitaWho() === 'player' && m.data.e !== 'kid' ? -3 : 0, money: m.data.far ? -80 : 0, _r: `Restate a parlare fino a ${m.data.e === 'kid' ? 'ora di cena' : 'tardi'}. «Non me lo dimentico.»${up ? ` Da stasera ${m.data.n} è ${m.data.g === 'f' ? 'un\'amica vera' : 'un amico vero'}.` : ''}` }); if (up) affStep(a, 3); return r; }],
         ['Resto al telefono finché serve', (c, m) => affFxA(m.data.id, 4, 8, { ser: 1, _r: 'Un\'ora al telefono. Alla fine la voce è un po\' più leggera.' })],
         ['Adesso non posso, ci sentiamo domani', (c, m) => affFxA(m.data.id, -12, -10, { ser: -2, _r: '«Certo, scusa se ti ho disturbato.» Domani non richiama.' })]] },
   { k: 'v_affLite', once: 999, from: (c, d) => d.n || 'Amici', when: () => false,
@@ -262,8 +265,8 @@ EVENTS.push(
         ['Lascio passare qualche giorno', (c, m) => { const a = affFr(m.data.id), l = R() < 0.45; if (a && l) a.lite = bondNow(); return affFxA(m.data.id, -7, 0, { ser: -1, _r: l ? 'I giorni diventano una settimana, e nessuno fa il primo passo.' : 'Dopo qualche giorno vi scrivete come se niente fosse. Quasi.' }); }]] },
   { k: 'v_affPace', once: 999, from: (c, d) => d.n || 'Amici', when: () => false,
     prep: (c, d) => { const a = pick(V().amici.filter(z => z.lite)); if (!a) return null; return Object.assign(d, { id: a.id, n: a.n, g: a.g }); },
-    t: (c, d) => d.n + ' ti scrive', b: (c, d) => `«Senti, è una cosa stupida. Mi manchi. Un caffè?» È ${d.n}, dopo settimane di silenzio.`, def: 0,
-    o: [['Dove e quando', (c, m) => { const a = affFr(m.data.id); if (a) { a.lite = null; affTp(a, 'Avete litigato e fatto pace'); } return affFxA(m.data.id, 13, 12, { ser: 4, _r: 'Due caffè, mezz\'ora di imbarazzo e poi le solite risate. A volte un litigio avvicina.' }); }],
+    t: (c, d) => d.n + ' ti scrive', b: (c, d) => `«Senti, è una cosa stupida. Mi manchi. ${ageNow() < 16 ? 'Vieni al campetto?' : 'Un caffè?'}» È ${d.n}, dopo settimane di silenzio.`, def: 0,
+    o: [['Dove e quando', (c, m) => { const a = affFr(m.data.id); if (a) { a.lite = null; affTp(a, 'Avete litigato e fatto pace'); } return affFxA(m.data.id, 13, 12, { ser: 4, _r: (ageNow() < 16 ? 'Due tiri al pallone' : 'Due caffè') + ', mezz\'ora di imbarazzo e poi le solite risate. A volte un litigio avvicina.' }); }],
         ['Non sono ancora pronto', (c, m) => affFxA(m.data.id, -8, 0, { ser: -1, _r: '«Ok. Quando vuoi, sai dove trovarmi.»' })]] },
   { k: 'v_affRit', once: 999, from: (c, d) => d.n || 'Vita', when: () => false,
     prep: (c, d) => { const a = pick((V().persi || []).filter(z => bondNow() - z.quando >= 26)); if (!a) return null; const y = Math.round((bondNow() - a.quando) / 52); return Object.assign(d, { id: a.id, n: a.n, g: a.g, y, ex: a.ex }); },
@@ -303,7 +306,7 @@ EVENTS.push(
         ['È solo un\'amicizia, non esagerare', () => vitaFx({ v: -8, ser: -2, _r: 'La discussione finisce. Il discorso no.' })],
         [(c, d) => `Hai ragione, vedrò ${d.n} un po' meno`, (c, m) => affFxA(m.data.id, -12, 0, { v: 5, _r: 'In casa torna il sereno. Dall\'altra parte qualcuno si chiede cosa ha fatto.' })]] },
   { k: 'v_affEx', once: 999, from: (c, d) => d.n || 'Vita', when: () => false,
-    prep: (c, d) => { if (V().partner) return null; const l = (V().ex || []).filter(z => z.g && !z.back && bondNow() - z.fine >= 40), x = l[l.length - 1]; if (!x) return null; x.back = 1; return Object.assign(d, { n: x.n, g: x.g, job: x.job, eta: x.eta + Math.floor((bondNow() - x.fine) / 52), y: Math.max(1, Math.round((bondNow() - x.fine) / 52)) }); },
+    prep: (c, d) => { if (V().partner) return null; const l = (V().ex || []).filter(z => z.g && !z.back && z.eta + Math.floor((bondNow() - z.fine) / 52) >= 18 && bondNow() - z.fine >= 40), x = l[l.length - 1]; if (!x) return null; x.back = 1; return Object.assign(d, { n: x.n, g: x.g, job: x.job, eta: x.eta + Math.floor((bondNow() - x.fine) / 52), y: Math.max(1, Math.round((bondNow() - x.fine) / 52)) }); },
     t: (c, d) => 'Un messaggio di ' + d.n, b: (c, d) => `«Ho visto una cosa che mi ha fatto pensare a te. Come stai?» È ${d.n}. Vi siete lasciati ${d.y === 1 ? 'più o meno un anno fa' : d.y + ' anni fa'}.`, def: 1,
     o: [['Ci vediamo per un caffè', (c, m) => { const v = V(), d = m.data; if (v.partner || R() < 0.45) return vitaFx({ ser: 1, _r: 'Un caffè, qualche ricordo, un abbraccio. Adesso siete solo due persone che si vogliono bene.' }); v.partner = { n: d.n, g: d.g, eta: d.eta, job: d.job, since: bondNow(), v: 54, fq: 1, tp: [{ s: S.season, t: 'Vi siete ritrovati', k: 'con' }] }; if (v.persi) v.persi = v.persi.filter(z => !(z.ex && z.n === d.n)); return vitaFx({ ser: 6, _r: 'Il caffè diventa una cena, la cena una passeggiata. Ci riprovate, un passo alla volta.' }); }],
         ['Bene, grazie. Ti auguro il meglio', () => vitaFx({ ser: 2, _r: 'Rispondi, e ti accorgi che non fa più male.' })]] }

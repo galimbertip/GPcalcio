@@ -2045,6 +2045,14 @@ Primo paese estero completo con i club veri, al posto di quelli inventati.
 - **Service worker:** teneva in cache anche le risposte degli altri siti: ora solo i file del gioco.
 - **Prova:** tre dispositivi in Playwright con un GitHub finto in memoria (chiave sbagliata, conflitti, rete assente, invio contemporaneo, eliminazione). Con GitHub vero la prova è di Paolo: dalla sessione le scritture non sono permesse.
 
+## V.0.141.0 — amori da ragazzi, amicizie che cambiano, eventi su misura
+
+- **Le storie da ragazzi (`js/ragazzi.js`).** Prima la cotta era un vicolo cieco: un gelato, un cinema e a 17 anni spariva. Adesso `v.cotta = { n, g, eta, at, v, st, tp, cd, met, dist, am0 }`: ci si vede (`st 1`), si sta insieme (`st 2`), con dodici momenti (`rg_*`: stare insieme, il primo bacio, i genitori, la gelosia, la partita, San Valentino, il tempo che manca, le liti, l'estate, la distanza…) e le azioni nella pagina Vita. Solo fra coetanei, dai 13 ai 17 anni. Una storia finisce con una probabilità che dipende da come va; quando tutti e due hanno 18 anni diventa `v.partner`, con la sua storia (`rg: 1`). Le cotte dei salvataggi di prima si completano da sole (`rgC`).
+- **Le amicizie che diventano amore.** Prima solo dai 18 anni, con un'attrazione che cresceva quasi soltanto con «Un'uscita a due». Adesso cresce ogni volta che ci si vede, può nascere in un'amicizia stretta dove non c'era, e a volte è l'altra persona a dichiararsi (`rg_dich`). In tutte le modalità; fra ragazzi porta in `v.cotta`, da adulti in `v.partner`. Fra i nuovi amici ci sono più ragazze.
+- **Eventi pesati (`js/pesi.js`).** `evPeso(e, c)`: contano di più le situazioni del proprio ruolo e della propria età, di meno quelle già viste; `EV_AGE` dà l'età giusta a quelle che non l'avevano. 28 situazioni nuove: 21 per ruolo (portiere, difensore, centrocampista, attaccante) e 7 per età, dal motorino alla mattina dopo la partita a 35 anni.
+- **Testi da minorenne.** Il compleanno dell'amico lontano a 15 anni proponeva «Prendo la macchina»: sotto i 18 anni si viaggia con i genitori o in treno, nelle giovanili non ci sono multe, la sera c'è il coprifuoco, il procuratore parla con i genitori. Accordi al femminile per le amiche.
+- **La Rappresentativa ha un nome.** È quella della regione dove si è tesserati (il comitato della società), non quella di nascita, e il messaggio lo spiega se sono diverse. Prende i ragazzi dei dilettanti: chi è nel vivaio di un club professionistico o all'estero non viene convocato. Trentino e Alto Adige sono separati. Se si cambia regione fra il raduno e il torneo si perde il posto; non si gioca più contro la propria regione.
+
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
   - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0), ~~Emilia-Romagna~~ (V.0.113.0), ~~Toscana~~ (V.0.114.0), ~~Umbria~~ (V.0.104.0, senza Terza), ~~Marche~~ (V.0.115.0), ~~Lazio~~ (V.0.116.0), ~~Abruzzo~~ e ~~Molise~~ (V.0.117.0, in Molise non c'è la Terza), ~~Campania~~ (V.0.118.0), ~~Puglia~~ (V.0.119.0), ~~Basilicata~~ (V.0.105.0, controllata in V.0.120.0: non c'è la Terza), ~~Calabria~~ (V.0.120.0), ~~Sicilia~~ (V.0.121.0), ~~Sardegna~~ (V.0.122.0). Dove Promozione e Prima sono parziali si completano nello stesso giro.
@@ -2113,6 +2121,11 @@ Primo paese estero completo con i club veri, al posto di quelli inventati.
     - **nuovi compagni e famiglie allargate**: il nuovo partner tuo, di un genitore o dell'ex, i figli di entrambi;
     - **conseguenze che durano**: morale, rendimento, bilancio, rapporti, giornali e social, collegate al registro delle scelte. Eventi rari e proporzionati all'età, raccontati con rispetto, e un'opzione per ridurli o spegnerli.
   - **Per ultimo, il 3D.**
+- **Dalle note del 29/12, in ordine di lavoro:**
+  - ~~**Eventi pesati per età e ruolo**, coppiette a 13-14 anni, amicizie che diventano amore, la regione della Rappresentativa.~~ (V.0.141.0)
+  - **Le origini.** Alla creazione si sceglie il paese (e la città) di nascita e di residenza, non solo l'Italia, e una seconda nazionalità, con effetti veri: nazionali che possono convocarti, nomi dei familiari, status da extracomunitario, club di partenza di quel paese.
+  - **Il peso dei campionati.** Ogni campionato ha una forza, confrontabile fra paesi: chi fatica in Serie C può giocare in Serie A o B di un paese minore, e un protagonista di là può arrivare qui in una categoria più bassa. Vale per le offerte al giocatore, per il mercato delle IA, per allenatori, DS e procuratori, e per la valutazione di gol e presenze.
+  - **Il sesso del protagonista.** Da chiarire con Paolo se si vuole anche una protagonista (calcio femminile: campionati, club e nazionali propri) o solo eventi che tengano conto del sesso delle persone.
 
 ## Note tecniche
 - JavaScript puro, nessuna libreria. PWA installabile con icona. GitHub Pages.

@@ -212,17 +212,18 @@ const EVENTS = [
     o: [['Va bene, la tengo io', () => R() < 0.25 ? { sp: 3, fid: 2, morale: -1, _r: 'Un fuorigioco dubbio sventolato contro di voi: in panchina qualcuno ti guarda storto, ma il mister ringrazia.' } : { sp: 3, fid: 2 }, 'Primo tempo con la bandierina in mano: la squadra apprezza.'],
         ['Meglio di no, mi scaldo per entrare', { fid: -1 }, 'Trovano un altro: il magazziniere.']] },
   // ---------------- ragazzi ----------------
-  { k: 'rappr', fit: 1, from: 'Federazione — Rappresentativa', when: c => c.age >= 13 && c.age <= 18 && c.inSeason && c.form >= 6.7, t: 'Convocazione in Rappresentativa',
-    b: 'Le tue prestazioni sono state notate: sei convocato per un raduno della Rappresentativa regionale.', def: 0,
-    o: [['Vado al raduno', () => { evLater(1, 'rapprRaduno', {}); return { rep: 4, attr: { det: 0.2, dec: 0.2 }, cond: -8, morale: 6 }; }, 'Esperienza importante: ti hanno visto in tanti. La settimana prossima i tecnici decidono chi gioca.'],
+  { k: 'rappr', fit: 1, from: 'Federazione — Rappresentativa', when: c => c.age >= 14 && c.age <= 18 && c.inSeason && c.form >= 6.7 && !!rapReg(),
+    prep: (c, d) => { const r = rapReg(); return r ? Object.assign(d, { reg: r, cat: rapCat(), nat: rapNata() }) : null; }, t: (c, d) => 'Convocazione: Rappresentativa ' + rapDi(d.reg),
+    b: (c, d) => `Le tue prestazioni sono state notate: sei convocato al raduno della Rappresentativa ${rapDi(d.reg)} ${d.cat}, la selezione dei migliori ragazzi dei dilettanti della regione.` + (d.nat && d.nat !== d.reg ? `\n\nTu sei cresciuto in un'altra regione (${d.nat}), ma conta dove sei tesserato: con la tua società (${c.clubName}) giochi per ${rapArt(d.reg)}.` : ''), def: 0,
+    o: [['Vado al raduno', (c, m) => { evLater(1, 'rapprRaduno', { reg: m.data.reg }); return { rep: 4, attr: { det: 0.2, dec: 0.2 }, cond: -8, morale: 6 }; }, 'Esperienza importante: ti hanno visto in tanti. La settimana prossima i tecnici decidono chi gioca.'],
         ['Rinuncio, preferisco riposare', { rep: -1, cond: 6 }, 'Occasione persa.']] },
   { k: 'serata', fit: 2, from: 'Gli amici', when: c => c.age >= 15 && c.inSeason && c.hasClub && c.matchSoon, t: 'Sabato sera in centro',
-    b: 'Gli amici ti propongono di uscire la sera prima della partita. "Dai, rientri presto!"', def: 1,
-    o: [['Esco', () => R() < 0.4 ? { morale: 5, cond: -15, fid: -8, _r: 'Qualcuno ti ha visto rientrare all\'alba e l\'ha riferito al mister.' } : { morale: 6, cond: -10 }, 'Serata divertente, gambe pesanti.'],
+    b: c => c.age < 18 ? 'La compagnia si trova in centro la sera prima della partita. «Dai, vieni! Una pizza e due chiacchiere.» A casa il coprifuoco è alle undici.' : 'Gli amici ti propongono di uscire la sera prima della partita. "Dai, rientri presto!"', def: 1,
+    o: [['Esco', c => c.age < 18 ? (R() < 0.35 ? { morale: 3, cond: -8, fid: -3, _r: 'Rientri a mezzanotte e mezza: papà ti aspetta in cucina, e la domenica la mamma lo racconta al mister.' } : { morale: 6, cond: -5, _r: 'Una bella serata, e alle undici sei a casa. Quasi.' }) : R() < 0.4 ? { morale: 5, cond: -15, fid: -8, _r: 'Qualcuno ti ha visto rientrare all\'alba e l\'ha riferito al mister.' } : { morale: 6, cond: -10 }, 'Serata divertente, gambe pesanti.'],
         ['Resto a casa', { morale: -2, attr: { det: 0.15 } }, 'Domani sarai al cento per cento.']] },
   { k: 'procuratore', once: 1, from: 'Un procuratore', when: c => c.age >= 15 && c.age <= 30 && !c.agent && c.rep >= 8, t: 'Un procuratore vuole seguirti',
-    b: 'Un agente ti ha visto giocare e vorrebbe rappresentarti. Trattiene il 10% dei futuri ingaggi.', def: 1,
-    o: [['Firmo con lui', () => { S.player.agent = true; return { rep: 2, offers: 0.6 }; }, 'Ha già fatto qualche telefonata.'],
+    b: c => c.age < 18 ? 'Un agente ti ha visto giocare e ha parlato con i tuoi: vorrebbe seguirti. Sei minorenne, quindi il mandato lo firmano anche loro. Trattiene il 10% dei futuri ingaggi.' : 'Un agente ti ha visto giocare e vorrebbe rappresentarti. Trattiene il 10% dei futuri ingaggi.', def: 1,
+    o: [[c => c.age < 18 ? 'Ne parliamo a casa e firmiamo' : 'Firmo con lui', () => { S.player.agent = true; return { rep: 2, offers: 0.6 }; }, 'Ha già fatto qualche telefonata.'],
         ['Per ora faccio da solo', { morale: 1 }, 'Ti ha lasciato il suo biglietto da visita.']] },
   { k: 'lite', fit: 1, from: 'Spogliatoio', when: c => c.age >= 11 && c.hasClub && c.inSeason,
     prep: () => { const x = evMate(z => !z.amico); return x ? { name: mateName(x), id: x.id } : null; },
@@ -248,10 +249,10 @@ const EVENTS = [
     o: [['Difendo mister e compagni', { fid: 4, sp: 2, rep: 1 }, 'Risposta da leader.'],
         ['Dico che qualcosa non va', { fid: -9, sp: -3, rep: 2, morale: 2 }, 'Il titolo del giorno dopo è tutto per te. Mister e compagni non hanno gradito.'],
         ['Nessun commento', {}, 'Tutto tranquillo.']] },
-  { k: 'ritardo', fit: 1, from: 'Segreteria', when: c => c.hasClub && c.inSeason && c.age >= 14, t: 'Multa per ritardo',
-    b: 'Sei arrivato tardi all\'allenamento per la seconda volta. Il regolamento interno prevede una multa da versare nella cassa comune della squadra.', def: 0,
-    o: [['Pago e chiedo scusa', () => ({ money: -Math.max(20, Math.round((S.player.contract ? S.player.contract.salary : 500) * 0.01)), fid: 1, sp: 1 }), 'Questione chiusa: la cassa servirà per la cena di fine anno.'],
-        ['Contesto la multa', { fid: -6, sp: -2, morale: 1 }, 'Il direttore ti richiama all\'ordine.']] },
+  { k: 'ritardo', fit: 1, from: 'Segreteria', when: c => c.hasClub && c.inSeason && c.age >= 14, t: c => c.youth ? 'Di nuovo in ritardo' : 'Multa per ritardo',
+    b: c => c.youth ? 'Sei arrivato tardi all\'allenamento per la seconda volta. Nelle giovanili non ci sono multe: chi arriva tardi porta i palloni e le porticine per una settimana.' : 'Sei arrivato tardi all\'allenamento per la seconda volta. Il regolamento interno prevede una multa da versare nella cassa comune della squadra.', def: 0,
+    o: [[c => c.youth ? 'Va bene, li porto io' : 'Pago e chiedo scusa', c => c.youth ? { fid: 1, sp: 2, _r: 'Una settimana carico come un mulo. I compagni applaudono ogni volta che passi.' } : ({ money: -Math.max(20, Math.round((S.player.contract ? S.player.contract.salary : 500) * 0.01)), fid: 1, sp: 1 }), 'Questione chiusa: la cassa servirà per la cena di fine anno.'],
+        [c => c.youth ? 'Colpa dell\'autobus, non è giusto' : 'Contesto la multa', { fid: -6, sp: -2, morale: 1 }, 'Risposta secca: le regole sono uguali per tutti.']] },
   { k: 'sponsor', once: 2, from: 'Un\'azienda locale', when: c => c.age >= 17 && c.rep >= 15, t: 'Proposta di sponsorizzazione',
     b: 'Un\'azienda della zona vuole usare la tua immagine sui social per una stagione.', def: 1,
     o: [['Accetto', c => ({ money: Math.round(300 + c.rep * c.rep * 6), rep: 1, fid: -1 }), 'Soldi facili, qualche impegno in più.'],
@@ -341,40 +342,50 @@ function evLaterRun() {
   }
 }
 // V.0.23.2 — la Rappresentativa regionale: dopo il raduno si sa se giochi, la partita, il Torneo delle Regioni in primavera
-const RAP_REG = ['Lombardia', 'Piemonte', 'Veneto', 'Liguria', 'Emilia-Romagna', 'Toscana', 'Lazio', 'Campania', 'Puglia', 'Sicilia', 'Sardegna', 'Marche', 'Umbria', 'Abruzzo', 'Calabria', 'Friuli-Venezia Giulia', 'Trentino-Alto Adige', 'Basilicata', 'Molise', "Valle d'Aosta"];
-function rapDi(r) { return /^(Abruzzo|Molise|Lazio|Veneto|Piemonte|Trentino|Friuli)/.test(r) ? 'del ' + r : r === 'Marche' ? 'delle Marche' : /^[AEIOU]/.test(r) ? "dell'" + r : 'della ' + r; }
+const RAP_REG = ['Lombardia', 'Piemonte', 'Veneto', 'Liguria', 'Emilia-Romagna', 'Toscana', 'Lazio', 'Campania', 'Puglia', 'Sicilia', 'Sardegna', 'Marche', 'Umbria', 'Abruzzo', 'Calabria', 'Friuli-Venezia Giulia', 'Trentino', 'Alto Adige', 'Basilicata', 'Molise', "Valle d'Aosta"];
+function rapDi(r) { return /^(Molise|Lazio|Veneto|Piemonte|Trentino|Friuli)/.test(r) ? 'del ' + r : r === 'Marche' ? 'delle Marche' : /^[AEIOU]/.test(r) ? "dell'" + r : 'della ' + r; }
+function rapArt(r) { return rapDi(r).replace(/^dell'/, "l'").replace(/^delle /, 'le ').replace(/^della /, 'la ').replace(/^del /, 'il '); }
+/* V.0.141.0: la selezione è quella della regione dove sei tesserato (il comitato della tua società), non di dove sei nato.
+   Prende i ragazzi dei dilettanti: chi è nel vivaio di un club professionistico ha i suoi campionati nazionali. Trento e Bolzano hanno due comitati. */
+function rapRegOf(x) { let r = x && x.city && typeof cityReg === 'function' ? cityReg(x.city) : ''; if (r === 'Trentino-Alto Adige') { const pv = typeof PROV !== 'undefined' ? PROV[x.city] : ''; r = pv === 'BZ' || (!pv && cityDist(x, cityOf('Bolzano')) < cityDist(x, cityOf('Trento'))) ? 'Alto Adige' : 'Trentino'; } return r; }
+function rapReg() { const c = myClub(); return c && !c.nat && c.tier >= 3 ? rapRegOf(c) : ''; }
+function rapNata() { const p = S.player; return p.citta ? rapRegOf({ city: p.citta, geo: p.geo, lon: p.lon }) : ''; }
+function rapCat() { const a = ageNow(); return a <= 15 ? 'Under 15' : a <= 17 ? 'Under 17' : 'Under 19'; }
 function rapGame(opp) {
   const p = S.player, f = perf(), gs = rint(0, 3), ga = rint(0, 3);
   let g = 0; for (let k = 0; k < gs; k++) if (R() < ROLES[p.ruolo].gShare * 1.1) g++;
   const voto = clamp(Math.round((f + rnd(-0.6, 0.7) + g * 0.5 + (gs > ga ? 0.2 : gs < ga ? -0.2 : 0)) * 2) / 2, 4.5, 9);
   const r = p.rap || (p.rap = { pres: 0, gol: 0, conv: 0 }); r.pres++; r.gol += g;
-  return { opp, gs, ga, g, voto, line: `Rappresentativa – ${opp} ${gs}-${ga} · hai giocato, voto ${voto}${g ? ', ' + g + ' gol' : ''}` };
+  return { opp, gs, ga, g, voto, line: `${r.reg || 'Rappresentativa'} – ${opp} ${gs}-${ga} · hai giocato, voto ${voto}${g ? ', ' + g + ' gol' : ''}` };
 }
-function rapprEsito(k) {
+function rapprEsito(k, d) {
   const p = S.player; if (!p || p.status === 'retired' || ageNow() > 18) return;
   const r = p.rap || (p.rap = { pres: 0, gol: 0, conv: 0 }), me = myClub(), af = ageFloat();
   const lvl = me ? ovr() - youthStrAt(me, af) : 0, ch = clamp(0.45 + lvl * 0.05 + (perf() - 6.3) * 0.4 + (r.pres ? 0.15 : 0), 0.1, 0.92);
+  const reg = (d && d.reg) || r.reg || rapReg(), cur = rapReg();
+  if (!cur || cur !== reg) { if (reg) addMsg('Federazione — Rappresentativa', 'Non sei più selezionabile', `Per la Rappresentativa ${rapDi(reg)} servono i ragazzi tesserati nella regione: ${cur ? 'adesso giochi per una società di un\'altra regione, e dovranno notarti i tecnici di qui.' : 'con la tua nuova situazione non puoi più essere convocato.'}`); return; }
+  r.reg = reg; const others = RAP_REG.filter(x => x !== reg);
   if (p.injury > 1) { addMsg('Federazione — Rappresentativa', 'Rappresentativa: sei infortunato', 'Il selezionatore sa del tuo infortunio: per questa volta niente. Ti richiamerà quando starai bene.'); return; }
   if (k === 'rapprRaduno') {
-    if (R() > ch) { addMsg('Federazione — Rappresentativa', 'Raduno: per ora non giochi', 'Al raduno ti sei allenato con la Rappresentativa, ma per la partita il selezionatore ha scelto altri. Ti terrà d\'occhio: continua a giocare bene con la tua squadra.'); return; }
-    r.conv++; const opp = pick(RAP_REG), m = rapGame(opp);
-    let txt = `Il selezionatore ti ha scelto per l'amichevole contro la Rappresentativa ${rapDi(opp)}.\n\n${m.line}.`;
-    if (S.week < 30 && !(S.later || []).some(x => x.k === 'rapprTorneo')) { evLater(31 - S.week, 'rapprTorneo', {}); txt += '\n\nSe continui così, in primavera puoi essere tra i convocati per il Torneo delle Regioni.'; }
+    if (R() > ch) { addMsg('Federazione — Rappresentativa', 'Raduno: per ora non giochi', 'Al raduno ti sei allenato con la Rappresentativa ' + rapDi(reg) + ', ma per la partita il selezionatore ha scelto altri. Ti terrà d\'occhio: continua a giocare bene con la tua squadra.'); return; }
+    r.conv++; const opp = pick(others), m = rapGame(opp);
+    let txt = `Il selezionatore ti ha scelto per l'amichevole fra la Rappresentativa ${rapDi(reg)} ${rapCat()} e quella ${rapDi(opp)}.\n\n${m.line}.`;
+    if (S.week < 30 && !(S.later || []).some(x => x.k === 'rapprTorneo')) { evLater(31 - S.week, 'rapprTorneo', { reg }); txt += '\n\nSe continui così, in primavera puoi essere tra i convocati per il Torneo delle Regioni.'; }
     p.rep = clamp(p.rep + (m.voto >= 7 ? 3 : 1), 0, 100); p.morale = clamp(p.morale + (m.voto >= 6.5 ? 4 : -1), 0, 100);
-    addMsg('Federazione — Rappresentativa', `Rappresentativa: contro ${opp} ${m.gs}-${m.ga}, voto ${m.voto}`, txt);
+    addMsg('Federazione — Rappresentativa', `${reg}: contro ${opp} ${m.gs}-${m.ga}, voto ${m.voto}`, txt);
     rapScout(m.voto); return;
   }
   // Torneo delle Regioni: girone con due avversarie e, se si passa, semifinale e finale
-  if (R() > ch + 0.1) { addMsg('Federazione — Rappresentativa', 'Torneo delle Regioni: non sei tra i convocati', 'Il selezionatore ha diramato la lista per il Torneo delle Regioni: questa volta non ci sei.'); return; }
-  r.conv++; const games = shuffle(RAP_REG.slice()).slice(0, 2).map(o => rapGame(o)), pt = games.reduce((a, m) => a + (m.gs > m.ga ? 3 : m.gs === m.ga ? 1 : 0), 0), out = games.map(m => 'Girone: ' + m.line), all = games.slice();
+  if (R() > ch + 0.1) { addMsg('Federazione — Rappresentativa', 'Torneo delle Regioni: non sei tra i convocati', 'Il selezionatore ' + rapDi(reg) + ' ha diramato la lista per il Torneo delle Regioni: questa volta non ci sei.'); return; }
+  r.conv++; const games = shuffle(others).slice(0, 2).map(o => rapGame(o)), pt = games.reduce((a, m) => a + (m.gs > m.ga ? 3 : m.gs === m.ga ? 1 : 0), 0), out = games.map(m => 'Girone: ' + m.line), all = games.slice();
   let fin;
-  if (pt >= 4) { const s = rapGame(pick(RAP_REG)); all.push(s); out.push('Semifinale: ' + s.line + (s.gs === s.ga ? ' (rigori)' : ''));
-    if (s.gs > s.ga || (s.gs === s.ga && R() < 0.5)) { const f = rapGame(pick(RAP_REG)); all.push(f); out.push('Finale: ' + f.line + (f.gs === f.ga ? ' (rigori)' : ''));
+  if (pt >= 4) { const s = rapGame(pick(others.slice(2))); all.push(s); out.push('Semifinale: ' + s.line + (s.gs === s.ga ? ' (rigori)' : ''));
+    if (s.gs > s.ga || (s.gs === s.ga && R() < 0.5)) { const f = rapGame(pick(others.slice(2).filter(x => x !== s.opp))); all.push(f); out.push('Finale: ' + f.line + (f.gs === f.ga ? ' (rigori)' : ''));
       const won = f.gs > f.ga || (f.gs === f.ga && R() < 0.5);
       fin = won ? '\n\n🏆 Avete vinto il Torneo delle Regioni!' : '\n\nFinale persa, ma è stato un torneo bellissimo.'; if (won) { p.trofei.push(seasonLabel(S.season) + ' — Torneo delle Regioni'); p.rep = clamp(p.rep + 6, 0, 100); } }
     else fin = '\n\nFuori in semifinale.'; } else fin = '\n\nFuori nel girone.';
   const avg = all.reduce((a, m) => a + m.voto, 0) / all.length;
-  addMsg('Federazione — Rappresentativa', 'Torneo delle Regioni', out.join('\n') + fin + `\n\nCon la Rappresentativa: ${r.pres} presenze, ${r.gol} gol.`);
+  addMsg('Federazione — Rappresentativa', 'Torneo delle Regioni con ' + rapArt(reg), out.join('\n') + fin + `\n\nCon la Rappresentativa ${rapDi(reg)}: ${r.pres} presenze, ${r.gol} gol.`);
   p.rep = clamp(p.rep + 3, 0, 100); rapScout(avg + 0.2);
 }
 function rapScout(v) {   // in tribuna ci sono gli osservatori dei club professionistici
@@ -443,7 +454,7 @@ function playerEvents() {
   // ogni situazione al massimo una volta ogni 52 settimane e poche volte in carriera
   const ok = EVENTS.filter(e => (!last[e.k] || now - last[e.k] >= 52) && (cnt[e.k] || 0) < (e.once || 3) &&
     !(e.fit && p.injury > 0) && !(e.fit === 2 && c.out) && e.when(c));
-  for (const ev of shuffle(ok).slice(0, 3)) {
+  for (const ev of (typeof evPesca === 'function' ? evPesca(ok, c, 3) : shuffle(ok).slice(0, 3))) {   // V.0.141.0: contano età, ruolo e quante volte è già successo
     if (spawnEvent(ev)) { last[ev.k] = now; cnt[ev.k] = (cnt[ev.k] || 0) + 1; return; }
   }
 }
