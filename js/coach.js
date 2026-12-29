@@ -72,7 +72,7 @@ function qualified(cid, team, role) { const r = reqFor(cid, team, role); return 
 function reqLabel(r) { return r.length ? r.map(x => LIC[x]).join(' o ') : 'Nessuna'; }
 function prestige(cid, team, role) {
   const c = club(cid);
-  let v = [82, 66, 50, 38, 28, 20, 13, 8, 4][c.tier];
+  let v = wlAt([82, 66, 50, 38, 28, 20, 13, 8, 4], c) * wlDoor(c);
   if (team !== 'S') v = v * { pa: 0.08, pc: 0.1, pu: 0.13, es: 0.18, gi: 0.28, al: 0.36, ju: 0.48 }[team] + (TIERS[c.tier].pro ? 5 : 0);
   return v * (role === 'capo' ? 1 : role === 'vice' ? 0.72 : 0.45);
 }
@@ -97,7 +97,7 @@ function coachSalary(cid, team, role) {
 function exPlayerPoints() {
   const w = [3.5, 2.6, 1.8, 1.1, 0.7, 0.5, 0.35, 0.25, 0.15];
   let pt = 0;
-  S.hist.forEach(h => { if (h.squadra && h.squadra.startsWith('Prima') && h.clubId != null) pt += w[S.clubs[h.clubId].tier] * Math.min(1, h.pres / 15); });
+  S.hist.forEach(h => { if (h.squadra && h.squadra.startsWith('Prima') && h.clubId != null) pt += wlPt(w, h) * Math.min(1, h.pres / 15); });
   return Math.round(clamp(pt, 0, 35));
 }
 function initCoach(bg) {
@@ -146,7 +146,7 @@ function refreshVacancies(n) {
   while (n > 0 && tries++ < 400) {
     const near = R() < 0.55, fx = !near && R() < 0.3 ? fxJobClubs() : null;   // V.0.28.0: panchine all'estero
     const fxY = fx && R() < 0.4 ? fx.filter(fxYouthOk) : null;   // V.0.28.1: anche i settori giovanili esteri
-    let c = fxY && fxY.length ? pick(fxY) : fx && fx.length ? pick(fx) : pick(orVac());
+    let c = fxY && fxY.length ? pick(fxY) : fx && fx.length ? wlJob(fx) : pick(orVac());
     if (near) { const l = orNear(p, 14); if (l.length) c = pick(l); }
     if (c.nat && !fxJobOk(c)) continue;
     const team = c.nat ? (fxY && fxY.length ? pick(ytType(c) === 'fx' ? ['gi', 'al', 'ju'] : ['al', 'ju']) : 'S') : pick(teams), role = c.nat ? pick(['capo', 'capo', 'vice']) : pick(['capo', 'capo', 'vice', 'collab']);
@@ -447,7 +447,7 @@ function courseReqs(k) {
 function rankingPoints() {   // graduatoria Coverciano: calciatore 35, allenatore 40, studio 7, qualifiche 10, esame 10
   const co = C_(), w = [6, 4.5, 3.2, 2.2, 1.5, 1.1, 0.8, 0.6, 0.4];
   let coachPt = 0;
-  co.hist.forEach(h => { if (h.ruolo !== RUOLI_T.collab) coachPt += (h.squadra === 'Prima squadra' ? w[S.clubs[h.clubId].tier] : 1) * (h.ruolo === RUOLI_T.capo ? 1 : 0.6); });
+  co.hist.forEach(h => { if (h.ruolo !== RUOLI_T.collab) coachPt += (h.squadra === 'Prima squadra' ? wlPt(w, h) : 1) * (h.ruolo === RUOLI_T.capo ? 1 : 0.6); });
   const qual = LIC_ORDER.filter(l => co.lic[l]).length * 2;
   const exam = co.lic.B ? (co.lic.B.voto - 60) / 4 : 0;
   return { calc: Math.min(35, co.pts), all: Math.round(Math.min(40, coachPt)), studio: STUDIO[S.player.studio].pt, qual: Math.min(10, qual), esame: Math.round(clamp(exam, 0, 10)) };

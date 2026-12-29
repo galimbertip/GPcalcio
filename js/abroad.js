@@ -284,15 +284,7 @@ function fxOffers(intensity, has) {
     return;
   }
   if (!(p.status === 'senior' || p.status === 'free') || age < 18) return;
-  // prima squadra: chi gioca bene e ha il livello per quel campionato
-  const l = S.clubs.filter(x => x.nat && !(c && c.nat === x.nat) && !has(x.id) && x.id !== c?.id && x.str <= o + 3 && x.str >= o - 6);
-  if (!l.length) return;
-  const chance = 0.018 * intensity * clamp(1 + (pf - 6.4) * 1.5, 0.3, 3) * (p.rep > 40 ? 1.5 : 1) * (c && c.nat ? 1.6 : 1);   // V.0.142.0: le offerte del paese dove giochi arrivano già da genOffers
-  if (R() >= chance) return;
-  const x = pick(l), n = natOf(x), sal = Math.round(salaryFor(Math.min(x.tier, 2), o) * fxSal(x) * rnd(0.9, 1.3) / 100) * 100, years = age < 24 ? rint(2, 4) : age > 32 ? 1 : rint(1, 3);
-  if (typeof pOfferRoute === 'function' && pOfferRoute(x, years, sal)) return;   // sotto contratto: prima si accordano le società
-  addMsg('Direttore sportivo — ' + x.name, 'Offerta dall\'estero: ' + x.name, `${x.name} (${lgName(x)}, ${n.paese}) ti offre un contratto di ${years} ${years > 1 ? 'anni' : 'anno'} a ${eur(sal)} lordi a stagione. Cambieresti paese: nuova lingua (${n.lingua}), nuova città, e all'inizio servirà tempo per ambientarsi.`,
-    { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'senior', salary: sal, years, k: rnd(0.95, 1.1) }, exp: S.week + 3 });
+  if (typeof wlOffer === 'function') wlOffer(intensity, has);   // V.0.143.0: prima squadra, con il peso dei campionati (js/forza.js)
 }
 // ambientamento: lingua, città, compagni (sale con il tempo, più veloce se sei giovane e se lo spogliatoio ti accoglie)
 function fxWeek() {

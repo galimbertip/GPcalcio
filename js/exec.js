@@ -60,7 +60,7 @@ function execReq(cid, role) {
   return { ok: true, txt: 'Nessuna' };
 }
 function execPrestige(cid, role) {
-  const v = [85, 68, 52, 40, 30, 21, 14, 9, 5][club(cid).tier];
+  const v = wlAt([85, 68, 52, 40, 30, 21, 14, 9, 5], club(cid)) * wlDoor(club(cid));
   return v * ({ oss: 0.35, rsg: 0.5, ds: 1, dt: 1.05, pres: 1.3 }[role] || 1);
 }
 function execSalary(cid, role) {
@@ -77,7 +77,7 @@ function refreshExecVac(n) {
   let tries = 0;
   while (n > 0 && tries++ < 400) {
     const near = R() < 0.5, fx = !near && R() < 0.25 ? fxJobClubs() : null;   // V.0.28.0: scrivanie all'estero
-    let c = fx && fx.length ? pick(fx) : pick(orVac());
+    let c = fx && fx.length ? wlJob(fx) : pick(orVac());
     if (near) { const l = orNear(p, 14); if (l.length) c = pick(l); }
     if (c.nat && !fxJobOk(c)) continue;
     const role = c.nat ? pick(['oss', 'ds', 'ds', 'dt']) : pick(['oss', 'oss', 'rsg', 'rsg', 'ds', 'ds', 'dt']);   // all'estero niente settore giovanile
@@ -466,7 +466,7 @@ function execCourseTick() {
 function execSwitchOffer() {
   const co = S.coach, age = ageNow();
   if (!co || age < 45 || co.rep < 25 || R() > 0.35) return;
-  const cand = orVac().filter(c => Math.abs([85, 68, 52, 40, 30, 21, 14, 9, 5][c.tier] - co.rep) < 12);
+  const cand = orVac().filter(c => Math.abs(wlAt([85, 68, 52, 40, 30, 21, 14, 9, 5], c) - co.rep) < 12);
   if (!cand.length) return;
   const c = pick(cand), role = coachHas('A') && c.tier <= 3 ? 'dt' : c.tier <= 2 ? 'dt' : 'ds';
   addMsg('Presidente — ' + c.name, `Ti vogliamo dietro la scrivania: ${EROLE[role].toLowerCase()} di ${c.name}`,
@@ -529,7 +529,7 @@ function agyTry(p) {
     !(cur && typeof crBlock === 'function' && crBlock(c.id, cur.id)) && (p.mode === 'up' ? c.tier <= ct && c.str >= o - 2 && c.str <= o + 6 : p.mode === 'play' ? c.str <= o + 1 && c.str >= o - 6 : c.str >= o - 3 && c.str <= o + 5));
   const nm = x.nome + ' ' + x.cognome;
   if (!pool.length) { addMsg('Agenzia', 'Nessuna risposta per ' + nm, 'Per il profilo che cerchi non ho trovato società interessate. Prova un\'altra strada.'); return; }
-  const tgt = pick(pool), sess = typeof mkSess === 'function' ? mkSess(tgt.tier) : { open: true };
+  const tgt = p.mode === 'estero' ? wlAgy(pool, cur) : pick(pool), sess = typeof mkSess === 'function' ? mkSess(tgt.tier) : { open: true };
   const ok = R() < clamp(0.25 + a.rep / 120 + (o - tgt.str + 3) / 20, 0.08, 0.85);
   if (!ok) { addMsg('Agenzia', `${tgt.name}: per ${x.cognome} no`, `${tgt.name} (${lgName(tgt)}) ringrazia ma ${pick(['è coperta nel ruolo', 'cerca un profilo diverso', 'non ha budget', 'vuole vederlo ancora'])}.`); cl.hap = clamp(cl.hap - 2, 0, 100); return; }
   if (!sess.open && !(x.cl < 0)) { addMsg('Agenzia', `${tgt.name} vuole ${x.cognome}`, `${tgt.name} (${lgName(tgt)}) è interessata, ma il mercato è chiuso: se ne riparla all'apertura della sessione. Riproponilo allora.`); cl.hap = clamp(cl.hap + 3, 0, 100); return; }

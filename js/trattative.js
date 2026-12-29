@@ -97,7 +97,7 @@ function ccClean(cc) {
 /* ---------- quanto valgono le clausole ---------- */
 function trExpPres(x, cid) { const c = club(cid); if (!c) return 15; const d = x.ovr - c.str; return d > 1 ? 28 : d > -3 ? 18 : 8; }
 function trExpGol(x, pres) { return pres * ({ A: 0.32, C: 0.1, D: 0.03, P: 0 })[x.ruolo]; }
-function trPObj(k, cid) { const c = club(cid); if (!c) return 0.5; const d = c.str - TIERS[c.tier].base; return k === 'promo' ? (c.tier === 0 || c.nat ? 0.05 : clamp(0.15 + d / 25, 0.03, 0.6)) : clamp(0.7 + d / 25, 0.3, 0.97); }
+function trPObj(k, cid) { const c = club(cid); if (!c) return 0.5; const d = c.str - fxBase(c); return k === 'promo' ? (c.tier === 0 || c.nat ? 0.05 : clamp(0.15 + d / 25, 0.03, 0.6)) : clamp(0.7 + d / 25, 0.3, 0.97); }
 // per la società che vende: quanto valgono (in euro di oggi) le clausole che le offri
 function trClVal(n, x, V) {
   const cl = n.cl; if (!cl) return 0;

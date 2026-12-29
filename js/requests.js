@@ -343,7 +343,7 @@ function agTrasfPlayer(a, M, from) {
   const nC = (evid ? 2 : 1) + (a.q >= 12 ? 1 : 0), sc = p.scouts || (p.scouts = {}), got = [];
   const prefs = (M.pref || []).map(id => club(id)).filter(x => x && x.id !== p.clubId && !M.hits.some(z => z.id === x.id && z.w > M.w - 6));   // V.0.34.0: le squadre che hai indicato, per prime
   for (let i = 0; i < nC && (pool.length || prefs.length); i++) {
-    const x = prefs.length ? prefs.shift() : pool.splice(rint(0, pool.length - 1), 1)[0];
+    const x = prefs.length ? prefs.shift() : pool.splice(wlSpliceIx(pool), 1)[0];
     const ok = R() < clamp(sig((o - x.str + 3) / 3) * agPow(a, 'trasf') * (evid ? 1.15 : 1) * (M.z === 'estero' && x.nat ? 1.1 : 1), 0.05, 0.92);
     const e = sc[x.id] || (sc[x.id] = { i: 0, n: 0 }); e.ag = 1;
     if (ok) e.i = clamp(e.i + rint(22, 40) * (evid ? 1.2 : 1), 0, 100);
@@ -370,12 +370,12 @@ function agTrasfPlayer(a, M, from) {
 function agTrasfJob(a, M, from) {
   const h = agHost(), who = agWho(), evid = M.m === 'evid', rep = h.rep || 0;
   if (M.lastOff && M.w - M.lastOff < 6) return;
-  const p = S.player, pool = orVac().filter(c => c.id !== agClubNow() && c.parent == null && c.tier <= M.cat && agZoneOk(c, M) &&
+  const p = S.player, pool = (M.z === 'estero' || M.z === 'solo' || M.naz && M.naz.length ? [...new Set(orVac().concat(fxJobClubs()))] : orVac()).filter(c => c.id !== agClubNow() && c.parent == null && c.tier <= M.cat && agZoneOk(c, M) &&
     (who === 'coach' ? qualified(c.id, agJobTeam(M), agJobRole(M)) && Math.abs(prestige(c.id, agJobTeam(M), agJobRole(M)) - rep) < 14 : execReq(c.id, agJobRole(M, h)).ok && Math.abs(execPrestige(c.id, agJobRole(M, h)) - rep) < 14) && agTargetOk(c, M));
   if (!pool.length) { if (M.w % 4 === 0) addMsg(from, 'Per ora niente', `Con i paletti che mi hai dato${M.obj && M.obj !== 'any' ? ' (' + AG_OBJ[M.obj].toLowerCase() + ')' : ''} non trovo posti adatti al tuo nome di oggi: prova ad allargare la zona, la categoria o il target.`); return; }
   const ch = (0.07 + a.q / 160) * agPow(a, 'trasf') * (evid ? 1.6 : 1) * (S.week > END_WEEK || S.week < 6 ? 1.6 : 0.7);
   if (R() > ch) { if (M.w % 3 === 0) addMsg(from, 'Resoconto della settimana', `Ho parlato con ${pick(pool).name} e ${pick(pool).name}: ti conoscono, ma per ora hanno ${pick(['già il loro uomo', 'altri profili in testa', 'deciso di aspettare'])}. Continuo.`); return; }
-  const x = pick(pool); M.lastOff = M.w;
+  const x = R() < 0.5 && pool.some(c => c.nat) ? wlJob(pool.filter(c => c.nat)) : pick(pool); M.lastOff = M.w;
   if (who === 'coach') jobOffer(x.id, agJobTeam(M), agJobRole(M), `Ci ha chiamato il tuo procuratore, ${a.n}: ci ha convinti.${M.obj && M.obj !== 'any' ? ' Il progetto è quello che cerchi: ' + AG_OBJ[M.obj].toLowerCase() + '.' : ''} Vorremmo te ${agJobRole(M) === 'capo' ? 'sulla nostra panchina' : 'nel nostro staff'}.`);
   else execOffer(x.id, agJobRole(M, h), `Il tuo procuratore, ${a.n}, ci ha parlato di te: il posto è tuo, se lo vuoi.`);
 }

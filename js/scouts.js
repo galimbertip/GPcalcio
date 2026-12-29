@@ -285,7 +285,7 @@ function scoutMeWeek() {
   const euOk = x => !x.nat || (age >= 16 && typeof FXN !== 'undefined' && FXN[x.nat] && FXN[x.nat].ue && FXL[x.lg] && FXL[x.lg].lv === 0);   // V.0.25.5: all'estero a 16-17 anni solo nell'Unione Europea
   const pool = S.clubs.filter(x => x.id !== c.id && (youth ? (x.parent == null && x.youth > c.youth + 1 && (age >= 16 || cityDist(x, c) < 25) && euOk(x)) : (x.str > c.str - 1 && x.str < o + 7 && (!x.nat || age >= 18))));
   if (!pool.length) return;
-  const x = pick(pool.sort((a, b) => (sc[b.id] ? 1 : 0) - (sc[a.id] ? 1 : 0)).slice(0, 12));
+  const x = youth ? pick(pool.sort((a, b) => (sc[b.id] ? 1 : 0) - (sc[a.id] ? 1 : 0)).slice(0, 12)) : wlSeen(pool, sc); if (!x) return;   // V.0.143.0: chi ti osserva dipende dal peso del tuo campionato
   const e = sc[x.id] || (sc[x.id] = { i: 0, n: 0 }), was = e.i;
   e.n++; e.i = clamp(e.i + (rec.voto - 6.1) * 14 + (rec.g || 0) * 6, 0, 100); e.last = S.season * 60 + S.week;
   const a = typeof agentOf === 'function' && agentOf();

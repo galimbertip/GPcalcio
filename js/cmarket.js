@@ -17,7 +17,7 @@ function cmState() {
   const s = mkSess(c.tier), wk = s.open ? S.season + ':' + s.open.k : '';
   if (s.open && m.win !== wk) {
     // nuova sessione: la società fissa il budget (più alto se si fida di te e se il club è grande)
-    const conf = co.board ? co.board.conf : 55, big = clamp(1 + (c.str - TIERS[c.tier].base) / 10, 0.5, 2.5), win = s.open.k === 'inv' ? 0.45 : 1;
+    const conf = co.board ? co.board.conf : 55, big = clamp(1 + (c.str - fxBase(c)) / 10, 0.5, 2.5), win = s.open.k === 'inv' ? 0.45 : 1;
     const left = Math.max(0, m.budget - m.spent);   // quello che resta (anche gli incassi delle cessioni) rimane a disposizione
     m.base = Math.round(CM_BUDGET[c.tier] * big * (0.6 + conf / 100) * win / 500) * 500; m.carry = Math.round(left / 500) * 500; m.inc = 0;
     m.due = (m.inst || []).shift() || 0; m.budget = Math.max(0, m.base + m.carry - m.due); m.spent = 0;   // rate e riscatti degli acquisti passati

@@ -431,7 +431,7 @@ function* dbMarketG() {
     for (let rep = 0; rep < reps; rep++) {
       const list = rosterOf(c.id), cnt = { P: 0, D: 0, C: 0, A: 0 }; list.forEach(x => cnt[x.ruolo]++);
       const pc = c.id === (typeof presCid === 'function' ? presCid() : null);
-      const base = TIERS[c.tier].base, target = Math.min(c.str * 0.6 + base * 0.4, base + 3) + (pc ? presTargetAdj() : 0) + (typeof fzAdj === 'function' && !pc ? fzAdj(c) : 0);   // chi sale si rinforza, ma senza strafare (il tuo DS segue budget e tetto ingaggi)
+      const base = fxBase(c), target = Math.min(c.str * 0.6 + base * 0.4, base + 3) + (pc ? presTargetAdj() : 0) + (typeof fzAdj === 'function' && !pc ? fzAdj(c) : 0);   // chi sale si rinforza, ma senza strafare (il tuo DS segue budget e tetto ingaggi)
       if (open && list.length > rulesRosa()) { const ul = c.tier >= 3 && c.tier <= 6 && typeof undNeed === 'function' && undNeed(c.tier) ? undRule(c.tier)[1] : 0, nu = ul ? list.filter(x => ageAtNato(x.nato) < ul).length : 0, keepU = ul && nu <= undNeed(c.tier) + 2;   // V.0.42.0: gli under che servono non si svincolano
         const w = list.filter(x => !x.ln && !(keepU && ageAtNato(x.nato) < ul)).sort((a, b) => a.ovr - b.ovr)[0]; if (w) { dbMove(w, -1, 'svincolato'); delete w.w; touched.add(c.id); } continue; }
       for (const r of shuffle(['P', 'D', 'C', 'A'])) {
@@ -439,12 +439,13 @@ function* dbMarketG() {
         const need = cnt[r] < DB_TARGET[r] || (weak && weak.ovr < target - 2.5 && R() < 0.3);
         if (!need) continue;
         let cand = null, t = 'firma';
-        const fr = free[r]; for (let k = descIdx(fr, target + 2.5); k < fr.length; k++) { const x = fr[k]; if (x.ovr < target - 5) break; if (x.cl !== -1) continue; if (c.tier >= 3 && amaFar(c, x)) continue; cand = x; break; }   // V.0.40.0: si parte dal livello giusto invece di scorrere tutti gli svincolati
+        const fr = free[r]; for (let k = descIdx(fr, target + 2.5); k < fr.length; k++) { const x = fr[k]; if (x.ovr < target - 5) break; if (x.cl !== -1) continue; if (c.tier >= 3 && amaFar(c, x)) continue; if (c.nat && x.h && x.h.length && S.clubs[x.h[x.h.length - 1][1]] && wlNo(c, S.clubs[x.h[x.h.length - 1][1]])) continue; cand = x; break; }   // V.0.40.0: si parte dal livello giusto invece di scorrere tutti gli svincolati
         if (!cand && open && R() < 0.6) {
           const arr = byRole[r], from = lowIdx(arr, target - 1), to = lowIdx(arr, target + 3.5), pool = [];
           for (let k = from, lim = from + Math.min(to - from, 60); k < lim && pool.length < 8; k++) {   // V.0.40.0: al massimo 60 tentativi a caso (prima anche decine di migliaia)
             const x = arr[(from + Math.floor(R() * (to - from)))]; if (!x || x.cl < 0 || x.cl === c.id || x.cl === mine || x.noSell || x.ln || x.pre) continue;
-            const z = club(x.cl); if (z.str >= target - 0.5 || Math.abs(z.tier - c.tier) > 2 || !T[z.tier].open) continue;
+            const z = club(x.cl); if ((z.str >= target - 0.5) && (x.ovr > z.str - 3 || R() > 0.25) || Math.abs(z.tier - c.tier) > 2 || !T[z.tier].open) continue;
+            if (typeof wlNo === 'function' && wlNo(c, z)) continue;   // V.0.143.0: il mercato fra paesi segue il peso dei campionati
             let nr = 0; for (const y of rosterOf(z.id)) if (y.ruolo === r) nr++; if (nr <= XI_N[r] + 1) continue;
             if (typeof crBlock === 'function' && crBlock(c.id, z.id)) continue;   // V.0.89.0: tra rivali storici non si tratta (per ultimo: è il controllo più lungo)
             if (c.tier >= 3 && amaFar(c, x)) continue;

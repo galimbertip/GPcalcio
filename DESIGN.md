@@ -2066,6 +2066,18 @@ Primo paese estero completo con i club veri, al posto di quelli inventati.
 - **Carriere già iniziate.** La nazionalità scritta a mano diventa un paese (`orMigra`); se non era italiana resta anche il passaporto italiano, e chi giocava per l'Italia continua.
 - Corretto: «girone undefined» nel messaggio di inizio stagione dei campionati esteri.
 
+## V.0.143.0 — il peso dei campionati
+
+- **La forza (`js/forza.js`).** Ogni livello di ogni paese sta sulla stessa scala delle squadre: `wlOf(club)` è a metà fra la base del campionato e la media di chi ci gioca oggi (si ricalcola ogni tre mesi). `wlNum` la dà da 1 a 100 (Premier 100, Serie A 93, Serie B 80, Serie C 68), `wlLike` la traduce («vale la Serie B», «fra Serie B e Serie C»), `wlTier`/`wlAt` prendono un valore fra due categorie.
+- **Offerte dall'estero (`wlOffer`, chiamata da `fxOffers`).** Prima una società a caso nel mondo, anche una regionale svizzera per un dilettante di Promozione. Adesso estrazione pesata (`wlW`): prime divisioni, poi seconde; di più i paesi del proprio passaporto o della stessa lingua; i dilettanti solo vicino a casa. Chi trova poco spazio o gioca male (`wlFatica`) riceve lo stesso proposte, soprattutto da prime e seconde divisioni di paesi più piccoli. Se un tesseramento è vietato (`orVieto`) si cerca un'altra società.
+- **Chi ti osserva e chi sente il procuratore:** stessa pesatura (prima gli osservatori erano sempre delle stesse dodici società).
+- **Mercato delle altre squadre.** L'obiettivo di rosa dei club esteri usa la forza vera del campionato, non la categoria italiana più vicina; fra paesi diversi si compra tanto più quanto il campionato è forte (`wlNo`); chi è molto sotto il livello della sua squadra può scendere.
+- **I campionati esteri non crescono più da soli.** Guadagnavano circa un punto a stagione: adesso si riallineano come le categorie italiane (con più calma, per le partite già iniziate).
+- **Panchine, scrivanie, agenzia.** Il prestigio di un club estero segue la sua forza; nelle prime divisioni più piccole serve un po' meno nome (`wlDoor`). Il mandato del procuratore «estero» trova davvero posti all'estero per allenatori e dirigenti.
+- **Gol e presenze.** Le righe dello storico ricordano la forza del campionato (`fz`); la carta «Quanto valgono i tuoi numeri» in Carriera li traduce in Serie A. Contano per la reputazione e per i punti da ex calciatore e da allenatore nelle graduatorie.
+- **Scarpa d'Oro** (2 punti a gol nei cinque campionati europei più forti, 1,5 negli altri), nelle notizie di fine stagione e nell'albo d'oro.
+- **Dove si vede:** «La forza dei campionati» nella pagina Campionati, e una riga in ogni offerta.
+
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
   - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0), ~~Emilia-Romagna~~ (V.0.113.0), ~~Toscana~~ (V.0.114.0), ~~Umbria~~ (V.0.104.0, senza Terza), ~~Marche~~ (V.0.115.0), ~~Lazio~~ (V.0.116.0), ~~Abruzzo~~ e ~~Molise~~ (V.0.117.0, in Molise non c'è la Terza), ~~Campania~~ (V.0.118.0), ~~Puglia~~ (V.0.119.0), ~~Basilicata~~ (V.0.105.0, controllata in V.0.120.0: non c'è la Terza), ~~Calabria~~ (V.0.120.0), ~~Sicilia~~ (V.0.121.0), ~~Sardegna~~ (V.0.122.0). Dove Promozione e Prima sono parziali si completano nello stesso giro.
@@ -2137,7 +2149,9 @@ Primo paese estero completo con i club veri, al posto di quelli inventati.
 - **Dalle note del 29/12, in ordine di lavoro:**
   - ~~**Eventi pesati per età e ruolo**, coppiette a 13-14 anni, amicizie che diventano amore, la regione della Rappresentativa.~~ (V.0.141.0)
   - ~~**Le origini.** Alla creazione paese e città di nascita e di residenza, non solo l'Italia, e una seconda nazionalità, con effetti veri.~~ (V.0.142.0) Resta: le rappresentative regionali, la scuola e gli esami degli altri paesi; il posto da extracomunitario anche nel mercato di DS e presidenti e delle IA; l'ambientamento di un allenatore o dirigente straniero in Italia.
-  - **Il peso dei campionati.** Ogni campionato ha una forza, confrontabile fra paesi: chi fatica in Serie C può giocare in Serie A o B di un paese minore, e un protagonista di là può arrivare qui in una categoria più bassa. Vale per le offerte al giocatore, per il mercato delle IA, per allenatori, DS e procuratori, e per la valutazione di gol e presenze.
+  - ~~**Il peso dei campionati.** Ogni campionato ha una forza, confrontabile fra paesi: per le offerte, il mercato, allenatori, DS e procuratori, gol e presenze.~~ (V.0.143.0)
+  - **Nomi da ripulire** nei campionati esteri: «(plays in …)» in qualche club rumeno, livelli ripetuti («Srpska liga — Srpska liga — Girone D»), con la rinomina nelle partite già iniziate.
+  - **I paesi davvero piccoli** (Malta, Albania, Lussemburgo, Irlanda, Cipro, Slovenia…), almeno la prima divisione con i club veri: è lì che chi fatica in Serie C gioca in Serie A.
   - **Il sesso del protagonista.** Da chiarire con Paolo se si vuole anche una protagonista (calcio femminile: campionati, club e nazionali propri) o solo eventi che tengano conto del sesso delle persone.
 
 ## Note tecniche

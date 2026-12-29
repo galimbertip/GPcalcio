@@ -1,7 +1,7 @@
 /* GPverse — Novanta — motore di gioco */
 'use strict';
 
-const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.142.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.143.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -872,7 +872,7 @@ function processPlayerMatch(pm) {
     if (pm.senior) s.presPS++;
     const cs = S.clubStats[pm.clubId] || (S.clubStats[pm.clubId] = { pres: 0, gol: 0, stagioni: [] });
     cs.pres++; cs.gol += rec.g;
-    p.rep = clamp(p.rep + (rec.voto - 6.3) * 0.02 * (pm.senior ? (10 - S.clubs[pm.clubId].tier) / 3 : 0.3), 0, 100);
+    p.rep = clamp(p.rep + (rec.voto - 6.3) * 0.02 * (pm.senior ? (10 - wlT(S.clubs[pm.clubId])) / 3 : 0.3), 0, 100);
     p.fid = clamp(p.fid + (rec.voto - 6.2) * 1.5, 0, 100);
     if (typeof matchDiscipline === 'function') matchDiscipline(rec, pm);
   } else if (pm.why === 'squalificato' || (pm.why === 'infortunato' && p.squal > 0)) {   // la squalifica si sconta nelle partite della squadra, anche da infortunato
