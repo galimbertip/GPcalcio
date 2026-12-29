@@ -301,6 +301,7 @@ function amaFixTowns(fix) {
     if (S && S.player && !S.mig1420 && typeof orMigra === 'function') { S.mig1420 = 1; orMigra(); }
     if (S && S.player && S.vita && !S.mig1440 && typeof lgMigra === 'function') { S.mig1440 = 1; lgMigra(); }   // V.0.144.0: di chi sono i figli, gli ex   // V.0.142.0: la nazionalità scritta a mano diventa un paese
     if (S && S.player && S.clubs && !S.mig1460 && typeof pnMigra === 'function') { S.mig1460 = 1; pnMigra(); }   // V.0.146.0: partner, ex e amici sono persone con nome e cognome
+    if (S && S.msgs) S.msgs.forEach(m => { if (m.ev === 'bz_allarga' && m.state === 'open' && !(m.data || {}).what) { m.state = 'done'; m.read = 1; m.title = 'Nessuna novità: ' + ((m.data || {}).n || 'l\'attività'); } });   // V.0.148.0: proposte vuote già in Posta
     if (S && S.clubs && typeof fxNew === 'function' && fxNew() && typeof DB !== 'undefined' && DB) DB._idx = null;   // V.0.145.0: i paesi piccoli
     if (S && S.clubs && typeof fxRealize === 'function' && fxRealize() && typeof DB !== 'undefined' && DB) DB._idx = null;
   } catch (e) { console.error(e); }

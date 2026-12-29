@@ -142,7 +142,8 @@ function pnTheir(n, x) {   // «Elisa» da solo: chi è, fra quelli che conosci
   const v = S.vita; if (!v) return null; const d = (x && x.data) || {}, a = (v.amici || []).concat(v.persi || []);
   const h = d.id && a.find(z => z.id === d.id && z.n === n); if (h) return { f: h.n + ' ' + h.c, w: 'v:' + h.id };
   for (const o of [v.partner, v.cotta]) if (o && o.n === n) return pnLife(n, o.g);
-  const fr = v.fam && v.fam.fr.concat(v.fam.gen).find(z => z.n === n || z.r === n.toLowerCase()); if (fr && (!d.id || d.id === fr.id)) return { f: fr.n + ' ' + fr.c, w: 'v:' + fr.id };
+  const fam = v.fam ? v.fam.fr.concat(v.fam.gen) : [], known = d.id && fam.concat(a).some(z => z.id === d.id);   // d.id può essere anche quello di un'attività
+  const fr = fam.find(z => z.n === n || z.r === n.toLowerCase()); if (fr && (!known || d.id === fr.id)) return { f: fr.n + ' ' + fr.c, w: 'v:' + fr.id };
   const k = (v.figli || []).find(z => z.n === n); if (k) return vitaAge(k.b) < 6 ? null : { f: n + ' ' + (S.player.cognome || ''), w: 'k:' + n };
   const f = a.find(z => z.n === n); if (f) return { f: f.n + ' ' + f.c, w: 'v:' + f.id };
   const e = (v.ex || []).find(z => z.n === n); if (e || (d.n === n && d.g)) return pnLife(n, e ? e.g : d.g);

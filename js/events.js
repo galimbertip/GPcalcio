@@ -419,7 +419,8 @@ function evText(v, c, d) { return typeof v === 'function' ? v(c, d) : v; }
 function spawnEvent(ev, data) {
   const c = evCtx(); let d = data || {};
   if (ev.prep) { const r = ev.prep(c, d); if (!r) return false; d = r; }
-  addMsg(evText(ev.from, c, d), evText(ev.t, c, d), evText(ev.b, c, d),
+  const from = evText(ev.from, c, d), t = evText(ev.t, c, d), b = evText(ev.b, c, d); if (!String(b || '').trim()) return false;   // V.0.148.0: niente decisioni senza un testo che le spieghi
+  addMsg(from, t, b,
     { type: 'event', state: 'open', ev: ev.k, data: d, opts: ev.o.map(o => evText(o[0], c, d)), exp: Math.min(52, S.week + 1) });
   return true;
 }
