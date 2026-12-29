@@ -275,7 +275,7 @@ function fxOffers(intensity, has) {
   // settori giovanili europei: solo dai 16 anni, solo Unione Europea, solo i ragazzi molto forti
   if (p.status === 'youth' && age >= 16 && age < 18.5) {
     const cur = youthStrAt(c, age);
-    const l = S.clubs.filter(x => x.nat && FXN[x.nat].ue && FX_YCAT[x.nat] && FXL[x.lg] && FXL[x.lg].lv === 0 && !has(x.id) && youthStrAt(x, age) > cur + 1 && youthStrAt(x, age) < o + 1.5);
+    const l = S.clubs.filter(x => x.nat && !(c && c.nat === x.nat) && FXN[x.nat].ue && FX_YCAT[x.nat] && FXL[x.lg] && FXL[x.lg].lv === 0 && !has(x.id) && youthStrAt(x, age) > cur + 1 && youthStrAt(x, age) < o + 1.5);
     if (l.length && R() < 0.012 * intensity * clamp(1 + (pf - 6.5), 0.5, 2.5)) {
       const x = pick(l), n = natOf(x);
       addMsg('Osservatori — ' + x.name, 'Dall\'estero: ' + x.name, `Gli osservatori di ${x.name} (${lgName(x)}, ${n.paese}) ti seguono da mesi e ti vorrebbero nel loro settore giovanile. A 16-17 anni si può andare solo in un paese dell'Unione Europea: vivresti nella loro residenza per i ragazzi, a scuola in ${n.lingua}.`,
@@ -285,9 +285,9 @@ function fxOffers(intensity, has) {
   }
   if (!(p.status === 'senior' || p.status === 'free') || age < 18) return;
   // prima squadra: chi gioca bene e ha il livello per quel campionato
-  const l = S.clubs.filter(x => x.nat && !has(x.id) && x.id !== c?.id && x.str <= o + 3 && x.str >= o - 6);
+  const l = S.clubs.filter(x => x.nat && !(c && c.nat === x.nat) && !has(x.id) && x.id !== c?.id && x.str <= o + 3 && x.str >= o - 6);
   if (!l.length) return;
-  const chance = 0.018 * intensity * clamp(1 + (pf - 6.4) * 1.5, 0.3, 3) * (p.rep > 40 ? 1.5 : 1) * (c && c.nat ? 2.5 : 1);
+  const chance = 0.018 * intensity * clamp(1 + (pf - 6.4) * 1.5, 0.3, 3) * (p.rep > 40 ? 1.5 : 1) * (c && c.nat ? 1.6 : 1);   // V.0.142.0: le offerte del paese dove giochi arrivano già da genOffers
   if (R() >= chance) return;
   const x = pick(l), n = natOf(x), sal = Math.round(salaryFor(Math.min(x.tier, 2), o) * fxSal(x) * rnd(0.9, 1.3) / 100) * 100, years = age < 24 ? rint(2, 4) : age > 32 ? 1 : rint(1, 3);
   if (typeof pOfferRoute === 'function' && pOfferRoute(x, years, sal)) return;   // sotto contratto: prima si accordano le società

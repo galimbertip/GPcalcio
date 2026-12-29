@@ -289,12 +289,11 @@ function lgPickBind(c) {
 
 /* ================= creazione personaggio ================= */
 function showCreate() {
-  CREATE = CREATE || { modo: 'calciatore', nome: pick(NOMI), cognome: pick(COGNOMI), sopr: '', citta: 'Milano', luogo: '', naz: 'Italiana',
+  CREATE = CREATE || { modo: 'calciatore', nome: pick(NOMI), cognome: pick(COGNOMI), nomeAuto: 1, sopr: '', citta: 'Milano', luogo: '', casaN: 'ITA', luogoN: 'ITA', naz: 'ITA', naz2: '',
     giorno: rint(1, 28), mese: rint(1, 12), eta: 5, etaAll: 35, piede: 'destro', altezza: 180, ruolo: 'C', numero: 10, destino: 'casuale', studio: 'diploma', passato: 'dilettante' };
   const c = CREATE;
   const modes = [['calciatore', 'Calciatore', 'Dai Piccoli Amici al ritiro', true], ['allenatore', 'Allenatore', 'Dalla gavetta alla panchina', true],
     ['dirigente', 'Dirigente', 'Osservatore, DS, direttore tecnico', true], ['presidente', 'Presidente', 'Compri un club e lo guidi', true], ['procuratore', 'Procuratore', 'Scopri talenti, li porti nei club, tratti i contratti', true]];
-  const cityOpts = CITIES.map(x => x[0]).sort((a, b) => a.localeCompare(b, 'it')).map(n => `<option value="${esc(n)}">`).join('');   // V.0.25.2: tutti i comuni italiani
   const mesi = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
   document.body.innerHTML = `<div class="screen">
    <div class="row" style="justify-content:space-between">${logoHTML()}<button id="bBack">← Indietro</button></div>
@@ -307,11 +306,7 @@ function showCreate() {
        <div><label>Cognome</label><input id="cognome" value="${esc(c.cognome)}" maxlength="24"></div>
        <div><label>Soprannome (facoltativo)</label><input id="sopr" value="${esc(c.sopr)}" maxlength="20"></div>
      </div>
-     <div class="f3">
-       <div><label>Comune dove vivi</label><input id="citta" list="cittaL" value="${esc(c.citta)}" placeholder="scrivi il comune" autocomplete="off"><datalist id="cittaL">${cityOpts}</datalist></div>
-       <div><label>Luogo di nascita</label><input id="luogo" value="${esc(c.luogo)}" placeholder="come la città" maxlength="30"></div>
-       <div><label>Nazionalità</label><input id="naz" value="${esc(c.naz)}" maxlength="24"></div>
-     </div>
+     ${orCreaHTML(c)}
      <div class="f3">
        <div><label>Giorno di nascita</label><input id="giorno" type="number" min="1" max="28" value="${c.giorno}"></div>
        <div><label>Mese di nascita</label><select id="mese">${mesi.map((m, i) => `<option value="${i + 1}" ${c.mese === i + 1 ? 'selected' : ''}>${m}</option>`).join('')}</select></div>
@@ -325,7 +320,7 @@ function showCreate() {
      <div class="f2">
        <div><label>Ti piacciono</label><select id="orient">${[['f', 'le ragazze'], ['m', 'i ragazzi'], ['b', 'le ragazze e i ragazzi'], ['?', 'lo scoprirò crescendo']].map(([k, n]) => `<option value="${k}" ${(c.orient || 'f') === k ? 'selected' : ''}>${n}</option>`).join('')}</select>
          <div class="mute" style="font-size:.78rem;margin-top:4px">Conta per la vita sentimentale. Negli anni può cambiare.</div></div>
-       <div><label>Squadra del cuore</label><select id="cuore"><option value="">quella della mia città (o la più vicina)</option><option value="-" ${c.cuore === '-' ? 'selected' : ''}>nessuna in particolare</option>${[0, 1, 2].map(t => `<optgroup label="${TIERS[t].name}">${(REAL_CLUBS[t] || []).map(x => x[0]).filter(n => !/Under 23/.test(n)).sort().map(n => `<option ${c.cuore === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}</optgroup>`).join('')}</select>
+       <div><label>Squadra del cuore</label><select id="cuore"><option value="">quella della mia città (o la più vicina)</option><option value="-" ${c.cuore === '-' ? 'selected' : ''}>nessuna in particolare</option>${c.casaN && c.casaN !== 'ITA' && FXN[c.casaN] ? fxLevels(FXN[c.casaN]).slice(0, 2).map(ls => `<optgroup label="${esc(nazName(c.casaN) + ' · ' + ls[0].lvName)}">${ls.flatMap(l => l.clubs.map(x => x[0])).sort().map(n => `<option ${c.cuore === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}</optgroup>`).join('') : ''}${[0, 1, 2].map(t => `<optgroup label="${TIERS[t].name}">${(REAL_CLUBS[t] || []).map(x => x[0]).filter(n => !/Under 23/.test(n)).sort().map(n => `<option ${c.cuore === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}</optgroup>`).join('')}</select>
          <div class="mute" style="font-size:.78rem;margin-top:4px">Le sue rivali non ti amano, e tu non ami loro.</div></div>
      </div>
    </div>
@@ -361,16 +356,21 @@ function showCreate() {
           : 'Parti da adulto, senza giovanili alle spalle: dovrai convincere qualche squadra dilettante.';
   };
   $('#eta').oninput = hint; hint(); lgPickBind(c);
-  document.querySelectorAll('.mode').forEach(b => b.onclick = () => { if (!b.disabled) { c.modo = b.dataset.m; showCreate(); } });
-  $('#bBack').onclick = () => { CREATE = null; showTitle(); };
-  $('#bGo').onclick = () => {
-    for (const k of ['nome', 'cognome', 'sopr', 'citta', 'luogo', 'naz', 'piede', 'ruolo', 'destino', 'studio', 'passato', 'patr', 'orient', 'cuore']) if ($('#' + k)) c[k] = $('#' + k).value.trim();
+  const read = () => {   // V.0.142.0: cambiando tipo di partita o paese non si perde quello che hai già scritto
+    for (const k of ['nome', 'cognome', 'sopr', 'citta', 'casaN', 'luogoN', 'luogo', 'naz', 'naz2', 'piede', 'ruolo', 'destino', 'studio', 'passato', 'patr', 'orient', 'cuore']) if ($('#' + k)) c[k] = $('#' + k).value.trim();
     for (const k of ['giorno', 'mese', 'numero', 'altezza']) c[k] = +$('#' + k).value;
     if (c.modo === 'allenatore' || c.modo === 'dirigente' || c.modo === 'presidente' || c.modo === 'procuratore') c.etaAll = +$('#eta').value; else c.eta = +$('#eta').value;
-    if (!c.nome || !c.cognome) { toast('Inserisci nome e cognome'); return; }
-    { const ct = cityOf(c.citta); if (!ct) { toast('Scegli il comune dall\'elenco: ' + (c.citta || 'vuoto') + ' non c\'è'); return; } c.citta = ct[0]; }
-    c.giorno = clamp(c.giorno || 1, 1, 28);
     LG_NEW = lgPickRead(c);
+  };
+  const redo = () => { const y = window.scrollY; read(); showCreate(); window.scrollTo(0, y); };
+  orCreaBind(c, redo);
+  document.querySelectorAll('.mode').forEach(b => b.onclick = () => { if (!b.disabled) { read(); c.modo = b.dataset.m; showCreate(); } });
+  $('#bBack').onclick = () => { CREATE = null; showTitle(); };
+  $('#bGo').onclick = () => {
+    read();
+    if (!c.nome || !c.cognome) { toast('Inserisci nome e cognome'); return; }
+    { const ct = c.casaN !== 'ITA' ? (l => { const x = l.find(n => n === c.citta) || l.find(n => cityKey(n) === cityKey(c.citta)); return x ? [x] : null; })(orCittaL(c.casaN)) : cityOf(c.citta); if (!ct) { toast('Scegli la città dall\'elenco: ' + (c.citta || 'vuoto') + ' non c\'è'); return; } c.citta = ct[0]; }
+    c.giorno = clamp(c.giorno || 1, 1, 28);
     // anno di nascita: età compiuta al 1° settembre 2026
     const after = c.mese > 9 || (c.mese === 9 && c.giorno > 1);
     const eta = c.modo === 'allenatore' || c.modo === 'dirigente' || c.modo === 'presidente' || c.modo === 'procuratore' ? c.etaAll : c.eta;
@@ -633,8 +633,8 @@ VIEWS.gioc = () => {
   return `${plHero({ nome: p.nome, cognome: p.cognome, ruolo: p.ruolo, lato: p.lato, ovr: ovr(), at: p.attrs, naz: p.naz, naz2: p.naz2, me: 1 }, myc, { age: ageNow(), num: p.maglia || '' })}<div class="grid">
    <div class="card"><h3>Dati personali</h3><div class="kv">
      <span>Nome</span><span>${esc(p.nome)} ${esc(p.cognome)}</span>${p.sopr ? `<span>Soprannome</span><span>${esc(p.sopr)}</span>` : ''}
-     <span>Nato il</span><span>${new Date(p.nascita).toLocaleDateString('it-IT')} a ${esc(p.luogo)}</span><span>Età</span><span>${ageNow()} anni</span>
-     <span>Nazionalità</span><span>${esc(p.naz)}</span><span>Vive a</span><span>${typeof vaWhere === 'function' && S.vita && vaWhere() && vaWhere() !== p.citta ? esc(vaWhere()) + ' <span class="mute">(i tuoi sono a ' + esc(p.citta) + ')</span>' : esc(p.citta)}</span>
+     <span>Nato il</span><span>${new Date(p.nascita).toLocaleDateString('it-IT')} a ${esc(p.luogo)}${p.luogoN && p.luogoN !== 'ITA' ? ' (' + esc(nazName(p.luogoN)) + ')' : ''}</span><span>Età</span><span>${ageNow()} anni</span>
+     ${orDatiHTML()}<span>Vive a</span><span>${typeof vaWhere === 'function' && S.vita && vaWhere() && vaWhere() !== p.citta ? esc(vaWhere()) + ' <span class="mute">(i tuoi sono a ' + esc(p.citta) + ')</span>' : esc(p.citta)}</span>
      ${typeof rcvLocked === 'function' && rcvLocked() ? rcvRowHTML() : `<span>Ruolo</span><span><select id="ruoloSel" style="width:auto">${Object.entries(ROLES).map(([k, r]) => `<option value="${k}" ${p.ruolo === k ? 'selected' : ''}>${r.name}</option>`).join('')}</select></span>`}
      ${p.ruolo !== 'P' && !(typeof rcvLocked === 'function' && rcvLocked()) ? `<span>Posizione preferita</span><span><select id="posSel" style="width:auto">${Object.keys(PG).filter(k => PG_R[k] === p.ruolo).map(k => `<option value="${k}" ${myNat() === k ? 'selected' : ''}>${PG[k]}</option>`).join('')}</select> <span class="mute" style="font-size:.8rem">dai Giovanissimi in su (calcio a 11)</span></span>` : ''}
      ${ageNow() >= 12 ? `<span>Interpretazione del ruolo</span><span>${typeof myStyleSel === 'function' ? myStyleSel() : ''} <span class="mute" style="font-size:.78rem">${(() => { const f = typeof myStyleFx === 'function' ? myStyleFx() : [1, 1]; return f[0] > 1.05 ? 'segni di più' : f[1] > 1.05 ? 'fai segnare di più' : 'equilibrato'; })()}</span></span>` : ''}
@@ -1620,6 +1620,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
+  ['V.0.142.0', ['Le origini: quando crei il personaggio scegli il paese e la città dove vivi, anche all\'estero, dove sei nato, la nazionalità e la seconda nazionalità. In tutte le modalità', 'Se cresci all\'estero cominci da una società vicino a casa tua, con i campionati giovanili, i provini, la famiglia e gli amici di quel paese', 'Giochi per la Nazionale del tuo passaporto. Con due passaporti puoi scegliere, finché non esordisci con la maggiore', 'Senza passaporto comunitario le squadre hanno i posti contati, e in Inghilterra serve il permesso di lavoro. Dopo anni nello stesso paese puoi chiedere la cittadinanza']],
   ['V.0.141.0', ['Le storie da ragazzi: dai 13 anni ci si può mettere insieme davvero, con il primo bacio, le gelosie, San Valentino e i tuoi che lo scoprono. Può finire, oppure durare fino a quando siete grandi (pagina Vita)', 'Dalle amicizie può nascere un amore, da ragazzi e da adulti, in tutte le modalità: conta il tempo che passate insieme, e a volte è l\'altra persona a dirtelo', 'Imprevisti più adatti a te: contano età e ruolo, con 28 situazioni nuove per portieri, difensori, centrocampisti, attaccanti e per le diverse età. Da minorenne niente più macchina, multe o notti fuori', 'La Rappresentativa ha il nome della regione: è quella dove sei tesserato, non quella dove sei nato, e prende i ragazzi dei dilettanti']],
   ['V.0.140.0', ['La stessa carriera su telefono, portatile e PC: Menu → Collega questo dispositivo. Serve un tuo repository GitHub privato; le carriere partono già criptate', 'Quando apri il gioco ti dice se su un altro dispositivo sei più avanti e ti fa continuare da lì', 'Se hai giocato su due dispositivi separatamente non si sovrascrive niente: scegli tu quale tenere. C\'è anche la copia precedente']],
   ['V.0.139.5', ['Trovato il blocco del 1° luglio alla scritta «Le panchine»: nelle carriere con tante squadre senza allenatore, o tanti allenatori liberi, la ricerca durava minuti; ora è immediata']],

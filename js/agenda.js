@@ -14,7 +14,7 @@ function agFestaW() { const y = S.season; return { natale: agWeekOf(new Date(y, 
 
 // è nel giro della nazionale (giocatore): convocato nell'ultimo anno
 function agConvLikely() { const p = S.player; return !!(p && p.convS && bondNow() - p.convS <= 52); }
-{ const _am = addMsg; addMsg = function (from, title) { try { if (vitaWho() === 'player' && /^(FIGC|Federazione)/.test(from || '') && /^Convocat/.test(title || '')) S.player.convS = bondNow(); } catch (x) {} return _am.apply(this, arguments); }; }
+{ const _am = addMsg; addMsg = function (from, title) { try { if (vitaWho() === 'player' && /^(FIGC|Federazione)| — (Under \d\d|Nazionale maggiore)$/.test(from || '') && /^Convocat/.test(title || '')) S.player.convS = bondNow(); } catch (x) {} return _am.apply(this, arguments); }; }
 
 function agComp() {
   const who = vitaWho(), cid = typeof myClubNow === 'function' ? myClubNow() : null; if (cid == null) return null;

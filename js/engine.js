@@ -1,7 +1,7 @@
 /* GPverse — Novanta — motore di gioco */
 'use strict';
 
-const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.141.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.142.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -297,13 +297,14 @@ function youthPromoteRelegate() {
   return out;
 }
 function youthCompFor(c, cat) {
-  if (c.nat && typeof fxYouthComp === 'function') return fxYouthComp(c, cat);
+  if (c.nat && typeof fxYouthComp === 'function' && !(typeof orYouthIta === 'function' && orYouthIta(c, cat))) return fxYouthComp(c, cat);
   const pro = TIERS[c.tier].pro;
   const lv = cat.base ? null : ylvl(c, cat.key);
   let pool = ytc().filter(x => x.id !== c.id && (pro ? TIERS[x.tier].pro : (!TIERS[x.tier].pro && (lv == null ? Math.abs(x.tier - c.tier) <= 2 : ylvl(x, cat.key) === lv))));
   if (!(pro && cat.d >= 15)) pool.sort((a, b) => cityDist(a, c) - cityDist(b, c));
   else pool.sort((a, b) => cityDist(a, c) - cityDist(b, c) + (R() - 0.5) * 20);
   const n = cat.base ? 10 : (pro ? 16 : 12);
+  if (c.nat && pool.length < n - 1) pool = pool.concat(ytc().filter(x => x.id !== c.id && !pool.includes(x)).sort((a, b) => cityDist(a, c) - cityDist(b, c)));   // V.0.142.0: nei paesi con poche società si allarga il giro
   const teams = [c.id].concat(pool.slice(0, n - 1).map(x => x.id));
   const age = cat.d - 0.6;
   const str = {}; teams.forEach(id => str[id] = Math.round(S.clubs[id].youth * interp(AGE_CURVE, age) * 10) / 10);
@@ -1110,7 +1111,7 @@ function genOffers(intensity) {
       if (R() < chance * (sk && nearSk(x) ? 4 : 1)) {
         made++;
         const years = age < 24 ? rint(2, 4) : age > 32 ? 1 : rint(1, 3);
-        const sal = Math.round(salaryFor(x.tier, o) * rnd(0.85, 1.15) * (1 + agq * 0.004) / 100) * 100;
+        const sal = Math.round(salaryFor(x.tier, o) * rnd(0.85, 1.15) * (1 + agq * 0.004) * (x.nat ? fxSal(x) : 1) / 100) * 100;
         if (typeof pOfferRoute === 'function' && pOfferRoute(x, years, sal)) continue;   // sei sotto contratto: l'offerta passa dalla tua società
         addMsg('Direttore sportivo — ' + x.name, 'Offerta di contratto: ' + x.name,
           `${x.name} (${lgName(x)}) ti offre un contratto di ${years} ${years > 1 ? 'anni' : 'anno'}` +
@@ -1510,7 +1511,7 @@ function newSeason() {
     addMsg('Settore giovanile — ' + myClub().name, 'Nuova stagione ' + seasonLabel(S.season), `Quest'anno giochi ${/^Primavera|^Juniores/.test(yc.name) ? 'nella' : /^[AEIOU]/.test(yc.name) ? 'negli' : 'nei'} ${yc.name} (${yc.u}). Campionato: ${S.youth.name.split(' · ')[1] || S.youth.name}.`);
   } else if (p.status === 'senior') {
     const c = myClub();
-    addMsg('Segreteria — ' + c.name, 'Nuova stagione ' + seasonLabel(S.season), `Si riparte: ${c.name} gioca in ${lgName(c)}${TIERS[c.tier].gironi > 1 ? ' (girone ' + GIRONI[c.girone] + ')' : ''}.`);
+    addMsg('Segreteria — ' + c.name, 'Nuova stagione ' + seasonLabel(S.season), `Si riparte: ${c.name} gioca in ${lgName(c)}${!c.nat && TIERS[c.tier].gironi > 1 ? ' (girone ' + GIRONI[c.girone] + ')' : ''}.`);
   }
 }
 
@@ -1533,7 +1534,7 @@ function newGame(cfg) {
   S = { v: GAME.version, season: 2026, week: 1, msgs: [], msgId: 0, hist: [], clubStats: {}, myRes: [], env: { sum: 0, n: 0 }, freeWeeks: 0,
     ss: { pres: 0, presPS: 0, min: 0, gol: 0, ass: 0, voti: [], team: 0 } };
   S.clubs = genWorld(); assignGironi();
-  const city = cityOf(cfg.citta) || CITIES[0];
+  const city = (typeof orCity === 'function' && orCity(cfg)) || cityOf(cfg.citta) || CITIES[0], casaN = city[2] != null && cfg.casaN && cfg.casaN !== 'ITA' ? cfg.casaN : null;   // V.0.142.0: si può crescere all'estero
   // potenziale nascosto
   let pa;
   if (cfg.destino === 'fenomeno') pa = 76 + 22 * R();
@@ -1544,8 +1545,9 @@ function newGame(cfg) {
   pa = clamp(pa, 15, 99);
   const start = pa * interp(AGE_CURVE, A + 0.3) * (A <= 6 ? rnd(0.85, 1.05) : A >= 10 ? rnd(0.5, 0.85) : rnd(0.75, 1));
   S.player = {
-    nome: cfg.nome, cognome: cfg.cognome, sopr: cfg.sopr || '', nascita: cfg.nascita, luogo: cfg.luogo || city[0], naz: cfg.naz || 'Italiana',
-    citta: city[0], geo: city[1], lon: LON[city[0]] || 12, piede: cfg.piede, altezza: cfg.altezza, ruolo: cfg.ruolo, numero: cfg.numero, modo: 'calciatore',
+    nome: cfg.nome, cognome: cfg.cognome, sopr: cfg.sopr || '', nascita: cfg.nascita, luogo: cfg.luogo || city[0], luogoN: cfg.luogoN || casaN || 'ITA',
+    naz: typeof orNazCode === 'function' ? orNazCode(cfg.naz) : 'ITA', naz2: cfg.naz2 && cfg.naz2 !== cfg.naz ? orNazCode(cfg.naz2) : null, casaN,
+    citta: city[0], geo: city[1], lon: casaN ? city[2] : LON[city[0]] || 12, piede: cfg.piede, altezza: cfg.altezza, ruolo: cfg.ruolo, numero: cfg.numero, modo: 'calciatore',
     attrs: makeAttrs(clamp(start, 4, 95), cfg.ruolo), pa, pa0: pa, startAge: A, destino: cfg.destino,
     morale: 70, cond: 100, injury: 0, injuryName: '', rep: 0, money: 0, trofei: [],
     clubId: null, status: 'free', contract: null, callUp: false, train: { pres: 'sempre', imp: 'norm', extra: 'none' }, fid: 50,

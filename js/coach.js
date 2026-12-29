@@ -146,8 +146,8 @@ function refreshVacancies(n) {
   while (n > 0 && tries++ < 400) {
     const near = R() < 0.55, fx = !near && R() < 0.3 ? fxJobClubs() : null;   // V.0.28.0: panchine all'estero
     const fxY = fx && R() < 0.4 ? fx.filter(fxYouthOk) : null;   // V.0.28.1: anche i settori giovanili esteri
-    let c = fxY && fxY.length ? pick(fxY) : fx && fx.length ? pick(fx) : pick(itc());
-    if (near) { const l = itc().filter(x => cityDist(x, p) < 14); if (l.length) c = pick(l); }
+    let c = fxY && fxY.length ? pick(fxY) : fx && fx.length ? pick(fx) : pick(orVac());
+    if (near) { const l = orNear(p, 14); if (l.length) c = pick(l); }
     if (c.nat && !fxJobOk(c)) continue;
     const team = c.nat ? (fxY && fxY.length ? pick(ytType(c) === 'fx' ? ['gi', 'al', 'ju'] : ['al', 'ju']) : 'S') : pick(teams), role = c.nat ? pick(['capo', 'capo', 'vice']) : pick(['capo', 'capo', 'vice', 'collab']);
     const pr = prestige(c.id, team, role);
@@ -861,6 +861,6 @@ function backToCoach() {
 // da dirigente, ogni tanto qualcuno ti rivuole in panchina
 function coachReturnOffer() {
   const co = S.coach; if (!co || !co.lic || !hasLic('C') || R() > 0.012) return;
-  const l = itc().filter(c => qualified(c.id, 'S', 'capo') && Math.abs([85, 68, 52, 40, 30, 21, 14, 9, 5][c.tier] - (co.rep + (S.exec ? S.exec.rep : 0) / 2)) < 14);
+  const l = orVac().filter(c => qualified(c.id, 'S', 'capo') && Math.abs([85, 68, 52, 40, 30, 21, 14, 9, 5][c.tier] - (co.rep + (S.exec ? S.exec.rep : 0) / 2)) < 14);
   if (l.length) jobOffer(pick(l).id, 'S', 'capo', 'Ci serve un allenatore e abbiamo pensato a te: lasceresti la scrivania per tornare in panchina?');
 }

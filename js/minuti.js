@@ -42,7 +42,7 @@ REQS_P.push(
   return r; }; }
 function presYWeek() { const p = S.player, c = myClub(); if (!p || p.req !== 'presY' || !c || p.loan || !p.contract || typeof dbOn !== 'function' || !dbOn()) return; if (!mkSess(c.tier).open || R() > 0.35) return;
   if (S.msgs.some(m => m.type === 'offer' && m.state === 'open' && m.offer.loan)) return; const o = ovr();
-  const pool = itc().filter(x => x.id !== c.id && x.tier > c.tier && x.tier <= c.tier + 3 && x.str <= o + 4 && mkSess(x.tier).open); if (!pool.length) return; pLoanOffer(pick(pool), false, false); }
+  const pool = orSoc().filter(x => x.id !== c.id && x.tier > c.tier && x.tier <= c.tier + 3 && x.str <= o + 4 && mkSess(x.tier).open); if (!pool.length) return; pLoanOffer(pick(pool), false, false); }
 { const _aw = advanceWeek; advanceWeek = function () { const r = _aw.apply(this, arguments); try { if (S && (!S.mode || S.mode === 'player')) { amWeek(); presYWeek(); } } catch (x) { console.error(x); } return r; }; }
 
 /* ——— V.0.84.0: i messaggi della prima squadra non arrivano a chi gioca nelle giovanili ———

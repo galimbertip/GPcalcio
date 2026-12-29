@@ -218,24 +218,24 @@ function ntNews(lines, w) {
 // da calciatore: la Nazionale maggiore gioca le partite vere dell'Italia
 function ntUserPlays(lines) {
   const p = S.player; if (!p || (S.mode && S.mode !== 'player') || p.status === 'retired' || typeof nazCatNow !== 'function' || nazCatNow() !== 'A') return false;
-  const it = lines.filter(l => l[1] === 'ITA' || l[2] === 'ITA'); if (!it.length) return false;
-  const sq = ntSquad('ITA'), same = sq.filter(x => x.ruolo === p.ruolo), cut = same.length ? same[same.length - 1].ovr : 0;
+  const nz = typeof orNaz === 'function' ? orNaz() : 'ITA', IT = nz === 'ITA', it = lines.filter(l => l[1] === nz || l[2] === nz); if (!it.length) return false;
+  const sq = ntSquad(nz), same = sq.filter(x => x.ruolo === p.ruolo), full = same.length >= { P: 3, D: 8, C: 7, A: 5 }[p.ruolo], cut = IT ? (same.length ? same[same.length - 1].ovr : 0) : Math.max(ntDbCut(nz), full ? same[same.length - 1].ovr : 0);   // V.0.142.0: vale per la Nazionale del tuo passaporto
   // V.0.44.0: il CT guarda anche il nome che ti sei fatto: premi (Pallone d'Oro e podi), reputazione, la stagione che stai facendo, i trascorsi nelle giovanili azzurre
   const po = (p.trofei || []).filter(t => /— Pallone d'Oro$/.test(t)).length, pod = p.poPod || 0, yz = p.azz && ['U21', 'U20', 'U19'].some(k => p.azz[k] && p.azz[k].pres > 0) ? 1.5 : 0;
   const o = ovr() + (perf() - 6.3) * 2.5 + Math.min(12, po * 6 + pod * 3) + clamp((p.rep - 55) * 0.12, 0, 5) + yz + (S.ss.gol >= 8 && ['A', 'C'].includes(p.ruolo) ? 1.5 : 0);
   const N = p.azz || (p.azz = {}), r = N.A || (N.A = { pres: 0, gol: 0, conv: 0 });
   if (p.injury > 1 || o < cut - 1 + (r.conv ? -1 : 0)) {
     const near = o >= cut - 5 && !r.conv;
-    if (near && !(N.stage === S.season * 100 + S.week) && R() < 0.5) { N.stage = S.season * 100 + S.week; r.stage = (r.stage || 0) + 1; p.rep = clamp(p.rep + 1, 0, 100); addMsg('FIGC — Nazionale maggiore', 'Convocato allo stage azzurro', `Il commissario tecnico ti chiama a Coverciano per uno stage di due giorni: allenamenti con il gruppo, un colloquio a quattr'occhi. «Ti seguo da tempo. Nel tuo ruolo oggi davanti a te ci sono ${same.slice(0, 2).map(x => x.nome + ' ' + x.cognome).join(' e ') || 'altri'}, ma la porta è aperta.»`); }
-    else if (r.conv && R() < 0.4) addMsg('FIGC — Nazionale maggiore', 'Non sei tra i convocati', `Il commissario tecnico ha fatto altre scelte${same.length ? ' (nel tuo ruolo: ' + same.slice(0, 3).map(x => x.cognome).join(', ') + ')' : ''}. Gioca con continuità e tornerà a chiamarti.`);
+    if (near && !(N.stage === S.season * 100 + S.week) && R() < 0.5) { N.stage = S.season * 100 + S.week; r.stage = (r.stage || 0) + 1; p.rep = clamp(p.rep + 1, 0, 100); addMsg(fedName(nz) + ' — Nazionale maggiore', IT ? 'Convocato allo stage azzurro' : 'Convocato allo stage della Nazionale', `Il commissario tecnico ti chiama ${IT ? 'a Coverciano ' : ''}per uno stage di due giorni: allenamenti con il gruppo, un colloquio a quattr'occhi. «Ti seguo da tempo. Nel tuo ruolo oggi davanti a te ci sono ${same.slice(0, 2).map(x => x.nome + ' ' + x.cognome).join(' e ') || 'altri'}, ma la porta è aperta.»`); }
+    else if (r.conv && R() < 0.4) addMsg(fedName(nz) + ' — Nazionale maggiore', 'Non sei tra i convocati', `Il commissario tecnico ha fatto altre scelte${same.length ? ' (nel tuo ruolo: ' + same.slice(0, 3).map(x => x.cognome).join(', ') + ')' : ''}. Gioca con continuità e tornerà a chiamarti.`);
     return false; }
-  r.conv++; const first = r.pres === 0, xiCut = (ntXI(sq).filter(x => x.ruolo === p.ruolo).sort((a, b) => a.ovr - b.ovr)[0] || {}).ovr || 0, starter = o >= xiCut;
-  const out = it.map(l => { const home = l[1] === 'ITA', gf = home ? l[3] : l[4], plays = starter || R() < 0.45; let g = 0; if (plays) { for (let k = 0; k < gf; k++) if (R() < ROLES[p.ruolo].gShare * 0.85) g++; r.pres++; r.gol += g; }
+  r.conv++; const first = r.pres === 0, xiCut = (ntXI(sq).filter(x => x.ruolo === p.ruolo).sort((a, b) => a.ovr - b.ovr)[0] || {}).ovr || 0, starter = o >= (IT || full ? xiCut : cut + 3);
+  const out = it.map(l => { const home = l[1] === nz, gf = home ? l[3] : l[4], plays = starter || R() < 0.45; let g = 0; if (plays) { for (let k = 0; k < gf; k++) if (R() < ROLES[p.ruolo].gShare * 0.85) g++; r.pres++; r.gol += g; }
     return `${l[0]}: ${ntName(l[1])} – ${ntName(l[2])} ${l[3]}-${l[4]}${l[5] ? ' (rigori)' : ''}${plays ? ' · hai giocato' + (g ? ', ' + g + ' gol' : '') : ' · in panchina'}`; });
   p.rep = clamp(p.rep + 3, 0, 100); p.morale = clamp(p.morale + 5, 0, 100);
-  addMsg('FIGC — Nazionale maggiore', first ? 'Convocato in Nazionale!' : 'Convocato in Nazionale', out.join('\n') + `\n\nIn azzurro: ${r.pres} presenze, ${r.gol} gol.`);
+  addMsg(fedName(nz) + ' — Nazionale maggiore', first ? 'Convocato in Nazionale!' : 'Convocato in Nazionale', out.join('\n') + `\n\n${IT ? 'In azzurro' : 'Con ' + orArt(nz)}: ${r.pres} presenze, ${r.gol} gol.`);
   // un torneo vinto con te in squadra
-  (S.nat.tour || []).forEach(T => { if (T.winner === 'ITA' && !T.meWon && T.teams.includes('ITA')) { T.meWon = 1; p.trofei.push(seasonLabel(S.season) + ' — ' + T.name + ' (Italia)'); p.rep = clamp(p.rep + 15, 0, 100); } });
+  (S.nat.tour || []).forEach(T => { if (T.winner === nz && !T.meWon && T.teams.includes(nz)) { T.meWon = 1; p.trofei.push(seasonLabel(S.season) + ' — ' + T.name + ' (' + ntName(nz) + ')'); p.rep = clamp(p.rep + 15, 0, 100); } });
   return true;
 }
 

@@ -318,7 +318,7 @@ function agPress(x) {
 // V.0.27.2: da minorenne il procuratore cerca un altro settore giovanile (in Italia; all'estero dai 16 anni solo nell'Unione Europea, come per gli osservatori)
 function agTrasfYouth(a, M, from) {
   const p = S.player, c = myClub(), age = ageFloat(), o = ovr(), evid = M.m === 'evid', cur = c ? youthStrAt(c, age) : 0;
-  const pool = ytc().filter(x => x.id !== p.clubId && x.tier <= Math.max(M.cat, 0) && agZoneOk(x, M.z === 'estero' || M.z === 'solo' ? 'any' : M.z) && youthStrAt(x, age) <= o + 3 && youthStrAt(x, age) >= Math.min(cur, o) - 6
+  const pool = orSocY().filter(x => x.id !== p.clubId && x.tier <= Math.max(M.cat, 0) && agZoneOk(x, M.z === 'estero' || M.z === 'solo' ? 'any' : M.z) && youthStrAt(x, age) <= o + 3 && youthStrAt(x, age) >= Math.min(cur, o) - 6
     && !M.hits.some(z => z.id === x.id && z.w > M.w - 8));
   const nC = (evid ? 2 : 1) + (a.q >= 12 ? 1 : 0), got = [];
   for (let i = 0; i < nC && pool.length; i++) {
@@ -370,7 +370,7 @@ function agTrasfPlayer(a, M, from) {
 function agTrasfJob(a, M, from) {
   const h = agHost(), who = agWho(), evid = M.m === 'evid', rep = h.rep || 0;
   if (M.lastOff && M.w - M.lastOff < 6) return;
-  const p = S.player, pool = itc().filter(c => c.id !== agClubNow() && c.parent == null && c.tier <= M.cat && agZoneOk(c, M) &&
+  const p = S.player, pool = orVac().filter(c => c.id !== agClubNow() && c.parent == null && c.tier <= M.cat && agZoneOk(c, M) &&
     (who === 'coach' ? qualified(c.id, agJobTeam(M), agJobRole(M)) && Math.abs(prestige(c.id, agJobTeam(M), agJobRole(M)) - rep) < 14 : execReq(c.id, agJobRole(M, h)).ok && Math.abs(execPrestige(c.id, agJobRole(M, h)) - rep) < 14) && agTargetOk(c, M));
   if (!pool.length) { if (M.w % 4 === 0) addMsg(from, 'Per ora niente', `Con i paletti che mi hai dato${M.obj && M.obj !== 'any' ? ' (' + AG_OBJ[M.obj].toLowerCase() + ')' : ''} non trovo posti adatti al tuo nome di oggi: prova ad allargare la zona, la categoria o il target.`); return; }
   const ch = (0.07 + a.q / 160) * agPow(a, 'trasf') * (evid ? 1.6 : 1) * (S.week > END_WEEK || S.week < 6 ? 1.6 : 0.7);

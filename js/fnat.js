@@ -11,7 +11,7 @@ const FN_TOP = { c5: { ESP: 72, BRA: 74, POR: 71, ARG: 68, IRN: 66, RUS: 65, KAZ
 const FN_NAME = { c5: 'Nazionale di calcio a 5', bs: 'Nazionale di beach soccer' };
 function fnStr(k, c) { return (FN_TOP[k] || {})[c] || 50 + ([...c].reduce((a, ch) => a + ch.charCodeAt(0), 0) % 7); }
 function fnOpp(k, home, strong) { const L = Object.keys(FN_TOP[k]).filter(c => c !== home && NT[c]); if (strong) L.sort((a, b) => fnStr(k, b) - fnStr(k, a)); return strong ? pick(L.slice(0, 8)) : pick(L); }
-function fnNat() { return 'ITA'; }   // il personaggio gioca e allena per l'Italia
+function fnNat() { return typeof orNaz === 'function' ? orNaz() : 'ITA'; }   // il paese del personaggio (V.0.142.0)
 function FNS() { return S.fnat || (S.fnat = {}); }
 // le finestre: amichevoli/qualificazioni e i tornei
 function fnWeeks(k) { return k === 'c5' ? [11, 20, 30] : [3, 6]; }

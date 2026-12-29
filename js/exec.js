@@ -77,8 +77,8 @@ function refreshExecVac(n) {
   let tries = 0;
   while (n > 0 && tries++ < 400) {
     const near = R() < 0.5, fx = !near && R() < 0.25 ? fxJobClubs() : null;   // V.0.28.0: scrivanie all'estero
-    let c = fx && fx.length ? pick(fx) : pick(itc());
-    if (near) { const l = itc().filter(x => cityDist(x, p) < 14); if (l.length) c = pick(l); }
+    let c = fx && fx.length ? pick(fx) : pick(orVac());
+    if (near) { const l = orNear(p, 14); if (l.length) c = pick(l); }
     if (c.nat && !fxJobOk(c)) continue;
     const role = c.nat ? pick(['oss', 'ds', 'ds', 'dt']) : pick(['oss', 'oss', 'rsg', 'rsg', 'ds', 'ds', 'dt']);   // all'estero niente settore giovanile
     if (role === 'dt' && c.tier > 4) continue;
@@ -466,7 +466,7 @@ function execCourseTick() {
 function execSwitchOffer() {
   const co = S.coach, age = ageNow();
   if (!co || age < 45 || co.rep < 25 || R() > 0.35) return;
-  const cand = itc().filter(c => Math.abs([85, 68, 52, 40, 30, 21, 14, 9, 5][c.tier] - co.rep) < 12);
+  const cand = orVac().filter(c => Math.abs([85, 68, 52, 40, 30, 21, 14, 9, 5][c.tier] - co.rep) < 12);
   if (!cand.length) return;
   const c = pick(cand), role = coachHas('A') && c.tier <= 3 ? 'dt' : c.tier <= 2 ? 'dt' : 'ds';
   addMsg('Presidente — ' + c.name, `Ti vogliamo dietro la scrivania: ${EROLE[role].toLowerCase()} di ${c.name}`,

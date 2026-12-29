@@ -298,6 +298,7 @@ function amaFixTowns(fix) {
     if (S && S.clubs && !S.mig0970 && typeof fxAddLower === 'function') {   // V.0.96.0-0.97.0: categorie inferiori all'estero (idempotente)
       S.mig0970 = 1; const k = fxAddLower(); if (k && typeof DB !== 'undefined' && DB) DB._idx = null;
     }
+    if (S && S.player && !S.mig1420 && typeof orMigra === 'function') { S.mig1420 = 1; orMigra(); }   // V.0.142.0: la nazionalità scritta a mano diventa un paese
     if (S && S.clubs && typeof fxRealize === 'function' && fxRealize() && typeof DB !== 'undefined' && DB) DB._idx = null;
   } catch (e) { console.error(e); }
   return r; }; }

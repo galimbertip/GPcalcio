@@ -166,7 +166,7 @@ const EVENTS = [
     o: [['Ci vado', { fid: 4, sp: 1, cond: -4, attr: { det: 0.2 } }, 'Eravate in sei, fango ovunque. Il mister non lo dimentica.'],
         ['Resto a casa', { fid: -2 }, 'Come metà squadra.']] },
   { k: 'stadio', once: 2, from: 'Papà', when: c => c.age >= 6 && c.age <= 16 && c.inSeason,
-    prep: () => { const h = nearPro(0)[0]; if (!h) return null; const a = pick(itc().filter(x => x.tier === 0 && x.id !== h.id)); return { h: h.name, a: a.name, city: h.city }; },
+    prep: () => { const h = nearPro(0)[0]; if (!h) return null; const a = pick(nearPro(0).filter(x => x.id !== h.id && x.tier === h.tier)); if (!a) return null; return { h: h.name, a: a.name, city: h.city }; },
     t: (c, d) => 'Allo stadio: ' + d.h + ' – ' + d.a,
     b: (c, d) => `Papà ha preso i biglietti per ${d.h} – ${d.a}, Serie A, ${aCity(d.city)}. Si parte domenica presto.`, def: 0,
     o: [['Che bello, andiamo!', { morale: 7, attr: { dec: 0.1 } }, 'Hai guardato come si muovono i campioni senza palla.'],
@@ -185,7 +185,7 @@ const EVENTS = [
   { k: 'amico', once: 2, from: c => 'Il tuo amico', when: c => c.age >= 9 && c.age <= 17 && c.hasClub && c.youth && c.summer,
     prep: c => { const p = S.player, me = myClub(), a = evMate(x => x.amico) || evMate(); if (!a) return null;
       const af = ageFloat(), cur = youthStrAt(me, af);
-      const x = shuffle(ytc().filter(z => z.id !== me.id && cityDist(z, p) < (c.age >= 14 ? 20 : 9) && youthStrAt(z, af) > cur - 2 && youthStrAt(z, af) < cur + 8))[0];
+      const x = shuffle(orSocY().filter(z => z.id !== me.id && orCtx(orLand(), () => cityDist(z, p)) < (c.age >= 14 ? 20 : 9) && youthStrAt(z, af) > cur - 2 && youthStrAt(z, af) < cur + 8))[0];
       return x ? { id: a.id, name: mateName(a), club: x.id, cname: x.name } : null; },
     t: (c, d) => d.name + ' cambia squadra',
     b: (c, d) => { const x = club(d.club), y = catNextSeason(x), me = myClub(), cmp = youthStrAt(x, ageFloat()) - youthStrAt(me, ageFloat());
@@ -286,7 +286,7 @@ const EVENTS = [
         const from = club(x.cl).name; S.evMove = 1; dbMove(x, me.id, 'acquisto'); S.evMove = 0; x.mate = 1; ensureRosters();
         return { id: x.id, name: mateName(x), from };
       }
-      const from = pick(itc().filter(z => z.id !== p.clubId && Math.abs(z.tier - me.tier) <= 1));
+      const from = pick(orSoc().filter(z => z.id !== p.clubId && Math.abs(z.tier - me.tier) <= 1));
       const x = evAddMate({ ruolo: p.ruolo === 'P' ? 'P' : p.ruolo, ovr: Math.round((ovr() + rnd(-0.5, 2.5)) * 10) / 10, eta: rint(20, 30) });
       return x ? { id: x.id, name: mateName(x), from: from ? from.name : 'un\'altra squadra' } : null; },
     t: (c, d) => 'Arriva ' + d.name, b: (c, d) => `La società ha preso ${d.name} dal ${d.from}: gioca nel tuo stesso ruolo. Il posto da titolare adesso è in discussione.`, def: 0,

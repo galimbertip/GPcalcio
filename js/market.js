@@ -658,7 +658,7 @@ function pLoanWeek() {
   const want = p.req === 'pres' || up ? 0.35 : young && ratio < 0.35 ? 0.08 : 0;
   if (R() > want * (1 + agentQ() / 30)) return;
   // in categoria superiore (per mettersi in vetrina) o più in basso (per giocare)
-  const o = ovr(), pool = itc().filter(x => x.id !== c.id && (up ? x.tier < c.tier && x.tier >= c.tier - 1 && x.str <= o + 5 && x.str >= o - 2 : x.tier >= c.tier && x.tier <= c.tier + 2 && x.str <= o + 1 && x.str >= o - 5) && mkSess(x.tier).open);
+  const o = ovr(), pool = orSoc().filter(x => x.id !== c.id && (up ? x.tier < c.tier && x.tier >= c.tier - 1 && x.str <= o + 5 && x.str >= o - 2 : x.tier >= c.tier && x.tier <= c.tier + 2 && x.str <= o + 1 && x.str >= o - 5) && mkSess(x.tier).open);
   if (!pool.length) return;
   pLoanOffer(pick(pool), up, false);
 }
