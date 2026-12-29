@@ -1263,6 +1263,8 @@ function famVoicesMove(o) {
   return L;
 }
 function famNew(k, o) {
+  // V.0.156.0: due figli non dicono mai la stessa frase
+  const seen = {}; (o.V || []).forEach(x => { if (x.id === 'me') return; const n = seen[x.t] = (seen[x.t] || 0) + 1; if (n > 1) x.t = x.s >= 0 ? ['«A me va bene.»', '«Se state bene voi, sto bene anch\'io.»'][n % 2] : ['«Neanch\'io ne ho tanta voglia.»', '«Anche per me è un no.»'][n % 2]; });
   const F = FD(), id = ++F.n, d = Object.assign({ id, k, s: S.season, w: S.week, at: bondNow(), r: 0, comp: 0, done: null }, o);
   F.L[id] = d; const ids = Object.keys(F.L).map(Number).sort((a, b) => a - b); while (ids.length > 12) delete F.L[ids.shift()];
   return d;
@@ -1324,7 +1326,7 @@ function famFromProp(k) {
   else if (k === 'top') { P.push('La grande occasione, finché c\'è tempo'); P.push('Stipendio, vetrina, trofei'); C.push('Più pressione, meno spazio garantito'); C.push('Quasi sempre un\'altra città'); V0 = famVoicesMove({ km: 300, g: 1.3, big: 1 }); }
   else if (k === 'casa') { P.push('Più tempo con la famiglia, niente più valigie'); C.push('Forse una categoria in meno, forse meno soldi'); V0 = famVoicesMove({ km: 0, g: 0 }); V0.forEach(x => { if (x.id !== 'me') { x.s = Math.min(2, x.s + 1.4); if (x.id === 'pa') x.t = '«Era ora. Ci manchi.»'; } }); }
   else if (k === 'stop') { P.push('Il corpo chiede tregua; più tempo per casa'); P.push('Smettere quando si è ancora rispettati'); C.push('Lo stipendio da calciatore finisce'); C.push(`A ${age} anni qualcuno gioca ancora`); V0 = famVoicesMove({ km: 0, g: 0 }); V0.forEach(x => { if (x.id === 'pa') { x.s = (pa.v - 55) / 30 + (age >= 34 ? 0.8 : -0.3); x.t = x.s >= 0.5 ? '«Hai dato tanto. Se te la senti, io sono con te.»' : '«Sei sicuro? Ti conosco: dopo un mese ti mancherà il campo.»'; } else if (x.id[0] === 'f') { x.s = vitaAge(V().figli[+x.id.slice(1)].b) <= 12 ? 1 : -0.8; x.t = x.s > 0 ? '«Così mi porti tu a scuola tutti i giorni?»' : '«Ma io voglio ancora vederti giocare…»'; } }); }
-  else { P.push('Respirare, studiare, guardare il calcio da fuori'); C.push('Un anno senza stipendio'); C.push('Il mercato degli allenatori si dimentica in fretta'); V0 = famVoicesMove({ km: 0, g: 0 }); V0.forEach(x => { if (x.id === 'pa') { x.s = 0.6 + (R() - 0.5); x.t = '«Un anno per noi? Ci sto.»'; } }); }
+  else { P.push('Respirare, studiare, guardare il calcio da fuori'); C.push('Un anno senza stipendio'); C.push('Il mercato degli allenatori si dimentica in fretta'); V0 = famVoicesMove({ km: 0, g: 0 }); V0.forEach(x => { if (x.id === 'pa') { x.s = 0.6 + (R() - 0.5); x.t = '«Un anno per noi? Ci sto.»'; } else if (x.id[0] === 'f') { x.s = 1; x.t = '«Quindi la domenica sei con noi?»'; } }); }
   V0.unshift({ id: 'me', n: 'Tu', r: '', s: 1.5, w: 0, t: '«' + FAM_PROP[k].t + '.»' });
   return famNew('prop', { sub: k, t: FAM_PROP[k].t, P, C, V: V0, sc: kids.length });
 }
@@ -1469,7 +1471,7 @@ function famVitaHTML() {
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => {
   const t = e.target.closest && e.target.closest('[data-fam],[data-famoff],[data-famprop],[data-fammove],[data-famgo]'); if (!t) return;
   if (t.dataset.famgo) { const d = FD().L[t.dataset.famgo], m = d && S.msgs.find(z => d.mid != null ? z.id === d.mid : z.type === 'fam' && z.fid === d.id); if (m) { VIEW = 'posta'; SEL.msg = m.id; m.read = true; } saveLocal(); render(); return; }
-  if (t.dataset.fam) { const [id, a] = t.dataset.fam.split(':'); toast(famParla(+id, a)); }
+  if (t.dataset.fam) { const [id, a] = t.dataset.fam.split(':'); toast(famParla(+id, a) || 'Questa discussione è già chiusa'); }
   else if (t.dataset.famoff) { const m = S.msgs.find(z => z.id === +t.dataset.famoff); if (m && !Object.values(FD().L).some(x => x.mid === m.id)) famFromOffer(m); }
   else if (t.dataset.fammove) { const cl = vitaClubNow(), c = cl != null ? club(cl) : null; if (c) { const v = V(); v.home = { city: c.city, geo: c.geo, lon: c.lon, nat: c.nat || null }; v.cl = cl; v.moves = (v.moves || 0) + 1; const km = vitaKidsMove(); v.ser = clamp(v.ser + Math.round(km.ser / 2) + 4, 0, 100); if (v.partner) v.partner.v = clamp(v.partner.v + 3, 0, 100); addMsg('Famiglia', 'Di nuovo tutti insieme', `Scatoloni, un trasloco, una casa nuova a ${c.city}.${km.t}`); toast('La famiglia si trasferisce a ' + c.city); } }
   else if (t.dataset.famprop) { if (famAperte().some(d => d.sub === t.dataset.famprop)) { toast('Ne state già parlando: è in Posta'); return; } const d = famFromProp(t.dataset.famprop); famOpen(d, 'Famiglia'); VIEW = 'posta'; SEL.msg = S.msgs[S.msgs.length - 1] && S.msgs.find(z => z.type === 'fam' && z.fid === d.id) ? S.msgs.find(z => z.type === 'fam' && z.fid === d.id).id : null; }

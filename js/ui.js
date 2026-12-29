@@ -182,7 +182,7 @@ function starStr(n) { let s = ''; for (let i = 1; i <= 5; i++) s += `<i class="s
 function uiTone(v) { return v >= 80 ? 'tn5' : v >= 65 ? 'tn4' : v >= 45 ? 'tn3' : v >= 30 ? 'tn2' : 'tn1'; }
 function uiBar(v, o) { o = o || {}; v = clamp(+v || 0, 0, 100); return `<span class="ubar${o.full ? ' full' : ''}"${o.w ? ` style="--w:${o.w}px"` : ''}${o.title ? ` title="${esc(o.title)}"` : ''}><i class="${uiTone(v)}" style="width:${Math.round(v)}%"></i></span>${o.num ? `<span class="unum">${Math.round(v)}</span>` : ''}`; }
 function aCls(v) { return v < 6 ? 'a1' : v < 11 ? 'a2' : v < 16 ? 'a3' : 'a4'; }
-function toast(t) { document.querySelectorAll('.toast').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
+function toast(t) { if (!t) return; document.querySelectorAll('.toast').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
 function modal(title, body, buttons, getter) {
   return new Promise(res => {
     const w = document.createElement('div'); w.className = 'modal';
@@ -1284,6 +1284,31 @@ window.addEventListener('load', () => {
   }
 });
 
+/* ================= V.0.156.0 — c'è una versione nuova =================
+   Chi tiene il gioco aperto per giorni non ricarica mai la pagina e resta alla versione vecchia: si guarda quella del sito
+   (all'avvio, quando si torna sulla scheda, ogni mezz'ora) e si propone di aggiornare. */
+const UPD = { at: 0, v: '' };
+function updNum(v) { const m = /(\d+)\.(\d+)\.(\d+)/.exec(v || ''); return m ? +m[1] * 1e6 + +m[2] * 1e3 + +m[3] : 0; }
+async function updCheck() {
+  if (!/^http/.test(location.protocol) || Date.now() - UPD.at < 6e5) return; UPD.at = Date.now();
+  let t = ''; try { const r = await fetch('sw.js', { cache: 'no-store' }); if (r.ok) t = await r.text(); } catch (e) { return; }   // senza rete si riprova più tardi: il gioco va avanti lo stesso
+  const v = (/gpcalcio-(V\.\d+\.\d+\.\d+)/.exec(t) || [])[1]; if (updNum(v) > updNum(GAME.version) && UPD.v !== v) updShow(v);
+}
+function updShow(v) {
+  UPD.v = v; document.querySelectorAll('.upd-bar').forEach(x => x.remove());
+  const b = document.createElement('div'); b.className = 'stale-bar upd-bar';
+  b.innerHTML = `<span>C'è la versione ${esc(v)} di Novanta: qui è aperta la ${esc(GAME.version)}.</span><button data-upd="1">Salva e aggiorna</button><button data-upd="0">Dopo</button>`;
+  b.onclick = e => { const k = e.target.dataset && e.target.dataset.upd; if (k === '0') b.remove(); else if (k === '1') updGo(); };
+  document.body.appendChild(b);
+}
+function updGo() {
+  if ((typeof WK_BUSY !== 'undefined' && WK_BUSY) || (typeof AV !== 'undefined' && AV.on)) return toast('Aspetta che finisca la settimana, poi aggiorna');
+  const go = () => location.reload();
+  if (S && !SAVE_STALE && typeof avSave === 'function') avSave(go); else go();
+}
+window.addEventListener('load', () => { setTimeout(updCheck, 4000); setInterval(updCheck, 18e5); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') updCheck(); });
+
 /* ================= schede: società, allenatori, compagni ================= */
 function linkify(text) {
   let h = esc(text);
@@ -1620,7 +1645,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
-  ['V.0.156.0', ['Danimarca completa: 993 società vere dalla 3. division fino all\'ultima serie di ogni regione, con città e colori delle maglie', 'Ci sono anche le loro seconde e terze squadre: ogni regione è una piramide a sé, come nella realtà', 'Le partite già iniziate le ricevono da sole']],
+  ['V.0.156.0', ['Danimarca completa: 993 società vere dalla 3. division fino all\'ultima serie di ogni regione, con città e colori delle maglie', 'Ci sono anche le loro seconde e terze squadre: ogni regione è una piramide a sé, come nella realtà', 'Le partite già iniziate le ricevono da sole', 'Se il gioco resta aperto e intanto esce una versione nuova, un avviso ti propone di salvare e aggiornare']],
   ['V.0.155.0', ['Israele completo fino all\'ultima categoria: Liga Bet e Liga Gimel, 151 società vere nei loro gironi', 'Finlandia fino al quinto livello: Kakkonen e Kolmonen, 140 società vere, seconde squadre comprese', 'Le partite già iniziate le ricevono da sole']],
   ['V.0.154.0', ['I momenti difficili entrano nella vita: malattie leggere e serie, periodi bui, l\'addio a un nonno o a un genitore, con il permesso della società, il lutto al braccio, l\'eredità e gli anniversari', 'Le famiglie cambiano: genitori che si separano o trovano un nuovo amore, i figli di chi ti sta accanto, il nuovo compagno di un ex, le carte del divorzio', 'Tutto pesa su serenità, morale e lavoro, e puoi chiedere aiuto o stare vicino a chi sta male. In Vita scegli tu: come nella vita, rari o spenti', 'Convivenza e nozze si vedono subito fra le tue proposte, con quanto manca. Due uomini o due donne hanno l\'unione civile o il matrimonio civile, secondo il paese, e l\'affido o l\'adozione', 'I pulsanti delle discussioni in famiglia funzionano di nuovo, e parla anche chi ami se non vivete ancora insieme', 'Le amichevoli fissate da allenatori, dirigenti e presidenti adesso si giocano davvero']],
   ['V.0.153.0', ['La pagina Vita è più ordinata: la scheda della coppia usa tutta la larghezza, con chi ami da una parte e le cose da fare insieme dall\'altra', 'Fra le decisioni da prendere insieme restano solo le offerte ancora aperte: quelle chiuse o scadute non compaiono più, e con un tocco si apre il messaggio in Posta']],

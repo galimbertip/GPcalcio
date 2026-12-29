@@ -58,6 +58,8 @@ function webPromWeek() {
       else if (age >= 16) { pr.done = 1; if (sc.F >= 2) { pr.ok = 1; v.partner.v = clamp(v.partner.v + 5, 0, 100); addMsg(v.partner.n, 'Lo vedo che ci sei', `${v.partner.n}: «Te lo devo dire: in questi mesi ci sei stato davvero. Grazie.» (rapporto +5)`); } }
     }
     if (pr.t === 'promessaLav') {
+      // V.0.156.0: la promessa vale per chi l'ha ricevuta: se cambi squadra o resti senza, non te ne parla più nessuno
+      const sc0 = socClub(), cl = sc0 ? sc0.id : null; if (pr.cl == null) pr.cl = cl; if (cl == null || pr.cl !== cl || (webWho() === 'player' && !myMister())) { pr.done = 1; return; }
       const who = webWho(), up = n => { if (who === 'player') S.player.fid = clamp((S.player.fid || 0) + n, 0, 100); else if (who === 'coach' && S.coach.board) S.coach.board.conf = clamp(S.coach.board.conf + n, 0, 100); else if (S.exec && S.exec.board) S.exec.board.conf = clamp(S.exec.board.conf + n, 0, 100); };
       if (sc.F >= 4 && sc.L <= 1) { pr.done = 1; pr.rotta = 1; up(-5); addMsg(who === 'player' ? 'Il mister' : 'Il presidente', 'Parole e fatti', `«Mi avevi detto che tornavi al cento per cento. Non l'ho visto.» (${who === 'player' ? 'fiducia del mister' : 'fiducia della società'} -5)`); }
       else if (age >= 16) { pr.done = 1; if (sc.L >= 2) { pr.ok = 1; up(3); addMsg(who === 'player' ? 'Il mister' : 'Il presidente', 'Parola mantenuta', `«Hai fatto quello che avevi detto. Lo apprezzo.» (${who === 'player' ? 'fiducia del mister' : 'fiducia della società'} +3)`); } }

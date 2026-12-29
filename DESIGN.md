@@ -2183,6 +2183,9 @@ La prima età dei ritratti era un ragazzino di circa dodici anni e valeva per tu
 - **Adattamenti:** in autunno le serie basse di Jylland e alcune di Fyn e Sjælland hanno gironi da 6-8 squadre e in primavera si rimescolano: qui due gironi vicini di numero ne fanno uno per tutta la stagione; i tre gironi da 8 di Sjællandsserien e Jyllandsserien 2 diventano due da 12, per vicinanza. Restano fuori le serie di København riservate alle seconde squadre (P2). Bornholm ha tre livelli piccoli (6-7 squadre).
 - **Nomi:** quelli della federazione; dove la classifica riporta solo il paese o una sigla corta si usa il nome ufficiale, con «Boldklub», «Idrætsforening» e simili abbreviati. L'ASA di Aarhus è «ASA Aarhus», perché c'è già un'ASA in Brasile.
 - **Città:** posizione vera per oltre trecento località; per un centinaio di paesi piccoli vale il centro del girone.
+- **Avviso di aggiornamento** (`updCheck`, `js/ui.js`): una scheda lasciata aperta restava alla versione vecchia. Il gioco legge la versione di `sw.js` all'avvio, al ritorno sulla scheda e ogni mezz'ora; se è più nuova propone «Salva e aggiorna» (`avSave`, poi ricarica).
+- **Discussioni in famiglia:** due figli non dicono più la stessa frase e per l'anno di pausa non parlano più di traslochi; `toast` non mostra più riquadri vuoti.
+- **Promesse sul lavoro** (`webPromWeek`): decadono se cambi squadra o resti svincolato; prima poteva ringraziarti un mister che non avevi più.
 
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
