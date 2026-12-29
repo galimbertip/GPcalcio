@@ -596,3 +596,7 @@ button .cost{background:#0000005c;color:#fff;font-weight:700}
 @media (max-width:760px) and (orientation:portrait){.screen.cover{background:linear-gradient(#211135 30vh,#21113500 52vh),url("../img/copertina.webp") center bottom/auto 72vh no-repeat #211135}}
 .cover .hero h1,.cover .hero .mute{color:#fff;text-shadow:0 1px 3px #0d0618,0 0 14px #0d0618cc}
 button.mode{display:block;text-align:left}
+/* V.0.153.0 — Vita: la coppia su due colonne, pulsanti in griglia */
+.love-c{display:grid;grid-template-columns:minmax(260px,2fr) minmax(0,3fr);gap:6px 28px}.love-c h4,.love-t{margin:0 0 6px;font-size:.88rem}.love-c .love-b+h4{margin-top:14px}
+.love-b{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}.love-b button{display:block;text-align:left;line-height:1.25;overflow-wrap:break-word}.love-b small{display:block;color:var(--mute);font-size:.76rem}
+@media (max-width:760px){.love-c{grid-template-columns:minmax(0,1fr)}.love-c h4{margin-top:10px}.love-b{grid-template-columns:1fr 1fr}}

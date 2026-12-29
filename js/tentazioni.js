@@ -88,9 +88,10 @@ function tnWeek() {
 }
 { const _vw = vitaWeek; vitaWeek = function () { const r = _vw.apply(this, arguments); try { tnWeek(); } catch (e) { console.error(e); } return r; }; }
 /* ---------- nella pagina Vita ---------- */
+function tnBtnHTML() { return tnOk() ? '<button data-tn="or" class="ghost" style="margin-top:10px">Ho un dubbio su di me</button>' : ''; }
 function tnRowHTML() {
   const v = V(); if (!v.partner) return ''; const k = tnPeso();
-  return `<span>Ti interessano</span><span>${v.cerca === 'b' ? 'le donne e gli uomini' : TN_CHI[v.cerca] || '—'}${tnOk() ? ' <button data-tn="or" style="margin-left:6px">Ho un dubbio su di me</button>' : ''}</span>${k ? '<span>Pensieri</span><span class="bad-t">hai la testa altrove, e si vede anche sul lavoro</span>' : ''}`;
+  return `<span>Ti interessano</span><span>${v.cerca === 'b' ? 'le donne e gli uomini' : TN_CHI[v.cerca] || '—'}</span>${k ? '<span>Pensieri</span><span class="bad-t">hai la testa altrove, e si vede anche sul lavoro</span>' : ''}`;
 }
 function tnDubbio() {
   if (!tnOk()) return 'Non adesso'; const v = V(); if (S.msgs.some(m => m.ev === 'tn_crisi' && m.state === 'open')) return 'Ci stai già pensando: guarda la Posta';

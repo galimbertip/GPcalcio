@@ -2159,6 +2159,10 @@ La prima età dei ritratti era un ragazzino di circa dodici anni e valeva per tu
 - Estonia, Georgia e Islanda ora usano la posizione vera delle città (elenco in `tools/build_citta.py`), così chi cambia categoria va nel girone più vicino.
 - Le squadre di Abkhazia e Ossezia del Sud stanno a Tbilisi, dove giocano. Da confermare la città di Hamrarnir (Islanda), messa a Reykjavík.
 
+## V.0.153.0 — la pagina Vita in ordine
+- «Vita sentimentale» con un partner occupa tutta la larghezza (`.love-c`): a sinistra volto, dati e «Ho un dubbio su di me» (`tnBtnHTML`), a destra le attività e le proposte in griglia (`.love-b`), con il costo sotto al nome. Sul telefono una colonna sola, pulsanti a due a due.
+- «Decisioni da prendere insieme»: `famAperte()` tiene solo le discussioni il cui messaggio è ancora aperto o in trattativa. Prima le offerte scadute restavano «in discussione» per sempre, anche doppie, e bloccavano la stessa proposta. Ogni voce apre il suo messaggio in Posta.
+
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
   - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0), ~~Emilia-Romagna~~ (V.0.113.0), ~~Toscana~~ (V.0.114.0), ~~Umbria~~ (V.0.104.0, senza Terza), ~~Marche~~ (V.0.115.0), ~~Lazio~~ (V.0.116.0), ~~Abruzzo~~ e ~~Molise~~ (V.0.117.0, in Molise non c'è la Terza), ~~Campania~~ (V.0.118.0), ~~Puglia~~ (V.0.119.0), ~~Basilicata~~ (V.0.105.0, controllata in V.0.120.0: non c'è la Terza), ~~Calabria~~ (V.0.120.0), ~~Sicilia~~ (V.0.121.0), ~~Sardegna~~ (V.0.122.0). Dove Promozione e Prima sono parziali si completano nello stesso giro.

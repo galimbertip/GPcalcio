@@ -99,7 +99,7 @@ if (typeof vitaPage === 'function') { const _vp = vitaPage; vitaPage = function 
     h = h.replace(/<td><b>([^<]+)<\/b><br>([^<]+)((?:<br><span class="mute"[^>]*>(?:(?!<\/td>).)*)?)<\/td>/g, (m0, r, n, con) => { const k = map[n.trim()] || map['F:' + n.trim()]; return k ? `<td><div class="face-cell">${k}<div><b>${r}</b><br>${wm[n.trim()] ? `<a class="lnk" data-pn="${wm[n.trim()]}">${n}</a>` : n}${con}</div></div></td>` : m0; });
     h = h.replace(/<td><b>([^<]+)<\/b><br><span class="mute"/g, (m0, n) => { const k = map[n.trim()]; return k ? `<td><div class="face-cell">${k}<div><b>${n}</b></div></div><span class="mute"` : m0; });
     if (v.partner) { const pa = v.partner; const fc = uiFace(pnLoveFace(pa, (pa.eta || 30) + (pa.since != null ? vitaAge(pa.since) : 0)), 56);
-      h = h.replace('<h3>Vita sentimentale</h3>', `<h3>Vita sentimentale</h3><div class="face-row">${fc}<div><b>${pnLove(pa)}</b></div></div>`); }
+      h = h.replace('<div class="face-row love-h">', '<div class="face-row love-h">' + fc); }
   } catch (e) { }
   return h; }; }
 
