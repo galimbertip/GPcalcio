@@ -40,7 +40,7 @@ CVIEWS.home = () => {
      <div class="kv"><span>Reputazione</span><span>${starStr(clamp(co.rep / 18, 0.5, 5))}</span>
      <span>Corso in corso</span><span>${cr ? esc(COURSES[cr.k].n) + (cr.state === 'domanda' ? ' (domanda inviata)' : ' · fine settimana ' + ((cr.end - 1) % 52 + 1)) : '—'}</span>
      ${co.test && !hasLic('C') ? `<span>Test di idoneità</span><span>superato (${co.test.score}/60)</span>` : ''}
-     ${j ? `<span>Contratto</span><span>${j.years} ${j.years > 1 ? 'stagioni' : 'stagione'} · ${j.salary ? eur(j.salary) + '/anno' : 'rimborso spese'}</span>` : ''}
+     ${j ? `<span>Contratto</span><span>${j.years} ${j.years > 1 ? 'stagioni' : 'stagione'} · ${j.salary ? eur(j.salary) + '/anno' : 'rimborso spese'} <button data-cn style="margin-left:6px">Dettagli</button></span>` : ''}
      ${j && j.role !== 'capo' ? `<span>Primo allenatore</span><span>${esc(j.npc)}${j.acting ? ' · <span class="gold">domenica in panchina ci vai tu</span>' : ''}</span>` : ''}${j && j.role === 'capo' && j.interim ? '<span>Incarico</span><span class="gold">traghettatore fino a fine stagione</span>' : ''}</div>
      ${!j ? '<p class="mute">Sei senza panchina: guarda le offerte in <b>Lavoro</b> e i corsi in <b>Patentini</b>.</p>' : ''}</div>
    ${j ? `<div class="card"><h3>Stagione ${seasonLabel(S.season)}</h3><div class="kv">

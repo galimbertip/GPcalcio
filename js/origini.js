@@ -197,7 +197,7 @@ function orNo(x) {   // vero se il trasferimento non si può fare; ogni tanto lo
       : `${x.name} (${lgName(x)}) ti voleva, ma ${!x.nat && x.tier > 0 && x.tier <= 2 ? 'in Serie B e in Serie C non si può tesserare un extracomunitario che arriva dall\'estero' : 'i posti per gli extracomunitari sono già tutti occupati'}. Con un passaporto comunitario sarebbe un\'altra storia.`); }
   return true;
 }
-{ const _am = addMsg; addMsg = function (from, title, body, extra) { try { const of = extra && extra.type === 'offer' && extra.offer; if (of && of.kind !== 'renew' && !of.renew && S.clubs[of.clubId] && S.player && S.player.status !== 'retired' && orNo(S.clubs[of.clubId])) return null; } catch (e) { console.error(e); } return _am.apply(this, arguments); }; }
+{ const _am = addMsg; addMsg = function (from, title, body, extra) { try { const of = extra && extra.type === 'offer' && extra.offer; if (of && !of.re && of.kind !== 'renew' && !of.renew && S.clubs[of.clubId] && S.player && S.player.status !== 'retired' && orNo(S.clubs[of.clubId])) return null; } catch (e) { console.error(e); } return _am.apply(this, arguments); }; }
 { const _or = pOfferRoute; pOfferRoute = function (x) { return orNo(x) || _or.apply(this, arguments); }; }
 
 /* ---------- la Nazionale del calciatore ---------- */

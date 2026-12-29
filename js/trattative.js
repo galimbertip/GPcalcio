@@ -456,7 +456,7 @@ if (typeof pNegTick === 'function') { const _pt = pNegTick; pNegTick = function 
   const m0 = new Map(l.map(q => [q, S.msgs.find(z => z.id === q.mid)]));
   const r = _pt.apply(this, arguments);
   l.forEach(q => {
-    const old = m0.get(q); if (!old || !old.offer) return;
+    const old = m0.get(q) || q.m; if (!old || !old.offer) return;
     const nm = S.msgs.filter(z => z.id > id0 && z.type === 'offer' && z.offer && z.offer.clubId === old.offer.clubId && z.state === 'open').pop(); if (!nm) return;
     const o = nm.offer, k = o.k || 1, cc = Object.assign({}, o.cc || {}), yes = [], no = [], sal = o.salary, V = typeof pValue === 'function' ? pValue() : sal * 2;
     q.cl.forEach(c => {

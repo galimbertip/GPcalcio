@@ -40,7 +40,7 @@ XVIEWS.home = () => {
     <div class="kv" style="margin-top:12px"><span>Reputazione</span><span>${starStr(clamp(e.rep / 18, 0.5, 5))}</span>
     <span>Diploma DS</span><span>${e.dip ? `<span class="ok-t">✔ ${e.dip.via}, ${seasonLabel(e.dip.season)}</span>` : e.course ? '<span class="gold">' + esc(ECOURSES[e.course.k].n) + (e.course.state === 'domanda' ? ' — domanda inviata' : ' — in corso') + '</span>' : 'non ancora'}</span>
     <span>Risparmi</span><span>${eur(Math.round(p.money))}</span>
-    ${j ? `<span>Contratto</span><span>${j.years} ${j.years > 1 ? 'stagioni' : 'stagione'} · ${eur(j.salary)}/anno</span>` : ''}</div>
+    ${j ? `<span>Contratto</span><span>${j.years} ${j.years > 1 ? 'stagioni' : 'stagione'} · ${eur(j.salary)}/anno${cnHTML(1) ? ' <button data-cn style="margin-left:6px">Dettagli</button>' : ''}</span>` : ''}</div>
     ${!j ? '<p class="mute">Cerca un incarico in <b>Lavoro</b>.</p>' : ''}</div>
    ${j ? `<div class="card"><h3>Stagione ${seasonLabel(S.season)}</h3><div class="kv">
      <span>Campionato</span><span>${esc(compOfClub(j.clubId).name)}</span>

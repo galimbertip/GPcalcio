@@ -138,18 +138,19 @@ function plLoanAsk(mid) {
   const o = m.offer; if (!o.fee || o.loan || o.pz || o.renew) return 'Si può chiedere solo quando le società hanno trovato l\'accordo per il cartellino';
   if (o.lreq) return 'L\'hai già chiesto';
   o.lreq = 1; m.state = 'neg';
-  const L = MK().plr || (MK().plr = []); L.push({ mid, due: mkNow() + 1 });
+  const L = MK().plr || (MK().plr = []); L.push({ mid, due: mkNow() + 1, m: { from: m.f0 || m.from, title: m.title, offer: Object.assign({}, o) } });
   return 'Il tuo procuratore lo propone alle due società: risposta la settimana prossima';
 }
 function plLoanWeek() {
   const L = MK().plr; if (!L || !L.length) return;
   MK().plr = L.filter(q => {
     if (q.due > mkNow()) return true;
-    const m = S.msgs.find(z => z.id === q.mid); if (!m || m.state !== 'neg') return false;
+    const m = S.msgs.find(z => z.id === q.mid) || (q.m && Object.assign({ state: 'neg' }, q.m)); if (!m || m.state !== 'neg') return false;
     const o = m.offer, x = club(o.clubId), own = myClub(), age = ageNow(), rk = typeof pRank === 'function' ? pRank() : 'rot';
-    m.state = 'expired';
+    m.state = 'answ';
     if (!own || !x) return false;
-    const back = () => addMsg(m.from, 'Prestito: no, solo il cartellino', `${x.name} non vuole un prestito: «Lo vogliamo nostro.» L'offerta di prima resta valida: ${o.years} ${o.years > 1 ? 'anni' : 'anno'} a ${eur(o.salary)} a stagione.`, { type: 'offer', state: 'open', offer: Object.assign({}, o, { lreq: 1 }), exp: S.week + 2 });
+    if (S.player.loan) { pNegShut(m, x, `nel frattempo sei già andato in prestito: ${x.name} si ferma qui.`); return false; }
+    const back = () => addMsg(m.from, 'Prestito: no, solo il cartellino', `${x.name} non vuole un prestito: «Lo vogliamo nostro.» L'offerta di prima resta valida: ${o.years} ${o.years > 1 ? 'anni' : 'anno'} a ${eur(o.salary)} a stagione.`, { type: 'offer', state: 'open', offer: Object.assign({}, o, { lreq: 1, re: 1 }), exp: S.week + 2 });
     // chi compra: un giovane o uno che deve ancora dimostrare lo prende volentieri in prestito; un titolare forte lo vuole suo
     const yes = R() < (age <= 23 ? 0.75 : age <= 27 ? 0.55 : 0.35) * (o.clau ? 0.4 : 1);
     if (!yes) { back(); return false; }
@@ -159,7 +160,7 @@ function plLoanWeek() {
     if (f === 'obc') t.c = lnCondGen(S.player.ruolo, x.id);
     if (f === 'pre' && rk === 'tit') { back(); return false; }
     addMsg(m.from, 'Prestito: si può fare', `${x.name} e ${own.name} sono d'accordo: invece della cessione, ${f === 'pre' ? 'un prestito secco' : f === 'dr' ? 'un prestito con diritto di riscatto' : 'un prestito con obbligo di riscatto condizionato'}. ${f === 'dr' ? 'Se a fine stagione non ti riscattano, torni a casa.' : f === 'pre' ? 'A fine stagione torni a casa.' : 'Se la condizione non scatta, torni a casa.'}\n\n${pLoanTerms(t, own, x)}`,
-      { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'senior', loan: 1, up: x.tier < own.tier ? 1 : 0, dr: f !== 'pre' ? 1 : 0, lt: t, years: S.player.contract.years, salary: S.player.contract.salary, lreq: 1 }, exp: S.week + 2 });
+      { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'senior', loan: 1, up: x.tier < own.tier ? 1 : 0, dr: f !== 'pre' ? 1 : 0, lt: t, years: S.player.contract.years, salary: S.player.contract.salary, lreq: 1, re: 1 }, exp: S.week + 2 });
     return false;
   });
 }

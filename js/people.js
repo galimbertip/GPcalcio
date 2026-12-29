@@ -1067,7 +1067,7 @@ function rivTag(c) {
 }
 // «mai con loro»: le offerte delle rivali non arrivano più (neanche dal procuratore)
 { const _am = addMsg; addMsg = function (from, title, body, extra) {
-  try { const of = extra && extra.offer; if (of && of.clubId != null && ['offer', 'joboffer', 'execjob'].includes(extra.type) && !of.renew && of.kind !== 'renew') {
+  try { const of = extra && extra.offer; if (of && !of.re && of.clubId != null && ['offer', 'joboffer', 'execjob'].includes(extra.type) && !of.renew && of.kind !== 'renew') {
     if (S.player && S.player.noRiv) { const t = rivTag(S.clubs[of.clubId]); if (t && !t.good) return null; }
     // V.0.57.0: appena firmato, niente offerte per qualche settimana (a meno che tu sia senza squadra)
     const cl = typeof vitaClubNow === 'function' ? vitaClubNow() : null; if (cl != null && S.joinedW != null && bondNow() - S.joinedW < 12 && of.clubId !== cl) return null; } } catch (e) { }
@@ -1192,7 +1192,7 @@ function declWhy(m, k) {
   const fid = d => { if (w === 'player') S.player.fid = clamp((S.player.fid || 50) + d, 0, 100); else if (w === 'coach' && S.coach.board) S.coach.board.conf = clamp(S.coach.board.conf + d, 0, 100); else if (S.exec && S.exec.board) S.exec.board.conf = clamp(S.exec.board.conf + d, 0, 100); };
   const reply = t => addMsg(m.from || c.name, 'Re: ' + m.title, t);
   switch (k) {
-    case 'soldi': if (R() < 0.38 && m.type !== 'sellofer') { (S.declLater = S.declLater || []).push({ at: bondNow() + 1, mid: m.id, up: rnd(1.12, 1.3) }); reply(`«Capiamo. Ci pensiamo e ci risentiamo.»`); } else reply(`«Peccato: più di così non possiamo fare. In bocca al lupo.»`); break;
+    case 'soldi': if (R() < 0.38 && m.type !== 'sellofer') { (S.declLater = S.declLater || []).push({ at: bondNow() + 1, mid: m.id, up: rnd(1.12, 1.3), cl: typeof vitaClubNow === 'function' ? vitaClubNow() : null, m: { from: m.f0 || m.from, type: m.type, offer: Object.assign({}, m.offer) } }); reply(`«Capiamo. Ci pensiamo e ci risentiamo.»`); } else reply(`«Peccato: più di così non possiamo fare. In bocca al lupo.»`); break;
     case 'fam': case 'moglie': case 'figli': prefSet('near', {}, 52); if (v && v.partner) v.partner.v = clamp(v.partner.v + (k === 'moglie' ? 5 : 3), 0, 100); if (v) { v.ser = clamp(v.ser + 2, 0, 100); if (k === 'figli') v.figli.forEach(f => f.v = clamp((f.v || 70) + 2, 0, 100)); } reply(`«La famiglia viene prima: lo capiamo.»`); out.push('Per un anno le offerte lontane da casa saranno molte meno.'); break;
     case 'cat': prefSet('minTier', { t: x.cc ? (x.cc.nat ? 1 : x.cc.tier) : 9 }, 52); reply(`«Peccato. Ma ci rivedremo, magari più su.»`); out.push('Il procuratore e le società lo sanno: niente offerte dalle categorie inferiori per un anno.'); break;
     case 'ruolo': prefSet('tit', {}, 40); reply(`«Il posto te lo devi conquistare ovunque, ma rispettiamo la scelta.»`); break;
@@ -1210,7 +1210,7 @@ function declWhy(m, k) {
 }
 // i filtri: le offerte che hai detto di non volere arrivano molto meno
 function declBlocks(extra) {
-  const of = extra && extra.offer; if (!of || of.clubId == null || !['offer', 'joboffer', 'execjob'].includes(extra.type) || of.kind === 'renew' || of.renew) return false;
+  const of = extra && extra.offer; if (!of || of.clubId == null || !['offer', 'joboffer', 'execjob'].includes(extra.type) || of.kind === 'renew' || of.renew || of.re) return false;   // re (V.0.149.0): risposta a una trattativa già aperta, i filtri valgono solo per le offerte nuove
   const c = S.clubs[of.clubId], cl = typeof vitaClubNow === 'function' ? vitaClubNow() : null; if (!c || of.clubId === cl) return false;
   if (prefOn('chiudo')) return true;
   if (prefOn('noAbroad') && c.nat) return R() < 0.92;
@@ -1224,8 +1224,10 @@ function declBlocks(extra) {
 // il rilancio della società
 function declWeek() {
   const L = S.declLater; if (!L || !L.length) return; const now = bondNow(), due = L.filter(z => z.at <= now); S.declLater = L.filter(z => z.at > now);
-  due.forEach(z => { const m = S.msgs.find(q => q.id === z.mid); if (!m || !m.offer) return; const o = Object.assign({}, m.offer, { salary: Math.round(m.offer.salary * z.up / 100) * 100 }), c = club(o.clubId);
+  due.forEach(z => { const m = S.msgs.find(q => q.id === z.mid) || z.m; if (!m || !m.offer) return; const o = Object.assign({}, m.offer, { salary: Math.round(m.offer.salary * z.up / 100) * 100, re: 1 }), c = club(o.clubId);
+    const mv = z.cl !== undefined && z.cl !== vitaClubNow(), sh = t => addMsg(m.from || c.name, 'Nessun rilancio: ' + c.name, t);   // V.0.149.0: avevano promesso di risentirsi, una risposta arriva sempre
+    if (mv || (m.type === 'offer' && S.player && S.player.loan)) { sh('«Abbiamo saputo che nel frattempo hai cambiato squadra. In bocca al lupo.»'); return; }
     const r = addMsg(m.from || c.name, 'Il rilancio: ' + c.name, `«Ci abbiamo ripensato: ${eur(o.salary)} a stagione (prima ${eur(m.offer.salary)}). È la nostra ultima parola.»`, { type: m.type, state: 'open', offer: o, exp: Math.min(52, S.week + 2) });
-    if (r) r.rilancio = 1; });
+    if (r) r.rilancio = 1; else sh('«Ci abbiamo ripensato, ma più di così non possiamo fare. In bocca al lupo.»'); });
 }
 { const _iw2 = ivWeek; ivWeek = function () { try { declWeek(); } catch (e) { } return _iw2.apply(this, arguments); }; }

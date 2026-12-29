@@ -1,7 +1,7 @@
 /* GPverse — Novanta — motore di gioco */
 'use strict';
 
-const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.148.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.149.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -1001,12 +1001,12 @@ function addMsg(from, title, body, extra) {
   // V.0.25.2: le seconde squadre (Under 23, Futuro) non hanno settore giovanile: il posto nelle giovanili è della prima squadra
   const of = extra && extra.offer;
   // V.0.26.0: chi ti ha visto andare via male (un allenatore, un presidente) ti chiude la porta
-  if (of && of.clubId != null && extra && ((extra.type === 'offer' && of.kind === 'senior' && !of.renew && of.clubId !== (S.player && S.player.clubId)) || extra.type === 'joboffer' || extra.type === 'execjob') && typeof bondClubBlock === 'function') {
+  if (of && !of.re && of.clubId != null && extra && ((extra.type === 'offer' && of.kind === 'senior' && !of.renew && of.clubId !== (S.player && S.player.clubId)) || extra.type === 'joboffer' || extra.type === 'execjob') && typeof bondClubBlock === 'function') {
     const bb = bondClubBlock(of.clubId);
     if (bb && R() < 0.85) { if (typeof exNote === 'function') exNote('blk' + of.clubId, 'Una porta chiusa', `${S.clubs[of.clubId].name} stava pensando a te, ma lì c'è ${bb.n}: tra voi non era finita bene e non se n'è fatto niente.`); return null; }
   }
   // V.0.25.2: in prestito il cartellino è della tua società: nessuna squadra può comprarti o tesserarti finché il prestito non finisce
-  if (of && of.kind === 'senior' && !of.renew && S.player && S.player.loan && (!S.mode || S.mode === 'player') && of.clubId !== S.player.loan.o) {
+  if (of && !of.re && of.kind === 'senior' && !of.renew && S.player && S.player.loan && (!S.mode || S.mode === 'player') && of.clubId !== S.player.loan.o) {
     const x = S.clubs[of.clubId], M = S.mkLoanNote || -99, now = S.season * 60 + S.week;
     if (x && now - M >= 8) { S.mkLoanNote = now; S.msgs.unshift({ id: ++S.msgId, from: S.player.agent ? 'Il tuo procuratore' : 'Voci di mercato', title: 'Interesse per te: ' + x.name, season: S.season, week: S.week, read: false, must: 0,
       body: `${x.name} (${lgName(x)}) si è informata su di te. Giochi in prestito con ${club(S.player.clubId).name}, ma il cartellino appartiene a ${club(S.player.loan.o).name}: finché dura il prestito nessuno può trattare il tuo trasferimento. Se ne riparla a fine prestito.` }); }
@@ -1152,7 +1152,7 @@ function acceptOffer(msgId) {
   const o = m.offer, x = club(o.clubId);
   m.state = 'accepted';
   // le altre offerte decadono
-  S.msgs.forEach(z => { if (z !== m && z.type === 'offer' && z.state === 'open') z.state = 'expired'; });
+  S.msgs.forEach(z => { if (z !== m && z.type === 'offer' && (z.state === 'open' || (z.state === 'neg' && o.kind !== 'renew'))) { if (z.state === 'neg') z.res = 'Hai firmato altrove: la trattativa si chiude.'; z.state = 'expired'; } });
   if (o.kind === 'renew') { p.contract.years += o.years; p.contract.salary = o.salary; p.pre = null; addMsg('Società', 'Rinnovo firmato', 'Hai rinnovato con ' + x.name + '.'); return; }
   if (o.pz) { p.pre = { clubId: x.id, years: o.years, salary: o.salary }; addMsg('Segreteria — ' + x.name, 'Precontratto firmato', `Hai firmato con ${x.name}: ci andrai a parametro zero quando scade il tuo contratto, a fine stagione. Fino ad allora resti dove sei.`); return; }
   if (o.loan) {

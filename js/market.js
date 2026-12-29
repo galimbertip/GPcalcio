@@ -716,22 +716,26 @@ function pNegotiate(mid, ask, years) {
   const o = m.offer; if (o.loan) return 'Il prestito non si tratta: lo stipendio resta quello del contratto';
   if ((o.nr || 0) >= 2) return 'Il club ha già detto che questa è l\'ultima offerta';
   m.state = 'neg';
-  (MK().pn = MK().pn || []).push({ mid, ask: Math.round(ask / 100) * 100, y: years, due: mkNow() + 1 });
+  (MK().pn = MK().pn || []).push({ mid, ask: Math.round(ask / 100) * 100, y: years, due: mkNow() + 1, m: { from: m.f0 || m.from, title: m.title, offer: Object.assign({}, o) } });
   return 'Richiesta inviata: risposta la settimana prossima';
 }
+// V.0.149.0: una trattativa finisce sempre con una risposta scritta
+function pNegShut(m, x, t) { return addMsg(m.from, 'Trattativa chiusa: ' + x.name, t[0].toUpperCase() + t.slice(1)); }
 function pNegTick() {
   const l = MK().pn; if (!l || !l.length) return;
   const now = mkNow();
   MK().pn = l.filter(q => {
     if (q.due > now) return true;
-    const m = S.msgs.find(z => z.id === q.mid); if (!m || m.state !== 'neg') return false;
+    const m = S.msgs.find(z => z.id === q.mid) || (q.m && Object.assign({ state: 'neg' }, q.m)); if (!m || m.state !== 'neg') return false;   // V.0.149.0: la risposta arriva anche se l'offerta è uscita dalla Posta
     const o = m.offer, x = club(o.clubId), k = o.k || 1, nr = (o.nr || 0) + 1;
     const max = Math.round(o.salary * (1.06 + agentQ() * 0.006 + S.player.rep / 300) * k / 100) * 100;
     // V.0.77.0: la durata si tratta davvero. Il club arriva fino a dove ha senso per l'età e per quanto ti vuole (prima: se chiedevi più di un anno di differenza restava la loro, anche con «richiesta accettata»)
     const age = typeof ageNow === 'function' ? ageNow() : 26, ageMax = age <= 27 ? 5 : age <= 30 ? 4 : age <= 32 ? 3 : 2, yMax = Math.max(o.years, Math.min(ageMax, o.years + (k >= 1.1 ? 3 : 2)));
     const yrs = clamp(q.y, Math.max(1, Math.min(q.y, o.years - 1)), yMax);
-    m.state = 'expired';
-    const re = (sal, ttl, body) => addMsg(m.from, ttl, body, { type: 'offer', state: 'open', offer: Object.assign({}, o, { salary: sal, years: yrs, nr }), exp: S.week + 2 });
+    m.state = 'answ'; const L = S.player.loan;
+    if (L && o.clubId !== L.o) { pNegShut(m, x, `nel frattempo sei andato in prestito, e il cartellino non si può più trattare: ${x.name} si ferma qui.`); return false; }
+    if (o.from != null && o.from !== S.player.clubId) { pNegShut(m, x, `nel frattempo hai cambiato squadra: ${x.name} si ferma qui.`); return false; }
+    const re = (sal, ttl, body) => addMsg(m.from, ttl, body, { type: 'offer', state: 'open', offer: Object.assign({}, o, { salary: sal, years: yrs, nr, re: 1 }), exp: S.week + 2 }) || pNegShut(m, x, `${x.name} ci ha pensato e ha cambiato idea: la trattativa finisce qui.`);
     if (q.ask <= max) re(q.ask, (yrs === q.y ? 'Richiesta accettata: ' : 'Accordo sull\'ingaggio: ') + x.name, yrs === q.y ? `${x.name} accetta: ${yrs} ${yrs > 1 ? 'anni' : 'anno'} a ${eur(q.ask)} a stagione. Manca solo la tua firma.` : `${x.name} accetta l'ingaggio (${eur(q.ask)} a stagione), ma sulla durata arriva a ${yrs} ${yrs > 1 ? 'anni' : 'anno'}: tu ne avevi chiesti ${q.y}${q.y > yrs ? (age > 30 ? ', e alla tua età non vanno oltre' : ', di più non se la sentono') : ''}. Se ti va bene, manca solo la tua firma.`);
     else if (q.ask > max * 1.3 && R() < 0.4) addMsg(m.from, 'Offerta ritirata: ' + x.name, `${x.name} considera eccessiva la richiesta (${eur(q.ask)}) e ritira l'offerta.`);
     else if (nr < 2) re(Math.round(max * 0.97 / 100) * 100, 'Controproposta: ' + x.name, `${x.name} non arriva a ${eur(q.ask)} ma sale a ${eur(Math.round(max * 0.97 / 100) * 100)} a stagione per ${yrs} ${yrs > 1 ? 'anni' : 'anno'}.`);
