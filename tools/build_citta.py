@@ -30,7 +30,7 @@ FIX = {('IRL', 'Derry'): (55.0, -7.3), ('WAL', 'Oswestry'): (52.86, -3.05),
        ('CYP', 'Kouklia'): (34.70, 32.58), ('CYP', 'Korakou'): (35.04, 32.88), ('CYP', 'Mandria'): (34.71, 32.52), ('CYP', 'Anageia'): (35.06, 33.29), ('CYP', 'Paliometocho'): (35.13, 33.2), ('CYP', 'Agios Theodoros'): (34.8, 33.38),
        ('LUX', 'Folschette'): (49.81, 5.87), ('LUX', 'Harlange'): (49.93, 5.79), ('LUX', 'Christnach'): (49.79, 6.27), ('LUX', 'Munsbach'): (49.63, 6.27), ('LUX', 'Remerschen'): (49.49, 6.35), ('LUX', 'Mensdorf'): (49.65, 6.3),
        ('LVA', 'Upesciems'): (56.97, 24.36), ('LVA', 'Staicele'): (57.84, 24.75), ('LVA', 'Kalupe'): (56.11, 26.6),
-       ('ISL', 'Ólafsfjörður'): (66.07, -18.65),
+       ('ISL', 'Ólafsfjörður'): (66.07, -18.65), ('ISL', 'Reykholt'): (64.17, -20.45), ('ISL', 'Stokkseyri'): (63.84, -21.06), ('EST', 'Vastseliina'): (57.73, 27.28), ('EST', 'Kose'): (59.19, 25.16), ('EST', 'Rummu'): (59.23, 24.2), ('ISL', 'Hafnir'): (63.93, -22.68),
        ('MKD', 'Ljuboten'): (42.1, 21.43), ('MKD', 'Nikištane'): (42.08, 21.33), ('MKD', 'Ržaničino'): (41.93, 21.6), ('MKD', 'Slupčane'): (42.21, 21.62), ('MKD', 'Dobrošane'): (42.13, 21.76), ('MKD', 'Turnovo'): (41.42, 22.78), ('MKD', 'Gorno Jabolčište'): (41.79, 21.58), ('MKD', 'Golemo Konjari'): (41.36, 21.47), ('MKD', 'Pepelište'): (41.51, 22.06), ('MKD', 'Dolni Disan'): (41.44, 22.06), ('MKD', 'Presil'): (41.37, 21.2), ('MKD', 'Velgošti'): (41.13, 20.83), ('MKD', 'Kravari'): (40.98, 21.33), ('MKD', 'Nošpal'): (41.16, 21.45), ('MKD', 'Gorna Rečica'): (41.97, 20.94),
        ('MNE', 'Zelenika'): (42.45, 18.57), ('MNE', 'Radovići'): (42.39, 18.68)}
 JS = '''const vm=require("vm"),fs=require("fs"),c={};vm.createContext(c);vm.runInContext(fs.readFileSync("js/wdata.js","utf8")+";this.W=WD",c);
@@ -53,7 +53,7 @@ for nat in sorted(cities):
         if nat in ('ENG', 'SCO'): l = [x for x in l if (x[3] == 'SCT') == (nat == 'SCO')]
         if nat in ('NIR', 'WAL'): l = [x for x in l if x[3] == {'NIR': 'NIR', 'WAL': 'WLS'}[nat]]
         if (nat, n) in FIX: l = [(1, *FIX[nat, n], '')]
-        at = None if nat in ('WAL', 'BIH', 'KAZ', 'SLO', 'SVK', 'HUN', 'BUL', 'ALB', 'LVA', 'ISR', 'MKD', 'MNE', 'LUX') else z['at']   # paesi piccoli, gironi larghi: la città vera, non il centro
+        at = None if nat in ('WAL', 'BIH', 'KAZ', 'SLO', 'SVK', 'HUN', 'BUL', 'ALB', 'LVA', 'ISR', 'MKD', 'MNE', 'LUX', 'EST', 'GEO', 'ISL') else z['at']   # paesi piccoli, gironi larghi: la città vera, non il centro
         if at:
             d = lambda x: math.hypot((x[1] - at[0]) * 111, (x[2] - at[1]) * 70)
             l = [x for x in l if d(x) < 90]

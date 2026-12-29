@@ -2153,6 +2153,12 @@ La prima età dei ritratti era un ragazzino di circa dodici anni e valeva per tu
 - `js/volto.js`: sotto gli 8 anni si usa il bambino (`fKid`), prima foto fino ai 3 anni compiuti, seconda fino ai 7; dagli 8 il ritratto di sempre. `F_KIDS` lega ogni persona dell'album a un bambino con capelli e carnagione simili. I salvataggi non cambiano.
 - Con otto bambini due fratelli possono somigliarsi molto: se serve, si aggiungono altri volti.
 
+## V.0.152.0 — Quinti livelli e oltre
+156 società vere, da RSSSF (stagione 2026) e Wikipedia (Azerbaigian 2026/27).
+- **Estonia** completa fino al settimo: Teine liiga B (13 e 14), III liiga (12, 10 e 11), IV liiga (7 e 8). **Islanda** completa fino al sesto: 4. deild (10), 5. deild (8 e 8). **Georgia** completa fino al quinto: Regionuli Liga (15, 16 e 12). **Azerbaigian**: II Liqa, terzo livello (12).
+- Estonia, Georgia e Islanda ora usano la posizione vera delle città (elenco in `tools/build_citta.py`), così chi cambia categoria va nel girone più vicino.
+- Le squadre di Abkhazia e Ossezia del Sud stanno a Tbilisi, dove giocano. Da confermare la città di Hamrarnir (Islanda), messa a Reykjavík.
+
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
   - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0), ~~Emilia-Romagna~~ (V.0.113.0), ~~Toscana~~ (V.0.114.0), ~~Umbria~~ (V.0.104.0, senza Terza), ~~Marche~~ (V.0.115.0), ~~Lazio~~ (V.0.116.0), ~~Abruzzo~~ e ~~Molise~~ (V.0.117.0, in Molise non c'è la Terza), ~~Campania~~ (V.0.118.0), ~~Puglia~~ (V.0.119.0), ~~Basilicata~~ (V.0.105.0, controllata in V.0.120.0: non c'è la Terza), ~~Calabria~~ (V.0.120.0), ~~Sicilia~~ (V.0.121.0), ~~Sardegna~~ (V.0.122.0). Dove Promozione e Prima sono parziali si completano nello stesso giro.
