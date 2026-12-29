@@ -57,12 +57,16 @@ function fClothes(p) {
 }
 function fDist(a, b) { const m = h => { h = String(h || '#888888').replace('#', ''); if (h.length === 3) h = h.split('').map(x => x + x).join(''); const n = parseInt(h, 16) || 0; return [n >> 16 & 255, n >> 8 & 255, n & 255]; }; const x = m(a), y = m(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); }
 let FACE_ID = 0;
+// I bambini (V.0.151.0): sotto gli 8 anni si vede img/volti/bNN.webp (2 e 6 anni), scelto per ogni persona dell'album con capelli e carnagione simili,
+// così crescendo si resta riconoscibili. b00-b03 bambine (castana, bionda, mora, pelle scura), b04-b07 bambini. Un numero per persona, nell'ordine di F_ALBUM.
+const F_KIDS = '45545444446544444444666466667677712100020022340';
+function fKid(i) { const a = F_ALBUM[i], t = +a[1]; return F_KIDS[i] != null ? +F_KIDS[i] : (a[0] === 'f' ? 0 : 4) + (t === 9 || t === 3 || t === 4 ? 2 : t > 4 ? 3 : 0); }
 // p: { seed, age, g ('m'|'f'), naz, tone, near, col, col2 (colori), kit (maglia di clubKits), wear ('tuta'|'giacca') }
 function uiFace(p, size) {
-  p = p || {}; size = size || 56; const i = fWho(p), n = 'p' + String(i).padStart(2, '0'), id = 'fc' + (++FACE_ID), src = typeof FACE_DATA !== 'undefined' && FACE_DATA[n] ? FACE_DATA[n] : 'img/volti/' + n + '.webp';
-  let bd = fBand(p.age == null ? 26 : p.age); if (bd === 3 && F_ALBUM[i][1] === '6' && !F_OLD.includes(i)) bd = 2;
+  p = p || {}; size = size || 56; const i = fWho(p), id = 'fc' + (++FACE_ID), kid = p.age != null && p.age < 8, n = kid ? 'b0' + fKid(i) : 'p' + String(i).padStart(2, '0'), src = typeof FACE_DATA !== 'undefined' && FACE_DATA[n] ? FACE_DATA[n] : 'img/volti/' + n + '.webp';
+  let bd = kid ? (p.age < 4 ? 0 : 1) : fBand(p.age == null ? 26 : p.age); if (!kid && bd === 3 && F_ALBUM[i][1] === '6' && !F_OLD.includes(i)) bd = 2;
   // sotto la foto c'è una sagoma: si vede solo finché la foto non arriva, o senza rete
-  return `<svg class="face" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="32" cy="32" r="32"/></clipPath><clipPath id="${id}b"><path d="M0 64V46Q14 43 23 39H41Q50 43 64 46V64Z"/></clipPath></defs><g clip-path="url(#${id})"><g transform="translate(32 26) scale(${size < 50 ? 1.3 : 1.12}) translate(-32 ${size < 50 ? -26 : -27})"><rect y="-9" x="-9" width="82" height="82" fill="#75899a"/><rect width="64" height="64" fill="#75899a"/><g fill="#5d6f7f"><circle cx="32" cy="25" r="13"/><path d="M26 34h12v14H26z"/></g><g clip-path="url(#${id}b)">${fClothes(p)}</g><image href="${src}" x="${-64 * bd}" width="256" height="64" preserveAspectRatio="none"/></g></g></svg>`;
+  return `<svg class="face" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="32" cy="32" r="32"/></clipPath><clipPath id="${id}b"><path d="M0 64V46Q14 43 23 39H41Q50 43 64 46V64Z"/></clipPath></defs><g clip-path="url(#${id})"><g transform="translate(32 26) scale(${size < 50 ? 1.3 : 1.12}) translate(-32 ${size < 50 ? -26 : -27})"><rect y="-9" x="-9" width="82" height="82" fill="#75899a"/><rect width="64" height="64" fill="#75899a"/><g fill="#5d6f7f"><circle cx="32" cy="25" r="13"/><path d="M26 34h12v14H26z"/></g><g clip-path="url(#${id}b)">${fClothes(p)}</g><image href="${src}" x="${-64 * bd}" width="${kid ? 128 : 256}" height="64" preserveAspectRatio="none"/></g></g></svg>`;
 }
 function fPick(r, l) { return l[Math.floor(r() * l.length)]; }
 function fMix(a, b, k) { const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16), m = (s) => [(s >> 16) & 255, (s >> 8) & 255, s & 255];

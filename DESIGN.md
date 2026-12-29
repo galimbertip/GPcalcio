@@ -2145,7 +2145,13 @@ Dalle note di Paolo: Elisa, la compagna, e Elisa Pellegrini, l'amica di sempre, 
 - **Tentazioni** (`js/tentazioni.js`, richiesta di Paolo): prima capitava una situazione ogni otto anni circa, ora una ogni anno e mezzo, più spesso se il rapporto è in crisi, a distanza o se sei poco sereno. Messaggi (con un seguito), un'amicizia sul lavoro, una vecchia storia, il bar dell'albergo; per il calciatore, anche la notte fuori prima della partita.
 - **Conseguenze**: un segreto toglie morale e condizione (calciatore), morale alla squadra (allenatore), fiducia (dirigente) e il capo se ne accorge; chi è conosciuto rischia la foto sui giornali, con effetti su reputazione, fiducia e curva.
 - **Crisi d'identità in coppia**: rara da sola, oppure aperta dal pulsante in Vita. Se ne parla (e si può restare insieme), ci si lascia senza mentire, si capisce che era un momento, o la si tiene per sé: allora pesa e ritorna.
-- **Figli senza volto**: nella tabella della famiglia chi portava la riga «la madre è…» perdeva foto e scheda; corretto. Restano da fare i volti dei bambini piccoli: oggi la prima età dei ritratti è un ragazzino di circa dodici anni.
+- **Figli senza volto**: nella tabella della famiglia chi portava la riga «la madre è…» perdeva foto e scheda; corretto.
+
+## V.0.151.0 — I volti dei bambini
+La prima età dei ritratti era un ragazzino di circa dodici anni e valeva per tutti sotto i 14: una figlia di 2 anni sembrava grande (segnalazione di Paolo).
+- Otto bambini inventati a 2 e 6 anni in `img/volti/bNN.webp` (circa 40 KB in tutto), disegnati dal servizio grafico (937 neuroni) e preparati con `tools/build_bimbi.py`: stessa maglietta trasparente dei grandi, sotto si vedono i vestiti del gioco.
+- `js/volto.js`: sotto gli 8 anni si usa il bambino (`fKid`), prima foto fino ai 3 anni compiuti, seconda fino ai 7; dagli 8 il ritratto di sempre. `F_KIDS` lega ogni persona dell'album a un bambino con capelli e carnagione simili. I salvataggi non cambiano.
+- Con otto bambini due fratelli possono somigliarsi molto: se serve, si aggiungono altri volti.
 
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
