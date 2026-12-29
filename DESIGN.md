@@ -2138,6 +2138,15 @@ Dalle note di Paolo: Elisa, la compagna, e Elisa Pellegrini, l'amica di sempre, 
 - **Sempre una fine**: se la risposta non può partire (sei in prestito, hai cambiato squadra) arriva «Trattativa chiusa» con il perché (`pNegShut`). La richiesta tiene una copia dell'offerta, così si risponde anche se il messaggio è uscito dalla Posta. Stesso trattamento per «chiedi il prestito» (`plLoanWeek`) e per «ci pensiamo e ci risentiamo» (`declWeek`). Lo stato dell'offerta trattata è `answ`, «Hanno risposto»; se firmi altrove le trattative aperte si chiudono.
 - **Il tuo contratto** (`js/contratto.js`): società, scadenza, durata, ingaggio, quota del procuratore, clausole e bonus maturati, prestito, controriscatto, precontratto. In cima a Giocatore e a Lavoro, e dal pulsante «Dettagli» in Panoramica. Il commissario tecnico vede quello con la federazione, il presidente solo se nominato; il procuratore lavora in proprio e non ce l'ha.
 
+## V.0.150.0 — quarte divisioni dei paesi piccoli, tentazioni e crisi
+
+- **278 società vere**: quarto livello in Estonia (16), Lettonia (36 in quattro zone), Islanda (12), Malta (14), Georgia (16), Cipro (16) e Albania (18); terzo in Lussemburgo (32), Macedonia del Nord (74 in sei regioni), Montenegro (29) e Irlanda (15, la nuova National League). Fonti: RSSSF e Wikipedia. Le partite già iniziate li ricevono da sole.
+- **Scelte**: Malta, Cipro e Albania composte da 2025/26 con promosse e retrocesse; a Cipro le quattro retrocesse restano per fare sedici; i tre gironcini irlandesi della prima edizione sono uno solo. Manca ancora la terza dell'Azerbaigian; Andorra, Gibilterra e San Marino non ne hanno.
+- **Tentazioni** (`js/tentazioni.js`, richiesta di Paolo): prima capitava una situazione ogni otto anni circa, ora una ogni anno e mezzo, più spesso se il rapporto è in crisi, a distanza o se sei poco sereno. Messaggi (con un seguito), un'amicizia sul lavoro, una vecchia storia, il bar dell'albergo; per il calciatore, anche la notte fuori prima della partita.
+- **Conseguenze**: un segreto toglie morale e condizione (calciatore), morale alla squadra (allenatore), fiducia (dirigente) e il capo se ne accorge; chi è conosciuto rischia la foto sui giornali, con effetti su reputazione, fiducia e curva.
+- **Crisi d'identità in coppia**: rara da sola, oppure aperta dal pulsante in Vita. Se ne parla (e si può restare insieme), ci si lascia senza mentire, si capisce che era un momento, o la si tiene per sé: allora pesa e ritorna.
+- **Figli senza volto**: nella tabella della famiglia chi portava la riga «la madre è…» perdeva foto e scheda; corretto. Restano da fare i volti dei bambini piccoli: oggi la prima età dei ritratti è un ragazzino di circa dodici anni.
+
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
   - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0), ~~Emilia-Romagna~~ (V.0.113.0), ~~Toscana~~ (V.0.114.0), ~~Umbria~~ (V.0.104.0, senza Terza), ~~Marche~~ (V.0.115.0), ~~Lazio~~ (V.0.116.0), ~~Abruzzo~~ e ~~Molise~~ (V.0.117.0, in Molise non c'è la Terza), ~~Campania~~ (V.0.118.0), ~~Puglia~~ (V.0.119.0), ~~Basilicata~~ (V.0.105.0, controllata in V.0.120.0: non c'è la Terza), ~~Calabria~~ (V.0.120.0), ~~Sicilia~~ (V.0.121.0), ~~Sardegna~~ (V.0.122.0). Dove Promozione e Prima sono parziali si completano nello stesso giro.
@@ -2201,7 +2210,7 @@ Dalle note di Paolo: Elisa, la compagna, e Elisa Pellegrini, l'amica di sempre, 
   - **I momenti difficili della vita.** Oggi ci sono solo influenze, infortuni, amici in difficoltà e storie con alti e bassi: manca il resto. In tutte le modalità, e per tutte le persone vicine (famiglia, partner, amici, compagni), non solo per il protagonista:
     - **malattie** più o meno leggere, con cure, tempi, ricadute e guarigioni; anche il disagio psicologico, con l'aiuto di chi sta vicino o di uno specialista;
     - **lutti**: nonni e genitori che invecchiano, un addio improvviso, il permesso dal club, il minuto di silenzio, gli anniversari, l'eredità;
-    - **tradimenti** (tuoi o subiti) scoperti subito, dopo anni o mai, con il perdono possibile;
+    - ~~**tradimenti** (tuoi o subiti) scoperti subito, dopo anni o mai, con il perdono possibile~~ (fatto, V.0.144.0 e V.0.150.0);
     - **crisi, separazioni e divorzi**: casa, soldi, affidamento dei figli, amici che si schierano;
     - **nuovi compagni e famiglie allargate**: il nuovo partner tuo, di un genitore o dell'ex, i figli di entrambi;
     - **conseguenze che durano**: morale, rendimento, bilancio, rapporti, giornali e social, collegate al registro delle scelte. Eventi rari e proporzionati all'età, raccontati con rispetto, e un'opzione per ridurli o spegnerli.

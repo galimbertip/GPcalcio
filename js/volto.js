@@ -92,7 +92,7 @@ if (typeof vitaPage === 'function') { const _vp = vitaPage; vitaPage = function 
     v.amici.forEach(a => { map[a.n + ' ' + a.c] = uiFace(faceOfPerson(a), 30); });
     v.figli.forEach(f => { map['F:' + f.n] = uiFace(faceOfPerson({ n: f.n, b: f.b, g: f.g }, 'figlio'), 30); wm[f.n] = 'k:' + f.n; });
     // famiglia: «<b>Madre</b><br>Nome Cognome»; amici: «<b>Nome Cognome</b>»
-    h = h.replace(/<td><b>([^<]+)<\/b><br>([^<]+)<\/td>/g, (m0, r, n) => { const k = map[n.trim()] || map['F:' + n.trim()]; return k ? `<td><div class="face-cell">${k}<div><b>${r}</b><br>${wm[n.trim()] ? `<a class="lnk" data-pn="${wm[n.trim()]}">${n}</a>` : n}</div></div></td>` : m0; });
+    h = h.replace(/<td><b>([^<]+)<\/b><br>([^<]+)((?:<br><span class="mute"[^>]*>(?:(?!<\/td>).)*)?)<\/td>/g, (m0, r, n, con) => { const k = map[n.trim()] || map['F:' + n.trim()]; return k ? `<td><div class="face-cell">${k}<div><b>${r}</b><br>${wm[n.trim()] ? `<a class="lnk" data-pn="${wm[n.trim()]}">${n}</a>` : n}${con}</div></div></td>` : m0; });
     h = h.replace(/<td><b>([^<]+)<\/b><br><span class="mute"/g, (m0, n) => { const k = map[n.trim()]; return k ? `<td><div class="face-cell">${k}<div><b>${n}</b></div></div><span class="mute"` : m0; });
     if (v.partner) { const pa = v.partner; const fc = uiFace(pnLoveFace(pa, (pa.eta || 30) + (pa.since != null ? vitaAge(pa.since) : 0)), 56);
       h = h.replace('<h3>Vita sentimentale</h3>', `<h3>Vita sentimentale</h3><div class="face-row">${fc}<div><b>${pnLove(pa)}</b></div></div>`); }
