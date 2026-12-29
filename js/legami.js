@@ -51,7 +51,7 @@ function lgFill(x) {   // storie chiuse prima che si ricordasse chi era
 function lgAge(x) { return x.eta + Math.floor((bondNow() - x.fine) / 52); }
 function lgDur(w) { return !w ? '' : w < 9 ? 'qualche settimana' : w < 52 ? Math.round(w / 4.3) + ' mesi' : w < 104 ? 'più di un anno' : Math.floor(w / 52) + ' anni'; }
 function lgFiglio(x) { return V().figli.filter(f => f.con === x.n); }
-function lgExTxt(a) { const x = lgExBy(a.n); if (!x || (x.g && a.g && x.g !== a.g) || (S.vita.partner && S.vita.partner.n === a.n)) return a.ex ? 'vi siete visti per un po\'' : ''; return 'siete stati insieme' + (x.dur ? ' per ' + lgDur(x.dur) : '') + (x.s != null ? ' (fino al ' + seasonLabel(x.s) + ')' : ''); }
+function lgExTxt(a) { const x = lgExBy(a.n); if (!x || (x.g && a.g && x.g !== a.g) || (S.vita.partner && S.vita.partner.n === a.n)) return a.ex ? 'vi siete visti per un po\'' : ''; return 'siete stati insieme' + (x.dur ? ' per ' + lgDur(x.dur) : '') + (x.s != null ? ' (fino ' + vtFine(x) + ')' : ''); }
 function lgExW(v) { return v < 20 ? 'non vi parlate' : v < 38 ? 'solo lo stretto necessario' : v < 58 ? 'rapporti civili' : v < 75 ? 'vi volete bene' : 'complici come una volta'; }
 function lgAm(x) { return (V().amici || []).find(a => a.n === x.n && a.g === x.g); }   // siete rimasti amici: il rapporto è quello dell'amicizia
 const LG_ACT = {
@@ -68,7 +68,7 @@ function lgExDo(k, i) {
   if (k === 'figli') { const f = lgFiglio(x).filter(z => vitaAge(z.b) < 18); f.forEach(z => { z.v = clamp((z.v == null ? 70 : z.v) + 2, 0, 100); }); v.ser = clamp(v.ser + 1, 0, 100); return `Tu e ${x.n} vi organizzate: turni, ${vitaAge(f[0].b) >= 6 ? 'scuola' : 'asilo'}, pediatra. Per ${f.map(z => z.n).join(' e ')} siete ancora una squadra` + up(5); }
   if (k === 'scusa') { x.sc = 1; return R() < 0.6 ? `Ascolta fino in fondo. «Ci ho messo tanto a non pensarci più. Grazie per averlo detto»` + up(14) : `«Adesso?» E chiude. Però ${lei} lo sa` + up(3); }
   if (R() < clamp(0.2 + (x.v - 55) / 70, 0.1, 0.8)) {
-    v.partner = { n: x.n, g: x.g, eta: lgAge(x), job: x.job || vitaJob(x.g, lgAge(x)), since: now, v: clamp(x.v, 55, 72), kk: 1, tp: [{ s: S.season, t: 'Vi siete ritrovati', k: 'rit' }] };
+    v.partner = { n: x.n, g: x.g, eta: lgAge(x), job: x.job || vitaJob(x.g, lgAge(x)), since: now, v: clamp(x.v, 55, 72), kk: 1, tp: [{ s: S.season, w: S.week, t: 'Vi siete ritrovati', k: 'rit' }] };
     lgSync(); v.ser = clamp(v.ser + 8, 0, 100); return `${x.n} ci pensa un attimo, poi ti prende la mano. Ci riprovate (serenità +8)`;
   }
   v.ser = clamp(v.ser - 4, 0, 100); return `«Siamo stati bene. Ma è passato.» ${x.n} ti abbraccia, e capisci che è vero (serenità -4)` + up(-4);
@@ -77,7 +77,7 @@ function lgExHTML() {
   const v = V(); lgSync(); const L = (v.ex || []).map((x, i) => [x, i]).slice(-8).reverse().sort((a, b) => lgFiglio(b[0]).length - lgFiglio(a[0]).length); if (!L.length) return '';
   return `<div class="card" style="grid-column:1/-1"><h3>Vita sentimentale: le storie passate</h3><table class="nostack rel"><tr><th>Chi</th><th class="n">Età</th><th>La vostra storia</th><th>Rapporto</th><th></th></tr>${L.map(([x, i]) => {
     const K = lgFiglio(x), am = lgAm(x); if (am) x.v = Math.round(am.v);
-    return `<tr><td><b>${esc(x.n)}</b><br><span class="mute" style="font-size:.78rem">${K.length ? `${lgGen(x)} di ${esc(K.map(f => f.n).join(' e '))}` : x.sp ? (x.g === 'm' ? 'ex marito' : 'ex moglie') : x.conv ? 'avete convissuto' : x.rg ? 'un amore da ragazzi' : 'siete stati insieme'}${am ? ' · siete rimasti amici' : ''}</span></td><td class="n">${lgAge(x)}<span class="only-m"> anni</span></td><td>${x.dur ? 'Insieme ' + lgDur(x.dur) + ', ' : ''}finita nel ${seasonLabel(x.s)}${x.tp && x.tp.length ? `<details><summary>I ricordi</summary>${affTpHTML(x.tp)}</details>` : ''}</td><td><span style="white-space:nowrap">${vaBar(x.v)}</span><div>${am ? affChip(am) : lgExW(x.v)}</div></td><td>${Object.keys(LG_ACT).filter(k => LG_ACT[k].ok(x)).map(k => `<button data-lgex="${k}:${i}" style="margin:2px">${LG_ACT[k].n}</button>`).join('')}</td></tr>`; }).join('')}</table></div>`;
+    return `<tr><td><b>${esc(x.n)}</b><br><span class="mute" style="font-size:.78rem">${K.length ? `${lgGen(x)} di ${esc(K.map(f => f.n).join(' e '))}` : x.sp ? (x.g === 'm' ? 'ex marito' : 'ex moglie') : x.conv ? 'avete convissuto' : x.rg ? 'un amore da ragazzi' : 'siete stati insieme'}${am ? ' · siete rimasti amici' : ''}</span></td><td class="n">${lgAge(x)}<span class="only-m"> anni</span></td><td>${x.dur ? 'Insieme ' + lgDur(x.dur) + ', ' : ''}finita ${vtFine(x)}${x.tp && x.tp.length ? `<details><summary>I ricordi</summary>${affTpHTML(x.tp)}</details>` : ''}</td><td><span style="white-space:nowrap">${vaBar(x.v)}</span><div>${am ? affChip(am) : lgExW(x.v)}</div></td><td>${Object.keys(LG_ACT).filter(k => LG_ACT[k].ok(x)).map(k => `<button data-lgex="${k}:${i}" style="margin:2px">${LG_ACT[k].n}</button>`).join('')}</td></tr>`; }).join('')}</table></div>`;
 }
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', async e => {
   const b = e.target && e.target.closest && e.target.closest('[data-lgex]'); if (!b) return; const [k, i] = b.dataset.lgex.split(':');
@@ -131,7 +131,7 @@ function lgSoldi() {
 /* ---------- le situazioni ---------- */
 const lgG = g => g === 'f' ? 'a' : 'o';
 function lgWho() { const v = V(), g = v.cerca === 'b' ? (R() < 0.5 ? 'f' : 'm') : v.cerca === 'm' ? 'm' : 'f', a = ageNow(), eta = clamp(a + (a < 24 ? rint(0, 4) : rint(-6, 4)), Math.max(18, Math.floor(a / 2) + 7), 80), n = vitaName(g, eta); v.metN = (v.metN || []).concat([n]).slice(-12); return { n, g, eta, job: vitaJob(g, eta) }; }
-function lgFreq(d, x) { V().partner = { n: d.n, g: d.g, eta: d.eta, job: d.job, since: bondNow(), v: x || 50, fq: 1, how: 'conosciut' + lgG(d.g) + ' una sera', tp: [{ s: S.season, t: 'Vi siete conosciuti una sera', k: 'con' }] }; lgSync(); }
+function lgFreq(d, x) { V().partner = { n: d.n, g: d.g, eta: d.eta, job: d.job, since: bondNow(), v: x || 50, fq: 1, how: 'conosciut' + lgG(d.g) + ' una sera', tp: [{ s: S.season, w: S.week, t: 'Vi siete conosciuti una sera', k: 'con' }] }; lgSync(); }
 function lgBreak(why) {   // la storia finisce, con il suo perché
   const v = V(), pa = v.partner; if (!pa) return; if (!v.paX || v.paX.n !== pa.n) lgSync();
   v.ex = (v.ex || []).concat([{ n: pa.n, s: S.season, why }]); v.partner = null; v.trying = null; v.pend = []; v.tra = null; lgSync();

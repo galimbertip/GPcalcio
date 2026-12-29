@@ -51,7 +51,7 @@ function styOptions(sel) { return Object.entries(STY).map(([g, l]) => `<optgroup
 
 /* ---------- nazionalità ---------- */
 const ISO2 = { MEX: 'MX', KSA: 'SA', ITA: 'IT', ENG: 'GB', SCO: 'GB', ESP: 'ES', GER: 'DE', FRA: 'FR', POR: 'PT', NED: 'NL', BRA: 'BR', ARG: 'AR', URU: 'UY', COL: 'CO', ECU: 'EC', PAR: 'PY', SEN: 'SN', CIV: 'CI', NGA: 'NG', GHA: 'GH', MAR: 'MA', CMR: 'CM', MLI: 'ML',
-  CRO: 'HR', SRB: 'RS', POL: 'PL', CZE: 'CZ', UKR: 'UA', HUN: 'HU', ROU: 'RO', SLO: 'SI', NOR: 'NO', SWE: 'SE', DEN: 'DK', FIN: 'FI', BEL: 'BE', SUI: 'CH', AUT: 'AT', IRL: 'IE', TUR: 'TR', GRE: 'GR', ALB: 'AL', SVK: 'SK', BUL: 'BG', BIH: 'BA', MKD: 'MK', ISL: 'IS', CYP: 'CY', ISR: 'IL', ALG: 'DZ', TUN: 'TN', USA: 'US', JPN: 'JP', KOR: 'KR', SUR: 'SR', CPV: 'CV', JAM: 'JM', GEO: 'GE', ARM: 'AM', AZE: 'AZ', KAZ: 'KZ', NIR: 'GB' };
+  CRO: 'HR', SRB: 'RS', POL: 'PL', CZE: 'CZ', UKR: 'UA', HUN: 'HU', ROU: 'RO', SLO: 'SI', NOR: 'NO', SWE: 'SE', DEN: 'DK', FIN: 'FI', BEL: 'BE', SUI: 'CH', AUT: 'AT', IRL: 'IE', TUR: 'TR', GRE: 'GR', ALB: 'AL', SVK: 'SK', BUL: 'BG', BIH: 'BA', MKD: 'MK', ISL: 'IS', CYP: 'CY', ISR: 'IL', ALG: 'DZ', TUN: 'TN', USA: 'US', JPN: 'JP', KOR: 'KR', SUR: 'SR', CPV: 'CV', JAM: 'JM', GEO: 'GE', ARM: 'AM', AZE: 'AZ', KAZ: 'KZ', NIR: 'GB', WAL: 'GB', KOS: 'XK', MNE: 'ME', MLT: 'MT', LUX: 'LU', EST: 'EE', LVA: 'LV', LTU: 'LT', FRO: 'FO', AND: 'AD', GIB: 'GI', SMR: 'SM' };
 const NAZ_N = { ITA: 'Italia', ENG: 'Inghilterra', SCO: 'Scozia', ESP: 'Spagna', GER: 'Germania', FRA: 'Francia', POR: 'Portogallo', NED: 'Olanda', ALB: 'Albania', ALG: 'Algeria', TUN: 'Tunisia', USA: 'Stati Uniti', JPN: 'Giappone', SUR: 'Suriname', CPV: 'Capo Verde', JAM: 'Giamaica', GEO: 'Georgia', IRL: 'Irlanda', TUR: 'Turchia', GRE: 'Grecia' };
 function nazName(c) { return NAZ_N[c] || (typeof DS_PAESE !== 'undefined' && DS_PAESE[c]) || (typeof FXN !== 'undefined' && FXN[c] && FXN[c].paese) || c; }
 function flagOf(c) { const i = ISO2[c]; return i ? String.fromCodePoint(...[...i].map(ch => 0x1F1E6 + ch.charCodeAt(0) - 65)) : ''; }
@@ -897,7 +897,17 @@ const PRESS_NAT = {
   ROU: [['Gazeta Fotbalului', 'q'], ['Ziarul Sportiv', 'q'], ['Gol România', 'tv']], BRA: [['Diário do Gol', 'q'], ['Lance Final', 'q'], ['Canal Bola', 'tv']],
   ARG: [['Diario Gambeta', 'q'], ['La Hinchada', 'q'], ['Canal Gol Argentina', 'tv']], MEX: [['Diario Cancha', 'q'], ['La Afición Hoy', 'q'], ['Gol México', 'tv']],
   USA: [['Soccer Daily', 'q'], ['The Pitch Report', 'q'], ['Kickoff Network', 'tv']], JPN: [['Sakkā Shinbun', 'q'], ['Nippon Sports Daily', 'q'], ['J-Goal TV', 'tv']],
-  KSA: [['Al-Malaab', 'q'], ['Al-Riyadi Daily', 'q'], ['Goal Arabia', 'tv']]
+  KSA: [['Al-Malaab', 'q'], ['Al-Riyadi Daily', 'q'], ['Goal Arabia', 'tv']],
+  IRL: [['The Irish Terrace', 'q'], ['Gaelic Football Post', 'q'], ['Emerald Goal TV', 'tv']], NIR: [['Belfast Sports Gazette', 'q'], ['The Ulster Pitch', 'q'], ['Lagan Goal TV', 'tv']], WAL: [['The Welsh Terrace', 'q'], ['Y Bêl', 'q'], ['Gôl Cymru', 'tv']],
+  SVK: [['Futbalový Denník', 'q'], ['Šport Dnes', 'q'], ['Gól TV Slovensko', 'tv']], SLO: [['Nogometni Dnevnik', 'q'], ['Šport Danes', 'q'], ['Gol Slovenija', 'tv']], HUN: [['Futball Napló', 'q'], ['Magyar Sportlap', 'q'], ['Gól Magyarország', 'tv']],
+  BUL: [['Futbolen Vestnik', 'q'], ['Sport Dnes', 'q'], ['Gol Balgaria', 'tv']], ALB: [['Gazeta e Futbollit', 'q'], ['Sporti Sot', 'q'], ['Gol Shqipëria', 'tv']], KOS: [['Futbolli Ditor', 'q'], ['Sporti i Kosovës', 'q'], ['Gol Prishtina', 'tv']],
+  MKD: [['Fudbalski Vesnik', 'q'], ['Sport Denes', 'q'], ['Gol Makedonija', 'tv']], MNE: [['Fudbal Crne Gore', 'q'], ['Sportske Novine', 'q'], ['Gol Podgorica', 'tv']], BIH: [['Sportski Glas', 'q'], ['Fudbalski List', 'q'], ['Gol BiH', 'tv']],
+  CYP: [['Kypriaki Mpala', 'q'], ['Athlitika Nea', 'q'], ['Gol Kypros', 'tv']], MLT: [['The Malta Pitch', 'q'], ['Il-Ballun', 'q'], ['Goal Malta', 'tv']], LUX: [['Lëtzebuerger Fussball', 'q'], ['Le Sport du Grand-Duché', 'q'], ['Goal Lëtzebuerg', 'tv']],
+  ISL: [['Fótboltablaðið', 'q'], ['Íþróttafréttir', 'q'], ['Mark Ísland', 'tv']], FIN: [['Jalkapallolehti', 'q'], ['Urheilu Tänään', 'q'], ['Maali TV', 'tv']], EST: [['Jalgpallileht', 'q'], ['Spordi Päevik', 'q'], ['Värav TV', 'tv']],
+  LVA: [['Futbola Avīze', 'q'], ['Sporta Diena', 'q'], ['Vārti TV', 'tv']], LTU: [['Futbolo Žinios', 'q'], ['Sporto Diena', 'q'], ['Vartai TV', 'tv']], GEO: [['Pekhburti Dghes', 'q'], ['Sport Tbilisi', 'q'], ['Goli TV', 'tv']],
+  ARM: [['Futbol Hayastan', 'q'], ['Marzakan Or', 'q'], ['Gol Yerevan', 'tv']], AZE: [['Futbol Günü', 'q'], ['İdman Xəbər', 'q'], ['Qol TV Bakı', 'tv']], KAZ: [['Futbol Qazaqstan', 'q'], ['Sport Kün', 'q'], ['Gol TV Almaty', 'tv']],
+  ISR: [['HaKaduregel', 'q'], ['Sport HaYom', 'q'], ['Shaar TV', 'tv']], FRO: [['Fótbóltsblaðið', 'q'], ['Ítróttartíðindi', 'q'], ['Mál Føroyar', 'tv']], AND: [['El Diari de la Pilota', 'q'], ['Esport Pirineu', 'q'], ['Gol Andorra', 'tv']],
+  GIB: [['The Rock Pitch', 'q'], ['Gibraltar Sports Post', 'q'], ['Rock Goal TV', 'tv']], SMR: [['Il Titano Sportivo', 'q'], ['Calcio del Titano', 'q'], ['Tele Titano Sport', 'tv']]
 };
 const PRESS_ROLE = { dir: 'Direttore', vice: 'Vicedirettore', capo: 'Caporedattore calcio', inv: 'Inviato', op: 'Opinionista' };
 const PRESS_TONO = ['velenoso', 'critico', 'equilibrato', 'tifoso', 'amico dei calciatori'];

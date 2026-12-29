@@ -5,7 +5,7 @@ Gioco di calcio «una vita intera» di Paolo (GPverse). Il protagonista può ess
 ## Regole di Paolo (sempre)
 - **Rispondi sempre in italiano.**
 - **Marchio GPverse**: ogni file inizia con un commento che lo firma (`/* GPverse · Novanta — … */`); nell'app compare GPverse (titolo, messaggi «GPverse»).
-- **Versione V.major.minor.patch** (oggi V.0.144.0). All'avvio, se la versione è cambiata, l'app mostra le novità (`GP_NEWS` in `js/ui.js`).
+- **Versione V.major.minor.patch** (oggi V.0.145.0). All'avvio, se la versione è cambiata, l'app mostra le novità (`GP_NEWS` in `js/ui.js`).
 - **Ogni funzione deve funzionare in tutte le modalità** (calciatore, allenatore, DS/dirigente, presidente, procuratore) o essere chiaramente limitata a una.
 - **App leggera**: niente librerie, attenzione alle prestazioni (migliaia di club, settimane simulate in un attimo). Le categorie basse e i paesi non seguiti sono «solo risultati» (`lgMode` in `js/db.js`); anche con «Tutto giocato» le rose si fermano a `LG_DEEP`.
 - **Errori parlanti in tutte le app GPverse**: ogni errore dà a Paolo un codice (`NV-0.139.1-401-32.386`; 1xx connessione, 2xx dispositivo, 3xx salvataggio, 4xx programma). Sta in `js/errori.js` (autonomo, primo script; nelle altre app si copia e si cambia `GP_ERR_APP`). Quando Paolo manda un codice: `node tools/errore.js CODICE`. Mai un `catch` muto su ciò che blocca il giocatore: si chiama `gpErr(numero, errore)`; un tipo nuovo si aggiunge a `GP_ERR`.
@@ -39,6 +39,9 @@ Per confrontare squadre e campionati di paesi diversi si usa `js/forza.js`, mai 
 
 ### Legami (V.0.144.0)
 `js/legami.js`: un figlio nuovo porta sempre `con` (nome dell'altro genitore); «un altro figlio» si dice solo se `lgOurs(pa).length`; chi vive con te lo dice `lgConTe(f)`, dove abiti `lgCasa()`. Una storia finisce con `v.ex` + `v.partner = null` (o `lgBreak(perché)`): al resto pensa `lgSync()`. Tradimenti e storie di una notte solo fra maggiorenni, testi sobri.
+
+### Paesi piccoli e date della vita (V.0.145.0)
+I paesi con `nw: 1` stanno in fondo a `FXL`: un paese nuovo si aggiunge allo stesso modo, mai in mezzo, con nomi in `js/wnames.js`, testate e bandiera in `js/people.js`, nomi femminili in `js/origini.js`. Nella pagina Vita le date sono mesi e anni: `vtQuando(s, w)`, `vtFine(x)`; ogni ricordo (`tp`) porta `s` e `w`.
 
 ### Sincronizzazione (V.0.140.0)
 `js/sincro.js`: le carriere, criptate, in un repository GitHub privato di Paolo. Chiave d'accesso e password si scrivono solo nel gioco: mai chiederle in chat, mai nel codice. Struttura in `DESIGN.md`. Il service worker non deve mai tenere in cache richieste ad altri siti.
@@ -81,7 +84,7 @@ Per guardare una schermata: un piccolo script Playwright che apre `http://localh
 - Sul computer serve `gpverse-engine` nella cartella personale (o la variabile `GPVERSE_ENGINE`) e la chiave salvata con `client/salva_chiave.py`. La chiave non va mai scritta nel progetto.
 
 ## Rilascio di una versione (sempre in quest'ordine)
-1. **Versione**: `sed -i 's/V\.0\.144\.0/V.0.145.0/g' sw.js index.html manifest.webmanifest README.md` e `sed -i "s/version: 'V.0.144.0'/version: 'V.0.145.0'/" js/engine.js`.
+1. **Versione**: `sed -i 's/V\.0\.145\.0/V.0.146.0/g' sw.js index.html manifest.webmanifest README.md` e `sed -i "s/version: 'V.0.145.0'/version: 'V.0.146.0'/" js/engine.js`.
 2. **DESIGN.md**: nuova sezione `## V.x.y.z — titolo` subito prima di `## Roadmap`; barra le voci fatte della roadmap.
 3. **Novità**: voce in cima a `const GP_NEWS = [` in `js/ui.js` (`['V.x.y.z', ['frase', 'frase']]`), scritta per il giocatore.
 4. **Prove**: audit sopra + `tools/check_page.py`.

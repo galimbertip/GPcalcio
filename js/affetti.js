@@ -15,7 +15,7 @@ function affH(s) { let h = 7; s = String(s); for (let i = 0; i < s.length; i++) 
 function affCap(t) { return t ? t[0].toUpperCase() + t.slice(1) : t; }
 function affAge(a) { return a.eta + Math.floor((bondNow() - a.b) / 52); }
 function affCous(a) { return /^cugin/.test(a.how || ''); }
-function affTp(o, t, k) { o.tp = o.tp || []; if (k && o.tp.some(x => x.k === k)) return; o.tp.push({ s: S.season, t, k: k || undefined }); if (o.tp.length > 12) o.tp.splice(1, 1); }
+function affTp(o, t, k) { o.tp = o.tp || []; if (k && o.tp.some(x => x.k === k)) return; o.tp.push({ s: S.season, w: S.week, t, k: k || undefined }); if (o.tp.length > 12) o.tp.splice(1, 1); }
 // ai dati di un amico mancano le tappe (salvataggi di prima, amici della prima ora): si completano una volta sola, senza tirare a caso
 function affFix(a) {
   if (a.st != null) return a;
@@ -197,7 +197,7 @@ function affDeclare(id, sure) {
   const v = VF(), a = v.amici.find(z => z.id === id); if (!a || v.partner) return {};
   if (sure || R() < (a.at ? clamp(0.4 + (a.am || 0) / 130 + (a.v - 60) / 300, 0.2, 0.95) : 0.03)) {
     v.amici = v.amici.filter(z => z !== a); AFF_SEL.delete(a.id); const now = bondNow(), eta = affAge(a);
-    v.partner = { n: a.n, g: a.g, eta, job: a.job || vitaJob(a.g, eta), since: now, v: clamp(Math.round(a.v), 58, 84), am0: Object.assign({}, a, { am: 0 }), tpK: 1, tp: [{ s: Math.floor(a.b / 52), t: 'Vi siete conosciuti: ' + vaHowG(a.how, a.g), k: 'con' }, { s: S.season, t: 'Da amici a qualcosa di più', k: 'ins' }] };
+    v.partner = { n: a.n, g: a.g, eta, job: a.job || vitaJob(a.g, eta), since: now, v: clamp(Math.round(a.v), 58, 84), am0: Object.assign({}, a, { am: 0 }), tpK: 1, tp: [{ s: Math.floor(a.b / 52), w: a.b % 52, t: 'Vi siete conosciuti: ' + vaHowG(a.how, a.g), k: 'con' }, { s: S.season, w: S.week, t: 'Da amici a qualcosa di più', k: 'ins' }] };
     return vitaFx({ ser: 10, _r: `${a.n} ti guarda e ride: «Ce ne hai messo di tempo.» State insieme.` });
   }
   a.am = 0; a.no = bondNow(); a.v = clamp(a.v - (a.st >= 3 ? 8 : 14), 0, 100); affTp(a, 'Hai detto quello che provavi');
@@ -218,7 +218,7 @@ function affLove() {
     v.paS = null; Object.keys(v.trio || {}).forEach(k => { if (/(^|\|)PA(\||$)/.test(k)) delete v.trio[k]; });
   }
   if (!pa) return;
-  if (!pa.tp) { pa.tp = []; affTpAt(pa, 'Vi siete conosciuti', 'con', Math.floor(pa.since / 52)); if (!pa.fq && now - pa.since > 2) { if (pa.conv) affTpAt(pa, 'A vivere insieme', 'conv', null); if (pa.sp) affTpAt(pa, 'Il matrimonio', 'sp', null); } }
+  if (!pa.tp) { pa.tp = []; affTpAt(pa, 'Vi siete conosciuti', 'con', Math.floor(pa.since / 52), pa.since % 52); if (!pa.fq && now - pa.since > 2) { if (pa.conv) affTpAt(pa, 'A vivere insieme', 'conv', null); if (pa.sp) affTpAt(pa, 'Il matrimonio', 'sp', null); } }
   if (!pa.fq) affTp(pa, 'Avete deciso di stare insieme', 'ins'); if (pa.conv) affTp(pa, 'A vivere insieme', 'conv'); if (pa.wed && !pa.sp) affTp(pa, 'La proposta', 'wed'); if (pa.sp) affTp(pa, 'Il matrimonio', 'sp');
   v.figli.forEach(f => { if (f.b >= pa.since && now - f.b < 40) affTp(pa, (f.g === 'f' ? 'È nata ' : 'È nato ') + f.n, 'f' + f.n); });
   if (pa.v < 28 && !(pa.crT && now - pa.crT < 52)) { pa.crT = now; affTp(pa, 'Un momento difficile'); pa.crO = 1; } else if (pa.crO && pa.v >= 55) { pa.crO = 0; affTp(pa, 'Vi siete ritrovati'); }
@@ -229,7 +229,7 @@ function affLove() {
   }
   v.paS = { n: pa.n, g: pa.g, eta: pa.eta, job: pa.job, since: pa.since, sp: pa.sp ? 1 : 0, am0: pa.am0 };
 }
-function affTpAt(o, t, k, s) { o.tp.push({ s, t, k }); }
+function affTpAt(o, t, k, s, w) { o.tp.push({ s, w, t, k }); }
 { const _vw = vitaWeek; vitaWeek = function () { const r = _vw.apply(this, arguments); try { affLove(); } catch (e) { console.error(e); } return r; }; }
 { const _vs = vitaSpawn; vitaSpawn = function (k) {
   const v = V(), pa = v.partner;
@@ -239,7 +239,7 @@ function affTpAt(o, t, k, s) { o.tp.push({ s, t, k }); }
   }
   return _vs.apply(this, arguments); }; }
 if (typeof vpPropHTML === 'function') { const _pp = vpPropHTML; vpPropHTML = function (pa) { return pa && pa.fq ? '' : _pp.apply(this, arguments); }; }
-{ const ev = EVENTS.find(e => e.k === 'v_incontro'); if (ev) { const f = ev.o[0][1]; ev.o[0][1] = function (c, m) { const r = f.apply(this, arguments), pa = V().partner; if (pa) { pa.fq = 1; pa.how = m.data.how; pa.tp = [{ s: S.season, t: affCap(m.data.how), k: 'con' }]; if (r && r._r) r._r = r._r.replace('State insieme.', 'Vi state frequentando.'); } return r; }; } }
+{ const ev = EVENTS.find(e => e.k === 'v_incontro'); if (ev) { const f = ev.o[0][1]; ev.o[0][1] = function (c, m) { const r = f.apply(this, arguments), pa = V().partner; if (pa) { pa.fq = 1; pa.how = m.data.how; pa.tp = [{ s: S.season, w: S.week, t: affCap(m.data.how), k: 'con' }]; if (r && r._r) r._r = r._r.replace('State insieme.', 'Vi state frequentando.'); } return r; }; } }
 { const ev = EVENTS.find(e => e.k === 'va_nuovo'); if (ev) { const f = ev.o[0][1]; ev.t = (c, d) => 'Una nuova conoscenza: ' + d.a.n;
   ev.o[0][1] = function (c, m) { const a = affFix(m.data.a); a.st = 1; a.pt = 0; a.v = a.v0 = rint(36, 48); affTp(a, 'Vi siete conosciuti'); const r = f.apply(this, arguments); if (r && r._r) r._r = r._r.replace('entra nella tua cerchia di amici.', 'entra nel tuo giro. Il resto si vedrà.'); return r; }; } }
 
@@ -308,7 +308,7 @@ EVENTS.push(
   { k: 'v_affEx', once: 999, from: (c, d) => d.n || 'Vita', when: () => false,
     prep: (c, d) => { if (V().partner) return null; const l = (V().ex || []).filter(z => z.g && !z.back && z.eta + Math.floor((bondNow() - z.fine) / 52) >= 18 && bondNow() - z.fine >= 40), x = l[l.length - 1]; if (!x) return null; x.back = 1; return Object.assign(d, { n: x.n, g: x.g, job: x.job, eta: x.eta + Math.floor((bondNow() - x.fine) / 52), y: Math.max(1, Math.round((bondNow() - x.fine) / 52)) }); },
     t: (c, d) => 'Un messaggio di ' + d.n, b: (c, d) => `«Ho visto una cosa che mi ha fatto pensare a te. Come stai?» È ${d.n}. Vi siete lasciati ${d.y === 1 ? 'più o meno un anno fa' : d.y + ' anni fa'}.`, def: 1,
-    o: [['Ci vediamo per un caffè', (c, m) => { const v = V(), d = m.data; if (v.partner || R() < 0.45) return vitaFx({ ser: 1, _r: 'Un caffè, qualche ricordo, un abbraccio. Adesso siete solo due persone che si vogliono bene.' }); v.partner = { n: d.n, g: d.g, eta: d.eta, job: d.job, since: bondNow(), v: 54, fq: 1, tp: [{ s: S.season, t: 'Vi siete ritrovati', k: 'con' }] }; if (v.persi) v.persi = v.persi.filter(z => !(z.ex && z.n === d.n)); return vitaFx({ ser: 6, _r: 'Il caffè diventa una cena, la cena una passeggiata. Ci riprovate, un passo alla volta.' }); }],
+    o: [['Ci vediamo per un caffè', (c, m) => { const v = V(), d = m.data; if (v.partner || R() < 0.45) return vitaFx({ ser: 1, _r: 'Un caffè, qualche ricordo, un abbraccio. Adesso siete solo due persone che si vogliono bene.' }); v.partner = { n: d.n, g: d.g, eta: d.eta, job: d.job, since: bondNow(), v: 54, fq: 1, tp: [{ s: S.season, w: S.week, t: 'Vi siete ritrovati', k: 'con' }] }; if (v.persi) v.persi = v.persi.filter(z => !(z.ex && z.n === d.n)); return vitaFx({ ser: 6, _r: 'Il caffè diventa una cena, la cena una passeggiata. Ci riprovate, un passo alla volta.' }); }],
         ['Bene, grazie. Ti auguro il meglio', () => vitaFx({ ser: 2, _r: 'Rispondi, e ti accorgi che non fa più male.' })]] }
 );
 function affSide(d, i) { const L = affAll(), a = L.find(x => x.id === d.a), b = L.find(x => x.id === d.b); if (!a || !b) return vitaFx({}); const y = i ? b : a, n = i ? a : b; affUp(y, 6); affUp(n, -9); affPairAdd(a, b, -6); return vitaFx({ ser: -1, _r: `${y.n} ti ringrazia. ${n.n} no. (${y.n} +6, ${n.n} -9)` }); }
@@ -345,7 +345,10 @@ function affFriendsHTML() {
     ${v.persi.length ? `<details style="margin-top:10px"><summary>Persi di vista (${v.persi.length})</summary>${v.persi.map(a => `<div class="aff-l"><span>${esc(a.n)} ${esc(a.c || '')} <span class="mute">${a.ex ? esc(lgExTxt(a) || 'un vecchio amore') : esc(vaHowG(a.how, a.g))}</span></span><button data-affcall="${a.id}">Ricontatta</button></div>`).join('')}</details>` : ''}
     <p class="mute" style="font-size:.8rem">Da conoscenti si diventa amici, e qualcuno resta per la vita: contano il tempo passato insieme e i momenti in cui ci sei. Tocca un nome per la vostra storia.</p></div>`;
 }
-function affTpHTML(tp) { return tp && tp.length ? `<div class="aff-tp">${tp.map(x => `<div><span class="mute">${x.s == null ? '' : seasonLabel(x.s)}</span><span>${esc(x.t)}</span></div>`).join('')}</div>` : ''; }
+// V.0.145.0: la vita va per mesi e anni, non per stagioni. Di un ricordo vecchio si sa solo la stagione: fra un anno e l'altro
+function vtQuando(s, w) { return w == null ? s + '-' + String(s + 1).slice(2) : weekDate(s, w).toLocaleDateString('it-IT', { month: 'long', year: 'numeric' }); }
+function vtFine(x) { const q = !x.dur && x.fine === x.s * 52 + 30; if (x.fine && !q) { const m = vtQuando(Math.floor(x.fine / 52), x.fine % 52); return (/^[ao]/.test(m) ? 'ad ' : 'a ') + m; } return x.s == null ? '' : `fra il ${x.s} e il ${x.s + 1}`; }
+function affTpHTML(tp) { return tp && tp.length ? `<div class="aff-tp">${tp.map(x => `<div><span class="mute">${x.s == null ? '' : vtQuando(x.s, x.w)}</span><span>${esc(x.t)}</span></div>`).join('')}</div>` : ''; }
 function affLoveHTML(pa) { return `${pa.fq && pa.v >= 52 && bondNow() - pa.since >= 3 ? `<div class="row" style="margin-top:8px"><button class="pri" data-affins="1">${affCap(affGli(pa.g))} chiedi di stare insieme</button></div>` : ''}${pa.tp && pa.tp.length ? `<details style="margin-top:8px"><summary>La vostra storia</summary>${affTpHTML(pa.tp)}</details>` : ''}`; }
 function affCard(id) {
   const a = affFr(id); if (!a) return; const L = affAll(), me = L.find(x => x.id === id), oth = L.filter(x => x.id !== id && (V().trio[[id, x.id].sort().join('|')] != null)).map(x => [x, affPair(me, x)]).sort((p, q) => q[1] - p[1]).slice(0, 8), C = AFF_CAR[a.car] || AFF_CAR.lea;

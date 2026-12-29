@@ -43,16 +43,16 @@ const FX_OLD = [
 /* V.0.24.0 — i campionati esteri dai dati veri (js/wdata.js): tutte le categorie raccolte, con i gironi.
    Ogni girone è un campionato a sé (id: paese + livello + lettera, es. ESP3A); lv = livello (0 = prima divisione). */
 const FX_EQ = b => { let k = 0; TIERS.forEach((t, i) => { if (Math.abs(t.base - b) < Math.abs(TIERS[k].base - b)) k = i; }); return k; };
-const FX_GRP = (g, t, L) => { const n = (g || '').trim(); if (!n || n === t) return 'Girone ' + L; return n.replace(/^Group\s*/i, 'Gruppo ').replace(/^Grupo\s*/i, 'Gruppo ').replace(/^Zone\s*/i, 'Zona '); };
+const FX_GRP = (g, t, L) => { const n = (g || '').trim(); if (!n || n === t) return 'Girone ' + L; if (n.startsWith(t + ' — ')) return n.slice(t.length + 3); return n.replace(/^Group\s*/i, 'Gruppo ').replace(/^Grupo\s*/i, 'Gruppo ').replace(/^Zone\s*/i, 'Zona '); };
 const FX = (typeof WD !== 'undefined' ? WD : []).map(w => {
   const o = FX_OLD.find(n => n.nat === w.nat), nm = typeof WN !== 'undefined' ? WN[w.nat] : null, lg = [];
   w.t.forEach((t, ti) => t.g.forEach((g, gi) => { const many = t.g.length > 1, L = String.fromCharCode(65 + gi % 26) + (gi >= 26 ? Math.floor(gi / 26) : '');
     lg.push({ id: w.nat + (ti + 1) + (many ? L : ''), name: t.n + (many ? ' — ' + FX_GRP(g[0], t.n, L) : ''), lvName: t.n, size: g[1].length, base: t.b, eq: FX_EQ(t.b), sal: t.s, lv: ti, grp: gi, ng: t.g.length, rule: t.r, pro: t.pro, clubs: g[1], gen: g[2] ? 1 : 0, rv: t.rv ? 1 : 0, at: g[3] || null, z: g[4] ? g[4][0] : null, rel: g[4] ? g[4][1] : null, fam: g[4] ? g[4][2] : null, old: g[4] && g[4][3] ? 1 : 0 }); }));
-  return { nat: w.nat, paese: w.paese, lingua: w.lingua, ue: w.ue, eu: w.eu, rv: w.rv || 0, ren: w.ren || null, lg, city: o ? o.city : lg.flatMap(l => l.clubs.map(c => c[1])).filter(Boolean),
+  return { nat: w.nat, paese: w.paese, lingua: w.lingua, ue: w.ue, eu: w.eu, rv: w.rv || 0, nw: w.nw || 0, ren: w.ren || null, lg, city: o ? o.city : lg.flatMap(l => l.clubs.map(c => c[1])).filter(Boolean),
     suf: o ? o.suf : ['FC'], nomi: o ? o.nomi : nm ? nm[0] : ['Alex'], cogn: o ? o.cogn : nm ? nm[1] : ['Smith'] };
 }).filter(n => n.lg.length);
 // V.0.96.0: le categorie inferiori aggiunte (gen) vanno in fondo all'elenco, così l'indice dei gironi dei salvataggi di prima non cambia
-const FXL = {}; [0, 1].forEach(G => FX.forEach(n => n.lg.forEach(l => { if ((l.gen || 0) === G) FXL[l.id] = Object.assign({ nat: n.nat, paese: n.paese }, l); })));
+const FXL = {}; [0, 1, 2].forEach(G => FX.forEach(n => n.lg.forEach(l => { if ((n.nw ? 2 : l.gen || 0) === G) FXL[l.id] = Object.assign({ nat: n.nat, paese: n.paese }, l); })));
 const fxLevels = n => { const L = []; n.lg.forEach(l => (L[l.lv] = L[l.lv] || []).push(l)); return L; };
 const FXN = {}; FX.forEach(n => FXN[n.nat] = n);
 function fxBase(c) { return c.nat && FXL[c.lg] ? FXL[c.lg].base : TIERS[c.tier].base; }
@@ -124,6 +124,22 @@ function fxRealize() {
   S.clubs.forEach(c => { if (c.nat && ix[c.lg]) c.girone = ix[c.lg]; });
   [S.comps, S.nextComps].forEach(L => (L || []).forEach(x => { if (x && x.lg && ix[x.lg] && x.kind === 'senior') { x.girone = ix[x.lg]; x.name = FXL[x.lg].name; } else if (x && x.lg && !FXL[x.lg]) x.girone = -1; }));
   return n;
+}
+/* V.0.145.0 — i paesi aggiunti dopo (nw): nelle partite già iniziate nascono adesso, «solo risultati», e giocano dalla stagione dopo.
+   Si ripete da sola quando arriva un paese nuovo. Prima si sistemano i nomi con dentro una nota della raccolta («Pitești (plays in Mioveni)»). */
+function fxNew() {
+  if (!S || !S.clubs || !S.clubs.some(c => c.nat)) return 0; const n0 = S.clubs.length, has = new Set(S.clubs.map(c => c.nat));
+  if (!S.mig1450) { S.mig1450 = 1; const names = new Set(S.clubs.map(c => c.name)), ok = s => String(s).replace(/ community \(displaced\)| \((plays|displaced) [^)]*\)/, '').replace(/^Brussels( \([^)]*\)|$)/, 'Bruxelles').replace(/^Kyiv\b/, 'Kiev');
+    S.clubs.forEach(c => { if (!c.nat || !/\((plays|displaced)|^Brussels \(|\|Brussels/.test(c.name + '|' + c.city)) return; c.city = ok(c.city); const n = ok(c.name); if (n !== c.name && !names.has(n)) { names.delete(c.name); names.add(n); c.name = n; } }); }
+  const todo = FX.filter(w => w.nw && !has.has(w.nat) && !(S.lg && S.lg[w.nat] === 'off')); if (!todo.length) return 0;
+  const names = new Set(S.clubs.map(c => c.name)); todo.forEach(w => { if (S.lg && !S.lg[w.nat]) S.lg[w.nat] = 'view'; w.lg.forEach(l => fxMakeClubs(w, l, names)); });
+  return S.clubs.length - n0;
+}
+// le coppe europee dei paesi piccoli: i campioni più forti prendono i posti liberi (come se passassero i preliminari), poi le seconde
+function fxEuroSmall() {
+  const A = [], B = []; FX.forEach(n => { if (!n.nw) return; const l = n.lg[0], cl = S.clubs.filter(c => c.lg === l.id); if (cl.length < 4) return;
+    const rk = c => { const h = (c.hist || []).find(x => x.s === S.season - 1 && x.lg === l.id); return h ? h.p : 50 - c.str / 10; }, o = cl.sort((a, b) => rk(a) - rk(b)); A.push(o[0]); B.push(o[1]); });
+  const by = l => l.map(c => [c.id, c.str + gauss() * 2.5]).sort((a, b) => b[1] - a[1]).map(x => x[0]); return by(A).concat(by(B));
 }
 function fxRoster(c) {
   const n = FXN[c.nat]; if (typeof DB === 'undefined' || !DB || (typeof lgLive === 'function' && !lgLive(c))) return;

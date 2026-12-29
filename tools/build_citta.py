@@ -5,7 +5,17 @@ import json, math, os, re, subprocess, unicodedata
 import geonamescache
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 CC = dict(ENG='GB', SCO='GB', ESP='ES', GER='DE', FRA='FR', POR='PT', NED='NL', BEL='BE', TUR='TR', SUI='CH', AUT='AT', GRE='GR', CZE='CZ', DEN='DK', CRO='HR', UKR='UA',
-          POL='PL', SRB='RS', NOR='NO', SWE='SE', ROU='RO', BRA='BR', ARG='AR', MEX='MX', USA='US', JPN='JP', KSA='SA')
+          POL='PL', SRB='RS', NOR='NO', SWE='SE', ROU='RO', BRA='BR', ARG='AR', MEX='MX', USA='US', JPN='JP', KSA='SA',
+          IRL='IE', NIR='GB', WAL='GB', SVK='SK', SLO='SI', HUN='HU', BUL='BG', ALB='AL', KOS='XK', MKD='MK', MNE='ME', BIH='BA', CYP='CY', MLT='MT', LUX='LU', ISL='IS', FIN='FI', EST='EE', LVA='LV', LTU='LT',
+          GEO='GE', ARM='AM', AZE='AZ', KAZ='KZ', ISR='IL', FRO='FO', AND='AD', GIB='GI', SMR='SM')
+# società che stanno oltre confine o in località che geonames non ha
+FIX = {('IRL', 'Derry'): (55.0, -7.3), ('WAL', 'Oswestry'): (52.86, -3.05),
+       ('AZE', 'Masazir'): (40.5, 49.77), ('FIN', 'Mariehamn'): (60.1, 19.94), ('FRO', 'Norðragøta'): (62.2, -6.74), ('FRO', 'Runavík'): (62.11, -6.72),
+       ('FRO', 'Skála'): (62.19, -6.77), ('FRO', 'Toftir'): (62.09, -6.74), ('HUN', 'Felcsút'): (47.45, 18.59), ('IRL', 'Crossabeg'): (52.39, -6.5),
+       ('ISL', 'Njarðvík'): (63.98, -22.53), ('ISR', "Modi'in-Maccabim-Re'ut"): (31.9, 35.01), ('ISR', 'Reineh'): (32.72, 35.31), ('LTU', 'Galinė'): (54.8, 25.1),
+       ('LUX', 'Berbourg'): (49.73, 6.4), ('LUX', 'Hostert'): (49.69, 6.25), ('MLT', "St. Andrew's"): (35.93, 14.47), ('NIR', 'Loughgall'): (54.41, -6.61),
+       ('NIR', 'Lurgan'): (54.46, -6.33), ('SMR', 'Falciano'): (43.98, 12.5), ('SMR', 'San Giovanni sotto le Penne'): (43.95, 12.43), ('SVK', 'Malženice'): (48.46, 17.68),
+       ('WAL', "Connah's Quay"): (53.22, -3.06), ('WAL', 'Old Colwyn'): (53.29, -3.7)}
 JS = '''const vm=require("vm"),fs=require("fs"),c={};vm.createContext(c);vm.runInContext(fs.readFileSync("js/wdata.js","utf8")+";this.W=WD",c);
 const o={};c.W.forEach(w=>{const m=o[w.nat]={};w.t.forEach(t=>t.g.forEach(g=>g[1].forEach(k=>{const z=m[k[1]]=m[k[1]]||{at:null};if(g[3])z.at=g[3]})))});console.log(JSON.stringify(o))'''
 cities = json.loads(subprocess.run(['node', '-e', JS], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
@@ -24,6 +34,8 @@ for nat in sorted(cities):
     for n, z in sorted(cities[nat].items()):
         l = by.get((CC[nat], key(n or '')), [])
         if nat in ('ENG', 'SCO'): l = [x for x in l if (x[3] == 'SCT') == (nat == 'SCO')]
+        if nat in ('NIR', 'WAL'): l = [x for x in l if x[3] == {'NIR': 'NIR', 'WAL': 'WLS'}[nat]]
+        if (nat, n) in FIX: l = [(1, *FIX[nat, n], '')]
         at = z['at']
         if at:
             d = lambda x: math.hypot((x[1] - at[0]) * 111, (x[2] - at[1]) * 70)
@@ -32,7 +44,10 @@ for nat in sorted(cities):
             b = min(l, key=d)
             if d(b) < 12: continue          # basta il centro del girone
         else:
-            if not l: no += 1; continue
+            if not l:
+                no += 1
+                if len(cities[nat]) < 40: print('   ?', nat, n)
+                continue
             b = max(l)
         L.append(f'{n},{round(b[1] * 10)},{round(b[2] * 10)}')
     print(nat, len(cities[nat]), 'città,', len(L), 'in tabella,', no, 'senza posizione')

@@ -36,6 +36,36 @@ C = {
  'USA': ('Stati Uniti', 'inglese', False, None, 2, [69, 58], [0.9, 0.2], [[0, None]]),
  'JPN': ('Giappone', 'giapponese', False, None, 1, [67], [0.5], []),
  'KSA': ('Arabia Saudita', 'arabo', False, None, 1, [68], [1.6], []),
+ # V.0.145.0 — paesi piccoli (in fondo: gli indici dei campionati di prima non cambiano). Posti in Europa: None qui, li danno i campioni più forti (fxEuroSmall in js/abroad.js)
+ 'IRL': ('Irlanda', 'inglese', True, None, 1, [56, 48], [0.2, 0.06], [[1, 'bar']]),
+ 'NIR': ('Irlanda del Nord', 'inglese', False, None, 0, [51, 43], [0.1, 0.03], [[1, 'bar']]),
+ 'WAL': ('Galles', 'inglese', False, None, 0, [46], [0.06], []),
+ 'SVK': ('Slovacchia', 'slovacco', True, None, 1, [59, 50], [0.2, 0.06], [[1, 'bar']]),
+ 'SLO': ('Slovenia', 'sloveno', True, None, 1, [59], [0.18], []),
+ 'HUN': ('Ungheria', 'ungherese', True, None, 2, [61, 52], [0.3, 0.1], [[1, 'bar']]),
+ 'BUL': ('Bulgaria', 'bulgaro', True, None, 1, [59, 49], [0.2, 0.06], [[2, None]]),
+ 'ALB': ('Albania', 'albanese', False, None, 1, [54, 45], [0.1, 0.03], [[1, 'bar']]),
+ 'KOS': ('Kosovo', 'albanese', False, None, 1, [53], [0.08], []),
+ 'MKD': ('Macedonia del Nord', 'macedone', False, None, 1, [52, 43], [0.07, 0.02], [[2, 'bar']]),
+ 'MNE': ('Montenegro', 'montenegrino', False, None, 1, [51], [0.06], []),
+ 'BIH': ('Bosnia ed Erzegovina', 'bosniaco', False, None, 1, [56], [0.12], []),
+ 'CYP': ('Cipro', 'greco', True, None, 1, [61], [0.35], []),
+ 'MLT': ('Malta', 'maltese e inglese', True, None, 1, [50, 41], [0.08, 0.02], [[2, None]]),
+ 'LUX': ('Lussemburgo', 'francese e tedesco', True, None, 0, [49, 40], [0.1, 0.03], [[2, 'bar']]),
+ 'ISL': ('Islanda', 'islandese', True, None, 1, [54, 46], [0.15, 0.04], [[2, None]]),
+ 'FIN': ('Finlandia', 'finlandese', True, None, 1, [56, 48], [0.18, 0.06], [[1, 'bar']]),
+ 'EST': ('Estonia', 'estone', True, None, 1, [50, 41], [0.08, 0.02], [[1, 'bar']]),
+ 'LVA': ('Lettonia', 'lettone', True, None, 1, [54, 42], [0.12, 0.03], [[1, 'bar']]),
+ 'LTU': ('Lituania', 'lituano', True, None, 1, [53], [0.1], []),
+ 'GEO': ('Georgia', 'georgiano', False, None, 1, [55], [0.1], []),
+ 'ARM': ('Armenia', 'armeno', False, None, 1, [54], [0.12], []),
+ 'AZE': ('Azerbaigian', 'azero', False, None, 1, [58], [0.3], []),
+ 'KAZ': ('Kazakistan', 'kazako e russo', False, None, 1, [57], [0.3], []),
+ 'ISR': ('Israele', 'ebraico', False, None, 2, [62, 53], [0.4, 0.12], [[2, None]]),
+ 'FRO': ('Isole Faroe', 'faroese', False, None, 0, [47], [0.07], []),
+ 'AND': ('Andorra', 'catalano e spagnolo', True, None, 0, [41], [0.05], []),
+ 'GIB': ('Gibilterra', 'inglese', False, None, 0, [42], [0.06], []),
+ 'SMR': ('San Marino', 'italiano', True, None, 0, [36], [0.02], []),
 }
 ORDER = list(C.keys())
 # regole dei livelli aggiunti con la seconda raccolta (V.0.24.1): retrocesse per girone del livello sopra
@@ -53,7 +83,8 @@ ADJ = {'white': ('bianca', 'Bianco'), 'red': ('rossa', 'Rosso'), 'crimson': ('ro
        'claret': ('granata', 'Granata'), 'maroon': ('granata', 'Granata'), 'burgundy': ('granata', 'Granata'), 'orange': ('arancio', 'Arancio'), 'purple': ('viola', 'Viola'),
        'violet': ('viola', 'Viola'), 'pink': ('rosa', 'Rosa'), 'brown': ('marrone', 'Marrone'), 'grey': ('grigia', 'Grigio'), 'silver': ('argento', 'Argento')}
 SUF2 = {'blu': 'blù', 'bianca': 'bianca', 'rossa': 'rossa', 'nera': 'nera'}
-CITY_IT = {'Dunkirk': 'Dunkerque', 'London': 'Londra', 'Munich': 'Monaco', 'München': 'Monaco', 'Cologne': 'Colonia', 'Köln': 'Colonia', 'Frankfurt': 'Francoforte', 'Stuttgart': 'Stoccarda', 'Hamburg': 'Amburgo',
+CITY_IT = {'Dublin': 'Dublino', 'Durrës': 'Durazzo', 'Vlorë': 'Valona', 'Shkodër': 'Scutari', 'Korçë': 'Coriza', 'Yerevan': 'Erevan', 'Ljubljana': 'Lubiana', 'Koper': 'Capodistria', 'Luxembourg': 'Lussemburgo', 'Jerusalem': 'Gerusalemme', 'Acre': 'Acri', 'Valletta': 'La Valletta', 'Gibraltar': 'Gibilterra', 'Ohrid': 'Ocrida', 'Ulcinj': 'Dulcigno', 'Kotor': 'Cattaro', 'Bar': 'Antivari', 'Famagusta': 'Famagosta', 'Paphos': 'Pafo', 'Nazareth': 'Nazaret', 'Lezhë': 'Alessio',
+  'Dunkirk': 'Dunkerque', 'London': 'Londra', 'Munich': 'Monaco', 'München': 'Monaco', 'Cologne': 'Colonia', 'Köln': 'Colonia', 'Frankfurt': 'Francoforte', 'Stuttgart': 'Stoccarda', 'Hamburg': 'Amburgo',
   'Berlin': 'Berlino', 'Bremen': 'Brema', 'Nuremberg': 'Norimberga', 'Nürnberg': 'Norimberga', 'Seville': 'Siviglia', 'Sevilla': 'Siviglia', 'Barcelona': 'Barcellona', 'Zaragoza': 'Saragozza',
   'A Coruña': 'La Coruña', 'Cádiz': 'Cadice', 'Córdoba': 'Cordova', 'Lisbon': 'Lisbona', 'Lisboa': 'Lisbona', 'Marseille': 'Marsiglia', 'Lyon': 'Lione', 'Nice': 'Nizza', 'Paris': 'Parigi',
   'Toulouse': 'Tolosa', 'Strasbourg': 'Strasburgo', 'Lille': 'Lilla', 'Dijon': 'Digione', 'The Hague': "L'Aia", 'Den Haag': "L'Aia", 'Groningen': 'Groninga', 'Nijmegen': 'Nimega',
@@ -94,7 +125,8 @@ def pro_name(club, used, city):
     tok = next((w for w in words if w in GENERIC), None)
     cand = [base] if a else []
     if tok: cand.append(base + ' ' + GEN_IT.get(tok, tok))
-    cand += [base + ' ' + f for f in FALLBACK]
+    k = sum(map(ord, club['name'])) % len(FALLBACK) if club.get('nw') and not a else 0   # senza colori: non tutti «Sporting»
+    cand += [base + ' ' + f for f in FALLBACK[k:] + FALLBACK[:k]]
     for n in cand:
         if n not in used: return n
     i = 2
@@ -102,7 +134,7 @@ def pro_name(club, used, city):
     return f'{base} {i}'
 
 def city_it(c, nat=None):
-    c = (c or '').split(',')[0].strip()
+    c = re.sub(r' (community )?\((plays|displaced) .*\)$| community \(displaced\)$', '', (c or '').split(',')[0].strip()); c = 'Brussels' if c.startswith('Brussels (') else c   # V.0.145.0: «Pitești (plays in Mioveni)» è Pitești
     if nat == 'FRA' and c in ('Monaco', 'Fontvieille'): return 'Principato'
     c = re.sub(r' (upon|im|am|an der|de la Plana|de Llobregat|del Vallès)( .*)?$', '', c)
     return CITY_IT.get(c, c)
@@ -252,6 +284,10 @@ def main():
         if not os.path.exists(p): continue
         d = json.load(open(p))
         paese, lingua, ue, eu, prolv, bases, sals, rules = C[code]
+        if d.get('nw'):
+            for t in d['tiers']:
+                for g in t['groups']:
+                    for cl in g['clubs']: cl['nw'] = 1
         tiers = []
         tiers_src = []
         for t in d['tiers']:
@@ -298,12 +334,13 @@ def main():
                     if nm in used and li >= prolv: nm = nm + ' (' + (cl.get('city') or '') + ')'
                     used.add(nm)
                     z = (math.log(cl['capacity']) - mu) / (sd or 1) if cl.get('capacity') and caps else -0.3
-                    cl_out.append([nm, city_it(cl.get('city') or ''), round(max(-3.5, min(4.5, 1.7 * z)), 1), hexes(cl.get('colors')), 1 if cl.get('bTeam') else 0] + ([cl['casa']] if cl.get('casa') is not None else []))   # casa: girone di casa (indice nel primo livello regionale) dei club dei livelli nazionali
+                    cl_out.append([nm, city_it(cl.get('city') or ''), round((max(-3.5, min(4.5, 1.7 * z)) if not cl.get('top') else 1.5 + cl['top'] / 0.85 * 0.8) if cl.get('capacity') or cl.get('top') or not d.get('nw') else -0.5, 1), hexes(cl.get('colors')), 1 if cl.get('bTeam') else 0] + ([cl['casa']] if cl.get('casa') is not None else []))   # casa: girone di casa (indice nel primo livello regionale) dei club dei livelli nazionali
                 groups.append([g.get('name') or '', cl_out] + ([1] + ([g['at']] if g.get('at') else []) if g.get('gen') else [0, g['at']] + ([[g['zona'], g['retro'], g['fam']] + ([1] if g.get('prima') else [])] if 'zona' in g else []) if g.get('at') else []))   # at: centro del girone (promosse e retrocesse vanno in quello vicino)
             rule = rules[li] if li < len(rules) else None
             tiers.append({'n': t['name'], 'b': bases[li], 's': sals[li], 'g': groups, 'r': rule, 'pro': 1 if li < prolv else 0})
             if t.get('rv'): tiers[-1]['rv'] = 1   # livello con i club veri al posto di quelli generati
         out.append({'nat': code, 'paese': paese, 'lingua': lingua, 'ue': ue, 'eu': eu, 't': tiers, 'src': d.get('season')})
+        if d.get('nw'): out[-1]['nw'] = 1   # paese aggiunto dopo: campionati in fondo all'elenco, nelle partite già iniziate nasce adesso (fxNew)
         if d.get('rv'): out[-1]['rv'] = d['rv']   # si alza a ogni raccolta: le partite già iniziate si aggiornano (fxRealize)
         if d.get('ren'): out[-1]['ren'] = d['ren']   # nomi corretti: vecchio → nuovo, per i salvataggi
     js = '/* GP Calcio — campionati esteri generati da data/leagues con tools/build_world.py (V.0.24.0). Non modificare a mano. */\nconst WD = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n'

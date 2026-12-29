@@ -1453,7 +1453,7 @@ function famVitaHTML() {
     ${open.length ? `<p>In discussione: ${open.map(d => esc(d.t)).join(', ')} (lo trovi in Posta).</p>` : ''}
     ${farNow ? `<p style="margin:6px 0">La famiglia vive ancora a <b>${esc(V().home.city)}</b>, tu lavori a ${esc(cm.city)}. <button class="pri" data-fammove="1">Trasferiamoci tutti a ${esc(cm.city)}</button></p>` : ''}
     <div class="row" style="gap:6px;flex-wrap:wrap">${ks.map(k => `<button data-famprop="${k}">${esc(FAM_PROP[k].t)}</button>`).join('')}</div>
-    ${FD().h.length ? `<h4 style="margin:10px 0 4px">Cosa avete deciso</h4><div style="font-size:.85rem">${FD().h.slice(0, 6).map(h => `${seasonLabel(h.s)} · ${esc(h.t)}: <b>${esc(h.lab)}</b>${h.against ? ' <span class="bad-t">(' + h.against + ' contrari)</span>' : ' <span class="ok-t">(d\'accordo)</span>'}`).join('<br>')}</div>` : ''}</div>`;
+    ${FD().h.length ? `<h4 style="margin:10px 0 4px">Cosa avete deciso</h4><div style="font-size:.85rem">${FD().h.slice(0, 6).map(h => `${vtQuando(h.s, h.w)} · ${esc(h.t)}: <b>${esc(h.lab)}</b>${h.against ? ' <span class="bad-t">(' + h.against + ' contrari)</span>' : ' <span class="ok-t">(d\'accordo)</span>'}`).join('<br>')}</div>` : ''}</div>`;
 }
 { const _vp = vitaPage; vitaPage = function () { let h = _vp.apply(this, arguments); try { const x = famVitaHTML(); if (x) { const k = h.indexOf('<div class="card">'); h = k >= 0 ? h.slice(0, k) + x + h.slice(k) : x + h; } } catch (e) { } return h; }; }
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', e => {

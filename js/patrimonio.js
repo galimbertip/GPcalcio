@@ -255,7 +255,7 @@ function patHTML() {
    ${pres}
    <div class="card" style="grid-column:1/-1"><h3>I più ricchi del calcio italiano</h3><table class="stack"><tr><th class="n">#</th><th>Chi</th><th></th><th class="n">Patrimonio</th></tr>${rk.map(r => `<tr class="${r.me ? 'me' : ''}"><td class="n">${R_.indexOf(r) + 1}</td><td>${r.me ? '<b>Tu</b>' : esc(r.n)}</td><td class="mute">${esc(r.d)}</td><td class="n">${eur(Math.round(r.w))}</td></tr>`).join('')}</table>
     <p class="mute" style="font-size:.8rem">Stime dei giornali economici, aggiornate a ogni fine stagione.</p></div>
-   ${P.log.length ? `<div class="card" style="grid-column:1/-1"><h3>Movimenti</h3><div class="mute" style="font-size:.84rem">${P.log.slice(0, 10).map(x => seasonLabel(x.s) + ' sett. ' + x.w + ': ' + esc(x.t)).join('<br>')}</div></div>` : ''}
+   ${P.log.length ? `<div class="card" style="grid-column:1/-1"><h3>Movimenti</h3><div class="mute" style="font-size:.84rem">${P.log.slice(0, 10).map(x => weekDate(x.s, x.w).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) + ': ' + esc(x.t)).join('<br>')}</div></div>` : ''}
   </div>`;
 }
 function patBind() {

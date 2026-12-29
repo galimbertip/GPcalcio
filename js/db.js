@@ -71,10 +71,11 @@ function lgMode(c) {
   if (S && lgDeep(c)) return 'view';
   const L = S && S.lg;
   if (S && c && c.nat && typeof FXL !== 'undefined' && FXL[c.lg] && FXL[c.lg].rv && (!L || L[c.nat] !== 'play')) return 'view';   // V.0.131.0: vale anche dove i club inventati sono diventati veri, e nei salvataggi senza scelta dei campionati
+  if (!L && c && c.nat && typeof FXN !== 'undefined' && FXN[c.nat] && FXN[c.nat].nw) return 'view';   // V.0.145.0: salvataggi senza scelta dei campionati
   if (!L || !c) return 'play';
   if (!c.nat) return (L.ITA || {})[c.tier] || 'play';
   if (typeof FXL !== 'undefined' && FXL[c.lg] && FXL[c.lg].gen && L[c.nat] !== 'play') return 'view';   // V.0.97.0: le categorie inferiori estere hanno la rosa solo se il paese è «tutto giocato»
-  const m = L[c.nat] || 'play', lv = typeof FXL !== 'undefined' && FXL[c.lg] ? FXL[c.lg].lv : 0;
+  const m = L[c.nat] || (FXN[c.nat] && FXN[c.nat].nw ? 'view' : 'play'), lv = typeof FXL !== 'undefined' && FXL[c.lg] ? FXL[c.lg].lv : 0;
   return m === 'top' ? (lv === 0 ? 'play' : 'view') : m === 'top2' ? (lv <= 1 ? 'play' : 'view') : m === 'off' ? 'view' : m;
 }
 function lgLive(c) { return lgMode(c) === 'play' || (!!DB && rosterOf(c.id).length > 0); }

@@ -228,9 +228,9 @@ function euroBuild(q) {
   const used = new Set(), out = [], fx = typeof fxEuroTeams === 'function' ? fxEuroTeams() : { UCL: [], UEL: [], UECL: [] };
   const modeled = new Set(S.clubs.filter(c => c.nat).map(c => c.nat));
   const rest = FOREIGN.map((f, i) => i).filter(i => !modeled.has(FOREIGN[i][1]));     // gli altri paesi (Belgio, Scozia, Turchia...)
-  let ri = 0;
+  const small = typeof fxEuroSmall === 'function' ? fxEuroSmall() : []; let spill = [];   // V.0.145.0: chi non entra in una coppa piena scende in quella dopo
   EURO.forEach(E => {
-    const ita = (q[E.id] || []).filter(id => S.clubs[id]).concat(fx[E.id]).slice(0, 36);   // V.0.24.0: con tanti paesi, oltre 36 restano fuori i più deboli
+    const all = [...new Set((q[E.id] || []).filter(id => S.clubs[id]).concat(fx[E.id], spill))], ita = all.slice(0, 36); spill = all.slice(36); if (E.id !== 'UCL') while (ita.length < 36 && small.length) { const x = small.shift(); if (!ita.includes(x)) ita.push(x); }   // V.0.24.0: con tanti paesi, oltre 36 restano fuori i più deboli
     const need = 36 - ita.length, take = [];
     if (modeled.size) { for (const i of rest) { if (take.length >= need) break; if (!used.has(i)) take.push(i); } }
     else {

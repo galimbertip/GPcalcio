@@ -50,7 +50,7 @@ function wlW(x, from, home, mia) {
     const km = home ? orKm(x, home) : null; return km != null && km <= 60 ? 2 : km != null && km <= 150 ? 0.4 : own ? 0.03 : mia && mia(n) ? 0.05 : 0;
   }
   if (own) return 3;
-  return (x.nat ? WL_LV[Math.min(5, FXL[x.lg] ? FXL[x.lg].lv : 5)] : x.tier <= 1 ? 4 : 2) * (mia && mia(n) ? 3 : wlSame(n, from) ? 1.8 : 1);
+  return (x.nat ? WL_LV[Math.min(5, FXL[x.lg] ? FXL[x.lg].lv : 5)] : x.tier <= 1 ? 4 : 2) * (x.nat && FXN[x.nat].nw && !(mia && mia(n)) ? 0.35 : 1) * (mia && mia(n) ? 3 : wlSame(n, from) ? 1.8 : 1);
 }
 function wlMia(n) { return typeof orMia === 'function' && orMia(n); }
 function wlHome() { return S.vita && S.vita.home || S.player; }
