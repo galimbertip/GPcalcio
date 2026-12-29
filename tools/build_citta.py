@@ -19,7 +19,14 @@ FIX = {('IRL', 'Derry'): (55.0, -7.3), ('WAL', 'Oswestry'): (52.86, -3.05),
        ('WAL', 'Caersws'): (52.52, -3.43), ('WAL', 'Llanuwchllyn'): (52.86, -3.67), ('WAL', 'Penrhyn-coch'): (52.45, -3.99), ('WAL', 'Aberavon'): (51.6, -3.81), ('WAL', 'Baglan'): (51.62, -3.8),
        ('WAL', 'Ely'): (51.48, -3.25), ('WAL', 'Pontardawe'): (51.72, -3.85), ('WAL', 'Treforest'): (51.59, -3.32), ('WAL', 'Ynyshir'): (51.62, -3.42),
        ('BIH', 'Aleksandrovac'): (44.97, 17.3), ('BIH', 'Gabela'): (43.06, 17.68), ('BIH', 'Istočno Sarajevo'): (43.82, 18.37), ('BIH', 'Vojkovići'): (43.8, 18.36),
-       ('CYP', 'Akrotiri'): (34.6, 32.95), ('CYP', 'Nisou'): (35.03, 33.39), ('KOS', 'Hajvali'): (42.62, 21.19), ('MNE', 'Radanovići'): (42.35, 18.77)}
+       ('CYP', 'Akrotiri'): (34.6, 32.95), ('CYP', 'Nisou'): (35.03, 33.39), ('KOS', 'Hajvali'): (42.62, 21.19), ('MNE', 'Radanovići'): (42.35, 18.77),
+       ('WAL', 'Carno'): (52.56, -3.53), ('WAL', 'Cefn Mawr'): (52.97, -3.07), ('WAL', 'Corwen'): (52.98, -3.38), ('WAL', 'Kerry'): (52.5, -3.26), ('WAL', 'Penycae'): (53.0, -3.08), ('WAL', 'New Radnor'): (52.24, -3.16), ('WAL', 'Ponciau'): (53.01, -3.05), ('WAL', 'Kinmel Bay'): (53.31, -3.52), ('WAL', 'Llannefydd'): (53.21, -3.53), ('WAL', 'Llay'): (53.1, -2.99), ('WAL', 'Mynydd Isa'): (53.16, -3.11), ('WAL', 'Trearddur Bay'): (53.28, -4.62), ('WAL', 'Croesyceiliog'): (51.65, -3.01), ('WAL', 'Penperlleni'): (51.74, -2.98), ('WAL', 'Penrhiwceiber'): (51.67, -3.36), ('WAL', "Taff's Well"): (51.55, -3.27), ('WAL', 'Aberdulais'): (51.68, -3.78),
+       ('BIH', 'Poljice'): (44.5, 18.5), ('BIH', 'Maoča'): (44.77, 18.67),
+       ('CYP', 'Kellia'): (34.98, 33.62), ('CYP', 'Latsia'): (35.1, 33.38), ('CYP', 'Vrysoules'): (35.08, 33.87),
+       ('ISL', 'Blönduós'): (65.66, -20.28), ('ISL', 'Grenivík'): (65.95, -18.18),
+       ('KOS', 'Dobrajë e Madhe'): (42.5, 21.1), ('KOS', 'Has'): (42.3, 20.4),
+       ('NIR', 'Dollingstown'): (54.46, -6.3),
+       ('SVK', 'Častkovce'): (48.69, 17.78), ('SVK', 'Kalinovo'): (48.4, 19.7), ('SVK', 'Podkonice'): (48.8, 19.26), ('SVK', 'Raslavice'): (49.15, 21.32), ('SLO', 'Martjanci'): (46.69, 16.19), ('SLO', 'Dobrovce'): (46.45, 15.7), ('SLO', 'Hajdina'): (46.41, 15.84), ('BUL', 'Kuklen'): (42.03, 24.78), ('ISR', 'Arraba'): (32.85, 35.34)}
 JS = '''const vm=require("vm"),fs=require("fs"),c={};vm.createContext(c);vm.runInContext(fs.readFileSync("js/wdata.js","utf8")+";this.W=WD",c);
 const o={};c.W.forEach(w=>{const m=o[w.nat]={};w.t.forEach(t=>t.g.forEach(g=>g[1].forEach(k=>{const z=m[k[1]]=m[k[1]]||{at:null};if(g[3])z.at=g[3]})))});console.log(JSON.stringify(o))'''
 cities = json.loads(subprocess.run(['node', '-e', JS], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
@@ -40,7 +47,7 @@ for nat in sorted(cities):
         if nat in ('ENG', 'SCO'): l = [x for x in l if (x[3] == 'SCT') == (nat == 'SCO')]
         if nat in ('NIR', 'WAL'): l = [x for x in l if x[3] == {'NIR': 'NIR', 'WAL': 'WLS'}[nat]]
         if (nat, n) in FIX: l = [(1, *FIX[nat, n], '')]
-        at = None if nat in ('WAL', 'BIH') else z['at']   # due gironi che coprono mezzo paese: la città vera, non il centro
+        at = None if nat in ('WAL', 'BIH', 'KAZ', 'SLO', 'SVK', 'HUN', 'BUL', 'ALB', 'LVA', 'ISR') else z['at']   # paesi piccoli, gironi larghi: la città vera, non il centro
         if at:
             d = lambda x: math.hypot((x[1] - at[0]) * 111, (x[2] - at[1]) * 70)
             l = [x for x in l if d(x) < 90]
@@ -50,7 +57,7 @@ for nat in sorted(cities):
         else:
             if not l:
                 no += 1
-                if len(cities[nat]) < 40: print('   ?', nat, n)
+                if len(cities[nat]) < 100: print('   ?', nat, n)
                 continue
             b = max(l)
         L.append(f'{n},{round(b[1] * 10)},{round(b[2] * 10)}')

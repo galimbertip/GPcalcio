@@ -181,9 +181,10 @@ function fxPromote(tabs, notes) {
     // V.0.129.0: conta anche la prima squadra appena retrocessa (fall): se scende nella categoria della seconda, è la seconda a retrocedere
     const last = (t, k, L) => { const f = t.filter(x => stuck(x.id, L)).slice(-k).map(x => x.id); for (let i = t.length - 1; i >= 0 && f.length < k; i--) if (!f.includes(t[i].id)) f.push(t[i].id); return f; };
     // V.0.127.0: nei paesi divisi per zone ogni club ha un girone «di casa» (il suo Land): quando cambia categoria torna lì, non dove l'ha portato l'ultimo posto libero
-    const home = new Map(), half = n.nw && lv[1] && lv[1].length > 1 && lv[1].every(l => l.at) ? lv[1] : null, reg = half || lv.find(ls => ls.every(l => l.rv && l.z)) || [];   // half (V.0.147.0): seconda divisione in due metà (Galles nord e sud, le due entità bosniache)
-    n.lg.forEach(l => l.clubs.forEach(x => { const h = x[5] != null ? reg[x[5]] : (l.rv && l.z) || (half && l.lv === 1) ? l : null; if (h && h.at) { home.set(x[0], h); home.set(x[0] + ' (' + n.paese + ')', h); } }));   /* con il paese: omonimi di club di altri paesi */
-    const from = id => home.get(S.clubs[id].name) || FXL[S.clubs[id].lg] || {};
+    const home = new Map(), reg = lv.find(ls => ls.every(l => l.rv && l.z)) || [];
+    n.lg.forEach(l => l.clubs.forEach(x => { const h = x[5] != null ? reg[x[5]] : l.rv && l.z ? l : null; if (h && h.at) { home.set(x[0], h); home.set(x[0] + ' (' + n.paese + ')', h); } }));   /* con il paese: omonimi di club di altri paesi */
+    const seat = {}, near = n.nw && typeof orTab === 'function' && lv.some(ls => ls.length > 1);   // V.0.148.0: paesi piccoli, livelli a gironi: conta dov'è la città del club
+    const from = id => { const c = S.clubs[id], o = home.get(c.name) || FXL[c.lg] || {}; if (!near || o.at && o.z) return o; if (seat[id] === undefined) { const p = orTab(n.nat).get(c.city); seat[id] = p ? [45.46 - (p.geo - 12) / 10.76, p.lon] : null; } return seat[id] ? Object.assign({}, o, { at: seat[id] }) : o; };
     // V.0.128.0: comunità chiuse sotto un livello nazionale (Spagna): se a una comunità ne arrivano più di quante ne salgono, ne retrocedono altrettante in più (e viceversa)
     const flex = lv.some((ls, i) => i && ls.every(l => l.z) && lv[i - 1].every(l => !l.z && l.rel != null)), bal = {};
     const quota = (b, i, n) => Math.trunc(b / n) + (i < Math.abs(b % n) ? Math.sign(b) : 0);   // V.0.129.0: una regione con più gironi (Francia) divide tra loro le retrocesse in più o in meno
@@ -235,7 +236,7 @@ function fxPromote(tabs, notes) {
     lv.forEach((ls, L) => {
       const mv = moves.filter(m => m[1] === L); if (!mv.length) return;
       const pr = []; if (ls.length > 1) mv.forEach(([id]) => { const o = from(id); if (o.at) ls.forEach(l => { if (l.at && !(flex && o.z && l.z && o.z !== l.z) && !split(o, l)) pr.push([far(o, l), id, l]); }); });
-      const done = new Set(); pr.sort((a, b) => a[0] - b[0]).forEach(([, id, l]) => { if (done.has(id) || (cnt[l.id] || 0) >= l.size + (half && L === 1 ? 2 : 0)) return; done.add(id); late.push([id, L, l]); cnt[l.id] = (cnt[l.id] || 0) + 1; });
+      const done = new Set(); pr.sort((a, b) => a[0] - b[0]).forEach(([, id, l]) => { if (done.has(id) || (cnt[l.id] || 0) >= l.size) return; done.add(id); late.push([id, L, l]); cnt[l.id] = (cnt[l.id] || 0) + 1; });
       mv.forEach(([id]) => { if (done.has(id)) return; const z = flex && from(id).z, own = z ? ls.filter(l => l.z === z) : [], in_ = own.length || !wing ? own : ls.filter(l => !split(from(id), l)), l = (in_.length ? in_ : ls).slice().sort((a, b) => ((cnt[a.id] || 0) - a.size) - ((cnt[b.id] || 0) - b.size))[0]; late.push([id, L, l]); cnt[l.id] = (cnt[l.id] || 0) + 1; });
     });
     // scambi a due finché i viaggi si accorciano (niente club dello Yorkshire in Cornovaglia)
