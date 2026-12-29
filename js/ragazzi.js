@@ -25,7 +25,7 @@ function rgStart(x, st, v) {
 function rgEnd(txt) {
   const v = V(), c = rgC(); if (!c) return; const now = bondNow();
   if (c.st === 2) v.ex = (v.ex || []).concat([{ n: c.n, s: S.season, g: c.g, eta: rgAge(c), job: vitaJob(c.g, rgAge(c)), fine: now, dur: now - c.at, rg: 1 }]);
-  if (c.am0 && !(v.persi || []).some(z => z.id === c.am0.id)) { const a = c.am0; a.quando = now; a.st = 2; a.ex = 1; affTp(a, 'La vostra storia è finita'); v.persi = [a].concat(v.persi || []).slice(0, 8); }
+  if (c.am0) pnBack(c.am0, c, '');
   v.cotta = null; v.cd.cr_cotta = now; if (txt) addMsg('Vita', 'Finisce così', txt);
 }
 function rgStato(c) { return c.st === 1 ? 'vi state vedendo' : (c.g === 'f' ? 'è la tua ragazza' : 'è il tuo ragazzo') + (c.dist ? ' · lontani' : ''); }

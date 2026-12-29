@@ -214,7 +214,7 @@ function affLove() {
   const v = V(), pa = v.partner, now = bondNow(), old = v.paS;
   if (old && (!pa || pa.n !== old.n)) {   // la storia è finita (per qualunque motivo): si ricorda chi era
     const x = (v.ex || []).slice().reverse().find(z => z.n === old.n && !z.g); if (x) Object.assign(x, { g: old.g, eta: old.eta + Math.floor((now - old.since) / 52), job: old.job, fine: now, dur: now - old.since, sp: old.sp });
-    if (old.am0 && !(v.persi || []).some(z => z.id === old.am0.id)) { const a = old.am0; a.quando = now; a.st = 2; a.ex = 1; affTp(a, 'La vostra storia è finita'); v.persi = [a].concat(v.persi || []).slice(0, 8); }
+    if (old.am0) { const z = x || (v.ex || []).slice().reverse().find(q => q.n === old.n); pnBack(old.am0, old, z && z.why); }
     v.paS = null; Object.keys(v.trio || {}).forEach(k => { if (/(^|\|)PA(\||$)/.test(k)) delete v.trio[k]; });
   }
   if (!pa) return;
@@ -224,17 +224,17 @@ function affLove() {
   if (pa.v < 28 && !(pa.crT && now - pa.crT < 52)) { pa.crT = now; affTp(pa, 'Un momento difficile'); pa.crO = 1; } else if (pa.crO && pa.v >= 55) { pa.crO = 0; affTp(pa, 'Vi siete ritrovati'); }
   if (pa.fq) {
     const w = now - pa.since;
-    if (pa.v < 34 || w > 40) { v.partner = null; v.paS = null; v.ser = clamp(v.ser - 3, 0, 100); addMsg(pa.n, 'Non è scattata', `Con ${pa.n} i messaggi si sono fatti più corti, poi più rari. Nessuno dei due ha detto niente: è finita così, prima di cominciare (serenità -3).`); return; }
+    if (pa.v < 34 || w > 40) { v.partner = null; v.paS = null; if (pa.am0) pnBack(pa.am0, pa, 'mai'); v.ser = clamp(v.ser - 3, 0, 100); addMsg(pa.n, 'Non è scattata', `Con ${pa.n} i messaggi si sono fatti più corti, poi più rari. Nessuno dei due ha detto niente: è finita così, prima di cominciare (serenità -3).`); return; }
     if (w >= 7 && pa.v >= 44 && !vitaOpen() && !(v.cd.v_affIns && now - v.cd.v_affIns < 8)) affSpawn('v_affIns');
   }
-  v.paS = { n: pa.n, g: pa.g, eta: pa.eta, job: pa.job, since: pa.since, sp: pa.sp ? 1 : 0, am0: pa.am0 };
+  v.paS = { n: pa.n, g: pa.g, eta: pa.eta, job: pa.job, since: pa.since, sp: pa.sp ? 1 : 0, am0: pa.am0, v: Math.round(pa.v), tp: pa.tp };
 }
 function affTpAt(o, t, k, s, w) { o.tp.push({ s, w, t, k }); }
 { const _vw = vitaWeek; vitaWeek = function () { const r = _vw.apply(this, arguments); try { affLove(); } catch (e) { console.error(e); } return r; }; }
 { const _vs = vitaSpawn; vitaSpawn = function (k) {
   const v = V(), pa = v.partner;
   if (pa && pa.fq) {
-    if (k === 'v_trasf') { const c = club(v.cl); v.partner = null; v.paS = null; v.ser = clamp(v.ser - 4, 0, 100); v.home = { city: c.city, geo: c.geo, lon: c.lon, nat: c.nat || null }; addMsg(pa.n, 'Troppo lontano', `${pa.n}: «${c.city} è lontana, e noi ci conosciamo appena. Meglio fermarsi qui, con un bel ricordo.» (serenità -4)`); return false; }
+    if (k === 'v_trasf') { const c = club(v.cl); v.partner = null; v.paS = null; if (pa.am0) pnBack(pa.am0, pa, 'mai'); v.ser = clamp(v.ser - 4, 0, 100); v.home = { city: c.city, geo: c.geo, lon: c.lon, nat: c.nat || null }; addMsg(pa.n, 'Troppo lontano', `${pa.n}: «${c.city} è lontana, e noi ci conosciamo appena. Meglio fermarsi qui, con un bel ricordo.» (serenità -4)`); return false; }
     if (/^v_(conv|proposta|figlio|suoceri|anniv|lavlei|out|crisi|adoz)$/.test(k)) return false;
   }
   return _vs.apply(this, arguments); }; }
@@ -293,7 +293,7 @@ EVENTS.push(
     b: () => { const pa = V().partner; return `Vi vedete da un paio di mesi. ${pa.n}, appoggiat${pa.g === 'f' ? 'a' : 'o'} al cancello di casa: «Mia sorella mi ha chiesto se ho qualcuno. Che le dico?»`; }, def: 1,
     o: [['Dille di sì', () => { const pa = V().partner; if (pa) pa.fq = 0; return vitaFx({ v: 10, ser: 7, _r: 'Da stasera state insieme, per davvero.' }); }],
         ['Andiamoci piano', () => vitaFx({ v: -5, _r: '«Va bene, piano.» Ma si vede che sperava in un\'altra risposta.' })],
-        ['Ti voglio bene, ma come amici', () => { const v = VF(), pa = v.partner; if (!pa) return vitaFx({}); const eta = pa.eta + vitaAge(pa.since); v.partner = null; v.paS = null; const a = affFix({ id: 'a' + Math.floor(R() * 1e9).toString(36), n: pa.n, c: pnReg(pa.n, pa.g)[0], g: pa.g, eta, b: bondNow(), how: 'vi siete frequentati per un po\'', job: pa.job, city: v.home.city, v: 42, lc: bondNow() }); a.st = 1; a.pt = 5; a.no = bondNow(); a.at = 0; v.amici.push(a); return vitaFx({ ser: -2, _r: `Un po' ci resta male, poi vi scrivete ancora. ${pa.n} resta nel tuo giro.` }); }]] },
+        ['Ti voglio bene, ma come amici', () => { const v = VF(), pa = v.partner; if (!pa) return vitaFx({}); const eta = pa.eta + vitaAge(pa.since); v.partner = null; v.paS = null; if (pa.am0) { pnBack(pa.am0, pa, 'mai'); return vitaFx({ ser: -2, _r: `Un po' ci resta male, poi tornate a scrivervi come prima. ${pa.n} resta fra i tuoi amici.` }); } const a = affFix({ id: 'a' + Math.floor(R() * 1e9).toString(36), n: pa.n, c: pnReg(pa.n, pa.g)[0], g: pa.g, eta, b: bondNow(), how: 'vi siete frequentati per un po\'', job: pa.job, city: v.home.city, v: 42, lc: bondNow() }); a.st = 1; a.pt = 5; a.no = bondNow(); a.at = 0; v.amici.push(a); return vitaFx({ ser: -2, _r: `Un po' ci resta male, poi vi scrivete ancora. ${pa.n} resta nel tuo giro.` }); }]] },
   { k: 'v_affRout', once: 999, from: () => V().partner ? V().partner.n : 'Vita', when: () => false, t: 'Le solite sere',
     b: () => `Cena, divano, telefono, buonanotte. ${V().partner.n}: «Ti ricordi l'ultima volta che abbiamo fatto qualcosa per la prima volta?»`, def: 2,
     o: [['Prenoto un viaggio per stasera', () => vitaFx({ v: 14, ser: 5, money: -400, cond: -2, _r: 'Uno zaino in due e un treno preso al volo. Come all\'inizio.' })],

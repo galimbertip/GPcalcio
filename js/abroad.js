@@ -131,8 +131,11 @@ function fxNew() {
   if (!S || !S.clubs || !S.clubs.some(c => c.nat)) return 0; const n0 = S.clubs.length, has = new Set(S.clubs.map(c => c.nat));
   if (!S.mig1450) { S.mig1450 = 1; const names = new Set(S.clubs.map(c => c.name)), ok = s => String(s).replace(/ community \(displaced\)| \((plays|displaced) [^)]*\)/, '').replace(/^Brussels( \([^)]*\)|$)/, 'Bruxelles').replace(/^Kyiv\b/, 'Kiev');
     S.clubs.forEach(c => { if (!c.nat || !/\((plays|displaced)|^Brussels \(|\|Brussels/.test(c.name + '|' + c.city)) return; c.city = ok(c.city); const n = ok(c.name); if (n !== c.name && !names.has(n)) { names.delete(c.name); names.add(n); c.name = n; } }); }
-  const todo = FX.filter(w => w.nw && !has.has(w.nat) && !(S.lg && S.lg[w.nat] === 'off')); if (!todo.length) return 0;
-  const names = new Set(S.clubs.map(c => c.name)); todo.forEach(w => { if (S.lg && !S.lg[w.nat]) S.lg[w.nat] = 'view'; w.lg.forEach(l => fxMakeClubs(w, l, names)); });
+  const todo = FX.filter(w => w.nw && !has.has(w.nat) && !(S.lg && S.lg[w.nat] === 'off')), names = new Set(S.clubs.map(c => c.name)), lgs = new Set(S.clubs.map(c => c.lg));
+  // V.0.147.0: un paese piccolo che c'è già riceve i livelli raccolti dopo; chi in questa partita gioca già in un altro livello non raddoppia
+  let add = 0; FX.forEach(w => { if (!w.nw || !has.has(w.nat)) return; const mine = new Set(S.clubs.filter(c => c.nat === w.nat).map(c => c.name)); w.lg.forEach(l => { if (lgs.has(l.id)) return; const cl = l.clubs.filter(x => !mine.has(x[0]) && !mine.has(x[0] + ' (' + w.paese + ')')); if (cl.length >= 4) { fxMakeClubs(w, Object.assign({}, l, { clubs: cl }), names); add++; } }); });
+  if (add) { const ix = {}; Object.keys(FXL).forEach((k, i) => ix[k] = 100 + i); S.clubs.forEach(c => { if (c.nat && ix[c.lg]) c.girone = ix[c.lg]; }); [S.comps, S.nextComps].forEach(L => (L || []).forEach(x => { if (x && x.lg && ix[x.lg] && x.kind === 'senior') x.girone = ix[x.lg]; })); }
+  if (!todo.length) return S.clubs.length - n0; todo.forEach(w => { if (S.lg && !S.lg[w.nat]) S.lg[w.nat] = 'view'; w.lg.forEach(l => fxMakeClubs(w, l, names)); });
   return S.clubs.length - n0;
 }
 // le coppe europee dei paesi piccoli: i campioni più forti prendono i posti liberi (come se passassero i preliminari), poi le seconde
