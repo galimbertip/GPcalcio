@@ -2099,7 +2099,7 @@ Dieci errori segnalati da Paolo giocando. File nuovo: `js/legami.js` (dopo `raga
 - **Coppe europee** (`euroBuild`, `fxEuroSmall`): chi non entra in una coppa piena scende in quella dopo; i posti liberi di Europa League e Conference vanno ai campioni dei paesi piccoli, dal più forte, poi alle seconde.
 - **Peso nelle offerte**: nei paesi `nw` si pesca meno (`wlW` × 0,35), salvo che siano paesi tuoi.
 - **Il calendario della vita**: i ricordi (`tp`) portano anche la settimana `w`; `vtQuando(s, w)` scrive mese e anno, `vtFine(x)` la fine di una storia. Dei ricordi vecchi si sa solo la stagione: si legge «fra il 2025 e il 2026». Il calendario delle stagioni resta per il calcio.
-- **Da raccogliere**: seconde divisioni di WAL SLO KOS MNE BIH CYP LTU GEO ARM AZE KAZ FRO e quella completa di AND; i livelli sotto; i colori di molti club.
+- **Da raccogliere**: ~~seconde divisioni di WAL SLO KOS MNE BIH CYP LTU GEO ARM AZE KAZ FRO e quella completa di AND~~ (V.0.147.0); i livelli sotto; i colori di molti club.
 
 ## V.0.146.0 — Le persone hanno un nome
 
@@ -2113,6 +2113,15 @@ Dalle note di Paolo: Elisa, la compagna, e Elisa Pellegrini, l'amica di sempre, 
 - **Senza persona** restano solo le voci di `PN_VOCI`: GPverse, Vita, Social, il tuo istinto.
 - **Partite iniziate**: `S.mig1460` unisce i doppioni e firma la posta già arrivata. Iniziando più carriere di fila senza ricaricare, `newGame` ora azzera `DB`.
 - **Prova nuova**: `node tests/firme.js pl_A 1.1`, l'audit più il controllo delle firme.
+
+## V.0.147.0 — le seconde divisioni dei paesi piccoli, e chi ami torna fra gli amici
+
+- **Seconde divisioni vere** per Galles (Cymru North e South), Slovenia, Kosovo, Montenegro, Bosnia ed Erzegovina (Federazione e Repubblica Srpska), Cipro, Lituania, Georgia, Armenia, Azerbaigian, Kazakistan, Isole Faroe e Andorra: 203 club. Con quelle della V.0.145.0 restano al solo primo livello Gibilterra e San Marino, che non ne hanno altri.
+- **Fonti**: RSSSF (classifiche 2025/26, 2026 e 2026/27), federazioni di Galles, Montenegro e Bosnia, Wikipedia per stadi e capienze. Dove l'elenco 2026/27 non c'è è composto da promosse e retrocesse: lo dice `note` in ogni `data/leagues/XXX.json`. Seconde squadre con `parent` (`false` se la prima non ha un nome inventato).
+- **Livello in due metà** (`half` in `fxPromote`): se la seconda divisione di un paese `nw` ha più gironi con `at`, `casa` sui club del primo livello è l'indice del loro girone; chi retrocede torna nella sua metà e un girone può arrivare a due squadre in più.
+- **Partite già iniziate** (`fxNew`): un paese piccolo che c'è già riceve i livelli raccolti dopo, gli indici dei gironi si rifanno; i campionati nuovi partono dalla stagione dopo. Provato con partite della 0.144 e della 0.146, due stagioni ciascuna.
+- **Fine di una storia** (`pnBack`, `js/persone.js`): se la persona amata era un'amica, torna in `v.amici` con i ricordi di prima e di mezzo; il rapporto riparte da 28-58 secondo com'è finita. Dopo un tradimento o una rottura brutta finisce fra i persi di vista.
+- **Da raccogliere**: i livelli dal terzo in giù (RSSSF ha già le terze di Kosovo, Bosnia, Cipro, Slovenia, Lituania, Georgia, Armenia, Kazakistan e Faroe).
 
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.

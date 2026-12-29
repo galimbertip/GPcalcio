@@ -95,6 +95,7 @@ const PN_OFF = [
   [/^Comitato regionale LND$/, 'lnd', 'Presidente del comitato', 'Presidente del comitato', 0.2], [/^Co\.Vi\.So\.C\.$/, 'cov', 'Ispettore', 'Ispettrice', 0.4], [/^Commissione di vigilanza$/, 'vig', 'Commissario', 'Commissaria', 0.4],
   [/^Banca$/, 'banca', 'Consulente', 'Consulente', 0.5], [/^(Il tuo c|Il c|C)ommercialista$/, 'comm', 'Commercialista', 'Commercialista', 0.45], [/^Agenzia delle Entrate$/, 'ade', 'Funzionario', 'Funzionaria', 0.5], [/^Guardia di Finanza$/, 'gdf', 'Maresciallo', 'Maresciallo', 0.2],
   [/^Agenzia immobiliare$/, 'imm', 'Agente immobiliare', 'Agente immobiliare', 0.5], [/^Agenzia pubblicitaria$/, 'pub', 'Responsabile', 'Responsabile', 0.5], [/^Casa editrice$/, 'ed', 'Editor', 'Editor', 0.6], [/^Associazione$/, 'ass', 'Volontario', 'Volontaria', 0.6],
+  [/^Calcio femminile$/, 'fem', 'Responsabile del femminile', 'Responsabile del femminile', 0.7],
   [/^Scuola$/, 'scu', 'Professor', 'Professoressa', 0.7], [/^Scuola guida$|^Autoscuola /, 'gui', 'Istruttore', 'Istruttrice', 0.3], [/^Università$/, 'uni', 'Professor', 'Professoressa', 0.4], [/^Pediatra$/, 'ped', 'Pediatra', 'Pediatra', 0.6], [/^Ufficio immigrazione$/, 'imi', 'Funzionario', 'Funzionaria', 0.5],
   [/^Comune( di .+)?$/, 'com', 'Segretario comunale', 'Segretaria comunale', 0.5], [/^Commercianti$/, 'neg', 'Presidente dei commercianti', 'Presidente dei commercianti', 0.4], [/^(Curva|I tifosi|Tifosi)$/, 'cur', 'Capo tifoseria', 'Capo tifoseria', 0.1],
   [/^(Soci|Assemblea dei soci)$/, 'soc', 'Socio', 'Socia', 0.3], [/^Store$/, 'sto', 'Responsabile dello store', 'Responsabile dello store', 0.5], [/^Ufficio prestiti$/, 'pre', 'Responsabile dei prestiti', 'Responsabile dei prestiti', 0.2],
@@ -123,7 +124,10 @@ function pnCap(c, txt) {   // chi parla per la squadra: il capitano, o il vice s
   const p = S.player, no = n => txt.includes(n) || (vitaWho() === 'player' && p && n === p.cognome); let l = [];
   if (c && !(vitaWho() === 'player' && p.status === 'youth') && typeof clubCaps === 'function' && typeof dbOn === 'function' && dbOn()) l = clubCaps(c.id).db.map(i => i != null && DB.pl[i]).filter(Boolean);
   if (!l.length && S.rosters) { const r = S.rosters[p && p.status === 'youth' ? 'Y' : 'S'] || S.rosters.S; l = ((r && r.list) || []).filter(x => !x.me && x.cognome).slice().sort((a, b) => (b.ovr || 0) - (a.ovr || 0)).slice(0, 3); }
-  const i = l.findIndex(x => !no(x.cognome)); return i < 0 ? null : { f: (i ? 'Vice capitano ' : 'Capitano ') + l[i].nome + ' ' + l[i].cognome };
+  const i = l.findIndex(x => !no(x.cognome)); if (i >= 0) return { f: (i ? 'Vice capitano ' : 'Capitano ') + l[i].nome + ' ' + l[i].cognome };
+  // V.0.147.0: si parla di tutti i graduati: scrive il compagno più esperto fra quelli non nominati
+  const o = (c && typeof dbOn === 'function' && dbOn() ? rosterOf(c.id) : []).filter(x => x.cognome && !no(x.cognome)).sort((a, b) => (parseInt(a.nato) || 0) - (parseInt(b.nato) || 0) || (b.ovr || 0) - (a.ovr || 0))[0];
+  return o ? { f: 'Per i compagni, ' + o.nome + ' ' + o.cognome } : null;
 }
 function pnFam(T, B) {   // chi, in famiglia
   const v = VF(), pa = v.partner, G = id => v.fam.gen.find(x => x.id === id), t = T + ' ' + B, say = r => new RegExp('(^|\\n|\\. )(La |Il )?' + r + '[^«.]{0,40}: «', 'i').test(B);
