@@ -70,7 +70,7 @@ function cupMine(o, h, a, gh, ga, leg) {
         let v = 6.1 + (gf - gs) * 0.2 + rec.g * 0.8 + rec.a * 0.4 + gauss() * 0.45 + (perf() - 6.2) * 0.5;
         if (p.ruolo === 'P') v += gs === 0 ? 0.5 : -gs * 0.15;
         rec.voto = Math.round(clamp(v, 4.5, 10) * 2) / 2;
-        const s = S.ss; s.pres++; s.presPS++; s.min += rec.mins; s.gol += rec.g; s.ass += rec.a; s.voti.push(rec.voto);
+        const s = S.ss; s.pres++; s.presPS++; s.min += rec.mins; s.gol += rec.g; s.ass += rec.a; s.voti.push(rec.voto); if (p.status === 'youth') ssAgg(s, rec);
         (s.cupP = s.cupP || {})[o.cup] = 1;
         const cs = S.clubStats[me] || (S.clubStats[me] = { pres: 0, gol: 0, stagioni: [] }); cs.pres++; cs.gol += rec.g;
         p.rep = clamp(p.rep + (rec.voto - 6.3) * 0.03 * (o.big ? 3 : 1.5), 0, 100);

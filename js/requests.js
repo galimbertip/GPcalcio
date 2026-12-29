@@ -189,7 +189,7 @@ const AG_AGENZ = ['Sport Management', 'Football Consulting', 'Pro Players Agency
 const AG_MK = { trasf: 'Cambiare squadra', stip: 'Aumento di stipendio', rinn: 'Rinnovo del contratto', prest: 'Andare in prestito per giocare' };
 const AG_MODE = { disc: 'Discreto: sonda il mercato senza clamore', evid: 'Evidente: fa uscire la notizia e mette pressione' };
 const AG_ZONE = { any: 'tutta Italia', casa: 'vicino a casa (entro 60 km)', pend: 'senza trasferirmi (entro 150 km)', reg: 'nella mia regione', nord: 'Nord Italia', centro: 'Centro Italia', sud: 'Sud e isole', estero: 'Italia ed estero', solo: 'solo all\'estero' };
-function agNatName(n) { const w = typeof WD !== 'undefined' && WD.find(x => x.nat === n); return w ? w.paese : n; }
+function agNatName(n) { const w = typeof WD !== 'undefined' && WD.find(x => x.nat === n); return w ? w.paese : n === 'ITA' ? 'Italia' : n; }
 function agNats() { return [...new Set(S.clubs.filter(c => c.nat && c.parent == null).map(c => c.nat))].sort((a, b) => agNatName(a).localeCompare(agNatName(b))); }
 function agHost() { return !S.mode || S.mode === 'player' ? S.player : S.mode === 'coach' ? S.coach : S.exec; }
 function agWho() { return !S.mode || S.mode === 'player' ? 'player' : S.mode === 'coach' ? 'coach' : 'exec'; }
@@ -290,7 +290,7 @@ function agWeek() {
   if (evid && M.w === 1 && !M.fam) agNoise(true);   // V.0.41.1: per la famiglia la società è d'accordo, nessuno se la prende
   if (!evid && !M.fam && !M.leak && R() < (a.st === 'aggr' ? 0.05 : a.st === 'ris' ? 0.01 : 0.025)) { M.leak = 1; agNoise(false); }
   if (evid) agPress(0.6);
-  if (M.k === 'trasf') return who === 'player' ? (S.player.status === 'youth' ? agTrasfYouth(a, M, from) : agTrasfPlayer(a, M, from)) : agTrasfJob(a, M, from);
+  if (M.k === 'trasf') return who === 'player' ? (S.player.status === 'youth' && (ageNow() < 18 || M.w % 2) ? agTrasfYouth(a, M, from) : agTrasfPlayer(a, M, from)) : agTrasfJob(a, M, from);   // V.0.144.0: da maggiorenne nelle giovanili si cerca anche una prima squadra
   if (M.k === 'prest') { const p = S.player; if (p.loan) return agStop('Il prestito è fatto: buon lavoro.'); if (!p.req) p.req = 'pres'; if (M.w % 4 === 0) addMsg(from, 'Prestito: ci sto lavorando', `Ho sentito qualche società per un prestito: appena una si fa avanti con la tua società te lo dico.${evid ? ' Lo sanno tutti che vuoi giocare di più.' : ''}`); return; }
   if (M.w < (evid ? 2 : 3)) return;
   return agMoney(a, M, from);
@@ -315,10 +315,21 @@ function agPress(x) {
   else if (h.board) h.board.conf = clamp(h.board.conf - x / 2, 0, 100);
 }
 // calciatore: il procuratore propone e sonda le società
-// V.0.27.2: da minorenne il procuratore cerca un altro settore giovanile (in Italia; all'estero dai 16 anni solo nell'Unione Europea, come per gli osservatori)
+// V.0.27.2: chi è nelle giovanili cerca un altro settore giovanile. V.0.144.0: nella zona scritta nel mandato, anche all'estero (prima dei 18 anni solo nell'Unione Europea e dai 16)
+function agYouthZone(x, M) {
+  const l = x.nat || 'ITA', here = orLand(), N = M.naz && M.naz.length ? M.naz : null;
+  if (N && (M.z !== 'estero' || l !== here)) return N.includes(l);
+  if (l !== here) return M.z === 'estero' || M.z === 'solo';
+  if (M.z === 'solo') return false;
+  return here === 'ITA' ? agZoneOk(x, M.z === 'estero' ? 'any' : M) : M.z !== 'casa' || !V().home || orKm(x, V().home) <= 60;
+}
+function agYouthPool(M) {
+  const L = orSocY(); if (M.z !== 'estero' && M.z !== 'solo' && !(M.naz && M.naz.length)) return L;
+  return L.concat(S.clubs.filter(x => (x.nat || 'ITA') !== orLand() && x.parent == null && (x.nat ? FX_YCAT[x.nat] && FXL[x.lg] && FXL[x.lg].lv <= 1 : TIERS[x.tier].pro) && agYouthZone(x, M) && !orVieto(x)));
+}
 function agTrasfYouth(a, M, from) {
   const p = S.player, c = myClub(), age = ageFloat(), o = ovr(), evid = M.m === 'evid', cur = c ? youthStrAt(c, age) : 0;
-  const pool = orSocY().filter(x => x.id !== p.clubId && x.tier <= Math.max(M.cat, 0) && agZoneOk(x, M.z === 'estero' || M.z === 'solo' ? 'any' : M.z) && youthStrAt(x, age) <= o + 3 && youthStrAt(x, age) >= Math.min(cur, o) - 6
+  const pool = agYouthPool(M).filter(x => x.id !== p.clubId && x.tier <= Math.max(M.cat, 0) && agYouthZone(x, M) && youthStrAt(x, age) <= o + 3 && youthStrAt(x, age) >= Math.min(cur, o) - 6
     && !M.hits.some(z => z.id === x.id && z.w > M.w - 8));
   const nC = (evid ? 2 : 1) + (a.q >= 12 ? 1 : 0), got = [];
   for (let i = 0; i < nC && pool.length; i++) {
@@ -326,14 +337,15 @@ function agTrasfYouth(a, M, from) {
     M.hits.push({ id: x.id, w: M.w, ok: ok ? 1 : 0 }); got.push({ x, ok });
   }
   if (M.hits.length > 40) M.hits = M.hits.slice(-40);
+  if (!got.length && M.w % 5 === 1) addMsg(from, 'Resoconto: per ora niente', (M.z === 'solo' || (M.naz && M.naz.length)) && age < 16 ? 'Mi hai chiesto una squadra all\'estero, ma prima dei 16 anni non si può: è una regola della FIFA, e dai 16 ai 18 vale solo dentro l\'Unione Europea. Se vuoi, intanto cerco qui: basta cambiare la zona nel mandato.' : (M.z === 'solo' || (M.naz && M.naz.length)) && age < 18 ? 'All\'estero, prima dei 18 anni, si va solo da un paese all\'altro dell\'Unione Europea e con il passaporto giusto. Con i paletti che mi hai dato non trovo un settore giovanile al tuo livello: continuo a provare.' : 'Con i paletti che mi hai dato non trovo un settore giovanile al tuo livello. Se allarghi la zona o la categoria, le possibilità aumentano.');
   if (got.length && (evid || M.w % 2 === 0)) addMsg(from, 'Resoconto: ho sentito ' + got.map(g => g.x.name).join(', '),
-    got.map(g => `${g.x.name} (settore giovanile): ${g.ok ? pick(['ti fanno seguire dai loro osservatori', 'vogliono vederti in un provino', 'interessati, ne parlano con il responsabile del vivaio']) : pick(['per ora no, nella tua annata sono al completo', 'non ti conoscono abbastanza', 'cercano un altro ruolo'])}`).join('\n') +
-    '\n\nSei minorenne: ogni passaggio va firmato anche dai tuoi genitori.');
+    got.map(g => `${g.x.name} (settore giovanile${(g.x.nat || 'ITA') !== orLand() ? ', ' + agNatName(g.x.nat || 'ITA') : ''}): ${g.ok ? pick(['ti fanno seguire dai loro osservatori', 'vogliono vederti in un provino', 'interessati, ne parlano con il responsabile del vivaio']) : pick(['per ora no, nella tua annata sono al completo', 'non ti conoscono abbastanza', 'cercano un altro ruolo'])}`).join('\n') +
+    (age < 18 ? '\n\nSei minorenne: ogni passaggio va firmato anche dai tuoi genitori.' : ''));
   if (M.lastOff && M.w - M.lastOff < 3) return;
   const yes = got.filter(g => g.ok).sort((u, v) => youthStrAt(v.x, age) - youthStrAt(u.x, age))[0];
   if (!yes || R() > 0.6) return;
-  const x = yes.x, far = age >= 14 && cityDist(x, p) > 15; M.lastOff = M.w;
-  addMsg('Settore giovanile — ' + x.name, 'Proposta da ' + x.name, `Il tuo procuratore ci ha parlato di te e i nostri osservatori ti hanno visto: ${x.name} (${lgName(x)}) ti vuole nel suo settore giovanile.` + (far ? ' Vivresti nel convitto della società, lontano da casa.' : '') + ' Con il consenso dei tuoi genitori.',
+  const x = yes.x, est = (x.nat || 'ITA') !== orLand(), far = age >= 14 && (est || cityDist(x, p) > 15); M.lastOff = M.w;
+  addMsg('Settore giovanile — ' + x.name, 'Proposta da ' + x.name, `Il tuo procuratore ci ha parlato di te e i nostri osservatori ti hanno visto: ${x.name} (${lgName(x)}) ti vuole nel suo settore giovanile.` + (far ? ' Vivresti nel convitto della società, lontano da casa.' : '') + (age < 18 ? ' Serve il consenso dei tuoi genitori.' : ' Sei maggiorenne: la firma è la tua.'),
     { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'youth' }, exp: S.week + 4 });
 }
 function agTrasfPlayer(a, M, from) {

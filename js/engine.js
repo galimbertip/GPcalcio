@@ -1,7 +1,7 @@
 /* GPverse — Novanta — motore di gioco */
 'use strict';
 
-const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.143.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.144.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -869,7 +869,7 @@ function processPlayerMatch(pm) {
     rec.voto = Math.round(clamp(v, 4.5, 10) * 2) / 2;
     const s = S.ss; s.pres++; s.min += pm.mins; s.gol += rec.g; s.ass += rec.a; s.voti.push(rec.voto);  s.lp = (s.lp || 0) + 1; s.lg = (s.lg || 0) + rec.g;   // V.0.44.0: le presenze e i gol del solo campionato
     if (pm.pos) { rec.pos = pm.pos; s.posti = s.posti || {}; s.posti[pm.pos] = (s.posti[pm.pos] || 0) + 1; }
-    if (pm.senior) s.presPS++;
+    if (pm.senior) { s.presPS++; if (p.status === 'youth') ssAgg(s, rec); }
     const cs = S.clubStats[pm.clubId] || (S.clubStats[pm.clubId] = { pres: 0, gol: 0, stagioni: [] });
     cs.pres++; cs.gol += rec.g;
     p.rep = clamp(p.rep + (rec.voto - 6.3) * 0.02 * (pm.senior ? (10 - wlT(S.clubs[pm.clubId])) / 3 : 0.3), 0, 100);
@@ -1035,17 +1035,29 @@ function perf() { const v = S.ss.voti; return v.length ? v.reduce((a, b) => a + 
 function ssSnap(old, label) {
   const s = S.ss; if (!s || !old) return;
   if (S.week < 2 || S.week >= END_WEEK || (S.hist || []).some(x => x.stagione === seasonLabel(S.season))) return;   // fuori stagione il cambio è un'estate, non una mezza stagione
-  (S.ssPart = S.ssPart || []).push({ club: old.name, clubId: old.id, squadra: label, eta: ageNow(), pres: s.pres, presPS: s.presPS, gol: s.gol, ass: s.ass, nv: s.voti.length, s: S.season });
+  (S.ssPart = S.ssPart || []).push({ club: old.name, clubId: old.id, squadra: label, eta: ageNow(), pres: s.pres, presPS: s.presPS, gol: s.gol, ass: s.ass, nv: s.voti.length, s: S.season, ag: s.ag || null, y: S.player.status === 'youth' ? 1 : 0 }); s.ag = null;
+}
+// V.0.144.0: le presenze in prima squadra di chi è ancora nelle giovanili si contano a parte
+function ssAgg(s, rec) { const a = s.ag || (s.ag = { p: 0, g: 0, a: 0, v: 0 }); a.p++; a.g += rec.g || 0; a.a += rec.a || 0; a.v += rec.voto || 6; }
+function ssSplit(r, a) {   // la riga delle giovanili diventa due: giovanili e prima squadra
+  if (!a || !a.p) return [r]; const n = r.pres - a.p, tot = (r.voto || 0) * r.pres, r2 = x => Math.round(x * 100) / 100, m = / \+ prima squadra \((.*)\)$/.exec(r.squadra || '');
+  const y = Object.assign({}, r, { squadra: String(r.squadra || '').replace(/ \+ prima squadra \(.*\)$/, ''), pres: n, presPS: 0, gol: r.gol - a.g, ass: r.ass - a.a, voto: n > 0 && r.voto ? r2((tot - a.v) / n) : null });
+  const s = Object.assign({}, r, { squadra: 'Prima squadra (' + (m ? m[1] : lgName(club(r.clubId))) + ')', pres: a.p, presPS: a.p, gol: a.g, ass: a.a, voto: r2(a.v / a.p), note: 'aggregato dalle giovanili' });
+  return n > 0 ? [s, y] : [s];
 }
 // le righe della stagione: una per squadra (l'ultima è quella di adesso)
 function ssRows(last) {
-  const s = S.ss, parts = (S.ssPart || []).filter(x => x.s === S.season), out = [];
+  const s = S.ss; let parts = (S.ssPart || []).filter(x => x.s === S.season), out = [];
   let prev = { pres: 0, presPS: 0, gol: 0, ass: 0, nv: 0 };
   const avg = (a, b) => { const v = s.voti.slice(a, b); return v.length ? Math.round(v.reduce((x, y) => x + y, 0) / v.length * 100) / 100 : null; };
-  parts.forEach(x => { out.push({ stagione: seasonLabel(S.season), eta: x.eta, club: x.club, clubId: x.clubId, squadra: x.squadra, pres: x.pres - prev.pres, presPS: x.presPS - prev.presPS, gol: x.gol - prev.gol, ass: x.ass - prev.ass, voto: avg(prev.nv, x.nv), note: 'fino al cambio di squadra' }); prev = x; });
+  parts.forEach(x => { out.push({ stagione: seasonLabel(S.season), eta: x.eta, club: x.club, clubId: x.clubId, squadra: x.squadra, pres: x.pres - prev.pres, presPS: x.presPS - prev.presPS, gol: x.gol - prev.gol, ass: x.ass - prev.ass, voto: avg(prev.nv, x.nv), note: x.clubId === last.clubId && x.y ? 'fino al passaggio in prima squadra' : 'fino al cambio di squadra' }); prev = x; });
   out.push(Object.assign({}, last, { pres: s.pres - prev.pres, presPS: s.presPS - prev.presPS, gol: s.gol - prev.gol, ass: s.ass - prev.ass, voto: avg(prev.nv, s.voti.length) }, parts.length && !last.note ? { note: 'da metà stagione' } : {}));
-  return out;
+  // promosso in prima squadra a fine stagione, senza ancora giocarci: la stagione resta quella delle giovanili
+  const lx = out[out.length - 1], pv = out[out.length - 2]; let ag = s.ag;
+  if (pv && !lx.pres && pv.clubId === lx.clubId && parts[parts.length - 1].y) { out.splice(-2, 2, Object.assign(lx, { squadra: pv.squadra, pres: pv.pres, presPS: pv.presPS, gol: pv.gol, ass: pv.ass, voto: pv.voto, note: lx.note === 'da metà stagione' ? '' : lx.note })); ag = parts[parts.length - 1].ag; parts = parts.slice(0, -1); }
+  return out.reduce((l, r, i) => l.concat(ssSplit(r, i < parts.length ? parts[i].ag : ag)), []);
 }
+function ssRiga(x) { return `${x.squadra} · ${x.pres} presenz${x.pres === 1 ? 'a' : 'e'}${S.player.ruolo === 'P' ? '' : `, ${x.gol} gol, ${x.ass} assist`}${x.voto ? `, voto medio ${x.voto.toFixed(2)}` : ''}`; }
 function youthStrAt(c, age) { return c.youth * interp(AGE_CURVE, age); }
 
 function genOffers(intensity) {
@@ -1164,7 +1176,7 @@ function moveTo(cid, status, contract) {
     const cat = status === 'youth' ? ((typeof youthCat === 'function' && youthCat(x)) || { name: 'Settore giovanile' }).name : null;
     (S.mktLog = S.mktLog || []).push({ n: 'Tu (' + p.nome + ' ' + p.cognome + ')', r: ROLES[p.ruolo].name.toLowerCase(), a: ageNow(), from: old ? old.id : -1, to: cid, t: p.loan ? 'prestito' : old ? (contract && contract.years ? 'acquisto' : 'firma') : 'firma', cat: cat || 'Prima squadra', d: S.week, me: 1 });
   }
-  if (old && old.id !== cid) ssSnap(old, myLabel());   // V.0.43.0: i numeri fatti con la vecchia squadra restano suoi
+  if (old && (old.id !== cid || (p.status !== status && p.status !== 'free'))) ssSnap(old, myLabel());   // V.0.43.0: i numeri fatti con la vecchia squadra restano suoi; V.0.144.0: anche dalle giovanili alla prima squadra della stessa società
   closeClubSpell();
   // V.0.41.1: cambi squadra, si riparte da zero con la società nuova: niente richieste di cessione vecchie, e il numero di maglia va richiesto di nuovo
   const changed = !old || old.id !== cid;
@@ -1405,7 +1417,7 @@ function seasonEnd() {
   if (entry.note && /Campione|Promoss/.test(entry.note) && s.presPS >= 8) p.trofei.push(entry.stagione + ' — ' + entry.note + ' (' + c.name + ')');
   if (c) clubSeasonSummary(c, notes);
   seasonSay('Staff tecnico', 'Bilancio stagione ' + entry.stagione,
-    `${label} · ${s.pres} presenze${S.player.ruolo === 'P' ? '' : `, ${s.gol} gol, ${s.ass} assist`}` + (entry.voto ? `, voto medio ${entry.voto.toFixed(2)}` : '') + '.' + (entry.note ? ' ' + entry.note + '!' : ''));
+    (rows.length > 1 ? rows.map(x => `• ${x.club !== entry.club ? x.club + ' · ' : ''}${ssRiga(x)}`).join('\n') + `\n\nIn tutto: ${s.pres} presenze${p.ruolo === 'P' ? '' : `, ${s.gol} gol, ${s.ass} assist`}.` : ssRiga(Object.assign({}, entry, { squadra: entry.squadra || label })) + '.') + (notes[c && c.id] ? ' ' + notes[c.id] + '!' : ''));
   // il potenziale non è fisso: l'ambiente conta
   const age = ageFloat();
   if (age >= 7 && age <= 23.5) {

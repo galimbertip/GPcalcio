@@ -2078,6 +2078,19 @@ Primo paese estero completo con i club veri, al posto di quelli inventati.
 - **Scarpa d'Oro** (2 punti a gol nei cinque campionati europei più forti, 1,5 negli altri), nelle notizie di fine stagione e nell'albo d'oro.
 - **Dove si vede:** «La forza dei campionati» nella pagina Campionati, e una riga in ogni offerta.
 
+## V.0.144.0 — i legami che restano, la casa e i soldi dei ragazzi
+
+Dieci errori segnalati da Paolo giocando. File nuovo: `js/legami.js` (dopo `ragazzi.js`).
+
+- **Mandato e zona nelle giovanili** (`agYouthZone`, `agYouthPool` in `js/requests.js`): prima, da giovane, «estero» diventava «tutta Italia». Ora valgono zona e paesi scelti, con le regole di `orVieto` (prima dei 18 anni solo Unione Europea, dai 16). Da maggiorenne nelle giovanili si alternano ricerca di un vivaio e di una prima squadra. «Sei minorenne» solo sotto i 18.
+- **Statistiche** (`ssSnap`, `ssAgg`, `ssSplit` in `js/engine.js`): il passaggio in prima squadra nella stessa società chiude la riga delle giovanili; chi è aggregato ha due righe. Una stagione già chiusa e unita non si può dividere: i numeri separati non erano salvati.
+- **Ex** (`v.ex`): `v` rapporto, `dur` durata, `conv`, `sp`, `why`, `tp` ricordi. `lgSync()` li completa quando una storia finisce (partendo da `v.paX`, la foto della storia in corso) e, se si torna insieme, riprende la storia.
+- **Figli**: `f.con` è il nome dell'altro genitore, `f.sta` dove vive dopo una separazione (`alt`, `ex`, `me`); `lgOurs(pa)` dà i figli avuti con quella persona, `lgConTe(f)` dice se vive con te. Con `ex` si paga un contributo (`lgMant`). Una gravidanza continua anche se ci si lascia (`v.att.con`). Un partner nuovo conosce i figli con `lg_conosce` (`pa.kk`).
+- **Casa**: `lgCasa()` dà `miei`, `conv` (convitto), `pa`, `solo`. La famiglia di casa (`agNucleo`) sono conviventi, coniugi e figli, non chi ha la sua casa.
+- **Entrate dei ragazzi**: `lgPaghetta` (14-20 anni), `lgRimborso` (dai 16, società professionistiche), lavoro estivo `v.est`.
+- **Storie fra adulti**: `lg_notte`, `lg_tenta`, `lg_colpa`, `lg_scop`, `lg_luilei`. Solo se tutti hanno almeno 18 anni, in ogni modalità, testi sobri.
+- **Partite iniziate**: `S.mig1440` → `lgMigra()` deduce di chi sono i figli dalle date e segna gli amici che sono ex.
+
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
   - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0), ~~Emilia-Romagna~~ (V.0.113.0), ~~Toscana~~ (V.0.114.0), ~~Umbria~~ (V.0.104.0, senza Terza), ~~Marche~~ (V.0.115.0), ~~Lazio~~ (V.0.116.0), ~~Abruzzo~~ e ~~Molise~~ (V.0.117.0, in Molise non c'è la Terza), ~~Campania~~ (V.0.118.0), ~~Puglia~~ (V.0.119.0), ~~Basilicata~~ (V.0.105.0, controllata in V.0.120.0: non c'è la Terza), ~~Calabria~~ (V.0.120.0), ~~Sicilia~~ (V.0.121.0), ~~Sardegna~~ (V.0.122.0). Dove Promozione e Prima sono parziali si completano nello stesso giro.
