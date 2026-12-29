@@ -1,7 +1,7 @@
 /* GPverse — Novanta — motore di gioco */
 'use strict';
 
-const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.145.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.146.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -995,7 +995,9 @@ function injure() {
 /* ---------- messaggi ---------- */
 const MUST_RE = /Esoner|Verdetti|Riepilogo della stagione|Bilancio stagione|Fine dei prestiti|Licenzia|Promoss|Retrocess|Infortun|Squalificat|Convocat|Rinnovo|scadenza|Ti vogliono|fa sul serio|Rivenduto|recompra/i;
 function addMsg(from, title, body, extra) {
-  if (typeof figSign === 'function') from = figSign(from);   // V.0.25.4: la firma della persona (presidente, DS, segretario)
+  // V.0.146.0: ogni notizia ha la firma di chi può mandarla (pnSign, js/persone.js); f0 = la voce di prima
+  let sg = null; const f0 = from; if (typeof pnSign === 'function') try { sg = pnSign(from, title, body, extra); } catch (e) { console.error(e); }
+  if (sg) from = sg.f; else if (typeof figSign === 'function') from = figSign(from);
   // V.0.25.2: le seconde squadre (Under 23, Futuro) non hanno settore giovanile: il posto nelle giovanili è della prima squadra
   const of = extra && extra.offer;
   // V.0.26.0: chi ti ha visto andare via male (un allenatore, un presidente) ti chiude la porta
@@ -1017,7 +1019,7 @@ function addMsg(from, title, body, extra) {
     if (S.player && S.player.clubId === a.id) return null;
     from = fx(from); title = fx(title); body = fx(body); extra = Object.assign({}, extra, { offer: Object.assign({}, of, { clubId: a.id }) });
   }
-  S.msgs.unshift(Object.assign({ id: ++S.msgId, from, title, body, season: S.season, week: S.week, read: false, must: MUST_RE.test(title) ? 1 : 0 }, extra || {}));
+  S.msgs.unshift(Object.assign({ id: ++S.msgId, from, title, body, season: S.season, week: S.week, read: false, must: MUST_RE.test(title) ? 1 : 0 }, sg ? { f0, pn: sg.w } : {}, extra || {}));
   if (S.msgs.length > 150) S.msgs.pop();
   return S.msgs[0];
 }
@@ -1543,6 +1545,7 @@ function retire(reason) {
 
 /* ---------- partita: creazione e avanzamento ---------- */
 function newGame(cfg) {
+  if (typeof DB !== 'undefined') DB = null;   // V.0.146.0: la partita di prima non deve pesare su quella nuova (la seconda ci metteva 40 secondi)
   S = { v: GAME.version, season: 2026, week: 1, msgs: [], msgId: 0, hist: [], clubStats: {}, myRes: [], env: { sum: 0, n: 0 }, freeWeeks: 0,
     ss: { pres: 0, presPS: 0, min: 0, gol: 0, ass: 0, voti: [], team: 0 } };
   S.clubs = genWorld(); assignGironi();

@@ -2101,6 +2101,19 @@ Dieci errori segnalati da Paolo giocando. File nuovo: `js/legami.js` (dopo `raga
 - **Il calendario della vita**: i ricordi (`tp`) portano anche la settimana `w`; `vtQuando(s, w)` scrive mese e anno, `vtFine(x)` la fine di una storia. Dei ricordi vecchi si sa solo la stagione: si legge «fra il 2025 e il 2026». Il calendario delle stagioni resta per il calcio.
 - **Da raccogliere**: seconde divisioni di WAL SLO KOS MNE BIH CYP LTU GEO ARM AZE KAZ FRO e quella completa di AND; i livelli sotto; i colori di molti club.
 
+## V.0.146.0 — Le persone hanno un nome
+
+Dalle note di Paolo: Elisa, la compagna, e Elisa Pellegrini, l'amica di sempre, erano due persone; partner ed ex senza foto, cognome e scheda; in Posta notizie di «personaggi senza nome» o di chi non poteva mandarle.
+
+- **Una persona sola** (`js/persone.js`): `pnSync()` unisce chi ami e l'amico con lo stesso nome e sesso (se le età sono compatibili). Restano cognome, volto, età e ricordi dell'amica; se la storia finisce torna fra gli amici, o fra chi hai perso di vista, com'era.
+- **Cognome e volto per tutta la vita**: `v.cgn['Elisa|f'] = [cognome, seme]`, per partner, storie da ragazzi, ex e persone appena conosciute, con cognomi del paese giusto.
+- **Schede** (`pnCard`): partner, ex, genitori, fratelli, figli, dirigenti e funzionari si aprono da Vita e Posta (`data-pn`).
+- **Firme**: `addMsg` chiama `pnSign`. Il messaggio tiene la voce di prima in `f0` e la persona in `pn`. Le figure vengono da `figsOf`, lo staff da `stGet`, i giornalisti dalle redazioni; gli altri uffici da `S.uff`, sempre la stessa persona per 5-12 anni.
+- **Controllo**: non firmi mai tu; il capitano non parla di sé; in famiglia scrive chi c'è e non è il soggetto; senza procuratore scrive l'Associazione calciatori; la crisi di risultati la segnala il DS e non il segretario (`PN_COMP`); se in quella categoria un ruolo non esiste scrive chi lo fa davvero (`PN_ALT`).
+- **Senza persona** restano solo le voci di `PN_VOCI`: GPverse, Vita, Social, il tuo istinto.
+- **Partite iniziate**: `S.mig1460` unisce i doppioni e firma la posta già arrivata. Iniziando più carriere di fila senza ricaricare, `newGame` ora azzera `DB`.
+- **Prova nuova**: `node tests/firme.js pl_A 1.1`, l'audit più il controllo delle firme.
+
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
   - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0), ~~Emilia-Romagna~~ (V.0.113.0), ~~Toscana~~ (V.0.114.0), ~~Umbria~~ (V.0.104.0, senza Terza), ~~Marche~~ (V.0.115.0), ~~Lazio~~ (V.0.116.0), ~~Abruzzo~~ e ~~Molise~~ (V.0.117.0, in Molise non c'è la Terza), ~~Campania~~ (V.0.118.0), ~~Puglia~~ (V.0.119.0), ~~Basilicata~~ (V.0.105.0, controllata in V.0.120.0: non c'è la Terza), ~~Calabria~~ (V.0.120.0), ~~Sicilia~~ (V.0.121.0), ~~Sardegna~~ (V.0.122.0). Dove Promozione e Prima sono parziali si completano nello stesso giro.
@@ -2176,8 +2189,8 @@ Dieci errori segnalati da Paolo giocando. File nuovo: `js/legami.js` (dopo `raga
   - ~~**Nomi da ripulire** nei campionati esteri, con la rinomina nelle partite già iniziate.~~ (V.0.145.0)
   - ~~**I paesi davvero piccoli**, almeno la prima divisione con i club veri: è lì che chi fatica in Serie C gioca in Serie A.~~ (V.0.145.0)
   - ~~**La vita segue l'anno solare**, non la stagione sportiva.~~ (V.0.145.0)
-  - **Elisa è Elisa.** L'amica con cui ti metti insieme deve restare la stessa persona, non un doppione; partner ed ex con foto, cognome e scheda.
-  - **Ogni notizia ha una firma credibile.** Chi scrive in Posta ha nome e cognome, e può mandare solo ciò che gli compete.
+  - ~~**Elisa è Elisa.** L'amica con cui ti metti insieme deve restare la stessa persona, non un doppione; partner ed ex con foto, cognome e scheda.~~ (V.0.146.0)
+  - ~~**Ogni notizia ha una firma credibile.** Chi scrive in Posta ha nome e cognome, e può mandare solo ciò che gli compete.~~ (V.0.146.0)
   - **Il sesso del protagonista.** Da chiarire con Paolo se si vuole anche una protagonista (calcio femminile: campionati, club e nazionali propri) o solo eventi che tengano conto del sesso delle persone.
 
 ## Note tecniche

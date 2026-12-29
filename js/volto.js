@@ -87,15 +87,15 @@ if (typeof coachCard === 'function') { const _cc = coachCard; coachCard = functi
     return `<div class="face-row">${uiFace({ seed: 'c' + z.id + z.name, age: Math.floor(ageAtNato(z.nato)), naz: c && c.nat ? c.nat : 'ITA', wear: c && c.tier <= 1 && crestHash('g' + z.id) % 2 ? 'giacca' : 'tuta', col: c && c.col ? c.col[0] : '#3a4256', col2: c && c.col ? c.col[1] : null }, 64)}<div><b>${esc(z.name)}</b><div class="mute" style="font-size:.85rem">allenatore</div></div></div>` + h; } catch (e) { return h; } }; }
 if (typeof vitaPage === 'function') { const _vp = vitaPage; vitaPage = function () {
   let h = _vp.apply(this, arguments);
-  try { const v = VF(), map = {};
-    v.fam.gen.concat(v.fam.fr).forEach(p => { map[p.n + ' ' + p.c] = uiFace(faceOfPerson(p, p.r), 30); });
+  try { const v = VF(), map = {}, wm = {}; pnSync();
+    v.fam.gen.concat(v.fam.fr).forEach(p => { map[p.n + ' ' + p.c] = uiFace(faceOfPerson(p, p.r), 30); wm[p.n + ' ' + p.c] = 'v:' + p.id; });
     v.amici.forEach(a => { map[a.n + ' ' + a.c] = uiFace(faceOfPerson(a), 30); });
-    v.figli.forEach(f => { map['F:' + f.n] = uiFace(faceOfPerson({ n: f.n, b: f.b, g: f.g }, 'figlio'), 30); });
+    v.figli.forEach(f => { map['F:' + f.n] = uiFace(faceOfPerson({ n: f.n, b: f.b, g: f.g }, 'figlio'), 30); wm[f.n] = 'k:' + f.n; });
     // famiglia: «<b>Madre</b><br>Nome Cognome»; amici: «<b>Nome Cognome</b>»
-    h = h.replace(/<td><b>([^<]+)<\/b><br>([^<]+)<\/td>/g, (m0, r, n) => { const k = map[n.trim()] || map['F:' + n.trim()]; return k ? `<td><div class="face-cell">${k}<div><b>${r}</b><br>${n}</div></div></td>` : m0; });
+    h = h.replace(/<td><b>([^<]+)<\/b><br>([^<]+)<\/td>/g, (m0, r, n) => { const k = map[n.trim()] || map['F:' + n.trim()]; return k ? `<td><div class="face-cell">${k}<div><b>${r}</b><br>${wm[n.trim()] ? `<a class="lnk" data-pn="${wm[n.trim()]}">${n}</a>` : n}</div></div></td>` : m0; });
     h = h.replace(/<td><b>([^<]+)<\/b><br><span class="mute"/g, (m0, n) => { const k = map[n.trim()]; return k ? `<td><div class="face-cell">${k}<div><b>${n}</b></div></div><span class="mute"` : m0; });
-    if (v.partner) { const pa = v.partner; const fc = uiFace({ seed: 'v' + pa.n + (pa.since || ''), age: (pa.eta || 30) + (typeof vitaAge === 'function' && pa.since != null ? vitaAge(pa.since) : 0), g: pa.g === 'm' ? 'm' : 'f', naz: 'ITA', near: 1 }, 56);
-      h = h.replace('<h3>Vita sentimentale</h3>', `<h3>Vita sentimentale</h3><div class="face-row">${fc}<div><b>${esc(pa.n)}</b></div></div>`); }
+    if (v.partner) { const pa = v.partner; const fc = uiFace(pnLoveFace(pa, (pa.eta || 30) + (pa.since != null ? vitaAge(pa.since) : 0)), 56);
+      h = h.replace('<h3>Vita sentimentale</h3>', `<h3>Vita sentimentale</h3><div class="face-row">${fc}<div><b>${pnLove(pa)}</b></div></div>`); }
   } catch (e) { }
   return h; }; }
 

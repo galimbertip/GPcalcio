@@ -19,7 +19,7 @@ function lgConTe(f, festa) {   // vive (anche) con te? Nelle feste, da separati,
 function lgGen(x) { return x && x.g === 'm' ? 'il padre' : 'la madre'; }
 function lgConTxt(f) {
   const pa = V().partner; if (!f.con || (pa && pa.n === f.con)) return ''; const x = lgExBy(f.con);
-  return `<br><span class="mute" style="font-size:.78rem">${lgGen(x)} è ${esc(f.con)}${vitaAge(f.b) >= 18 || !f.sta ? '' : f.sta === 'alt' ? ' · una settimana con te, una con ' + (x && x.g === 'm' ? 'lui' : 'lei') : f.sta === 'ex' ? ' · con te nei weekend' : ' · vive con te'}</span>`;
+  return `<br><span class="mute" style="font-size:.78rem">${lgGen(x)} è ${x && x.g ? pnLove(x) : esc(f.con)}${vitaAge(f.b) >= 18 || !f.sta ? '' : f.sta === 'alt' ? ' · una settimana con te, una con ' + (x && x.g === 'm' ? 'lui' : 'lei') : f.sta === 'ex' ? ' · con te nei weekend' : ' · vive con te'}</span>`;
 }
 function lgKids() { return V().figli.filter(f => vitaAge(f.b) <= 12 && lgConTe(f)); }
 function lgKidsTxt(t) {   // «i bambini» quando il bambino è uno solo
@@ -74,10 +74,10 @@ function lgExDo(k, i) {
   v.ser = clamp(v.ser - 4, 0, 100); return `«Siamo stati bene. Ma è passato.» ${x.n} ti abbraccia, e capisci che è vero (serenità -4)` + up(-4);
 }
 function lgExHTML() {
-  const v = V(); lgSync(); const L = (v.ex || []).map((x, i) => [x, i]).slice(-8).reverse().sort((a, b) => lgFiglio(b[0]).length - lgFiglio(a[0]).length); if (!L.length) return '';
+  const v = V(); lgSync(); pnSync(); const L = (v.ex || []).map((x, i) => [x, i]).slice(-8).reverse().sort((a, b) => lgFiglio(b[0]).length - lgFiglio(a[0]).length); if (!L.length) return '';
   return `<div class="card" style="grid-column:1/-1"><h3>Vita sentimentale: le storie passate</h3><table class="nostack rel"><tr><th>Chi</th><th class="n">Età</th><th>La vostra storia</th><th>Rapporto</th><th></th></tr>${L.map(([x, i]) => {
     const K = lgFiglio(x), am = lgAm(x); if (am) x.v = Math.round(am.v);
-    return `<tr><td><b>${esc(x.n)}</b><br><span class="mute" style="font-size:.78rem">${K.length ? `${lgGen(x)} di ${esc(K.map(f => f.n).join(' e '))}` : x.sp ? (x.g === 'm' ? 'ex marito' : 'ex moglie') : x.conv ? 'avete convissuto' : x.rg ? 'un amore da ragazzi' : 'siete stati insieme'}${am ? ' · siete rimasti amici' : ''}</span></td><td class="n">${lgAge(x)}<span class="only-m"> anni</span></td><td>${x.dur ? 'Insieme ' + lgDur(x.dur) + ', ' : ''}finita ${vtFine(x)}${x.tp && x.tp.length ? `<details><summary>I ricordi</summary>${affTpHTML(x.tp)}</details>` : ''}</td><td><span style="white-space:nowrap">${vaBar(x.v)}</span><div>${am ? affChip(am) : lgExW(x.v)}</div></td><td>${Object.keys(LG_ACT).filter(k => LG_ACT[k].ok(x)).map(k => `<button data-lgex="${k}:${i}" style="margin:2px">${LG_ACT[k].n}</button>`).join('')}</td></tr>`; }).join('')}</table></div>`;
+    return `<tr><td><div class="face-cell">${typeof uiFace === 'function' ? uiFace(pnLoveFace(x, lgAge(x)), 36) : ''}<div><b>${pnLove(x)}</b><br><span class="mute" style="font-size:.78rem">${K.length ? `${lgGen(x)} di ${esc(K.map(f => f.n).join(' e '))}` : x.sp ? (x.g === 'm' ? 'ex marito' : 'ex moglie') : x.conv ? 'avete convissuto' : x.rg ? 'un amore da ragazzi' : 'siete stati insieme'}${am ? ' · siete rimasti amici' : ''}</span></div></div></td><td class="n">${lgAge(x)}<span class="only-m"> anni</span></td><td>${x.dur ? 'Insieme ' + lgDur(x.dur) + ', ' : ''}finita ${vtFine(x)}${x.tp && x.tp.length ? `<details><summary>I ricordi</summary>${affTpHTML(x.tp)}</details>` : ''}</td><td><span style="white-space:nowrap">${vaBar(x.v)}</span><div>${am ? affChip(am) : lgExW(x.v)}</div></td><td>${Object.keys(LG_ACT).filter(k => LG_ACT[k].ok(x)).map(k => `<button data-lgex="${k}:${i}" style="margin:2px">${LG_ACT[k].n}</button>`).join('')}</td></tr>`; }).join('')}</table></div>`;
 }
 if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('click', async e => {
   const b = e.target && e.target.closest && e.target.closest('[data-lgex]'); if (!b) return; const [k, i] = b.dataset.lgex.split(':');

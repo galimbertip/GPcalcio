@@ -186,7 +186,7 @@ function figRoles(c) {
 }
 function figMake(c, r) {
   const big = c.nat || c.tier <= 1;
-  return { n: pick(NOMI) + ' ' + pick(COGNOMI), eta: r === 'pres' ? rint(42, 79) : r === 'mag' ? rint(38, 74) : rint(29, 66), car: pick(Object.keys(FIG_CAR)),
+  return { n: (c.nat && typeof natPerson === 'function' && natPerson(c.nat)) || pick(NOMI) + ' ' + pick(COGNOMI), eta: r === 'pres' ? rint(42, 79) : r === 'mag' ? rint(38, 74) : rint(29, 66), car: pick(Object.keys(FIG_CAR)),
     job: r === 'pres' ? (big && R() < 0.4 ? pick(['fondo d\'investimento americano', 'gruppo industriale', 'imprenditore della moda', 'famiglia di industriali']) : pick(FIG_JOB)) : null, since: S.season - rint(0, r === 'mag' ? 25 : 12), rel: 50 };
 }
 function figsOf(cid) {
@@ -1126,7 +1126,7 @@ function fwmNames(g) {
 }
 function fwmHTML() {
   const p = S.player;
-  if (!p.fwm) { const m = S.msgs.find(z => z.title === 'La tua partita d\'addio'), c = m && S.clubs.find(x => m.from === 'Presidente — ' + x.name); if (c) p.fwm = { cid: c.id, st: 'open', pres: (S.clubStats[c.id] || {}).pres || 100 }; }
+  if (!p.fwm) { const m = S.msgs.find(z => z.title === 'La tua partita d\'addio'), c = m && S.clubs.find(x => String(m.from).endsWith(' — ' + x.name)); if (c) p.fwm = { cid: c.id, st: 'open', pres: (S.clubStats[c.id] || {}).pres || 100 }; }
   const f = p.fwm; if (!f || f.st === 'done' && !f.res) return '';
   const c = club(f.cid);
   if (f.st === 'done') return `<div class="card" style="margin-top:16px"><h3>🏟️ La partita d'addio</h3><p>${esc(f.res)}</p></div>`;

@@ -121,7 +121,7 @@ function rgHTML() {
   if (!c) return `<p>${ageNow() < 15 ? 'Per adesso nessuno di speciale: la scuola, gli amici, il pallone.' : 'Nessuna storia, per ora.'}</p><div class="kv"><span>Ti interessano</span><span><select id="vitaCerca">${[['f', 'le ragazze'], ['m', 'i ragazzi'], ['b', 'le ragazze e i ragazzi']].concat(v.cerca === '?' ? [['?', 'non lo so ancora']] : []).map(([k, t]) => `<option value="${k}"${v.cerca === k ? ' selected' : ''}>${t}</option>`).join('')}</select></span></div>
     <div class="row" style="gap:6px;margin-top:8px"><button data-rg="esci">Esci con la compagnia</button></div>`;
   const w = now - c.at;
-  return `<div class="kv"><span>Con</span><span><b>${esc(c.n)}</b>, ${rgAge(c)} anni</span><span>Situazione</span><span>${rgStato(c)}</span>
+  return `<div class="kv"><span>Con</span><span><b>${typeof pnLove === 'function' ? pnLove(c) : esc(c.n)}</b>, ${rgAge(c)} anni</span><span>Situazione</span><span>${rgStato(c)}</span>
      <span>${c.st === 1 ? 'Vi vedete da' : 'Dall\'inizio'}</span><span>${w < 5 ? Math.max(1, w) + (w <= 1 ? ' settimana' : ' settimane') : w < 52 ? Math.max(1, Math.round(w / 4.3)) + (w < 7 ? ' mese' : ' mesi') : Math.floor(w / 52) + (w < 104 ? ' anno' : ' anni')}</span>
      <span>Come va</span><span>${vaBar(c.v)} <span class="mute">${rgFase(c)}</span></span></div>
     <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">${c.st === 1 && w >= 2 ? `<button class="pri" data-rg="insieme">${c.g === 'f' ? 'Le' : 'Gli'} chiedi di stare insieme</button>` : ''}${Object.keys(RG_ACT).filter(rgCan).map(k => `<button data-rg="${k}">${RG_ACT[k].n}${RG_ACT[k].cost && ageNow() >= 16 ? ' · ' + eur(RG_ACT[k].cost) : ''}</button>`).join('')}<button data-rg="lascia">Meglio finirla qui</button></div>

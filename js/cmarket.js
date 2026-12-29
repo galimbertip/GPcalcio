@@ -9,7 +9,7 @@
 
 function cmOn() { const co = S.coach, j = co && co.job; return !!(j && j.role === 'capo' && j.team === 'S' && co.team); }
 const CM_BUDGET = [14e6, 2.2e6, 380e3, 50e3, 12e3, 5e3, 2500, 1200, 600];
-function cmDS(c) { if (!c.dsN) c.dsN = pick(NOMI) + ' ' + pick(COGNOMI); if (c.dsQ == null) c.dsQ = Math.round(rnd(0.45, 0.95) * 100) / 100; return c.dsN; }
+function cmDS(c) { if (!c.dsN) c.dsN = (c.nat && typeof natPerson === 'function' && natPerson(c.nat)) || pick(NOMI) + ' ' + pick(COGNOMI); if (c.dsQ == null) c.dsQ = Math.round(rnd(0.45, 0.95) * 100) / 100; return c.dsN; }
 function cmState() {
   const co = S.coach, j = co.job, c = club(j.clubId);
   let m = co.cm;

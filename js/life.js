@@ -1024,7 +1024,7 @@ function vitaPage() {
    ${affGroupHTML()}
    ${vitaHTML(true)}
    <div class="card"><h3>Vita sentimentale</h3>${pa ? `<div class="kv">
-      <span>Con</span><span><b>${esc(pa.n)}</b>, ${pa.eta + vitaAge(pa.since)} anni, ${esc(pa.job)}</span>
+      <span>Con</span><span><b>${typeof pnLove === 'function' ? pnLove(pa) : esc(pa.n)}</b>, ${pa.eta + vitaAge(pa.since)} anni, ${esc(pa.job)}</span>
       <span>Situazione</span><span>${vitaStato(pa)}${pa.wed && !pa.sp ? ` · matrimonio tra ${Math.max(1, Math.round((pa.wed - now) / 4.3))} mesi${pa.wm && pa.wm.loc ? ' (' + esc(pa.wm.loc) + ')' : ''}` : ''}</span>
       <span>Dove</span><span>${(h => pa.conv && !pa.dist ? 'vivete insieme a ' + esc(h.city) : esc(vitaPn(pa.g).a) + ' vive a ' + esc(h.city) + (v.home && h !== v.home ? `, tu a ${esc(v.home.city)}` : ''))(vitaPaHome(pa) || v.home)}</span>
       ${v.trying && !v.att ? '<span>Un figlio</span><span>ci state provando</span>' : ''}${v.att ? `<span>In arrivo</span><span>${v.att.g ? (v.att.g === 'm' ? 'un maschio' : 'una femmina') : 'un bambino'}${v.att.n ? ', ' + esc(v.att.n) : ''} · tra ${Math.max(1, Math.round((v.att.due - now) / 4.3))} mesi</span>` : ''}
@@ -1623,5 +1623,5 @@ const VW_SUB = [[/Vengo alla partita e poi mi porti/g, 'Mi porti'], [/, io ho l'
 const VW_FROM = { Spogliatoio: 'Amici', 'Ufficio stampa': 'Agenzia' };
 function vwFix(t) { if (typeof t !== 'string') return t; VW_SUB.forEach(([a, b]) => { t = t.replace(a, b); }); return t; }
 function vwOn(k) { return /^(v_|va_|tl_|md_|cx_casa)/.test(k || '') && !vitaWork(); }
-{ const _se = spawnEvent; spawnEvent = function (ev, data) { const r = _se.apply(this, arguments); if (r && ev && vwOn(ev.k)) { const m = S.msgs.find(z => z.ev === ev.k && z.state === 'open'); if (m) { m.title = vwFix(m.title); m.body = vwFix(m.body); if (m.opts) m.opts = m.opts.map(vwFix); if (VW_FROM[m.from]) m.from = VW_FROM[m.from]; m.vw = 1; } } return r; }; }
+{ const _se = spawnEvent; spawnEvent = function (ev, data) { const r = _se.apply(this, arguments); if (r && ev && vwOn(ev.k)) { const m = S.msgs.find(z => z.ev === ev.k && z.state === 'open'); if (m) { m.title = vwFix(m.title); m.body = vwFix(m.body); if (m.opts) m.opts = m.opts.map(vwFix); const vf = VW_FROM[m.f0 || m.from]; if (vf) { const z = typeof pnSign === 'function' && pnSign(vf, m.title, m.body, m); m.from = z ? z.f : vf; m.pn = z ? z.w : undefined; } m.vw = 1; } } return r; }; }
 { const _re = resolveEvent; resolveEvent = function (id) { const r = _re.apply(this, arguments); const m = S.msgs.find(z => z.id === id); if (m && m.vw && m.res) { m.res = vwFix(m.res); return m.res; } return r; }; }
