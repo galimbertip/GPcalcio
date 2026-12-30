@@ -2194,6 +2194,17 @@ La prima età dei ritratti era un ragazzino di circa dodici anni e valeva per tu
 - **Struttura:** Druga NL nazionale (`zona: ''`); sotto cinque zone chiuse, quelle della 3. NL (E, N, C, W, S). Dentro la zona si sale e si scende nel girone più vicino, di solito la stessa contea. Nord e Sud non hanno la 4. NL: lì le leghe di contea salgono di un livello, così la piramide non ha buchi. I gironi di spareggio (promozione e salvezza) di una stessa lega sono riuniti; la lega dell'isola di Hvar sta all'ultimo livello del Sud.
 - **Nomi e città:** «Mladost Fažana» = società e paese, come nella fonte; dove c'era solo il paese si aggiunge «NK»; rimesso «Sveti» dove la fonte lo toglie. Omonimi con la zona accanto (Otok Vinkovci, Otok Međimurje). Colori non raccolti. Per circa trecento paesi piccoli la posizione è il centro del girone.
 
+## V.0.158.0 — La scheda di ogni persona
+Dalle note di gioco di Paolo: un'amica di 6 anni che «lavora», una telefonata notturna a 6 anni, un fratello «maggiore» coetaneo, un fratello malato da «andare a trovare» pur vivendo insieme. La causa era una sola: ogni testo si faceva i conti da solo.
+- **`js/scheda.js`**: `pgOf(tipo, o)` compone la scheda di chiunque (genitori, fratelli, figli, chi ami, cotta, amici, persi di vista, ex): legame, età, residenza e con chi vive, occupazione, con chi sta, salute, rapporto. È calcolata quando serve, quindi non resta indietro; si salva solo ciò che non si ricava (`o.res`: 'miei' o 'sua').
+- **Residenza**: `pgConTe` dice se vivete insieme. Fra i 20 e i 28 anni fratelli e figli vanno a vivere da soli, con una notizia. Dopo una separazione papà vive per conto suo.
+- **Scuse** (`pgNo`) secondo età, occupazione e salute. Prima dei 25 anni niente mestieri da laureati (`PG_LAU`).
+- **Controllo** (`pgOk`, in `spawnEvent`): una situazione che contraddice la scheda non parte e resta segnata in `PG_RIF`.
+- **Versioni da bambini** di amicizie, litigi, paci, malattie e inviti; il mister non parla di «lavoro» prima dei 16 anni.
+- **Partite iniziate** (`v.pg158`): il «maggiore» ha almeno due anni in più, il «minore» due in meno; «operaio in pensione» prima dei 62 anni torna «operaio».
+- **Da vedere**: «vive…» in Famiglia e Amici, righe nuove nelle schede, «Anagrafe» nella pagina Vita.
+- **Prova nuova**: `node tests/schede.js 5 12 25` fa vivere 25 infanzie e segnala le incongruenze.
+
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
   - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0), ~~Emilia-Romagna~~ (V.0.113.0), ~~Toscana~~ (V.0.114.0), ~~Umbria~~ (V.0.104.0, senza Terza), ~~Marche~~ (V.0.115.0), ~~Lazio~~ (V.0.116.0), ~~Abruzzo~~ e ~~Molise~~ (V.0.117.0, in Molise non c'è la Terza), ~~Campania~~ (V.0.118.0), ~~Puglia~~ (V.0.119.0), ~~Basilicata~~ (V.0.105.0, controllata in V.0.120.0: non c'è la Terza), ~~Calabria~~ (V.0.120.0), ~~Sicilia~~ (V.0.121.0), ~~Sardegna~~ (V.0.122.0). Dove Promozione e Prima sono parziali si completano nello stesso giro.

@@ -119,8 +119,8 @@ const EVENTS = [
           return { money: -250, attr: { tec: 0.3, pas: 0.2 }, rep: 1, _r: 'Una settimana intensa con i tecnici del ' + x.name + ': hai imparato parecchio.' }; }, ''],
         ['Resto in vacanza', { morale: 3, cond: 6 }, 'Riposo e mare.']] },
   { k: 'finestra', once: 1, from: 'Il vicino di casa', when: c => c.age >= 6 && c.age <= 12, t: 'Pallonata nella finestra',
-    b: 'Giocando in cortile hai preso in pieno la finestra del vicino. Vetro rotto.', def: 1,
-    o: [['Suono il campanello e chiedo scusa', { money: -60, morale: -1, attr: { det: 0.1 } }, 'Il vicino apprezza: paghi il vetro con la paghetta.'],
+    b: 'Giocando in cortile hai preso in pieno la finestra dei vicini. Vetro rotto.', def: 1,
+    o: [['Suono il campanello e chiedo scusa', { money: -60, morale: -1, attr: { det: 0.1 } }, 'Apprezzano che tu sia venuto: paghi il vetro con la paghetta.'],
         ['Scappo', () => R() < 0.6 ? { morale: -5, money: -60, _r: 'Ti hanno visto: vetro da pagare e punizione, niente parchetto per un po\'.' } : { morale: 1, _r: 'Nessuno ti ha visto... per questa volta.' }, '']] },
   { k: 'nonno', once: 1, fit: 2, from: 'Nonno', when: c => c.age >= 6 && c.age <= 14 && c.inSeason && c.hasClub && c.matchSoon, t: 'Il nonno viene a vederti',
     b: 'Domenica il nonno viene per la prima volta a vederti giocare. Ci tiene tantissimo.', def: 0,
@@ -420,6 +420,7 @@ function spawnEvent(ev, data) {
   const c = evCtx(); let d = data || {};
   if (ev.prep) { const r = ev.prep(c, d); if (!r) return false; d = r; }
   const from = evText(ev.from, c, d), t = evText(ev.t, c, d), b = evText(ev.b, c, d); if (!String(b || '').trim()) return false;   // V.0.148.0: niente decisioni senza un testo che le spieghi
+  if (typeof pgOk === 'function' && !pgOk(ev, d, t, b, ev.o.map(o => evText(o[0], c, d)))) return false;   // V.0.158.0: la situazione deve andare d'accordo con la scheda della persona
   addMsg(from, t, b,
     { type: 'event', state: 'open', ev: ev.k, data: d, opts: ev.o.map(o => evText(o[0], c, d)), exp: Math.min(52, S.week + 1) });
   return true;

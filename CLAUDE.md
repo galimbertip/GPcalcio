@@ -5,7 +5,7 @@ Gioco di calcio «una vita intera» di Paolo (GPverse). Il protagonista può ess
 ## Regole di Paolo (sempre)
 - **Rispondi sempre in italiano.**
 - **Marchio GPverse**: ogni file inizia con un commento che lo firma (`/* GPverse · Novanta — … */`); nell'app compare GPverse (titolo, messaggi «GPverse»).
-- **Versione V.major.minor.patch** (oggi V.0.157.0). All'avvio, se la versione è cambiata, l'app mostra le novità (`GP_NEWS` in `js/ui.js`).
+- **Versione V.major.minor.patch** (oggi V.0.158.0). All'avvio, se la versione è cambiata, l'app mostra le novità (`GP_NEWS` in `js/ui.js`).
 - **Ogni funzione deve funzionare in tutte le modalità** (calciatore, allenatore, DS/dirigente, presidente, procuratore) o essere chiaramente limitata a una.
 - **App leggera**: niente librerie, attenzione alle prestazioni (migliaia di club, settimane simulate in un attimo). Le categorie basse e i paesi non seguiti sono «solo risultati» (`lgMode` in `js/db.js`); anche con «Tutto giocato» le rose si fermano a `LG_DEEP`.
 - **Errori parlanti in tutte le app GPverse**: ogni errore dà a Paolo un codice (`NV-0.139.1-401-32.386`; 1xx connessione, 2xx dispositivo, 3xx salvataggio, 4xx programma). Sta in `js/errori.js` (autonomo, primo script; nelle altre app si copia e si cambia `GP_ERR_APP`). Quando Paolo manda un codice: `node tools/errore.js CODICE`. Mai un `catch` muto su ciò che blocca il giocatore: si chiama `gpErr(numero, errore)`; un tipo nuovo si aggiunge a `GP_ERR`.
@@ -13,7 +13,7 @@ Gioco di calcio «una vita intera» di Paolo (GPverse). Il protagonista può ess
 - Dopo ogni versione si dice «aggiornato», mai «pubblicato».
 
 ## Struttura
-- `index.html` carica gli script **in ordine** (in fondo: … `rivale, campo, execui, trattative, patrimonio, panchine, comune, letture, volto, dati, hof, merch, conti, affetti, ragazzi, legami, persone, pesi, citta, origini, forza, contratto, tentazioni, momenti, sincro, schermo`; `schermo.js` resta sempre ultimo). I file sono script classici: le `function` dichiarate sono globali e si possono riassegnare.
+- `index.html` carica gli script **in ordine** (in fondo: … `rivale, campo, execui, trattative, patrimonio, panchine, comune, letture, volto, dati, hof, merch, conti, affetti, ragazzi, legami, persone, pesi, citta, origini, forza, contratto, tentazioni, momenti, scheda, sincro, schermo`; `schermo.js` resta sempre ultimo). I file sono script classici: le `function` dichiarate sono globali e si possono riassegnare.
 - `js/engine.js` motore (stato `S`, `GAME`, settimane: 1 = 1° settembre, `END_WEEK` 40 fine stagione, `JULY_W` 44); `js/data.js` dati italiani (`TIERS`, club, `AMA_CLUBS`); `js/wdata.js` campionati esteri **generato** da `tools/build_world.py` (non modificarlo a mano); `js/db.js` anagrafe giocatori (`DB`), mercato delle IA; `js/ui.js`, `js/coachui.js`, `js/execui.js` interfacce (`VIEWS`/`BIND`, `CVIEWS`, `XVIEWS`/`XBIND`); `js/flow.js` il flusso della settimana (posta → partita → avanti).
 - Le novità recenti stanno quasi sempre in un file proprio che **avvolge** funzioni esistenti:
   ```js
@@ -46,6 +46,9 @@ Per confrontare squadre e campionati di paesi diversi si usa `js/forza.js`, mai 
 ### Momenti difficili (V.0.154.0)
 `js/momenti.js`, tutte le modalità: malattie, lutti, separazioni, nuovi compagni; `v.mmo` è la frequenza scelta dal giocatore (2 = spenti: niente eventi nuovi). Mai dare per scontati entrambi i genitori: si guarda `VF().fam.gen`. Nozze e figli dipendono da `vpSame(pa)` e `vpRito(pa)`: mai chiesa o gravidanza per due persone dello stesso sesso.
 
+### La scheda delle persone (V.0.158.0)
+`js/scheda.js`: prima di scrivere un testo su qualcuno si chiede alla sua scheda, `pgOf(tipo, o)` (tipi `gen fr kid pa co am ps ex`): `pgConTe` vivete insieme?, `pgCasa` dove vive, `pgOcc` cosa fa, `pgNo` perché non può venire. Mai «lavora», telefonate o visite scritti a mano senza guardarla. Un dato nuovo su una persona si aggiunge lì. Sotto i 13-14 anni ogni evento di famiglia e amici ha la sua versione da bambino. `pgOk` ferma le situazioni che contraddicono la scheda. Prova: `node tests/schede.js 5 12 25` (età inizio, età fine, vite) → atteso `fermate 0, incongruenze 0, errori 0`.
+
 ### Persone e firme (V.0.146.0)
 `js/persone.js`: nessuno scrive in Posta senza nome. `addMsg` passa da `pnSign`: un mittente generico nuovo (un ufficio, un ente) si aggiunge a `PN_OFF`, chi non è una persona a `PN_VOCI`, un argomento che spetta a un altro a `PN_COMP`. Nel codice il mittente originale è `m.f0 || m.from`. Chi ami si mostra con `pnLove(o)` e `pnLoveFace(o, età)`, mai con il solo nome. Un evento senza testo (`b` vuoto) non parte: ciò che serve al testo si prepara in `prep`, che torna `null` se non c'è niente da decidere. Prova: `node tests/firme.js pl_A 1.1` → atteso `senza nome 0`.
 
@@ -77,6 +80,7 @@ node tests/audit.js ds_C 1.1     # DS in C
 node tests/audit.js pr_ecc 1.1   # presidente in Eccellenza
 node tests/audit.js co_pro 1.1
 node tests/audit.js pl_ecc 1.1
+node tests/schede.js 5 12 25     # le persone: incongruenze 0 (anche 13 18 20 e 24 45 4)
 ```
 Atteso: `eccezioni 0 | console.error 0 … con errori 0` (contano anche i warning). Ognuno dura 40-80 secondi.
 Per una prova mirata: `head -n 20 tests/dd.js > tests/x.js`, poi aggiungi il codice (helper `run(codice)`, `adv()`, `res()`, `errsC`; per il DS `adv=()=>run('advanceWeek()')`; il mercato è aperto alle settimane 18-22 e 41+). Non fare il commit dei file di prova usa e getta.
@@ -97,7 +101,7 @@ Per guardare una schermata: un piccolo script Playwright che apre `http://localh
 - Sul computer serve `gpverse-engine` nella cartella personale (o la variabile `GPVERSE_ENGINE`) e la chiave salvata con `client/salva_chiave.py`. La chiave non va mai scritta nel progetto.
 
 ## Rilascio di una versione (sempre in quest'ordine)
-1. **Versione**: `sed -i 's/V\.0\.157\.0/V.0.158.0/g' sw.js index.html manifest.webmanifest README.md` e `sed -i "s/version: 'V.0.157.0'/version: 'V.0.158.0'/" js/engine.js`.
+1. **Versione**: `sed -i 's/V\.0\.158\.0/V.0.159.0/g' sw.js index.html manifest.webmanifest README.md` e `sed -i "s/version: 'V.0.158.0'/version: 'V.0.159.0'/" js/engine.js`.
 2. **DESIGN.md**: nuova sezione `## V.x.y.z — titolo` subito prima di `## Roadmap`; barra le voci fatte della roadmap.
 3. **Novità**: voce in cima a `const GP_NEWS = [` in `js/ui.js` (`['V.x.y.z', ['frase', 'frase']]`), scritta per il giocatore.
 4. **Prove**: audit sopra + `tools/check_page.py`.

@@ -182,10 +182,10 @@ EVENTS.push(
     o: [['Chiedo scusa, senza cercare scuse', () => { const v = V(), pa = v.partner; if (!pa) return vitaFx({}); v.tra = null; if (R() < clamp(0.1 + (pa.v - 45) / 110, 0.05, 0.55)) { affTp(pa, 'Un tradimento, e il perdono'); return vitaFx({ v: -34, ser: -8, _r: 'Dorme da un\'amica per una settimana. Poi torna: «Non so se ce la faccio. Proviamo.»' }); } const n = pa.n; lgBreak('tra'); return vitaFx({ ser: -18, _r: `Non basta. ${n} fa la valigia in silenzio, ed è peggio delle urla.` }); }],
         ['Allora è meglio finirla qui', () => { const n = V().partner ? V().partner.n : ''; lgBreak('tra'); return vitaFx({ ser: -13, _r: `${n} annuisce piano: «Bastava dirlo prima.»` }); }]] },
   { k: 'lg_luilei', from: 'Vita', once: 999, when: () => false, def: 2,
-    prep: (c, d) => { const pa = V().partner; return pa && !pa.fq ? Object.assign(d, { pn: pa.n, g: pa.g }) : null; },
-    t: 'Una voce che non volevi sentire', b: (c, d) => `Un amico ti prende da parte: «Non so come dirtelo. Ho visto ${d.pn} con un'altra persona. E non sembravano amici.» La sera, a casa, ${d.pn} abbassa gli occhi prima ancora che tu finisca la domanda.`,
+    prep: (c, d) => { const pa = V().partner; return pa && !pa.fq ? Object.assign(d, { pn: pa.n, g: pa.g, cv: !!pa.conv }) : null; },
+    t: 'Una voce che non volevi sentire', b: (c, d) => `Un amico ti prende da parte: «Non so come dirtelo. Ho visto ${d.pn} con un'altra persona. E non sembravano amici.» La sera${V().partner && V().partner.conv ? ', a casa' : ', sotto casa sua'}, ${d.pn} abbassa gli occhi prima ancora che tu finisca la domanda.`,
     o: [['Voglio capire, e provare a perdonare', () => { const pa = V().partner; if (pa) { affTp(pa, 'Un tradimento, e il perdono'); pa.v = Math.max(pa.v, 38); } return vitaFx({ v: 4, ser: -9, _r: 'Una notte intera a parlare, come non facevate da un anno. Fa male, ma vi siete detti tutto.' }); }],
-        ['È finita', (c, m) => { lgBreak('lei'); return vitaFx({ ser: -13, _r: 'Raccogli le tue cose in due borse. Gli amici, quella sera, non fanno domande: aprono la porta.' }); }],
+        ['È finita', (c, m) => { lgBreak('lei'); return vitaFx({ ser: -13, _r: (m.data.cv ? 'Raccogli le tue cose in due borse.' : 'Torni indietro a piedi, senza sentire il freddo.') + ' Gli amici, quella sera, non fanno domande: aprono la porta.' }); }],
         ['Faccio finta di niente', () => vitaFx({ v: -10, ser: -10, _r: 'Non dici nulla. Ma da quella sera, in casa, si parla solo del tempo.' })]] }
 );
 function lgEstGo(x) { const v = V(); v.estS = S.season; v.est = { n: x[0], pay: x[2], c: x[3], a: bondNow() + 6, tot: 0 }; return vitaFx({ ser: 1, _r: `${x[1]}. Sei settimane a ${eur(x[2])}: soldi tuoi, guadagnati da te.` }); }

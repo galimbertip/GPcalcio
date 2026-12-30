@@ -217,13 +217,13 @@ function pnCard(w) {
   const z = pnFind(w); if (!z) return; const o = z.o, v = S.vita, now = bondNow(), kv = [], kids = n => lgFiglio({ n }).map(f => f.n).join(' e '); let more = '', tp = o.tp;
   if (z.ty === 'am' && v.amici.includes(o)) return affCard(o.id);
   if (z.ty === 'pa' || z.ty === 'co' || z.ty === 'ex') {
-    kv.push(['Età', (z.ty === 'ex' ? lgAge(o) : o.eta + vitaAge(z.ty === 'pa' ? o.since : o.at)) + ' anni']); if (o.job) kv.push(['Lavoro', o.job]);
+    kv.push(['Età', (z.ty === 'ex' ? lgAge(o) : o.eta + vitaAge(z.ty === 'pa' ? o.since : o.at)) + ' anni']); kv.push(...pgKV(pgOf(z.ty, o)));
     kv.push(['Fra voi', z.ty === 'pa' ? vitaStato(o) : z.ty === 'co' ? rgStato(o) : `${o.dur ? 'insieme ' + lgDur(o.dur) + ', ' : ''}finita ${vtFine(o)}`]);
     const a = o.am0 || pnSame(o.n, o.g); if (a) kv.push(['Vi conoscete', vaHowG(a.how, a.g)]); else if (o.how) kv.push(['Vi conoscete', o.how]);
     if (kids(o.n)) kv.push(['Figli insieme', kids(o.n)]); more = `<span>Rapporto</span><span>${vaBar(o.v)} <span class="mute">${z.ty === 'pa' ? affFase(o) : z.ty === 'co' ? rgFase(o) : lgExW(o.v)}</span></span>`;
-  } else if (z.ty === 'fam') { kv.push(['Chi è', o.r], ['Età', vaAge(o.nato) + ' anni'], ['Cosa fa', vaJobOf(o)], ['Vive a', o.city || '']); more = `<span>Rapporto</span><span>${vaBar(o.v)} <span class="mute">${affFamW(o.v)}</span></span>`; }
-  else if (z.ty === 'kid') { const a = vitaAge(o.b), pa = v.partner, con = o.con && (pa && pa.n === o.con ? pa : lgExBy(o.con)); kv.push(['Chi è', o.g === 'f' ? 'tua figlia' : 'tuo figlio'], ['Età', a < 1 ? 'pochi mesi' : a + (a === 1 ? ' anno' : ' anni')]); if (con && con.g) more = `<span>${con.g === 'm' ? 'Padre' : 'Madre'}</span><span>${pnLove(con)}</span>`; more += `<span>Rapporto</span><span>${vaBar(kidV(o))}</span>`; }
-  else if (z.ty === 'am') { kv.push(['Età', affAge(o) + ' anni'], ['Vi conoscete', vaHowG(o.how, o.g)], ['Adesso', 'vi siete persi di vista']); }
+  } else if (z.ty === 'fam') { kv.push(['Chi è', o.r], ['Età', vaAge(o.nato) + ' anni'], ...pgKV(pgOf(o.id === 'pa' || o.id === 'ma' ? 'gen' : 'fr', o))); more = `<span>Rapporto</span><span>${vaBar(o.v)} <span class="mute">${affFamW(o.v)}</span></span>`; }
+  else if (z.ty === 'kid') { const a = vitaAge(o.b), pa = v.partner, con = o.con && (pa && pa.n === o.con ? pa : lgExBy(o.con)); kv.push(['Chi è', o.g === 'f' ? 'tua figlia' : 'tuo figlio'], ['Età', a < 1 ? 'pochi mesi' : a + (a === 1 ? ' anno' : ' anni')], ...pgKV(pgOf('kid', o))); if (con && con.g) more = `<span>${con.g === 'm' ? 'Padre' : 'Madre'}</span><span>${pnLove(con)}</span>`; more += `<span>Rapporto</span><span>${vaBar(kidV(o))}</span>`; }
+  else if (z.ty === 'am') { kv.push(['Età', affAge(o) + ' anni'], ['Vi conoscete', vaHowG(o.how, o.g)], ...pgKV(pgOf('ps', o)), ['Adesso', 'vi siete persi di vista']); }
   else if (z.ty === 'fig') { kv.push(['Ruolo', FIG_R[z.r]], ['Società', z.c.name], ['Età', o.eta + S.season - 2026 + ' anni'], ['In società dal', String(o.since)]); if (o.job) kv.push(['Mestiere', o.job]); if (FIG_CAR[o.car] && ['pres', 'ad', 'ds'].includes(z.r)) kv.push(['Carattere', FIG_CAR[o.car][0] + ': ' + FIG_CAR[o.car][1]]); }
   else kv.push(['Chi è', z.lab || ''], ['Età', o.e + S.season - o.s + ' anni'], ['Al suo posto dal', String(o.s)]);
   modal(esc(pnNameOf(z)), `<div class="face-row">${pnFace(z, 74)}<div class="kv" style="flex:1">${kv.map(([a, b]) => `<span>${esc(a)}</span><span>${esc(b)}</span>`).join('')}${more}</div></div>${tp && tp.length ? '<h4>La vostra storia</h4>' + affTpHTML(tp) : ''}`, [['Chiudi']]);

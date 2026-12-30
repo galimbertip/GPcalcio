@@ -58,6 +58,7 @@ function webPromWeek() {
       else if (age >= 16) { pr.done = 1; if (sc.F >= 2) { pr.ok = 1; v.partner.v = clamp(v.partner.v + 5, 0, 100); addMsg(v.partner.n, 'Lo vedo che ci sei', `${v.partner.n}: «Te lo devo dire: in questi mesi ci sei stato davvero. Grazie.» (rapporto +5)`); } }
     }
     if (pr.t === 'promessaLav') {
+      if (webWho() === 'player' && ageNow() < 16) { pr.done = 1; return; }
       // V.0.156.0: la promessa vale per chi l'ha ricevuta: se cambi squadra o resti senza, non te ne parla più nessuno
       const sc0 = socClub(), cl = sc0 ? sc0.id : null; if (pr.cl == null) pr.cl = cl; if (cl == null || pr.cl !== cl || (webWho() === 'player' && !myMister())) { pr.done = 1; return; }
       const who = webWho(), up = n => { if (who === 'player') S.player.fid = clamp((S.player.fid || 0) + n, 0, 100); else if (who === 'coach' && S.coach.board) S.coach.board.conf = clamp(S.coach.board.conf + n, 0, 100); else if (S.exec && S.exec.board) S.exec.board.conf = clamp(S.exec.board.conf + n, 0, 100); };
@@ -93,6 +94,7 @@ function webFamWeek() {
   spawnEvent(EVENTS.find(e => e.k === 'web_fam'), { n: v.partner.n, list: L.join(', '), kids: (v.figli || []).some(f => vitaAge(f.b) >= 3 && vitaAge(f.b) <= 14) });
 }
 function webLavWeek() {
+  if (webWho() === 'player' && ageNow() < 16) return;   // V.0.158.0: a un bambino il mister non parla di lavoro
   if (!vitaWork()) return; const sc = webScore(30); if (sc.F < 6 || sc.F < sc.L * 2 + 2 || vitaOpen() || !webCd('lav', 26)) return;
   const who = webWho(), from = who === 'player' ? 'Il mister' : who === 'coach' ? (S.coach.ct ? 'Il presidente federale' : 'Il presidente') : 'Il presidente';
   const L = WEB().f.filter(f => (f.t === 'fam>lav' || f.t === 'fam') && bondNow() - f.at <= 30 && f.ttl).slice(0, 3).map(webLabel);
