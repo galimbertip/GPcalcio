@@ -57,13 +57,24 @@ function fClothes(p) {
 }
 function fDist(a, b) { const m = h => { h = String(h || '#888888').replace('#', ''); if (h.length === 3) h = h.split('').map(x => x + x).join(''); const n = parseInt(h, 16) || 0; return [n >> 16 & 255, n >> 8 & 255, n & 255]; }; const x = m(a), y = m(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); }
 let FACE_ID = 0;
-// I bambini (V.0.151.0): sotto gli 8 anni si vede img/volti/bNN.webp (2 e 6 anni), scelto per ogni persona dell'album con capelli e carnagione simili,
-// così crescendo si resta riconoscibili. b00-b03 bambine (castana, bionda, mora, pelle scura), b04-b07 bambini. Un numero per persona, nell'ordine di F_ALBUM.
-const F_KIDS = '45545444446544444444666466667677712100020022340';
-function fKid(i) { const a = F_ALBUM[i], t = +a[1]; return F_KIDS[i] != null ? +F_KIDS[i] : (a[0] === 'f' ? 0 : 4) + (t === 9 || t === 3 || t === 4 ? 2 : t > 4 ? 3 : 0); }
+// I bambini (V.0.151.0, ventidue dalla V.0.159.0): sotto gli 8 anni si vede img/volti/bNN.webp (2 e 6 anni), scelto per ogni persona dell'album con capelli e
+// carnagione simili, così crescendo si resta riconoscibili. F_KIDS: un bambino per ritratto, nell'ordine di F_ALBUM, in base 36 (a = b10, l = b21).
+// F_BIMBI: di ogni bambino sesso, carnagione (0-6) e capelli (0 biondi, 1 rossi o chiari, 2 castani, 3 scuri, 4 neri).
+const F_KIDS = '45bacab9486549bd89d4e669ede67ff77jh100g2hgk2lai';
+const F_BIMBI = 'f12 f00 f34 f64 m12 m00 m34 m64 m12 m23 m11 m02 m10 m24 m44 m54 f12 f23 f01 f10 f44 f64'.split(' ');
+function fKid(i) { const a = F_ALBUM[i], t = +a[1]; return F_KIDS[i] != null ? parseInt(F_KIDS[i], 36) : (a[0] === 'f' ? 0 : 4) + (t === 9 || t === 3 || t === 4 ? 2 : t > 4 ? 3 : 0); }
+// chi ti sta vicino da piccolo ha un volto che non ha nessun altro bambino vicino, segnato in S.voltiB [bambino, stagione]; dopo 8 stagioni quel volto torna libero
+function fKidOf(p, i) {
+  const k = fKid(i); if (!p.near || typeof S === 'undefined' || !S || !S.player) return k;
+  const m = S.voltiB || (S.voltiB = {}), z = m[p.seed]; if (z && F_BIMBI[z[0]]) return z[0];
+  const now = S.season || 0, used = {}; Object.values(m).forEach(x => { if (now - x[1] < 8) used[x[0]] = (used[x[0]] || 0) + 1; });
+  const q = F_BIMBI[k], d = j => { const x = F_BIMBI[j]; return x[0] !== q[0] || Math.abs(x[1] - q[1]) > 2 ? 99 : j === k ? 0 : 1 + Math.abs(x[1] - q[1]) * 2 + Math.abs(x[2] - q[2]); };
+  const l = F_BIMBI.map((x, j) => j).filter(j => d(j) < 99).sort((a, b) => (used[a] || 0) - (used[b] || 0) || d(a) - d(b));
+  m[p.seed] = [l[0], now]; return l[0];
+}
 // p: { seed, age, g ('m'|'f'), naz, tone, near, col, col2 (colori), kit (maglia di clubKits), wear ('tuta'|'giacca') }
 function uiFace(p, size) {
-  p = p || {}; size = size || 56; const i = fWho(p), id = 'fc' + (++FACE_ID), kid = p.age != null && p.age < 8, n = kid ? 'b0' + fKid(i) : 'p' + String(i).padStart(2, '0'), src = typeof FACE_DATA !== 'undefined' && FACE_DATA[n] ? FACE_DATA[n] : 'img/volti/' + n + '.webp';
+  p = p || {}; size = size || 56; const i = fWho(p), id = 'fc' + (++FACE_ID), kid = p.age != null && p.age < 8, n = (kid ? 'b' : 'p') + String(kid ? fKidOf(p, i) : i).padStart(2, '0'), src = typeof FACE_DATA !== 'undefined' && FACE_DATA[n] ? FACE_DATA[n] : 'img/volti/' + n + '.webp';
   let bd = kid ? (p.age < 4 ? 0 : 1) : fBand(p.age == null ? 26 : p.age); if (!kid && bd === 3 && F_ALBUM[i][1] === '6' && !F_OLD.includes(i)) bd = 2;
   // sotto la foto c'è una sagoma: si vede solo finché la foto non arriva, o senza rete
   return `<svg class="face" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="${id}"><circle cx="32" cy="32" r="32"/></clipPath><clipPath id="${id}b"><path d="M0 64V46Q14 43 23 39H41Q50 43 64 46V64Z"/></clipPath></defs><g clip-path="url(#${id})"><g transform="translate(32 26) scale(${size < 50 ? 1.3 : 1.12}) translate(-32 ${size < 50 ? -26 : -27})"><rect y="-9" x="-9" width="82" height="82" fill="#75899a"/><rect width="64" height="64" fill="#75899a"/><g fill="#5d6f7f"><circle cx="32" cy="25" r="13"/><path d="M26 34h12v14H26z"/></g><g clip-path="url(#${id}b)">${fClothes(p)}</g><image href="${src}" x="${-64 * bd}" width="${kid ? 128 : 256}" height="64" preserveAspectRatio="none"/></g></g></svg>`;

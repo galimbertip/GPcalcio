@@ -2206,6 +2206,13 @@ Dalle note di gioco di Paolo: un'amica di 6 anni che «lavora», una telefonata 
 - **Gemelli** (`js/gemelli.js`, idea di Paolo): il tuo (`o.gm`, 5% di chi ha fratelli), fra due fratelli o due figli (`o.gf`), identici con lo stesso volto (`o.om`). Parto gemellare nel 3% delle gravidanze: ecografia, due nomi, due culle. Cinque situazioni di vita: compleanno in due, scambio a scuola, «quello che gioca a calcio», la foto sbagliata, «lo sento da due giorni».
 - **Prova nuova**: `node tests/schede.js 5 12 25` fa vivere 25 infanzie e segnala le incongruenze.
 
+## V.0.159.0 — Ventidue volti di bambini
+- Quattordici bambini nuovi (b08-b21: otto maschi e sei femmine) a 2 e 6 anni, disegnati dal servizio grafico (quindici disegni, uno rifatto: 1.563 neuroni). In tutto 110 KB, scaricati uno alla volta quando servono.
+- `js/volto.js`: `F_KIDS` lega ogni ritratto dell'album a un bambino con capelli e carnagione simili, ora in base 36; nessun bambino serve più di quattro ritratti. `F_BIMBI` dice sesso, carnagione e capelli di ognuno.
+- `fKidOf(p, i)`: chi è vicino a te (`near`) riceve il bambino previsto o, se un altro vicino lo ha già, il più simile ancora libero (stesso sesso, carnagione entro due gradi). È segnato in `S.voltiB` come `[bambino, stagione]`; dopo otto stagioni il volto torna libero. Se sono finiti si usa il meno ripetuto.
+- I gemelli identici condividono anche il volto da bambini (`gmSync`). Prova su 150 famiglie: nessun volto ripetuto, identici sempre uguali.
+- `tools/build_bimbi.py`: i capelli lunghi che toccano il bordo della foto sfumano invece di lasciare strisce.
+
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
   - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0), ~~Emilia-Romagna~~ (V.0.113.0), ~~Toscana~~ (V.0.114.0), ~~Umbria~~ (V.0.104.0, senza Terza), ~~Marche~~ (V.0.115.0), ~~Lazio~~ (V.0.116.0), ~~Abruzzo~~ e ~~Molise~~ (V.0.117.0, in Molise non c'è la Terza), ~~Campania~~ (V.0.118.0), ~~Puglia~~ (V.0.119.0), ~~Basilicata~~ (V.0.105.0, controllata in V.0.120.0: non c'è la Terza), ~~Calabria~~ (V.0.120.0), ~~Sicilia~~ (V.0.121.0), ~~Sardegna~~ (V.0.122.0). Dove Promozione e Prima sono parziali si completano nello stesso giro.

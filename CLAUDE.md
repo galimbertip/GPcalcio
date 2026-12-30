@@ -5,7 +5,7 @@ Gioco di calcio «una vita intera» di Paolo (GPverse). Il protagonista può ess
 ## Regole di Paolo (sempre)
 - **Rispondi sempre in italiano.**
 - **Marchio GPverse**: ogni file inizia con un commento che lo firma (`/* GPverse · Novanta — … */`); nell'app compare GPverse (titolo, messaggi «GPverse»).
-- **Versione V.major.minor.patch** (oggi V.0.158.0). All'avvio, se la versione è cambiata, l'app mostra le novità (`GP_NEWS` in `js/ui.js`).
+- **Versione V.major.minor.patch** (oggi V.0.159.0). All'avvio, se la versione è cambiata, l'app mostra le novità (`GP_NEWS` in `js/ui.js`).
 - **Ogni funzione deve funzionare in tutte le modalità** (calciatore, allenatore, DS/dirigente, presidente, procuratore) o essere chiaramente limitata a una.
 - **App leggera**: niente librerie, attenzione alle prestazioni (migliaia di club, settimane simulate in un attimo). Le categorie basse e i paesi non seguiti sono «solo risultati» (`lgMode` in `js/db.js`); anche con «Tutto giocato» le rose si fermano a `LG_DEEP`.
 - **Errori parlanti in tutte le app GPverse**: ogni errore dà a Paolo un codice (`NV-0.139.1-401-32.386`; 1xx connessione, 2xx dispositivo, 3xx salvataggio, 4xx programma). Sta in `js/errori.js` (autonomo, primo script; nelle altre app si copia e si cambia `GP_ERR_APP`). Quando Paolo manda un codice: `node tools/errore.js CODICE`. Mai un `catch` muto su ciò che blocca il giocatore: si chiama `gpErr(numero, errore)`; un tipo nuovo si aggiunge a `GP_ERR`.
@@ -95,13 +95,13 @@ Per guardare una schermata: un piccolo script Playwright che apre `http://localh
 ## Grafica con GPverse Graphics Service
 - Gli strumenti `gpverse-graphics` (collegati da `.mcp.json`) servono per i disegni: copertine, sfondi, personaggi, trofei. Prima di ogni disegno controlla `quota_status`, di' a Paolo il costo in neuroni e aspetta il suo sì.
 - **Non sostituire** ciò che il gioco ha già: icone `uiIcon`, marchio `nvMark`, logo GPverse, stemmi, maglie: si migliorano nel codice che li disegna, perché le società sono migliaia.
-- **Volti**: sono ritratti veri (`generate_portraits`), una persona inventata a quattro età in `img/volti/pNN.webp`, preparati con `tools/build_volti.py`; `js/volto.js` sceglie la persona e disegna i vestiti sotto. I file non si rinominano: il numero è segnato nei salvataggi (`S.volti`). Persone nuove solo in coda (con la loro cifra in `F_KIDS`). Sotto gli 8 anni si usano i bambini `bNN.webp` (`tools/build_bimbi.py`, V.0.151.0).
+- **Volti**: sono ritratti veri (`generate_portraits`), una persona inventata a quattro età in `img/volti/pNN.webp`, preparati con `tools/build_volti.py`; `js/volto.js` sceglie la persona e disegna i vestiti sotto. I file non si rinominano: il numero è segnato nei salvataggi (`S.volti`). Persone nuove solo in coda (con la loro cifra in `F_KIDS`). Sotto gli 8 anni si usano i ventidue bambini `bNN.webp` (`tools/build_bimbi.py`): quelli nuovi in coda, con la loro voce in `F_BIMBI`; chi è vicino al protagonista ne ha uno tutto suo, in `S.voltiB` (V.0.159.0).
 - Colori: fondo #14161d, viola #2a1458 e #7c4dff, oro #d4a017. Niente loghi, stemmi o divise riconoscibili di squadre vere.
 - App leggera: ogni disegno in WebP sotto i 150 KB, dentro `img/`, aggiunto a `FILES` in `sw.js` (non i volti: si salvano quando servono) e a `tools/build_artifact.py` (che oggi incorpora solo CSS, font e JS).
 - Sul computer serve `gpverse-engine` nella cartella personale (o la variabile `GPVERSE_ENGINE`) e la chiave salvata con `client/salva_chiave.py`. La chiave non va mai scritta nel progetto.
 
 ## Rilascio di una versione (sempre in quest'ordine)
-1. **Versione**: `sed -i 's/V\.0\.158\.0/V.0.159.0/g' sw.js index.html manifest.webmanifest README.md` e `sed -i "s/version: 'V.0.158.0'/version: 'V.0.159.0'/" js/engine.js`.
+1. **Versione**: `sed -i 's/V\.0\.159\.0/V.0.160.0/g' sw.js index.html manifest.webmanifest README.md` e `sed -i "s/version: 'V.0.159.0'/version: 'V.0.160.0'/" js/engine.js`.
 2. **DESIGN.md**: nuova sezione `## V.x.y.z — titolo` subito prima di `## Roadmap`; barra le voci fatte della roadmap.
 3. **Novità**: voce in cima a `const GP_NEWS = [` in `js/ui.js` (`['V.x.y.z', ['frase', 'frase']]`), scritta per il giocatore.
 4. **Prove**: audit sopra + `tools/check_page.py`.

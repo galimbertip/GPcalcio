@@ -22,7 +22,7 @@ if (typeof VF === 'function') { const _vf = VF; VF = function () {
 function gmSync() {
   const v = S.vita; if (!v || !v.fam || !S.player) return; const m = gmMio(); if (m) m.nato = gmNato();
   if (typeof fWho !== 'function' || !S.volti) return;   // identici: stesso volto, segnato nel salvataggio
-  const same = (a, b) => { const i = fWho(a); if (S.volti[b.seed] !== i) S.volti[b.seed] = i; };
+  const same = (a, b) => { const i = fWho(a); if (S.volti[b.seed] !== i) S.volti[b.seed] = i; if (a.age != null && a.age < 8 && typeof fKidOf === 'function') { fKidOf(a, i); S.voltiB[b.seed] = S.voltiB[a.seed].slice(); } };
   if (m && m.om) same(faceOfMe(), faceOfPerson(m, m.r));
   v.fam.fr.forEach(o => { const z = o.om && o.gf && o.id < o.gf && gmDi('fr', o); if (z) same(faceOfPerson(o, o.r), faceOfPerson(z, z.r)); });
   v.figli.forEach((o, i) => { const z = o.om && gmDi('kid', o); if (z && v.figli.indexOf(z) > i) { const f = x => faceOfPerson({ n: x.n, b: x.b, g: x.g }, 'figlio'); same(f(o), f(z)); } });

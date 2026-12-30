@@ -15,10 +15,19 @@ def pulita(q):
     x1 = c
     while x1 < W - 1 and s[x1] > 3: x1 += 1
     x0 += 3; x1 -= 3; H = a.shape[0]; su = int(H * .7); f = np.median(a[int(H * .02):int(H * .12), x0:x1].reshape(-1, 3), axis=0)
-    def lato(col):                                                   # sopra le spalle solo fondo (l'orecchio può toccare il bordo), sotto la maglietta
-        c = col.astype(float); via = np.sqrt(((c - f) ** 2).sum(axis=1)) > 48; via[su:] = False; c[via] = f
-        c[:su] = nd.gaussian_filter1d(c[:su], 12, axis=0, mode='nearest'); return c.astype('uint8')[:, None]
-    a[:, :x0] = lato(a[:, x0]); a[:, x1:] = lato(a[:, x1 - 1])
+    def lato(x, passo):                                              # sopra le spalle solo fondo (l'orecchio può toccare il bordo), sotto la maglietta; i capelli lunghi sfumano
+        c = a[:, x].astype(float); y = np.arange(H); su2 = int(H * .9)
+        fondo = np.sqrt(((c - f) ** 2).sum(axis=1)) < 30; fondo[su2:] = False
+        maglia = (c.max(axis=1) - c.min(axis=1) < 28) & (c.mean(axis=1) > 120) & ~fondo; maglia[:su] = False
+        giu = np.nonzero(maglia)[0]; inizio = giu[0] if len(giu) > 6 else H
+        p = np.empty_like(c); q = y[fondo] if fondo.sum() > 9 else y[:1]
+        for k in range(3):
+            p[:, k] = nd.gaussian_filter1d(np.interp(y, q, c[q, k] if fondo.sum() > 9 else f[k:k + 1]), 12, mode='nearest')
+            if inizio < H: p[inizio:, k] = np.interp(y[inizio:], giu, c[giu, k])
+        n = (x if passo < 0 else W - 1 - x)
+        for d in range(1, n + 1):
+            v = max(0, 1 - d / 12) ** 1.5; a[:, x + passo * d] = (c * v + p * (1 - v)).astype('uint8')
+    lato(x0, -1); lato(x1 - 1, 1)
     return Image.fromarray(a)
 
 def rifinita(c):
