@@ -69,7 +69,7 @@ C = {
 }
 ORDER = list(C.keys())
 # regole dei livelli aggiunti con la seconda raccolta (V.0.24.1): retrocesse per girone del livello sopra
-RX = {'ESP': {3: [4, None], 4: [4, None]}, 'ENG': {5: [4, None], 6: [4, None], 7: [4, None], 8: [2, None]}, 'CZE': {0: [2, None], 1: [2, None], 2: [3, None], 3: [2, None]}, 'DEN': {0: [2, None], 1: [2, None], 2: [2, None], 3: [3, None], 4: [2, None]}, 'CRO': {0: [1, None]}, 'UKR': {0: [2, None], 1: [2, None]}, 'POL': {0: [3, None], 1: [3, None]},
+RX = {'ESP': {3: [4, None], 4: [4, None]}, 'ENG': {5: [4, None], 6: [4, None], 7: [4, None], 8: [2, None]}, 'CZE': {0: [2, None], 1: [2, None], 2: [3, None], 3: [2, None]}, 'DEN': {0: [2, None], 1: [2, None], 2: [2, None], 3: [3, None], 4: [2, None]}, 'CRO': {0: [1, None], 1: [2, None], 2: [5, None]}, 'UKR': {0: [2, None], 1: [2, None]}, 'POL': {0: [3, None], 1: [3, None]},
       'SRB': {0: [2, None]}, 'NOR': {0: [2, None], 1: [2, None]}, 'SWE': {0: [2, None]}, 'ROU': {0: [2, None], 1: [4, None]}, 'MEX': {0: [0, None], 1: [2, None]},
       'JPN': {0: [3, None], 1: [2, None]}, 'KSA': {0: [3, None]}, 'GRE': {1: [4, None]}, 'TUR': {3: [2, None], 4: [4, None]}, 'SUI': {2: [2, None], 3: [2, None], 4: [3, None]}, 'BRA': {2: [4, None]}, 'AUT': {1: [3, None], 2: [3, None]}, 'GER': {2: [4, None], 3: [3, None], 4: [4, None]},
       'SCO': {3: [1, None], 4: [1, None], 5: [3, None], 6: [3, None], 7: [3, None], 8: [2, None]}, 'USA': {0: [0, None], 1: [0, None], 2: [0, None], 3: [0, None]}}
@@ -150,7 +150,6 @@ GEN = {
  # DEN (V.0.156.0): club veri fino all'ultimo livello di ogni regione
  # ENG (V.0.125.0), SCO (V.0.126.0) e GER (V.0.127.0, fino al sesto livello): club veri fino all'ultimo livello (data/leagues, livelli con rv)
  'CZE': _L(('Krajský přebor', 4, 16), ('I. A třída', 4, 14), ('I. B třída', 4, 14), ('Okresní přebor', 3, 14), ('III. třída', 3, 12), ('IV. třída', 2, 12)),
- 'CRO': _L(('Druga NL', 1, 16), ('Treća NL', 3, 16), ('1. ŽNL', 3, 14), ('2. ŽNL', 3, 12), ('3. ŽNL', 2, 12)),
  'UKR': _L(('Campionato amatoriale', 2, 14), ('Campionati regionali (oblast)', 3, 12)),
  'POL': _L(('III liga', 4, 18), ('IV liga', 4, 16), ('Klasa okręgowa', 4, 16), ('Klasa A', 4, 14), ('Klasa B', 3, 12), ('Klasa C', 3, 10)),
  'SRB': _L(('Srpska liga', 4, 16), ('Zonske lige', 4, 16), ('Okružne lige', 4, 14), ('Opštinske lige', 3, 12)),
