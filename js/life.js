@@ -644,7 +644,7 @@ function vitaWeek() {
   if (pa && pa.dist && pa.lav && now - pa.lav > 40 && R() < 0.03) { pa.dist = false; pa.lav = 0; vitaFx({ v: 8, ser: 6 }); addMsg(pa.n, 'Torno a casa', `${pa.n}: «Ho trovato un lavoro vicino a te. Basta treni del venerdì sera!»`); }
   // nascite
   if (v.att && now >= v.att.due) { const a = v.att; v.att = null; const g = a.g || (R() < 0.5 ? 'm' : 'f'), n = a.n || vitaName(g, 0, false);
-    v.figli.push({ n, g, b: now, con: a.con || (pa ? pa.n : null) }); v.nott = now + 8; vitaSpawn('v_nascita', { n, g }); return; }
+    v.figli.push({ n, g, b: now, con: a.con || (pa ? pa.n : null) }); const z2 = typeof gmParto === 'function' ? gmParto(a, v.figli[v.figli.length - 1]) : null; v.nott = now + 8; vitaSpawn('v_nascita', z2 ? { n, g, n2: z2.n, g2: z2.g } : { n, g }); return; }
   // le nozze
   if (pa && pa.wed && now >= pa.wed && !pa.sp) { if (!vitaOpen()) vitaSpawn('v_nozze', {}); return; }
   if (typeof vpWeek === 'function') vpWeek();
@@ -1032,7 +1032,7 @@ function vitaPage() {
    <div class="card"${pa ? ' style="grid-column:1/-1"' : ''}><h3>Vita sentimentale</h3>${pa ? `<div class="love-c"><div><div class="face-row love-h"><div><b>${typeof pnLove === 'function' ? pnLove(pa) : esc(pa.n)}</b><div class="mute">${pa.eta + vitaAge(pa.since)} anni, ${esc(pa.job)}</div></div></div><div class="kv">
       <span>Situazione</span><span>${vitaStato(pa)}${pa.wed && !pa.sp ? ` · ${vpRito(pa)} tra ${Math.max(1, Math.round((pa.wed - now) / 4.3))} mesi${pa.wm && pa.wm.loc ? ' (' + esc(pa.wm.loc) + ')' : ''}` : ''}</span>
       <span>Dove</span><span>${(h => pa.conv && !pa.dist ? 'vivete insieme a ' + esc(h.city) : esc(vitaPn(pa.g).a) + ' vive a ' + esc(h.city) + (v.home && h !== v.home ? `, tu a ${esc(v.home.city)}` : ''))(vitaPaHome(pa) || v.home)}</span>
-      ${v.trying && !v.att ? '<span>Un figlio</span><span>ci state provando</span>' : ''}${v.adoz ? '<span>Un figlio</span><span>avete cominciato il percorso per l\'affido o l\'adozione</span>' : ''}${v.att ? `<span>In arrivo</span><span>${v.att.g ? (v.att.g === 'm' ? 'un maschio' : 'una femmina') : 'un bambino'}${v.att.n ? ', ' + esc(v.att.n) : ''} · tra ${Math.max(1, Math.round((v.att.due - now) / 4.3))} mesi</span>` : ''}
+      ${v.trying && !v.att ? '<span>Un figlio</span><span>ci state provando</span>' : ''}${v.adoz ? '<span>Un figlio</span><span>avete cominciato il percorso per l\'affido o l\'adozione</span>' : ''}${v.att ? `<span>In arrivo</span><span>${v.att.tw ? 'due gemelli' : v.att.g ? (v.att.g === 'm' ? 'un maschio' : 'una femmina') : 'un bambino'}${v.att.n ? ', ' + esc(v.att.n) + (v.att.n2 ? ' e ' + esc(v.att.n2) : '') : ''} · tra ${Math.max(1, Math.round((v.att.due - now) / 4.3))} mesi</span>` : ''}
       ${v.seek ? `<span>Cerchi ${vitaWho() === 'player' ? 'squadra' : 'lavoro'}</span><span>entro ${vitaSeekKm(v.seek)} km da ${esc(v.seek.city)}, dove vive la famiglia (${v.seek.down === 0 ? 'senza scendere sotto la ' + esc(TIERS[Math.min(v.seek.tier, TIERS.length - 1)].name) : 'anche scendendo di categoria'})</span>` : ''}
       <span>Insieme da</span><span>${(w => w < 52 ? Math.max(1, Math.round(w / 4.3)) + ' mesi' : Math.floor(w / 52) + (w >= 104 ? ' anni' : ' anno'))(now - pa.since)}</span>
       <span>Rapporto</span><span>${vaBar(pa.v)} <span class="mute">${affFase(pa)}</span></span>${typeof tnRowHTML === 'function' ? tnRowHTML() : ''}</div>${typeof tnBtnHTML === 'function' ? tnBtnHTML() : ''}</div>

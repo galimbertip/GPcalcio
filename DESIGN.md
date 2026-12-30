@@ -2201,8 +2201,9 @@ Dalle note di gioco di Paolo: un'amica di 6 anni che «lavora», una telefonata 
 - **Scuse** (`pgNo`) secondo età, occupazione e salute. Prima dei 25 anni niente mestieri da laureati (`PG_LAU`).
 - **Controllo** (`pgOk`, in `spawnEvent`): una situazione che contraddice la scheda non parte e resta segnata in `PG_RIF`.
 - **Versioni da bambini** di amicizie, litigi, paci, malattie e inviti; il mister non parla di «lavoro» prima dei 16 anni.
-- **Partite iniziate** (`v.pg158`): il «maggiore» ha almeno due anni in più, il «minore» due in meno; «operaio in pensione» prima dei 62 anni torna «operaio».
+- **Partite iniziate** (`v.pg158`): chi ha la tua età diventa il tuo gemello (non identico, il volto resta quello), il «maggiore» ha almeno due anni in più, il «minore» due in meno; «operaio in pensione» prima dei 62 anni torna «operaio».
 - **Da vedere**: «vive…» in Famiglia e Amici, righe nuove nelle schede, «Anagrafe» nella pagina Vita.
+- **Gemelli** (`js/gemelli.js`, idea di Paolo): il tuo (`o.gm`, 5% di chi ha fratelli), fra due fratelli o due figli (`o.gf`), identici con lo stesso volto (`o.om`). Parto gemellare nel 3% delle gravidanze: ecografia, due nomi, due culle. Cinque situazioni di vita: compleanno in due, scambio a scuola, «quello che gioca a calcio», la foto sbagliata, «lo sento da due giorni».
 - **Prova nuova**: `node tests/schede.js 5 12 25` fa vivere 25 infanzie e segnala le incongruenze.
 
 ## Roadmap

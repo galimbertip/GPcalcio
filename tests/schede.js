@@ -1,16 +1,17 @@
 /* GPverse · Novanta — le schede delle persone: una vita intera di eventi, settimana per settimana, senza simulare il calcio (V.0.158.0)
-   Uso: node tests/schede.js ETÀ_INIZIO ETÀ_FINE VITE   (es. 5 12 25). Stampa i testi usciti e in fondo: fermate 0, incongruenze 0, errori 0. */
+   Uso: node tests/schede.js ETÀ_INIZIO ETÀ_FINE VITE [GEMELLI 0-1]   (es. 5 12 25). Stampa i testi usciti e in fondo: fermate 0, incongruenze 0, errori 0. */
 const fs=require('fs'),vm=require('vm');
 const errsC=[]; const con={...console, error:(...a)=>errsC.push(a.join(' ').slice(0,200)), warn:(...a)=>errsC.push('warn '+a.join(' ').slice(0,200))};
 const ctx={console:con,Math,Date,JSON,Object,Array,String,Number,Set,Map,localStorage:{getItem(){},setItem(){}},setTimeout:()=>0,clearTimeout:()=>0};
 vm.createContext(ctx);const D=require('path').join(__dirname,'..','js')+'/';
-vm.runInContext(['data.js','engine.js','db.js','market.js','events.js','cups.js','coach.js','requests.js','life.js','match2d.js','cmarket.js','wnames.js','wdata.js','abroad.js','tactics.js','condition.js','scouts.js','coachdb.js','bteams.js','growth.js','staff.js','stats.js','ds.js','people.js','world.js','nations.js','youth.js','exec.js','pres.js','agenda.js','web.js','tactix.js','biz.js','school.js','bizlife.js','staffwork.js','org.js','owner.js','media.js','nat2d.js','ynt.js','consegne.js','partitella.js','giovani.js','schemi.js','futjob.js','crescere.js','minuti.js','fnat.js','rivale.js','campo.js','trattative.js','patrimonio.js','panchine.js','comune.js','letture.js','volto.js','dati.js','hof.js','merch.js','conti.js','affetti.js','ragazzi.js','legami.js','persone.js','pesi.js','citta.js','origini.js','forza.js','tentazioni.js','momenti.js','scheda.js','flow.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+
+vm.runInContext(['data.js','engine.js','db.js','market.js','events.js','cups.js','coach.js','requests.js','life.js','match2d.js','cmarket.js','wnames.js','wdata.js','abroad.js','tactics.js','condition.js','scouts.js','coachdb.js','bteams.js','growth.js','staff.js','stats.js','ds.js','people.js','world.js','nations.js','youth.js','exec.js','pres.js','agenda.js','web.js','tactix.js','biz.js','school.js','bizlife.js','staffwork.js','org.js','owner.js','media.js','nat2d.js','ynt.js','consegne.js','partitella.js','giovani.js','schemi.js','futjob.js','crescere.js','minuti.js','fnat.js','rivale.js','campo.js','trattative.js','patrimonio.js','panchine.js','comune.js','letture.js','volto.js','dati.js','hof.js','merch.js','conti.js','affetti.js','ragazzi.js','legami.js','persone.js','pesi.js','citta.js','origini.js','forza.js','tentazioni.js','momenti.js','scheda.js','gemelli.js','flow.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+
  ';var esc=typeof esc==="function"?esc:(s=>String(s));this.E={get S(){return S},get DB(){return DB},newGame,newCoachGame,newExecGame,newPresGame,startJob,execStartJob,startingClubs,joinStartingClub,advanceWeek,advanceExecWeek:typeof advanceExecWeek==="function"?advanceExecWeek:null,resolveEvent,presChoice:typeof presChoice==="function"?presChoice:null,clubsForSale,buyClub,clubValue,club,TIERS,END_WEEK};',ctx);
 const E=ctx.E;
 const run=f=>vm.runInContext(f,ctx);
 const A0=+process.argv[2]||5, A1=+process.argv[3]||13, N=+process.argv[4]||12;
 E.newGame({nome:'Paolo',cognome:'Galimberti',piede:'destro',altezza:115,ruolo:'C',numero:10,destino:'casuale',studio:'laurea',passato:'pro',nascita:(2026-A0)+'-03-10',citta:'Bergamo',eta:A0});
 const s=E.startingClubs(); if(s.list[0]) E.joinStartingClub(s.list[0].id,s.kind);
+if(process.argv[5])run('GM_P='+(+process.argv[5]));   // probabilità dei gemelli, per provarli apposta
 run('var __L=new Map();{const _a=addMsg;addMsg=function(f,t,b,x){const r=_a.apply(this,arguments);const m=S.msgs[0];if(m)__M(m);return r;}}function __M(m){}');
 
 // incongruenze fra le schede: ogni settimana, per ogni persona
@@ -21,7 +22,7 @@ run(`function __CHK(inc){const no=(k,x)=>{inc.set(k,(inc.get(k)||[]).concat([x])
   if(p.eta<25&&PG_LAU.test(p.occ.t))no('laureato troppo giovane',id+' '+p.occ.t);
   if(p.eta<62&&/pension/.test(p.occ.t))no('pensionato giovane',id+' '+p.occ.t);
   if(p.eta<18&&pgRes(p.ty,p.o)==='sua')no('minorenne in casa sua',id);
-  if(p.ty==='fr'&&(/maggiore/.test(p.leg)?p.eta<=a:/minore/.test(p.leg)?p.eta>=a:true))no('maggiore o minore sbagliato',id);
+  if(p.o.gm&&(p.eta!==a||!/gemell/.test(p.leg)))no('gemello con un\\'altra età',id);if(p.o.gf&&(!gmDi(p.ty,p.o)||pgEta(p.ty,gmDi(p.ty,p.o))!==p.eta))no('gemelli con età diverse',id);if(p.ty==='fr'&&!p.o.gm&&(/maggiore/.test(p.leg)?p.eta<=a:/minore/.test(p.leg)?p.eta>=a:true))no('maggiore o minore sbagliato',id);
   if(p.ty==='gen'&&p.eta-a<18)no('genitore troppo giovane',id);
   if(p.ty==='gen'&&h&&!p.conTe&&!v.fam.sep)no('genitore non in casa',id);
   if(p.eta<14)for(let i=0;i<3;i++){const s=pgNo({ty:p.ty,o:p.o});if(/lavor|esame|allenamento/.test(s))no('scusa non da bambino',id+' '+s);}

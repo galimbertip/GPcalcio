@@ -72,9 +72,10 @@ function pgChi(d) {
 /* ---------- la scheda segue la vita ---------- */
 function pgSync() {
   const v = S && S.vita; if (!v || !v.fam || !v.amici) return; const now = bondNow();
-  if (!v.pg158) {   // partite iniziate prima: «maggiore» vuol dire più grande, e a trent'anni non si è in pensione
+  if (!v.pg158) {   // partite iniziate prima: chi ha la tua età è il tuo gemello, «maggiore» vuol dire più grande, e a trent'anni non si è in pensione
     v.pg158 = 1; const me = Math.floor(ageFloat() * 52);
-    v.fam.fr.forEach(f => { const e = now - f.nato; if (/maggiore/.test(f.r) && e < me + 78) f.nato = now - me - 104; else if (/minore/.test(f.r) && e > me - 78) f.nato = now - Math.max(52, me - 104); });
+    v.fam.fr.forEach(f => { const e = now - f.nato; if (f.gm || f.gf) return; if (typeof gmFai === 'function' && !gmMio() && (vaAge(f.nato) === ageNow() || Math.abs(e - me) < 40)) return gmFai(f, 0);   // stessa età: siete gemelli
+      if (/maggiore/.test(f.r) && e < me + 78) f.nato = now - me - 104; else if (/minore/.test(f.r) && e > me - 78) f.nato = now - Math.max(52, me - 104); });
     v.fam.gen.forEach(g => { if (g.job === 'operaio in pensione' && vaAge(g.nato) < 62) g.job = 'operaio'; });
   }
   const go = (ty, o) => {
