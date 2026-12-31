@@ -24,11 +24,13 @@ function fTone(naz, r) {
 const F_ALBUM = 'm0 m0 m0 m0 m1 m1 m1 m1 m1 m1 m1 m1 m1 m2 m2 m2 m2 m2 m2 m2 m3 m3 m3 m3 m4 m4 m9 m9 m6 m9 m4 m6 m6 f0 f9 f1 f1 f1 f2 f2 f2 f2 f3 f9 f6 m2 f1'.split(' ');
 const F_WEAR = ['#5b6b8c', '#7a4b52', '#4d6b57', '#8a7350', '#5d527a', '#3f6673', '#80604f', '#6b7280'];
 const F_OLD = [31];   // gli anziani dalla pelle scura sono venuti troppo chiari: solo il 31 è giusto, gli altri restano all'età di mezzo
+// quanto è lontana una carnagione: per l'Asia orientale (9) i più vicini sono gli ambrati, non i più scuri (V.0.161.0)
+function fTd(a, tone) { return tone === 9 ? (a === 9 ? 0 : Math.ceil(Math.abs(a - 3.5))) : Math.abs(a - tone); }
 function fMin(g, tone) { return tone >= 5 ? (g === 'f' ? 1 : 3) : g === 'f' ? 3 : 6; }
 function fBand(age) { return age < 14 ? 0 : age < 29 ? 1 : age < 60 ? 2 : 3; }
 // i volti adatti: stesso sesso e carnagione più vicina; almeno `min`, allargando pian piano
 function fPool(g, tone, min) {
-  let l = []; for (let d = 0; d < 7 && l.length < min; d++) l = F_ALBUM.map((x, i) => i).filter(i => F_ALBUM[i][0] === g && Math.abs(+F_ALBUM[i][1] - tone) <= d);
+  let l = []; for (let d = 0; d < 7 && l.length < min; d++) l = F_ALBUM.map((x, i) => i).filter(i => F_ALBUM[i][0] === g && fTd(+F_ALBUM[i][1], tone) <= d);
   return l;
 }
 // chi sta vicino a te (famiglia, amici, amore) ha un volto tutto suo, segnato nel salvataggio; gli altri nascono dal nome
@@ -37,7 +39,7 @@ function fWho(p) {
   if (!p.near || typeof S === 'undefined' || !S || !S.player) { const l = fPool(g, tone, fMin(g, tone)); return l[h % l.length]; }
   const m = S.volti || (S.volti = {}); if (m[p.seed] != null && F_ALBUM[m[p.seed]]) return m[p.seed];
   const used = {}; Object.values(m).forEach(i => { used[i] = (used[i] || 0) + 1; });
-  let l = []; for (let d = 0; d < (tone >= 5 ? 2 : 4) && !l.length; d++) l = F_ALBUM.map((x, i) => i).filter(i => F_ALBUM[i][0] === g && Math.abs(+F_ALBUM[i][1] - tone) <= d && !used[i]);
+  let l = []; for (let d = 0; d < (tone >= 5 ? 2 : 4) && !l.length; d++) l = F_ALBUM.map((x, i) => i).filter(i => F_ALBUM[i][0] === g && fTd(+F_ALBUM[i][1], tone) <= d && !used[i]);
   if (!l.length) { l = fPool(g, tone, fMin(g, tone)); const mn = Math.min(...l.map(i => used[i] || 0)); l = l.filter(i => (used[i] || 0) === mn); }
   return m[p.seed] = l[h % l.length];
 }

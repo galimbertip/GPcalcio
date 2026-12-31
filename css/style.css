@@ -604,3 +604,7 @@ button.mode{display:block;text-align:left}
 .mm-r{cursor:default}
 .aff-tabs ~ .card{margin-top:14px}
 .aff-tabs ~ .grid{margin-top:14px}
+.asp-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:10px}.asp-f label{font-size:.8rem}.asp-f select{width:100%}
+.asp-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px}.asp-g button{padding:4px;border:2px solid transparent;background:none;border-radius:12px;display:flex;justify-content:center;box-shadow:none}.asp-g button.on{border-color:var(--gold)}.asp-g p{grid-column:1/-1}
+.asp-eta{display:grid;grid-template-columns:repeat(6,minmax(0,56px));gap:6px;margin-bottom:8px}.asp-eta span{text-align:center}.asp-eta .face{width:100%;height:auto}#aspVede{position:sticky;top:0;z-index:2;background:var(--panel);padding:4px 0}.asp-eta small{color:var(--mute);font-size:.74rem}
+.asp-me{display:flex;align-items:center;gap:12px;margin-top:12px}.asp-me button{margin-left:auto}
