@@ -172,7 +172,7 @@ function natWeekAll() {
   if (typeof DB === 'undefined' || !DB) return;
   if (typeof awWeek === 'function') awWeek();
   if (typeof ytWeek === 'function') { const mc = typeof myClubNow === 'function' ? myClubNow() : null; if (mc != null && typeof ytWake === 'function') ytWake(mc); ytWeek(); }   // settore giovanile   // le date dei premi (Pallone d'Oro, Golden Boy)
-  if (S.lg && typeof lgWake === 'function' && typeof myClubNow === 'function') lgWake(myClubNow());   // la tua squadra ha sempre la rosa
+  if (typeof lgWake === 'function' && typeof myClubNow === 'function') lgWake(myClubNow());   // la tua squadra ha sempre la rosa
   S.nat = S.nat || { elo: {}, comps: [], tour: [], hist: [] };
   const N = S.nat; if (!Object.keys(N.elo).length) Object.keys(NT).forEach(c => N.elo[c] = ntElo0(c));
   if (N.built !== S.season) ntBuild();

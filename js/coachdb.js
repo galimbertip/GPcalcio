@@ -61,7 +61,7 @@ function cmFromDB(d, c, o) {
 function cmDbPick(c, n, o) {
   o = o || {};
   const cid = c.id, str = club(cid).str, busy = new Set(((S.coach.cm && S.coach.cm.pool) || []).map(x => x.db));
-  const okClub = z => z && z.id !== cid && (o.zone === 'est' ? !!z.nat : !z.nat && (o.low ? z.tier >= c.tier + 2 && z.tier <= c.tier + 4 : Math.abs(z.tier - c.tier) <= 1) && (!o.zone || o.zone === 'all' || cmZone(z) === o.zone));
+  const okClub = z => z && z.id !== cid && (o.zone === 'est' ? (z.nat || null) !== cmNat() : (z.nat || null) === cmNat() && (o.low ? z.tier >= c.tier + 2 && z.tier <= c.tier + 4 : Math.abs(z.tier - c.tier) <= 1) && (!o.zone || o.zone === 'all' || cmZone(z) === o.zone));
   const L = [];
   for (const id in DB.pl) {
     const d = DB.pl[id]; if (busy.has(d.id) || d.ln || d.pre || d.cl === -2 || d.cl === -3) continue;

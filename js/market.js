@@ -33,10 +33,10 @@ function mkSess(tier) {
   return (MK_SESS_CACHE[key] = r);
 }
 const mkD = d => d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
-function mkSessTxt(tier) {
-  const s = mkSess(tier), who = tier <= 2 ? TIERS[tier].name : 'dilettanti (LND)';
-  if (s.open) return `<span class="ok-t">${s.open.n} aperta</span> per i ${who}: chiude il ${mkD(s.open.b)}${s.last ? ' (ultima settimana!)' : ''}.`;
-  return `<span class="bad-t">Mercato chiuso</span> per i ${who}: riapre il ${s.next ? mkD(s.next.a) : '—'}. ` + (s.free ? 'Gli svincolati si possono tesserare fino al 31 marzo.' : 'Fino al 1° luglio non si possono tesserare nemmeno gli svincolati.');
+function mkSessTxt(tier, x, io) {   // x = la società: all'estero si dice il suo campionato; io = il mercato del calciatore, con le date del paese
+  const s = io && x && typeof tsSess === 'function' ? tsSess(x) : mkSess(tier), who = x && x.nat ? (tier <= 2 && FXL[x.lg] ? 'club di ' + (FXL[x.lg].lvName || FXL[x.lg].name) : 'dilettanti') : tier <= 2 ? 'club di ' + TIERS[tier].name : 'dilettanti (LND)';
+  if (s.open) return `<span class="ok-t">${s.open.n || (s.open.a.getMonth() >= 4 ? 'Sessione estiva' : 'Sessione invernale')} aperta</span> per i ${who}: chiude il ${mkD(s.open.b)}${s.last ? ' (ultima settimana!)' : ''}.`;
+  return `<span class="bad-t">Mercato chiuso</span> per i ${who}: riapre il ${s.next ? mkD(s.next.a) : '—'}. ` + (x && x.nat ? (s.free ? 'Gli svincolati si possono ancora tesserare.' : 'Per ora non si possono tesserare nemmeno gli svincolati.') : s.free ? 'Gli svincolati si possono tesserare fino al 31 marzo.' : 'Fino al 1° luglio non si possono tesserare nemmeno gli svincolati.');
 }
 
 /* ---------- valore di un cartellino ---------- */
@@ -580,7 +580,7 @@ function mkExecWeek() {
 /* ---------- carriera da calciatore: procuratore, richieste, offerte che passano dalla società ---------- */
 function agentOf() {
   const p = S.player;
-  if (p.agent === true) p.agent = { n: orPers(), q: 9, c: 5 };   // dall'imprevisto "procuratore" di prima della V.0.7.0
+  if (p.agent === true) p.agent = { n: orPers(), q: 9, c: 5, nz: rdPaese(), ld: rdPaese() };   // dall'imprevisto "procuratore" di prima della V.0.7.0
   return p.agent || null;
 }
 function agentCands() {

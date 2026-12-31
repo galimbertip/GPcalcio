@@ -83,13 +83,13 @@ function lgWake(cid, alone) {
   const c = cid != null && club(cid); if (!c || !DB) return false;
   // la tua squadra in un campionato «solo risultati»: nasce la rosa di tutto il girone (avversari veri e un mercato da cui pescare)
   if (!alone && lgMode(c) !== 'play' && typeof compOfClub === 'function') { const cp = compOfClub(c.id); let n = 0; if (cp) cp.teams.forEach(t => { if (typeof t === 'number' && lgWake(t, 1)) n++; }); if (n) DB._idx = null; }
-  if (rosterOf(c.id).length) return false;
-  dbGenRoster(c); if (c.nat && typeof fxName === 'function' && typeof FXN !== 'undefined' && FXN[c.nat]) rosterOf(c.id).forEach(x => fxName(x, FXN[c.nat]));
+  const had = rosterOf(c.id).slice(); if (had.filter(x => !x.me).length >= 14 || (lgMode(c) === 'play' && had.length)) return false;   // V.0.165.0: una rosa con uno o due giocatori rimasti non è una rosa
+  dbGenRoster(c, had); DB._idx = null; if (c.nat && typeof fxName === 'function' && typeof FXN !== 'undefined' && FXN[c.nat]) rosterOf(c.id).forEach(x => fxName(x, FXN[c.nat]));
   DB._idx = null; if (!coachOfClub(c.id, 'S')) { const co = dbNewCoach({ level: coachLevel(c.tier), cl: c.id, job: 'S' }); c.coach = co.name; }
   return true;
 }
-function dbGenRoster(c) {
-  for (const r of ['P', 'D', 'C', 'A']) for (let i = 0; i < DB_TARGET[r]; i++) {
+function dbGenRoster(c, had) {
+  for (const r of ['P', 'D', 'C', 'A']) for (let i = had ? had.filter(x => x.ruolo === r).length : 0; i < DB_TARGET[r]; i++) {
     const lvl = i < XI_N[r] ? c.str + 1 + gauss() * 1.5 : i < XI_N[r] * 2 ? c.str - 2.5 + gauss() * 2 : c.str - 6 + gauss() * 2.5;
     const n = dbNewPlayer({ ruolo: r, ovr: Math.max(4, lvl), age: seniorAge(), cl: c.id, js: S.season - rint(0, 4) });   // in rosa già da qualche stagione
     if (typeof dbForeignize === 'function') dbForeignize(n, c);

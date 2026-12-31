@@ -133,7 +133,7 @@ XBIND.diploma = () => document.querySelectorAll('[data-en]').forEach(b => b.oncl
 const MK_ORDER = { P: 0, D: 1, C: 2, A: 3 };
 function mkHead() {
   const e = S.exec, c = club(e.job.clubId), b = e.cl.budget;
-  return `<div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><b>${esc(c.name)}</b> · ${lgName(c)}<br><span style="font-size:.85rem">${mkSessTxt(c.tier)}</span></div>
+  return `<div class="card"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><b>${esc(c.name)}</b> · ${lgName(c)}<br><span style="font-size:.85rem">${mkSessTxt(c.tier, c)}</span></div>
     <div style="text-align:right;font-size:.85rem">Budget trasferimenti <b>${eur(Math.round(b.tr))}</b><br>Monte ingaggi <b class="${wageBill() > b.wg ? 'bad-t' : ''}">${eur(wageBill())}</b> / ${eur(b.wg)}</div></div></div>`;
 }
 const mkStars = x => { const [lo, hi] = mkEst(x); return hi - lo < 1.2 ? starStr(stars(x.ovr)) : rangeStars(lo, hi); };

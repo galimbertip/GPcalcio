@@ -33,8 +33,8 @@ function cmMk(c, r, free, o) {
     o = o || {};
     const str = club(S.coach.job.clubId).str, let_ = S.coach.attrs.let || 10, err = 1.5 + (20 - let_) / 4;
     const up = R() < 0.25, fromT = free ? c.tier : clamp(c.tier + (up ? -1 : R() < 0.35 ? 1 : 0), 0, TIERS.length - 1);
-    const zone = o.zone === 'est' ? S.clubs.filter(x => x.nat && Math.abs(x.str - str) < 9) : null;
-    const pool = zone && zone.length ? zone : itc().filter(x => x.tier === fromT && x.id !== c.id && (!o.zone || o.zone === 'all' || cmZone(x) === o.zone));
+    const zone = o.zone === 'est' ? S.clubs.filter(x => (x.nat || null) !== cmNat() && Math.abs(x.str - str) < 9) : null;
+    const pool = zone && zone.length ? zone : S.clubs.filter(x => (x.nat || null) === cmNat() && x.tier === fromT && x.id !== c.id && (!o.zone || o.zone === 'all' || cmZone(x) === o.zone));
     const from = free ? -1 : (pick(pool.length ? pool : itc().filter(x => x.tier === fromT && x.id !== c.id)) || {}).id;
     const eta = o.amax ? rint(Math.min(18, o.amax), o.amax) : rint(18, 33), ovr = Math.round((str + gauss() * 3.5 + (up ? 4 : 0) + (free ? -2 : 0) + (eta > 30 ? -1 : 0) + (o.young && eta < 21 ? -2 : 0)) * 10) / 10;
     const fee = free ? 0 : Math.round(playerValue(ovr, eta, fromT) * rnd(0.85, 1.2) * (o.cheap ? 0.85 : 1) / 500) * 500;
@@ -270,7 +270,7 @@ function cmView() {
     <td style="white-space:nowrap">${x.loanIn ? '' : `<button data-cmd="${x.id}" title="Cessione o prestito con le tue condizioni">Proponi</button>`}${m.dest && m.dest[x.id] ? ' <span class="pill gold" title="mandato al DS">' + esc(LOAN_F[m.dest[x.id].f].replace('Prestito ', 'prestito ')) + (m.dest[x.id].cl != null ? ' → ' + esc(club(m.dest[x.id].cl).name) : '') + '</span>' : ''}</td><td><select data-cmm="${x.id}" style="width:auto" ${x.loanIn ? 'disabled' : ''}>${[['', 'nessuna indicazione'], ['vendi', 'in vendita'], ['prest', 'da prestare'], ['inc', 'incedibile'], ['svin', 'da svincolare (buonuscita)']].map(([k, n]) => `<option value="${k}" ${(m.marks[x.id] || '') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></td></tr>`).join('');
   const log = m.log.slice(0, 15).map(x => `<tr><td class="mute">${seasonLabel(x.s)} · sett. ${x.w}</td><td>${x.t === 'in' ? '<span class="ok-t">arriva</span>' : '<span class="bad-t">parte</span>'}</td><td>${esc(x.n)} (${x.r})</td><td>${esc(x.d)}${x.c && x.c !== '—' ? ' · ' + esc(x.c) : ''}</td><td class="n">${x.f ? eur(x.f) : ''}</td></tr>`).join('');
   return `<div class="vstack">
-   <div class="card hl"><h3>Mercato · ${esc(c.name)}</h3><p>${mkSessTxt(c.tier)}</p><div class="kv">
+   <div class="card hl"><h3>Mercato · ${esc(c.name)}</h3><p>${mkSessTxt(c.tier, c)}</p><div class="kv">
      <span>Direttore sportivo</span><span>${esc(ds)}</span>
      <span>Budget cartellini</span><span><b>${eur(left.fee)}</b> disponibili</span>
      <span class="mute">come si arriva</span><span class="mute" style="font-size:.85rem">${m.base != null ? `dalla società ${eur(m.base)}${m.carry ? ' + avanzo delle sessioni prima ' + eur(m.carry) : ''}` : `budget ${eur(m.budget - (m.inc || 0))}`}${m.inc ? ' + <span class="ok-t">cessioni ' + eur(m.inc) + '</span>' : ''}${m.spent ? ' − <span class="bad-t">acquisti ' + eur(m.spent) + '</span>' : ''}</span>

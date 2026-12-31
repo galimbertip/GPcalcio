@@ -31,7 +31,7 @@ function cmScout(id) {
   if (x.kn >= 80) return 'Lo conosci già bene: c\'è la relazione';
   if (m.sc.some(s => s.id === id)) return 'Lo stanno già seguendo';
   const o = cmFreeScout(m, x.from >= 0 ? cmZone(club(x.from)) : 'all'); if (!o) return `I tuoi osservatori (${cmScouts()}) sono tutti impegnati`;
-  const far = x.from >= 0 && (club(x.from).nat || cmZone(club(x.from)) !== o.z);
+  const far = x.from >= 0 && (cmZone(club(x.from)) === 'est' || cmZone(club(x.from)) !== (cmZones()[o.z] ? o.z : 'all'));
   m.sc.push({ id, sid: o.id, due: S.season * 60 + S.week + 1 + (far ? 1 : 0) + (o.q < 8 ? 1 : 0) });
   return `${o.n} va a vedere ${x.cognome}: relazione in ${1 + (far ? 1 : 0) + (o.q < 8 ? 1 : 0)} settimane.`;
 }
@@ -44,7 +44,7 @@ function cmScoutOpp(sid) {
 function cmScoutSearch(sid, r, amax, zone) {
   const m = cmState(), o = cmStaff(m).find(z => z.id === sid); if (!o || cmBusy(m, sid)) return 'Osservatore impegnato';
   m.sc.push({ t: 'cerca', sid, r, amax, zone, due: S.season * 60 + S.week + 2 + (zone === 'est' ? 1 : 0) });
-  return `${o.n} cerca: ${r ? ROLES[r].name.toLowerCase() : 'qualsiasi ruolo'}, fino a ${amax} anni, ${ZONE_N[zone]}. Segnalazioni tra 2-3 settimane.`;
+  return `${o.n} cerca: ${r ? ROLES[r].name.toLowerCase() : 'qualsiasi ruolo'}, fino a ${amax} anni, ${cmZoneN(zone)}. Segnalazioni tra 2-3 settimane.`;
 }
 function cmNextMatch() {
   const j = S.coach.job, comp = jobComp(); if (!comp) return null;
@@ -71,7 +71,7 @@ function cmScoutWeek(m, c, now) {
       const dbL = typeof dbOn === 'function' && dbOn() && typeof cmDbPick === 'function' ? cmDbPick(c, n, { r: s.r || null, zone: s.zone, amax: s.amax }) : null;   // dall'anagrafe
       for (let i = 0; i < n; i++) { const x = dbL ? (dbL[i] ? cmFromDB(dbL[i], c) : null) : cmMk(c, s.r || pick(['D', 'C', 'C', 'A', 'D']), R() < 0.15, { zone: s.zone, amax: s.amax, young: s.amax <= 21 }); if (!x) continue; x.kn = Math.min(92, 55 + o.q * 1.8); x.seg = 1; x.seg = o.n; if (s.amax <= 21) x.pot = Math.max(x.pot, x.ovr + rnd(3, 12)); L.push(x); }
       m.pool = L.concat(m.pool);
-      addMsg('Osservatori — ' + c.name, 'Segnalazioni di ' + o.n, `${o.n} ti segnala ${L.length} giocatori (${s.r ? ROLES[s.r].name.toLowerCase() : 'vari ruoli'}, fino a ${s.amax} anni, ${ZONE_N[s.zone]}):\n` +
+      addMsg('Osservatori — ' + c.name, 'Segnalazioni di ' + o.n, `${o.n} ti segnala ${L.length} giocatori (${s.r ? ROLES[s.r].name.toLowerCase() : 'vari ruoli'}, fino a ${s.amax} anni, ${cmZoneN(s.zone)}):\n` +
         L.map(x => `• ${x.nome} ${x.cognome}, ${x.eta} anni, ${PG[bestPos(x)].toLowerCase()}, ${x.from >= 0 ? club(x.from).name : 'svincolato'} — livello ${cmRange(x)}${x.pot > x.ovr + 4 ? ', margini di crescita' : ''}`).join('\n') + '\n\nLi trovi in cima alla lista del Mercato.', { pl: L.map(x => x.id), plk: 'cm' });
       return;
     }
@@ -85,8 +85,8 @@ function scoutsView() {
   if (!cmOn()) return `<div class="card"><h2>Osservatori</h2><p class="mute">Gli osservatori lavorano per il primo allenatore della prima squadra.</p></div>`;
   const m = cmState(), st = cmStaff(m), nx = cmNextMatch(), F = SEL.osc || (SEL.osc = { r: '', a: 23, z: 'all' });
   const task = o => { const s = (m.sc || []).find(z => z.sid === o.id); if (!s) return '<span class="ok-t">libero</span>'; const left = s.due - (S.season * 60 + S.week);
-    return (s.t === 'opp' ? 'prossimo avversario: ' + esc(club(s.opp).name) : s.t === 'cerca' ? 'ricerca ' + (s.r ? ROLES[s.r].name.toLowerCase() : 'vari ruoli') + ', ' + ZONE_N[s.zone] : 'segue ' + esc((m.pool.find(z => z.id === s.id) || {}).cognome || '?')) + ` <span class="mute">(${left <= 0 ? 'questa settimana' : left + ' sett.'})</span>`; };
-  const rows = st.map(o => `<tr><td><b>${esc(o.n)}</b></td><td>${starStr(clamp(o.q / 4, 0.5, 5))}</td><td>${ZONE_N[o.z]}</td><td>${task(o)}</td>
+    return (s.t === 'opp' ? 'prossimo avversario: ' + esc(club(s.opp).name) : s.t === 'cerca' ? 'ricerca ' + (s.r ? ROLES[s.r].name.toLowerCase() : 'vari ruoli') + ', ' + cmZoneN(s.zone) : 'segue ' + esc((m.pool.find(z => z.id === s.id) || {}).cognome || '?')) + ` <span class="mute">(${left <= 0 ? 'questa settimana' : left + ' sett.'})</span>`; };
+  const rows = st.map(o => `<tr><td><b>${esc(o.n)}</b></td><td>${starStr(clamp(o.q / 4, 0.5, 5))}</td><td>${cmZoneN(o.z)}</td><td>${task(o)}</td>
     <td class="n" style="white-space:nowrap">${cmBusy(m, o.id) ? '' : `<button data-oo="${o.id}" ${nx ? '' : 'disabled'}>Avversario</button> <button data-oc="${o.id}" class="pri">Cerca</button>`}</td></tr>`).join('');
   const seg = m.pool.filter(x => x.seg || x.rpt).slice(0, 12).map(x => `<tr><td><b>${esc(x.nome)} ${esc(x.cognome)}</b> <span class="mute">${esc(x.seg || 'relazione')}</span></td><td>${PG_S[bestPos(x)]}</td><td class="n">${x.eta}</td><td>${x.from >= 0 ? esc(club(x.from).name) : 'svincolato'}</td><td class="n">${cmRange(x)}</td><td class="n">${x.fee ? eur(x.fee) : '—'}</td></tr>`).join('');
   return `<div class="vstack">
@@ -96,7 +96,7 @@ function scoutsView() {
     <div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><span class="mute">Ricerca:</span>
      <select id="oR" style="width:auto"><option value="">tutti i ruoli</option>${['P', 'D', 'C', 'A'].map(r => `<option value="${r}" ${F.r === r ? 'selected' : ''}>${ROLES[r].name}</option>`).join('')}</select>
      <select id="oA" style="width:auto">${[19, 21, 23, 26, 30, 35].map(a => `<option value="${a}" ${F.a === a ? 'selected' : ''}>fino a ${a} anni</option>`).join('')}</select>
-     <select id="oZ" style="width:auto">${Object.entries(ZONE_N).map(([k, n]) => `<option value="${k}" ${F.z === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+     <select id="oZ" style="width:auto">${Object.entries(cmZones()).map(([k, n]) => `<option value="${k}" ${F.z === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
     ${nx ? `<p class="mute" style="font-size:.85rem">Prossima partita: ${esc(club(nx.opp).name)} (settimana ${nx.w}). Una relazione sull'avversario dà un piccolo vantaggio in quella partita.</p>` : ''}</div>
    ${seg ? `<div class="card" style="grid-column:1/-1"><h3>Segnalati e relazioni</h3><table><tr><th>Giocatore</th><th>Pos.</th><th class="n">Età</th><th>Squadra</th><th class="n">Livello</th><th class="n">Cartellino</th></tr>${seg}</table></div>` : ''}</div>`;
 }

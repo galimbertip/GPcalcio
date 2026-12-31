@@ -230,8 +230,8 @@ function agStars(a) { return clamp(a.q / 4, 0.5, 5); }
 function agVoto(a) { agFill(a); return a.rv.reduce((s, r) => s + r.s, 0) / a.rv.length; }
 function agCardHTML(a, i, hired) {
   agFill(a);
-  return `<div class="card" style="margin:8px 0;padding:10px"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px"><div><b>${esc(a.n)}</b> <span class="mute">${a.eta} anni · ${esc(a.ag)}</span><br>
-    <span style="font-size:.85rem">Bravura ${starStr(agStars(a))} · commissione ${a.c}% · specialità: ${esc(AG_SP[a.sp] || '—')} · stile ${esc(AG_ST[a.st] || '—')} · ${a.nAss} assistiti</span></div>
+  return `<div class="card" style="margin:8px 0;padding:10px"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:8px"><div><b>${esc(a.n)}</b> <span class="mute">${a.eta} anni · ${esc(a.ag)}${agDove(a) ? ' · ' + esc(agDove(a)) : ''}</span><br>
+    <span style="font-size:.85rem">Bravura ${starStr(agStars(a))} · commissione ${a.c}% · specialità: ${esc(a.sp === 'dil' && a.ld && a.ld !== 'ITA' ? 'dilettanti' : AG_SP[a.sp] || '—')} · stile ${esc(AG_ST[a.st] || '—')} · ${a.nAss} assistiti</span></div>
     ${hired ? '' : `<button class="pri" data-ag="${i}">Scegli</button>`}</div>
     ${a.cl && a.cl.length ? `<div class="mute" style="font-size:.8rem;margin-top:4px">Tra i suoi assistiti: ${a.cl.map(esc).join(', ')}</div>` : ''}
     <div style="font-size:.8rem;margin-top:6px">Recensioni (${agVoto(a).toFixed(1)}/5): ${a.rv.map(r => `<div style="margin-top:3px">${'★'.repeat(r.s)}${'☆'.repeat(5 - r.s)} «${esc(r.t)}» <span class="mute">— ${esc(r.by)}</span></div>`).join('')}</div></div>`;
@@ -329,8 +329,9 @@ function agYouthPool(M) {
 }
 function agTrasfYouth(a, M, from) {
   const p = S.player, c = myClub(), age = ageFloat(), o = ovr(), evid = M.m === 'evid', cur = c ? youthStrAt(c, age) : 0;
-  const pool = agYouthPool(M).filter(x => x.id !== p.clubId && x.tier <= Math.max(M.cat, 0) && agYouthZone(x, M) && youthStrAt(x, age) <= o + 3 && youthStrAt(x, age) >= Math.min(cur, o) - 6
-    && !M.hits.some(z => z.id === x.id && z.w > M.w - 8));
+  const tutti = agYouthPool(M).filter(x => x.id !== p.clubId && agCatOk(x, M) && agYouthZone(x, M) && !M.hits.some(z => z.id === x.id && z.w > M.w - 8));
+  let pool = tutti.filter(x => youthStrAt(x, age) <= o + 3 && youthStrAt(x, age) >= Math.min(cur, o) - 6);
+  if (!pool.length) pool = tutti.map(x => [youthStrAt(x, age), x]).filter(z => z[0] <= o + 9 && z[0] > o).sort((u, v) => u[0] - v[0]).slice(0, 8).map(z => z[1]);   // V.0.165.0: nei paesi con poche categorie si prova dai vivai più piccoli
   const nC = (evid ? 2 : 1) + (a.q >= 12 ? 1 : 0), got = [];
   for (let i = 0; i < nC && pool.length; i++) {
     const x = pool.splice(rint(0, pool.length - 1), 1)[0], ok = R() < clamp(sig((o - youthStrAt(x, age) + 2) / 2.5) * agPow(a, 'trasf') * (evid ? 1.15 : 1), 0.05, 0.9);
@@ -350,25 +351,27 @@ function agTrasfYouth(a, M, from) {
 }
 function agTrasfPlayer(a, M, from) {
   const p = S.player, c = myClub(), o = ovr(), evid = M.m === 'evid';
-  const cur = c ? c.tier : 8, pool = S.clubs.filter(x => x.id !== p.clubId && (!p.loan || x.id !== p.loan.o) && !(x.parent != null) && x.tier <= Math.max(M.cat, 0) + 0 && agZoneOk(x, M)
-    && x.str <= o + 5 && x.str >= o - 7 && (!x.nat || ageNow() >= 18) && !M.hits.some(z => z.id === x.id && z.w > M.w - 8) && agTargetOk(x, M));
+  const cur = c ? c.tier : 8, tutti = S.clubs.filter(x => x.id !== p.clubId && (!p.loan || x.id !== p.loan.o) && !(x.parent != null) && agCatOk(x, M) && agZoneOk(x, M)
+    && ((x.nat || 'ITA') === orLand() || !orVieto(x)) && !M.hits.some(z => z.id === x.id && z.w > M.w - 8) && agTargetOk(x, M));
+  let pool = tutti.filter(x => x.str <= o + 5 && x.str >= o - 7);
+  if (!pool.length) pool = tutti.filter(x => x.str > o && x.str <= o + 12).sort((u, v) => u.str - v.str).slice(0, 8);   // V.0.165.0: come per i ragazzi, si prova dalle squadre più piccole
   const nC = (evid ? 2 : 1) + (a.q >= 12 ? 1 : 0), sc = p.scouts || (p.scouts = {}), got = [];
   const prefs = (M.pref || []).map(id => club(id)).filter(x => x && x.id !== p.clubId && !M.hits.some(z => z.id === x.id && z.w > M.w - 6));   // V.0.34.0: le squadre che hai indicato, per prime
   for (let i = 0; i < nC && (pool.length || prefs.length); i++) {
     const x = prefs.length ? prefs.shift() : pool.splice(wlSpliceIx(pool), 1)[0];
-    const ok = R() < clamp(sig((o - x.str + 3) / 3) * agPow(a, 'trasf') * (evid ? 1.15 : 1) * (M.z === 'estero' && x.nat ? 1.1 : 1), 0.05, 0.92);
+    const ok = R() < clamp(sig((o - x.str + 3) / 3) * agPow(a, 'trasf') * (evid ? 1.15 : 1) * (M.z === 'estero' && (x.nat || 'ITA') !== orLand() ? 1.1 : 1), 0.05, 0.92);
     const e = sc[x.id] || (sc[x.id] = { i: 0, n: 0 }); e.ag = 1;
     if (ok) e.i = clamp(e.i + rint(22, 40) * (evid ? 1.2 : 1), 0, 100);
     M.hits.push({ id: x.id, w: M.w, ok: ok ? 1 : 0 }); got.push({ x, ok });
   }
   if (M.hits.length > 40) M.hits = M.hits.slice(-40);
-  if (!got.length && M.naz && M.naz.length && M.w % 4 === 1) addMsg(from, 'Resoconto: ' + M.naz.map(agNatName).join(', '), `Ho chiamato in ${M.naz.map(agNatName).join(', ')}, ma per ora nessuna squadra del tuo livello cerca un giocatore come te${ageNow() < 18 ? ' (e prima dei 18 anni all\'estero si va solo nell\'Unione Europea, e con la famiglia)' : ''}. Continuo a provare; se vuoi allargare, aggiungi altri paesi o l'Italia.`);
+  if (!got.length && M.naz && M.naz.length && M.w % 4 === 1) addMsg(from, 'Resoconto: ' + M.naz.map(agNatName).join(', '), `Ho chiamato in ${M.naz.map(agNatName).join(', ')}, ma per ora nessuna squadra del tuo livello cerca un giocatore come te${ageNow() < 18 ? ' (e prima dei 18 anni all\'estero si va solo nell\'Unione Europea, e con la famiglia)' : ''}. Continuo a provare; se vuoi allargare, aggiungi altri paesi o togli i paletti.`);
   if (got.length && (evid || M.w % 2 === 0)) addMsg(from, 'Resoconto: ho sentito ' + got.map(g => g.x.name).join(', '),
     got.map(g => `${g.x.name} (${lgName(g.x)}): ${agEsito(g.ok, g.x)}.`).join('\n') +
     (c && pTied() ? `\n\nSei sotto contratto: ${mkSess(cur).open ? 'il mercato è aperto, chi ti vuole deve accordarsi con ' + c.name + '.' : 'le offerte possono arrivare solo quando si apre il mercato.'}` : ''));
   // un'offerta da chi è più interessato (al massimo una ogni 3 settimane)
   if (M.lastOff && M.w - M.lastOff < 3) return;
-  const best = Object.entries(sc).map(([id, e]) => ({ x: club(+id), e })).filter(o2 => o2.x && o2.e.ag && o2.e.i >= 60 && o2.x.id !== p.clubId && o2.x.tier <= M.cat && agZoneOk(o2.x, M)).sort((u, v) => v.e.i - u.e.i)[0];
+  const best = Object.entries(sc).map(([id, e]) => ({ x: club(+id), e })).filter(o2 => o2.x && o2.e.ag && o2.e.i >= 60 && o2.x.id !== p.clubId && agCatOk(o2.x, M) && agZoneOk(o2.x, M)).sort((u, v) => v.e.i - u.e.i)[0];
   if (!best || !(mkSess(best.x.tier).open || p.status === 'free')) return;
   const x = best.x, years = ageNow() < 24 ? rint(2, 4) : rint(1, 3);
   let sal = Math.round(salaryFor(Math.min(x.tier, 8), o) * (typeof fxSal === 'function' ? fxSal(x) : 1) * rnd(0.95, 1.15) * (1 + a.q / 120) / 100) * 100;
@@ -382,7 +385,7 @@ function agTrasfPlayer(a, M, from) {
 function agTrasfJob(a, M, from) {
   const h = agHost(), who = agWho(), evid = M.m === 'evid', rep = h.rep || 0;
   if (M.lastOff && M.w - M.lastOff < 6) return;
-  const p = S.player, pool = (M.z === 'estero' || M.z === 'solo' || M.naz && M.naz.length ? [...new Set(orVac().concat(fxJobClubs()))] : orVac()).filter(c => c.id !== agClubNow() && c.parent == null && c.tier <= M.cat && agZoneOk(c, M) &&
+  const p = S.player, pool = (M.z === 'estero' || M.z === 'solo' || M.naz && M.naz.length ? [...new Set(orVac().concat(orHome() === 'ITA' ? [] : orITC(), fxJobClubs()))] : orVac()).filter(c => c.id !== agClubNow() && c.parent == null && agCatOk(c, M) && agZoneOk(c, M) &&
     (who === 'coach' ? qualified(c.id, agJobTeam(M), agJobRole(M)) && Math.abs(prestige(c.id, agJobTeam(M), agJobRole(M)) - rep) < 14 : execReq(c.id, agJobRole(M, h)).ok && Math.abs(execPrestige(c.id, agJobRole(M, h)) - rep) < 14) && agTargetOk(c, M));
   if (!pool.length) { if (M.w % 4 === 0) addMsg(from, 'Per ora niente', `Con i paletti che mi hai dato${M.obj && M.obj !== 'any' ? ' (' + AG_OBJ[M.obj].toLowerCase() + ')' : ''} non trovo posti adatti al tuo nome di oggi: prova ad allargare la zona, la categoria o il target.`); return; }
   const ch = (0.07 + a.q / 160) * agPow(a, 'trasf') * (evid ? 1.6 : 1) * (S.week > END_WEEK || S.week < 6 ? 1.6 : 0.7);
@@ -426,7 +429,6 @@ function agPanelHTML() {
   const who = agWho(), h = agHost(); if (!h) return '';
   if (who === 'exec' && h.job && h.job.role === 'pres') return '';
   const a = agOf(), M = h.mand, ks = agKinds();
-  const catOpts = TIERS.map((t, i) => `<option value="${i}" ${i === Math.max(0, (club(agClubNow()) || { tier: 8 }).tier) ? 'selected' : ''}>almeno ${esc(t.name)}</option>`).join('') + '<option value="9">qualsiasi categoria</option>';
   let html = `<div class="card"><h3>Il tuo procuratore</h3>`;
   if (!a) {
     html += `<p class="mute" style="font-size:.85rem;margin-top:0">Un procuratore ${who === 'player' ? 'ti porta offerte, tratta gli ingaggi' : 'ti propone alle società, tratta stipendio e contratto'} e puoi dargli un mandato preciso. Prende una percentuale del tuo stipendio. Leggi le recensioni: non sono tutti uguali.</p>` + agCands().map((g, i) => agCardHTML(g, i)).join('');
@@ -434,7 +436,7 @@ function agPanelHTML() {
   }
   html += agCardHTML(a, 0, true) + `<div class="row" style="margin-top:6px"><button class="no" id="bAgFire">Licenzia il procuratore</button></div>`;
   if (M) html += `<h3 style="margin-top:12px">Mandato in corso</h3><div class="kv"><span>Obiettivo</span><span><b>${esc(AG_MK[M.k])}</b></span><span>Modo</span><span>${M.m === 'evid' ? 'evidente' : 'discreto'}${M.leak ? ' (la voce è uscita)' : ''}</span>
-     ${M.k === 'trasf' ? `<span>Paletti</span><span>${M.z === 'casa' && S.vita && S.vita.seek ? 'vicino a ' + esc(S.vita.seek.city) + ' (entro ' + (S.vita.seek.km || 60) + ' km), dove vive la famiglia' : esc(AG_ZONE[M.z] || M.z)}${M.naz && M.naz.length ? ' · paesi: ' + M.naz.map(n => esc(agNatName(n))).join(', ') : ''}${M.pref && M.pref.length ? ' · squadre preferite: ' + M.pref.map(id => esc(club(id).name)).join(', ') : ''} · ${M.cat >= 9 ? 'qualsiasi categoria' : 'almeno ' + esc(TIERS[M.cat].name)}${M.sal ? ' · almeno ' + eur(M.sal) + ' a stagione' : ''}</span>` : ''}
+     ${M.k === 'trasf' ? `<span>Paletti</span><span>${M.z === 'casa' && S.vita && S.vita.seek ? 'vicino a ' + esc(S.vita.seek.city) + ' (entro ' + (S.vita.seek.km || 60) + ' km), dove vive la famiglia' : esc(agZonaTxt(M.z))}${M.naz && M.naz.length ? ' · paesi: ' + M.naz.map(n => esc(agNatName(n))).join(', ') : ''}${M.pref && M.pref.length ? ' · squadre preferite: ' + M.pref.map(id => esc(club(id).name)).join(', ') : ''} · ${esc(agCatTxt(M))}${M.sal ? ' · almeno ' + eur(M.sal) + ' a stagione' : ''}</span>` : ''}
      ${M.k === 'trasf' && ((M.obj && M.obj !== 'any') || (M.rl && M.rl !== 'any')) ? `<span>Target</span><span>${M.obj && M.obj !== 'any' ? esc(AG_OBJ[M.obj]) : ''}${M.obj && M.obj !== 'any' && M.rl && M.rl !== 'any' ? ' · ' : ''}${M.rl && M.rl !== 'any' ? esc(agRoles(agWho())[M.rl] || '') : ''}</span>` : ''}
      <span>Da</span><span>${M.w} ${M.w === 1 ? 'settimana' : 'settimane'} (dura al massimo ${M.fam ? 78 : 26})</span>
      ${M.hits.length ? `<span>Società sentite</span><span>${[...new Set(M.hits.map(z => z.id))].slice(-10).map(id => { const z = M.hits.filter(q => q.id === id).pop(); return `${esc(club(id).name)} ${z.ok ? '<span class="ok-t">✔</span>' : '<span class="bad-t">✖</span>'}`; }).join(' · ')}</span>` : ''}</div>
@@ -442,10 +444,10 @@ function agPanelHTML() {
   else if (ks.length) html += `<h3 style="margin-top:12px">Dai un mandato</h3><div class="kv">
      <span>Obiettivo</span><span><select id="agK" style="width:auto">${ks.map(k => `<option value="${k}">${esc(AG_MK[k])}</option>`).join('')}</select></span>
      <span>Modo</span><span><select id="agM" style="width:auto">${Object.entries(AG_MODE).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></span>
-     <span>Zona (cambio squadra)</span><span><select id="agZ" style="width:auto">${Object.entries(AG_ZONE).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></span>
-     <span>Categoria (cambio squadra)</span><span><select id="agC" style="width:auto">${catOpts}</select></span>
-     ${agNats().length ? `<span>Paesi (se ne scegli, cerco solo lì; con «Italia ed estero» anche in Italia)</span><span class="chk-list">${agNats().map(n => `<label title="${esc(agNatName(n))}"><input type="checkbox" class="agN" value="${n}">${esc(agNatName(n))}</label>`).join('')}</span>` : ''}
-     <span>Squadre preferite (fino a 3)</span><span><input id="agP" list="agPL" placeholder="scrivi il nome, separa con la virgola" style="width:100%"><datalist id="agPL">${S.clubs.filter(c => c.parent == null && c.tier <= 6).slice(0, 2500).map(c => `<option value="${esc(c.name)}">`).join('')}</datalist></span>
+     <span>Zona (cambio squadra)</span><span><select id="agZ" style="width:auto">${Object.entries(agZones()).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></span>
+     <span>Categoria (cambio squadra)</span><span><select id="agC" style="width:auto">${agCatOpts()}</select></span>
+     ${agNats().length ? `<span>Paesi</span><span><details><summary>Scegli i paesi</summary><p class="mute" style="font-size:.8rem;margin:4px 0">Se ne scegli, cerco solo lì; con «${esc(nazName(agHere()))} ed estero» anche qui.</p><span class="chk-list">${agNats().map(n => `<label title="${esc(agNatName(n))}"><input type="checkbox" class="agN" value="${n}">${esc(agNatName(n))}</label>`).join('')}</span></details></span>` : ''}
+     <span>Squadre preferite (fino a 3)</span><span><input id="agP" list="agPL" placeholder="scrivi il nome, separa con la virgola" style="width:100%"><datalist id="agPL">${[...S.clubs.filter(c => (c.nat || 'ITA') === agHere()), ...S.clubs.filter(c => (c.nat || 'ITA') !== agHere())].filter(c => c.parent == null && c.tier <= 6).slice(0, 2500).map(c => `<option value="${esc(c.name)}">`).join('')}</datalist></span>
      <span>Che squadra cerco</span><span><select id="agO" style="width:auto">${Object.entries(AG_OBJ).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></span>
      <span>${who === 'player' ? 'Il mio ruolo nella squadra' : 'Il mio ruolo'}</span><span><select id="agR" style="width:auto">${Object.entries(agRoles(who)).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('')}</select></span>
      ${who === 'player' && S.player.status !== 'youth' ? `<span>Stipendio minimo (€ a stagione)</span><span><input id="agS" type="number" min="0" step="1000" value="0" style="width:140px"></span>` : ''}</div>
@@ -458,7 +460,7 @@ function agPanelBind() {
   if ($('#bAgFire')) $('#bAgFire').onclick = () => { toast(agFire()); saveLocal(); render(); };
   if ($('#bAgStop')) $('#bAgStop').onclick = () => { toast(agStop('')); saveLocal(); render(); };
   if ($('#bAgGo')) $('#bAgGo').onclick = () => { const naz = [...document.querySelectorAll('.agN:checked')].map(x => x.value), pref = ($('#agP') ? $('#agP').value : '').split(',').map(t => t.trim().toLowerCase()).filter(Boolean).map(t => (S.clubs.find(c => c.parent == null && c.name.toLowerCase() === t) || {}).id).filter(x => x != null);
-    toast(agStart({ k: $('#agK').value, m: $('#agM').value, z: $('#agZ').value, cat: +$('#agC').value, sal: $('#agS') ? +$('#agS').value : 0, naz, pref, obj: $('#agO') ? $('#agO').value : 'any', rl: $('#agR') ? $('#agR').value : 'any' })); saveLocal(); render(); };
+    toast(agStart({ k: $('#agK').value, m: $('#agM').value, z: $('#agZ').value, cat: $('#agC').value, sal: $('#agS') ? +$('#agS').value : 0, naz, pref, obj: $('#agO') ? $('#agO').value : 'any', rl: $('#agR') ? $('#agR').value : 'any' })); saveLocal(); render(); };
 }
 
 /* V.0.58.1 — il target del mandato: che squadra cerco (classifica e progetto) e che ruolo voglio avere, per ogni personaggio */
@@ -519,10 +521,10 @@ function jobOk(c, f, ok) {
   return agZoneOk(c, z);
 }
 function jobFiltHTML(h, n, tot) {
-  const f = jobFilt(h), regs = [...new Set(Object.values(PROV_REG))].sort(), hc = jobHome();
-  return `<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 8px"><select data-jfz style="width:auto">${Object.entries(JOB_Z).map(([k, t]) => `<option value="${k}" ${f.z === k ? 'selected' : ''}>${esc(t)}</option>`).join('')}<optgroup label="Regione">${regs.map(r => `<option value="${esc(r)}" ${f.z === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}</optgroup></select>
+  const f = jobFilt(h), regs = jobRegs(), hc = jobHome();
+  return `<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 8px"><select data-jfz style="width:auto">${Object.entries(jobZones()).map(([k, t]) => `<option value="${k}" ${f.z === k ? 'selected' : ''}>${esc(t)}</option>`).join('')}${regs.length ? '<optgroup label="Regione">' : ''}${regs.map(r => `<option value="${esc(r)}" ${f.z === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}${regs.length ? '</optgroup>' : ''}</select>
     <label class="mute" style="font-size:.85rem"><input type="checkbox" data-jfl ${f.lic ? 'checked' : ''} style="width:auto"> solo dove ho i requisiti</label>
-    <span class="mute" style="font-size:.8rem">${n} su ${tot} · casa: ${esc((hc && (hc.city || hc.citta)) || '')}${hc && cityReg(hc.city || hc.citta) ? ' (' + esc(cityReg(hc.city || hc.citta)) + ')' : ''}</span></div>`;
+    <span class="mute" style="font-size:.8rem">${n} su ${tot} · casa: ${esc((hc && (hc.city || hc.citta)) || '')}${(r => r ? ' (' + esc(r) + ')' : '')(hc ? orHome() === 'ITA' ? cityReg(hc.city || hc.citta) : dvReg(hc) : '')}</span></div>`;
 }
 function jobGeoCell(c) { const g = jobGeo(c); return `<b>${esc(g.city)}</b>${g.reg ? `<br><span class="mute" style="font-size:.78rem">${esc(g.reg)}</span>` : ''}`; }
 function jobMoveCell(c) { const g = jobGeo(c); return `${g.km < 9999 ? g.km + ' km<br>' : ''}<span class="${g.mv === 'casa' ? 'ok-t' : g.mv === 'pend' ? '' : 'bad-t'}" style="font-size:.78rem">${esc(g.mvT)}</span>`; }
