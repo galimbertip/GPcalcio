@@ -34,7 +34,8 @@ for(const [et,nat,city] of [[19,'GER','Potsdam'],[17,'GER','Potsdam'],[22,'AUT',
   }
   if(!it){run("{delete S.player.mand;agStart({k:'trasf',m:'evid',z:'any',cat:'9',naz:['ITA'],pref:[]})}");ok(q+': Italia fra i paesi',run("agNats().includes('ITA')&&!agNats().includes('"+nat+"')&&agZoneOk(S.clubs.find(c=>!c.nat),S.player.mand)&&!agZoneOk(S.clubs.find(c=>c.nat==='"+nat+"'),S.player.mand)"));}
   run("{delete S.player.mand;agStart({k:'trasf',m:'evid',z:'any',cat:'9',naz:[],pref:[]})}");
-  const hits=JSON.parse(run(`(()=>{const a=agentOf(),h=new Set();for(let i=0;i<25;i++){const M=S.player.mand;M.w=i;M.lastOff=i;M.hits=[];${et<18?'agTrasfYouth':'agTrasfPlayer'}(a,M,'x');M.hits.forEach(z=>h.add(club(z.id).nat||'ITA'))}return JSON.stringify([...h])})()`)); ok(q+': società sentite',hits.length===1&&hits[0]===nat,hits.join()+' '+run("(()=>{const a=ageFloat(),y=agYouthPool(S.player.mand).map(c=>youthStrAt(c,a)).sort((x,y)=>x-y);return ['ovr',ovr(),myClub().name,youthStrAt(myClub(),a),'vivai',y.length,y[0],y[y.length-1]].join(' ')})()"));
+  const hits=JSON.parse(run(`(()=>{const a=agentOf(),h=new Set();for(let i=0;i<25;i++){const M=S.player.mand;M.w=i;M.lastOff=i;M.hits=[];${et<18?'agTrasfYouth':'agTrasfPlayer'}(a,M,'x');M.hits.forEach(z=>h.add(club(z.id).nat||'ITA'))}return JSON.stringify([...h])})()`)); ok(q+': società sentite',(hits.length===1&&hits[0]===nat)||(!hits.length&&run("(()=>{const o=ovr();return !orSocY().some(c=>c.parent==null&&(S.player.status==='youth'?youthStrAt(c,ageFloat())<=o+9:c.str<=o+12))})()")),   /* troppo debole per chiunque nel paese: giusto che nessuno lo cerchi */
+   hits.join()+' '+run("(()=>{const a=ageFloat(),y=agYouthPool(S.player.mand).map(c=>youthStrAt(c,a)).sort((x,y)=>x-y);return ['ovr',ovr(),myClub().name,youthStrAt(myClub(),a),'vivai',y.length,y[0],y[y.length-1]].join(' ')})()"));
 }
 if(PARTE===5){
 // una partita già iniziata: il procuratore con il nome italiano diventa del posto, anche nei messaggi
