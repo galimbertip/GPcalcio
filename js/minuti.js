@@ -11,7 +11,7 @@ function amGioWeek() {
   const p = S.player, c = myClub(); if (!p || !c || (S.mode && S.mode !== 'player') || !['youth', 'senior'].includes(p.status) || p.injury > 0 || p.loanOut || ageNow() < 12) return;
   const L = S.lastLineup; if (!L || L.season !== S.season || L.week < S.week - 1 || L.played || L.week > END_WEEK || p.amW === S.season * 100 + L.week) return; p.amW = S.season * 100 + L.week;
   if (!(p.amichOn === S.season || R() < 0.3)) return;
-  const pool = S.clubs.filter(x => !x.nat && x.id !== c.id && x.tier >= Math.min(9, c.tier + 1) && x.tier <= c.tier + 3), opp = pool.length ? pick(pool) : null, on = opp ? opp.name : 'una rappresentativa della zona';
+  const vic = S.clubs.filter(x => (x.nat || null) === (c.nat || null) && x.id !== c.id && x.parent == null && x.tier >= Math.min(9, c.tier + (c.nat ? 0 : 1)) && x.tier <= c.tier + 3), near = c.nat ? vic.filter(x => orKm(x, c) <= 90) : [], pool = near.length ? near : vic, opp = pool.length ? pick(pool) : null, on = opp ? opp.name : 'una rappresentativa della zona';
   const o = ovr(), ts = L.kind === 'S' ? c.str : (S.rosters.Y && S.rosters.Y.str) || c.str - 8, v = Math.round(clamp(6.1 + (o - ts) / 25 + gauss() * 0.6, 4.5, 9) * 2) / 2, cog = p.cognome;
   const gf = Math.max(0, Math.round(1.6 + (v - 6) * 0.8 + gauss() * 0.9)), ga = Math.max(0, Math.round(1.2 - (p.ruolo === 'P' ? (v - 6) * 0.8 : (v - 6) * 0.3) + gauss() * 0.8));
   let me; if (p.ruolo === 'P') { const sv = Math.max(1, Math.round(2 + (v - 6) * 1.5 + R() * 2)); me = `${cog} in porta: ${sv} parate${v >= 7.5 ? ', una da vedere e rivedere' : ''}${ga ? `, ${ga} ${ga > 1 ? 'gol subiti' : 'gol subito'}` : ', porta inviolata'}.`; }

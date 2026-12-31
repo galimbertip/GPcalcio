@@ -3,7 +3,7 @@
    se sei conosciuto può finire sui giornali, e ci va di mezzo la reputazione. v.flt = messaggi con qualcuno, in attesa di sviluppi. */
 'use strict';
 const TN_CHI = { f: 'le donne', m: 'gli uomini' };
-function tnOk() { const v = V(), pa = v.partner; return !!pa && !pa.fq && ageNow() >= 18 && pa.eta + vitaAge(pa.since) >= 18 && !(vitaWho() === 'player' && S.player.status === 'retired'); }
+function tnOk() { const v = V(), pa = v.partner; return !!pa && !pa.fq && ageNow() >= 18 && naEta(pa, pa.since) >= 18 && !(vitaWho() === 'player' && S.player.status === 'retired'); }
 function tnWho() { const v = V(), c0 = v.cerca; if (v.cri) v.cerca = v.cri.to; try { return lgWho(); } finally { v.cerca = c0; } }
 function tnRep(d) {   // reputazione e fiducia di chi ti dà lavoro; torna il testo dell'effetto
   const w = vitaWho(), o = w === 'player' ? S.player : w === 'coach' ? S.coach : S.exec; if (!o) return '';

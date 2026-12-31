@@ -67,12 +67,12 @@ function seasonAwards() {
   const cap = [];
   S.comps.filter(c => c.kind === 'senior' && (c.nat ? FXL[c.lg] && FXL[c.lg].eq === 0 : c.tier <= 3)).forEach(comp => {
     const L = compPlayers(comp).sort((a, b) => b[1][2] - a[1][2]); if (!L.length || !L[0][1][2]) return;
-    const best = L[0]; (best[0].tro = best[0].tro || []).push(lab + ' · Capocannoniere ' + comp.name); cap.push([comp.name, best[0].nome + ' ' + best[0].cognome, club(best[2]).name, best[1][2]]);
+    const best = L[0]; (best[0].tro = best[0].tro || []).push(lab + ' · Capocannoniere ' + comp.name); cap.push([comp.name, best[0].nome + ' ' + best[0].cognome, club(best[2]).name, best[1][2], comp.nat || (comp.tier ? 'IT' + comp.tier : 'ITA')]);
   });
   const row = c => ({ n: c.n, cl: club(c.cid).name, me: !!c.me, id: c.id || null, gol: c.gol, ass: c.ass, avg: Math.round(c.avg * 100) / 100, pts: c.pts, v1: c.v1 });
   const rec = { s: S.season, po: [], gb: [], cap };
   (S.awards = S.awards || []).push(rec); if (S.awards.length > 40) S.awards.shift();
-  addMsg('Notizie', 'Capocannonieri ' + lab, `Capocannonieri della stagione ${lab}:\n${cap.map(c => `• ${c[0]}: ${c[1]} (${c[2]}), ${c[3]} gol`).join('\n')}`);
+  addMsg('Notizie', 'Capocannonieri ' + lab, `Capocannonieri della stagione ${lab}:\n${(n => n === 'ITA' ? cap : cap.filter(c => c[4] === n).concat(cap.filter(c => c[4] !== n && !/^IT\d/.test(c[4]))))(rdPaese()).map(c => `• ${c[0]}: ${c[1]} (${c[2]}), ${c[3]} gol`).join('\n')}`);
   // V.0.24.1: come nella realtà il Pallone d'Oro non si assegna a giugno: i 30 candidati ad agosto, la cerimonia a fine settembre; il Golden Boy a novembre
   S.awPend = { s: S.season, lab, po: po.map(row), gb: gb.map(row), st: 0 };
 }

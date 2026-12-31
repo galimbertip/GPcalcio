@@ -8,7 +8,7 @@
    pgOk è il controllo: una situazione che contraddice la scheda non parte. Prova: node tests/schede.js */
 
 const PG_RIF = [];   // situazioni fermate dal controllo (lo legge la prova)
-function pgEta(ty, o) { return ty === 'gen' || ty === 'fr' ? vaAge(o.nato) : ty === 'kid' ? vitaAge(o.b) : ty === 'pa' ? o.eta + vitaAge(o.since) : ty === 'co' ? o.eta + vitaAge(o.at) : ty === 'ex' ? lgAge(o) : affAge(o); }
+function pgEta(ty, o) { return ty === 'gen' || ty === 'fr' ? vaAge(o.nato) : ty === 'kid' ? vitaAge(o.b) : ty === 'pa' ? naEta(o, o.since) : ty === 'co' ? naEta(o, o.at) : ty === 'ex' ? lgAge(o) : affAge(o); }
 function pgG(ty, o) { return ty === 'gen' ? (o.id === 'ma' ? 'f' : 'm') : o.g === 'f' ? 'f' : 'm'; }
 function pgVia(ty, o) { return 20 + affH('via' + (o.id || '') + o.n + (o.b || '')) % 9; }   // a che età lascia la casa dei genitori: sempre la stessa
 function pgRes(ty, o) { if (ty === 'gen') return 'sua'; if (o.res) return o.res; return pgEta(ty, o) < pgVia(ty, o) && !o.sp && !o.conv ? 'miei' : 'sua'; }
@@ -115,7 +115,7 @@ function pgSub(ty, o) { return `<br><span class="mute" style="font-size:.78rem">
 function pgKV(p) { return [['Dove vive', p.casa], ['Cosa fa', p.occ.t]].concat(p.sta ? [['Sta con', p.sta]] : [], p.mal ? [['Salute', p.mal]] : []).filter(x => x[1]); }
 function pgHTML() {
   const L = pgAll(); if (!L.length) return '';
-  return `<div class="card" style="grid-column:1/-1"><h3>Anagrafe: famiglia, amori e amici</h3><details><summary>Le schede di ${L.length} persone: chi sono, dove vivono, cosa fanno</summary><table class="nostack rel" style="margin-top:8px"><tr><th>Chi</th><th class="n">Età</th><th>Cosa fa</th><th>Rapporto</th><th>Dove vive</th></tr>${L.map(p =>
-    `<tr><td>${pnLnk(p.w, (p.n + ' ' + p.c).trim())}<br><span class="mute" style="font-size:.78rem">${esc(p.leg)}${p.mal ? ' · ' + esc(p.mal) : ''}</span></td><td class="n">${p.eta}<span class="only-m"> ann${p.eta === 1 ? 'o' : 'i'}</span></td><td>${esc(p.occ.t)}${p.sta && p.ty !== 'gen' ? `<br><span class="mute">${/^sposat/.test(p.sta) ? esc(p.sta) : 'sta con ' + esc(p.sta)}</span>` : ''}</td><td style="white-space:nowrap">${vaBar(p.v)}</td><td>${esc(p.casa)}</td></tr>`).join('')}</table></details></div>`;
+  return `<div class="card" style="grid-column:1/-1"><h3>Anagrafe: famiglia, amori e amici</h3><details><summary>Le schede di ${L.length} persone: chi sono, dove vivono, cosa fanno</summary><table class="nostack rel" style="margin-top:8px"><tr><th>Chi</th><th class="n">Età</th><th class="hide-m">Data e luogo di nascita</th><th>Cosa fa</th><th>Rapporto</th><th>Dove vive</th></tr>${L.map(p =>
+    `<tr><td>${pnLnk(p.w, (p.n + ' ' + p.c).trim())}<br><span class="mute" style="font-size:.78rem">${esc(p.leg)}${p.mal ? ' · ' + esc(p.mal) : ''}</span></td><td class="n">${p.eta}<span class="only-m"> ann${p.eta === 1 ? 'o' : 'i'}</span></td><td class="hide-m">${esc(nsTxt(p.o, 1))}</td><td>${esc(p.occ.t)}${p.sta && p.ty !== 'gen' ? `<br><span class="mute">${/^sposat/.test(p.sta) ? esc(p.sta) : 'sta con ' + esc(p.sta)}</span>` : ''}</td><td style="white-space:nowrap">${vaBar(p.v)}</td><td>${esc(p.casa)}</td></tr>`).join('')}</table></details></div>`;
 }
 if (typeof vitaPage === 'function') { const _vp = vitaPage; vitaPage = function () { try { pgSync(); } catch (e) { console.error(e); } let h = _vp.apply(this, arguments); try { h += pgHTML(); } catch (e) { console.error(e); } return h; }; }

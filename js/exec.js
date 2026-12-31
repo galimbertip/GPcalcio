@@ -166,7 +166,7 @@ function closeExecSeason(note) {
 /* ---------- squadra, rosa e allenatore ---------- */
 function npcCoach(tier) {
   const q = clamp(7 + (8 - tier) * 0.9 + gauss() * 2, 3, 20);
-  return { nome: pick(NOMI) + ' ' + pick(COGNOMI), q, sal: Math.round(coachSalaryNPC(tier, q) / 100) * 100, lic: ['UEFA PRO', 'UEFA PRO', 'UEFA A', 'UEFA B', 'Licenza D', 'Licenza D', 'Licenza D', 'Licenza D', '—'][tier] };
+  return { nome: orPers(), q, sal: Math.round(coachSalaryNPC(tier, q) / 100) * 100, lic: ['UEFA PRO', 'UEFA PRO', 'UEFA A', 'UEFA B', 'Licenza D', 'Licenza D', 'Licenza D', 'Licenza D', '—'][tier] };
 }
 function coachSalaryNPC(tier, q) { return [900000, 250000, 70000, 30000, 14000, 7000, 3500, 1800, 600][tier] * Math.pow(1.1, q - 10); }
 function mkPlayer(o, eta, ruolo, tier, clubId) {

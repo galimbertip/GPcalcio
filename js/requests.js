@@ -208,8 +208,8 @@ function agMake(rep, i, who) {
   const sp = who !== 'player' ? (R() < 0.6 ? 'panc' : pick(['top', 'dil', 'rinn'])) : pick(['estero', 'dil', 'giov', 'top', 'rinn', q >= 12 ? 'top' : 'dil']);
   const cl = [];
   if (who === 'player' && typeof DB !== 'undefined' && DB && DB.pl) { const ks = Object.keys(DB.pl); for (let k = 0; k < 30 && cl.length < 3; k++) { const x = DB.pl[pick(ks)]; if (x && x.cl >= 0 && club(x.cl) && x.ovr >= 30 + q * 2 - 10) cl.push(`${x.nome} ${x.cognome} (${club(x.cl).name})`); } }
-  const n = pick(NOMI) + ' ' + pick(COGNOMI);
-  const rv = []; for (let k = 0; k < 12 && rv.length < 3; k++) { const r = agReview(q, st, sp, pick(NOMI) + ' ' + pick(COGNOMI)[0] + '.'); if (!rv.some(z => z.t === r.t)) rv.push(r); }
+  const n = orPers();
+  const rv = []; for (let k = 0; k < 12 && rv.length < 3; k++) { const r = agReview(q, st, sp, orPers().replace(/ (\S)\S*$/, ' $1.')); if (!rv.some(z => z.t === r.t)) rv.push(r); }
   return { n, q, c: clamp(Math.round(3 + q / 3 + rnd(-1, 1)), 3, 10), eta: rint(31, 66), ag: pick(AG_AGENZ), sp, st, cl, nAss: Math.round(4 + q * rnd(1, 3)), rv };
 }
 function agCands() {
@@ -223,7 +223,7 @@ function agHire(i) { if (agWho() === 'player') return hireAgent(i); const a = ag
 function agFire() { const h = agHost(), a = agOf(); if (agWho() === 'player') { delete S.player.mand; return fireAgent(); } h.agent = null; delete h.mand; return a ? `Hai chiuso con ${a.n}` : ''; }
 function agFill(a) {   // procuratori di prima della V.0.25.3: completa la scheda
   if (!a || a.rv) return a;
-  Object.assign(a, { eta: rint(35, 60), ag: pick(AG_AGENZ), sp: pick(['dil', 'top', 'rinn', 'giov']), st: pick(Object.keys(AG_ST)), cl: [], nAss: Math.round(4 + a.q * 2), rv: [] }); for (let k = 0; k < 12 && a.rv.length < 3; k++) { const r = agReview(a.q, a.st, a.sp, pick(NOMI) + ' ' + pick(COGNOMI)[0] + '.'); if (!a.rv.some(z => z.t === r.t)) a.rv.push(r); }
+  Object.assign(a, { eta: rint(35, 60), ag: pick(AG_AGENZ), sp: pick(['dil', 'top', 'rinn', 'giov']), st: pick(Object.keys(AG_ST)), cl: [], nAss: Math.round(4 + a.q * 2), rv: [] }); for (let k = 0; k < 12 && a.rv.length < 3; k++) { const r = agReview(a.q, a.st, a.sp, orPers().replace(/ (\S)\S*$/, ' $1.')); if (!a.rv.some(z => z.t === r.t)) a.rv.push(r); }
   return a;
 }
 function agStars(a) { return clamp(a.q / 4, 0.5, 5); }

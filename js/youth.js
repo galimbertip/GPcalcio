@@ -81,7 +81,7 @@ function ytGen(c, roles) {
       const x = ytNewKid(c, k, rint(lo, hi)); n++;
       const miss = Object.keys(need).find(r => cnt[r] < need[r]); if (miss && x.ruolo !== miss) { x.ruolo = miss; x.ovr = plOvr(x); }
       cnt[x.ruolo]++;
-      if (c.nat && typeof fxName === 'function' && FXN[c.nat]) { if (R() < 0.9) fxName(x, FXN[c.nat]); }   // ragazzi del paese (qualche straniero)
+      if (c.nat && typeof fxName === 'function' && FXN[c.nat]) { if (R() < 0.88) fxName(x, FXN[c.nat]); else rdStran(x, c.nat); }   // ragazzi del paese (qualche straniero)
       else if (typeof dbForeignize === 'function' && R() < 0.12) dbForeignize(x, c);
     }
     if (l.length < want) ytTeam(c.id, k).sort((a, b) => b.ovr - a.ovr);
@@ -386,7 +386,7 @@ function sqLabel(c, key, i) { const n = sqCount(c, key); return n > 1 ? sqNames(
 function sqStaff(c, key, n, head) {
   S.sqStaff = S.sqStaff || {};
   const k = c.id + ':' + key, cur = S.sqStaff[k];
-  if (!cur || cur.s !== S.season || cur.l.length !== n) S.sqStaff[k] = { s: S.season, l: [head || (pick(NOMI) + ' ' + pick(COGNOMI))].concat(Array.from({ length: n - 1 }, () => pick(NOMI) + ' ' + pick(COGNOMI))) };
+  if (!cur || cur.s !== S.season || cur.l.length !== n) S.sqStaff[k] = { s: S.season, l: [head || (orPers(c))].concat(Array.from({ length: n - 1 }, () => orPers(c))) };
   if (head) S.sqStaff[k].l[0] = head;
   return S.sqStaff[k].l;
 }

@@ -148,7 +148,7 @@ function dsEvents() {
     const need = st.want || pick(['D', 'C', 'A']), lo = c.str - 2, hi = c.str + 5;
     const l = Object.values(DB.pl).filter(y => y.ruolo === need && y.cl !== me && y.cl !== -2 && y.cl !== -3 && !y.ext && y.ovr >= lo && y.ovr <= hi && plEta(y) <= 30 && (y.cl === -1 || Math.abs(club(y.cl).tier - c.tier) <= 1)).slice(0, 200);
     const x = l.length ? pick(l) : null;
-    if (x) spawnEvent(ev('d_proc'), { pid: x.id, n: x.nome + ' ' + x.cognome, eta: plEta(x), rn: ROLES[x.ruolo].name.toLowerCase(), cl: x.cl >= 0 ? club(x.cl).name : '', ag: pick(NOMI) + ' ' + pick(COGNOMI) });
+    if (x) spawnEvent(ev('d_proc'), { pid: x.id, n: x.nome + ' ' + x.cognome, eta: plEta(x), rn: ROLES[x.ruolo].name.toLowerCase(), cl: x.cl >= 0 ? club(x.cl).name : '', ag: orPers(x.cl >= 0 ? club(x.cl) : null) });
   }
 }
 
@@ -283,7 +283,6 @@ function dsMisBind() { if ($('#dsMis')) $('#dsMis').onclick = () => { toast(dsSe
 const MV = { s: null };
 function trSeasons(cid) { const l = [...new Set((DB && DB.tr || []).filter(r => r[6] === cid || r[7] === cid).map(r => r[0]))].sort((a, b) => b - a); return l; }
 function clubMarketHTML(cid, compact) {
-  if (!DB || !DB.tr) return '';
   const ss = trSeasons(cid); if (!ss.length) return compact ? '' : '<div class="card"><h3>Mercato della società</h3><p class="mute">Nessun movimento registrato ancora.</p></div>';
   const sel = ss.includes(MV.s) ? MV.s : ss[0], rows = DB.tr.filter(r => r[0] === sel && (r[6] === cid || r[7] === cid));
   const nm = id => id >= 0 ? `<a class="lnk" data-lc="${id}">${esc(club(id).name)}</a>` : id === -2 ? 'ritiro' : 'svincolati';

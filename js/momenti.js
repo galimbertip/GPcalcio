@@ -11,7 +11,7 @@ function mmWho(r) {
   if (r.t === 'gen') { o = v.fam.gen.find(x => x.id === r.id); if (!o) return null; const ma = r.id === 'ma'; return { o, g: ma ? 'f' : 'm', eta: vaAge(o.nato), N: ma ? 'La mamma' : 'Papà', n: ma ? 'la mamma' : 'papà', a: ma ? 'alla mamma' : 'a papà', con: ma ? 'con la mamma' : 'con papà', di: ma ? 'della mamma' : 'di papà' }; }
   if (r.t === 'fr') { o = v.fam.fr.find(x => x.id === r.id); if (!o) return null; g = o.g; eta = vaAge(o.nato); N = (g === 'f' ? 'Tua sorella ' : 'Tuo fratello ') + o.n; }
   else if (r.t === 'am') { o = v.amici.find(x => x.id === r.id); if (!o) return null; g = o.g; eta = affAge(o); N = (g === 'f' ? 'La tua amica ' : 'Il tuo amico ') + o.n; }
-  else if (r.t === 'pa') { o = v.partner && v.partner.n === r.id ? v.partner : null; if (!o) return null; g = o.g; eta = o.eta + vitaAge(o.since); N = o.n; }
+  else if (r.t === 'pa') { o = v.partner && v.partner.n === r.id ? v.partner : null; if (!o) return null; g = o.g; eta = naEta(o, o.since); N = o.n; }
   else if (r.t === 'kid') { o = v.figli.find(x => x.n === r.id); if (!o) return null; g = o.g; eta = vitaAge(o.b); N = o.n; }
   if (!o) return null; n = o.n; a = 'a ' + n; con = 'con ' + n; di = 'di ' + n; return { o, g, eta, N, n, a, con, di };
 }
@@ -75,7 +75,7 @@ EVENTS.push(
         ['Preferisco tenerlo per me', () => vitaFx({ ser: 1, _r: 'Capisce, e non insiste. È la tua storia: decidi tu a chi raccontarla.' })]] }),
   /* ——— gli addii ——— */
   mmEv('mm_nonno', { def: 0, prep: (c, d) => { const v = V(), nn = mmNonni(), L = [].concat(Array(nn.m).fill('m'), Array(nn.f).fill('f')); if (!L.length) return null; const g = pick(L), used = (v.mem || []).map(x => x.n), n = pick((g === 'm' ? VITA_NM_OLD : VITA_NF_OLD).filter(x => !used.includes(x))); nn[g]--;
-      const eta = clamp(ageNow() + rint(54, 66), 66, 98); mmMem({ t: 'nonno', id: 'nn' + n, r: g === 'm' ? 'nonno' : 'nonna', n, c: pick([vaSur(), pick(COGNOMI)]), g, eta }); return Object.assign(d, { n, g, r: g === 'm' ? 'nonno' : 'nonna', kid: ageNow() < 14, eta }); },
+      const eta = clamp(ageNow() + rint(54, 66), 66, 98); mmMem({ t: 'nonno', id: 'nn' + n, r: g === 'm' ? 'nonno' : 'nonna', n, c: pick([vaSur(), (VF().fam.gen.find(z => z.id === 'ma') || {}).cn || pick(COGNOMI)]), g, eta }); return Object.assign(d, { n, g, r: g === 'm' ? 'nonno' : 'nonna', kid: ageNow() < 14, eta }); },
     t: (c, d) => `${mmCap(d.r)} ${d.n}`, b: (c, d) => d.kid ? `A casa parlano piano. Poi si siedono accanto a te: ${d.r} ${d.n} non c'è più. Era molto ${d.g === 'f' ? 'anziana' : 'anziano'} e molto stanc${lgG(d.g)}. ${d.g === 'f' ? 'La sua merenda' : 'La sua sedia'} a bordo campo resta lì, nella tua testa.` : `${mmCap(d.r)} ${d.n} se n'è andat${lgG(d.g)} nel sonno, a ${d.eta} anni. Aveva ancora in tasca il ritaglio di giornale con il tuo nome.`,
     o: [['Voglio salutare anch\'io', (c, m) => { mmLut(0.6, 8, m.data.r + ' ' + m.data.n); VF().fam.gen.forEach(g => { g.v = clamp(g.v + 6, 0, 100); }); return vitaFx({ ser: -5, _r: `Una chiesa piena, i cugini che non vedevi da anni, le mani dei tuoi che stringono le tue. Quella sera si raccontano le storie ${m.data.g === 'f' ? 'della nonna' : 'del nonno'}, e si ride anche.` }); }],
         [(c, d) => d.kid ? 'Faccio un disegno' : (d.g === 'f' ? 'La' : 'Lo') + ' saluto a modo mio, da solo', (c, m) => { mmLut(0.6, 8, m.data.r + ' ' + m.data.n); return vitaFx({ ser: -4, _r: m.data.kid ? 'Un campo verde, tu con la maglia e una persona grande in tribuna. Lo tiene la mamma nel portafoglio.'.replace('Lo tiene la mamma', VF().fam.gen.some(x => x.id === 'ma') ? 'Lo tiene la mamma' : 'Resta') : 'Torni nel posto dove andavate insieme. Resti finché fa buio.' }); }]] }),
@@ -114,7 +114,7 @@ EVENTS.push(
     o: [['Sono contento per te', (c, m) => mmEx(m.data, 10, 0, { ser: 1, _r: `«Grazie. Non era scontato.» Alla recita di fine anno siete seduti nella stessa fila, tutti e tre.` })],
         [(c, d) => `Vorrei conoscere ${d.n}`, (c, m) => mmEx(m.data, 6, 2, { ser: 2, _r: `Un caffè, un po' rigido. Poi ${m.data.n} dice che ${m.data.k[0]} parla sempre di te, e l'aria si scioglie.` })],
         ['Con i miei figli no', (c, m) => mmEx(m.data, -14, -4, { ser: -5, _r: `«Non lo decidi tu.» ${m.data.k[0]}, quel weekend, ti chiede perché sei arrabbiato.` })]] }),
-  mmEv('mm_fgpa', { from: (c, d) => d.pn, def: 1, prep: (c, d) => { const v = V(), pa = v.partner; if (!pa) return null; const ep = pa.eta + vitaAge(pa.since), e = rint(2, Math.min(15, ep - 23)), g = R() < 0.5 ? 'm' : 'f'; return Object.assign(d, { pn: pa.n, pg: pa.g, n: vitaName(g, e, false), g, e }); },
+  mmEv('mm_fgpa', { from: (c, d) => d.pn, def: 1, prep: (c, d) => { const v = V(), pa = v.partner; if (!pa) return null; const ep = naEta(pa, pa.since), e = rint(2, Math.min(15, ep - 23)), g = R() < 0.5 ? 'm' : 'f'; return Object.assign(d, { pn: pa.n, pg: pa.g, n: vitaName(g, e, false), g, e }); },
     t: 'C\'è una persona che devi conoscere', b: (c, d) => `${d.pn} posa la forchetta: «Volevo dirtelo prima, ma avevo paura che scappassi. Ho ${d.g === 'f' ? 'una figlia' : 'un figlio'}. Si chiama ${d.n}, ha ${d.e} anni. ${d.g === 'f' ? 'Viene prima lei' : 'Viene prima lui'}, sempre. Se ti va, sabato siamo al parco.»`,
     o: [['Sabato ci sono', (c, m) => mmFg(m.data, 62, { v: 12, ser: 3, _r: `${m.data.n} ti studia per mezz'ora. Poi ti lancia il pallone. È un esame, e l'hai passato.` })],
         ['Con calma, un passo alla volta', (c, m) => mmFg(m.data, 48, { v: 4, _r: `${m.data.pn} sembra quasi sollevat${lgG(m.data.pg)}. «Un passo alla volta va benissimo.»` })],
@@ -211,7 +211,7 @@ function mmWeek() {
   if (v.fam.gen.length === 2 && !v.fam.sep && a >= 8 && a <= 34 && go('mm_sepgen', 0.0002 * F)) return;
   for (const g of v.fam.gen) if (!g.np && vaAge(g.nato) < 78 && (v.fam.gen.length === 2 ? v.fam.sep && now - v.fam.sep > 40 : v.fam.sol && now - v.fam.sol > 90) && go('mm_npgen', 0.0045 * F, { id: g.id })) return;
   if (a >= 18) for (const z of (v.ex || [])) if (!z.np && now - z.fine > 26 && v.figli.some(f => f.con === z.n && vitaAge(f.b) < 18) && go('mm_npex', 0.008 * F, { x: z.n })) return;
-  if (pa && a >= 26 && !pa.am0 && !pa.fgk && now - pa.since >= 6) { pa.fgk = 1; const e = pa.eta + vitaAge(pa.since); if (e >= 28 && !pa.ric && !mmFgOf(pa) && !lgOurs(pa).length && R() < (e >= 36 ? 0.35 : 0.18) && now - pa.since < 60 && vitaSpawn('mm_fgpa', {})) return; }
+  if (pa && a >= 26 && !pa.am0 && !pa.fgk && now - pa.since >= 6) { pa.fgk = 1; const e = naEta(pa, pa.since); if (e >= 28 && !pa.ric && !mmFgOf(pa) && !lgOurs(pa).length && R() < (e >= 36 ? 0.35 : 0.18) && now - pa.since < 60 && vitaSpawn('mm_fgpa', {})) return; }
   if (pa && pa.conv && mmFgOf(pa) && ok('mm_fgpa2', 130) && go('mm_fgpa2', 0.012)) return;
 }
 { const _vw = vitaWeek; vitaWeek = function () { const r = _vw.apply(this, arguments); try { mmWeek(); } catch (e) { console.error(e); } return r; }; }

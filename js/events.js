@@ -41,6 +41,7 @@ function evAddMate(o) {
   S.npcId = (S.npcId || 0) + 1;
   const x = Object.assign({ id: 'n' + S.npcId, nome: pick(NOMI), cognome: pick(COGNOMI), ruolo: pick(['D', 'C', 'A']),
     eta: S.player.status === 'youth' ? ageNow() + pick([0, 0, 1]) : rint(19, 31), ovr: Math.round((r.str || ovr()) * 10 - 20) / 10, nuovo: S.season }, o);
+  if (!(o && o.nome) && myClub() && myClub().nat && FXN[myClub().nat]) fxName(x, FXN[myClub().nat]);
   r.list.push(x); return x;
 }
 const RUOLO = r => ROLES[r].name.toLowerCase();
@@ -63,6 +64,7 @@ const EVENTS = [
         ['Salto l\'allenamento e studio', { fid: -4, morale: 3 }, 'Verifica andata bene. Il mister però ha notato l\'assenza.'],
         ['Allenamento e poi studio fino a tardi', { fid: 2, cond: -10, attr: { det: 0.2 } }, 'Stanco morto, ma hai fatto tutto.']] },
   { k: 'festa', once: 2, from: 'Un compagno di scuola', when: c => c.age >= 6 && c.age <= 13 && c.inSeason && c.hasClub && c.matchSoon, t: 'Festa di compleanno sabato',
+    prep: (c, d) => Object.assign(d || {}, { out: c.out || null }),   // V.0.160.0: chi non poteva giocare non viene punito dal mister
     b: c => 'Sei invitato alla festa di un amico proprio il giorno della partita.' + (c.out ? ' Tanto tu non puoi giocare: ' + OUTW[c.out] + '.' : ''), def: 0,
     o: [[c => c.out ? 'Vado a vedere i compagni' : 'Vado alla partita', c => c.out ? { sp: 3, morale: -1 } : { fid: 2, sp: 1, morale: -2 }, 'Gli amici di scuola capiranno.'],
         ['Vado alla festa', c => c.out ? { morale: 6, sp: -1 } : { fid: -5, sp: -2, morale: 6 }, 'Ti sei divertito un mondo.']] },
@@ -182,17 +184,16 @@ const EVENTS = [
     b: (c, d) => `In squadra è arrivato ${d.name} (${RUOLO(d.ruolo)}). ` + (c.age <= 16 ? 'Alcuni compagni lo prendono in giro e lui resta sempre in disparte.' : 'Non conosce nessuno e a fine allenamento va via da solo.'), def: 1,
     o: [[c => c.age <= 16 ? 'Lo difendo e lo faccio giocare con noi' : 'Lo invito a pranzo con il gruppo', (c, m) => { const x = mateById(m.data.id); if (x) x.amico = true; return { morale: 3, sp: 3, fid: 2 }; }, 'Hai trovato un amico. E il mister ha notato tutto.'],
         ['Non mi immischio', { morale: -1, sp: -1 }, 'Il ragazzo è rimasto in disparte.']] },
-  { k: 'amico', once: 2, from: c => 'Il tuo amico', when: c => c.age >= 9 && c.age <= 17 && c.hasClub && c.youth && c.summer,
+  { k: 'amico', once: 2, from: (c, d) => d.name, when: c => c.age >= 9 && c.age <= 17 && c.hasClub && c.youth && c.summer,
     prep: c => { const p = S.player, me = myClub(), a = evMate(x => x.amico) || evMate(); if (!a) return null;
       const af = ageFloat(), cur = youthStrAt(me, af);
       const x = shuffle(orSocY().filter(z => z.id !== me.id && orCtx(orLand(), () => cityDist(z, p)) < (c.age >= 14 ? 20 : 9) && youthStrAt(z, af) > cur - 2 && youthStrAt(z, af) < cur + 8))[0];
       return x ? { id: a.id, name: mateName(a), club: x.id, cname: x.name } : null; },
     t: (c, d) => d.name + ' cambia squadra',
     b: (c, d) => { const x = club(d.club), y = catNextSeason(x), me = myClub(), cmp = youthStrAt(x, ageFloat()) - youthStrAt(me, ageFloat());
-      return `${d.name}, il tuo compagno con cui vai più d'accordo, il prossimo anno giocherà nel ${x.name}, ${aCity(x.city)}: ` +
+      return `«Il prossimo anno gioco nel ${x.name}, ${aCity(x.city)}. Vieni con me?» È il compagno con cui vai più d'accordo. Lì ti aspetta: ` +
         `${y ? y.name + ' (' + y.u + ')' : 'settore giovanile'}, società con la prima squadra in ${lgName(x)}. ` +
-        (cmp > 3 ? 'È un settore giovanile più forte del vostro. ' : cmp < -3 ? 'È un settore giovanile meno forte del vostro, ma lì giocherebbe sempre. ' : 'Più o meno del vostro livello. ') +
-        'Ti chiede di andare con lui.'; }, def: 1,
+        (cmp > 3 ? 'È un settore giovanile più forte del vostro. ' : cmp < -3 ? 'È un settore giovanile meno forte del vostro, ma lì giocherebbe sempre. ' : 'Più o meno del vostro livello. ').trim(); }, def: 1,
     o: [['Chiedo se c\'è posto anche per me', (c, m) => { amicoLeaves(m.data); evLater(rint(1, 2), 'amicoEsito', m.data); if (R() < 0.6) evLater(1, 'societa', m.data); return { morale: 1 }; }, 'Il tuo amico parlerà con i suoi nuovi dirigenti.'],
         ['Resto nella mia squadra', (c, m) => { amicoLeaves(m.data); return { morale: -3, fid: 2, sp: 1 }; }, 'Vi vedrete da avversari.'],
         ['Provo a convincerlo a restare', (c, m) => R() < 0.35 ? { sp: 4, morale: 4, _r: m.data.name + ' ci ha ripensato: resta con voi!' } : (amicoLeaves(m.data), { morale: -3, _r: m.data.name + ' ha deciso: va al ' + m.data.cname + '.' }), '']] },

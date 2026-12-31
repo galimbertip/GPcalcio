@@ -79,7 +79,8 @@ function orGeo(lat, lon) { return { geo: Math.round((12 + (45.46 - lat) * 10.76)
 function orTab(nat) {   // città → posizione, per paese (una volta sola)
   if (OR_POS[nat]) return OR_POS[nat]; const m = new Map(), n = FXN[nat];
   if (typeof OR_CITTA !== 'undefined' && OR_CITTA[nat]) OR_CITTA[nat].split(';').forEach(r => { const a = r.split(','), lon = +a.pop(), lat = +a.pop(); m.set(a.join(','), orGeo(lat / 10, lon / 10)); });
-  if (n) n.lg.forEach(l => { if (l.at) l.clubs.forEach(c => { if (!m.has(c[1])) m.set(c[1], orGeo(l.at[0], l.at[1])); }); });
+  const vere = new Set(m.keys());   // V.0.162.0: per le altre vale il centro del girone più locale (l'ultimo), non quello di un girone largo mezza nazione
+  if (n) n.lg.forEach(l => { if (l.at) l.clubs.forEach(c => { if (!vere.has(c[1])) m.set(c[1], orGeo(l.at[0], l.at[1])); }); });
   let g = 0, l = 0; m.forEach(p => { g += p.geo; l += p.lon; }); m.mid = m.size ? { geo: g / m.size, lon: l / m.size } : { geo: 12, lon: 9 };
   return OR_POS[nat] = m;
 }

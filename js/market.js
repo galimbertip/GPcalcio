@@ -580,7 +580,7 @@ function mkExecWeek() {
 /* ---------- carriera da calciatore: procuratore, richieste, offerte che passano dalla società ---------- */
 function agentOf() {
   const p = S.player;
-  if (p.agent === true) p.agent = { n: pick(NOMI) + ' ' + pick(COGNOMI), q: 9, c: 5 };   // dall'imprevisto "procuratore" di prima della V.0.7.0
+  if (p.agent === true) p.agent = { n: orPers(), q: 9, c: 5 };   // dall'imprevisto "procuratore" di prima della V.0.7.0
   return p.agent || null;
 }
 function agentCands() {

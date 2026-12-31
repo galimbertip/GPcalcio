@@ -30,7 +30,7 @@ function coachDbSync() {
     if (!d) { d = dbNewPlayer({ ruolo: x.ruolo, ovr: Math.max(3, x.ovr), age: (x.eta || 24) + 0.4, cl: cid, nome: x.nome, cognome: x.cognome, lato: x.lato, ct: 2 }); x.db = d.id; x.nato = d.nato; if (legacy) delete d.js; }
     if (d.cl !== cid) { dbMove(d, cid, x.loanIn ? 'prestito' : 'acquisto'); if (x.loanIn && x.from >= 0) d.ln = { o: x.from, u: S.season }; else delete d.ln; }
     if (Math.abs(d.ovr - x.ovr) > 0.3) { const k = x.ovr / Math.max(1, d.ovr); AK.forEach(a => { if (d.at[a] != null) d.at[a] = Math.round(clamp(d.at[a] * k, 1, 20) * 4) / 4; }); d.ovr = plOvr(d); }
-    if (x.eta != null && Math.abs(plEta(d) - x.eta) >= 1) d.nato = Math.round((S.season + 0.67 + Math.max(0, S.week - 1) / 52 - x.eta - 0.5) * 100) / 100;
+    if (x.eta != null && Math.abs(plEta(d) - x.eta) >= 1) d.nato = Math.round((S.season + 0.67 + Math.max(0, S.week - 1) / 52 - x.eta - 0.5) * 100) / 100, d.dn = null;
     linked.add(d.id);
   });
   // i nostri in prestito altrove

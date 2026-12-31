@@ -35,7 +35,7 @@ const BZ_TROUBLE = {
   bnb: ['Un ospite ha lasciato la camera devastata', 'Una recensione pessima finisce in cima', 'La caldaia si spegne in pieno inverno'],
   appart: ['L\'inquilino non paga da due mesi', 'Si rompe la caldaia', 'Infiltrazioni dal piano di sopra']
 };
-function bzNm() { return pick(NOMI) + ' ' + pick(COGNOMI); }
+function bzNm() { return orPers(); }
 function bzKey(a) { return a.id || (a.id = 'b' + Math.floor(R() * 1e9)); }
 function bzFind(id) { return INV().att.find(a => a.id === id); }
 function bzName(a) { return a.n; }

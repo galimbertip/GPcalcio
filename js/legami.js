@@ -33,7 +33,7 @@ function lgSync() {
   if (P && (!pa || pa.n !== P.n)) {   // la storia è finita: chi era, com'era, quanto è durata
     let x = (v.ex || []).slice().reverse().find(z => z.n === P.n);
     if (!x && !P.fq) { x = { n: P.n, s: S.season }; v.ex = (v.ex || []).concat([x]); }
-    if (x && !x.lg) { if (!x.fine) Object.assign(x, { g: P.g, eta: P.eta + vitaAge(P.since), job: P.job, fine: now, dur: now - P.since }); Object.assign(x, { lg: 1, conv: P.conv, sp: x.sp || P.sp || P.d1, dur: (x.dur || 0) + (P.d0 || 0), tp: (P.tp || []).slice(-8), v: clamp(Math.round(P.v * 0.5), 12, 45), lc: now }); if (x.why == null && P.tra) x.why = 'tra'; }
+    if (x && !x.lg) { if (!x.fine) Object.assign(x, { g: P.g, eta: naEta(P, P.since), job: P.job, fine: now, dur: now - P.since }); Object.assign(x, { lg: 1, conv: P.conv, sp: x.sp || P.sp || P.d1, dur: (x.dur || 0) + (P.d0 || 0), tp: (P.tp || []).slice(-8), v: clamp(Math.round(P.v * 0.5), 12, 45), lc: now }); if (x.why == null && P.tra) x.why = 'tra'; }
     v.paX = null; v.trying = null; if (v.tra) v.tra = null;
   }
   (v.ex || []).forEach(x => { if (!x.lg) { x.lg = 1; if (!x.g) lgFill(x); if (x.v == null) x.v = 35; x.lc = x.lc || x.fine; } });
@@ -48,7 +48,7 @@ function lgFill(x) {   // storie chiuse prima che si ricordasse chi era
   const all = VITA_NM.concat(VITA_NM_MORE, VITA_NM_OLD), c = V().cerca; x.g = x.g || (all.includes(x.n) ? 'm' : VITA_NF.concat(VITA_NF_MORE, VITA_NF_OLD).includes(x.n) ? 'f' : c === 'm' ? 'm' : 'f');
   const a0 = Math.max(18, ageNow() - (S.season - (x.s == null ? S.season : x.s))); x.eta = x.eta || a0; x.job = x.job || vitaJob(x.g, x.eta); if (!x.fine) x.fine = Math.min(bondNow(), (x.s == null ? S.season : x.s) * 52 + 30);
 }
-function lgAge(x) { return x.eta + Math.floor((bondNow() - x.fine) / 52); }
+function lgAge(x) { return naEta(x, x.fine); }
 function lgDur(w) { return !w ? '' : w < 9 ? 'qualche settimana' : w < 52 ? Math.round(w / 4.3) + ' mesi' : w < 104 ? 'più di un anno' : Math.floor(w / 52) + ' anni'; }
 function lgFiglio(x) { return V().figli.filter(f => f.con === x.n); }
 function lgExTxt(a) { const x = lgExBy(a.n); if (!x || (x.g && a.g && x.g !== a.g) || (S.vita.partner && S.vita.partner.n === a.n)) return a.ex ? 'vi siete visti per un po\'' : ''; return 'siete stati insieme' + (x.dur ? ' per ' + lgDur(x.dur) : '') + (x.s != null ? ' (fino ' + vtFine(x) + ')' : ''); }
@@ -86,7 +86,7 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
 
 /* ---------- dove vivi ---------- */
 { const _ah = vaAtHome; vaAtHome = function () {
-  const v = VF(), pl = vitaWho() === 'player', far = pl && ageNow() >= 14 && myClub() && vaParKm() > 90;
+  const v = VF(), pl = vitaWho() === 'player', far = pl && ageNow() >= 14 && myClub() && vaParKm() > 80;
   if (v.partner && v.partner.conv) return false;
   if (pl && S.player.status === 'youth') return !far;   // finché sei nelle giovanili: con i tuoi, o nel convitto se la società è lontana
   if (far) { if (ageNow() >= 18) v.outH = true; return false; }
@@ -207,7 +207,7 @@ function lgWeek() {
   if (v.tra && (!pa || pa.n !== v.tra.p)) v.tra = null;
   if (v.tra) { const w = now - v.tra.at; if (w >= 4 && !v.tra.z && go('lg_colpa', 0.35)) return; if (w >= 6 && v.tra.z && go('lg_scop', 0.022)) return; if (w > 90) v.tra = null; return; }
   if (!pa && !v.cotta && a <= 60 && ok('lg_notte', 16) && go('lg_notte', a <= 35 ? 0.014 : 0.006)) return;
-  if (pa && !pa.fq && pa.eta + vitaAge(pa.since) >= 18 && now - pa.since >= 30) {
+  if (pa && !pa.fq && naEta(pa, pa.since) >= 18 && now - pa.since >= 30) {
     if (a <= 60 && ok('lg_tenta', 90) && go('lg_tenta', 0.0025 * (pa.v < 45 ? 3 : pa.v < 62 ? 1.6 : 1) * (pa.dist ? 1.6 : 1))) return;
     if (ok('lg_luilei', 260) && go('lg_luilei', (pa.v < 40 ? 0.007 : pa.v < 58 ? 0.0015 : 0.0002) * (pa.dist ? 1.8 : 1))) return;
   }

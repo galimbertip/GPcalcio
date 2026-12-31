@@ -186,7 +186,7 @@ function natWeekAll() {
     if (Y % 4 === 0) { const host = NT_HOST[Y] && NT_HOST[Y][0], cp = qs.find(c => c.id === 'qeu'); let t = cp ? ntQualified(cp) : []; if (host && !t.includes(host)) t.unshift(host); N.tour.push(ntTour('Europeo ' + Y, t.slice(0, 24), NT_TOUR_W, 1));
       N.tour.push(ntTour('Coppa America ' + Y, ntConf('CONMEBOL').concat(['USA', 'MEX', 'CAN', 'CRC', 'JAM', 'PAN']), NT_TOUR_W, 0)); }
     const nlA = N.comps.filter(c => c.nl === 'A'); if (nlA.length) { const f4 = nlA.flatMap(c => c.groups.map(g => ntSorted(g)[0])).slice(0, 4); if (f4.length === 4) { const T = { name: 'Finale di Nations League', teams: f4, weeks: [41, 41.5], big: 0, groups: [], ko: [], st: 'ko', alive: f4, winner: null }; N.tour.push(T); lines.push(...ntTourStep(T, 41.5)); } }
-    if (qs.length) addMsg('Notizie', 'Nazionali: chi va al torneo', N.tour.filter(T => T.st === 'grp').map(T => `${T.name}: ${T.teams.map(ntName).join(', ')}.`).join('\n\n') + (N.tour.some(T => T.teams.includes('ITA')) ? '' : (Y % 2 === 0 ? '\n\nL\'Italia resta a casa.' : '')));
+    if (qs.length) addMsg('Notizie', 'Nazionali: chi va al torneo', N.tour.filter(T => T.st === 'grp').map(T => `${T.name}: ${T.teams.map(ntName).join(', ')}.`).join('\n\n') + (Y % 2 ? '' : rdNaz3().filter(n => !N.tour.some(T => T.teams.includes(n)) && NT[n] && (n === 'ITA' || qs.some(c => c.groups.some(g => (g.teams || g.t || []).some(z => (z.c || z) === n))))).map(n => `\n\n${ntName(n)}: resta a casa.`).join('')));
   }
   // Coppa d'Africa (gennaio, anni dispari)
   if (Y % 2 === 1 && w === NT_AFC_W[0]) { const T = ntTour('Coppa d\'Africa ' + Y, ntConf('CAF'), NT_AFC_W, 1, 'CAF'); N.tour.push(T); ntAfconAway(); }
@@ -211,9 +211,9 @@ function ntAfconAway() {
 }
 function ntAway(x) { return x && x.away && x.away >= S.season * 60 + S.week; }
 function ntNews(lines, w) {
-  const it = lines.filter(l => l[1] === 'ITA' || l[2] === 'ITA'), user = ntUserPlays(lines);
+  const N = rdNaz3(), user = ntUserPlays(lines), mie = l => N.includes(l[1]) || N.includes(l[2]), it = lines.filter(mie), chi = N.filter(n => it.some(l => l[1] === n || l[2] === n));   // V.0.162.0: la nazionale del paese dove giochi e quelle dei tuoi passaporti
   const fmt = l => `${ntName(l[1])} – ${ntName(l[2])} ${l[3]}-${l[4]}${l[5] ? ' (rigori: ' + ntName(l[5]) + ')' : ''}`;
-  if (it.length && !user) addMsg('Notizie', 'Italia: ' + it.map(l => fmt(l).replace(/^.* – /, m => m)).length + ' partite', it.map(l => l[0] + ': ' + fmt(l)).join('\n'));
+  if (it.length && !user) addMsg('Notizie', chi.map(ntName).join(' e ') + ': ' + (it.length === 1 ? '1 partita' : it.length + ' partite'), it.map(l => l[0] + ': ' + fmt(l)).join('\n'));
 }
 // da calciatore: la Nazionale maggiore gioca le partite vere dell'Italia
 function ntUserPlays(lines) {

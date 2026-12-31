@@ -2229,6 +2229,30 @@ Misurato su 20 stagioni simulate, prima e dopo.
 - `uiFace({ vi })` mostra un ritratto preciso. `fTd`: per l'Asia orientale i volti più vicini sono gli ambrati, non i più scuri.
 - Corretto: in una partita nuova il gemello identico poteva avere per un momento un volto diverso dal tuo.
 
+## V.0.162.0 — Data e luogo di nascita, vivere all'estero
+Riunisce le correzioni del controllo notturno del 31/12 e le segnalazioni di Paolo (nate come 0.160-0.162 in un'altra sessione; nei commenti dei file nuovi restano quei numeri).
+
+### Compleanni e testi dei bambini
+- Compleanni (`js/life.js`): `vaBd(o)` dà a ogni genitore e amico una settimana fissa, ricavata da `id` e nome (niente dati nuovi nei salvataggi); l'età annunciata è quella della scheda, `vaAge(nato)`. `vaWeek` li propone prima delle altre situazioni. Da giugno a metà settembre l'invito non passa da scuola (`d.vac`).
+- `festa` ricorda in `d.out` se non potevi giocare: in quel caso `memOnChoice` non prepara la punizione del mister.
+- `amico`: lo dice e lo firma il compagno che parte. `legame`: `d.same` se sei ancora nella stessa società; chi ti allena ancora non è un vecchio istruttore (`bondIsNear`).
+- `plCat()` (`js/giovani.js`): «nei Pulcini», «negli Esordienti» secondo la categoria in cui giochi. Alle elementari «Scuola» è firmata da un maestro o una maestra (`js/persone.js`).
+- `clubMarketHTML`: senza movimenti dice che non ce ne sono, invece di restare vuota.
+
+### Data e luogo di nascita per tutti
+- `js/nascita.js`: due colonne per ogni personaggio, `dn` (giorno) e `lu` (luogo), ricavate da chi è e poi salvate. Completare i 113.000 dell'anagrafe richiede circa 0,3 secondi, una volta sola.
+- Anagrafe (`js/db.js`): nella riga il giorno prende il posto dell'anno × 100 (sotto 100.000 è un giorno, sopra una riga di prima: `dbNato`), il luogo si aggiunge in fondo. L'anagrafe compressa cresce di circa il 23%.
+- L'età è quella del calendario (`nsEta`); gli allenatori, nati tutti il 1° settembre, sono distribuiti sull'anno senza cambiare l'età di oggi.
+- Luoghi: nei dilettanti due su tre nascono nella città della società, più in alto soprattutto nelle città grandi del loro paese; `NS_CITTA` per i paesi senza campionati nel gioco.
+- Persone della vita: `nato`, `b` o `nb` è la settimana di nascita; `v.nas` tiene la stessa data a chi passa da amico ad amore a ex. I gemelli hanno la stessa data. `vaBd(o)` sostituisce la settimana di compleanno della V.0.160.0.
+- Sistemato: il trasloco all'estero con chi ami non segnava il paese della casa nuova.
+
+### Crescere in un altro paese
+- Posizioni: `orTab` usava per le città senza coordinate il centro del primo girone (quello largo: tutta la Baviera nello stesso punto), ora quello dell'ultimo, il più locale; `tools/build_citta.py` tiene le città fino a 300 km dal centro e scarta solo quelle entro 6 km. `js/citta.js` passa da 172 a 212 KB. I salvataggi si riallineano in `rdMigra`.
+- `js/radici.js`: `orPers`, vivai esteri con seconde generazioni (`rdStran`), cognome da nubile (`cn`), nazionalità dei parenti, amici del posto (`pl`), alloggio (`rdCasa`, `v.all`), notizie del paese (`rdWeek`, `RD_SOLO_ITA`).
+- Soglia unica di 80 km per dire che vivi altrove (prima 80 e 90: in mezzo il gioco ti dava in due posti).
+- Gli allenatori italiani all'estero sono pochi e restano italiani; le amichevoli del giovedì si giocano con squadre vicine dello stesso paese.
+
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
   - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0), ~~Emilia-Romagna~~ (V.0.113.0), ~~Toscana~~ (V.0.114.0), ~~Umbria~~ (V.0.104.0, senza Terza), ~~Marche~~ (V.0.115.0), ~~Lazio~~ (V.0.116.0), ~~Abruzzo~~ e ~~Molise~~ (V.0.117.0, in Molise non c'è la Terza), ~~Campania~~ (V.0.118.0), ~~Puglia~~ (V.0.119.0), ~~Basilicata~~ (V.0.105.0, controllata in V.0.120.0: non c'è la Terza), ~~Calabria~~ (V.0.120.0), ~~Sicilia~~ (V.0.121.0), ~~Sardegna~~ (V.0.122.0). Dove Promozione e Prima sono parziali si completano nello stesso giro.

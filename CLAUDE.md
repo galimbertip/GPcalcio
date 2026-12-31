@@ -5,7 +5,7 @@ Gioco di calcio «una vita intera» di Paolo (GPverse). Il protagonista può ess
 ## Regole di Paolo (sempre)
 - **Rispondi sempre in italiano.**
 - **Marchio GPverse**: ogni file inizia con un commento che lo firma (`/* GPverse · Novanta — … */`); nell'app compare GPverse (titolo, messaggi «GPverse»).
-- **Versione V.major.minor.patch** (oggi V.0.161.0). All'avvio, se la versione è cambiata, l'app mostra le novità (`GP_NEWS` in `js/ui.js`).
+- **Versione V.major.minor.patch** (oggi V.0.162.0). All'avvio, se la versione è cambiata, l'app mostra le novità (`GP_NEWS` in `js/ui.js`).
 - **Ogni funzione deve funzionare in tutte le modalità** (calciatore, allenatore, DS/dirigente, presidente, procuratore) o essere chiaramente limitata a una.
 - **App leggera**: niente librerie, attenzione alle prestazioni (migliaia di club, settimane simulate in un attimo). Le categorie basse e i paesi non seguiti sono «solo risultati» (`lgMode` in `js/db.js`); anche con «Tutto giocato» le rose si fermano a `LG_DEEP`.
 - **Errori parlanti in tutte le app GPverse**: ogni errore dà a Paolo un codice (`NV-0.139.1-401-32.386`; 1xx connessione, 2xx dispositivo, 3xx salvataggio, 4xx programma). Sta in `js/errori.js` (autonomo, primo script; nelle altre app si copia e si cambia `GP_ERR_APP`). Quando Paolo manda un codice: `node tools/errore.js CODICE`. Mai un `catch` muto su ciò che blocca il giocatore: si chiama `gpErr(numero, errore)`; un tipo nuovo si aggiunge a `GP_ERR`.
@@ -13,7 +13,7 @@ Gioco di calcio «una vita intera» di Paolo (GPverse). Il protagonista può ess
 - Dopo ogni versione si dice «aggiornato», mai «pubblicato».
 
 ## Struttura
-- `index.html` carica gli script **in ordine** (in fondo: … `rivale, campo, execui, trattative, patrimonio, panchine, comune, letture, volto, dati, hof, merch, conti, affetti, ragazzi, legami, persone, pesi, citta, origini, forza, contratto, tentazioni, momenti, scheda, gemelli, aspetto, sincro, schermo`; `schermo.js` resta sempre ultimo). I file sono script classici: le `function` dichiarate sono globali e si possono riassegnare.
+- `index.html` carica gli script **in ordine** (in fondo: … `rivale, campo, execui, trattative, patrimonio, panchine, comune, letture, volto, dati, hof, merch, conti, affetti, ragazzi, legami, persone, pesi, citta, origini, forza, contratto, tentazioni, momenti, scheda, gemelli, aspetto, nascita, radici, sincro, schermo`; `schermo.js` resta sempre ultimo). I file sono script classici: le `function` dichiarate sono globali e si possono riassegnare.
 - `js/engine.js` motore (stato `S`, `GAME`, settimane: 1 = 1° settembre, `END_WEEK` 40 fine stagione, `JULY_W` 44); `js/data.js` dati italiani (`TIERS`, club, `AMA_CLUBS`); `js/wdata.js` campionati esteri **generato** da `tools/build_world.py` (non modificarlo a mano); `js/db.js` anagrafe giocatori (`DB`), mercato delle IA; `js/ui.js`, `js/coachui.js`, `js/execui.js` interfacce (`VIEWS`/`BIND`, `CVIEWS`, `XVIEWS`/`XBIND`); `js/flow.js` il flusso della settimana (posta → partita → avanti).
 - Le novità recenti stanno quasi sempre in un file proprio che **avvolge** funzioni esistenti:
   ```js
@@ -49,6 +49,12 @@ Per confrontare squadre e campionati di paesi diversi si usa `js/forza.js`, mai 
 ### La scheda delle persone (V.0.158.0)
 `js/scheda.js`: prima di scrivere un testo su qualcuno si chiede alla sua scheda, `pgOf(tipo, o)` (tipi `gen fr kid pa co am ps ex`): `pgConTe` vivete insieme?, `pgCasa` dove vive, `pgOcc` cosa fa, `pgNo` perché non può venire. Mai «lavora», telefonate o visite scritti a mano senza guardarla. Un dato nuovo su una persona si aggiunge lì. Gemelli in `js/gemelli.js`: `o.gm` il tuo, `o.gf` l'altro gemello, `o.om` identici; prova con un quarto numero (`node tests/schede.js 5 12 10 1`: tutti gemelli). Sotto i 13-14 anni ogni evento di famiglia e amici ha la sua versione da bambino. `pgOk` ferma le situazioni che contraddicono la scheda. Prova: `node tests/schede.js 5 12 25` (età inizio, età fine, vite) → atteso `fermate 0, incongruenze 0, errori 0`.
 
+### Data e luogo di nascita (V.0.162.0)
+`js/nascita.js`: ogni personaggio ha `o.dn` (giorno di nascita, giorni dal 1° gennaio 1900) e `o.lu` (luogo, all'estero `Città|PAE`); si leggono con `nsTxt(o)`. In anagrafe li completa `nsFill(x)` e si salvano nelle righe di `js/db.js`: l'età è sempre `plEta(x)`, e chi cambia `x.nato` a mano mette `x.dn = null`. Per chi ami, amici ed ex l'età è `naEta(o, da)` o `pgEta(tipo, o)`, mai `o.eta + …` scritto a mano. Il compleanno di una persona è `vaBd(o)`. Prova: `node tests/nascite.js 9` (anche `30 FRA Lyon`) → atteso `problemi 0`.
+
+### Vivere in un altro paese (V.0.162.0)
+`js/radici.js`: un nome nuovo si chiede a `orPers(club)`, mai `pick(NOMI) + pick(COGNOMI)`; `rdPaese()` è il paese di cui parlano i giornali, `rdNaz3()` le nazionali che interessano; una notizia solo italiana si aggiunge a `RD_SOLO_ITA`. Un amico nuovo trovato lontano da casa ha `pl` (dove abita). Dove dormi lo dice `lgCasa()` (`t` in breve, `d` i dettagli). Vivi altrove da 80 km in su, la stessa soglia ovunque. Le città estere senza posizione valgono il centro del loro girone più locale: dopo ogni raccolta si rifà `js/citta.js`. Prova: `node tests/estero.js 16 GER Augsburg` → atteso `problemi 0`.
+
 ### Persone e firme (V.0.146.0)
 `js/persone.js`: nessuno scrive in Posta senza nome. `addMsg` passa da `pnSign`: un mittente generico nuovo (un ufficio, un ente) si aggiunge a `PN_OFF`, chi non è una persona a `PN_VOCI`, un argomento che spetta a un altro a `PN_COMP`. Nel codice il mittente originale è `m.f0 || m.from`. Chi ami si mostra con `pnLove(o)` e `pnLoveFace(o, età)`, mai con il solo nome. Un evento senza testo (`b` vuoto) non parte: ciò che serve al testo si prepara in `prep`, che torna `null` se non c'è niente da decidere. Prova: `node tests/firme.js pl_A 1.1` → atteso `senza nome 0`.
 
@@ -73,6 +79,9 @@ Le migrazioni stanno in `js/dati.js` (wrapper su `migrate`, flag `S.migXXXX`). S
 - Esteri: `data/leagues/*.json` + `tools/build_world.py` → `js/wdata.js`. Le categorie inferiori estere sono **generate** (config `GEN`/`GEN_PAT`, città da `pip install geonamescache`): vanno sostituite pian piano con i club veri (Wikipedia, siti federali, Tuttocampo). Le leghe aggiunte hanno il flag `gen` e stanno in fondo a `FXL`, così l'indice dei gironi dei salvataggi non cambia. **Paese con i club veri** (Inghilterra V.0.125.0, Scozia V.0.126.0, Germania V.0.127.0 e Spagna V.0.128.0 fino al sesto livello, Francia V.0.129.0 fino al settimo, Portogallo V.0.130.0 fino all'ottavo, con serie distrettuali in gran parte 2024/25, Olanda V.0.131.0 fino al decimo, senza zone, Belgio V.0.132.0 fino al nono, con le ali fiamminga e vallona nei livelli nazionali: `fam` senza `zona`, Turchia V.0.133.0 fino al sesto, chiusa per province, Svizzera V.0.134.0 fino al nono, chiusa per associazioni regionali, Austria V.0.136.0 fino all'undicesimo, chiusa per regioni, ognuna con il suo ultimo livello, Grecia V.0.138.0 fino al settimo, chiusa per federazioni locali EPS, in gran parte 2025/26, Repubblica Ceca V.0.139.0 solo terzo e quarto livello, sotto ancora generata: resta in `GEN`; Danimarca V.0.156.0 fino al dodicesimo, chiusa per unioni regionali, da dbu.dk (`/resultater/raekkesoeg/`, `/Raekke/ID`, `/pulje/ID`, `/klub/ID/klubinfo`); Croazia V.0.157.0 fino all'ottavo, chiusa per le cinque zone della 3. NL, da RSSSF 2025/26 con promozioni e retrocessioni applicate; `sig` = lettera delle squadre dalla terza in giù): i livelli nuovi stanno in `data/leagues/XXX.json` con `rv: 1` (e `rv` anche sul paese, da alzare a ogni nuova raccolta), i gironi hanno `at: [lat, lon]` (e, se la piramide è divisa per zone, `zona`, `retro`, `fam`; `prima: 1` per i gironi già veri in un livello che diventa `rv`; `casa` sui club dei livelli nazionali e `parent` sulle seconde squadre, `false` se il club non è professionistico, `terza` per le « C»; se sotto un livello nazionale le zone sono chiuse, come in Spagna, i gironi nazionali hanno `zona: ''` e solo `retro`), e il paese esce da `GEN`; le partite già iniziate si convertono da sole (`fxRealize` in `js/abroad.js`).
 - Italia completa fino alla Terza, regione per regione (V.0.122.0). Ancora da raccogliere: i club veri di tutte le categorie estere; i campionati giovanili di ogni paese.
 
+## Controllo notturno
+Ogni notte un'altra sessione («Novanta: controllo quotidiano») prova il gioco, e Paolo a volte le chiede anche correzioni. Non può scrivere sul repo: prima di cominciare una versione si legge la sua ultima conversazione (`list_triggers` → `last_run.session_id` → `list_events`) e si uniscono qui le sue modifiche.
+
 ## Prove (da fare prima di ogni commit)
 ```bash
 node tests/doppioni.js           # atteso: doppioni 0
@@ -83,6 +92,8 @@ node tests/audit.js ds_C 1.1     # DS in C
 node tests/audit.js pr_ecc 1.1   # presidente in Eccellenza
 node tests/audit.js co_pro 1.1
 node tests/audit.js pl_ecc 1.1
+node tests/nascite.js 9          # data e luogo di nascita: problemi 0
+node tests/estero.js 16 GER Augsburg   # crescere all'estero: problemi 0
 node tests/schede.js 5 12 25     # le persone: incongruenze 0 (anche 13 18 20 e 24 45 4)
 ```
 Atteso: `eccezioni 0 | console.error 0 … con errori 0` (contano anche i warning). Ognuno dura 40-80 secondi.
@@ -104,7 +115,7 @@ Per guardare una schermata: un piccolo script Playwright che apre `http://localh
 - Sul computer serve `gpverse-engine` nella cartella personale (o la variabile `GPVERSE_ENGINE`) e la chiave salvata con `client/salva_chiave.py`. La chiave non va mai scritta nel progetto.
 
 ## Rilascio di una versione (sempre in quest'ordine)
-1. **Versione**: `sed -i 's/V\.0\.161\.0/V.0.162.0/g' sw.js index.html manifest.webmanifest README.md` e `sed -i "s/version: 'V.0.161.0'/version: 'V.0.162.0'/" js/engine.js`.
+1. **Versione**: `sed -i 's/V\.0\.162\.0/V.0.163.0/g' sw.js index.html manifest.webmanifest README.md` e `sed -i "s/version: 'V.0.162.0'/version: 'V.0.163.0'/" js/engine.js`.
 2. **DESIGN.md**: nuova sezione `## V.x.y.z — titolo` subito prima di `## Roadmap`; barra le voci fatte della roadmap.
 3. **Novità**: voce in cima a `const GP_NEWS = [` in `js/ui.js` (`['V.x.y.z', ['frase', 'frase']]`), scritta per il giocatore.
 4. **Prove**: audit sopra + `tools/check_page.py`.

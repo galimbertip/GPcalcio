@@ -58,10 +58,10 @@ for nat in sorted(cities):
         at = None if nat in ('WAL', 'BIH', 'KAZ', 'SLO', 'SVK', 'HUN', 'BUL', 'ALB', 'LVA', 'ISR', 'MKD', 'MNE', 'LUX', 'EST', 'GEO', 'ISL', 'FIN', 'DEN') else z['at']   # paesi piccoli, gironi larghi: la città vera, non il centro
         if at:
             d = lambda x: math.hypot((x[1] - at[0]) * 111, (x[2] - at[1]) * 70)
-            l = [x for x in l if d(x) < 90]
+            l = [x for x in l if d(x) < 90] or [x for x in l if d(x) < 300]   # V.0.162.0: un girone può coprire mezza nazione (Cham è a 130 km dal centro della Bayernliga)
             if not l: continue
             b = min(l, key=d)
-            if d(b) < 12: continue          # basta il centro del girone
+            if d(b) < 6: continue           # basta il centro del girone più locale (orTab prende l'ultimo)
         else:
             if not l:
                 no += 1

@@ -20,7 +20,7 @@ function comTown(c) {   // il paese della società: a volte nei dati c'è il cap
 function comOn(c) { return !!(c && !c.nat && c.parent == null && c.tier >= 3); }
 function comCid() { const id = typeof trMyCid === 'function' ? trMyCid() : null; return id != null && comOn(club(id)) ? id : null; }
 function comPres() { return S.mode === 'exec' && typeof P_ === 'function' && P_() && typeof presCid === 'function' && presCid() === comCid(); }
-function comNome() { return pick(NOMI) + ' ' + pick(COGNOMI); }
+function comNome() { return orPers(); }
 function COM() {
   const cid = comCid(); if (cid == null) return null;
   if (!S.com || S.com.cid !== cid) { const c = club(cid);

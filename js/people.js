@@ -365,7 +365,7 @@ function bondConseq(now, who) {
     const b = far.length ? pick(far) : null;
     const cn = b && b.c != null && club(b.c) ? club(b.c).name : '';
     if (b) S.bondCd['k' + b.k] = now;
-    if (b && who === 'player' && typeof spawnEvent === 'function' && !S.msgs.some(m => m.type === 'event' && m.state === 'open')) spawnEvent(EVENTS.find(e => e.k === (b.v > 0 ? 'legame' : 'legameNeg')), { key: b.k, name: b.n, club: cn, t: b.t });
+    if (b && who === 'player' && typeof spawnEvent === 'function' && !S.msgs.some(m => m.type === 'event' && m.state === 'open')) spawnEvent(EVENTS.find(e => e.k === (b.v > 0 ? 'legame' : 'legameNeg')), { key: b.k, name: b.n, club: cn, t: b.t, same: !!(myClub() && b.c === myClub().id) });
     else if (b && who !== 'player') { bondAdd(b.k, b.v > 0 ? 4 : -2); addMsg(b.n, b.v > 0 ? 'Un saluto da ' + b.n : b.n + ' parla di te', b.v > 0 ? `${b.n}, che hai conosciuto al ${cn}, ti scrive per sapere come va. Se vuoi, rispondi dalla pagina Carriera (Legami).` : `In un'intervista ${b.n} (al ${cn} non era finita bene) ti tira una frecciata. Puoi provare a chiarire dalla pagina Carriera (Legami).`); }
   }
   // 2) un amico ti segnala alla sua società; il vecchio mister ti vuole (calciatore)
@@ -389,6 +389,7 @@ function bondConseq(now, who) {
 }
 function bondIsNear(b) {
   if (b.db != null && typeof mates === 'function' && (!S.mode || S.mode === 'player')) return mates().some(x => x.id === b.db || x.db === b.db);
+  if (b.t === 'mister' && (!S.mode || S.mode === 'player') && myClub()) return misterName() === b.n;   // ti allena ancora lui
   if (b.t === 'pres' || b.t === 'ds') { const h = S.mode === 'coach' ? S.coach : S.exec; return h && h.job && h.job.clubId === b.c; }
   return false;
 }
@@ -436,6 +437,7 @@ const MEMO = { 'lite:0': [4, 9, 'liteOk'], 'lite:1': [3, 8, 'liteKo'], 'intervis
 const MEMO_FREE = ['combineIndagine', 'sponsorEsito', 'vRecita', 'vSuoceri', 'vAnniv', 'vLavlei', 'pagellaKo', 'pagellaOk'];   // non serve una squadra
 function memOnChoice(evk, idx, d) {
   const M = MEMO[evk + ':' + idx]; if (!M || typeof evLater !== 'function') return;
+  if (evk === 'festa' && d && d.out) return;   // la partita non l'avresti giocata comunque
   evLater(rint(M[0], M[1]), 'mem:' + M[2], Object.assign({}, d || {}));
   if (evk === 'lite' && d && d.id != null && typeof mateById === 'function') { const x = mateById(d.id); if (x) relAdd(x, idx === 0 ? 12 : idx === 1 ? -25 : -5); }
 }

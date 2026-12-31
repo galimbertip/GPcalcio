@@ -37,7 +37,7 @@ function orgFollowWeek() {
     jobOffer(c.id, 'S', 'vice', `Sono ${F.n}. ${F.why === 'sack' ? 'Dopo l\'esonero ho trovato squadra' : 'Ho firmato'} al ${c.name}: voglio te come vice, come prima.`); return; }
   // a fine stagione il mister bravo può andare in un club più grande, e chiederti di seguirlo
   if (j && (j.role === 'vice' || j.role === 'collab') && S.week === END_WEEK && !F && co.mfid >= 70 && typeof teamPosition === 'function') { const comp = jobComp(), pos = teamPosition(), n = comp ? comp.teams.length : 16;
-    if (pos && pos <= n / 3 && R() < 0.3) { const old = j.npc; co.stwFollow = { n: old, at: bondNow() + 2, why: 'up' }; j.pendingNpc = pick(NOMI) + ' ' + pick(COGNOMI);
+    if (pos && pos <= n / 3 && R() < 0.3) { const old = j.npc; co.stwFollow = { n: old, at: bondNow() + 2, why: 'up' }; j.pendingNpc = orPers();
       addMsg('Mister ' + old, 'Il mister va via', `${old}: «Ho ricevuto un'offerta da un club più importante e la accetto. Ti chiamo appena so se posso portarti con me.»`); } }
 }
 { const _sw = staffWeek; staffWeek = function () { const r = _sw.apply(this, arguments); try { orgFollowWeek(); } catch (x) { console.error(x); } return r; }; }

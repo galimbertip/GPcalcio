@@ -12,7 +12,7 @@ function rgC() {   // la storia da ragazzi di adesso; quelle dei salvataggi di p
   if (c.st == null) { c.eta = Math.max(RG_MIN, ageNow() - vitaAge(c.at || bondNow())); c.at = c.at || bondNow(); c.v = 52 + (c.v || 0) * 6; c.st = 1; }
   c.tp = c.tp || []; c.cd = c.cd || {}; return c;
 }
-function rgAge(c) { return c.eta + vitaAge(c.at); }
+function rgAge(c) { return naEta(c, c.at); }
 function rgFx(dv, o) {
   const c = rgC(), r = vitaFx(o || {});
   if (c && dv) { c.v = clamp(c.v + dv, 0, 100); r._r = (r._r || '') + ` (tu e ${c.n}: ${dv > 0 ? '+' : ''}${dv})`; }

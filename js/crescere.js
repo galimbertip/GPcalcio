@@ -10,10 +10,10 @@
 { const ev = EVENTS.find(e => e.k === 'legame'); if (ev) {
   const kid = d => (!S.mode || S.mode === 'player') && typeof ageNow === 'function' && ageNow() < 12 && d.t === 'mister';
   const t0 = ev.t, b0 = ev.b; ev.t = (c, d) => kid(d) ? 'Il tuo vecchio istruttore' : t0(c, d);
-  ev.b = (c, d) => kid(d) ? `${d.name}, il tuo istruttore al ${d.club}, ti incontra ${pick(['al parco', 'fuori da scuola', 'al supermercato con la mamma'])}: «Ciao campione! Ti diverti ancora con il pallone?»`
+  ev.b = (c, d) => kid(d) ? `${d.name}, ${d.same ? 'che ti allenava prima' : 'il tuo istruttore ai tempi del ' + d.club}, ti incontra ${pick(['al parco', 'fuori da scuola', 'al supermercato con la mamma'])}: «Ciao campione! Ti diverti ancora con il pallone?»`
     : b0(c, d).replace('eri uno dei miei.»', ageNow() < 18 ? 'eri uno dei ragazzi più bravi che ho allenato.»' : 'eri uno dei giocatori su cui contavo di più.»');
   const o = ev.o.map(x => x.slice());
-  ev.o = [[(c, d) => kid(d) ? 'Gli racconti della tua squadra nuova' : o[0][0], (c, m) => kid(m.data) ? (bondAdd(m.data.key, 8), { morale: 3, _r: 'Ti ascolta tutto, poi ti scompiglia i capelli: «Bravo, continua così.»' }) : o[0][1](c, m), o[0][2]],
+  ev.o = [[(c, d) => kid(d) ? (d.same ? 'Gli racconti come va quest\'anno' : 'Gli racconti della tua squadra nuova') : o[0][0], (c, m) => kid(m.data) ? (bondAdd(m.data.key, 8), { morale: 3, _r: 'Ti ascolta tutto, poi ti scompiglia i capelli: «Bravo, continua così.»' }) : o[0][1](c, m), o[0][2]],
     [(c, d) => kid(d) ? 'Lo saluti, un po\' timido' : o[1][0], (c, m) => kid(m.data) ? (bondAdd(m.data.key, 2), { _r: '«Ciao!» e poi via di corsa.' }) : o[1][1](c, m), o[1][2]],
     [(c, d) => kid(d) ? 'Fai finta di non vederlo' : o[2][0], (c, m) => kid(m.data) ? (bondAdd(m.data.key, -2), { _r: 'Ti ha visto lo stesso, e sorride.' }) : o[2][1](c, m), o[2][2]]]; } }
 

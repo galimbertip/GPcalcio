@@ -27,7 +27,7 @@ function dbNewPlayer(o) {
   const age = o.age, cur = interp(AGE_CURVE, age);
   const pa = clamp(o.ovr / cur * (age < 24 ? rnd(0.98, 1.15) : rnd(0.99, 1.04)), o.ovr, 99);
   const x = { id, nome: o.nome || pick(NOMI), cognome: o.cognome || pick(COGNOMI), ruolo, lato: o.lato || (ruolo === 'P' ? 'c' : pick(ruolo === 'A' ? ['s', 'c', 'd'] : ['s', 'c', 'c', 'd'])),
-    nato: Math.round((S.season + 0.67 - age - R() * 0.95) * 100) / 100, pa: Math.round(pa * 10) / 10, at, cl: o.cl == null ? -1 : o.cl, ct: o.ct || rint(1, 3), js: o.js != null ? o.js : (S.week > END_WEEK ? S.season + 1 : S.season), h: [] };
+    nato: Math.round((S.season + 0.67 - age - R() * 0.99) * 100) / 100, pa: Math.round(pa * 10) / 10, at, cl: o.cl == null ? -1 : o.cl, ct: o.ct || rint(1, 3), js: o.js != null ? o.js : (S.week > END_WEEK ? S.season + 1 : S.season), h: [] };
   x.ovr = plOvr(x);
   DB.pl[id] = x;
   if (DB._idx && x.cl >= 0) { if (!DB._idx.has(x.cl)) DB._idx.set(x.cl, []); DB._idx.get(x.cl).push(x); }
@@ -218,10 +218,10 @@ function dbHireCoach(cid, job, youth) {
   const c = club(cid), lv = coachLevel(c.tier) - (youth ? 2.5 : 0), naz = c.nat || 'ITA';
   // mai richiamare chi è appena stato mandato via dallo stesso club (prima l'esonerato poteva tornare subito al suo posto)
   const ok = z => Math.abs(coachQ(z) - lv) < 3.5 && !z.h.some(h => h[1] === cid && h[0] >= S.season - 1);
-  let z = null;
-  if (naz !== 'ITA') { const m = fcBy(), it = 0.1 * (m.get('ITA') || []).length, own = (m.get(naz) || []).length; if (it && R() < it / (it + own + 1)) z = fcTake('ITA', ok); }   // V.0.25.7: all'estero allenatori del paese, qualche italiano
+  let z = null, ita = false;
+  if (naz !== 'ITA') { const m = fcBy(), it = 0.1 * (m.get('ITA') || []).length, own = (m.get(naz) || []).length; if (it && R() < Math.min(0.05, it / (it + own + 1))) ita = !!(z = fcTake('ITA', ok)); }   // V.0.25.7: all'estero allenatori del paese, qualche italiano
   z = z || fcTake(naz, ok) || dbNewCoach({ level: lv, youth, name: c.nat && typeof natPerson === 'function' ? natPerson(c.nat) : null });
-  z.naz = naz;
+  z.naz = z.naz || (ita ? 'ITA' : naz);   // V.0.162.0: un italiano all'estero resta italiano
   z.cl = cid; z.job = job; z.since = S.season; if (CO_IX && CO_IXD === DB) CO_IX.set(cid + ':' + job, z);
   if (job === 'S') { c.coach = z.name; c.style = z.style; c.mod = z.mod; }
   dbTouch(); return z;
@@ -475,8 +475,10 @@ function atEnc(at, keys) { return keys.map(k => String.fromCharCode(40 + Math.ro
 function atDec(s, keys, q) { const o = {}; keys.forEach((k, i) => o[k] = (s.charCodeAt(i) - 40) / (q || 4)); return o; }
 // dati di mercato (V.0.7.0): ingaggio trattato, prestito, clausola rescissoria, percentuale sulla rivendita, precontratto
 function dbExt(x) { const o = {}; let n = 0; for (const k of ['w', 'ln', 'cr', 'so', 'pre', 'naz', 'gm', 'rb', 'fat', 'fd', 'str', 'ss', 'vt', 'vw', 'naz2', 'sty', 'hx', 'tro', 'ext', 'nc', 'away', 'yc', 'yk', 'ys']) if (x[k]) { o[k] = x[k]; n++; } return n ? o : 0; }
-function dbPlRow(x) { return [x.id, x.nome, x.cognome, x.ruolo, x.lato, Math.round(x.nato * 100), Math.round(x.pa * 10), atEnc(x.at, AK), x.cl, x.ct, x.js, x.h.flat(), (x.amico ? 1 : 0) | (x.mate ? 2 : 0), x.rit || 0, dbExt(x)]; }
-function dbCoRow(z) { return [z.id, z.name, z.style, z.mod, Math.round(z.nato * 100), CAK.map(([k]) => String.fromCharCode(40 + z.a[k] * 4)).join(''), z.cl, z.job, z.since, z.h.flat()]; }
+// V.0.161.0: al posto dell'anno di nascita il giorno (sotto 100.000: js/nascita.js), in fondo il luogo
+function dbPlRow(x) { nsFill(x); return [x.id, x.nome, x.cognome, x.ruolo, x.lato, x.dn, Math.round(x.pa * 10), atEnc(x.at, AK), x.cl, x.ct, x.js, x.h.flat(), (x.amico ? 1 : 0) | (x.mate ? 2 : 0), x.rit || 0, dbExt(x), x.lu]; }
+function dbCoRow(z) { nsFill(z); return [z.id, z.name, z.style, z.mod, z.dn, CAK.map(([k]) => String.fromCharCode(40 + z.a[k] * 4)).join(''), z.cl, z.job, z.since, z.h.flat(), z.lu]; }
+function dbNato(x, n, lu) { if (n < 1e5) { x.dn = n; x.nato = nsNato(n); } else x.nato = n / 100; if (lu) x.lu = lu; return x; }   // le righe di prima hanno l'anno × 100
 function dbHead() { return JSON.stringify({ g: DB.gid, n: DB.next, v: DB.v, tm: DB.tierMean, pl: 0, co: Object.values(DB.co).map(dbCoRow), nw: DB.news, tr: DB.tr || [] }); }
 function dbEncode() {
   return dbHead().replace('"pl":0', '"pl":' + JSON.stringify(Object.values(DB.pl).map(dbPlRow)));
@@ -485,13 +487,13 @@ let DB_ASY = 0;
 function dbDecHead(o) {
   const D = { gid: o.g, next: o.n, v: o.v || 1, tierMean: o.tm, pl: {}, co: {}, news: o.nw || [], tr: o.tr || [] };
   o.co.forEach(a => { const h = []; for (let i = 0; i < a[9].length; i += 3) h.push(a[9].slice(i, i + 3));
-    D.co[a[0]] = { id: a[0], name: a[1], style: a[2], mod: a[3], nato: a[4] / 100, a: atDec(a[5], CAK.map(c => c[0])), cl: a[6], job: a[7], since: a[8], h }; });
+    D.co[a[0]] = dbNato({ id: a[0], name: a[1], style: a[2], mod: a[3], nato: 0, a: atDec(a[5], CAK.map(c => c[0])), cl: a[6], job: a[7], since: a[8], h }, a[4], a[10]); });
   return D;
 }
 function dbDecPl(D, l) {
   l.forEach(a => { const h = []; for (let i = 0; i < a[11].length; i += 4) h.push(a[11].slice(i, i + 4));
-    const x = { id: a[0], nome: a[1], cognome: a[2], ruolo: a[3], lato: a[4], nato: a[5] / 100, pa: a[6] / 10, at: atDec(a[7], AK), cl: a[8], ct: a[9], js: a[10], h };
-    if (a[12] & 1) x.amico = 1; if (a[12] & 2) x.mate = 1; if (a[13]) x.rit = a[13];
+    const x = { id: a[0], nome: a[1], cognome: a[2], ruolo: a[3], lato: a[4], nato: 0, pa: a[6] / 10, at: atDec(a[7], AK), cl: a[8], ct: a[9], js: a[10], h };
+    dbNato(x, a[5], a[15]); if (a[12] & 1) x.amico = 1; if (a[12] & 2) x.mate = 1; if (a[13]) x.rit = a[13];
     if (a[14]) Object.assign(x, a[14]);
     x.ovr = Math.round(ovrOf(x.at, x.ruolo) * 10) / 10; D.pl[x.id] = x; });
 }

@@ -75,7 +75,7 @@ function scEndSeason(a) {
   if (up && socWho() === 'player') S.player.rep = clamp(S.player.rep + 1, 0, 100);
   // i talenti dell'anno: i più grandi passano ai provini
   const nT = Math.max(0, Math.round(tot / 60 + (s.aff ? 0.5 : 0) + R() - 0.5));
-  for (let i = 0; i < nT; i++) s.tal.push({ n: pick(NOMI) + ' ' + pick(COGNOMI), age: rint(9, 12), pot: rint(55, 90) + s.ric * 2, s: S.season });
+  for (let i = 0; i < nT; i++) s.tal.push({ n: orPers(), age: rint(9, 12), pot: rint(55, 90) + s.ric * 2, s: S.season });
   const ripe = s.tal.filter(t => t.age + (S.season - t.s) >= 12 && !t.done);
   if (ripe.length) bzSpawn('sc_talento', a, { t: ripe.sort((x, y) => y.pot - x.pot)[0].n });
   // l'affiliazione: chi ha un riconoscimento viene notato

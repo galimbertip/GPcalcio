@@ -42,8 +42,9 @@ EVENTS.push(
         ['Cuffie e silenzio, concentrato sulla partita', { cond: 1 }, 'Ognuno nel suo mondo. Almeno sei riposato.']] }
 );
 // da bambino: piccole storie, senza scelte da grandi
+function plCat() { const n = myClub() && youthCat(myClub()).name; return n ? affCap(sqArt(n, 'nei')) + ' ' + n : 'Alla nostra età'; }   // la categoria in cui giochi davvero
 const PO_KID = [
-  (d, par) => ['Il cartellino dimenticato', `${par ? par.r === 'papà' ? 'Papà' : 'La mamma' : 'A casa'} ride: il segretario ${d.pn} si è dimenticato i cartellini e prima della partita l'arbitro vi ha fatto mettere in fila per riconoscervi. «${plAge() < 10 ? 'Nei Pulcini' : 'Negli Esordienti'} succede anche questo.»`],
+  (d, par) => ['Il cartellino dimenticato', `${par ? par.r === 'papà' ? 'Papà' : 'La mamma' : 'A casa'} ride: il segretario ${d.pn} si è dimenticato i cartellini e prima della partita l'arbitro vi ha fatto mettere in fila per riconoscervi. «${plCat()} succede anche questo.»`],
   (d) => ['Il regalo del magazziniere', `${d.pn}, il magazziniere, ti ha regalato un paio di calzettoni della prima squadra. «Così ti abitui.» Li metti anche per dormire.`],
   (d, par) => ['In trasferta con le macchine', `Il pulmino della società è rotto: ${par ? (par.r === 'papà' ? 'papà' : 'la mamma') : 'un genitore'} porta in macchina te, ${plMate()} e ${plMate()}. Cantate per tutto il viaggio.`],
   (d) => ['La festa di fine allenamento', `${d.pn}, il segretario, ha portato le pizzette per tutti dopo l'allenamento: oggi compie gli anni e ha più di sessant'anni. Gli cantate «tanti auguri» in mezzo al campo.`]
@@ -51,7 +52,7 @@ const PO_KID = [
 { const _ow = orgWeek; orgWeek = function () {
   const m = orgMine(); if (!m || m.role !== 'player') return _ow.apply(this, arguments);
   if (vitaOpen() || R() > 0.025) return; const c = club(m.cid); if (!c) return; const F = figsOf(c.parent != null ? c.parent : m.cid), t = orgTier(c), a = plAge(), f = k => F[k];
-  const who = r => f(r) || { n: pick(typeof VITA_NM_OLD !== 'undefined' ? VITA_NM_OLD : ['Franco']) + ' ' + pick(COGNOMI), since: S.season - rint(5, 30) };
+  const who = r => f(r) || { n: c.nat ? orPers(c) : pick(typeof VITA_NM_OLD !== 'undefined' ? VITA_NM_OLD : ['Franco']) + ' ' + pick(COGNOMI), since: S.season - rint(5, 30) };
   // V.0.83.0: niente doppioni. Ogni storia torna al massimo ogni due stagioni, il regalo del magazziniere arriva una volta sola,
   // e chi va in pensione ci va una volta sola (poi arriva il nuovo magazziniere)
   const PL = S.poL || (S.poL = {}), seen = key => PL[key] != null && S.season - PL[key] < 2, mark = key => { PL[key] = S.season; };

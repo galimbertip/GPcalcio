@@ -74,7 +74,7 @@ function presStart(cid, price, cash, how) {
   const z = coachOfClub(cid, 'S') || dbHireCoach(cid, 'S');
   const R0 = presR(c);
   e.cl.pres = { price, cash: Math.round(cash), loan: 0, R: R0, price_l: 'nor', yinv: 'nor', mb: Math.round(R0 * 0.08 / 1000) * 1000, tetto: 0.65,
-    ds: { nome: pick(NOMI) + ' ' + pick(COGNOMI), q: clamp(7 + (8 - c.tier) * 0.7 + gauss() * 2, 3, 19) }, fans: 55 + (idolBonus ? idolBonus(cid) * 6 : 0),
+    ds: { nome: orPers(), q: clamp(7 + (8 - c.tier) * 0.7 + gauss() * 2, 3, 19) }, fans: 55 + (idolBonus ? idolBonus(cid) * 6 : 0),
     abb: 0, cap: Math.round(PR.cap[c.tier] * clamp(clubSize(c), 0.7, 1.4) / 50) * 50, comf: 2, works: null, obj: presAutoObj(cid),
     led: {}, hist: [], spons: { n: pick(SPONSOR), amt: Math.round(R0 * PR_MIX(c.tier).sp / 100) * 100, y: 1 }, att: [], since: S.season, how };
   e.cl.pres.ds.sal = presDSsal(e.cl.pres.ds.q);
@@ -331,7 +331,7 @@ function presDSLinea() { const p = P_(); return (p && p.dsL) || 'equ'; }
 function presDSAge(x) { const l = presDSLinea(), a = ageAtNato(x.nato); return l === 'gio' ? a <= 23 : l === 'esp' ? a >= 26 : true; }
 function presDSCands() {
   const p = P_(), t = prT();
-  if (!p.dsC || p.dsC.w !== S.season * 100 + Math.floor(S.week / 8)) p.dsC = { w: S.season * 100 + Math.floor(S.week / 8), l: [0, 1, 2, 3].map(() => { const q = Math.round(clamp(7 + (8 - t) * 0.7 + gauss() * 3, 3, 19) * 10) / 10; return { nome: pick(NOMI) + ' ' + pick(COGNOMI), q, sal: presDSsal(q) }; }) };
+  if (!p.dsC || p.dsC.w !== S.season * 100 + Math.floor(S.week / 8)) p.dsC = { w: S.season * 100 + Math.floor(S.week / 8), l: [0, 1, 2, 3].map(() => { const q = Math.round(clamp(7 + (8 - t) * 0.7 + gauss() * 3, 3, 19) * 10) / 10; return { nome: orPers(), q, sal: presDSsal(q) }; }) };
   return p.dsC.l;
 }
 function presHireDS(i) { const p = P_(), d = presDSCands()[i]; if (!d) return ''; presBook('st', -Math.round(p.ds.sal * 0.3)); p.ds = Object.assign({}, d); p.dsC.l.splice(i, 1); return `${d.nome} è il nuovo direttore sportivo`; }

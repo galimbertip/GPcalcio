@@ -15,7 +15,7 @@ function cmStaff(m) {
   m.st = (m.st || []).slice(0, n);
   while (m.st.length < n) {
     const q = Math.round(clamp(8 + (8 - c.tier) * 0.9 + gauss() * 2.5, 3, 19));
-    m.st.push({ id: 'os' + (++S.npcId), n: pick(NOMI) + ' ' + pick(COGNOMI), q, z: pick(['nord', 'centro', 'sud', TIERS[c.tier].pro ? 'est' : 'all']) });
+    m.st.push({ id: 'os' + (++S.npcId), n: orPers(c), q, z: pick(['nord', 'centro', 'sud', TIERS[c.tier].pro ? 'est' : 'all']) });
   }
   return m.st;
 }

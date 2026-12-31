@@ -13,7 +13,7 @@ function affLo(g) { return g === 'f' ? 'la' : 'lo'; }
 function affGli(g) { return g === 'f' ? 'le' : 'gli'; }
 function affH(s) { let h = 7; s = String(s); for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
 function affCap(t) { return t ? t[0].toUpperCase() + t.slice(1) : t; }
-function affAge(a) { return a.eta + Math.floor((bondNow() - a.b) / 52); }
+function affAge(a) { return naEta(a, a.b); }
 function affCous(a) { return /^cugin/.test(a.how || ''); }
 function affTp(o, t, k) { o.tp = o.tp || []; if (k && o.tp.some(x => x.k === k)) return; o.tp.push({ s: S.season, w: S.week, t, k: k || undefined }); if (o.tp.length > 12) o.tp.splice(1, 1); }
 // ai dati di un amico mancano le tappe (salvataggi di prima, amici della prima ora): si completano una volta sola, senza tirare a caso
@@ -29,7 +29,7 @@ function affFix(a) {
 /* ---------- le persone, tutte insieme ---------- */
 function affAll() {
   const v = VF(), L = [], pa = v.partner, far = !vaAtHome() && vaParFar(), kid = ageNow() < 14;
-  if (pa) L.push({ id: 'PA', ty: 'pa', n: pa.n, o: pa, g: pa.g, eta: pa.eta + vitaAge(pa.since), far: !!pa.dist });
+  if (pa) L.push({ id: 'PA', ty: 'pa', n: pa.n, o: pa, g: pa.g, eta: naEta(pa, pa.since), far: !!pa.dist });
   v.figli.forEach((f, i) => L.push({ id: 'K' + i + f.n, ty: 'kid', n: f.n, o: f, g: f.g, eta: vitaAge(f.b), far: false }));
   v.fam.gen.forEach(g => L.push({ id: g.id, ty: 'gen', n: affCap(g.r), o: g, g: g.id === 'ma' ? 'f' : 'm', eta: vaAge(g.nato), far }));
   v.fam.fr.forEach(g => L.push({ id: g.id, ty: 'fr', n: g.n, o: g, g: g.g, eta: vaAge(g.nato), far }));
@@ -60,7 +60,7 @@ const AFF_G = {
   parco: { n: 'Parco divertimenti', cost: 48, cd: 10, dv: 7, ser: 5, amin: 4, amax: 70, when: L => ageNow() < 18 || L.some(x => x.eta <= 17), no: 'Serve qualcuno sotto i 18 anni', kid: 1, t: ['Montagne russe, zucchero filato e tutti senza voce.', 'Una giornata intera tra le giostre: a casa si dorme in piedi.'] },
   stadio: { n: 'Tutti allo stadio', cost: 18, cd: 4, dv: 5, ser: 3, when: () => vitaWork() && inSeason(), no: 'A campionato in corso', t: ['Li senti dalla tribuna per tutta la partita. Dopo, foto e panini.', 'Sciarpe per tutti e un posto a tavola dopo la partita.'] },
   serata: { n: 'Serata fuori', cost: 45, cd: 3, dv: 6, ser: 4, amin: 18, late: 1, when: L => !L.some(x => x.ty === 'gen'), no: 'Non con i genitori', t: ['Un locale, poi un altro, poi un cornetto alle quattro.', 'Concerto in piazza e poi a parlare sulle panchine fino a tardi.'] },
-  casa: { n: 'Torni a casa e li vedi tutti', cost: 20, cd: 5, dv: 7, ser: 5, far: 1, trip: 1, when: L => L.every(x => x.ty === 'gen' || x.ty === 'fr' || (x.ty === 'am' && !x.o.lontano)) && L.some(x => x.far), no: 'Solo con chi vive dove sei cresciuto', t: ['Un viaggio lungo, una tavolata e il quartiere di sempre. Riparti con le vaschette piene.', 'Due giorni nel posto dove sei cresciuto, e ti sembra di non essere mai andato via.'] },
+  casa: { n: 'Torni a casa e li vedi tutti', cost: 20, cd: 5, dv: 7, ser: 5, far: 1, trip: 1, when: L => L.every(x => x.ty === 'gen' || x.ty === 'fr' || (x.ty === 'am' && !x.o.lontano && !x.o.pl)) && L.some(x => x.far), no: 'Solo con chi vive dove sei cresciuto', t: ['Un viaggio lungo, una tavolata e il quartiere di sempre. Riparti con le vaschette piene.', 'Due giorni nel posto dove sei cresciuto, e ti sembra di non essere mai andato via.'] },
   video: { n: 'Videochiamata di gruppo', cost: 0, cd: 2, dv: 2, ser: 1, far: 1, min: 2, when: L => L.some(x => x.far), no: 'Per chi vive lontano', t: ['Parlano tutti insieme, uno resta bloccato con la bocca aperta: una meraviglia.'] },
   weekend: { n: 'Un weekend via', cost: 160, cd: 10, dv: 8, ser: 6, far: 1, tired: 1, t: ['Una casa in affitto, la spesa fatta in dieci minuti e carte fino a notte.', 'Terme, montagna e una cena che non finiva più.'] },
   vacanza: { n: 'Una settimana di vacanza', cost: 620, cd: 26, dv: 11, ser: 10, far: 1, hol: 1, t: ['Mare, ombrelloni vicini e cene sul porto. Una settimana che resterà nelle foto.', 'Una casa grande, turni per la doccia e tramonti da cartolina.'] }
@@ -164,7 +164,7 @@ function affWeek() {
   const pa = v.partner;
   if (pa && !pa.fq && !pa.dist && pa.v >= 38 && pa.v < 66 && now - pa.since >= 104 && ok('v_affRout', 60)) L.push('v_affRout');
   if (pa && age >= 18 && near.some(affRival) && ok('v_affGel', 80)) L.push('v_affGel');
-  if (!pa && age >= 18 && (v.ex || []).some(x => x.g && !x.back && x.eta + Math.floor((now - x.fine) / 52) >= 18 && now - x.fine >= 40) && ok('v_affEx', 80)) L.push('v_affEx');
+  if (!pa && age >= 18 && (v.ex || []).some(x => x.g && !x.back && naEta(x, x.fine) >= 18 && now - x.fine >= 40) && ok('v_affEx', 80)) L.push('v_affEx');
   if (L.length) affSpawn(pick(L));
 }
 function affSpawn(k, d) { const ok = vitaSpawn(k, d || {}); if (ok) V().lastG = bondNow(); return ok; }
@@ -221,7 +221,7 @@ function affFase(pa) {
 function affLove() {
   const v = V(), pa = v.partner, now = bondNow(), old = v.paS;
   if (old && (!pa || pa.n !== old.n)) {   // la storia è finita (per qualunque motivo): si ricorda chi era
-    const x = (v.ex || []).slice().reverse().find(z => z.n === old.n && !z.g); if (x) Object.assign(x, { g: old.g, eta: old.eta + Math.floor((now - old.since) / 52), job: old.job, fine: now, dur: now - old.since, sp: old.sp });
+    const x = (v.ex || []).slice().reverse().find(z => z.n === old.n && !z.g); if (x) Object.assign(x, { g: old.g, eta: naEta(old, old.since), job: old.job, fine: now, dur: now - old.since, sp: old.sp });
     if (old.am0) { const z = x || (v.ex || []).slice().reverse().find(q => q.n === old.n); pnBack(old.am0, old, z && z.why); }
     v.paS = null; Object.keys(v.trio || {}).forEach(k => { if (/(^|\|)PA(\||$)/.test(k)) delete v.trio[k]; });
   }
@@ -301,7 +301,7 @@ EVENTS.push(
     b: () => { const pa = V().partner; return `Vi vedete da un paio di mesi. ${pa.n}, appoggiat${pa.g === 'f' ? 'a' : 'o'} al cancello di casa: «Mia sorella mi ha chiesto se ho qualcuno. Che le dico?»`; }, def: 1,
     o: [['Dille di sì', () => { const pa = V().partner; if (pa) pa.fq = 0; return vitaFx({ v: 10, ser: 7, _r: 'Da stasera state insieme, per davvero.' }); }],
         ['Andiamoci piano', () => vitaFx({ v: -5, _r: '«Va bene, piano.» Ma si vede che sperava in un\'altra risposta.' })],
-        ['Ti voglio bene, ma come amici', () => { const v = VF(), pa = v.partner; if (!pa) return vitaFx({}); const eta = pa.eta + vitaAge(pa.since); v.partner = null; v.paS = null; if (pa.am0) { pnBack(pa.am0, pa, 'mai'); return vitaFx({ ser: -2, _r: `Un po' ci resta male, poi tornate a scrivervi come prima. ${pa.n} resta fra i tuoi amici.` }); } const a = affFix({ id: 'a' + Math.floor(R() * 1e9).toString(36), n: pa.n, c: pnReg(pa.n, pa.g)[0], g: pa.g, eta, b: bondNow(), how: 'vi siete frequentati per un po\'', job: pa.job, city: v.home.city, v: 42, lc: bondNow() }); a.st = 1; a.pt = 5; a.no = bondNow(); a.at = 0; v.amici.push(a); return vitaFx({ ser: -2, _r: `Un po' ci resta male, poi vi scrivete ancora. ${pa.n} resta nel tuo giro.` }); }]] },
+        ['Ti voglio bene, ma come amici', () => { const v = VF(), pa = v.partner; if (!pa) return vitaFx({}); const eta = naEta(pa, pa.since); v.partner = null; v.paS = null; if (pa.am0) { pnBack(pa.am0, pa, 'mai'); return vitaFx({ ser: -2, _r: `Un po' ci resta male, poi tornate a scrivervi come prima. ${pa.n} resta fra i tuoi amici.` }); } const a = affFix({ id: 'a' + Math.floor(R() * 1e9).toString(36), n: pa.n, c: pnReg(pa.n, pa.g)[0], g: pa.g, eta, b: bondNow(), how: 'vi siete frequentati per un po\'', job: pa.job, city: v.home.city, v: 42, lc: bondNow() }); a.st = 1; a.pt = 5; a.no = bondNow(); a.at = 0; v.amici.push(a); return vitaFx({ ser: -2, _r: `Un po' ci resta male, poi vi scrivete ancora. ${pa.n} resta nel tuo giro.` }); }]] },
   { k: 'v_affRout', once: 999, from: () => V().partner ? V().partner.n : 'Vita', when: () => false, t: 'Le solite sere',
     b: () => `Cena, divano, telefono, buonanotte. ${V().partner.n}: «Ti ricordi l'ultima volta che abbiamo fatto qualcosa per la prima volta?»`, def: 2,
     o: [['Prenoto un viaggio per stasera', () => vitaFx({ v: 14, ser: 5, money: -400, cond: -2, _r: 'Uno zaino in due e un treno preso al volo. Come all\'inizio.' })],
@@ -314,7 +314,7 @@ EVENTS.push(
         ['È solo un\'amicizia, non esagerare', () => vitaFx({ v: -8, ser: -2, _r: 'La discussione finisce. Il discorso no.' })],
         [(c, d) => `Hai ragione, vedrò ${d.n} un po' meno`, (c, m) => affFxA(m.data.id, -12, 0, { v: 5, _r: 'In casa torna il sereno. Dall\'altra parte qualcuno si chiede cosa ha fatto.' })]] },
   { k: 'v_affEx', once: 999, from: (c, d) => d.n || 'Vita', when: () => false,
-    prep: (c, d) => { if (V().partner) return null; const l = (V().ex || []).filter(z => z.g && !z.back && z.eta + Math.floor((bondNow() - z.fine) / 52) >= 18 && bondNow() - z.fine >= 40), x = l[l.length - 1]; if (!x) return null; x.back = 1; return Object.assign(d, { n: x.n, g: x.g, job: x.job, eta: x.eta + Math.floor((bondNow() - x.fine) / 52), y: Math.max(1, Math.round((bondNow() - x.fine) / 52)) }); },
+    prep: (c, d) => { if (V().partner) return null; const l = (V().ex || []).filter(z => z.g && !z.back && naEta(z, z.fine) >= 18 && bondNow() - z.fine >= 40), x = l[l.length - 1]; if (!x) return null; x.back = 1; return Object.assign(d, { n: x.n, g: x.g, job: x.job, eta: naEta(x, x.fine), y: Math.max(1, Math.round((bondNow() - x.fine) / 52)) }); },
     t: (c, d) => 'Un messaggio di ' + d.n, b: (c, d) => `«Ho visto una cosa che mi ha fatto pensare a te. Come stai?» È ${d.n}. Vi siete lasciati ${d.y === 1 ? 'più o meno un anno fa' : d.y + ' anni fa'}.`, def: 1,
     o: [['Ci vediamo per un caffè', (c, m) => { const v = V(), d = m.data; if (v.partner || R() < 0.45) return vitaFx({ ser: 1, _r: 'Un caffè, qualche ricordo, un abbraccio. Adesso siete solo due persone che si vogliono bene.' }); v.partner = { n: d.n, g: d.g, eta: d.eta, job: d.job, since: bondNow(), v: 54, fq: 1, tp: [{ s: S.season, w: S.week, t: 'Vi siete ritrovati', k: 'con' }] }; if (v.persi) v.persi = v.persi.filter(z => !(z.ex && z.n === d.n)); return vitaFx({ ser: 6, _r: 'Il caffè diventa una cena, la cena una passeggiata. Ci riprovate, un passo alla volta.' }); }],
         ['Bene, grazie. Ti auguro il meglio', () => vitaFx({ ser: 2, _r: 'Rispondi, e ti accorgi che non fa più male.' })]] }

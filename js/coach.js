@@ -206,7 +206,7 @@ function coachAcceptOffer(m) {
   }
   if (j && j.clubId === o.clubId && j.team === o.team && co.team) {      // stessa squadra, nuovo ruolo: niente da rifare
     closeJobSeason('Promosso a ' + RUOLI_T[o.role].toLowerCase());
-    const was = j.role; j.role = o.role; j.years = Math.max(1, o.years); j.salary = o.salary; j.npc = o.role === 'capo' ? null : (j.npc || pick(NOMI) + ' ' + pick(COGNOMI));
+    const was = j.role; j.role = o.role; j.years = Math.max(1, o.years); j.salary = o.salary; j.npc = o.role === 'capo' ? null : (j.npc || orPers());
     if (o.role === 'capo') { co.board = boardObjective(); co.team.xi = null; j.interim = !!o.interim; }
     addMsg('Società — ' + club(o.clubId).name, o.role === 'capo' ? 'La squadra è tua' : 'Nuovo ruolo nello staff',
       o.role === 'capo' ? `Da oggi sei il primo allenatore${o.interim ? ' (traghettatore fino a fine stagione)' : ''}. Obiettivo della società: ${co.board.label}.` : `Da ${RUOLI_T[was].toLowerCase()} passi a ${RUOLI_T[o.role].toLowerCase()}.`);
@@ -217,7 +217,7 @@ function coachAcceptOffer(m) {
 }
 function startJob(cid, team, role, years, salary) {
   const co = C_(), c = club(cid);
-  co.job = { clubId: cid, team, role, years, salary, since: seasonLabel(S.season), npc: role === 'capo' ? null : pick(NOMI) + ' ' + pick(COGNOMI) };
+  co.job = { clubId: cid, team, role, years, salary, since: seasonLabel(S.season), npc: role === 'capo' ? null : orPers(c) };
   if (S.week >= END_WEEK) co.job.fresh = true;
   co.vac = co.vac.filter(v => vacKey(v) !== vacKey(co.job));
   coachResetSS(); S.myRes = [];
@@ -809,10 +809,10 @@ function staffSacking(pos) {
     j.npc = old;
     jobOffer(j.clubId, j.team, 'capo', `Il mister ${old} è stato esonerato (squadra al ${pos}° posto). La società vuole affidare a te la squadra fino a fine stagione, da traghettatore.`);
     const m = S.msgs[0]; if (m && m.offer) m.offer.interim = true;
-    j.pendingNpc = pick(NOMI) + ' ' + pick(COGNOMI);
+    j.pendingNpc = orPers();
     return;
   }
-  const nuovo = pick(NOMI) + ' ' + pick(COGNOMI);
+  const nuovo = orPers();
   j.npc = nuovo; co.mfid = 45;
   staffSpawn('st_esonero', { old, nuovo, pos });
 }

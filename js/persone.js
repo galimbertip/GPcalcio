@@ -181,6 +181,7 @@ function pnSign(from, title, body, x) {
   const tv = !m && new RegExp('([A-ZÀ-Ý][\\wÀ-ÿ\'’]+(?: [A-ZÀ-Ý][\\wÀ-ÿ\'’]+){1,2})(?:, che conduce| \\(' + b.replace(/[^\wÀ-ÿ -]/g, '.') + '\\))').exec(B); if (tv) return { f: tv[1] + ' (' + b + ')' };
   const fu = !m && /presidente di /.test(B) && B.includes(b) && !/^Il |^Un /.test(b); if (fu) return pnOff(['', 'fut:' + b, 'Presidente', 'Presidente', 0.15], b);
   const u = PN_UNO.find(z => z[0].test(from)); if (u) { const w = R() < 0.25, q = u[0].exec(from); return { f: (w ? u[2] : u[1]) + ' ' + pnNome(pnNat(), w ? 'f' : 'm') + (q[1] ? ' — assiste ' + q[1] : '') }; }
+  if (b === 'Scuola' && vitaWho() === 'player' && S.season - birthYear() <= 10) return pnOff(['', 'sce', 'Maestro', 'Maestra', 0.85], org || b);   // alle elementari
   const o = PN_OFF.find(z => z[0].test(b)); if (o) { const loc = /^(com|cur|soc|sto|oss|acc|pre|ssn)$/.test(o[1]), nm = o[1] === 'non' ? null : org || (/^(Nonno|Il |Agenzia$|Commercialista|Giudice|Procura|Settore|Lega|Curva|I tifosi|Tifosi|Al campo|Assemblea|Osservatori|Rete)/.test(b) ? (loc && c ? c.name : '') : b);
     const r = pnOff([0, o[1] + (loc ? ':' + (org || (c ? c.id : '')) : o[1] === 'gio' ? ':' + b : ''), o[2], o[3], o[4]], nm); return o[1] === 'non' ? { f: r.f.replace(/^Nonno (.+)$/, 'Nonno ($1)'), w: r.w } : r; }
   if (!m && Object.values(FED_FIX).includes(b) || /^Federazione di /.test(b)) { const nat = Object.keys(FED_FIX).find(k => FED_FIX[k] === b); return pnOff([0, 'fed:' + b, 'Segretario federale', 'Segretaria federale', 0.35], from, nat); }
@@ -207,7 +208,7 @@ function pnFind(w) {
 }
 function pnFace(z, s) {
   if (!z || typeof uiFace !== 'function') return ''; const o = z.o;
-  return uiFace(z.ty === 'pa' ? pnLoveFace(o, o.eta + vitaAge(o.since)) : z.ty === 'co' ? pnLoveFace(o, o.eta + vitaAge(o.at)) : z.ty === 'ex' ? pnLoveFace(o, lgAge(o)) : z.ty === 'kid' ? faceOfPerson({ n: o.n, b: o.b, g: o.g }, 'figlio') : z.ty === 'fam' || z.ty === 'am' ? faceOfPerson(o, o.r)
+  return uiFace(z.ty === 'pa' ? pnLoveFace(o, naEta(o, o.since)) : z.ty === 'co' ? pnLoveFace(o, naEta(o, o.at)) : z.ty === 'ex' ? pnLoveFace(o, lgAge(o)) : z.ty === 'kid' ? faceOfPerson({ n: o.n, b: o.b, g: o.g }, 'figlio') : z.ty === 'fam' || z.ty === 'am' ? faceOfPerson(o, o.r)
     : z.ty === 'fig' ? { seed: 'f' + o.n, age: o.eta + S.season - 2026, naz: z.c.nat || 'ITA', wear: 'giacca' } : { seed: 'u' + o.n, age: o.e + S.season - o.s, g: o.g, naz: pnNat(), wear: 'giacca' }, s || 40);
 }
 function pnNameOf(z) { const o = z.o; return z.ty === 'fig' || z.ty === 'uff' ? o.n : z.ty === 'kid' ? o.n : z.ty === 'am' || z.ty === 'fam' ? o.n + ' ' + o.c : pnFull(o.n, o.g); }
@@ -217,15 +218,15 @@ function pnCard(w) {
   const z = pnFind(w); if (!z) return; const o = z.o, v = S.vita, now = bondNow(), kv = [], kids = n => lgFiglio({ n }).map(f => f.n).join(' e '); let more = '', tp = o.tp;
   if (z.ty === 'am' && v.amici.includes(o)) return affCard(o.id);
   if (z.ty === 'pa' || z.ty === 'co' || z.ty === 'ex') {
-    kv.push(['Età', (z.ty === 'ex' ? lgAge(o) : o.eta + vitaAge(z.ty === 'pa' ? o.since : o.at)) + ' anni']); kv.push(...pgKV(pgOf(z.ty, o)));
+    kv.push(['Età', pgEta(z.ty, o) + ' anni']); kv.push(...pgKV(pgOf(z.ty, o)));
     kv.push(['Fra voi', z.ty === 'pa' ? vitaStato(o) : z.ty === 'co' ? rgStato(o) : `${o.dur ? 'insieme ' + lgDur(o.dur) + ', ' : ''}finita ${vtFine(o)}`]);
     const a = o.am0 || pnSame(o.n, o.g); if (a) kv.push(['Vi conoscete', vaHowG(a.how, a.g)]); else if (o.how) kv.push(['Vi conoscete', o.how]);
     if (kids(o.n)) kv.push(['Figli insieme', kids(o.n)]); more = `<span>Rapporto</span><span>${vaBar(o.v)} <span class="mute">${z.ty === 'pa' ? affFase(o) : z.ty === 'co' ? rgFase(o) : lgExW(o.v)}</span></span>`;
   } else if (z.ty === 'fam') { kv.push(['Chi è', o.r], ['Età', vaAge(o.nato) + ' anni'], ...pgKV(pgOf(o.id === 'pa' || o.id === 'ma' ? 'gen' : 'fr', o))); more = `<span>Rapporto</span><span>${vaBar(o.v)} <span class="mute">${affFamW(o.v)}</span></span>`; }
   else if (z.ty === 'kid') { const a = vitaAge(o.b), pa = v.partner, con = o.con && (pa && pa.n === o.con ? pa : lgExBy(o.con)); kv.push(['Chi è', o.g === 'f' ? 'tua figlia' : 'tuo figlio'], ['Età', a < 1 ? 'pochi mesi' : a + (a === 1 ? ' anno' : ' anni')], ...pgKV(pgOf('kid', o))); if (con && con.g) more = `<span>${con.g === 'm' ? 'Padre' : 'Madre'}</span><span>${pnLove(con)}</span>`; more += `<span>Rapporto</span><span>${vaBar(kidV(o))}</span>`; }
   else if (z.ty === 'am') { kv.push(['Età', affAge(o) + ' anni'], ['Vi conoscete', vaHowG(o.how, o.g)], ...pgKV(pgOf('ps', o)), ['Adesso', 'vi siete persi di vista']); }
-  else if (z.ty === 'fig') { kv.push(['Ruolo', FIG_R[z.r]], ['Società', z.c.name], ['Età', o.eta + S.season - 2026 + ' anni'], ['In società dal', String(o.since)]); if (o.job) kv.push(['Mestiere', o.job]); if (FIG_CAR[o.car] && ['pres', 'ad', 'ds'].includes(z.r)) kv.push(['Carattere', FIG_CAR[o.car][0] + ': ' + FIG_CAR[o.car][1]]); }
-  else kv.push(['Chi è', z.lab || ''], ['Età', o.e + S.season - o.s + ' anni'], ['Al suo posto dal', String(o.s)]);
+  else if (z.ty === 'fig') { kv.push(['Ruolo', FIG_R[z.r]], ['Società', z.c.name], [o.g === 'f' ? 'Nata il' : 'Nato il', nsTxt(nsUff(o, o.eta + S.season - 2026, z.c.nat, z.c.city))], ['Età', nsEta(o.dn) + ' anni'], ['In società dal', String(o.since)]); if (o.job) kv.push(['Mestiere', o.job]); if (FIG_CAR[o.car] && ['pres', 'ad', 'ds'].includes(z.r)) kv.push(['Carattere', FIG_CAR[o.car][0] + ': ' + FIG_CAR[o.car][1]]); }
+  else kv.push(['Chi è', z.lab || ''], [o.g === 'f' ? 'Nata il' : 'Nato il', nsTxt(nsUff(o, o.e + S.season - o.s, pnNat(), null))], ['Età', nsEta(o.dn) + ' anni'], ['Al suo posto dal', String(o.s)]);
   modal(esc(pnNameOf(z)), `<div class="face-row">${pnFace(z, 74)}<div class="kv" style="flex:1">${kv.map(([a, b]) => `<span>${esc(a)}</span><span>${esc(b)}</span>`).join('')}${more}</div></div>${tp && tp.length ? '<h4>La vostra storia</h4>' + affTpHTML(tp) : ''}`, [['Chiudi']]);
 }
 // in Posta: volto, nome e scheda di chi scrive
