@@ -614,7 +614,7 @@ function vitaWeek() {
   if (cl != null && cl !== v.cl) {
     const km = vitaKm(cl), c = club(cl); v.cl = cl;
     if (age >= 18 && km > 150) {
-      if (pa && !pa.dist) vitaSpawn('v_trasf', { km, cn: c.name, city: c.city, nat: !!c.nat });
+      if (pa && !pa.dist) vitaSpawn('v_trasf', { km, cn: c.name, city: c.city, nat: dvFuori(c), dove: dvTxt(c) });
       else if (!pa) v.home = { city: c.city, geo: c.geo, lon: c.lon, nat: c.nat || null };
       const sc = v.figli.filter(f => vitaAge(f.b) >= 6 && vitaAge(f.b) <= 18);
       if (sc.length && !(pa && pa.dist)) { v.ser = clamp(v.ser - 6, 0, 100); addMsg('Famiglia', 'Cambio di scuola', `Con il trasferimento a ${c.city} ${sc.map(f => f.n).join(' e ')} ${sc.length > 1 ? 'cambiano' : 'cambia'} scuola e amici. Le prime settimane non sono facili (serenità -6).`); }
@@ -676,7 +676,7 @@ function vitaOfferNote(cid) {
   if (!pa && !v.figli.length) return '';
   const fam = [pa ? pa.n : null, v.figli.length ? (v.figli.length > 1 ? 'i bambini' : v.figli[0].n) : null].filter(Boolean).join(' e ');
   const ph = pa && typeof vitaPaHome === 'function' ? vitaPaHome(pa) : null, pkm = ph && ph !== v.home && S.clubs[cid] && (S.clubs[cid].nat || null) === (ph.nat || null) ? orKm(S.clubs[cid], ph) : null;
-  return `\n\nFamiglia: ${km >= 1500 ? 'all\'estero' : km + ' km da casa (' + v.home.city + ')'}${pkm != null && !(pa.conv && !pa.dist) ? `, ${pkm} km da ${pa.n} (${ph.city})` : ''}. ${km > 150 && pa && !pa.conv && !lgOurs(pa).length ? `Con ${pa.n} vi vedreste solo ogni tanto${v.figli.length ? ', e anche con ' + (v.figli.length > 1 ? 'i tuoi figli' : v.figli[0].n) : ''}.` : km > 150 ? `Per ${fam} vorrebbe dire trasferirsi o vedersi solo nel weekend.` : `${fam} non dovrebbe cambiare vita.`}`;
+  return `\n\nFamiglia: ${dvFuori(S.clubs[cid]) ? 'all\'estero, ' + (km >= 1500 ? 'lontano' : 'a ' + km + ' km') + ' da casa (' + v.home.city + ')' : km + ' km da casa (' + v.home.city + ')'}${pkm != null && !(pa.conv && !pa.dist) ? `, ${pkm} km da ${pa.n} (${ph.city})` : ''}. ${km > 150 && pa && !pa.conv && !lgOurs(pa).length ? `Con ${pa.n} vi vedreste solo ogni tanto${v.figli.length ? ', e anche con ' + (v.figli.length > 1 ? 'i tuoi figli' : v.figli[0].n) : ''}.` : km > 150 ? `Per ${fam} vorrebbe dire trasferirsi o vedersi solo nel weekend.` : `${fam} non dovrebbe cambiare vita.`}`;
 }
 // pannello
 function vitaHTML(compact) {
@@ -767,7 +767,7 @@ if (typeof EVENTS !== 'undefined') EVENTS.push(
         ['Prendiamoci una pausa', () => vitaFx({ v: -6, ser: -5, _r: 'Qualche settimana di silenzio.' })],
         ['Allora è meglio lasciarci', () => { const v = V(); v.ex = (v.ex || []).concat([{ n: v.partner.n, s: S.season }]); v.partner = null; return vitaFx({ ser: -12, _r: 'È finita. Le prime settimane sono dure.' }); }]] },
   { k: 'v_trasf', once: 99, from: () => V().partner.n, when: () => false, t: (c, d) => d.nat ? 'Ci trasferiamo all\'estero?' : 'Ci trasferiamo a ' + d.city + '?',
-    b: (c, d) => { const pa = V().partner, k = V().figli.filter(f => vitaAge(f.b) <= 18); return `La nuova squadra (${d.cn}) è ${d.nat ? 'all\'estero' : 'a ' + d.km + ' km da casa'}. ${pa.n} lavora ${pa.job.startsWith('studente') ? 'e studia ' : ''}qui: «E noi? Vengo con te o ci vediamo nel weekend?»${k.length ? ` E ci sono ${k.length > 1 ? k.map(f => f.n).join(', ') : k[0].n}: ${k.some(f => vitaAge(f.b) >= 6) ? 'scuola, amici, la squadra di calcio…' : 'sono piccoli, ma la vita cambia anche per loro.'}` : ''}`; }, def: 1,
+    b: (c, d) => { const pa = V().partner, k = V().figli.filter(f => vitaAge(f.b) <= 18); return `La nuova squadra, ${d.cn}, ${d.nat ? 'è all\'estero' : `gioca a ${d.km} km da casa`}${d.dove ? `: ${d.dove}` : ''}. ${pa.n} ${/^student/.test(pa.job || '') ? 'studia' : 'lavora'} qui: «E noi? Vengo con te o ci vediamo nel weekend?»${k.length ? ` E ci sono ${k.length > 1 ? k.map(f => f.n).join(', ') : k[0].n}: ${k.some(f => vitaAge(f.b) >= 6) ? 'scuola, amici, la squadra di calcio…' : 'sono piccoli, ma la vita cambia anche per loro.'}` : ''}`; }, def: 1,
     o: [['Vieni con me, ricominciamo insieme', (c, m) => { const v = V(), x = club(v.cl); v.home = { city: x.city, geo: x.geo, lon: x.lon, nat: x.nat || null }; v.moves = (v.moves || 0) + 1; const km = vitaKidsMove(); return vitaFx({ v: (V().partner.sp ? 2 : -4), ser: -2 + km.ser, _r: 'Lascia il lavoro e viene con te. Le prime settimane tra scatoloni e una città nuova.' + km.t }); }],
         ['Proviamo a distanza', () => { V().partner.dist = true; return vitaFx({ v: -5, ser: -5, _r: 'Treni, videochiamate e weekend contati.' }); }],
         ['Forse è meglio lasciarci', () => { const v = V(), x = club(v.cl); v.ex = (v.ex || []).concat([{ n: v.partner.n, s: S.season }]); v.partner = null; v.home = { city: x.city, geo: x.geo, lon: x.lon, nat: x.nat || null }; return vitaFx({ ser: -14, _r: 'Una nuova città, da solo.' }); }]] },
@@ -1288,16 +1288,17 @@ function famFromOffer(m) {
   if (sal && s0 && sal < s0 * 0.9) C.push(`Si guadagna meno: ${eur(sal)} invece di ${eur(s0)}`);
   if (up > 0) P.push(c.nat ? 'Un campionato importante, una vetrina diversa' : `Si sale di categoria: ${lgName(c)}`); if (up < 0) C.push(`Si scende: ${lgName(c)}`);
   if (big) P.push('Un grande club: la carriera può svoltare');
-  if (c.nat) { P.push(`L'esperienza all'estero: ${natOf(c).paese}`); C.push('Un\'altra lingua, nessuno vicino, la famiglia lontana'); }
+  if (dvFuori(c) && orMia(c.nat || 'ITA')) { P.push(`Si torna nel tuo paese: ${dvPaese(c)}`); C.push('Un altro trasloco, e chi vive con te deve ricominciare'); }
+  else if (dvFuori(c)) { P.push(`L'esperienza all'estero: ${dvPaese(c)}`); C.push('Un\'altra lingua, nessuno vicino, la famiglia lontana'); }
   else if (km > 150) C.push(`${km} km da casa: o ci si trasferisce o ci si vede nel weekend`); else P.push(`Vicino: ${km} km, si può restare a vivere dove siamo`);
   const pa = V().partner; if (pa && pa.job && km > 150 && !/studente/.test(pa.job)) C.push(`${pa.n} dovrebbe lasciare il lavoro (${pa.job}) o cercarne un altro`);
   const sc = famKids().filter(z => z[1] >= 6 && z[1] <= 18); if (km > 150 && sc.length) C.push(`${sc.map(z => z[0].n).join(' e ')}: scuola e amici nuovi`);
   if (typeof rivTag === 'function') { const t = rivTag(c); if (t) (t.good ? P : C).push(t.txt); }
   const g = (up > 0 ? 1 : 0) + (big ? 1 : 0) + (sal > s0 * 1.3 ? 0.6 : 0);
-  const V0 = famVoicesMove({ km, nat: !!c.nat, g, big, cn: c.name });
+  const V0 = famVoicesMove({ km, nat: dvFuori(c), g, big, cn: c.name });
   const me = clamp(g - (km > 150 ? 0.5 : 0) + (typeof rivTag === 'function' && rivTag(c) ? (rivTag(c).good ? 2 : -2.5) : 0), -2, 2);
   V0.unshift({ id: 'me', n: 'Tu', r: '', s: me, w: 0, t: me >= 1 ? '«Sento che è il momento giusto.»' : me <= -1 ? '«Non mi convince per niente.»' : '«È un\'occasione, ma ci devo pensare.»' });
-  return famNew('offer', { mid: m.id, cid: c.id, km, nat: !!c.nat, t: `L'offerta di ${c.name}`, P, C, V: V0, sc: sc.length });
+  return famNew('offer', { mid: m.id, cid: c.id, km, nat: dvFuori(c), t: `L'offerta di ${c.name}`, P, C, V: V0, sc: sc.length });
 }
 // 2) il partner ha un lavoro lontano (prima era un bivio: ora se ne parla)
 function famFromPalav(d) {
@@ -1458,7 +1459,7 @@ function famMsgBox(m) {
   if (['offer', 'joboffer', 'execjob'].includes(m.type) && m.offer && m.offer.clubId != null && m.offer.kind !== 'renew' && famHas() && ageNow() >= 18) {
     const d = Object.values(FD().L).find(x => x.k === 'offer' && x.mid === m.id); if (d) return d.done || m.state === 'open' || m.state === 'neg' ? famBoxHTML(d, m.id) : '';
     const km = vitaKm(m.offer.clubId); if (m.state !== 'open' || km <= 150) return '';
-    return `<div class="row" style="margin-top:10px"><button data-famoff="${m.id}">👪 Parlane in famiglia</button><span class="mute" style="font-size:.82rem;align-self:center">${club(m.offer.clubId).nat ? 'È all\'estero' : km + ' km da casa'}: meglio deciderlo insieme.</span></div>`;
+    return `<div class="row" style="margin-top:10px"><button data-famoff="${m.id}">👪 Parlane in famiglia</button><span class="mute" style="font-size:.82rem;align-self:center">${dvFuori(club(m.offer.clubId)) ? 'È all\'estero' : km + ' km da casa'}: meglio deciderlo insieme.</span></div>`;
   }
   return '';
 }

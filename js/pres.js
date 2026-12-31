@@ -1153,7 +1153,7 @@ function lkTag(v) { return v >= 60 ? 'nel cuore' : v >= 30 ? 'simpatica' : v <= 
 { const _ao = acceptOffer; acceptOffer = function (id) {
   const m = S.msgs.find(x => x.id === id), cid = m && m.offer && m.state === 'open' && !m.offer.renew ? m.offer.clubId : null, v = cid != null ? lkOf(cid) : 0;
   const r = _ao.apply(this, arguments);
-  if (cid != null && m.state === 'accepted' && Math.abs(v) >= 30) { const p = S.player, V0 = S.vita;
+  if (cid != null && m.state === 'accepted' && Math.abs(v) >= 30 && !(typeof TRF_GO !== 'undefined' && TRF_GO)) { const p = S.player, V0 = S.vita;
     if (S.mode === 'player' || !S.mode) p.morale = clamp(p.morale + (v > 0 ? 6 : -6), 0, 100); if (V0) V0.ser = clamp(V0.ser + (v > 0 ? 4 : -4), 0, 100);
     addMsg('Vita', v > 0 ? 'Una maglia che senti tua' : 'Una scelta che pesa', v > 0 ? `Firmare per ${S.clubs[cid].name} ti mette i brividi: ${lkWhy(cid).r[0] || 'ci tieni'}.` : `Hai firmato per ${S.clubs[cid].name}. Lo sai anche tu: non è mai stata la tua gente (${lkWhy(cid).r[0] || 'antipatia'}). Toccherà conquistarli, e conquistare te stesso.`); }
   return r; }; }

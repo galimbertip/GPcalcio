@@ -1,7 +1,7 @@
 /* GPverse — Novanta — motore di gioco */
 'use strict';
 
-const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.162.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.163.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -1156,6 +1156,7 @@ function acceptOffer(msgId) {
   m.state = 'accepted';
   // le altre offerte decadono
   S.msgs.forEach(z => { if (z !== m && z.type === 'offer' && (z.state === 'open' || (z.state === 'neg' && o.kind !== 'renew'))) { if (z.state === 'neg') z.res = 'Hai firmato altrove: la trattativa si chiude.'; z.state = 'expired'; } });
+  if (typeof trfDefer === 'function' && trfDefer(m)) return;   // V.0.163.0: a mercato chiuso è solo un accordo per la prossima finestra
   if (o.kind === 'renew') { p.contract.years += o.years; p.contract.salary = o.salary; p.pre = null; addMsg('Società', 'Rinnovo firmato', 'Hai rinnovato con ' + x.name + '.'); return; }
   if (o.pz) { p.pre = { clubId: x.id, years: o.years, salary: o.salary }; addMsg('Segreteria — ' + x.name, 'Precontratto firmato', `Hai firmato con ${x.name}: ci andrai a parametro zero quando scade il tuo contratto, a fine stagione. Fino ad allora resti dove sei.`); return; }
   if (o.loan) {
@@ -1172,7 +1173,7 @@ function acceptOffer(msgId) {
 function declineOffer(msgId) {
   const m = S.msgs.find(x => x.id === msgId); if (!m || m.state !== 'open') return;
   if (m.type === 'mkrisc') { mkRiscatto(m, false); return; }
-  m.state = 'declined';
+  m.state = 'declined'; if (typeof trfCutNo === 'function') trfCutNo(m);
 }
 function moveTo(cid, status, contract) {
   const p = S.player, old = myClub(), x = club(cid);
@@ -1368,20 +1369,22 @@ function youthConfirm() {
   const af = ageFloat() + 0.5, o = ovr(), gap = youthStrAt(c, af) - o;
   S.cut = null;
   if (gap < 6 || R() > clamp((gap - 5) * 0.2, 0, 0.85)) return;
-  const near = ytc().filter(x => x.id !== c.id && cityDist(x, p) < 10 && youthStrAt(x, af) <= o + 2).sort((a, b) => youthStrAt(b, af) - youthStrAt(a, af));
-  const opts = near.slice(0, 2);
-  S.cut = { clubId: c.id, to: opts.length ? opts[0].id : null };
+  const all = ytc().filter(x => x.id !== c.id && cityDist(x, p) < 10 && youthStrAt(x, af) <= o + 2).sort((a, b) => youthStrAt(b, af) - youthStrAt(a, af)), near = all.filter(x => cityDist(x, p) < 4);   // V.0.163.0: prima quelle entro 40-45 km
+  let opts = (near.length > 1 ? near : all).slice(0, 2);
+  if (!opts.length) opts = ytc().filter(x => x.id !== c.id && cityDist(x, p) < 8 && x.youth < c.youth).sort((a, b) => a.youth - b.youth).slice(0, 2);   // sei indietro con tutti: ti cercano le società più piccole
+  S.cut = { clubId: c.id, to: null };
   addMsg('Settore giovanile — ' + c.name, 'Non sei confermato',
     `Il responsabile del settore giovanile ti ha convocato con i tuoi genitori: per la prossima stagione ${c.name} non ti conferma. "Il livello qui è alto e rischieresti di non giocare mai: ti consigliamo una società dove puoi crescere giocando."` +
-    (opts.length ? ` Ti hanno già cercato ${opts.map(x => x.name).join(' e ')}.` : ''));
-  opts.forEach(x => addMsg('Settore giovanile — ' + x.name, 'Vieni da noi', `${x.name} (${lgName(x)}) ti offre un posto nel suo settore giovanile per la prossima stagione: da noi giocheresti con continuità.`,
-    { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'youth' }, exp: 52 }));
+    (opts.length ? ` Ti hanno già cercato ${opts.map(x => x.name).join(' e ')}.\n\nDecidi tu, in Posta: se dici di sì a una società ci vai dal 1° luglio, se rifiuti nessuno ti ci manda. Se invece non rispondi, a fine agosto vai nella prima che ti ha cercato.` : ''));
+  const sent = opts.filter(trfInvita).map(x => x.id); S.cut.ids = sent; S.cut.to = sent.length ? sent[0] : null;
 }
 // se a inizio stagione non hai scelto, vai nella società che ti ha cercato
 function applyCut() {
   const p = S.player, k = S.cut; S.cut = null;
   if (!k || p.status !== 'youth' || p.clubId !== k.clubId) return;
-  const x = k.to != null ? club(k.to) : pick(itc().filter(z => z.id !== k.clubId && z.tier >= 6 && cityDist(z, p) < 10));
+  S.cut = k; const ok = trfCutIds(), no = k.stay || (k.no || []).length || (k.to != null && !ok.length); S.cut = null;   // V.0.163.0: chi ha rifiutato non viene trasferito
+  if (!ok.length && no) { const c = myClub(); p.fid = Math.min(p.fid == null ? 50 : p.fid, 30); addMsg('Settore giovanile — ' + c.name, 'Un anno per farci cambiare idea', `Hai scelto di restare e siamo contenti così. Parti dietro agli altri: allenati forte e il campo arriverà.`); return; }
+  const x = ok.length ? club(ok[0]) : pick(itc().filter(z => z.id !== k.clubId && z.tier >= 6 && cityDist(z, p) < 10));
   if (x) moveTo(x.id, 'youth');
 }
 function firstTeamDecision() {
@@ -1456,7 +1459,8 @@ function clubSeasonSummary(c, notes) {
     return name + ': ' + (b ? 'attività di base' : ylvlName(c, { key: k, name, base: false }).replace('Campionato ', '').toLowerCase());
   });
   lines.push('Le formazioni la prossima stagione — ' + nx.join(' · ') + '.');
-  if (p.status === 'youth' && S.cut && S.cut.clubId === c.id) lines.push('Tu: la società non ti ha confermato per la prossima stagione. Scegli tra le proposte in Posta' + (S.cut.to != null ? ', altrimenti andrai al ' + club(S.cut.to).name : '') + '.');
+  if (p.acc) lines.push(`Tu: dal ${p.acc.d} sarai un giocatore di ${club(p.acc.m.offer.clubId).name}.`);
+  else if (p.status === 'youth' && S.cut && S.cut.clubId === c.id && !S.cut.stay) lines.push('Tu: la società non ti ha confermato per la prossima stagione. Scegli tra le proposte in Posta' + (trfCutIds().length ? ', altrimenti andrai a ' + club(trfCutIds()[0]).name : '') + '.');
   else if (p.status === 'youth') { const y = catIn(c, S.season + 1); if (y) lines.push(`Tu: la prossima stagione giochi negli ${y.name} (${y.u}) · ${ylvlName(c, y).toLowerCase()}.`.replace('negli Piccoli', 'nei Piccoli').replace('negli Primi', 'nei Primi').replace('negli Pulcini', 'nei Pulcini').replace('negli Giovanissimi', 'nei Giovanissimi').replace('negli Juniores', 'nella Juniores').replace('negli Primavera', 'nella Primavera')); else lines.push('Tu: hai finito il settore giovanile.'); }
   seasonSay('Segreteria — ' + c.name, 'Riepilogo della stagione ' + seasonLabel(S.season), lines.join('\n'));
   S.lastSummary = { season: S.season, clubId: c.id, lines };

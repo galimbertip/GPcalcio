@@ -1185,8 +1185,8 @@ function declReasons(m) {
   if (x.km > 150 && x.kids.length) L.push(['figli', `${x.kids.map(f => f.n).join(' e ')} ${x.kids.length > 1 ? 'vanno' : 'va'} a scuola qui`]);
   if (x.down) L.push(['cat', 'Non voglio scendere di categoria']);
   if (x.er && x.er.k < 0) L.push(['ruolo', 'Lì giocherei poco']);
-  if (x.c.nat && !(x.cc && x.cc.nat)) L.push(['estero', 'Non voglio andare all\'estero']);
-  if (!x.c.nat && x.cc && x.cc.nat) L.push(['fuori', 'Mi trovo bene all\'estero, per ora resto qui']);
+  if (x.c.nat && dvFuori(x.c)) L.push(['estero', 'Non voglio andare all\'estero']);
+  if (!x.c.nat && dvFuori(x.c)) L.push(['fuori', 'Mi trovo bene qui: per ora non voglio andare in Italia']);
   if (x.rt && !x.rt.good) L.push(['rivale', `Non vestirò mai quella maglia: tifo ${cuoreClub().name}`]);
   if (x.cc && x.cc.id !== x.c.id) L.push(['resto', `Sto bene dove sono: voglio restare al ${x.cc.name}`]);
   if (!x.down && x.cc) L.push(['big', 'Aspetto una squadra più importante']);
@@ -1204,7 +1204,7 @@ function declWhy(m, k) {
     case 'fam': case 'moglie': case 'figli': prefSet('near', {}, 52); if (v && v.partner) v.partner.v = clamp(v.partner.v + (k === 'moglie' ? 5 : 3), 0, 100); if (v) { v.ser = clamp(v.ser + 2, 0, 100); if (k === 'figli') v.figli.forEach(f => f.v = clamp((f.v || 70) + 2, 0, 100)); } reply(`«La famiglia viene prima: lo capiamo.»`); out.push('Per un anno le offerte lontane da casa saranno molte meno.'); break;
     case 'cat': prefSet('minTier', { t: x.cc ? (x.cc.nat ? 1 : x.cc.tier) : 9 }, 52); reply(`«Peccato. Ma ci rivedremo, magari più su.»`); out.push('Il procuratore e le società lo sanno: niente offerte dalle categorie inferiori per un anno.'); break;
     case 'ruolo': prefSet('tit', {}, 40); reply(`«Il posto te lo devi conquistare ovunque, ma rispettiamo la scelta.»`); break;
-    case 'estero': prefSet('noAbroad', {}, 78); out.push('Niente più offerte dall\'estero per un bel po\'.'); reply(`«Capito. L'Italia è casa.»`); break;
+    case 'estero': prefSet('noAbroad', {}, 78); out.push('Niente più offerte dall\'estero per un bel po\'.'); reply(`«Capito. Casa è casa.»`); break;
     case 'fuori': prefSet('stayAbroad', {}, 40); reply(`«Se un giorno vuoi tornare, chiamaci.»`); break;
     case 'rivale': S.player.noRiv = true; if (typeof socCur === 'function') socCur(3); if (typeof socAdd === 'function') socAdd('tifoso', socFan(cuoreClub()), `Ha detto no al ${c.name} perché tifa per noi. Rispetto infinito. ❤️`, { l: rint(300, 2500) }); out.push('La notizia esce: i tifosi della tua squadra del cuore apprezzano. E le rivali non ti cercheranno più.'); break;
     case 'resto': fid(3); if (typeof socCur === 'function') socCur(2); if (x.cc && typeof socAdd === 'function') socAdd('tifoso', socFan(x.cc), `Ha rifiutato il ${c.name} per restare con noi. Uno di noi.`, { l: rint(200, 1500) }); out.push(`Al ${x.cc ? x.cc.name : ''} lo hanno saputo: la società e i tifosi apprezzano.`); break;
@@ -1221,8 +1221,8 @@ function declBlocks(extra) {
   const of = extra && extra.offer; if (!of || of.clubId == null || !['offer', 'joboffer', 'execjob'].includes(extra.type) || of.kind === 'renew' || of.renew || of.re) return false;   // re (V.0.149.0): risposta a una trattativa già aperta, i filtri valgono solo per le offerte nuove
   const c = S.clubs[of.clubId], cl = typeof vitaClubNow === 'function' ? vitaClubNow() : null; if (!c || of.clubId === cl) return false;
   if (prefOn('chiudo')) return true;
-  if (prefOn('noAbroad') && c.nat) return R() < 0.92;
-  if (prefOn('stayAbroad') && !c.nat) return R() < 0.7;
+  if (prefOn('noAbroad') && c.nat && dvFuori(c)) return R() < 0.92;
+  if (prefOn('stayAbroad') && !c.nat && dvFuori(c)) return R() < 0.7;
   if (prefOn('near') && typeof vitaKm === 'function' && vitaKm(c.id) > 150) return R() < 0.8;
   const mt = prefOn('minTier'); if (mt && !c.nat && c.tier > mt.t) return R() < 0.9;
   if (prefOn('big') && cl != null && c.str < club(cl).str) return R() < 0.7;

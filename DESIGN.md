@@ -2253,6 +2253,16 @@ Riunisce le correzioni del controllo notturno del 31/12 e le segnalazioni di Pao
 - Soglia unica di 80 km per dire che vivi altrove (prima 80 e 90: in mezzo il gioco ti dava in due posti).
 - Gli allenatori italiani all'estero sono pochi e restano italiani; le amichevoli del giovedì si giocano con squadre vicine dello stesso paese.
 
+## V.0.163.0 — Cambiare squadra quando si può, e sapere dove si va
+Tre segnalazioni di Paolo: un trasferimento avvenuto dopo un rifiuto (DSC Wanne-Eickel), i trasferimenti immediati a mercato chiuso, e nessuna schermata che dicesse dove sta una squadra.
+- **`js/passaggi.js`** (solo calciatore). `acceptOffer` chiede a `trfDefer(m)`: se `trfWait(offerta, club)` dà una data, il sì diventa un accordo in `S.player.acc` (`m` copia dell'offerta, `d` data a parole, `from` squadra di allora) e `trfWeek()` lo esegue alla prima settimana buona, rifacendo `acceptOffer` con `TRF_GO`. Finestre: `mkSess` del club che compra; per gli svincolati fino al 31 marzo e poi dal 1° luglio. Con un accordo firmato non arrivano altre offerte e la società attuale non decide più rinnovi o conferme. Precontratti e rinnovi restano com'erano. `offer.now` salta l'attesa.
+- **Non confermato nelle giovanili**: `S.cut` ha `ids` (proposte arrivate davvero), `no` (rifiutate), `again` (secondo giro di proposte, una volta sola), `stay` (rifiutate tutte: resti, fiducia bassa). `applyCut` sposta solo verso una proposta non rifiutata. Le proposte sono prima entro 40-45 km.
+- **Partite iniziate**: `trfMigra` (`S.mig1630`) trova chi era stato spostato dopo un rifiuto e fa arrivare l'invito della squadra di prima, valido subito.
+- **`js/dove.js`** e **`js/regioni.js`** (23 KB, da `tools/build_regioni.py`): `dvTxt(c)` città, regione e nazione, `dvKm(c)` distanza da casa, `dvRow(c)` la riga delle schede. Le regioni ci sono per l'Italia e per i paesi più grandi; se la regione non è certa si dicono solo città e nazione. Inghilterra: regione della città campione più vicina.
+- **«All'estero»** è `dvFuori(c)`: fuori dal paese dove abiti. Corretti il trasloco della famiglia, le note nelle offerte, i motivi del rifiuto, i filtri delle offerte e la ricerca di lavoro per zona.
+- Allenatori e dirigenti: nessuna finestra, si ingaggiano tutto l'anno.
+- Prova: `node tests/passaggi.js 1` (e 2, 3, 4) → problemi 0.
+
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
   - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0), ~~Emilia-Romagna~~ (V.0.113.0), ~~Toscana~~ (V.0.114.0), ~~Umbria~~ (V.0.104.0, senza Terza), ~~Marche~~ (V.0.115.0), ~~Lazio~~ (V.0.116.0), ~~Abruzzo~~ e ~~Molise~~ (V.0.117.0, in Molise non c'è la Terza), ~~Campania~~ (V.0.118.0), ~~Puglia~~ (V.0.119.0), ~~Basilicata~~ (V.0.105.0, controllata in V.0.120.0: non c'è la Terza), ~~Calabria~~ (V.0.120.0), ~~Sicilia~~ (V.0.121.0), ~~Sardegna~~ (V.0.122.0). Dove Promozione e Prima sono parziali si completano nello stesso giro.

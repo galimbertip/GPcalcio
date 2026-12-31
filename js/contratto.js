@@ -12,12 +12,14 @@ function cnData() {   // null = in questa modalità non c'è un contratto da mos
   const last = e => S.season + 1 >= e ? ' <span class="gold">(ultima stagione)</span>' : '';
   if (who === 'player') {
     const ct = p.contract, c = p.loan ? club(p.loan.o) : p.clubId != null ? club(p.clubId) : null;
-    if (!ct) return { L, no: p.status === 'youth' && c ? `Nel settore giovanile di ${lk(c)} sei tesserato, ma non hai ancora un contratto. Il primo arriva quando la società decide di puntare su di te.` : p.status === 'free' || !c ? 'Sei svincolato: non hai un contratto con nessuna società.' : `Giochi con ${lk(c)} senza un contratto.` };
+    const nx = p.acc && S.clubs[p.acc.m.offer.clubId] ? `${lk(club(p.acc.m.offer.clubId))}, dal ${esc(p.acc.d)}${p.acc.m.offer.loan ? ' (in prestito)' : p.acc.m.offer.years ? `: ${p.acc.m.offer.years} ${p.acc.m.offer.years > 1 ? 'anni' : 'anno'} a ${eur(p.acc.m.offer.salary)} a stagione` : ''}` : '';
+    if (!ct) return { L, no: (nx ? `Accordo firmato con ${nx}.<br><br>` : '') + (p.status === 'youth' && c ? `Nel settore giovanile di ${lk(c)} sei tesserato, ma non hai ancora un contratto. Il primo arriva quando la società decide di puntare su di te.` : p.status === 'free' || !c ? 'Sei svincolato: non hai un contratto con nessuna società.' : `Giochi con ${lk(c)} senza un contratto.`) };
     if (c) add('Società', lk(c)); const e = cnEnd(ct, who); add('Scade il', `<b>30 giugno ${e}</b>${last(e)}`); add('Durata residua', yrs(ct.years) + (ct.fresh ? ', dal 1° luglio' : '')); pay(ct.salary, 1);
     const cc = ct.cc && typeof ccTxt === 'function' ? ccTxt(ct.cc).split(' · ').filter(Boolean) : [];
     add('Clausole e bonus', cc.length ? cc.map(t => '• ' + esc(t[0].toUpperCase() + t.slice(1))).join('<br>') : 'nessuna'); if (ct.cc && ct.cc.earn > 0) add('Bonus maturati', `${eur(Math.round(ct.cc.earn))} in questa stagione`);
     if (p.loan) add('Prestito', `giochi con ${lk(club(p.clubId))}: ${esc(lnDesc(p.loan))}${p.loan.nc && p.loan.f !== 'pre' ? `. Se ti riscattano: ${p.loan.nc.years} ${p.loan.nc.years > 1 ? 'anni' : 'anno'} a ${eur(p.loan.nc.salary)} a stagione` : ''}`);
     if (p.rb && !p.loan) add('Controriscatto', `${lk(club(p.rb.o))} può riprenderti per ${eur(p.rb.v)}`);
+    if (nx) add('Prossima squadra', nx);
     if (p.pre) add('Dopo', `precontratto firmato con ${lk(club(p.pre.clubId))}: ${p.pre.years} ${p.pre.years > 1 ? 'anni' : 'anno'} a ${eur(p.pre.salary)} a stagione`);
     return { L };
   }
