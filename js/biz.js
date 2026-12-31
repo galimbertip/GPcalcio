@@ -73,7 +73,7 @@ function bzPaFit(k) { const pa = V().partner; return !!(pa && !pa.dist && pa.job
 /* ——— aprire ——— */
 function bzCost(k, sz) { return Math.round(INV_ATT[k].cap * BZ_SIZE[sz].k / 1000) * 1000; }
 function bzOpen(o) {
-  const A = INV_ATT[o.k], I = INV(), p = S.player; if (!A) return ''; if (ageNow() < 18) return 'Sei ancora minorenne'; if (I.att.length >= 4) return 'Hai già quattro attività: basta così';
+  const A = INV_ATT[o.k], I = INV(), p = S.player; if (!A) return ''; if (tsMinor()) return 'Sei ancora minorenne'; if (I.att.length >= 4) return 'Hai già quattro attività: basta così';
   const cap = bzCost(o.k, o.sz || 'm'), cand = o.soc ? bzCands().find(c => c.id === o.soc) : null, q = cand ? clamp(+o.q || 0.3, 0.1, 0.5) : 0, mine = Math.round(cap * (1 - q));
   if (p.money < mine) return `Ti servono ${eur(mine)} (la tua parte del capitale)`;
   if (o.ges === 'io' && !bzCanRun()) return 'Con il tuo lavoro non hai il tempo per mandarla avanti tu';
@@ -194,7 +194,7 @@ EVENTS.push(
 /* ——— la pagina: le tue attività ——— */
 const BZV = { k: 'bar', sz: 'm', city: '', soc: '', q: '0.3', ges: 'ger' };
 invHTML = (function (_old) { return function () {
-  if (ageNow() < 18) return ''; const I = INV(), att = I.att; I.att = []; let h; try { h = _old.apply(this, arguments); } finally { I.att = att; }
+  if (tsMinor()) return ''; const I = INV(), att = I.att; I.att = []; let h; try { h = _old.apply(this, arguments); } finally { I.att = att; }
   h = h.replace(/<div style="margin-top:8px;font-size:\.88rem">Apri un'attività[\s\S]*?<\/div>/, '');
   return h + bzHTML(); }; })(invHTML);
 function bzHTML() {

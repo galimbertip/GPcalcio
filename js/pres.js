@@ -679,7 +679,7 @@ function invCity() { const v = V(); return (v.home && v.home.city) || S.player.c
 function invHousePrice(city) { return Math.round((210000 * (INV_CITY[city] || 1)) / 5000) * 5000; }
 function invLog(t) { const I = INV(); I.log.unshift({ s: S.season, w: S.week, t }); if (I.log.length > 16) I.log.pop(); }
 function invBuyHouse(mode) {
-  const I = INV(), p = S.player, city = invCity(), val = invHousePrice(city); if (ageNow() < 18) return 'Sei ancora minorenne';
+  const I = INV(), p = S.player, city = invCity(), val = invHousePrice(city); if (tsMinor()) return 'Sei ancora minorenne';
   if (I.casa && I.casa.city === city) return 'La casa qui ce l\'hai già';
   if (mode === 'cash') { if (p.money < val) return 'Non hai abbastanza soldi'; p.money -= val; I.casa = { city, val, at: bondNow() }; }
   else { const ant = Math.round(val * 0.2); if (p.money < ant) return `Per il mutuo serve un anticipo di ${eur(ant)}`; p.money -= ant; const res = val - ant; I.casa = { city, val, at: bondNow(), mut: { res, rata: Math.round(res * 0.0012), miss: 0 } }; }
@@ -688,7 +688,7 @@ function invBuyHouse(mode) {
 }
 function invSellHouse() { const I = INV(), c = I.casa; if (!c) return ''; const net = Math.round(c.val - (c.mut ? c.mut.res : 0)); S.player.money += net; I.casa = null; invLog(`Venduta la casa a ${c.city}: ${eur(net)} netti.`); return `Venduta: ti restano ${eur(net)}.`; }
 function invOpen(k) {
-  const A = INV_ATT[k], I = INV(), p = S.player; if (!A) return ''; if (ageNow() < 18) return 'Sei ancora minorenne'; if (I.att.length >= 4) return 'Hai già quattro attività: basta così';
+  const A = INV_ATT[k], I = INV(), p = S.player; if (!A) return ''; if (tsMinor()) return 'Sei ancora minorenne'; if (I.att.length >= 4) return 'Hai già quattro attività: basta così';
   if (p.money < A.cap) return `Serve un capitale di ${eur(A.cap)}`; p.money -= A.cap;
   const city = invCity(); I.att.push({ k, n: A.n.replace(/^Un[ao]? |^Una /, '') + ' a ' + city, city, cap: A.cap, val: A.cap, tr: A.mu + (R() - 0.5) * 0.06, at: bondNow(), last: 0, tot: 0 });
   invLog(`Aperto: ${A.n.toLowerCase()} a ${city} (${eur(A.cap)}).`); if (k === 'scuola') { if (socWho() === 'player') S.player.rep = clamp(S.player.rep + 2, 0, 100); }
@@ -718,7 +718,7 @@ if (typeof EVENTS !== 'undefined') EVENTS.push(
 );
 { const _vw4 = vitaWeek; vitaWeek = function () { const r = _vw4.apply(this, arguments); try { invWeek(); } catch (e) { } return r; }; }
 function invHTML() {
-  if (ageNow() < 18) return ''; const I = INV(), city = invCity(), pr = invHousePrice(city), m = S.player.money;
+  if (tsMinor()) return ''; const I = INV(), city = invCity(), pr = invHousePrice(city), m = S.player.money;
   const casa = I.casa ? `<p style="margin:4px 0">${uiIcon('home')} Casa tua a <b>${esc(I.casa.city)}</b>, vale ${eur(I.casa.val)}${I.casa.mut ? ` · mutuo da pagare ${eur(Math.round(I.casa.mut.res))}, rata ${eur(Math.round(I.casa.mut.rata * 4.33))} al mese` : ''}${I.casa.aff ? ' · affittata' : ''}. <button data-inv="sellhouse">Vendi</button></p>`
     : `<p style="margin:4px 0">Vivi in affitto a ${esc(city)}. Una casa qui costa circa <b>${eur(pr)}</b>. <button data-inv="buy:cash">Compra in contanti</button> <button data-inv="buy:mut">Con il mutuo (anticipo ${eur(Math.round(pr * 0.2))})</button></p>`;
   const att = I.att.map((a, i) => `<div style="display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--line);font-size:.88rem"><span>${uiIcon('cart')} <b>${esc(a.n)}</b> <span class="mute">· vale ${eur(a.val)} · ultima settimana <span class="${a.last >= 0 ? 'ok-t' : 'bad-t'}">${a.last >= 0 ? '+' : ''}${eur(a.last)}</span> · in tutto ${a.tot >= 0 ? '+' : ''}${eur(Math.round(a.tot))}</span></span><button data-inv="sell:${i}">Vendi</button></div>`).join('');

@@ -158,7 +158,7 @@ function rqPlayerWeek() {
     } else if (r.k === 'prol') {
       yes = rk !== 'esu' && fid >= 50 && R() < 0.75;
       if (yes) addMsg(ds, 'Prolungamento del contratto', `Puntiamo su di te: due stagioni in più a ${eur(Math.round(p.contract.salary * 1.05 / 100) * 100)} a stagione.`, { type: 'offer', state: 'open', offer: { clubId: c.id, kind: 'renew', years: 2, salary: Math.round(p.contract.salary * 1.05 / 100) * 100, k: rnd(0.95, 1.08) }, exp: S.week + 3 });
-      else addMsg(ds, 'Contratto: per ora no', 'Del prolungamento ne riparliamo a fine stagione.');
+      else addMsg(ds, 'Contratto: per ora no', 'Del prolungamento ' + agPoi() + '.');
     } else if (r.k === 'min') {
       const good = fid >= 55 || vm >= 6.4;
       yes = good ? R() < 0.7 : R() < 0.3;
@@ -239,7 +239,7 @@ function agCardHTML(a, i, hired) {
 // che mandati si possono dare adesso
 function agKinds() {
   const who = agWho(), h = agHost();
-  if (who === 'player') { const p = S.player; if (p.status === 'free') return ['trasf']; if (p.status === 'youth') return ageNow() >= 14 ? ['trasf'] : []; /* V.0.27.2: anche da minorenne */ if (p.status !== 'senior' || !p.contract) return []; return p.loan ? ['trasf'] : ['trasf', 'stip', 'rinn', 'prest']; }
+  if (who === 'player') { const p = S.player; if (p.status === 'free') return ageNow() >= 14 ? ['trasf'] : []; if (p.status === 'youth') return ageNow() >= 14 ? ['trasf'] : []; /* V.0.27.2: anche da minorenne */ if (p.status !== 'senior' || !p.contract) return []; return p.loan ? ['trasf'] : ['trasf', 'stip', 'rinn', 'prest']; }
   if (who === 'coach') return h.job ? ['trasf', 'stip', 'rinn'] : ['trasf'];
   if (!h || (h.job && h.job.role === 'pres')) return [];
   return h.job ? ['trasf', 'stip', 'rinn'] : ['trasf'];
@@ -340,7 +340,7 @@ function agTrasfYouth(a, M, from) {
   if (!got.length && M.w % 5 === 1) addMsg(from, 'Resoconto: per ora niente', (M.z === 'solo' || (M.naz && M.naz.length)) && age < 16 ? 'Mi hai chiesto una squadra all\'estero, ma prima dei 16 anni non si può: è una regola della FIFA, e dai 16 ai 18 vale solo dentro l\'Unione Europea. Se vuoi, intanto cerco qui: basta cambiare la zona nel mandato.' : (M.z === 'solo' || (M.naz && M.naz.length)) && age < 18 ? 'All\'estero, prima dei 18 anni, si va solo da un paese all\'altro dell\'Unione Europea e con il passaporto giusto. Con i paletti che mi hai dato non trovo un settore giovanile al tuo livello: continuo a provare.' : 'Con i paletti che mi hai dato non trovo un settore giovanile al tuo livello. Se allarghi la zona o la categoria, le possibilità aumentano.');
   if (got.length && (evid || M.w % 2 === 0)) addMsg(from, 'Resoconto: ho sentito ' + got.map(g => g.x.name).join(', '),
     got.map(g => `${g.x.name} (settore giovanile${(g.x.nat || 'ITA') !== orLand() ? ', ' + agNatName(g.x.nat || 'ITA') : ''}): ${g.ok ? pick(['ti fanno seguire dai loro osservatori', 'vogliono vederti in un provino', 'interessati, ne parlano con il responsabile del vivaio']) : pick(['per ora no, nella tua annata sono al completo', 'non ti conoscono abbastanza', 'cercano un altro ruolo'])}`).join('\n') +
-    (age < 18 ? '\n\nSei minorenne: ogni passaggio va firmato anche dai tuoi genitori.' : ''));
+    (age < tsMaj() ? '\n\nSei minorenne: ogni passaggio va firmato anche dai tuoi genitori.' : ''));
   if (M.lastOff && M.w - M.lastOff < 3) return;
   const yes = got.filter(g => g.ok).sort((u, v) => youthStrAt(v.x, age) - youthStrAt(u.x, age))[0];
   if (!yes || R() > 0.6) return;
@@ -364,7 +364,7 @@ function agTrasfPlayer(a, M, from) {
   if (M.hits.length > 40) M.hits = M.hits.slice(-40);
   if (!got.length && M.naz && M.naz.length && M.w % 4 === 1) addMsg(from, 'Resoconto: ' + M.naz.map(agNatName).join(', '), `Ho chiamato in ${M.naz.map(agNatName).join(', ')}, ma per ora nessuna squadra del tuo livello cerca un giocatore come te${ageNow() < 18 ? ' (e prima dei 18 anni all\'estero si va solo nell\'Unione Europea, e con la famiglia)' : ''}. Continuo a provare; se vuoi allargare, aggiungi altri paesi o l'Italia.`);
   if (got.length && (evid || M.w % 2 === 0)) addMsg(from, 'Resoconto: ho sentito ' + got.map(g => g.x.name).join(', '),
-    got.map(g => `${g.x.name} (${lgName(g.x)}): ${g.ok ? pick(['interessati, ti fanno seguire', 'ti conoscono e ti piacciono', 'mi hanno chiesto i tuoi numeri', 'vogliono vederti dal vivo']) : pick(['per ora no, sono coperti nel tuo ruolo', 'non è il profilo che cercano', 'non hanno budget', 'aspettano la fine della stagione'])}.`).join('\n') +
+    got.map(g => `${g.x.name} (${lgName(g.x)}): ${agEsito(g.ok, g.x)}.`).join('\n') +
     (c && pTied() ? `\n\nSei sotto contratto: ${mkSess(cur).open ? 'il mercato è aperto, chi ti vuole deve accordarsi con ' + c.name + '.' : 'le offerte possono arrivare solo quando si apre il mercato.'}` : ''));
   // un'offerta da chi è più interessato (al massimo una ogni 3 settimane)
   if (M.lastOff && M.w - M.lastOff < 3) return;
@@ -418,7 +418,7 @@ function agMoney(a, M, from) {
     return agStop('Fatto: l\'accordo è chiuso.');
   }
   if (evid && h.board) h.board.conf = clamp(h.board.conf - 3, 0, 100);
-  addMsg(from2, 'Niente da fare', `Al tuo procuratore ho detto no: ${M.k === 'stip' ? 'lo stipendio resta questo' : 'del contratto parliamo a fine stagione'}.`);
+  addMsg(from2, 'Niente da fare', `Al tuo procuratore ho detto no: ${M.k === 'stip' ? 'lo stipendio resta questo' : 'del contratto ' + agPoi()}.`);
   return agStop('Per ora è no. Riproviamo più avanti.');
 }
 // il riquadro del procuratore e del mandato (tutte le modalità)
@@ -533,4 +533,12 @@ if (typeof document !== 'undefined') {
     if (t.matches('[data-jfz]')) f.z = t.value; else f.lic = t.checked ? 1 : 0;
     saveLocal(); render();
   });
+}
+
+/* V.0.164.0: quello che dicono le società dipende dal momento dell'anno: a luglio la stagione è finita e il mercato è aperto */
+function agPoi() { return S.week > END_WEEK || S.week <= 2 ? 'riparliamo a stagione iniziata' : 'riparliamo a fine stagione'; }
+function agEsito(ok, x) {
+  const w = S.week, s = typeof tsSess === 'function' ? tsSess(x) : mkSess(x.tier), gioca = w >= 2 && w < END_WEEK, L = ['ti conoscono e ti piacciono', 'mi hanno chiesto i tuoi numeri'], N = ['per ora no, sono coperti nel tuo ruolo', 'non è il profilo che cercano', 'non hanno budget'];
+  if (ok) return pick(L.concat(gioca ? ['interessati, ti fanno seguire', 'vogliono vederti dal vivo'] : ['interessati, si guardano le tue partite della stagione scorsa', s.open ? 'ne parlano con l\'allenatore in questi giorni' : 'si rifanno vivi quando apre il mercato']));
+  return pick(N.concat(s.open ? [w > END_WEEK || w <= 5 ? 'prima devono vendere, poi si vede' : 'a mercato aperto pensano prima a chi deve partire'] : w > END_WEEK ? ['aspettano l\'apertura del mercato', 'stanno ancora scegliendo l\'allenatore'] : w >= 25 ? ['aspettano la fine della stagione'] : ['fino al mercato di gennaio non si muovono'.replace('gennaio', x.tier > 2 && !x.nat ? 'dicembre' : 'gennaio')]));
 }

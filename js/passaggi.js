@@ -1,13 +1,14 @@
 /* GPverse · Novanta — cambiare squadra quando si può (V.0.163.0): il sì a un'offerta vale subito solo a mercato aperto,
-   altrimenti è un accordo (S.player.acc) che scatta alla prossima finestra. E chi rifiuta non viene mai trasferito lo stesso.
+   altrimenti è un accordo (S.player.acc) che scatta alla prossima finestra. Chi rifiuta non viene mai trasferito lo stesso: se nessuno
+   rinnova il tesseramento, dal 1° luglio è svincolato (js/tessere.js).
    Solo calciatore: allenatori e dirigenti si possono ingaggiare tutto l'anno. */
 'use strict';
 let TRF_GO = 0;
 const trfPl = () => !!(S && S.player && (!S.mode || S.mode === 'player'));
 const trfAcc = () => trfPl() ? S.player.acc || null : null;
 function trfWait(o, x) {   // null = puoi andare subito, altrimenti il giorno in cui si può
-  const p = S.player, s = mkSess(x.tier); if (o.now || o.kind === 'renew' || o.pz || x.id === p.clubId) return null;
-  if (p.status === 'free') { if (s.free) return null; const d = curDate(), y = d.getFullYear(); return new Date(d.getMonth() >= 6 ? y + 1 : y, 6, 1, 12); }
+  const p = S.player, s = tsSess(x); if (o.now || o.kind === 'renew' || o.pz || x.id === p.clubId) return null;
+  if (p.status === 'free') { if (s.free || (o.kind === 'youth' && S.week <= 36)) return null; const d = curDate(), y = d.getFullYear(); return new Date(d.getMonth() >= 6 ? y + 1 : y, 6, 1, 12); }
   return s.open ? null : s.next ? s.next.a : null;
 }
 const trfD = d => mkD(d).replace(/^1 /, '1° ');
@@ -16,7 +17,7 @@ function trfDefer(m) {   // chiamata da acceptOffer: vero se è solo un accordo 
   if (TRF_GO || !trfPl() || m.type !== 'offer') return false; const p = S.player, o = m.offer, x = club(o.clubId), d = trfWait(o, x); if (!d) return false;
   const c = myClub(), g = trfD(d); p.pre = null;
   p.acc = { m: { id: m.id, from: m.from, title: m.title, body: m.body, type: 'offer', offer: Object.assign({}, o), season: m.season, week: m.week, read: true }, d: g, from: p.clubId, s: S.season, w: S.week };
-  addMsg('Segreteria — ' + x.name, 'Accordo firmato: ' + x.name, `${ageNow() < 18 ? 'I tuoi genitori hanno firmato per te' : 'Hai firmato'}: ${o.loan ? 'andrai in prestito a' : 'la tua prossima squadra è'} ${x.name} (${dvTxt(x)}). ${p.status === 'free' ? `I tesseramenti sono chiusi: potrai giocare con noi dal ${g}.` : `Il mercato è chiuso, quindi ti trasferirai alla riapertura, dal ${g}.`}${c ? ` Fino ad allora resti a ${c.name}: finisci bene quello che hai cominciato.` : ''}`);
+  addMsg('Segreteria — ' + x.name, 'Accordo firmato: ' + x.name, `${tsMinor() ? 'I tuoi genitori hanno firmato per te' : 'Hai firmato'}: ${o.loan ? 'andrai in prestito a' : 'la tua prossima squadra è'} ${x.name} (${dvTxt(x)}). ${p.status === 'free' ? `I tesseramenti sono chiusi: potrai giocare con noi dal ${g}.` : `Il mercato è chiuso, quindi ti trasferirai alla riapertura, dal ${g}.`}${c ? ` Fino ad allora resti a ${c.name}: finisci bene quello che hai cominciato.` : ''}`);
   return true;
 }
 function trfWeek() {
@@ -42,12 +43,12 @@ function trfInvita(x) { return addMsg('Settore giovanile — ' + x.name, 'Vieni 
   { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'youth' }, exp: 52 }); }
 function trfCutNo(m) {   // hai rifiutato una proposta
   const k = S.cut, p = S.player; if (!k || !trfPl() || p.status !== 'youth' || p.clubId !== k.clubId || m.type !== 'offer' || !m.offer || m.offer.kind !== 'youth') return;
-  k.no = (k.no || []).concat(m.offer.clubId); if (k.stay || trfCutIds().length) return; const c = myClub();
+  k.no = (k.no || []).concat(m.offer.clubId); if (k.stay || k.fin || trfCutIds().length) return; const c = myClub();
   if (!k.again) { k.again = 1; const af = ageFloat() + 0.5, o = ovr();
     const l = orCtx(orLand(), () => ytc().filter(x => x.id !== c.id && !trfNo(x.id) && cityDist(x, p) < 6 && youthStrAt(x, af) <= o + 3).sort((a, b) => youthStrAt(b, af) - youthStrAt(a, af)).slice(0, 2)).filter(trfInvita);
     if (l.length) { k.ids = (k.ids || []).concat(l.map(x => x.id)); k.to = l[0].id; return; } }
-  k.stay = 1; k.to = null;
-  addMsg('Settore giovanile — ' + c.name, 'Va bene, resti con noi', `Hai detto di no a tutte le proposte e vuoi restare. Il responsabile ci ha pensato: «Nessuno ti manda via contro la tua volontà. Il posto però te lo devi guadagnare: si riparte da zero, e all'inizio giocherai meno.»`);
+  k.to = null; k.fin = 1;
+  addMsg('Settore giovanile — ' + c.name, 'Dal 1° luglio sei libero', `Hai detto di no a tutte le proposte. Noi però non ti confermiamo: ${tsFine(c)} e dal 1° luglio sei svincolato, libero di scegliere un'altra società. Fino ad allora ti alleni ancora con noi.`);
 }
 
 /* ---------- partite già iniziate: chi era stato trasferito dopo un rifiuto può tornare indietro ---------- */

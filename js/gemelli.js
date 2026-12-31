@@ -47,7 +47,7 @@ function gmParto(a, f) {   // il secondo, pochi minuti dopo
 
 /* ---------- la vita con un gemello ---------- */
 const gmEv = (k, x) => Object.assign({ k, once: 999, from: (c, d) => d.n, when: () => false, def: 0, prep: (c, d) => { const m = gmMio(); return m ? Object.assign(d, { id: m.id, n: m.n, g: m.g, a: ageNow(), casa: pgConTe('fr', m) }) : null; } }, x);
-const gmFx = (m, dv, fx) => { mmUp({ t: 'fr', id: m.data.id }, dv); return vitaFx(fx); };
+const gmFx = (m, dv, fx) => { mmUp({ t: 'fr', id: m.data.id }, dv); const r = vitaFx(fx); r._r = (r._r || '') + ` (${m.data.n}: rapporto ${dv > 0 ? '+' : ''}${dv})`; return r; };
 EVENTS.push(
   gmEv('gm_compl', { t: 'Un compleanno in due', b: (c, d) => d.a < 13 ? `Due torte o una sola? La mamma lo chiede ogni anno. ${d.n} la vuole alla fragola, tu al cioccolato.`.replace('La mamma lo chiede', VF().fam.gen.some(g => g.id === 'ma') ? 'La mamma lo chiede' : 'Te lo chiedono') : d.casa ? `Compi gli anni, e li compie anche ${d.n}. Una festa sola, come sempre, con gli amici dell'uno e dell'altr${d.g === 'f' ? 'a' : 'o'} mischiati.` : `Compi gli anni, e li compie anche ${d.n}. Per una vita li avete festeggiati insieme. Adesso ognuno ha casa sua.`,
     o: [[(c, d) => d.a < 13 ? 'Una torta sola, metà e metà' : d.casa ? 'Festa insieme, come sempre' : 'Quest\'anno di nuovo insieme', (c, m) => gmFx(m, 8, { ser: 4, money: m.data.a >= 18 ? -60 : 0, _r: m.data.a < 13 ? 'Le candeline le spegnete nello stesso momento, dopo aver litigato per chi contava fino a tre.' : 'Qualcuno canta gli auguri con due nomi e sbaglia l\'ordine, ogni volta. Va bene così.' })],

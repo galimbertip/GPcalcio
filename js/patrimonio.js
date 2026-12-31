@@ -10,7 +10,7 @@
 
 function PAT() { return S.pat || (S.pat = { fin: {}, beni: [], hist: [], log: [], cyc: { k: 'norm', w: 0, d: 0 }, rich: null, inc: 0, incS: null }); }
 function patLog(t) { const P = PAT(); P.log.unshift({ s: S.season, w: S.week, t }); if (P.log.length > 20) P.log.length = 20; }
-function patAdult() { return typeof ageNow === 'function' ? ageNow() >= 18 : true; }
+function patAdult() { return typeof ageNow === 'function' ? !tsMinor() : true; }
 
 /* ---------- investimenti finanziari ---------- */
 const FIN = {

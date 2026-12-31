@@ -2263,6 +2263,16 @@ Tre segnalazioni di Paolo: un trasferimento avvenuto dopo un rifiuto (DSC Wanne-
 - Allenatori e dirigenti: nessuna finestra, si ingaggiano tutto l'anno.
 - Prova: `node tests/passaggi.js 1` (e 2, 3, 4) → problemi 0.
 
+## V.0.164.0 — Tesseramenti veri, chi viene con te, il gemello, chi ascolta te
+- **Tesseramenti** (`js/tessere.js`, fonti in `STUDIO-tesseramenti.md`): `S.player.ts = {c, u}` è il tesseramento giovanile e la stagione che lo chiude. Il 30 giugno (`playerJuly`) si rinnova o si diventa svincolati (`tsLibero`): perché la società non ti conferma (`S.cut`) o perché non vuoi tu (evento `ts_rinn`, `S.tsNo`). Sostituisce la regola inventata della V.0.163.0; `S.cut.stay` dei salvataggi vecchi vale come conferma, perché era stata promessa.
+- **Svincolato giovane** (`tsGio`): proposte dai settori giovanili vicini (`tsCerca`), nessuna prima squadra sotto i 16 anni, contratti da minorenne di tre stagioni al massimo.
+- **Maggiore età**: `tsMaj(paese)` e `tsMinor()` per firme, procuratore, acquisti.
+- **Insieme** (`js/insieme.js`): `isFam(km, persona)` dice chi viene, quanto costa e perché qualcuno non può; gli eventi `is_…` sostituiscono quelli di `js/life.js` quando c'è qualcuno da portare. Nuovo il compleanno di fratelli e sorelle.
+- **Gemello**: eventi `gt_…` con rapporto da 60 in su, `gt_gelo` sotto 40, azione «Una giornata solo nostra».
+- **Chi ascolta te**: `asPerche()` (panchina, forma, infortunio, svincolo, morale, fiducia della società), `asChi()` sceglie la persona, evento `as_ascolta`.
+- **Resoconti del procuratore**: `agEsito(ok, club)` e `agPoi()` (`js/requests.js`) scelgono la frase secondo il momento dell'anno e il mercato.
+- Prove: `tests/insieme.js`, `tests/passaggi.js` aggiornato.
+
 ## Roadmap
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
   - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0), ~~Emilia-Romagna~~ (V.0.113.0), ~~Toscana~~ (V.0.114.0), ~~Umbria~~ (V.0.104.0, senza Terza), ~~Marche~~ (V.0.115.0), ~~Lazio~~ (V.0.116.0), ~~Abruzzo~~ e ~~Molise~~ (V.0.117.0, in Molise non c'è la Terza), ~~Campania~~ (V.0.118.0), ~~Puglia~~ (V.0.119.0), ~~Basilicata~~ (V.0.105.0, controllata in V.0.120.0: non c'è la Terza), ~~Calabria~~ (V.0.120.0), ~~Sicilia~~ (V.0.121.0), ~~Sardegna~~ (V.0.122.0). Dove Promozione e Prima sono parziali si completano nello stesso giro.

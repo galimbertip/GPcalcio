@@ -111,7 +111,7 @@ function pgOk(ev, d, t, b, opts) {
 }
 
 /* ---------- da vedere ---------- */
-function pgSub(ty, o) { return `<br><span class="mute" style="font-size:.78rem">vive ${esc(pgCasa(ty, o))}</span>`; }
+function pgSub(ty, o) { return `<span class="only-m"> · </span><br><span class="mute" style="font-size:.78rem">vive ${esc(pgCasa(ty, o))}</span>`; }
 function pgKV(p) { return [['Dove vive', p.casa], ['Cosa fa', p.occ.t]].concat(p.sta ? [['Sta con', p.sta]] : [], p.mal ? [['Salute', p.mal]] : []).filter(x => x[1]); }
 function pgHTML() {
   const L = pgAll(); if (!L.length) return '';
