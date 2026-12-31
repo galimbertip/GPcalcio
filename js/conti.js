@@ -24,7 +24,7 @@ function fzAdj(c) {
 }
 // fine stagione: il bilancio di ognuno
 function fzSeason() {
-  const L = [], sold = [];
+  const Q = S.ownQ || (S.ownQ = []);
   S.comps.filter(cm => cm.kind === 'senior' && !cm.nat).forEach(cm => {
     const tb = sortedTable(cm), n = tb.length;
     tb.forEach((r, i) => {
@@ -35,11 +35,11 @@ function fzSeason() {
       else if (z.o === 'sol' && z.k + res < 0) res += -(z.k + res) * 0.45;
       else if (z.o === 'nor' && z.k + res < -0.2 * R0 && R() < 0.5) res += R0 * 0.12;
       z.k = Math.round(z.k + res); z.last = Math.round(res); z.pen = 0;
-      // in crisi profonda: a volte arriva una nuova proprietà
-      if (z.k < -0.25 * R0 && R() < (z.o === 'fra' ? 0.25 : 0.12)) { const o = R() < 0.25 ? 'ric' : R() < 0.5 ? 'sol' : 'nor'; z.o = o; z.k = Math.round(R0 * 0.05); sold.push(c); }
+      // in crisi profonda qualcuno ripiana: quasi sempre i soci di prima o un socio nuovo, a volte (V.0.160.0) il club passa di mano davvero:
+      // se ne occupa ownSeasonWeek (js/owner.js), così il nuovo proprietario è lo stesso dappertutto
+      if (z.k < -0.25 * R0 && R() < (z.o === 'fra' ? 0.25 : 0.12)) { const o = R() < 0.25 ? 'ric' : R() < 0.5 ? 'sol' : 'nor'; z.o = o; z.k = Math.round(R0 * 0.05); if (c.parent == null && R() < ownCrisi(c)) Q.push(c.id); }
     });
   });
-  if (sold.length) addMsg('Notizie', 'Cambi di proprietà', `In estate cambiano proprietà ${sold.length} società in difficoltà:\n${sold.slice(0, 12).map(c => `• ${c.name} (${TIERS[c.tier].name}): nuovi soci ${FZ_OWN[c.fz.o][0] === 'ricca' ? 'con grandi ambizioni' : 'che ripianano i debiti'}`).join('\n')}${sold.length > 12 ? '\n… e altre ' + (sold.length - 12) : ''}`);
 }
 // chi non riesce a iscriversi: Serie C e D (in A e B una proprietà nuova si trova sempre)
 function fzFailing() {

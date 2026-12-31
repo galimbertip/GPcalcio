@@ -40,12 +40,12 @@ FIG_ACT.prop = ['Incontro con la proprietà', 10];
 function ownChange(cid, mine) {
   const c = club(cid), old = ownOf(cid), k = c.tier <= 1 ? pick(['fondo', 'grp', 'fam']) : pick(['imp', 'cord', 'grp', 'fam']);
   c.own = { sep: c.tier <= 2 || R() < 0.5 ? 1 : 0, k, n: ownName(k, c), car: OWN_T[k][1], since: S.season };
-  if (!c.own.sep) c.own = { sep: 0 };
+  if (!c.own.sep) c.own = { sep: 0, since: S.season };
   // la nuova proprietà sceglie il suo presidente (e a volte il suo DS)
   const F = S.figs && S.figs[cid]; if (F) { if (!(S.mode === 'exec' && S.exec.job && S.exec.job.clubId === cid && S.exec.job.role === 'pres')) F.pres = figMake(c, 'pres'); if (R() < 0.5 && F.ds && !(S.mode === 'exec' && S.exec.job && S.exec.job.clubId === cid && S.exec.job.role === 'ds')) F.ds = figMake(c, 'ds'); }
   const who = c.own.sep ? ownLabel(c.own) : 'un nuovo presidente-proprietario', amb = c.own.car === 'amb';
   if (amb) c.str = Math.round((c.str + 0.8) * 10) / 10;
-  if (!mine) { if (c.tier <= 1 && !c.nat) addMsg('Stampa', 'Il ' + c.name + ' cambia proprietà', `Il ${c.name} passa a ${who}.${amb ? ' Si annunciano investimenti importanti.' : ''}`); return; }
+  if (!mine) { if (OWN_L) OWN_L.push([c, `Il ${c.name} (${TIERS[c.tier].name}) passa a ${who}.${amb && c.tier <= 1 ? ' Si annunciano investimenti importanti.' : ''}`]); return; }
   const m = orgMine(); if (!m) return;
   if (m.role === 'player') { addMsg('Società — ' + c.name, 'Nuova proprietà', `Il club passa a ${who}. ${amb ? 'Promettono investimenti e una squadra più forte: chi non è all\'altezza rischia di partire.' : 'La parola d\'ordine è contenere i costi: niente spese folli.'}`); if (!amb && S.player.contract && S.player.contract.salary > 0) S.player.morale = clamp(S.player.morale - 2, 0, 100); return; }
   if (m.role === 'coach') { const b = S.coach.board; if (b) b.conf = 50; const ev = EVENTS.find(e => e.k === 'own_coach'); if (ev) spawnEvent(ev, { cn: c.name, who, amb: amb ? 1 : 0 }); return; }
@@ -60,10 +60,21 @@ EVENTS.push({ k: 'own_coach', from: (c, d) => 'Proprietà — ' + d.cn, when: ()
   o: [['Presento il mio progetto, con numeri e giovani', () => { const ok = R() < 0.45 + ((S.coach.attrs.mot || 10) + (S.coach.attrs.let || 10)) / 80; return { _r: ok ? 'Li hai convinti: «Andiamo avanti con lei.»' + (typeof orgFx === 'function' ? orgFx({ conf: 12 }) : '') : '«Ci pensiamo.» Il clima resta freddo.' + (typeof orgFx === 'function' ? orgFx({ conf: -6 }) : '') }; }],
       ['Chiedo investimenti per competere', (c, m) => ({ _r: m.data.amb ? 'Musica per le loro orecchie: «È quello che volevamo sentire.»' + (typeof orgFx === 'function' ? orgFx({ conf: 8 }) : '') : '«Prima i conti, mister.» Partenza in salita.' + (typeof orgFx === 'function' ? orgFx({ conf: -8 }) : '') })],
       ['Dico che i risultati parleranno per me', () => ({ _r: 'Rispettano la sicurezza, ma vogliono vederla in campo.' })]] });
+/* V.0.160.0: un solo sistema per tutti i cambi di proprietà. Chi ha appena comprato non rivende prima di cinque stagioni (tre se il club
+   è in crisi); fra A e B circa due o tre passaggi l'anno, come nella realtà, molti meno fra i dilettanti. La notizia è una sola a stagione
+   e parla dei club importanti e di quelli del tuo campionato. */
+let OWN_L = null;
+const OWN_P = [0.04, 0.045, 0.045, 0.012, 0.007, 0.005, 0.004, 0.003, 0.003];
+function ownAnni(c) { return c.own && c.own.since != null ? S.season - c.own.since : 99; }
+function ownCrisi(c) { return c.tier <= 2 ? 0.7 : c.tier === 3 ? 0.5 : 0.12; }
 function ownSeasonWeek() {
   if (S.week !== END_WEEK + 2 || S.ownS === S.season) return; S.ownS = S.season;
+  const q = new Set(S.ownQ || []); S.ownQ = []; OWN_L = [];
   const m = orgMine(), mineId = m ? (club(m.cid) && club(m.cid).parent != null ? club(m.cid).parent : m.cid) : null;
-  itc().filter(c => c.parent == null).forEach(c => { if (ownIsMe(c.id)) return; const p = c.tier <= 2 ? 0.04 : 0.015; if (R() < p) ownChange(c.id, c.id === mineId); });
+  itc().filter(c => c.parent == null).forEach(c => { if (ownIsMe(c.id)) return; const cr = q.has(c.id), y = ownAnni(c); if (cr ? y >= 3 : y >= 5 && R() < OWN_P[clamp(c.tier, 0, 8)]) ownChange(c.id, c.id === mineId); });
+  const L = OWN_L; OWN_L = null; const mc = mineId != null ? club(mineId) : null, cm = mc && S.comps.find(x => x.kind === 'senior' && x.teams.includes(mc.id));
+  const T = L.filter(([c]) => c.tier <= 1 || (mc && c.tier <= 2 && mc.tier <= 2) || (cm && cm.teams.includes(c.id))).sort((a, b) => a[0].tier - b[0].tier).slice(0, 8);
+  if (T.length) addMsg('Notizie', T.length === 1 ? 'Il ' + T[0][0].name + ' cambia proprietà' : 'Cambi di proprietà', T.length === 1 ? T[0][1] : 'Le società che in estate passano di mano:\n' + T.map(x => '• ' + x[1]).join('\n'));
 }
 { const _vw = vitaWeek; vitaWeek = function () { const r = _vw.apply(this, arguments); try { ownSeasonWeek(); } catch (x) { console.error(x); } return r; }; }
 
