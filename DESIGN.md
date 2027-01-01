@@ -2344,6 +2344,13 @@ Prove: `node tests/finestre.js`, `node tests/segreto.js`.
 - Con una persona impegnata il rischio cresce di più. Se scegli lei può non seguirti (dipende da quanto ci tiene e dai figli piccoli), e resti da solo. Se la tua storia ufficiale finisce si fa avanti solo se ci tiene abbastanza.
 - Quando diventa la tua compagna o il tuo compagno, `sgDote` porta i figli in `v.fgm` (il secondo in `f2`).
 
+## V.0.172.0 — Ucraina, i club veri
+
+393 club fino al nono livello (`data/leagues/UKR.json`): tre livelli nazionali, il campionato amatoriale AAFU (2 gironi, 17 club), 22 gironi regionali, poi le serie sotto dove ci sono (Leopoli fino alla quinta, Rivne, Ivano-Frankivs'k, Ternopil', Čerkasy, Chmel'nyc'kyj, Kirovohrad). Zone chiuse per oblast'.
+- Raccolta dai riassunti di ricerca, poi riscontrata sulle pagine di uk.wikipedia.org; stagioni, parti non riscontrate e adattamenti sono scritti nelle `notes` del JSON.
+- Mancano Dnipropetrovs'k e il gruppo Sud di Mykolaïv-Cherson (elenchi non pubblicati). Crimea, Sebastopoli, Donec'k e Luhans'k non hanno campionati ucraini.
+- Dal regolamento: a Leopoli due su e due giù. Altrove i numeri sono un adattamento del gioco, perché tra regioni e campionato amatoriale si entra per domanda.
+
 ## Roadmap
 
 - ~~**Pepe nella vita di coppia** (chiesto da Paolo, prossimo passo): da fidanzato o sposato, provarci tu con qualcun altro; un ex che torna, cercato da te o da lui/lei (oggi c'è solo `tn_ex`, per caso, da un lato solo); un ex o un corteggiatore che ci prova con chi ami. Conseguenze vere su coppia, figli, amici, spogliatoio e giornali. Solo maggiorenni, testi sobri.~~ (V.0.166.0)
