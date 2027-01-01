@@ -2362,6 +2362,12 @@ Chiudendo tutta la finestra (anche quella del Nexus, che tiene Novanta in un riq
 - Limite: nell'album le donne di pelle ambrata, bruna e scura sono poche, e mancano bambini dell'Asia orientale.
 - Corretto anche: il rimedio della V.0.163.0 non partiva con le squadre che iniziano per A («Benvenuto ad…»).
 
+## V.0.174.0 — Otto volti nuovi
+- Donne `p47`-`p51` (carnagione 6, 3, 6, 5, 5) e bambini `b22`-`b24`, dal servizio grafico: undici disegni, 1.146 neuroni, tre scartati perché la pelle cambiava da un'età all'altra. Preparati con `tools/build_bimbi.py`, che ora accetta anche i grandi (quattro riquadri affiancati).
+- `F_EO`: i bambini dell'Asia orientale vanno solo a chi viene da lì. `F_GIOV`: da anziane quattro delle cinque donne nuove sono troppo chiare, si vede l'età di mezzo.
+- Il servizio non lascia scegliere l'origine: per la pelle scura conviene chiedere `molto_scura`, o `scura` con capelli afro o lunghi.
+- Limite: mancano ancora anziane dalla pelle scura.
+
 ## Roadmap
 
 - ~~**Pepe nella vita di coppia** (chiesto da Paolo, prossimo passo): da fidanzato o sposato, provarci tu con qualcun altro; un ex che torna, cercato da te o da lui/lei (oggi c'è solo `tn_ex`, per caso, da un lato solo); un ex o un corteggiatore che ci prova con chi ami. Conseguenze vere su coppia, figli, amici, spogliatoio e giornali. Solo maggiorenni, testi sobri.~~ (V.0.166.0)
