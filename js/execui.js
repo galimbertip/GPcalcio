@@ -144,7 +144,7 @@ XVIEWS.rosa = () => {
   const xi = new Set(dbBestXI(rosterOf(cid)).map(x => x.id));
   const ros = rosterOf(cid).slice().sort((a, b) => MK_ORDER[a.ruolo] - MK_ORDER[b.ruolo] || b.ovr - a.ovr);
   const away = Object.values(DB.pl).filter(x => x.ln && x.ln.o === cid), caps = typeof clubCaps === 'function' ? clubCaps(cid) : null;
-  const st = x => { const n = mkOpenFor(x.id); return (xi.has(x.id) ? ' <span class="pill">titolare</span>' : '') + (x.ln ? ` <span class="pill">in prestito dal ${esc(club(x.ln.o).name)}${x.ln.dr ? ', ' + esc(lnDesc(x.ln).split(' · ').slice(1, 3).join(', ')) : ''}</span>` : '') +
+  const st = x => { const n = mkOpenFor(x.id); return (xi.has(x.id) ? ' <span class="pill">titolare</span>' : '') + (x.ln ? ` <span class="pill">in prestito ${txIt('dal ' + esc(club(x.ln.o).name))}${x.ln.dr ? ', ' + esc(lnDesc(x.ln).split(' · ').slice(1, 3).join(', ')) : ''}</span>` : '') +
     (m.sale[x.id] === 'v' ? ' <span class="pill gold">in vendita</span>' : m.sale[x.id] === 'p' ? ' <span class="pill gold">da prestare</span>' : '') + (n ? ' <span class="pill gold">trattativa</span>' : '') + (x.pre ? ' <span class="pill">ha firmato altrove</span>' : ''); };
   return `<div class="grid" style="grid-template-columns:minmax(0,1fr)">${mkHead()}
    <div class="card"><h3>Rosa (${ros.length} giocatori)</h3>

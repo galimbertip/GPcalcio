@@ -21,7 +21,7 @@ const tnDef = (c, d) => { const pa = V().partner; return tnOk() ? Object.assign(
 EVENTS.push(
   { k: 'tn_chat', from: 'Vita', once: 999, when: () => false, def: 1, prep: tnDef,
     t: 'Un messaggio, la sera', b: (c, d) => `${d.n}, ${d.eta} anni, ${d.job}: vi siete conosciuti a una cena e da allora ogni tanto ti scrive. Stasera il messaggio è diverso: «Non riesco a smettere di pensare a quella sera». ${d.pn} è nella stanza accanto.`,
-    o: [['Rispondo', (c, m) => { V().flt = { n: m.data.n, g: m.data.g, at: bondNow() }; return vitaFx({ ser: 1, _r: 'Un messaggio, poi dieci. Metti il telefono in silenzioso, e ti accorgi che è la prima volta che lo fai.' }); }],
+    o: [['Rispondo', (c, m) => { V().flt = { n: m.data.n, g: m.data.g, eta: m.data.eta, job: m.data.job, at: bondNow() }; return vitaFx({ ser: 1, _r: 'Un messaggio, poi dieci. Metti il telefono in silenzioso, e ti accorgi che è la prima volta che lo fai.' }); }],
         ['Non rispondo', () => vitaFx({ ser: 1, _r: 'Appoggi il telefono a faccia in giù e torni di là. Domani non ci penserai più.' })],
         ['Scrivo che amo un\'altra persona', (c, m) => vitaFx({ v: 3, ser: 2, _r: `«Scusa, non avrei dovuto.» Finisce lì. Quella sera abbracci ${m.data.pn} un po' più forte.` })]] },
   { k: 'tn_chat2', from: 'Vita', once: 999, when: () => false, def: 1,
@@ -29,7 +29,7 @@ EVENTS.push(
     t: 'Vediamoci', b: (c, d) => `Con ${d.n} vi scrivete da settimane. Adesso ti chiede di vedervi, da soli. Sai benissimo che non sarebbe solo un caffè, e che ${d.pn} non sa nulla.`,
     o: [['Ci vado', (c, m) => { tnTra(m.data); return vitaFx({ ser: -7, _r: 'Torni a casa a notte fonda, con una scusa preparata in macchina. Ti hanno creduto. È questo che pesa di più.' }); }],
         ['Basta: cancello il numero', () => { V().flt = null; return vitaFx({ ser: 2, _r: 'Un tocco sullo schermo e la conversazione non c\'è più. Respiri.' }); }],
-        ['Lo racconto a casa', (c, m) => { V().flt = null; return R() < 0.5 ? vitaFx({ v: 4, ser: 3, _r: `${m.data.pn} si arrabbia, poi ti chiede che cosa ti mancava. Era da tanto che non parlavate così.` }) : vitaFx({ v: -10, ser: -4, _r: `«Settimane? Per settimane?» ${m.data.pn} dorme sul divano. Non è successo niente, ma a volte non basta.` }); }]] },
+        ['Lo racconto a casa', (c, m) => { V().flt = null; return R() < 0.5 ? vitaFx({ v: 4, ser: 3, _r: `${m.data.pn} si arrabbia, poi ti chiede che cosa ti mancava. Era da tanto che non parlavate così.` }) : vitaFx({ v: -10, ser: -4, _r: `«Settimane? Per settimane?» ${m.data.pn} ${V().partner && V().partner.conv ? 'dorme sul divano' : 'se ne va senza salutare'}. Non è successo niente, ma a volte non basta.` }); }]] },
   { k: 'tn_lavoro', from: 'Vita', once: 999, when: () => false, def: 1, prep: (c, d) => vitaWork() ? tnDef(c, d) : null,
     t: 'Sempre l\'ultima macchina nel parcheggio', b: (c, d) => `Da quando ${d.n} lavora in società vi trovate spesso a parlare, dopo che gli altri sono andati via. Stasera, davanti alla macchina, nessuno dei due saluta per primo. A casa c'è ${d.pn}.`,
     o: [['Resto ancora un po\'', (c, m) => { tnTra(m.data); return vitaFx({ ser: -7, _r: 'Il giorno dopo, al campo, fate finta di niente tutti e due. Un magazziniere vi ha visti, forse.' }); }],

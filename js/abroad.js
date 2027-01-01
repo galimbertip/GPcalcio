@@ -505,7 +505,7 @@ function ambWeek() {
   const age = typeof ageNow === 'function' ? ageNow() : 45;
   a.lv = clamp(a.lv + (AMB_FAST[c.nat] || 0.045) * (age < 40 ? 1.15 : age > 58 ? 0.8 : 1), 0, 1);
   if (a.m < 1 && a.lv >= 0.5) { a.m = 1; addMsg('Vita all\'estero', 'Cominci a capire tutto', `Ormai segui le conversazioni in ${n.lingua} e in ${S.mode === 'coach' ? 'allenamento parli senza interprete' : 'riunione non serve più l\'interprete'}.`); }
-  if (a.m < 2 && a.lv >= 1) { a.m = 2; (S.ambDone = S.ambDone || {})[c.nat] = 1; addMsg('Vita all\'estero', 'Ti senti a casa', `${n.paese} non è più "l'estero": parli ${n.lingua}, hai le tue abitudini e i tuoi posti in città.`); }
+  if (a.m < 2 && a.lv >= 1) { a.m = 2; (S.ambDone = S.ambDone || {})[c.nat] = 1; addMsg('Vita all\'estero', 'Ti senti a casa', `${affCap(orArt(c.nat))} non ${/^(gli|le) /.test(orArt(c.nat)) ? 'sono' : 'è'} più "l'estero": parli ${n.lingua}, hai le tue abitudini e i tuoi posti in città.`); }
 }
 // effetti: forza della squadra dell'allenatore e trattative del dirigente finché non capisci la lingua
 function ambMul() { const l = ambLv(); return l >= 1 ? 1 : 0.97 + 0.03 * l; }

@@ -2281,9 +2281,24 @@ Tre segnalazioni di Paolo: un trasferimento avvenuto dopo un rifiuto (DSC Wanne-
 - **Rosa vuota**: `lgWake` non dipende più da `S.lg` (assente nelle partite più vecchie), parte già in `moveTo` e completa le rose sotto i 14 giocatori.
 - Prove: `tests/mandato.js` (parti 1-5).
 
+## V.0.166.0 — Fiamme, e le correzioni del controllo notturno
+- **`js/fiamme.js`**, solo maggiorenni in coppia, tutte le modalità; usa `v.flt` e `v.tra` di `tentazioni.js`.
+  - **Ci provi tu**: `ff_prova`, dal pulsante «Guardarsi intorno» (ogni 8 settimane): va bene, va a vuoto, o lo viene a sapere chi ami.
+  - **Ex**: `ff_torna` (scrive lui o lei; le parole dipendono da com'è finita, dai figli e da chi ha accanto) e `ff_cerca` (scrivi tu, dal pulsante fra le storie passate). Da lì messaggi, incontro e tradimento, come per gli altri.
+  - **La scelta**: `ff_scelta`, dopo almeno cinque settimane. Lasci chi hai accanto (`ffPassa`), chiudi, o chiedi tempo; chi viene respinto può raccontare tutto (`v.tra.det`).
+  - **Chi ci prova con chi ami**: `ff_corte`, con un rivale vero quando si può (un amico, un compagno di squadra), altrimenti un suo ex o un collega. `v.avv` tiene il seguito: dopo qualche settimana un no, oppure `ff_ceduto`; decide soprattutto come va la coppia.
+  - **Conseguenze** (`ffGira`, a ogni rottura per tradimento): figli, genitori, un amico che prende le parti dell'altro, spogliatoio, reputazione.
+  - **Frequenza**: circa un ex e un corteggiatore e mezzo in dieci anni; segue la scelta sui momenti difficili (spenti = solo ciò che cerchi tu).
+- **Promessa** (`prEnd`, `js/rivale.js`): il piazzamento si legge nella classifica appena finita, anche se il club ha già cambiato categoria.
+- **Esonero** (`js/coach.js`): `S.coach.exo = {clubId, salary, years}` paga ogni settimana fino alla scadenza o al nuovo incarico; riquadro in Lavoro.
+- **Obiettivo «Salvezza»**: `boardGap` guarda se la squadra si è salvata, per allenatore e dirigente.
+- **Mercato delle IA** (`dbMarketG`): un solo acquisto o firma per giocatore in ogni sessione, letto da `DB.tr`.
+- **Casa** (`rdReddito`, `js/radici.js`): stipendio o un decimo dei risparmi per chi non gioca.
+- **Testi**: `txIt` per articoli e preposizioni, `cGiorn` per i giornali all'estero, `affDuelW` per i litigi in famiglia, `vitaHow` per gli incontri.
+
 ## Roadmap
 
-- **Pepe nella vita di coppia** (chiesto da Paolo, prossimo passo): da fidanzato o sposato, provarci tu con qualcun altro; un ex che torna, cercato da te o da lui/lei (oggi c'è solo `tn_ex`, per caso, da un lato solo); un ex o un corteggiatore che ci prova con chi ami. Conseguenze vere su coppia, figli, amici, spogliatoio e giornali. Solo maggiorenni, testi sobri.
+- ~~**Pepe nella vita di coppia** (chiesto da Paolo, prossimo passo): da fidanzato o sposato, provarci tu con qualcun altro; un ex che torna, cercato da te o da lui/lei (oggi c'è solo `tn_ex`, per caso, da un lato solo); un ex o un corteggiatore che ci prova con chi ami. Conseguenze vere su coppia, figli, amici, spogliatoio e giornali. Solo maggiorenni, testi sobri.~~ (V.0.166.0)
 - **Gironi regionali troppo rigidi**: ogni girone estero ha posti fissi, così una squadra del Meclemburgo può finire nella Berlin-Liga. Lasciare che i gironi vicini crescano o si restringano di qualche squadra.
 - **I dilettanti veri, dappertutto (richiesta del 25/12):** ogni regione italiana fino alla Terza Categoria, poi tutte le categorie di tutte le nazioni.
   - **Italia, una regione alla volta e completa.** Fatte fino alla Terza: Friuli Venezia Giulia, Trentino-Alto Adige, ~~Lombardia~~ (V.0.109.0), ~~Veneto~~ (V.0.110.0), ~~Piemonte e Valle d'Aosta~~ (V.0.111.0), ~~Liguria~~ (V.0.112.0), ~~Emilia-Romagna~~ (V.0.113.0), ~~Toscana~~ (V.0.114.0), ~~Umbria~~ (V.0.104.0, senza Terza), ~~Marche~~ (V.0.115.0), ~~Lazio~~ (V.0.116.0), ~~Abruzzo~~ e ~~Molise~~ (V.0.117.0, in Molise non c'è la Terza), ~~Campania~~ (V.0.118.0), ~~Puglia~~ (V.0.119.0), ~~Basilicata~~ (V.0.105.0, controllata in V.0.120.0: non c'è la Terza), ~~Calabria~~ (V.0.120.0), ~~Sicilia~~ (V.0.121.0), ~~Sardegna~~ (V.0.122.0). Dove Promozione e Prima sono parziali si completano nello stesso giro.

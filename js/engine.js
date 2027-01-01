@@ -1,7 +1,7 @@
 /* GPverse — Novanta — motore di gioco */
 'use strict';
 
-const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.165.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.166.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -997,7 +997,17 @@ function injure() {
 
 /* ---------- messaggi ---------- */
 const MUST_RE = /Esoner|Verdetti|Riepilogo della stagione|Bilancio stagione|Fine dei prestiti|Licenzia|Promoss|Retrocess|Infortun|Squalificat|Convocat|Rinnovo|scadenza|Ti vogliono|fa sul serio|Rivenduto|recompra/i;
+// V.0.166.0: i nomi arrivano da fuori e l'articolo si accorda dopo: «al Alto Adige» → «all'Alto Adige», «a Angers» → «ad Angers», «il 8°» → «l'8°».
+// Dentro un nome proprio («Punta del Este») non si tocca niente: la parola prima ha la maiuscola.
+function txIt(s) {
+  if (typeof s !== 'string' || !s) return s;
+  const nome = (t, i, a) => (a === 'del' ? /(^|[^a-zà-ɏ])[A-ZÀ-Ý][^\s:.,;!?»]*\s$/ : /[^.:!?«\n]\s[A-ZÀ-Ý][^\s:.,;!?»]*\s$/).test(t.slice(Math.max(0, i - 40), i));
+  return s.replace(/(^|[^A-Za-zÀ-ɏ'])(il|al|dal|del|nel|sul) (?=(?:8\d?|11)°)/g, (m, p, a) => p + (a === 'il' ? 'l\'' : a + 'l\''))
+    .replace(/(^|[^A-Za-zÀ-ɏ'])(il|al|dal|del|nel|sul) (?=[AEIOUÀÈÉÍÓÖÚ][a-zà-ɏ])/g, (m, p, a, i, t) => nome(t, i + p.length, a) ? m : p + (a === 'il' ? 'l\'' : a + 'l\''))
+    .replace(/(^|[^A-Za-zÀ-ɏ'])a (?=[AÀ][a-zà-ɏ])/g, (m, p, i, t) => nome(t, i + p.length) ? m : p + 'ad ');
+}
 function addMsg(from, title, body, extra) {
+  title = txIt(title); body = txIt(body); if (extra && Array.isArray(extra.opts)) extra.opts = extra.opts.map(txIt);
   // V.0.146.0: ogni notizia ha la firma di chi può mandarla (pnSign, js/persone.js); f0 = la voce di prima
   let sg = null; const f0 = from; if (typeof pnSign === 'function') try { sg = pnSign(from, title, body, extra); } catch (e) { console.error(e); }
   if (sg) from = sg.f; else if (typeof figSign === 'function') from = figSign(from);

@@ -359,7 +359,7 @@ function execSeasonEnd() {
     const c = club(j.clubId), comp = compOfClub(j.clubId), pos = sortedTable(comp).findIndex(x => x.id === j.clubId) + 1;
     let note = pos + '° posto', dr = 0;
     if (pos === 1) note = c.tier === 0 ? 'Campione d\'Italia' : 'Promozione in ' + TIERS[c.tier - 1].name;
-    if (e.board && e.board.exp) { dr += (e.board.exp - pos) * 0.5 + (pos === 1 ? 4 : 0); }
+    if (e.board && e.board.exp) { dr += boardGap(e.board, comp, pos, true) * 0.5 + (pos === 1 ? 4 : 0); }
     if (j.role === 'pres') { presSeasonEnd(); note = pos + '° posto' + (pos === 1 && c.tier > 0 ? ' · promozione' : ''); }
     if (j.role === 'oss') {
       const sig = e.reports.filter(r => r.state === 'sig'), sca = e.reports.filter(r => r.state === 'sca' && r.pa > 72);

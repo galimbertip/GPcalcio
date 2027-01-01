@@ -70,7 +70,10 @@ EVENTS.push({ k: 'pr_prom', from: (c, d) => d.pres ? 'Conferenza di inizio stagi
 function prSet(d, pos, conf) { const o = objMine(); if (o) o.prom = { pos, cn: d.cn }; const B = d.w === 'coach' ? S.coach.board : S.exec.board; if (B) B.conf = clamp(B.conf + conf, 0, 100); return {}; }
 function prStart() { const x = prCtx(); if (!x || !objMine() || objMine().prom || objMine().promAsk) return; objMine().promAsk = 1;
   spawnEvent(EVENTS.find(e => e.k === 'pr_prom'), { cn: x.c.name, n: x.n, rank: x.rank, a: Math.max(1, x.rank - 3), r: x.rank, m: Math.min(x.n, x.rank + 3), w: x.w, pres: x.pres }); }
-function prEnd() { const o = objMine(); if (!o || !o.prom || o.promDone) return; o.promDone = 1; const x = prCtx(); if (!x) return; const tb = sortedTable(x.cp), pos = tb.findIndex(r => r.id === x.c.id) + 1, ok = pos <= o.prom.pos, gap = pos - o.prom.pos;
+function prEnd() { const o = objMine(); if (!o || !o.prom || o.promDone) return; o.promDone = 1; const x = prCtx(); if (!x) return;
+  // V.0.166.0: chi è salito o sceso è già iscritto al campionato nuovo: il piazzamento si legge nella classifica che ha appena finito
+  const cp = x.cp.table && x.cp.table[x.c.id] ? x.cp : S.comps.find(c => c.kind === 'senior' && c.table && c.table[x.c.id]); if (!cp) return;
+  const tb = sortedTable(cp), pos = tb.findIndex(r => r.id === x.c.id) + 1, ok = pos <= o.prom.pos, gap = pos - o.prom.pos;
   const B = x.w === 'coach' ? S.coach.board : S.exec.board, X = x.w === 'coach' ? S.coach : S.exec; if (B) B.conf = clamp(B.conf + (ok ? 8 : -(5 + gap * 3)), 0, 100); X.rep = clamp(X.rep + (ok ? 1.5 : -1.2), 0, 100);
   if (typeof webAdd === 'function') try { webAdd(ok ? 'prom+' : 'prom-', { cid: x.c.id }); } catch (e) { }
   addMsg(x.pres ? 'I tifosi' : 'Società — ' + x.c.name, ok ? 'Promessa mantenuta' : 'La promessa non mantenuta', ok ? `Avevi detto ${o.prom.pos}°: siete arrivati ${pos}°. ${x.pres ? 'In curva compare uno striscione con il tuo nome.' : 'Il presidente te lo riconosce davanti a tutto il consiglio.'}` : `Avevi promesso il ${o.prom.pos}° posto, siete arrivati ${pos}°. ${x.pres ? 'Allo stadio te lo ricordano con un coro poco simpatico.' : 'Il presidente non lo dimentica: «Le parole hanno un peso.»'}`); }

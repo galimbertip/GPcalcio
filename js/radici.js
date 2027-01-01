@@ -47,12 +47,16 @@ function rdAll(k, city, nat) {   // l'alloggio resta lo stesso finché non cambi
   const a = v.all; if (k === 'conv' && (!a.mate || a.s !== S.season)) { a.s = S.season; const l = mates().filter(x => !x.me && Math.abs((x.eta || 0) - ageNow()) <= 2), m = l.length ? l[affH(key + S.season) % l.length] : null; a.mate = m ? mateName(m) : ''; }
   return a;
 }
+function rdReddito() {   // V.0.166.0: quanto puoi spendere per la casa; fuori dal campo contano lo stipendio di adesso e i risparmi
+  const p = S.player, w = vitaWho(); if (w === 'player') return p.contract ? p.contract.salary : 0;
+  const h = w === 'coach' ? S.coach : S.exec, j = h && (h.job || h.exo); return Math.max((j && j.salary) || 0, (p.money || 0) / 10);
+}
 function rdCasa(z) {   // aggiunge i dettagli a lgCasa()
   const p = S.player, c = vitaWho() === 'player' ? myClub() : null, here = vgHere(), lontano = z.k !== 'miei' && z.city && here && here.city === z.city, nat = z.k === 'miei' || !lontano ? orHome() : (typeof here.nat === 'string' ? here.nat : c && c.nat) || 'ITA';
   const a = rdAll(z.k, z.city || '', nat), t = vgHomeTown(), km = lontano ? vgKm(t) : 0, D = [];
   if (z.k === 'conv' && c && TIERS[c.tier].pro) D.push(`Dormi nella stanza ${a.st}${a.mate ? ' con ' + a.mate : ''}${a.via ? ', in ' + a.via : ''}: il campo è a ${a.min} minuti a piedi.`);
   else if (z.k === 'conv') { z.t = `dalla famiglia ${a.fam}, che ospita i ragazzi della società`; D.push(`Hai una camera tua${a.via ? ' in ' + a.via : ''}: il campo è a ${a.min} minuti a piedi.`); }
-  else if (z.k === 'solo' && /affitto/.test(z.t)) { const w = p.contract ? p.contract.salary : 0; z.t = `in affitto, in un ${w > 250000 ? 'attico' : w > 60000 ? 'trilocale' : w > 20000 ? 'bilocale' : 'monolocale'}`; if (a.via) D.push(`L'indirizzo è ${a.via}, a ${a.min} minuti dal campo.`); }
+  else if (z.k === 'solo' && /affitto/.test(z.t)) { const w = rdReddito(); z.t = `in affitto, in un ${w > 250000 ? 'attico' : w > 60000 ? 'trilocale' : w > 20000 ? 'bilocale' : 'monolocale'}`; if (a.via) D.push(`L'indirizzo è ${a.via}${vitaClubNow() != null ? `, a ${a.min} minuti dal campo` : ''}.`); }
   else if (a.via) D.push(`L'indirizzo è ${a.via}.`);
   if (z.d) D.push(z.d); else if (km > 60 && t.city !== z.city && VF().fam.gen.length) D.push(`I tuoi sono ${aCity(t.city)}.`);
   if (km > 60) D[D.length - 1] = D[D.length - 1].replace(new RegExp(t.city.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=[.:])'), `${t.city}, a ${km} km`);

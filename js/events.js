@@ -439,7 +439,7 @@ function resolveEvent(id, i, auto) {
   if (typeof memOnChoice === 'function') memOnChoice(m.ev, idx, m.data);   // V.0.26.0: alcune scelte tornano dopo
   const q = /^«.*»$/.test(label.trim()) ? label + ' ' : '«' + label + '». ';   // V.0.46.0: le risposte già tra virgolette non si raddoppiano
   m.res = (auto ? 'Non hai deciso in tempo: ' + q : q) + txt + (eff.length ? ' (' + eff.join(', ') + ')' : '');
-  return m.res;
+  m.res = txIt(m.res); return m.res;
 }
 function playerEvents() {
   const p = S.player; if (!p || p.status === 'retired') return;

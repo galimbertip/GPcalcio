@@ -414,9 +414,12 @@ function* dbMarketG() {
   if (!T.some(s => s.open || s.free)) return;
   dbIndex();
   const cc = typeof coachCid === 'function' ? coachCid() : null, mine = dbMine() != null ? dbMine() : cc, busy = new Set(S.mk && S.mk.neg ? S.mk.neg.filter(n => n.st !== 'ok' && n.st !== 'ko').map(n => n.pid) : []);   // chi è in trattativa con te resta fermo
+  // V.0.166.0: chi ha già cambiato squadra in questa sessione non si vende di nuovo (prima qualcuno passava per otto società in un'estate)
+  const inv = w => w > 10 && w <= END_WEEK, sk = S.week > END_WEEK ? S.season + 1 : S.season, mosso = new Set();
+  for (const r of DB.tr || []) if (r[0] === sk && inv(r[1]) === inv(S.week) && (r[8] === 'acquisto' || r[8] === 'firma')) mosso.add(r[2]);
   // candidati per ruolo, ordinati per livello (una volta a settimana)
   const byRole = { P: [], D: [], C: [], A: [] }, free = { P: [], D: [], C: [], A: [] };
-  for (const id in DB.pl) { if (++nn % 3000 === 0) yield; const x = DB.pl[id]; if (busy.has(x.id)) continue; if (x.cl === -1) { if (ageAtNato(x.nato) <= 34 && !x.ext) free[x.ruolo].push(x); } else if (x.cl >= 0 && x.cl !== mine && !x.ln && !x.pre) byRole[x.ruolo].push(x); }
+  for (const id in DB.pl) { if (++nn % 3000 === 0) yield; const x = DB.pl[id]; if (busy.has(x.id)) continue; if (x.cl === -1) { if (ageAtNato(x.nato) <= 34 && !x.ext) free[x.ruolo].push(x); } else if (x.cl >= 0 && x.cl !== mine && !x.ln && !x.pre && !mosso.has(x.id)) byRole[x.ruolo].push(x); }
   for (const r in byRole) { byRole[r] = dbByOvr(byRole[r]); free[r].sort((a, b) => b.ovr - a.ovr); }
   const descIdx = (arr, v) => { let lo = 0, hi = arr.length; while (lo < hi) { const m = (lo + hi) >> 1; if (arr[m].ovr > v) lo = m + 1; else hi = m; } return lo; };   // lista decrescente: primo con ovr <= v
   const lowIdx = (arr, v) => { let lo = 0, hi = arr.length; while (lo < hi) { const m = (lo + hi) >> 1; if (arr[m].ovr < v) lo = m + 1; else hi = m; } return lo; };
@@ -444,7 +447,7 @@ function* dbMarketG() {
         if (!cand && open && R() < 0.6) {
           const arr = byRole[r], from = lowIdx(arr, target - 1), to = lowIdx(arr, target + 3.5), pool = [];
           for (let k = from, lim = from + Math.min(to - from, 60); k < lim && pool.length < 8; k++) {   // V.0.40.0: al massimo 60 tentativi a caso (prima anche decine di migliaia)
-            const x = arr[(from + Math.floor(R() * (to - from)))]; if (!x || x.cl < 0 || x.cl === c.id || x.cl === mine || x.noSell || x.ln || x.pre) continue;
+            const x = arr[(from + Math.floor(R() * (to - from)))]; if (!x || x.cl < 0 || x.cl === c.id || x.cl === mine || x.noSell || x.ln || x.pre || mosso.has(x.id)) continue;
             const z = club(x.cl); if ((z.str >= target - 0.5) && (x.ovr > z.str - 3 || R() > 0.25) || Math.abs(z.tier - c.tier) > 2 || !T[z.tier].open) continue;
             if (typeof wlNo === 'function' && wlNo(c, z)) continue;   // V.0.143.0: il mercato fra paesi segue il peso dei campionati
             let nr = 0; for (const y of rosterOf(z.id)) if (y.ruolo === r) nr++; if (nr <= XI_N[r] + 1) continue;
@@ -455,7 +458,7 @@ function* dbMarketG() {
           if (pool.length) { cand = pool.sort((a, b) => b.ovr - a.ovr)[0]; t = 'acquisto'; }
         }
         if (cand && pc && !presCanBuy(cand, t)) cand = null;
-        if (cand) { if (cand.cl >= 0) touched.add(cand.cl); dbMove(cand, c.id, t); delete cand.w; delete cand.cr; touched.add(c.id); cnt[r]++; break; }
+        if (cand) { if (cand.cl >= 0) touched.add(cand.cl); dbMove(cand, c.id, t); mosso.add(cand.id); delete cand.w; delete cand.cr; touched.add(c.id); cnt[r]++; break; }
       }
     }
   }

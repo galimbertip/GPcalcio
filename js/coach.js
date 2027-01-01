@@ -217,6 +217,7 @@ function coachAcceptOffer(m) {
 }
 function startJob(cid, team, role, years, salary) {
   const co = C_(), c = club(cid);
+  co.exo = null;
   co.job = { clubId: cid, team, role, years, salary, since: seasonLabel(S.season), npc: role === 'capo' ? null : orPers(c) };
   if (S.week >= END_WEEK) co.job.fresh = true;
   co.vac = co.vac.filter(v => vacKey(v) !== vacKey(co.job));
@@ -374,6 +375,12 @@ function coachTeamStr() {
 function teamPosition() {
   const comp = jobComp(); if (!comp || (comp.kind === 'youth' && comp.base)) return null;
   return sortedTable(comp).findIndex(r => r.id === C_().job.clubId) + 1;
+}
+// V.0.166.0: posizioni sopra (o sotto) l'obiettivo. «Salvezza» vuol dire salvarsi: chi si salva l'ha raggiunta, chi retrocede no
+function boardGap(b, comp, pos, senior) {
+  const d = b.exp - pos; if (!senior || b.label !== 'Salvezza' || !comp || !comp.teams) return d;
+  const n = comp.teams.length, z = comp.nat ? fxZone(comp, pos - 1, n) : tableZone(comp.tier, pos - 1, n);
+  return z === 'zone-dn' ? Math.min(d, -1) : z === 'zone-pl' ? d : Math.max(d, 0);
 }
 function boardObjective() {
   const co = C_(), j = co.job, comp = jobComp();
@@ -570,7 +577,8 @@ function coachMatch(pm) {
 function sacked() {
   const co = C_(), c = club(co.job.clubId);
   closeJobSeason('Esonerato');
-  addMsg('Presidente — ' + c.name, 'Esonerato', 'I risultati non arrivano: la società ha deciso di sollevarti dall\'incarico. Il contratto verrà rispettato fino alla scadenza.');
+  addMsg('Presidente — ' + c.name, 'Esonerato', 'I risultati non arrivano: la società ha deciso di sollevarti dall\'incarico. Il contratto verrà rispettato fino alla scadenza' + (co.job.salary ? `: ${eur(co.job.salary / 52)} a settimana ${co.job.years > 1 ? `per questa stagione e ${co.job.years > 2 ? `le prossime ${co.job.years - 1}` : 'la prossima'}` : 'fino alla fine della stagione'}, se prima non accetti un altro incarico.` : '.'));
+  co.exo = co.job.salary ? { clubId: co.job.clubId, salary: co.job.salary, years: co.job.years } : null;   // V.0.166.0: esonerato ma ancora sotto contratto
   co.rep = clamp(co.rep - 4, 0, 100);
   if (typeof stLeave === 'function') stLeave(); co.job = null; co.team = null; co.board = null; S.youth = null;
   refreshVacancies(6);
@@ -590,7 +598,7 @@ function coachWeekly() {
     if (typeof rqCoachWeek === 'function') rqCoachWeek();     // risposte alle richieste alla società
     if (typeof umWeek === 'function') umWeek();               // V.0.25.5: umore dei giocatori e promesse
     if (typeof capWeek === 'function') capWeek();             // V.0.25.9: il capitano parla per la squadra
-  }
+  } else if (co.exo) S.player.money += co.exo.salary / 52;
   if (typeof agWeek === 'function') agWeek();   // V.0.25.3: il mandato al procuratore
   if (typeof bondWeek === 'function') bondWeek();   // V.0.26.0: i legami
   if (typeof ctWeek === 'function') ctWeek();   // V.0.28.0: commissario tecnico
@@ -639,7 +647,7 @@ function coachSeasonEnd() {
     if (j.team === 'S' && pos === 1) note = c.tier === 0 ? 'Campione d\'Italia' : 'Promozione in ' + TIERS[c.tier - 1].name;
     else if (pos) note = pos + '° posto';
     if (j.role === 'capo' && co.board && co.board.exp && pos) {
-      const d = co.board.exp - pos;
+      const d = boardGap(co.board, jobComp(), pos, j.team === 'S');
       co.rep = clamp(co.rep + d * 0.5 + (pos === 1 ? 5 : 0) * (j.team === 'S' ? 1 : 0.4), 0, 100);
       addMsg('Presidente — ' + c.name, 'Bilancio della stagione', `Obiettivo: ${co.board.label}. Arrivati ${pos}°` + (d >= 0 ? ': stagione positiva.' : ': ci aspettavamo di più.'));
     }
@@ -656,6 +664,7 @@ function coachNewSeason() {
   S.season++; S.week = 1;
   const co = C_();
   useNextComps();
+  if (co.exo && --co.exo.years <= 0) { addMsg('GPverse', 'Finisce il vecchio contratto', `Il contratto con ${club(co.exo.clubId).name}, che ti pagava anche dopo l'esonero, è scaduto: da oggi niente più stipendio.`); co.exo = null; }
   if (co.job) {
     if (co.job.fresh) delete co.job.fresh; else co.job.years--;
     if (co.job.years <= 0) {

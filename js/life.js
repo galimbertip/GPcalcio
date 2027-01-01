@@ -271,6 +271,10 @@ const CPOST = {
     ['Mi prendo le responsabilità', { tmor: 2, rep: 1, bd: 3, r: 'Risposta da allenatore vero: la società apprezza.' }],
     ['Me la prendo con l\'arbitro', { tmor: 3, ref: 1, r: '' }]] }
 };
+function cGiorn(c) {   // V.0.166.0: all'estero le domande le fanno i giornali del posto
+  if (!c || !c.nat) return pick(GIORN);
+  const l = typeof pressFor === 'function' ? pressFor().filter(t => t.nat === c.nat).map(t => t.n) : []; return pick(l.concat(['la radio locale', 'il quotidiano della città', 'un sito di tifosi']));
+}
 function cPostMake(lr, cupName) {
   const co = C_(), r = lr.gf > lr.ga ? 'v' : lr.gf === lr.ga ? 'n' : 'p', mg = Math.abs(lr.gf - lr.ga);
   const prev = S.myRes.filter(x => x.coach && x.season === S.season).slice(-4, -1), lostRun = prev.filter(x => x.gf < x.ga).length, winless = prev.length && prev.every(x => x.gf <= x.ga);
@@ -279,7 +283,7 @@ function cPostMake(lr, cupName) {
   if (co.lastPost === tp && r === 'v' && tp !== 'svolta') tp = tp === 'corta' ? 'larga' : 'corta';   // non sempre la stessa domanda
   co.lastPost = tp;
   const T = CPOST[tp], sc = lr.gf + '-' + lr.ga, fill = x => x.replace(/\{s\}/g, sc).replace(/\{o\}/g, lr.opp);
-  return { r, tp, opp: lr.opp + (cupName ? ' · ' + cupName.split(' · ')[0] : ''), gio: pick(GIORN), q: (cupName ? cupName.split(' · ')[0] + '. ' : '') + fill(pick(T.q)), a: T.a.map(([l, fx]) => [fill(l), fx]) };
+  return { r, tp, opp: lr.opp + (cupName ? ' · ' + cupName.split(' · ')[0] : ''), gio: cGiorn(mine), q: (cupName ? cupName.split(' · ')[0] + '. ' : '') + fill(pick(T.q)), a: T.a.map(([l, fx]) => [fill(l), fx]) };
 }
 function cPostFx(d, i) {
   const o = (d.a || CPOST.sconf.a)[i]; if (!o) return '';
@@ -481,6 +485,9 @@ const VITA_NM = ['Luca', 'Marco', 'Andrea', 'Matteo', 'Davide', 'Simone', 'Feder
 const VITA_JOBS = ['commessa in un negozio', 'infermiera', 'insegnante', 'impiegata in banca', 'studentessa universitaria', 'parrucchiera', 'architetta', 'fisioterapista', 'avvocata', 'grafica', 'barista', 'ingegnera', 'commercialista', 'educatrice'];
 const VITA_JOBS_M = ['commesso in un negozio', 'infermiere', 'insegnante', 'impiegato in banca', 'studente universitario', 'parrucchiere', 'architetto', 'fisioterapista', 'avvocato', 'grafico', 'barista', 'ingegnere', 'commercialista', 'educatore'];
 const VITA_HOW = ['vi siete conosciuti a una festa di compleanno', 've l\'ha presentata un compagno di squadra', 'vi siete conosciuti in palestra', 'vi siete incrociati al bar dopo l\'allenamento', 'vi siete conosciuti al matrimonio di un amico', 'vi siete conosciuti in vacanza', 'eravate allo stesso tavolo a una cena di amici'];
+function vitaHow(g) {   // V.0.166.0: i compagni di squadra li ha solo chi gioca
+  const h = pick(VITA_HOW); return !/^ve l'ha/.test(h) ? h : `ve l'ha presentat${g === 'm' ? 'o' : 'a'} ${vitaWho() === 'player' ? 'un compagno di squadra' : 'un amico comune'}`;
+}
 const VITA_LAV = {
   calcio: { n: 'Solo calcio', pay: 0, c: 0, g: 1, d: 'Ti dedichi solo al calcio. Senza lavoro, nei dilettanti i soldi sono pochi.' },
   studio: { n: 'Università', pay: -30, c: 0.6, g: 0.98, d: 'Studi: qualche sessione d\'esame pesa, ma ti prepari un futuro dopo il calcio.' },
@@ -712,7 +719,7 @@ function vitaCondCost() { const v = S.vita; return v && vitaWho() === 'player' &
 
 if (typeof EVENTS !== 'undefined') EVENTS.push(
   { k: 'v_incontro', once: 99, from: 'Vita', when: () => false,
-    prep: (c, d) => { const v = V(), g = v.cerca === 'b' ? (R() < 0.5 ? 'f' : 'm') : v.cerca === 'm' ? 'm' : 'f', a = ageNow(), eta = clamp(a + (a < 25 ? rint(-3, 2) : rint(-7, 2)), a >= 18 ? 18 : 17, 88), n = vitaName(g, eta); v.metN = (v.metN || []).concat([n]).slice(-12); return Object.assign(d, { g, n, eta, job: vitaJob(g, eta), how: pick(VITA_HOW) }); },
+    prep: (c, d) => { const v = V(), g = v.cerca === 'b' ? (R() < 0.5 ? 'f' : 'm') : v.cerca === 'm' ? 'm' : 'f', a = ageNow(), eta = clamp(a + (a < 25 ? rint(-3, 2) : rint(-7, 2)), a >= 18 ? 18 : 17, 88), n = vitaName(g, eta); v.metN = (v.metN || []).concat([n]).slice(-12); return Object.assign(d, { g, n, eta, job: vitaJob(g, eta), how: vitaHow(g) }); },
     t: (c, d) => 'Una persona speciale: ' + d.n,
     b: (c, d) => `${d.n}, ${d.eta} anni, ${d.job}: ${d.how}. Avete parlato tutta la sera e vi siete scambiati il numero.`, def: 1,
     o: [[(c, d) => `Scrivo ${aCity(d.n)} e ${d.g === 'f' ? 'la' : 'lo'} invito a uscire`, (c, m) => { const d = m.data; V().partner = { n: d.n, g: d.g, eta: d.eta, job: (d.eta >= 27 && /student/.test(d.job)) || d.eta >= 67 ? vitaJob(d.g, d.eta) : d.job, since: bondNow(), v: 48 }; return vitaFx({ ser: 6, money: -50, _r: 'Prima cena, poi un\'altra. State insieme.' }); }],

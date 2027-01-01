@@ -781,7 +781,7 @@ function socBind() { document.querySelectorAll('[data-socp]').forEach(b => b.onc
 /* ================= V.0.46.0 — interviste vere =================
    Domande che nascono da quello che succede (voci di mercato, panchina, Nazionale, rinnovo, fischi, derby, obiettivi, il futuro dell'allenatore).
    Ogni risposta ha effetti subito e alcune tornano dopo (S.ivMem). Lo storico è nella pagina Social. */
-function ivPaper() { const w = socWho(), c = typeof socClub === 'function' ? socClub() : null; const r = typeof socPress === 'function' ? socPress(c) : 'La stampa'; return c && c.tier <= 2 && R() < 0.4 ? pick(['Sky Sport', 'DAZN', 'Il Corriere dello Sport', 'La Gazzetta dello Sport', 'Tuttosport']) : r; }
+function ivPaper() { const w = socWho(), c = typeof socClub === 'function' ? socClub() : null; const r = typeof socPress === 'function' ? socPress(c) : 'La stampa'; return c && !c.nat && c.tier <= 2 && R() < 0.4 ? pick(['Sky Sport', 'DAZN', 'Il Corriere dello Sport', 'La Gazzetta dello Sport', 'Tuttosport']) : r; }
 function ivLog(t, a, m) { const d = (m && m.data) || {}; (S.ivLog = S.ivLog || []).unshift({ s: S.season, w: S.week, t, a, p: d.p || S._ivP || '', j: d.j || null }); if (S.ivLog.length > 40) S.ivLog.pop();
   if (d.j && typeof pressRap === 'function') { const x = String(a); pressRap(d.j, /procuratore|no comment|non parlo|polemic|basta|ridicol|lasciatemi/i.test(x) ? -8 : /squadra|gruppo|lavoro|rispett|grazie|tifosi/i.test(x) ? 5 : 2); } }
 function ivMem(k, wk, d) { (S.ivMem = S.ivMem || []).push(Object.assign({ k, at: bondNow() + wk }, d || {})); }

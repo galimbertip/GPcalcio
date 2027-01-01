@@ -20,7 +20,8 @@ function pnSeed(a) { return 'v' + (a.n || '') + (a.c || '') + (a.id || ''); }
 function pnReg(n, g) {
   const v = V(), R0 = v.cgn || (v.cgn = {}), k = pnK(n, g); if (R0[k]) return R0[k];
   const a = pnSame(n, g) || [v.partner, v.cotta].map(x => x && x.am0).find(x => x && x.n === n && x.g === g);
-  return R0[k] = a && a.c ? [a.c, pnSeed(a)] : [pick(orCogn(pnNatOf(n, g)) || COGNOMI), ''];
+  const io = S.player && S.player.cognome, l = orCogn(pnNatOf(n, g)) || COGNOMI; let c = pick(l); for (let i = 0; i < 5 && c === io; i++) c = pick(l);   // V.0.166.0: chi incontri non ha il tuo cognome
+  return R0[k] = a && a.c ? [a.c, pnSeed(a)] : [c, ''];
 }
 function pnFull(n, g) { return n + ' ' + pnReg(n, g)[0]; }
 function pnLoveFace(o, age) {   // il volto di chi ami, o hai amato: lo stesso di sempre

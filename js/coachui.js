@@ -75,7 +75,7 @@ CVIEWS.lavoro = () => {
    <div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Dietro la scrivania?</h3><span class="mute">Puoi lasciare la panchina e iniziare la carriera da dirigente: osservatore, responsabile del vivaio, DS o direttore tecnico.</span></div><button id="bToExec">Passa a dirigente…</button></div></div>
    ${j ? `<div class="card"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">Incarico attuale</h3>
      ${esc(RUOLI_T[j.role])} · ${esc(teamLabel(j.clubId, j.team))} · <b>${esc(club(j.clubId).name)}</b> (${lgName(club(j.clubId))})</div>
-     <button class="no" id="bRes">Dimettiti…</button></div></div>` : ''}
+     <button class="no" id="bRes">Dimettiti…</button></div></div>` : co.exo ? `<div class="card"><h3 style="margin:0">Ancora sotto contratto</h3>${esc(club(co.exo.clubId).name)} ti paga dopo l'esonero: ${eur(co.exo.salary / 52)} a settimana, ${co.exo.years > 1 ? `ancora ${co.exo.years} stagioni con questa` : 'fino alla fine della stagione'}. Si interrompe se accetti un altro incarico.</div>` : ''}
    ${typeof idleHTML === 'function' ? idleHTML() : ''}
    ${typeof spCoursesHTML === 'function' ? spCoursesHTML() : ''}
    ${typeof agPanelHTML === 'function' ? agPanelHTML() : ''}
