@@ -70,7 +70,7 @@ function fKidOf(p, i) {
   const k = fKid(i); if (!p.near || typeof S === 'undefined' || !S || !S.player) return k;
   const m = S.voltiB || (S.voltiB = {}), z = m[p.seed]; if (z && F_BIMBI[z[0]]) return z[0];
   const now = S.season || 0, used = {}; Object.values(m).forEach(x => { if (now - x[1] < 8) used[x[0]] = (used[x[0]] || 0) + 1; });
-  const q = F_BIMBI[k], d = j => { const x = F_BIMBI[j]; return x[0] !== q[0] || Math.abs(x[1] - q[1]) > 2 ? 99 : j === k ? 0 : 1 + Math.abs(x[1] - q[1]) * 2 + Math.abs(x[2] - q[2]); };
+  const q = F_BIMBI[k], es = F_ALBUM[i][1] === '9', d = j => { const x = F_BIMBI[j]; return x[0] !== q[0] || (es && (x[1] > 4 || x[2] < 3)) || Math.abs(x[1] - q[1]) > 2 ? 99 : j === k ? 0 : 1 + Math.abs(x[1] - q[1]) * 2 + Math.abs(x[2] - q[2]); };
   const l = F_BIMBI.map((x, j) => j).filter(j => d(j) < 99).sort((a, b) => (used[a] || 0) - (used[b] || 0) || d(a) - d(b));
   m[p.seed] = [l[0], now]; return l[0];
 }

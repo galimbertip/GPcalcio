@@ -60,7 +60,13 @@ function gpErrBar(cod, n) {
 // in che punto siamo: se l'app muore, alla riapertura si sa durante che cosa
 // limite di memoria del browser e memoria del dispositivo (quella usata Chrome non la dice davvero: è arrotondata e vecchia di minuti)
 function gpMem() { const m = typeof performance !== 'undefined' && performance.memory, d = navigator.deviceMemory; return (m ? ', limite ' + Math.round(m.jsHeapSizeLimit / 1e6) + ' MB' : '') + (d ? ', dispositivo ' + d + ' GB' : ''); }
-const gpVivo = f => localStorage.setItem(GP_ERR_APP.key + '_vivo', (f || 'uso') + gpMem() + '@' + GP_ERR_APP.ver());   // con la versione: dopo un aggiornamento si sa se è successo con quella vecchia
+const gpVivo = f => { const k = GP_ERR_APP.key + '_vivo', x = (f || 'uso') + gpMem() + '@' + GP_ERR_APP.ver(); localStorage.setItem(k, x); try { sessionStorage.setItem(k, '1'); } catch (e) { } };   // con la versione: dopo un aggiornamento si sa se è successo con quella vecchia
+let GP_SCHEDA = false;   // all'avvio: questa scheda era viva e non si è mai chiusa
+function gpCrollo(p, k) {   // è stato un crollo vero?
+  const fz = p.split(',')[0], n = typeof performance !== 'undefined' && performance.getEntriesByType ? (performance.getEntriesByType('navigation')[0] || {}).type : '';
+  let due = false; try { due = /^(settimana|apertura)/.test(fz) && localStorage.getItem(k + '_ult') === fz; localStorage.setItem(k + '_ult', fz); } catch (e) { }
+  return due || (GP_SCHEDA && n === 'reload');
+}
 function gpFase(f) { GPE.fase = f || ''; try { if (document.visibilityState === 'visible') gpVivo(f); } catch (e) { } }
 if (typeof window !== 'undefined' && typeof document !== 'undefined' && window.addEventListener) {
   document.addEventListener('DOMContentLoaded', () => { GPE.js = gpErrJs(); });
@@ -71,12 +77,13 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined' && window.a
   }, true);
   window.addEventListener('unhandledrejection', e => { const r = e.reason; if (r && (r.name === 'AbortError' || r.name === 'NotAllowedError')) return; gpErr(r && r.name === 'QuotaExceededError' ? 202 : r instanceof TypeError && /fetch|network|load failed/i.test(r.message) ? (navigator.onLine === false ? 101 : 103) : 402, r); });
   const ce = console.error; console.error = function (...a) { const e = a.find(x => x instanceof Error); if (e) gpErr(403, e, false); return ce.apply(console, a); };
-  // chiusura improvvisa: il segno resta solo se la pagina è morta mentre era davanti agli occhi
+  // chiusura improvvisa. V.0.173.0: il segno da solo non basta, perché chiudendo tutta la finestra (o Nexus) il browser può spegnere l'app senza avvisarla,
+  // e due copie aperte insieme si vedono a vicenda. Si avvisa solo se la stessa scheda riparte dopo un crollo, o se ci si ferma due volte nello stesso punto di un lavoro pesante; il resto va solo nel registro
   try {
-    const k = GP_ERR_APP.key + '_vivo', era = localStorage.getItem(k); localStorage.removeItem(k);
-    if (era) window.addEventListener('load', () => { const f = GPE.fase; const [p, v] = era.split('@'); GPE.fase = p + (v === GP_ERR_APP.ver() ? '' : ' (successo con ' + (v || 'una versione precedente') + ')'); gpErr(203, null); GPE.fase = f; });
-    window.addEventListener('pagehide', () => localStorage.removeItem(k));
-    document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' ? localStorage.removeItem(k) : gpVivo(GPE.fase));
+    const k = GP_ERR_APP.key + '_vivo', era = localStorage.getItem(k); localStorage.removeItem(k); try { GP_SCHEDA = !!sessionStorage.getItem(k); } catch (e) { }
+    if (era) window.addEventListener('load', () => { const f = GPE.fase; const [p, v] = era.split('@'); GPE.fase = p + (v === GP_ERR_APP.ver() ? '' : ' (successo con ' + (v || 'una versione precedente') + ')'); const c = gpCrollo(p, k); gpErr(203, c ? null : { message: 'forse una chiusura normale: solo nel registro' }, c); GPE.fase = f; });
+    window.addEventListener('pagehide', () => { localStorage.removeItem(k); try { sessionStorage.removeItem(k); } catch (e) { } });
+    document.addEventListener('visibilitychange', () => document.visibilityState === 'hidden' ? (localStorage.removeItem(k), sessionStorage.removeItem(k)) : gpVivo(GPE.fase));
     if (document.visibilityState === 'visible') gpVivo('avvio'); window.addEventListener('load', () => { if (!GPE.fase) gpFase('titolo'); });
   } catch (e) { window.addEventListener('load', () => gpErr(204, e)); }
 }

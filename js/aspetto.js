@@ -26,7 +26,7 @@ function aspSet(i) {
   const me = faceOfMe(), old = fWho(me), m = S.volti || (S.volti = {}), B = S.voltiB || (S.voltiB = {}), k = fKid(i);
   p.volto = i; Object.keys(m).forEach(s => { if (s !== me.seed && m[s] === i) m[s] = old; }); m[me.seed] = i;
   Object.keys(B).forEach(s => { if (B[s][0] === k) delete B[s]; }); delete B[me.seed]; if (me.age != null && me.age < 8) B[me.seed] = [k, S.season || 0];
-  const v = S.vita; if (v) { const t = aspTono(i), via = o => { const s = o.seed, j = m[s]; if (j != null && fTd(aspTono(j), t) > 2) { delete m[s]; delete B[s]; } };
+  const v = S.vita; if (v) { const t = aspTono(i), via = o => { const s = o.seed, j = m[s]; if (j != null && fTd(aspTono(j), o.tone != null ? o.tone : t) > 2) { delete m[s]; delete B[s]; } };
     if (v.fam) v.fam.gen.concat(v.fam.fr).forEach(o => via(faceOfPerson(o, o.r))); (v.figli || []).forEach(f => via(faceOfPerson({ n: f.n, b: f.b, g: f.g }, 'figlio')));
     if (v.fam && typeof gmSync === 'function') gmSync(); }
   return true;

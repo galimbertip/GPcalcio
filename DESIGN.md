@@ -2351,6 +2351,17 @@ Prove: `node tests/finestre.js`, `node tests/segreto.js`.
 - Mancano Dnipropetrovs'k e il gruppo Sud di Mykolaïv-Cherson (elenchi non pubblicati). Crimea, Sebastopoli, Donec'k e Luhans'k non hanno campionati ucraini.
 - Dal regolamento: a Leopoli due su e due giù. Altrove i numeri sono un adattamento del gioco, perché tra regioni e campionato amatoriale si entra per domanda.
 
+## V.0.173.0 — Il falso allarme 203 e i volti di ogni paese
+
+Chiudendo tutta la finestra (anche quella del Nexus, che tiene Novanta in un riquadro) il browser può spegnere la pagina senza `pagehide`: il segno `_vivo` resta e alla riapertura sembrava un crollo. Lo stesso con due copie aperte, che hanno la stessa memoria.
+- `gpCrollo` (`js/errori.js`) avvisa solo se la stessa scheda si ricarica dopo essere morta (`sessionStorage`), o se `_ult` dice che ci si è fermati due volte nella stessa settimana o apertura. Gli altri casi vanno solo nel registro.
+- Limite: un blocco vero chiuso a mano la prima volta resta solo nel registro; avvisa la seconda.
+- Dopo un errore in una settimana la fase torna «gioco».
+
+**Volti** (`js/somiglia.js`): amici e amori nascevano tutti con origine «ITA» e la famiglia aveva una carnagione sola. Ora conta il paese di ciascuno (o l'origine della famiglia, da `naz2` o dal nome). Per i paesi misti ci sono pesi propri: Brasile e Stati Uniti dai censimenti, gli altri stime. I due genitori, insieme, devono poter avere te. `S.migVolto` rimette a posto una volta le partite iniziate nei paesi misti (non amori, ex e figli).
+- Limite: nell'album le donne di pelle ambrata, bruna e scura sono poche, e mancano bambini dell'Asia orientale.
+- Corretto anche: il rimedio della V.0.163.0 non partiva con le squadre che iniziano per A («Benvenuto ad…»).
+
 ## Roadmap
 
 - ~~**Pepe nella vita di coppia** (chiesto da Paolo, prossimo passo): da fidanzato o sposato, provarci tu con qualcun altro; un ex che torna, cercato da te o da lui/lei (oggi c'è solo `tn_ex`, per caso, da un lato solo); un ex o un corteggiatore che ci prova con chi ami. Conseguenze vere su coppia, figli, amici, spogliatoio e giornali. Solo maggiorenni, testi sobri.~~ (V.0.166.0)

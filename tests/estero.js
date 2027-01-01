@@ -21,7 +21,7 @@ const news=[]; for(let i=0;i<60;i++){E.advanceWeek();if(run('!myClub()||myClub()
  E.S.msgs.filter(m=>m.type==='event'&&m.state==='open').forEach(m=>{try{E.resolveEvent(m.id,0)}catch(e){bad.push('evento '+m.ev+' '+e.message)}}); if(i%5===4)run("vaPartnerAct('esci')");
  E.S.msgs.forEach(m=>{if(!m.__v){m.__v=1;if(/^(Notizie|Federazione|Stampa)$/.test(m.f0||m.from))news.push(m.title);}});}
 console.log(run(`(()=>{const a=V().amici,n=a.filter(x=>x.pl);if(!n.length)__no('nessun amico del posto',a.map(x=>x.n+' '+x.city));n.forEach(x=>{if(x.pl.city===rdQui().city&&vgFriendKm(x)>60)__no('amico del posto lontano',x.n)});
- const L=mates().filter(x=>!x.me),it=L.filter(x=>plNat(x)[0]==='ITA'),mis=myMister();if(it.length>3)__no('troppi compagni italiani',it.map(mateName));L.forEach(x=>{if(!x.naz)__no('compagno senza nazionalità',mateName(x))});
+ const L=mates().filter(x=>!x.me),it=L.filter(x=>plNat(x)[0]==='ITA'),mis=myMister();if(it.length>3)__no('troppi compagni italiani',it.map(mateName));L.forEach(x=>{if(!plNat(x)[0])__no('compagno senza nazionalità',mateName(x))});
  return 'amici: '+a.map(x=>x.n+' '+x.c+' ('+pgCitta('am',x)+', '+vgFriendKm(x)+' km)').join(', ')+'\\ncompagni: '+L.slice(0,40).map(x=>mateName(x)+' '+plNat(x).filter(Boolean).join('/')).join(', ')+'\\nmister '+(mis&&mis.name+' '+mis.naz);})()`));
 const ita=news.filter(t=>/Serie [A-D]\b|Verdetti di fine|Coppa Italia|Supercoppa Italiana|proprietà|riform/i.test(t)); if(ita.length)bad.push('notizie italiane: '+ita.join(', ')); console.log('notizie: '+news.join(' | '));
 console.log('problemi '+bad.length+' | console.error '+errsC.length); [...new Set(bad.concat(errsC))].slice(0,12).forEach(x=>console.log('  '+x)); process.exitCode=bad.length||errsC.length?1:0;

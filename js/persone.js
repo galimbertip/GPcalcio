@@ -26,7 +26,7 @@ function pnReg(n, g) {
 function pnFull(n, g) { return n + ' ' + pnReg(n, g)[0]; }
 function pnLoveFace(o, age) {   // il volto di chi ami, o hai amato: lo stesso di sempre
   const r = pnReg(o.n, o.g); if (!r[1]) r[1] = 'v' + o.n + (o.since || o.at || r[0]);
-  return { seed: r[1], age, g: o.g === 'm' ? 'm' : 'f', naz: 'ITA', near: 1 };
+  return { seed: r[1], age, g: o.g === 'm' ? 'm' : 'f', naz: 'ITA', near: 1, tone: typeof voTone === 'function' ? voTone(voPaese(o), r[1]) : null };
 }
 // la stessa persona due volte: fra gli amici e accanto a te
 function pnJoin(o, da) {

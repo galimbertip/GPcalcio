@@ -879,7 +879,7 @@ function vgTrip(km) {
 function vaWhere() { const cl = typeof vitaClubNow === 'function' ? vitaClubNow() : null, c = cl != null ? S.clubs[cl] : null; return c && (c.nat || vitaKm(cl) > 80) ? c.city : (V().home || {}).city; }
 const VA_ACT = {
   tempo: { n: 'Un pomeriggio insieme', cd: 3, cost: 0, dv: 6, ser: 2 },
-  gioca: { n: 'Invitalo a casa a giocare', cd: 3, cost: 0, dv: 6, ser: 2 },
+  gioca: { n: 'Giocare a casa tua', cd: 3, cost: 0, dv: 6, ser: 2 },
   parco: { n: 'Al parco insieme', cd: 4, cost: 0, dv: 7, ser: 3 },
   chiama: { n: 'Chiama', cd: 3, cost: 0, dv: 4, ser: 1 },
   pranzo: { n: 'Pranzo della domenica', cd: 5, cost: 0, dv: 7, ser: 3, fam: 1 },

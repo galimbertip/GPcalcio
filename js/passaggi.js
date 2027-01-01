@@ -54,7 +54,7 @@ function trfCutNo(m) {   // hai rifiutato una proposta
 /* ---------- partite già iniziate: chi era stato trasferito dopo un rifiuto può tornare indietro ---------- */
 function trfMigra() {
   const p = S.player; if (!trfPl() || p.status !== 'youth' || p.clubId == null) return;
-  const no = S.msgs.find(m => m.type === 'offer' && m.state === 'declined' && m.offer && m.offer.kind === 'youth' && m.offer.clubId === p.clubId), w = no && S.msgs.find(m => m.id > no.id && /^Benvenuto a /.test(m.title || '') && /^Lasci /.test(m.body || ''));
+  const no = S.msgs.find(m => m.type === 'offer' && m.state === 'declined' && m.offer && m.offer.kind === 'youth' && m.offer.clubId === p.clubId), w = no && S.msgs.find(m => m.id > no.id && /^Benvenut[oa] a/.test(m.title || '') && /^Lasci /.test(m.body || ''));
   if (!w || S.msgs.some(m => m.type === 'offer' && m.state === 'accepted' && m.offer && m.offer.clubId === p.clubId)) return; const x = myClub(), nm = (/^Lasci (.+?)\. Da oggi sei/.exec(w.body) || [])[1], c = S.clubs.find(z => z.name === nm && (z.nat || null) === (x.nat || null)); if (!c || c.id === x.id) return;
   addMsg('Settore giovanile — ' + c.name, 'Se vuoi, torna da noi', `Avevi detto di no a ${x.name} e ti hanno tesserato lo stesso: è stato un errore, e non doveva succedere. Il tuo posto da noi c'è ancora: se accetti torni subito, senza aspettare il mercato. Se invece ormai ti trovi bene lì, rifiuta e resta dove sei.`,
     { type: 'offer', state: 'open', offer: { clubId: c.id, kind: 'youth', now: 1, re: 1 }, exp: Math.max(S.week, Math.min(52, S.week + 10)) });

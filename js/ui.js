@@ -465,7 +465,8 @@ function weekHeavy() { return S.week === JULY_W - 1 ? 'Primo luglio: contratti, 
 // una settimana, con il segno di dove siamo: se l'app si ferma o ci mette troppo resta un codice
 function weekGo() {
   const k = S.season + ':' + S.week, t = Date.now(); if (typeof gpFase === 'function') gpFase('settimana ' + k);
-  flowBegin(); const rec = advanceWeek(); flowSetup(); weekEnd(k, t); return rec;
+  let rec; try { flowBegin(); rec = advanceWeek(); flowSetup(); } catch (e) { if (typeof gpFase === 'function') gpFase('gioco'); throw e; }   // V.0.173.0: dopo un errore il segno non resta sulla settimana
+  weekEnd(k, t); return rec;
 }
 function weekEnd(k, t) {
   if (typeof gpFase === 'function') gpFase('gioco');
@@ -483,7 +484,7 @@ async function weekGoA() {
     await new Promise(r => setTimeout(r, 4));
     for (const g of l) { fz('mercato'); await genSlow(g(), null, fz); }
     flowSetup();
-  } finally { WK_BUSY = false; CO_ALL = false; }
+  } catch (e) { if (typeof gpFase === 'function') gpFase('gioco'); throw e; } finally { WK_BUSY = false; CO_ALL = false; }
   weekEnd(k, t); return rec;
 }
 const WK_LAB = { premi: 'I premi della stagione…', storico: 'Le statistiche dei giocatori…', crescita: 'I giocatori crescono e invecchiano…', prestiti: 'Prestiti e riscatti…', contratti: 'I contratti in scadenza…', vivai: 'I settori giovanili…', femminile: 'Il calcio femminile…', panchine: 'Le panchine…', rose: 'Si completano le rose…', mercato: 'Il calciomercato…' };
@@ -1646,6 +1647,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
+  ['V.0.173.0', ['Il codice 203 («l\'app si è chiusa da sola») non compare più quando hai solo chiuso la finestra o il Nexus, né se Novanta è aperto due volte', 'Se invece il gioco si blocca davvero, o si ferma due volte nello stesso punto, il codice ti avvisa come prima', 'I volti di famiglia, amici e amori rispettano il paese di ciascuno: in Brasile, per esempio, la gente è mista come nella realtà. I genitori vengono ognuno dal proprio paese e i figli somigliano a tutti e due', 'Nelle partite già iniziate nei paesi misti alcuni amici e parenti cambiano volto una volta sola; chi ami, gli ex e i figli restano com\'erano']],
   ['V.0.172.0', ['L\'Ucraina ha i suoi club veri fino al nono livello: 393 società, con i campionati delle regioni e, a Leopoli, cinque serie una sotto l\'altra', 'Le partite già iniziate si aggiornano da sole']],
   ['V.0.171.0', ['Chi frequenti di nascosto ha una vita sua: può essere single, in coppia, sposata o separata, e avere figli. Lo leggi nella scheda in Vita', 'Qualcuno dice di essere single e non lo è: prima o poi te lo confessa', 'Chi ha accanto può scoprirvi e scriverti, e se neghi può scrivere anche a chi ami', 'Può lasciare tutto per te. Oppure no: se scegli quella persona, non è detto che lei faccia lo stesso', 'Se diventate una coppia alla luce del sole, i suoi figli entrano nella tua vita']],
   ['V.0.170.0', ['Il calciomercato ha le date vere di ogni paese: in Polonia d\'inverno si compra fino a fine febbraio, in Inghilterra si chiude il 1° febbraio, in Arabia Saudita d\'estate si arriva a ottobre', 'Quando in Italia è chiuso, le squadre dei paesi con il mercato aperto possono ancora farsi avanti. Le date sono nella legenda delle categorie, in Campionati', 'In Italia il mercato invernale dei professionisti si apre il 28 dicembre, come da comunicato della FIGC', 'Una relazione segreta adesso si vede in Vita, con il volto, da quanto dura, quanto ci tiene e quanto rischi di essere scoperto', 'E la vivi tu: scrivi, vi vedete, un regalo, un weekend, più prudenza. Puoi chiudere, dire la verità o scegliere con chi stare', 'Chi trascuri si stanca e se ne va, chi ami comincia a fare domande, e se la tua storia finisce c\'è chi ti stava aspettando']],
