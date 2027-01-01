@@ -1,0 +1,28 @@
+/* GPverse · Novanta — la legenda delle categorie (V.0.167.0): nella pagina Campionati, paese per paese, i gradini della piramide
+   dal primo all'ultimo, con gironi, squadre, forza e la categoria italiana a cui somigliano. Solo interfaccia, in tutte le modalità.
+   SEL.leg = paese scelto nella legenda (se manca, quello che si sta guardando); SEL.legO = aperta. */
+'use strict';
+function legClub() { const id = typeof myClubNow === 'function' ? myClubNow() : null; return id != null ? club(id) : null; }
+function legLivelli(nat) {   // i gradini di un paese, con ciò che c'è davvero nella partita in corso
+  const m = typeof wlTab === 'function' ? wlTab() : {}, k = {}; S.clubs.forEach(c => { const q = c.nat ? c.lg : '#' + c.tier + '-' + c.girone; if ((c.nat || 'ITA') === nat) k[q] = (k[q] || 0) + 1; });
+  if (nat === 'ITA') return TIERS.map((t, i) => { const g = Object.keys(k).filter(q => q.startsWith('#' + i + '-')).sort((a, b) => a.split('-')[1] - b.split('-')[1]); return { n: t.name, id: '' + i, key: '#' + i, b: m['#' + i] || t.base, sq: g.reduce((a, q) => a + k[q], 0), g: t.gironi > 1 ? g.map(q => ({ n: 'Girone ' + GIRONI[q.split('-')[1]], id: i + ':' + q.split('-')[1], sq: k[q] })) : [] }; });
+  return fxLevels(FXN[nat]).map((ls, i) => ({ n: [...new Set(ls.map(l => l.lvName || l.name))].join(' / '), id: ls[0].id, key: nat + i, b: m[nat + i] || ls[0].base, sq: ls.reduce((a, l) => a + (k[l.id] || 0), 0),
+    g: ls.length > 1 ? ls.map(l => ({ n: l.name.startsWith((l.lvName || '') + ' — ') ? l.name.slice(l.lvName.length + 3) : l.name, id: l.id, sq: k[l.id] || 0 })) : [] }));
+}
+function legPaesi() { return [['ITA', 'Italia']].concat(FX.filter(n => S.clubs.some(c => c.nat === n.nat)).map(n => [n.nat, n.paese]).sort((a, b) => a[1].localeCompare(b[1], 'it'))); }
+function legHTML() {
+  const mio = legClub(), P = legPaesi(), vis = SEL.lg && FXL[SEL.lg] ? FXL[SEL.lg].nat : SEL.tier != null ? 'ITA' : mio ? mio.nat || 'ITA' : 'ITA', nat = P.some(p => p[0] === SEL.leg) ? SEL.leg : vis, nome = (P.find(p => p[0] === nat) || P[0])[1];
+  const L = legLivelli(nat), my = mio && typeof wlKey === 'function' ? wlKey(mio) : null, est = nat !== 'ITA', gt = L.reduce((a, l) => a + Math.max(1, l.g.length), 0);
+  return `<div class="card" style="margin-top:14px"><h3>Legenda delle categorie</h3><details id="legD"${SEL.legO ? ' open' : ''}><summary><b>${esc(nome)}</b> <span class="mute">${L.length} livell${L.length === 1 ? 'o' : 'i'}</span></summary>
+    <div class="row" style="margin:10px 0"><select id="legN" aria-label="Paese della legenda" style="width:auto">${P.map(([k, n]) => `<option value="${k}"${k === nat ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select><span class="mute">${gt} giron${gt === 1 ? 'e' : 'i'}, ${L.reduce((a, l) => a + l.sq, 0)} squadre</span></div>
+    <table class="nosort nostack"><tr><th class="n">#</th><th>Categoria</th><th class="n hide-m">Gironi</th><th class="n">Squadre</th><th class="n">Forza</th></tr>${L.map((l, i) => `<tr${l.key === my ? ' class="me"' : ''}><td class="n">${i + 1}</td><td><a href="#" class="leg-a" data-leg="${l.g.length ? l.g[0].id : l.id}"><b>${esc(l.n)}</b></a>${l.key === my ? ' <span class="gold" style="font-size:.78rem">la tua</span>' : ''}<br><span class="mute" style="font-size:.78rem">${est && typeof wlLike === 'function' ? esc(wlLike(l.b).replace('vale la Ecc', 'vale l\'Ecc')) : est || i < 4 ? '' : 'in breve ' + esc(TIERS[i].short)}</span>
+      ${l.g.length ? `<details><summary style="font-size:.82rem">${l.g.length} gironi</summary><div style="font-size:.82rem;line-height:1.9">${l.g.map(g => `<a href="#" class="leg-a" data-leg="${g.id}">${esc(g.n)}</a> <span class="mute">${g.sq}</span>`).join(' · ')}</div></details>` : ''}</td><td class="n hide-m">${l.g.length || 1}</td><td class="n">${l.sq}</td><td class="n"><b>${typeof wlNum === 'function' ? wlNum(l.b) : ''}</b></td></tr>`).join('')}</table>
+    <p class="mute" style="font-size:.8rem">Il livello 1 è la massima serie: si sale e si scende di un gradino alla volta. La forza va da 1 a 100 ed è la stessa scala per tutti i paesi${est ? '; sotto al nome trovi la categoria italiana più simile' : ''}. Tocca un nome per aprire la classifica.</p></details></div>`;
+}
+if (typeof VIEWS !== 'undefined' && VIEWS.mondo) { const _m = VIEWS.mondo; VIEWS.mondo = function () { const h = _m.apply(this, arguments), s = '<div style="margin-top:14px">'; return h.includes(s) ? h.replace(s, () => legHTML() + s) : h + legHTML(); }; }
+if (typeof BIND !== 'undefined' && BIND.mondo) { const _b = BIND.mondo; BIND.mondo = function () {
+  const r = _b.apply(this, arguments), d = document.getElementById('legD'), n = document.getElementById('legN'); if (d) d.ontoggle = () => { SEL.legO = d.open ? 1 : 0; }; if (n) n.onchange = () => { SEL.leg = n.value; SEL.legO = 1; render(); };
+  document.querySelectorAll('[data-paese]').forEach(b => b.addEventListener('click', () => { SEL.leg = null; }, true));
+  const w = document.getElementById('wTier'); if (w) w.addEventListener('change', () => { SEL.leg = null; }, true);
+  document.querySelectorAll('[data-leg]').forEach(a => a.onclick = e => { e.preventDefault(); const k = a.dataset.leg; if (/^\d/.test(k)) { const [t, g] = k.split(':'); SEL.lg = null; SEL.tier = +t; SEL.gir = +(g || 0); } else if (S.comps.some(c => c.lg === k)) { SEL.lg = k; SEL.tier = null; SEL.gir = 0; } else return toast('Questo girone non si gioca in questa partita'); SEL.leg = null; SEL.legO = 0; document.querySelectorAll('#legD, #legD details').forEach(z => { z.ontoggle = null; z.open = false; }); render(); scrollTo(0, 0); });
+  return r; }; }
