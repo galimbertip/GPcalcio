@@ -150,7 +150,6 @@ GEN = {
  # DEN (V.0.156.0): club veri fino all'ultimo livello di ogni regione
  # ENG (V.0.125.0), SCO (V.0.126.0) e GER (V.0.127.0, fino al sesto livello): club veri fino all'ultimo livello (data/leagues, livelli con rv)
  'CZE': _L(('Krajský přebor', 4, 16), ('I. A třída', 4, 14), ('I. B třída', 4, 14), ('Okresní přebor', 3, 14), ('III. třída', 3, 12), ('IV. třída', 2, 12)),
- 'UKR': _L(('Campionato amatoriale', 2, 14), ('Campionati regionali (oblast)', 3, 12)),
  'POL': _L(('III liga', 4, 18), ('IV liga', 4, 16), ('Klasa okręgowa', 4, 16), ('Klasa A', 4, 14), ('Klasa B', 3, 12), ('Klasa C', 3, 10)),
  'SRB': _L(('Srpska liga', 4, 16), ('Zonske lige', 4, 16), ('Okružne lige', 4, 14), ('Opštinske lige', 3, 12)),
  'NOR': _L(('3. divisjon', 4, 14), ('4. divisjon', 4, 12), ('5. divisjon', 4, 12), ('6. divisjon', 3, 10), ('7. divisjon', 2, 10)),

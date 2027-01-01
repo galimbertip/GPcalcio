@@ -65,7 +65,7 @@ CH = [chr(i) for i in [*range(48, 127), *range(192, 240)] if chr(i) not in '\'"\
 MANO = {('GER', 'Friburgo'): 'Baden-Württemberg', ('GER', 'Lippetal'): 'Renania Settentrionale-Vestfalia', ('GER', 'Ahrensfelde'): 'Brandeburgo', ('ESP', 'Algeciras'): 'Andalusia', ('ESP', 'Antequera'): 'Andalusia', ('ESP', 'Torremolinos'): 'Andalusia',
         ('FRA', 'Lège-Cap-Ferret'): 'Nuova Aquitania', ('BEL', 'Woluwe-Saint-Pierre'): 'Bruxelles', ('BEL', 'Voormezele'): 'Fiandre', ('BEL', 'Houtaing'): 'Vallonia',
         ('FRA', 'Monaco'): '', ('USA', 'Toronto'): '', ('USA', 'Vancouver'): '', ('USA', 'Lakewood Ranch'): 'Florida', ('USA', 'Atene'): 'Georgia', ('JPN', 'Nagoya / Toyota'): 'Aichi', ('BRA', 'Palmeira dos Índios'): 'Alagoas',
-        ('UKR', 'Kudrivka'): 'oblast’ di Kiev', ('UKR', 'Zaporizhia'): 'oblast’ di Zaporižžja', ('POL', 'Nieciecza'): 'Piccola Polonia', ('MEX', 'Los Cabos'): 'Bassa California del Sud', ('ENG', 'Crosby'): 'Nord Ovest'}
+        ('UKR', 'Kudrivka'): 'oblast’ di Černihiv', ('UKR', 'Zaporizhia'): 'oblast’ di Zaporižžja', ('POL', 'Nieciecza'): 'Piccola Polonia', ('MEX', 'Los Cabos'): 'Bassa California del Sud', ('ENG', 'Crosby'): 'Nord Ovest'}
 out = []
 for nat in W:
     if nat != 'ENG' and nat not in REG: continue

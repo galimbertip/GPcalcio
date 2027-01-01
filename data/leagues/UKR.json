@@ -5,7 +5,31 @@
  "sources": [
   "https://en.wikipedia.org/wiki/2026–27_Ukrainian_Premier_League",
   "https://en.wikipedia.org/wiki/2026–27_Ukrainian_First_League",
-  "https://en.wikipedia.org/wiki/2026–27_Ukrainian_Second_League"
+  "https://en.wikipedia.org/wiki/2026–27_Ukrainian_Second_League",
+  "https://en.wikipedia.org/wiki/2026–27_Ukrainian_Football_Amateur_League",
+  "https://en.wikipedia.org/wiki/Ukrainian_football_league_system",
+  "https://en.wikipedia.org/wiki/2025_Football_Championship_of_Poltava_Oblast",
+  "https://ffl.org.ua (dal motore di ricerca)",
+  "https://uk.wikipedia.org (dal motore di ricerca)",
+  "https://fcskif.pp.ua (dal motore di ricerca)",
+  "https://ifff.if.ua (dal motore di ricerca)",
+  "https://aft.com.ua (dal motore di ricerca)",
+  "https://ffv.org.ua (dal motore di ricerca)",
+  "https://roaf.rv.ua (dal motore di ricerca)",
+  "https://rrff.in.ua (dal motore di ricerca)",
+  "https://ffbuk.org.ua (dal motore di ricerca)",
+  "https://hoff.km.ua (dal motore di ricerca)",
+  "https://zhoff.org.ua (dal motore di ricerca)",
+  "https://turnir.net.ua (dal motore di ricerca)",
+  "https://ffk.kiev.ua (dal motore di ricerca)",
+  "https://ffs.sumy.ua (dal motore di ricerca)",
+  "https://sport.pl.ua (dal motore di ricerca)",
+  "https://dumka.media (dal motore di ricerca)",
+  "https://ffcho.org.ua (dal motore di ricerca)",
+  "https://cherkassy-sport.com (dal motore di ricerca)",
+  "https://football.zp.ua (dal motore di ricerca)",
+  "https://sport-kr.com.ua (dal motore di ricerca)",
+  "https://odessa.getinfootball.com (dal motore di ricerca)"
  ],
  "transferWindows": {
   "summer": null,
@@ -28,7 +52,8 @@
        ],
        "stadium": "Arena Lviv",
        "capacity": 34725,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Polissya Zhytomyr",
@@ -39,7 +64,8 @@
        ],
        "stadium": "Tsentralnyi Stadion",
        "capacity": 5928,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Dynamo Kyiv",
@@ -50,7 +76,8 @@
        ],
        "stadium": "Dynamo Lobanovskyi Stadium",
        "capacity": 16873,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "FC Kharkiv",
@@ -58,7 +85,8 @@
        "colors": null,
        "stadium": "Arena Livyi Bereh",
        "capacity": 4700,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       },
       {
        "name": "Karpaty Lviv",
@@ -69,7 +97,8 @@
        ],
        "stadium": "Stadion Ukraina",
        "capacity": 28051,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "LNZ Cherkasy",
@@ -77,7 +106,8 @@
        "colors": null,
        "stadium": "Cherkasy Arena",
        "capacity": 10321,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       },
       {
        "name": "Zorya Luhansk",
@@ -88,7 +118,8 @@
        ],
        "stadium": "Dynamo Lobanovskyi Stadium",
        "capacity": 16873,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "Kolos Kovalivka",
@@ -99,7 +130,8 @@
        ],
        "stadium": "Stadion Kolos",
        "capacity": 5050,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 10
       },
       {
        "name": "Epitsentr Kamianets-Podilskyi",
@@ -107,7 +139,8 @@
        "colors": null,
        "stadium": "Stadion imeni Tonkocheyeva",
        "capacity": 2587,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Bukovyna Chernivtsi",
@@ -118,7 +151,8 @@
        ],
        "stadium": "Stadion Ukraina",
        "capacity": 28051,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Chornomorets Odesa",
@@ -129,7 +163,8 @@
        ],
        "stadium": "Stadion Chornomorets",
        "capacity": 34164,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 19
       },
       {
        "name": "Livyi Bereh Kyiv",
@@ -137,7 +172,8 @@
        "colors": null,
        "stadium": "Arena Livyi Bereh",
        "capacity": 4700,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "Veres Rivne",
@@ -148,7 +184,8 @@
        ],
        "stadium": "Stadion Avanhard",
        "capacity": 7122,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Obolon Kyiv",
@@ -159,7 +196,8 @@
        ],
        "stadium": "Obolon Arena",
        "capacity": 5103,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "FC Kudrivka",
@@ -167,7 +205,8 @@
        "colors": null,
        "stadium": "Stadion Avanhard",
        "capacity": 7122,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "Kryvbas Kryvyi Rih",
@@ -178,7 +217,8 @@
        ],
        "stadium": "Stadion Hirnyk",
        "capacity": 3219,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       }
      ]
     }
@@ -205,7 +245,8 @@
        "colors": null,
        "stadium": "Skif",
        "capacity": 3742,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Inhulets Petrove",
@@ -213,7 +254,8 @@
        "colors": null,
        "stadium": "Inhulets Arena",
        "capacity": 4600,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Kolos-2 Kovalivka",
@@ -221,7 +263,8 @@
        "colors": null,
        "stadium": "imeni Melnyka",
        "capacity": 2064,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 10
       },
       {
        "name": "Kulykiv-Bilka",
@@ -229,7 +272,8 @@
        "colors": null,
        "stadium": "Arena Kulykiv",
        "capacity": 630,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Lokomotyv Kyiv",
@@ -237,7 +281,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "Metalist Kharkiv",
@@ -248,7 +293,8 @@
        ],
        "stadium": "Avanhard",
        "capacity": 10383,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Nyva Ternopil",
@@ -256,7 +302,8 @@
        "colors": null,
        "stadium": "Miskyi imeni Shukhevycha",
        "capacity": 15150,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Oleksandriya",
@@ -267,7 +314,8 @@
        ],
        "stadium": "Nika",
        "capacity": 7000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Poltava",
@@ -275,7 +323,8 @@
        "colors": null,
        "stadium": "Vorskla imeni Butovskoho",
        "capacity": 23842,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 14
       },
       {
        "name": "Polissya-2 Zhytomyr",
@@ -283,7 +332,8 @@
        "colors": null,
        "stadium": "Tsentralnyi Stadion",
        "capacity": 5928,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 8
       },
       {
        "name": "Prykarpattia-Blaho",
@@ -291,7 +341,8 @@
        "colors": null,
        "stadium": "Rukh",
        "capacity": 6500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Probiy Horodenka",
@@ -299,7 +350,8 @@
        "colors": null,
        "stadium": "Probiy Arena",
        "capacity": 2500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "UCSA Tarasivka",
@@ -307,7 +359,8 @@
        "colors": null,
        "stadium": "imeni Bannikova",
        "capacity": 1678,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "Viktoriya Sumy",
@@ -315,7 +368,8 @@
        "colors": null,
        "stadium": "imeni Kutsa",
        "capacity": 1124,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "Ahrobiznes Volochysk",
@@ -323,7 +377,8 @@
        "colors": null,
        "stadium": "Yunist",
        "capacity": 2700,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Chernihiv",
@@ -331,7 +386,8 @@
        "colors": null,
        "stadium": "Chernihiv Arena",
        "capacity": 500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       }
      ]
     }
@@ -358,7 +414,8 @@
        "colors": null,
        "stadium": "Arena Lviv",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 0
       },
       {
        "name": "Podillya Khmelnytskyi",
@@ -366,7 +423,8 @@
        "colors": null,
        "stadium": "Podillya SC",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Nyva Vinnytsia",
@@ -374,7 +432,8 @@
        "colors": null,
        "stadium": "Nyva training base",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Sambir-Nyva-2 Ternopil",
@@ -382,7 +441,8 @@
        "colors": null,
        "stadium": "imeni Brovarskoho (Sambir)",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 2
       },
       {
        "name": "Skala 1911 Stryi",
@@ -390,7 +450,8 @@
        "colors": null,
        "stadium": "Sokil",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Vilkhivtsi",
@@ -398,7 +459,8 @@
        "colors": null,
        "stadium": "Vilkhivtsi Arena",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Dinaz Vyshhorod",
@@ -406,7 +468,8 @@
        "colors": null,
        "stadium": "Dinaz Stadium (Demydiv)",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 10
       },
       {
        "name": "Bratslav Vinnytsia",
@@ -414,7 +477,8 @@
        "colors": null,
        "stadium": "Kolos (Stavyshche)",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Dnister Zalishchyky",
@@ -422,7 +486,8 @@
        "colors": null,
        "stadium": "Dnister",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       }
      ]
     },
@@ -435,7 +500,8 @@
        "colors": null,
        "stadium": "Slavutych Arena",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Rebel Kyiv",
@@ -443,7 +509,8 @@
        "colors": null,
        "stadium": "Tsentralnyi imeni Brukvenka (Makariv)",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "Atlet Kyiv",
@@ -451,7 +518,8 @@
        "colors": null,
        "stadium": "imeni Bannikova",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "Trostianets",
@@ -459,7 +527,8 @@
        "colors": null,
        "stadium": "imeni Kutsa",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "Oleksandriya-2",
@@ -467,7 +536,8 @@
        "colors": null,
        "stadium": "Nika-plyus",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 18
       },
       {
        "name": "Penuel Kryvyi Rih",
@@ -475,7 +545,8 @@
        "colors": null,
        "stadium": "Hirnyk training base",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Avanhard Lozova",
@@ -483,7 +554,8 @@
        "colors": null,
        "stadium": "Livyi Bereh field 4 (Hnidyn)",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       },
       {
        "name": "Carbon Cherkasy",
@@ -491,7 +563,8 @@
        "colors": null,
        "stadium": "LNZ training field (Heronymivka)",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       },
       {
        "name": "Poltava-2",
@@ -499,7 +572,8 @@
        "colors": null,
        "stadium": "Kremin Arena (Kremenchuk)",
        "capacity": null,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 14
       }
      ]
     }
@@ -512,9 +586,3019 @@
    "europe": null,
    "foreignerRules": null,
    "bTeamsAllowed": true
+  },
+  {
+   "level": 4,
+   "name": "Campionato amatoriale (AAFU)",
+   "groups": [
+    {
+     "name": "Gruppo 1",
+     "at": [
+      50.15,
+      26.03
+     ],
+     "zona": "",
+     "retro": 3,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Kolos Polonne",
+       "city": "Polonne",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false,
+       "casa": 7
+      },
+      {
+       "name": "Kormil Yavoriv",
+       "city": "Yavoriv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false,
+       "casa": 0
+      },
+      {
+       "name": "FC Mykolaiv",
+       "city": "Mykolaiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false,
+       "casa": 0
+      },
+      {
+       "name": "FC Borshchiv",
+       "city": "Borshchiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false,
+       "casa": 2
+      },
+      {
+       "name": "Mayak Sarny",
+       "city": "Sarny",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false,
+       "casa": 4
+      },
+      {
+       "name": "VIVAD Romaniv",
+       "city": "Romaniv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false,
+       "casa": 8
+      },
+      {
+       "name": "Ahron Velyki Hayi",
+       "city": "Velyki Hayi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false,
+       "casa": 2
+      },
+      {
+       "name": "FC Kostopil",
+       "city": "Kostopil",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false,
+       "casa": 4
+      },
+      {
+       "name": "FC Trostianets Volyn",
+       "city": "Trostianets Volyn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false,
+       "casa": 3
+      },
+      {
+       "name": "LSTM 536 Lutsk",
+       "city": "Lutsk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false,
+       "casa": 3
+      }
+     ]
+    },
+    {
+     "name": "Gruppo 2",
+     "at": [
+      48.49,
+      33.4
+     ],
+     "zona": "",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Ahrotekh Tyshkivka",
+       "city": "Tyshkivka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false,
+       "casa": 18
+      },
+      {
+       "name": "FC Rokyta",
+       "city": "Rokyta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false,
+       "casa": 14
+      },
+      {
+       "name": "Palmira Odesa",
+       "city": "Odesa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false,
+       "casa": 19
+      },
+      {
+       "name": "Budivelnyk Kremenchuk",
+       "city": "Kremenchuk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false,
+       "casa": 14
+      },
+      {
+       "name": "Olympia Savyntsi",
+       "city": "Savyntsi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false,
+       "casa": 14
+      },
+      {
+       "name": "IRON Zaporizhia",
+       "city": "Zaporizhia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false,
+       "casa": 17
+      },
+      {
+       "name": "Real Pharma Odesa",
+       "city": "Odesa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false,
+       "casa": 19
+      }
+     ]
+    }
+   ],
+   "rv": 1
+  },
+  {
+   "level": 5,
+   "name": "Campionati regionali (oblast)",
+   "groups": [
+    {
+     "name": "Leopoli · Premier-liha",
+     "at": [
+      49.84,
+      24.02
+     ],
+     "zona": "LVI",
+     "fam": "LVI",
+     "clubs": [
+      {
+       "name": "FC Piatnychany",
+       "city": "Piatnychany",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Novyi Rozdil",
+       "city": "Novyi Rozdil",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hirnyk Novoiavorivsk",
+       "city": "Novoiavorivsk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Naftovyk Boryslav",
+       "city": "Boryslav",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Olesko",
+       "city": "Olesko",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Karpaty Kamianka-Buzka",
+       "city": "Kamianka-Buzka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Lopatyn",
+       "city": "Lopatyn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dynamo Lviv-Pustomyty",
+       "city": "Pustomyty",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Datskyi Tekstyl Sokal",
+       "city": "Sokal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Mostyska",
+       "city": "Mostyska",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kolos Horodok",
+       "city": "Horodok",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Zhovkva",
+       "city": "Zhovkva",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pohon Lviv",
+       "city": "Lviv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pokrova Lviv",
+       "city": "Lviv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 2
+    },
+    {
+     "name": "Ivano-Frankivs’k · Persha liha",
+     "at": [
+      48.94,
+      24.71
+     ],
+     "zona": "IVF",
+     "fam": "IVF",
+     "clubs": [
+      {
+       "name": "Vykhor Yamnytsia",
+       "city": "Yamnytsia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pokuttia Kolomyia",
+       "city": "Kolomyia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vilkhivtsi 2",
+       "city": "Vilkhivtsi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Horhany Rozhniativ",
+       "city": "Rozhniativ",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Khimik Kalush",
+       "city": "Kalush",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SK Triitsia",
+       "city": "Triitsia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Prykarpattia-Teplovyk",
+       "city": "Ivano-Frankivsk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Burshtyn",
+       "city": "Burshtyn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Sniatyn",
+       "city": "Sniatyn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 2
+    },
+    {
+     "name": "Ternopil’ · Vyshcha liha",
+     "at": [
+      49.5,
+      25.78
+     ],
+     "zona": "TER",
+     "fam": "TER",
+     "clubs": [
+      {
+       "name": "Sokil Velyka Berezovytsia",
+       "city": "Velyka Berezovytsia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Viknyny Vikno",
+       "city": "Vikno",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Podillia Vasylkivtsi",
+       "city": "Vasylkivtsi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Zbarazh",
+       "city": "Zbarazh",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Zbruch-Ahrobiznes Pidvolochysk",
+       "city": "Pidvolochysk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Podillia Velyka Berezovytsia",
+       "city": "Velyka Berezovytsia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Naraiv",
+       "city": "Naraiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 1
+    },
+    {
+     "name": "Volinia · Vyshcha e Persha liha",
+     "at": [
+      50.85,
+      24.7
+     ],
+     "zona": "VOL",
+     "fam": "VOL",
+     "clubs": [
+      {
+       "name": "FC Kovel",
+       "city": "Kovel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Shakhtar Novovolynsk",
+       "city": "Novovolynsk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Volodymyr",
+       "city": "Volodymyr",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Rozhyshche",
+       "city": "Rozhyshche",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lehion Uhryniv",
+       "city": "Uhryniv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Flahman Lyshche",
+       "city": "Lyshche",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Prylutske",
+       "city": "Prylutske",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Hirka Polonka",
+       "city": "Hirka Polonka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Topilno-Mylsk",
+       "city": "Topilno",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 0
+    },
+    {
+     "name": "Rivne · Oblast’ e distretto di Rivne",
+     "at": [
+      50.66,
+      26.24
+     ],
+     "zona": "RIV",
+     "fam": "RIV",
+     "clubs": [
+      {
+       "name": "Lehion Dubno",
+       "city": "Dubno",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Izotop-RAES Varash",
+       "city": "Varash",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Enerhiia Volodymyrets",
+       "city": "Volodymyrets",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Novozhukiv",
+       "city": "Novozhukiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Mizoch",
+       "city": "Mizoch",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Kornyn",
+       "city": "Kornyn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kuniv-Velbivno",
+       "city": "Kuniv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kalyna Buhryn",
+       "city": "Buhryn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "KARS Zdolbuniv",
+       "city": "Zdolbuniv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Arsenal Orzhiv",
+       "city": "Orzhiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Shpaniv",
+       "city": "Shpaniv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Enerhiia Horodok",
+       "city": "Horodok Rivne",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rives Velykyi Oleksyn",
+       "city": "Velykyi Oleksyn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nadiia Rivne",
+       "city": "Rivne",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Zirka AV Metal",
+       "city": "Velykyi Zhytyn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 2
+    },
+    {
+     "name": "Transcarpazia · Vyshcha liha",
+     "at": [
+      48.37,
+      22.99
+     ],
+     "zona": "ZAK",
+     "fam": "ZAK",
+     "clubs": [
+      {
+       "name": "Sevliush Vynohradiv",
+       "city": "Vynohradiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SK Mukachevo",
+       "city": "Mukachevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kraina Baranyntsi",
+       "city": "Baranyntsi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Vyshkovo",
+       "city": "Vyshkovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Buzhora Irshava",
+       "city": "Irshava",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Zirka Lintsi",
+       "city": "Lintsi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Medeia-Nevytskyi Zamok",
+       "city": "Onokivtsi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Borzhava Dovhe",
+       "city": "Dovhe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lider Storozhnytsia",
+       "city": "Storozhnytsia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Zirka Onok",
+       "city": "Onok",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Perechyn",
+       "city": "Perechyn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Avanhard-Berkut Teresva",
+       "city": "Teresva",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Zarichchia",
+       "city": "Zarichchia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 0
+    },
+    {
+     "name": "Černivci · Vyshcha liha",
+     "at": [
+      48.29,
+      25.93
+     ],
+     "zona": "CHV",
+     "fam": "CHV",
+     "clubs": [
+      {
+       "name": "Luko Lukovytsia",
+       "city": "Lukovytsia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Toporivtsi",
+       "city": "Toporivtsi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Brusnytsia",
+       "city": "Brusnytsia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dovbush Chernivtsi",
+       "city": "Chernivtsi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Berehomet",
+       "city": "Berehomet",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Boiany",
+       "city": "Boiany",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sadhora Chernivtsi",
+       "city": "Chernivtsi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Yastrub Berehomet",
+       "city": "Berehomet",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Stanivtsi",
+       "city": "Stanivtsi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Dubivtsi",
+       "city": "Dubivtsi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 0
+    },
+    {
+     "name": "Chmel’nyc’kyj · Vyshcha liha",
+     "at": [
+      49.42,
+      26.85
+     ],
+     "zona": "KHM",
+     "fam": "KHM",
+     "clubs": [
+      {
+       "name": "FC Vyshnivchyk",
+       "city": "Vyshnivchyk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Obolon Chemerivtsi",
+       "city": "Chemerivtsi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Podillya Khmelnytskyi 2",
+       "city": "Khmelnytskyi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Enerhetyk-KhAES Netishyn",
+       "city": "Netishyn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Epitsentr Dunaivtsi",
+       "city": "Dunaivtsi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 0
+    },
+    {
+     "name": "Žytomyr · Vyshcha liha",
+     "at": [
+      50.95,
+      28.73
+     ],
+     "zona": "ZHY",
+     "fam": "ZHY",
+     "clubs": [
+      {
+       "name": "Ahro-Nyva Korosten",
+       "city": "Korosten",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Berdychiv",
+       "city": "Berdychiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Stanyshivka",
+       "city": "Stanyshivka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Polissia Ovruch",
+       "city": "Ovruch",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Hladkovychi",
+       "city": "Hladkovychi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 0
+    },
+    {
+     "name": "Vinnycja · Vyshcha liha",
+     "at": [
+      49.04,
+      28.87
+     ],
+     "zona": "VIN",
+     "fam": "VIN",
+     "clubs": [
+      {
+       "name": "Univer-Dynamo Vinnytsia",
+       "city": "Vinnytsia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Fakel Lypovets",
+       "city": "Lypovets",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Avanhard Ladyzhyn",
+       "city": "Ladyzhyn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lokomotyv Zhmerynka",
+       "city": "Zhmerynka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Tulchyn",
+       "city": "Tulchyn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 0
+    },
+    {
+     "name": "Oblast’ di Kiev · Liha 1",
+     "at": [
+      50.5,
+      30.17
+     ],
+     "zona": "KYO",
+     "fam": "KYO",
+     "clubs": [
+      {
+       "name": "Bucha Fortuna",
+       "city": "Bucha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Denhoff Denykhivka",
+       "city": "Denykhivka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Kalynivka",
+       "city": "Kalynivka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kolos Kovalivka 3",
+       "city": "Kovalivka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Kolos Kovalivka",
+       "sig": "C"
+      },
+      {
+       "name": "Yuriiv Bila Tserkva",
+       "city": "Bila Tserkva",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Olimp Dmytrivka",
+       "city": "Dmytrivka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Partyzan Kodra",
+       "city": "Kodra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sokil Mykhailivka-Rubezhivka",
+       "city": "Mykhailivka-Rubezhivka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tigers Brovary",
+       "city": "Brovary",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tytan",
+       "city": "Kyiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 0
+    },
+    {
+     "name": "Città di Kiev · Campionato cittadino",
+     "at": [
+      50.45,
+      30.52
+     ],
+     "zona": "KYC",
+     "fam": "KYC",
+     "clubs": [
+      {
+       "name": "Chaika Petropavlivska Borshchahivka",
+       "city": "Petropavlivska Borshchahivka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Helsgrup",
+       "city": "Kyiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lokomotyv Kyiv 2",
+       "city": "Kyiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Dynamo-ZSU",
+       "city": "Kyiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "DYuSSh Podil",
+       "city": "Kyiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "DYuSSh-26",
+       "city": "Kyiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Beerland Petrivtsi",
+       "city": "Novi Petrivtsi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Zmina",
+       "city": "Kyiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Visla",
+       "city": "Kyiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dynamik",
+       "city": "Kyiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nika-Rebel",
+       "city": "Kyiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "KDYuSSh-14",
+       "city": "Kyiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Arsenal-KNUBA",
+       "city": "Kyiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "DYuSSh-21-Shturm",
+       "city": "Kyiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Desna Pohreby",
+       "city": "Pohreby",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 0
+    },
+    {
+     "name": "Černihiv · Vyshcha liha",
+     "at": [
+      51.51,
+      32.38
+     ],
+     "zona": "CHN",
+     "fam": "CHN",
+     "clubs": [
+      {
+       "name": "FC Horodnia",
+       "city": "Horodnia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Desna Chernihiv",
+       "city": "Chernihiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Druzhba-Kozaky",
+       "city": "Nizhyn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "K-21 Pryluky",
+       "city": "Pryluky",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kudrivka 2",
+       "city": "Kudrivka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "FC Kudrivka"
+      },
+      {
+       "name": "FC Nizhyn",
+       "city": "Nizhyn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Pryluky",
+       "city": "Pryluky",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Sosnytsia",
+       "city": "Sosnytsia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 0
+    },
+    {
+     "name": "Sumy · Vyshcha liha",
+     "at": [
+      51.55,
+      33.92
+     ],
+     "zona": "SUM",
+     "fam": "SUM",
+     "clubs": [
+      {
+       "name": "Kolos Shostka",
+       "city": "Shostka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Konotop",
+       "city": "Konotop",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ukraina Tokari",
+       "city": "Tokari",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Veleten Hlukhiv",
+       "city": "Hlukhiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Naftovyk Okhtyrka",
+       "city": "Okhtyrka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kolos Severynivka",
+       "city": "Severynivka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Krolevets",
+       "city": "Krolevets",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 0
+    },
+    {
+     "name": "Poltava · Campionato regionale",
+     "at": [
+      50.01,
+      33.0
+     ],
+     "zona": "POL",
+     "fam": "POL",
+     "clubs": [
+      {
+       "name": "FC Reshetylivka",
+       "city": "Reshetylivka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Lubny",
+       "city": "Lubny",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Avrora Poltava",
+       "city": "Poltava",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Peremoha Klepachi",
+       "city": "Klepachi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Pyriatyn",
+       "city": "Pyriatyn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Opishnia",
+       "city": "Opishnia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lokomotyv Hrebinka",
+       "city": "Hrebinka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 0
+    },
+    {
+     "name": "Charkiv · Vyshcha liha",
+     "at": [
+      49.95,
+      36.12
+     ],
+     "zona": "KHA",
+     "fam": "KHA",
+     "clubs": [
+      {
+       "name": "SH Kharkiv",
+       "city": "Kharkiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Zmiiv",
+       "city": "Zmiiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Donbas Sloviansk",
+       "city": "Sloviansk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Pisochyn",
+       "city": "Pisochyn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "NIKA-SMK Bohodukhiv",
+       "city": "Bohodukhiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Kupiansk",
+       "city": "Kupiansk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Enerhetyk Solonytsivka",
+       "city": "Solonytsivka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mayak Valky",
+       "city": "Valky",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "AHRO-YuA Troitske",
+       "city": "Troitske",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Balakliia",
+       "city": "Balakliia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kolos Sakhnovshchyna",
+       "city": "Sakhnovshchyna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Derhachi-Zevs",
+       "city": "Derhachi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 0
+    },
+    {
+     "name": "Čerkasy · Defenda-liha",
+     "at": [
+      49.44,
+      32.04
+     ],
+     "zona": "CHE",
+     "fam": "CHE",
+     "clubs": [
+      {
+       "name": "UTK Uman",
+       "city": "Uman",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Talne",
+       "city": "Talne",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rosava Stepantsi",
+       "city": "Stepantsi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bazys Kochubiivka",
+       "city": "Kochubiivka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Urahan-Tsetus Cherkasy",
+       "city": "Cherkasy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Olimp Kamianka",
+       "city": "Kamianka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Zlatokrai-2017",
+       "city": "Zolotonosha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 1
+    },
+    {
+     "name": "Zaporižžja · Campionato regionale",
+     "at": [
+      47.84,
+      35.14
+     ],
+     "zona": "ZAP",
+     "fam": "ZAP",
+     "clubs": [
+      {
+       "name": "Kara-Dah",
+       "city": "Zaporizhia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tavriia Vasylivka",
+       "city": "Vasylivka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Polohy-Riatuvalnyk",
+       "city": "Polohy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kroty",
+       "city": "Zaporizhia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "PPO NPEU Zaporizhzhiaoblenerho",
+       "city": "Zaporizhia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "OSDYuSShOR-Himnaziia 8",
+       "city": "Zaporizhia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 0
+    },
+    {
+     "name": "Kirovohrad · Vyshcha liha",
+     "at": [
+      48.32,
+      32.27
+     ],
+     "zona": "KIR",
+     "fam": "KIR",
+     "clubs": [
+      {
+       "name": "Inhul Pervozvanivka",
+       "city": "Pervozvanivka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Prokraft Kropyvnytskyi",
+       "city": "Kropyvnytskyi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Zirka Kropyvnytskyi",
+       "city": "Kropyvnytskyi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Dolynska",
+       "city": "Dolynska",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Novator Bobrynets",
+       "city": "Bobrynets",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Novoukrainka",
+       "city": "Novoukrainka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 0
+    },
+    {
+     "name": "Odessa · Vyshcha liha",
+     "at": [
+      46.49,
+      29.94
+     ],
+     "zona": "ODE",
+     "fam": "ODE",
+     "clubs": [
+      {
+       "name": "Enerhetyk Teplodar",
+       "city": "Teplodar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Imperiia Kholoda Podilsk",
+       "city": "Podilsk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lokomotyv Podilsk",
+       "city": "Podilsk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Balta",
+       "city": "Balta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rozdilnianska TG",
+       "city": "Rozdilna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Artsyz",
+       "city": "Artsyz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Kulevcha",
+       "city": "Kulevcha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Champion Izmail",
+       "city": "Izmail",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "DYuSSh Izmail",
+       "city": "Izmail",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Chornomorsk",
+       "city": "Chornomorsk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Olimpiia Odesa",
+       "city": "Odesa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tyras-2500",
+       "city": "Bilhorod-Dnistrovskyi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Zoria Kamchyk",
+       "city": "Kamchyk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 0
+    }
+   ],
+   "rv": 1
+  },
+  {
+   "level": 6,
+   "name": "Seconda serie regionale",
+   "groups": [
+    {
+     "name": "Leopoli · Persha liha",
+     "at": [
+      49.79,
+      23.85
+     ],
+     "zona": "LVI",
+     "fam": "LVI",
+     "clubs": [
+      {
+       "name": "Sich Dobriany",
+       "city": "Dobriany",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Turbo Bereziv",
+       "city": "Bereziv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Strilkiv",
+       "city": "Strilkiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hoverla Voroniaky",
+       "city": "Voroniaky",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rava 2025",
+       "city": "Rava-Ruska",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Truskavets",
+       "city": "Truskavets",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Malekhiv",
+       "city": "Malekhiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sokil Zolochiv",
+       "city": "Zolochiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Pisochna",
+       "city": "Pisochna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Skala 1911 Stryi 2",
+       "city": "Stryi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Bosota Chornushovychi",
+       "city": "Chornushovychi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Volia Bratkovychi",
+       "city": "Bratkovychi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Murovane-Yampil",
+       "city": "Murovane",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 2
+    },
+    {
+     "name": "Ivano-Frankivs’k · Druha liha",
+     "at": [
+      48.81,
+      24.71
+     ],
+     "zona": "IVF",
+     "fam": "IVF",
+     "clubs": [
+      {
+       "name": "Lisorub Perehinske",
+       "city": "Perehinske",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Karpaty Bolekhiv",
+       "city": "Bolekhiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kremin Pistyn",
+       "city": "Pistyn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "IFSL",
+       "city": "Ivano-Frankivsk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Probiy Horodenka 2",
+       "city": "Horodenka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Prut Deliatyn",
+       "city": "Deliatyn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sokil Pavlivka",
+       "city": "Pavlivka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Temp Zabolotiv",
+       "city": "Zabolotiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Khutrovyk Tysmenytsia",
+       "city": "Tysmenytsia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 0
+    },
+    {
+     "name": "Ternopil’ · Persha liha",
+     "at": [
+      49.06,
+      25.67
+     ],
+     "zona": "TER",
+     "fam": "TER",
+     "clubs": [
+      {
+       "name": "Medobory Zelene",
+       "city": "Zelene",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nichlava Zhylyntsi-Pylatkivtsi",
+       "city": "Zhylyntsi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Buchach",
+       "city": "Buchach",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Trybukhivtsi",
+       "city": "Trybukhivtsi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Borshchiv 2",
+       "city": "Borshchiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Shliakh Baikivtsi",
+       "city": "Baikivtsi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Arsenal Terebovlia",
+       "city": "Terebovlia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 0
+    },
+    {
+     "name": "Čerkasy · Tevitta-liha",
+     "at": [
+      49.34,
+      31.88
+     ],
+     "zona": "CHE",
+     "fam": "CHE",
+     "clubs": [
+      {
+       "name": "FC Chornobai",
+       "city": "Chornobai",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Chyhyryn",
+       "city": "Chyhyryn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hranit Stari Babany",
+       "city": "Stari Babany",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Zhashkivska Hromada",
+       "city": "Zhashkiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Renet Mliiv",
+       "city": "Mliiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ros Korsun-Shevchenkivskyi",
+       "city": "Korsun-Shevchenkivskyi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Patriot Smila",
+       "city": "Smila",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 0
+    },
+    {
+     "name": "Rivne · Distretto di Rivne · Persha liha",
+     "at": [
+      50.6,
+      26.3
+     ],
+     "zona": "RIV",
+     "fam": "RIV",
+     "clubs": [
+      {
+       "name": "FC Myrne",
+       "city": "Myrne",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Horyn Kustyn",
+       "city": "Kustyn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Borshchivka",
+       "city": "Borshchivka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "DYuSSh Hoshcha",
+       "city": "Hoshcha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Melodiia Ponebel",
+       "city": "Ponebel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Viktoriia Shubkiv",
+       "city": "Shubkiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "HolDar Holyshiv",
+       "city": "Holyshiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Olimpik Oleksandriia",
+       "city": "Oleksandriia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 1
+    }
+   ],
+   "rv": 1
+  },
+  {
+   "level": 7,
+   "name": "Terza serie regionale",
+   "groups": [
+    {
+     "name": "Leopoli · Druha liha",
+     "at": [
+      49.97,
+      24.09
+     ],
+     "zona": "LVI",
+     "fam": "LVI",
+     "clubs": [
+      {
+       "name": "DIiaTY Boryslav",
+       "city": "Boryslav",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Shakhtar Sheptytskyi",
+       "city": "Sheptytskyi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bohun Brody",
+       "city": "Brody",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Shklo",
+       "city": "Shklo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Dubliany",
+       "city": "Dubliany",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Zoria Kernytsia",
+       "city": "Kernytsia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Prestyzh Hriada",
+       "city": "Hriada",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Strila Sulymiv",
+       "city": "Sulymiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Impuls Lavrykiv",
+       "city": "Lavrykiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sokil Velyki Hlibovychi",
+       "city": "Velyki Hlibovychi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Buh Busk",
+       "city": "Busk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Khurtovyna Komarno",
+       "city": "Komarno",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Berizka Pidberiztsi",
+       "city": "Pidberiztsi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Dobrosyn",
+       "city": "Dobrosyn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 3
+    },
+    {
+     "name": "Rivne · Distretto di Rivne · Druha liha",
+     "at": [
+      50.6,
+      26.37
+     ],
+     "zona": "RIV",
+     "fam": "RIV",
+     "clubs": [
+      {
+       "name": "MONAKO Mnyshyn",
+       "city": "Mnyshyn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "NHU 3043 Badivka",
+       "city": "Badivka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kol-Ahro Hrushvytsia",
+       "city": "Hrushvytsia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lehion Poliany",
+       "city": "Poliany",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Obariv",
+       "city": "Obariv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Standart Taikury",
+       "city": "Taikury",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lehion Hoshcha",
+       "city": "Hoshcha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nadiia Rivne 2",
+       "city": "Rivne",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      }
+     ],
+     "retro": 0
+    }
+   ],
+   "rv": 1
+  },
+  {
+   "level": 8,
+   "name": "Quarta serie regionale",
+   "groups": [
+    {
+     "name": "Leopoli · Tretia liha 1",
+     "at": [
+      50.21,
+      24.38
+     ],
+     "zona": "LVI",
+     "fam": "LVI",
+     "clubs": [
+      {
+       "name": "Skif Bolozhyniv-Verbliany",
+       "city": "Bolozhyniv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sokil Andriivka",
+       "city": "Andriivka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Univer Lviv",
+       "city": "Lviv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vestbuh",
+       "city": "Silets",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Horodzhiv",
+       "city": "Horodzhiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "DYuSh FK Lviv",
+       "city": "Lviv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Enerhetyk Dobrotvir",
+       "city": "Dobrotvir",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lopatyn 2",
+       "city": "Lopatyn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Radekhivshchyna",
+       "city": "Radekhiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sich Zabolottsi",
+       "city": "Zabolottsi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 2
+    },
+    {
+     "name": "Leopoli · Tretia liha 2",
+     "at": [
+      49.86,
+      24.21
+     ],
+     "zona": "LVI",
+     "fam": "LVI",
+     "clubs": [
+      {
+       "name": "Vatra Pykulovychi",
+       "city": "Pykulovychi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Halychyna Remeniv",
+       "city": "Remeniv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Honchary",
+       "city": "Honchary",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Zapytiv",
+       "city": "Zapytiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Temp Vidnyky",
+       "city": "Vidnyky",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sokil Borshchovychi",
+       "city": "Borshchovychi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sokil Sokilnyky",
+       "city": "Sokilnyky",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Uniast Verkhnia Bilka",
+       "city": "Verkhnia Bilka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Shchyrets",
+       "city": "Shchyrets",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 2
+    },
+    {
+     "name": "Leopoli · Tretia liha 3",
+     "at": [
+      49.52,
+      23.8
+     ],
+     "zona": "LVI",
+     "fam": "LVI",
+     "clubs": [
+      {
+       "name": "Temp Hirske",
+       "city": "Hirske",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mriia Sniatynka",
+       "city": "Sniatynka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Novyi Rozdil 2",
+       "city": "Novyi Rozdil",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Vyshnia Sudova Vyshnia",
+       "city": "Sudova Vyshnia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Mykolaiv 2",
+       "city": "Mykolaiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Sokil Ternopillia",
+       "city": "Ternopillia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Stebnyk",
+       "city": "Stebnyk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Karpaty Skhidnytsia",
+       "city": "Skhidnytsia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mostyska 2",
+       "city": "Mostyska",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Urahan Stankiv",
+       "city": "Stankiv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 2
+    }
+   ],
+   "rv": 1
+  },
+  {
+   "level": 9,
+   "name": "Quinta serie regionale",
+   "groups": [
+    {
+     "name": "Leopoli · Chetverta liha 1",
+     "at": [
+      50.26,
+      24.24
+     ],
+     "zona": "LVI",
+     "fam": "LVI",
+     "clubs": [
+      {
+       "name": "Shakhtar Sheptytskyi 2",
+       "city": "Sheptytskyi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Buh Zhvyrka",
+       "city": "Zhvyrka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sokil Velyke Kolodno",
+       "city": "Velyke Kolodno",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Myliatyn",
+       "city": "Myliatyn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rata Velyki Mosty",
+       "city": "Velyki Mosty",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Pavliv",
+       "city": "Pavliv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Legion Lviv",
+       "city": "Lviv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Start Batiatychi",
+       "city": "Batiatychi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dynamo Novosilky",
+       "city": "Novosilky",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kulchytska Lviv",
+       "city": "Lviv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 0
+    },
+    {
+     "name": "Leopoli · Chetverta liha 2",
+     "at": [
+      49.7,
+      23.91
+     ],
+     "zona": "LVI",
+     "fam": "LVI",
+     "clubs": [
+      {
+       "name": "Veres Velykyi Liubin",
+       "city": "Velykyi Liubin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Zakhid Bibrka",
+       "city": "Bibrka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Zolota Lypa Chemeryntsi",
+       "city": "Chemeryntsi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Kamula-Strila Romaniv",
+       "city": "Romaniv Lviv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Karpaty Dobrostany",
+       "city": "Dobrostany",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Misto Komfortu Pustomyty",
+       "city": "Pustomyty",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Povstanets-Stefano Hryniv",
+       "city": "Hryniv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Roda Rodatychi",
+       "city": "Rodatychi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Truskavets 2",
+       "city": "Truskavets",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Urahan Peremyshliany",
+       "city": "Peremyshliany",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Khyriv",
+       "city": "Khyriv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ],
+     "retro": 0
+    }
+   ],
+   "rv": 1
   }
  ],
- "regionalBelow": [],
  "cups": [
   {
    "name": "Ukrainian Cup",
@@ -523,7 +3607,7 @@
   }
  ],
  "youth": "U19 Premier League youth championship.",
- "notes": "Wartime conditions: several clubs displaced (Shakhtar in Lviv, Zorya in Kyiv, Kharkiv near Kyiv); matches often behind closed doors. Long winter break (mid December - late February). First and Second League (levels 2-3) club lists from 2026-27 Wikipedia pages; many clubs play away from home cities because of the war (stadium city may differ). Capacities of Second League grounds not published (null).",
+ "notes": "Wartime conditions: several clubs displaced (Shakhtar in Lviv, Zorya in Kyiv, Kharkiv near Kyiv); matches often behind closed doors. Long winter break (mid December - late February). First and Second League (levels 2-3) club lists from 2026-27 Wikipedia pages; many clubs play away from home cities because of the war (stadium city may differ). Capacities of Second League grounds not published (null). Dal quarto livello in giù i club veri (gennaio 2027). Livello 4: i due gironi AAFU 2026/27 da Wikipedia. Dal quinto: campionati degli oblast’ ricostruiti dai riassunti del motore di ricerca sui siti delle federazioni (le pagine non erano raggiungibili), stagione 2026/27 o 2026; Odessa e Zaporižžja 2025/26. Elenchi parziali: Vinnycja, Kirovohrad, Odessa (mancano Kolos e Spartak, sede ignota), prima lega di Leopoli, distretto di Rivne; senza le squadre U-17 e U-19. Volinia unisce la massima serie (3 club rimasti) e sei squadre della serie sotto, Rivne unisce il campionato dell’oblast’ e la Vyshcha liha del distretto: da soli erano troppo piccoli. Mancano Dnipropetrovs’k e Mykolaïv-Cherson (elenchi insufficienti); Crimea, Sebastopoli, Donec’k e Luhans’k non hanno campionati ucraini. Fra terzo, quarto e quinto livello non ci sono promozioni e retrocessioni fisse (si entra per domanda): i numeri di retrocesse dal quarto in giù sono un adattamento del gioco.",
  "youthLeagues": [
   {
    "name": "UPL U19 Championship",
@@ -550,5 +3634,6 @@
    "format": "Lower divisions and oblast youth leagues"
   }
  ],
- "youthNotes": "Ukrainian youth is organised by birth year (U13-U19). Many academies are relocated due to the war. Small-sided formats up to U12, 11v11 from U13. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
+ "youthNotes": "Ukrainian youth is organised by birth year (U13-U19). Many academies are relocated due to the war. Small-sided formats up to U12, 11v11 from U13. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27.",
+ "rv": 1
 }
