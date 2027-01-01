@@ -15,7 +15,7 @@ function affH(s) { let h = 7; s = String(s); for (let i = 0; i < s.length; i++) 
 function affCap(t) { return t ? t[0].toUpperCase() + t.slice(1) : t; }
 function affAge(a) { return naEta(a, a.b); }
 function affCous(a) { return /^cugin/.test(a.how || ''); }
-function affTp(o, t, k) { o.tp = o.tp || []; if (k && o.tp.some(x => x.k === k)) return; o.tp.push({ s: S.season, w: S.week, t, k: k || undefined }); if (o.tp.length > 12) o.tp.splice(1, 1); }
+function affTp(o, t, k) { o.tp = o.tp || []; if (k && o.tp.some(x => x.k === k)) return; o.tp.push({ s: S.season, w: S.week, t, k: k || undefined }); if (o.tp.length > 16) { const i = o.tp.findIndex((x, j) => j && !x.k); if (i > 0) o.tp.splice(i, 1); } }   // V.0.168.0: le tappe importanti (con una chiave) non si perdono mai
 // ai dati di un amico mancano le tappe (salvataggi di prima, amici della prima ora): si completano una volta sola, senza tirare a caso
 function affFix(a) {
   if (a.st != null) return a;
@@ -358,9 +358,9 @@ function affFriendsHTML() {
     <p class="mute" style="font-size:.8rem">Da conoscenti si diventa amici, e qualcuno resta per la vita: contano il tempo passato insieme e i momenti in cui ci sei. Tocca un nome per la vostra storia.</p></div>`;
 }
 // V.0.145.0: la vita va per mesi e anni, non per stagioni. Di un ricordo vecchio si sa solo la stagione: fra un anno e l'altro
-function vtQuando(s, w) { return w == null ? s + '-' + String(s + 1).slice(2) : weekDate(s, w).toLocaleDateString('it-IT', { month: 'long', year: 'numeric' }); }
+function vtQuando(s, w) { return w == null ? s + ' o ' + (s + 1) : weekDate(s, w).toLocaleDateString('it-IT', { month: 'long', year: 'numeric' }); }
 function vtFine(x) { const q = !x.dur && x.fine === x.s * 52 + 30; if (x.fine && !q) { const m = vtQuando(Math.floor(x.fine / 52), x.fine % 52); return (/^[ao]/.test(m) ? 'ad ' : 'a ') + m; } return x.s == null ? '' : `fra il ${x.s} e il ${x.s + 1}`; }
-function affTpHTML(tp) { return tp && tp.length ? `<div class="aff-tp">${tp.map(x => `<div><span class="mute">${x.s == null ? '' : vtQuando(x.s, x.w)}</span><span>${esc(x.t)}</span></div>`).join('')}</div>` : ''; }
+function affTpHTML(tp) { return tp && tp.length ? `<div class="aff-tp">${tp.map(x => `<div><span class="mute">${x.q ? esc(x.q) : x.s == null ? '' : vtQuando(x.s, x.w)}</span><span>${esc(x.t)}</span></div>`).join('')}</div>` : ''; }
 function affLoveHTML(pa) { return `${pa.fq && pa.v >= 52 && bondNow() - pa.since >= 3 ? `<div class="row" style="margin-top:8px"><button class="pri" data-affins="1">${affCap(affGli(pa.g))} chiedi di stare insieme</button></div>` : ''}${pa.tp && pa.tp.length ? `<details style="margin-top:8px"><summary>La vostra storia</summary>${affTpHTML(pa.tp)}</details>` : ''}`; }
 function affCard(id) {
   const a = affFr(id); if (!a) return; const L = affAll(), me = L.find(x => x.id === id), oth = L.filter(x => x.id !== id && (V().trio[[id, x.id].sort().join('|')] != null)).map(x => [x, affPair(me, x)]).sort((p, q) => q[1] - p[1]).slice(0, 8), C = AFF_CAR[a.car] || AFF_CAR.lea;

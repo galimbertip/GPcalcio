@@ -34,7 +34,7 @@ function pnJoin(o, da) {
   const eta = o.eta + vitaAge(o[da]), ea = affAge(a); if (Math.abs(eta - ea) > 8 || (eta >= 18) !== (ea >= 18) && Math.abs(eta - ea) > 3) return;
   o.eta = ea - vitaAge(o[da]); (v.cgn = v.cgn || {})[pnK(o.n, o.g)] = [a.c, pnSeed(a)];
   const t0 = a.tp && a.tp.length ? a.tp : [{ s: Math.floor(a.b / 52), w: a.b % 52, t: 'Vi siete conosciuti: ' + vaHowG(a.how, a.g), k: 'con' }];
-  o.tp = t0.concat((o.tp || []).filter(x => !/^Vi siete conosciuti/.test(x.t))).slice(-14); o.am0 = Object.assign({}, a, { am: 0, lite: null });
+  o.tp = t0.concat((o.tp || []).filter(x => !/^Vi siete conosciuti/.test(x.t))).slice(-20); o.am0 = Object.assign({}, a, { am: 0, lite: null });
   if (da === 'since') { if (v.paX && v.paX.n === o.n) Object.assign(v.paX, { eta: o.eta, tp: o.tp }); if (v.paS && v.paS.n === o.n) Object.assign(v.paS, { eta: o.eta, am0: o.am0 }); }
   v.amici = v.amici.filter(z => z !== a); if (v.persi) v.persi = v.persi.filter(z => z !== a); if (typeof AFF_SEL !== 'undefined') AFF_SEL.delete(a.id);
 }
@@ -42,7 +42,7 @@ function pnJoin(o, da) {
 function pnBack(a0, o, why) {
   const v = V(), now = bondNow(), rv = o.v == null ? 45 : o.v, male = why === 'tra' || rv < 12, a = Object.assign({}, a0, { ex: why === 'mai' ? a0.ex : 1, lite: null, am: 0, at: 0, lc: now, quando: now });
   if ((v.amici || []).some(z => z.id === a.id)) return; v.persi = (v.persi || []).filter(z => z.id !== a.id);
-  const seen = new Set(), tp = (a0.tp || []).concat(o.tp || []).filter(x => { const k = x.t + x.s; return seen.has(k) ? false : seen.add(k); }); a.tp = tp.map((x, i) => [x, i]).sort((p, q) => (p[0].s - q[0].s) || ((p[0].w || 0) - (q[0].w || 0)) || p[1] - q[1]).map(x => x[0]).slice(-13);
+  const seen = new Set(), tp = (a0.tp || []).concat(o.tp || []).filter(x => { const k = x.t + x.s; return seen.has(k) ? false : seen.add(k); }); a.tp = tp.map((x, i) => [x, i]).sort((p, q) => (p[0].s - q[0].s) || ((p[0].w || 0) - (q[0].w || 0)) || p[1] - q[1]).map(x => x[0]).slice(-20);
   affTp(a, why === 'mai' ? 'Meglio amici' : male ? 'La vostra storia è finita male' : 'La vostra storia è finita, siete rimasti amici');
   if (male) { a.st = 1; v.persi = [a].concat(v.persi).slice(0, 8); return; }
   a.v = why === 'mai' ? clamp(Math.round(rv), 42, 65) : clamp(Math.round(rv * 0.4 + 22), 28, 58); a.v0 = a.v; a.st = a.v >= 40 ? 2 : 1; a.pt = Math.min(a.pt || 0, 40); a.no = now; v.amici.push(affFix(a));

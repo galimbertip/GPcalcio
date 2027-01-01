@@ -2304,6 +2304,14 @@ Tre segnalazioni di Paolo: un trasferimento avvenuto dopo un rifiuto (DSC Wanne-
 - **Legenda** (`js/legenda.js`, sola interfaccia, tutte le modalità): nella pagina Campionati, paese per paese, i livelli dal primo all'ultimo con gironi, squadre, forza e categoria italiana più simile; da ogni nome si apre la classifica.
 - **Prova**: `node tests/gironi.js 15`.
 
+## V.0.168.0 — La vostra storia, e gli studi che finiscono
+- **La storia parte dall'inizio** (`stStoria`, `js/storia.js`): un solo «Vi siete conosciuti», alla data vera dell'amicizia (`am0.b`), poi le tappe da amici, poi la coppia; tutto in ordine. Per chi si conosceva da prima della partita, al posto di una data inventata c'è «a scuola», «da bambini» o «da sempre». Prima, fra ragazzi, la conoscenza aveva la data del fidanzamento, e dopo un ritorno compariva due volte.
+- **Lasciarsi e riprendersi**: «Vi siete lasciati» (o come è finita) e «Di nuovo insieme». Le tappe con una chiave non si cancellano più quando i ricordi sono tanti.
+- **Anni solari**: di un ricordo vecchio senza mese si legge «2036 o 2037», non più la stagione.
+- **Gli studi** (`stStudi`): finite le superiori si lavora o si va all'università; `o.fs` è l'età della fine (19, 22, 23 o 25). Chi ami lo racconta in Posta. Vale per chi ami, amici ed ex. Prima chi aveva cominciato la storia da ragazzo restava «studentessa» fino a 27 anni.
+- **Partite già iniziate**: `S.mig1680`. Se una separazione vecchia non era stata registrata, non si inventa.
+- **Prova**: `node tests/storia.js`.
+
 ## Roadmap
 
 - ~~**Pepe nella vita di coppia** (chiesto da Paolo, prossimo passo): da fidanzato o sposato, provarci tu con qualcun altro; un ex che torna, cercato da te o da lui/lei (oggi c'è solo `tn_ex`, per caso, da un lato solo); un ex o un corteggiatore che ci prova con chi ami. Conseguenze vere su coppia, figli, amici, spogliatoio e giornali. Solo maggiorenni, testi sobri.~~ (V.0.166.0)

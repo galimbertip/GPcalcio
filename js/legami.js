@@ -33,13 +33,13 @@ function lgSync() {
   if (P && (!pa || pa.n !== P.n)) {   // la storia è finita: chi era, com'era, quanto è durata
     let x = (v.ex || []).slice().reverse().find(z => z.n === P.n);
     if (!x && !P.fq) { x = { n: P.n, s: S.season }; v.ex = (v.ex || []).concat([x]); }
-    if (x && !x.lg) { if (!x.fine) Object.assign(x, { g: P.g, eta: naEta(P, P.since), job: P.job, fine: now, dur: now - P.since }); Object.assign(x, { lg: 1, conv: P.conv, sp: x.sp || P.sp || P.d1, dur: (x.dur || 0) + (P.d0 || 0), tp: (P.tp || []).slice(-8), v: clamp(Math.round(P.v * 0.5), 12, 45), lc: now }); if (x.why == null && P.tra) x.why = 'tra'; }
+    if (x && !x.lg) { if (!x.fine) Object.assign(x, { g: P.g, eta: naEta(P, P.since), job: P.job, fine: now, dur: now - P.since }); Object.assign(x, { lg: 1, conv: P.conv, sp: x.sp || P.sp || P.d1, dur: (x.dur || 0) + (P.d0 || 0), tp: (P.tp || []).slice(-20), v: clamp(Math.round(P.v * 0.5), 12, 45), lc: now }); if (x.why == null && P.tra) x.why = 'tra'; }
     v.paX = null; v.trying = null; if (v.tra) v.tra = null;
   }
   (v.ex || []).forEach(x => { if (!x.lg) { x.lg = 1; if (!x.g) lgFill(x); if (x.v == null) x.v = 35; x.lc = x.lc || x.fine; } });
   if (pa) {
     const i = (v.ex || []).findIndex(z => z.n === pa.n);   // vi siete rimessi insieme: la storia riprende da dove era
-    if (i >= 0 && !pa.fq) { const x = v.ex[i]; v.ex = v.ex.filter(z => z !== x); pa.tp = (x.tp || []).concat(pa.tp || []).slice(-12); pa.ric = (x.ric || 0) + 1; pa.d0 = x.dur || 0; if (x.sp) pa.d1 = 1; v.figli.forEach(f => { if (f.con === pa.n) delete f.sta; }); if (v.persi) v.persi = v.persi.filter(z => !(z.ex && z.n === pa.n)); }
+    if (i >= 0 && !pa.fq) { const x = v.ex[i]; v.ex = v.ex.filter(z => z !== x); pa.tp = (x.tp || []).concat(pa.tp || []).slice(-24); pa.ric = (x.ric || 0) + 1; pa.d0 = x.dur || 0; if (x.sp) pa.d1 = 1; v.figli.forEach(f => { if (f.con === pa.n) delete f.sta; }); if (v.persi) v.persi = v.persi.filter(z => !(z.ex && z.n === pa.n)); }
     v.paX = { n: pa.n, g: pa.g, eta: pa.eta, job: pa.job, since: pa.since, v: Math.round(pa.v), conv: pa.conv ? 1 : 0, sp: pa.sp ? 1 : 0, fq: pa.fq ? 1 : 0, d0: pa.d0 || 0, d1: pa.d1 || 0, tp: pa.tp };
     if (pa.conv || pa.sp) pa.kk = 1;
   }
