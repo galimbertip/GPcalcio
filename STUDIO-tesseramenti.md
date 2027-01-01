@@ -36,4 +36,16 @@ Nel gioco cambia chi firma (tu o i tuoi genitori), il mandato al procuratore, gl
 - Nei paesi dove serve il permesso (Austria, Turchia, Grecia) il ragazzo non ha il pulsante «Non rinnovo»: se la società lo conferma, resta.
 - L'attesa fino a novembre in Germania è raccontata, non simulata.
 - Chi gioca da svincolato giovane può firmare per una squadra giovanile fino a maggio; in Italia il termine vero per i dilettanti è a metà maggio.
-- Date diverse da quelle italiane solo per i dilettanti di Austria, Cechia, Croazia e Germania; per gli altri valgono ancora le finestre italiane.
+- I dilettanti esteri usano le date del loro paese; quelle dei regolamenti per i soli dilettanti ci sono per Austria, Cechia, Croazia e Germania. Per gli altri non è verificato che i dilettanti abbiano le stesse date dei professionisti.
+
+## Quando è aperto il mercato (V.0.170.0)
+**Fonte principale**: i periodi di tesseramento che le federazioni depositano alla FIFA, nella [raccolta di ScoutHub](https://www.scouthub.se/transfer-windows), verificata il 23 novembre 2026. La pagina della FIFA non è stata letta direttamente. **Confronto** per i campionati maggiori: [Transferlink](https://transferlink.io/en/guides/transfer-window-dates) (26 dicembre 2026), che cita le leghe una per una. Le date sono in `FN_WIN` (`js/finestre.js`).
+
+- **Stagione 2026/27**, estate e inverno: Inghilterra, Spagna, Germania, Francia, Portogallo, Olanda, Belgio, Scozia, Turchia, Svizzera, Austria, Grecia, Cechia, Danimarca, Croazia, Ucraina, Polonia, Serbia, Romania, Messico, Giappone, Arabia Saudita, Irlanda del Nord, Galles, Slovacchia, Slovenia, Ungheria, Bulgaria, Albania, Macedonia del Nord, Montenegro, Bosnia, Cipro, Malta, Lussemburgo, Armenia, Azerbaigian, Israele, Andorra, Gibilterra, San Marino.
+- **Ultime date pubblicate (2026 o 2025/26)**, perché quelle nuove non c'erano ancora: Norvegia, Svezia, Brasile, Argentina, Stati Uniti, Irlanda, Islanda, Finlandia, Estonia, Lettonia, Lituania, Georgia, Kazakistan, Isole Faroe.
+- **Nessuna data pubblicata**: Kosovo. Nel gioco 1° luglio – 31 agosto e 1° – 31 gennaio, di riserva.
+- **Italia**: inverno dei professionisti dal 28 dicembre al 1° febbraio (comunicato FIGC n. 24, riportato da Sky Sport e Transferlink).
+
+**Dove le fonti non concordano** (nel gioco vale il deposito FIFA): Austria inverno dal 3 gennaio (1° per Transferlink); Polonia fino al 27 febbraio (26 per la PZPN); Portogallo fino al 6 febbraio (1° secondo la lega); Danimarca 1° gennaio – 1° febbraio (2 gennaio – 2 febbraio, provvisorie); Arabia Saudita fino al 31 gennaio (26 febbraio nel calendario della federazione).
+
+**Semplificazioni**: le date del 2026/27 si ripetono ogni anno; un campionato ha le date della sua federazione anche se la lega chiude prima; gli svincolati all'estero si tesserano, come in Italia, dal 1° luglio al 31 marzo oltre che a mercato aperto (la FIFA lo permette ai professionisti rimasti senza contratto, i termini dei singoli paesi non sono verificati); chi gioca a stagione solare nel gioco segue comunque il calendario da settembre a maggio.

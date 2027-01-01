@@ -253,7 +253,7 @@ function figAct(r) {
     if (b) { const d = good ? (f.car === 'amb' ? 2 : 4) : f.car === 'imp' ? -2 : f.car === 'paz' ? 3 : 1; b.conf = clamp(b.conf + d, 0, 100);
       txt = good ? `«Mister, si vede il lavoro. ${f.car === 'amb' ? 'Però non accontentiamoci: voglio di più.' : 'Andiamo avanti così.'}»` : f.car === 'imp' ? '«Le chiacchiere non mi interessano: voglio i risultati, e subito.»' : f.car === 'paz' ? '«Lo so che è un momento difficile. Ho fiducia in lei, ma serve una svolta.»' : '«Capisco. Vediamo le prossime partite.»'; }
   } else if (r === 'ds') {
-    f.rel = clamp(f.rel + 6, 0, 100); const m = co.cm, open = typeof mkSess === 'function' && mkSess(c.tier).open;
+    f.rel = clamp(f.rel + 6, 0, 100); const m = co.cm, open = typeof mkSess === 'function' && mkSess(c).open;
     if (m && open && f.rel >= 60) { const add = Math.round((m.budget || 0) * 0.05 / 500) * 500; if (add > 0) { m.budget += add; txt = `«Ho parlato con la proprietà: per il mercato ci sono altri ${eur(add)}. Usiamoli bene.»`; } }
     if (!txt) txt = '«Ci sentiamo spesso, mister: sui nomi del mercato ragioniamo insieme.» Il rapporto con il DS migliora.';
   } else if (r === 'tm') { f.rel = clamp(f.rel + 5, 0, 100); if (t) t.morale = clamp(t.morale + 3, 10, 100); txt = 'Trasferte, orari, cene: il team manager sistema tutto. Il gruppo è più sereno (morale +3).'; }
@@ -871,7 +871,7 @@ function ivWeek() {
     const co = S.coach, j = co.job; if (!j || j.role !== 'capo' || j.team !== 'S') return; const c = club(j.clubId);
     if ((S.coach.rep || 0) >= 40 && cdk('ic_fut', 20)) { const big = S.clubs.filter(z => !z.nat && z.tier < c.tier && z.tier >= c.tier - 1); L.push(['ic_fut', { cl: big.length ? pick(big).name : null }]); }
     if (S.week >= 6 && cdk('ic_giov', 30)) L.push(['ic_giov', {}]);
-    if (typeof mkSess === 'function' && mkSess(c.tier).open && cdk('ic_merc', 20)) L.push(['ic_merc', {}]);
+    if (typeof mkSess === 'function' && mkSess(c).open && cdk('ic_merc', 20)) L.push(['ic_merc', {}]);
   } else return;
   if (!L.length || R() > 0.4) return;
   const [k, x] = pick(L); ivSpawn(k, Object.assign(d, x));

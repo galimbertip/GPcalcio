@@ -38,11 +38,11 @@ REQS_P.push(
     if (x.k === 'prestY') { const ratio = S.ss.team >= 4 ? S.ss.pres / S.ss.team : 0.5, yes = ratio < 0.5 || p.fid < 55 ? R() < 0.8 : R() < 0.35;
       if (!yes) { addMsg(ds, 'Niente prestito', 'Per ora resti qui: il mister conta su di te e lo spazio arriverà.'); return; }
       if (!p.contract) { p.amichOn = S.season; addMsg(ds, 'Prestito: serve un contratto', 'Senza un contratto da professionista non possiamo mandarti in prestito. Intanto giochi le amichevoli del giovedì; quando firmerai il primo contratto ne riparliamo.'); return; }
-      p.req = p.status === 'senior' ? 'pres' : 'presY'; addMsg(ds, 'Ti cerchiamo una squadra', `D'accordo: cerchiamo una squadra di categoria più bassa dove tu possa giocare con continuità. ${mkSess(c.tier).open ? 'Il mercato è aperto: ti facciamo sapere a breve.' : 'Appena si apre il mercato ti facciamo sapere.'}`); } }); } catch (x) { console.error(x); }
+      p.req = p.status === 'senior' ? 'pres' : 'presY'; addMsg(ds, 'Ti cerchiamo una squadra', `D'accordo: cerchiamo una squadra di categoria più bassa dove tu possa giocare con continuità. ${mkSess(c).open ? 'Il mercato è aperto: ti facciamo sapere a breve.' : 'Appena si apre il mercato ti facciamo sapere.'}`); } }); } catch (x) { console.error(x); }
   return r; }; }
-function presYWeek() { const p = S.player, c = myClub(); if (!p || p.req !== 'presY' || !c || p.loan || !p.contract || typeof dbOn !== 'function' || !dbOn()) return; if (!mkSess(c.tier).open || R() > 0.35) return;
+function presYWeek() { const p = S.player, c = myClub(); if (!p || p.req !== 'presY' || !c || p.loan || !p.contract || typeof dbOn !== 'function' || !dbOn()) return; if (!mkSess(c).open || R() > 0.35) return;
   if (S.msgs.some(m => m.type === 'offer' && m.state === 'open' && m.offer.loan)) return; const o = ovr();
-  const pool = orSoc().filter(x => x.id !== c.id && x.tier > c.tier && x.tier <= c.tier + 3 && x.str <= o + 4 && mkSess(x.tier).open); if (!pool.length) return; pLoanOffer(pick(pool), false, false); }
+  const pool = orSoc().filter(x => x.id !== c.id && x.tier > c.tier && x.tier <= c.tier + 3 && x.str <= o + 4 && mkSess(x).open); if (!pool.length) return; pLoanOffer(pick(pool), false, false); }
 { const _aw = advanceWeek; advanceWeek = function () { const r = _aw.apply(this, arguments); try { if (S && (!S.mode || S.mode === 'player')) { amGioWeek(); presYWeek(); } } catch (x) { console.error(x); } return r; }; }
 
 /* ——— V.0.84.0: i messaggi della prima squadra non arrivano a chi gioca nelle giovanili ———

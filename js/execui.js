@@ -16,7 +16,7 @@ function renderExec() {
   if (!menu.some(([k]) => k === VIEW)) VIEW = 'home';
   $('#top').innerHTML = `${logoHTML()}
     <div class="club">${crest(c)}<div><b>${esc(p.nome)} ${esc(p.cognome)}</b><br><span class="mute" style="font-size:.8rem">${j ? esc(EROLE[j.role]) + ' · ' + esc(c.name) : 'Dirigente senza incarico'}</span></div></div>
-    <div class="date">${fmtDate(flowDate())}${typeof wxTop === 'function' ? wxTop() : ''}<br><small>${seasonTop()}${mkMine() != null && mkSess(club(mkMine()).tier).open ? ' · mercato aperto' : ''}</small></div>
+    <div class="date">${fmtDate(flowDate())}${typeof wxTop === 'function' ? wxTop() : ''}<br><small>${seasonTop()}${mkMine() != null && mkSess(club(mkMine())).open ? ' · mercato aperto' : ''}</small></div>
     ${contHTML()}`;
   $('#side').innerHTML = menu.map(([k, n]) => sideBtn(k, n, unread)).join('');
   document.querySelectorAll('#side button').forEach(b => b.onclick = () => { VIEW = b.dataset.v; SEL = {}; render(); });
@@ -254,7 +254,7 @@ async function mkBidUI(id) {
   if (r.i !== 1) return;
   { const c = r.data.cl, f = r.data.f; if (f !== 'def') { c.pv = 0; c.prl = 0; } if (!LN_LOANS.includes(f)) { c.ws = 100; c.gm = 0; } if (!c.gm) c.pen = 0; if (f !== 'pre') c.opz = 0; }
   const d = r.data; if (d.f !== 'obc') d.c = null; if (!LN_LOANS.includes(d.f)) d.dur = 1; if (d.f === 'def' || d.f === 'pre' || d.f === 'pz') d.rb = 0; if (d.f === 'pre' || d.f === 'pz' || d.f === 'def') d.risc = 0; if (d.f !== 'def') d.so = 0; if (d.f === 'pz') d.fee = 0;
-  const er = mkStart(id, 'buy', d); toast(er || (mkSess(club(mkMine()).tier).open ? 'Offerta inviata' : 'Mercato chiuso: offerta preparata, parte all\'apertura della finestra')); saveLocal(); render();
+  const er = mkStart(id, 'buy', d); toast(er || (mkSess(club(mkMine())).open ? 'Offerta inviata' : 'Mercato chiuso: offerta preparata, parte all\'apertura della finestra')); saveLocal(); render();
 }
 async function mkContractUI(n) {
   const x = DB.pl[n.pid], w = n.want, pro = club(n.buyer).tier <= 2;

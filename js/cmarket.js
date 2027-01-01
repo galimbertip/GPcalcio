@@ -14,7 +14,7 @@ function cmState() {
   const co = S.coach, j = co.job, c = club(j.clubId);
   let m = co.cm;
   if (!m || m.club !== j.clubId) m = co.cm = { club: j.clubId, win: '', budget: 0, spent: 0, wage: 0, wused: 0, pool: [], pw: -99, req: [], marks: {}, log: [], out: [], back: [] };
-  const s = mkSess(c.tier), wk = s.open ? S.season + ':' + s.open.k : '';
+  const s = mkSess(c), wk = s.open ? S.season + ':' + s.open.k : '';
   if (s.open && m.win !== wk) {
     // nuova sessione: la società fissa il budget (più alto se si fida di te e se il club è grande)
     const conf = co.board ? co.board.conf : 55, big = clamp(1 + (c.str - fxBase(c)) / 10, 0.5, 2.5), win = s.open.k === 'inv' ? 0.45 : 1;
@@ -103,7 +103,7 @@ EVENTS.push({ k: 'cm_op', from: (c, d) => 'DS — ' + d.club, when: () => false,
 function cmFeas(x, m, kind) {
   const c = club(S.coach.job.clubId), q = c.dsQ || 0.7, loan = kind === 'prest', why = [];
   // a mercato chiuso il DS ragiona sul budget che si aspetta alla prossima finestra
-  const left = cmLeft(m), closed = !mkSess(c.tier).open;
+  const left = cmLeft(m), closed = !mkSess(c).open;
   if (closed) { left.fee = Math.max(left.fee, (m.base || CM_BUDGET[c.tier]) + Math.max(0, m.budget - m.spent)); left.wage = Math.max(left.wage, m.wage || salaryFor(c.tier, c.str) * 2); }
   const fee = loan ? Math.round(x.fee * 0.12 / 500) * 500 : x.fee, wage = loan ? Math.round(x.wage * 0.6 / 100) * 100 : x.wage, fromC = x.from >= 0 ? club(x.from) : null;
   let alt = 1;
@@ -128,7 +128,7 @@ function cmRole(x) { const c = club(S.coach.job.clubId), d = cmEst(x) - c.str; r
 function cmLeft(m) { return { fee: Math.max(0, m.budget - m.spent), wage: Math.max(0, m.wage - m.wused) }; }
 function cmCanAsk(x, kind) {
   if (!cmOn()) return 'Solo da primo allenatore';
-  const m = S.coach.cm, c = club(S.coach.job.clubId), s = mkSess(c.tier);
+  const m = S.coach.cm, c = club(S.coach.job.clubId), s = mkSess(c);
   if (m.req.some(q => q.id === x.id)) return 'Già chiesto';
   if (m.req.length >= 3) return 'Hai già 3 richieste in corso';
   if (kind === 'prest' && !x.loan) return 'Non in prestito';
@@ -138,7 +138,7 @@ function cmAsk(id, kind) {
   const m = cmState(), x = m.pool.find(z => z.id === id); if (!x) return '';
   const why = cmCanAsk(x, kind); if (why) return why;
   m.req.push({ id, kind, w: S.season * 60 + S.week, st: (x.kn || 0) >= 60 ? 'op' : 'view' });
-  const closed = !mkSess(club(S.coach.job.clubId).tier).open && x.from >= 0;
+  const closed = !mkSess(club(S.coach.job.clubId)).open && x.from >= 0;
   return (closed ? 'Mercato chiuso: il DS prepara l\'operazione e tratta all\'apertura. ' : '') + ((x.kn || 0) >= 60 ? `Il DS ti darà il suo parere su ${x.cognome} la prossima settimana.` : `Il DS non conosce bene ${x.cognome}: va a vederlo e poi ti dice cosa ne pensa (1-2 settimane).`);
 }
 function cmAnswer(m, q) {
@@ -201,7 +201,7 @@ function cmSell(d, yes) {
 }
 function cmWeek() {
   if (!cmOn()) return;
-  const co = S.coach, m = cmState(), c = club(co.job.clubId), now = S.season * 60 + S.week, s = mkSess(c.tier);
+  const co = S.coach, m = cmState(), c = club(co.job.clubId), now = S.season * 60 + S.week, s = mkSess(c);
   // risposte del DS
   const ev = EVENTS.find(e => e.k === 'cm_op');
   m.req.forEach(q => {

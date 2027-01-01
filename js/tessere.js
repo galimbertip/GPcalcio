@@ -93,8 +93,4 @@ function tsCerca(n) {
 
 /* ---------- quando si cambia, per i dilettanti: date dei regolamenti federali [mese, giorno] ---------- */
 const TS_WIN = { AUT: [[7, 5], [7, 15], [1, 7], [2, 6]], CZE: [[7, 1], [9, 23], [1, 1], [3, 31]], CRO: [[6, 26], [9, 5], [1, 10], [2, 17]], GER: [[7, 1], [8, 31], [1, 1], [1, 31]] };
-function tsSess(x) {
-  const w = x.tier > 2 && TS_WIN[x.nat]; if (!w) return mkSess(x.tier); const a = curDate(), b = new Date(a); b.setDate(b.getDate() + 6); const L = [];
-  for (let y = a.getFullYear(); y <= a.getFullYear() + 1; y++) for (const i of [2, 0]) L.push({ a: new Date(y, w[i][0] - 1, w[i][1], 12), b: new Date(y, w[i + 1][0] - 1, w[i + 1][1], 12) });
-  const open = L.find(z => z.a <= b && z.b >= a) || null; return { open, next: L.find(z => z.a > b), free: !!open || mkSess(x.tier).free };
-}
+function tsSess(x) { return mkSess(x); }   // V.0.170.0: le date di ogni paese stanno in js/finestre.js, che legge anche queste

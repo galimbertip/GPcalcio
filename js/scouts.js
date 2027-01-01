@@ -208,7 +208,7 @@ function cmSoldWeek(m, c) {
 }
 function cmBuyBack(i) {
   const m = cmState(), o = m.sold[i], c = club(S.coach.job.clubId); if (!o || !o.rb) return '';
-  if (!mkSess(c.tier).open) return 'Mercato chiuso: la recompra si esercita a mercato aperto';
+  if (!mkSess(c).open) return 'Mercato chiuso: la recompra si esercita a mercato aperto';
   const left = cmLeft(m); if (o.rbv > left.fee) return `Servono ${eur(o.rbv)}: a budget ne hai ${eur(left.fee)}`;
   m.spent += o.rbv; const x = Object.assign({}, o.x, { ovr: o.ovr, eta: o.eta, inj: 0, pres: 0, gol: 0, nuovo: S.season, id: 'n' + (++S.npcId) });
   S.coach.team.roster.push(x); m.sold.splice(i, 1);
@@ -250,7 +250,7 @@ async function mkPropose(id) {
 // recompra: il giocatore torna (dal mercato del DS)
 function mkBuyBack(id) {
   const x = DB.pl[id], mine = mkMine(); if (!x || !x.rb || x.rb.o !== mine) return '';
-  if (!mkSess(club(mine).tier).open) return 'Mercato chiuso';
+  if (!mkSess(club(mine)).open) return 'Mercato chiuso';
   const b = mkBudget(); if (b.tr < x.rb.v) return `Servono ${eur(x.rb.v)} di budget trasferimenti`;
   b.tr -= x.rb.v; const v = x.rb.v; delete x.rb; dbMove(x, mine, 'recompra'); x.ct = 3; DB._idx = null;
   return `${mkNm(x)} torna da noi: recompra esercitata per ${eur(v)}.`;
@@ -299,7 +299,7 @@ function scoutMeWeek() {
 }
 function scOfferNow(x, e) {
   const p = S.player, o = ovr(), age = ageFloat(), youth = p.status === 'youth';
-  if (e.i >= 75 && !e.off && typeof mkSess === 'function' && (mkSess(x.tier).open || p.status === 'free')) {
+  if (e.i >= 75 && !e.off && typeof mkSess === 'function' && (mkSess(x).open || p.status === 'free')) {
     e.off = 1; e.i = 45;
     if (youth) addMsg('Osservatori — ' + x.name, 'Ti vogliono nel loro settore giovanile', `Dopo averti seguito per settimane, ${x.name} ti offre un posto nel suo settore giovanile.`, { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'youth' }, exp: S.week + 4 });
     else {
@@ -372,7 +372,7 @@ function scContact(id, how) {
     const leak = c && R() < 0.12; if (leak) { p.fid = clamp(p.fid - 2, 0, 100); addMsg('Voci di spogliatoio', 'Qualcuno ha notato', `In società hanno notato che metti like ai post di ${x.name}. Nessuno ti ha detto niente, ma il mister ti guarda storto.`); }
     return pick([`Un messaggio a un ex compagno che gioca nel ${x.name}: «Parlate bene di me».`, `Domenica sei andato a vedere il ${x.name} in tribuna: qualcuno ti ha riconosciuto.`, `Un like qua, un commento là: al ${x.name} se ne sono accorti.`]) + ' (interesse in crescita)';
   }
-  const warm = e.i >= 25, open = mkSess(x.tier).open || p.status === 'free';
+  const warm = e.i >= 25, open = mkSess(x).open || p.status === 'free';
   e.i = clamp(e.i + (warm ? rint(18, 30) : rint(4, 10)), 0, 100);
   let r = a ? `${a.n} ha chiamato il direttore sportivo del ${x.name}` : `Hai chiamato tu il direttore sportivo del ${x.name}`;
   r += warm ? ': «Ci interessa, ne parliamo presto».' : ': «Grazie, ti terremo presente». Non sembra una priorità.';

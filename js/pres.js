@@ -115,7 +115,7 @@ function presTargetAdj() { const p = P_(); if (!p) return 0; const l = presDSLin
 // V.0.31.2: il DS racconta la sessione di mercato quando si chiude
 function presDSReport(p) {
   const cid = presCid(), c = club(cid); if (cid == null || typeof mkSess !== 'function' || !DB || !DB.news) return;
-  const open = !!mkSess(c.tier).open;
+  const open = !!mkSess(c).open;
   if (open && !p.dsW) { p.dsW = { s: S.season, w: S.week, mb: Math.round(p.mb) }; return; }
   if (!open && p.dsW) {
     const st = p.dsW; p.dsW = null;

@@ -480,7 +480,7 @@ function xcWeek() {
   if (tb) { e.xh = (e.xh || []).filter(h => h.s === S.season).concat([{ s: S.season, g: tb.g, pt: tb.pt }]).slice(-10);
     const old = e.xh.find(h => tb.g - h.g >= 4); if (old && tb.pt - old.pt <= 1 && S.week <= END_WEEK - 3 && cd('x_crisi', 10)) { const p = xcPos(); return go('x_crisi', { pos: p ? p.pos : 0 }); } }
   // il bilancio del mercato, alla chiusura della finestra
-  const open = mkSess(c.tier).open; if (e.xmo && !open && cd('x_merc', 10)) { e.xmo = open; return go('x_merc', {}); } e.xmo = open;
+  const open = mkSess(c).open; if (e.xmo && !open && cd('x_merc', 10)) { e.xmo = open; return go('x_merc', {}); } e.xmo = open;
 }
 if (typeof EVENTS !== 'undefined') EVENTS.push(
   { k: 'x_pres', once: 999, from: 'Ufficio stampa', when: () => false, t: (c, d) => 'Presentazione di ' + d.n,

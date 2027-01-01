@@ -12,7 +12,7 @@ function RQ(o) { if (!o.rq) o.rq = { cd: {}, pend: [], log: [] }; return o.rq; }
 const REQS_C = [
   { k: 'stip', n: 'Aumento di stipendio', d: 'Se le cose vanno bene, si può chiedere di essere pagati di più.', roles: ['capo', 'vice', 'collab'], cd: 26, need: 62, when: j => j.salary > 0 },
   { k: 'rinn', n: 'Prolungamento del contratto', d: 'Una stagione in più (due se la fiducia è alta) e un piccolo aumento.', roles: ['capo', 'vice', 'collab'], cd: 26, need: 58, when: j => j.noRenew !== S.season },
-  { k: 'rinf', n: 'Rinforzi per la rosa', d: 'Più budget e spazio negli ingaggi per due rinforzi, da scegliere nel Mercato. Solo a mercato aperto.', roles: ['capo'], cd: 13, need: 48, when: (j, c) => mkSess(c.tier).open },
+  { k: 'rinf', n: 'Rinforzi per la rosa', d: 'Più budget e spazio negli ingaggi per due rinforzi, da scegliere nel Mercato. Solo a mercato aperto.', roles: ['capo'], cd: 13, need: 48, when: (j, c) => mkSess(c).open },
   { k: 'strut', n: 'Migliorare le strutture di allenamento', d: 'Campi, palestra, centro medico: allenamenti più efficaci e meno infortuni. Lavori di 16 settimane.', roles: ['capo'], cd: 52, need: 66, when: (j, c) => (c.facB || 0) < 3, big: 1 },
   { k: 'giov', n: 'Investire nel settore giovanile', d: 'Più tecnici e osservatori per il vivaio: ragazzi migliori negli anni.', roles: ['capo'], cd: 52, need: 56, big: 1 },
   { k: 'staff', n: 'Più budget per lo staff', d: 'Un quarto di budget in più per gli ingaggi dello staff e un posto in più per collaboratore tecnico e match analyst.', roles: ['capo'], cd: 52, need: 56, when: () => !C_().team.staffPlus },
@@ -368,11 +368,11 @@ function agTrasfPlayer(a, M, from) {
   if (!got.length && M.naz && M.naz.length && M.w % 4 === 1) addMsg(from, 'Resoconto: ' + M.naz.map(agNatName).join(', '), `Ho chiamato in ${M.naz.map(agNatName).join(', ')}, ma per ora nessuna squadra del tuo livello cerca un giocatore come te${ageNow() < 18 ? ' (e prima dei 18 anni all\'estero si va solo nell\'Unione Europea, e con la famiglia)' : ''}. Continuo a provare; se vuoi allargare, aggiungi altri paesi o togli i paletti.`);
   if (got.length && (evid || M.w % 2 === 0)) addMsg(from, 'Resoconto: ho sentito ' + got.map(g => g.x.name).join(', '),
     got.map(g => `${g.x.name} (${lgName(g.x)}): ${agEsito(g.ok, g.x)}.`).join('\n') +
-    (c && pTied() ? `\n\nSei sotto contratto: ${mkSess(cur).open ? 'il mercato è aperto, chi ti vuole deve accordarsi con ' + c.name + '.' : 'le offerte possono arrivare solo quando si apre il mercato.'}` : ''));
+    (c && pTied() ? `\n\nSei sotto contratto: ${mkSess(c).open ? 'il mercato è aperto, chi ti vuole deve accordarsi con ' + c.name + '.' : 'le offerte possono arrivare solo quando si apre il mercato.'}` : ''));
   // un'offerta da chi è più interessato (al massimo una ogni 3 settimane)
   if (M.lastOff && M.w - M.lastOff < 3) return;
   const best = Object.entries(sc).map(([id, e]) => ({ x: club(+id), e })).filter(o2 => o2.x && o2.e.ag && o2.e.i >= 60 && o2.x.id !== p.clubId && agCatOk(o2.x, M) && agZoneOk(o2.x, M)).sort((u, v) => v.e.i - u.e.i)[0];
-  if (!best || !(mkSess(best.x.tier).open || p.status === 'free')) return;
+  if (!best || !(mkSess(best.x).open || p.status === 'free')) return;
   const x = best.x, years = ageNow() < 24 ? rint(2, 4) : rint(1, 3);
   let sal = Math.round(salaryFor(Math.min(x.tier, 8), o) * (typeof fxSal === 'function' ? fxSal(x) : 1) * rnd(0.95, 1.15) * (1 + a.q / 120) / 100) * 100;
   if (M.sal && sal < M.sal) { if (R() < a.q / 25 && sal >= M.sal * 0.85) sal = M.sal; else { best.e.i -= 15; addMsg(from, 'Offerta sotto la tua richiesta', `${x.name} offriva ${eur(sal)} a stagione: sotto i ${eur(M.sal)} che mi hai chiesto. Ho detto di no, continuo a cercare.`); M.lastOff = M.w; return; } }
@@ -540,7 +540,7 @@ if (typeof document !== 'undefined') {
 /* V.0.164.0: quello che dicono le società dipende dal momento dell'anno: a luglio la stagione è finita e il mercato è aperto */
 function agPoi() { return S.week > END_WEEK || S.week <= 2 ? 'riparliamo a stagione iniziata' : 'riparliamo a fine stagione'; }
 function agEsito(ok, x) {
-  const w = S.week, s = typeof tsSess === 'function' ? tsSess(x) : mkSess(x.tier), gioca = w >= 2 && w < END_WEEK, L = ['ti conoscono e ti piacciono', 'mi hanno chiesto i tuoi numeri'], N = ['per ora no, sono coperti nel tuo ruolo', 'non è il profilo che cercano', 'non hanno budget'];
+  const w = S.week, s = typeof tsSess === 'function' ? tsSess(x) : mkSess(x), gioca = w >= 2 && w < END_WEEK, L = ['ti conoscono e ti piacciono', 'mi hanno chiesto i tuoi numeri'], N = ['per ora no, sono coperti nel tuo ruolo', 'non è il profilo che cercano', 'non hanno budget'];
   if (ok) return pick(L.concat(gioca ? ['interessati, ti fanno seguire', 'vogliono vederti dal vivo'] : ['interessati, si guardano le tue partite della stagione scorsa', s.open ? 'ne parlano con l\'allenatore in questi giorni' : 'si rifanno vivi quando apre il mercato']));
   return pick(N.concat(s.open ? [w > END_WEEK || w <= 5 ? 'prima devono vendere, poi si vede' : 'a mercato aperto pensano prima a chi deve partire'] : w > END_WEEK ? ['aspettano l\'apertura del mercato', 'stanno ancora scegliendo l\'allenatore'] : w >= 25 ? ['aspettano la fine della stagione'] : ['fino al mercato di gennaio non si muovono'.replace('gennaio', x.tier > 2 && !x.nat ? 'dicembre' : 'gennaio')]));
 }

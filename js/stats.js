@@ -167,7 +167,7 @@ function midReport() {
 // Deadline Day: l'ultima settimana della sessione di mercato
 function ddWeek() {
   const id = typeof cupMyClub === 'function' ? cupMyClub() : null; if (id == null) return; const c = S.clubs[id]; if (!c || c.nat || typeof mkSess !== 'function') return;
-  const s = mkSess(c.tier); if (!s.open || !s.last || S.ddK === S.season * 100 + S.week) return; S.ddK = S.season * 100 + S.week;
+  const s = mkSess(c); if (!s.open || !s.last || S.ddK === S.season * 100 + S.week) return; S.ddK = S.season * 100 + S.week;
   const w = vitaWho(), L = [];
   if (w === 'player' && S.player.status === 'senior') {
     if (typeof genOffers === 'function') genOffers(2.5);

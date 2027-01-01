@@ -410,8 +410,8 @@ function* dbMarketG() {
   if (!dbOn()) return;
   let nn = 0;
   if (S.week === 19 && typeof bSeasonMoves === 'function') bSeasonMoves(true);   // gennaio: la prima squadra pesca dalla seconda
-  const T = TIERS.map((t, i) => mkSess(i));
-  if (!T.some(s => s.open || s.free)) return;
+  const T = c => mkSess(c);   // V.0.170.0: ogni paese ha le sue date
+  if (!TIERS.some((t, i) => { const s = mkSess(i); return s.open || s.free; }) && !(typeof fnQualcuno === 'function' && fnQualcuno())) return;
   dbIndex();
   const cc = typeof coachCid === 'function' ? coachCid() : null, mine = dbMine() != null ? dbMine() : cc, busy = new Set(S.mk && S.mk.neg ? S.mk.neg.filter(n => n.st !== 'ok' && n.st !== 'ko').map(n => n.pid) : []);   // chi è in trattativa con te resta fermo
   // V.0.166.0: chi ha già cambiato squadra in questa sessione non si vende di nuovo (prima qualcuno passava per otto società in un'estate)
@@ -424,13 +424,12 @@ function* dbMarketG() {
   const descIdx = (arr, v) => { let lo = 0, hi = arr.length; while (lo < hi) { const m = (lo + hi) >> 1; if (arr[m].ovr > v) lo = m + 1; else hi = m; } return lo; };   // lista decrescente: primo con ovr <= v
   const lowIdx = (arr, v) => { let lo = 0, hi = arr.length; while (lo < hi) { const m = (lo + hi) >> 1; if (arr[m].ovr < v) lo = m + 1; else hi = m; } return lo; };
   const touched = new Set();
-  let clubs = shuffle(S.clubs.filter(c => c.id !== mine && (T[c.tier].open || T[c.tier].free) && lgLive(c)));
-  const big = clubs.filter(c => T[c.tier].open && T[c.tier].open.k === 'est').length;
-  if (!big) clubs = clubs.slice(0, 150);
+  let clubs = shuffle(S.clubs.filter(c => c.id !== mine && (T(c).open || T(c).free) && lgLive(c)));
+  { const est = c => T(c).open && T(c).open.k === 'est'; clubs = clubs.filter(est).concat(clubs.filter(c => !est(c)).slice(0, 150)); }   // tutte quelle in piena sessione estiva, e qualcuna delle altre
   yield;
   for (const c of clubs) {
     if (++nn % 5 === 0) yield;
-    const sess = T[c.tier], open = !!sess.open, reps = open && sess.open.k === 'est' ? (S.week > END_WEEK ? 2 : 1) : 1;
+    const sess = T(c), open = !!sess.open, reps = open && sess.open.k === 'est' ? (S.week > END_WEEK ? 2 : 1) : 1;
     if (!open && R() > 0.3) continue;                     // fuori sessione: solo qualche svincolato
     for (let rep = 0; rep < reps; rep++) {
       const list = rosterOf(c.id), cnt = { P: 0, D: 0, C: 0, A: 0 }; list.forEach(x => cnt[x.ruolo]++);
@@ -448,7 +447,7 @@ function* dbMarketG() {
           const arr = byRole[r], from = lowIdx(arr, target - 1), to = lowIdx(arr, target + 3.5), pool = [];
           for (let k = from, lim = from + Math.min(to - from, 60); k < lim && pool.length < 8; k++) {   // V.0.40.0: al massimo 60 tentativi a caso (prima anche decine di migliaia)
             const x = arr[(from + Math.floor(R() * (to - from)))]; if (!x || x.cl < 0 || x.cl === c.id || x.cl === mine || x.noSell || x.ln || x.pre || mosso.has(x.id)) continue;
-            const z = club(x.cl); if ((z.str >= target - 0.5) && (x.ovr > z.str - 3 || R() > 0.25) || Math.abs(z.tier - c.tier) > 2 || !T[z.tier].open) continue;
+            const z = club(x.cl); if ((z.str >= target - 0.5) && (x.ovr > z.str - 3 || R() > 0.25) || Math.abs(z.tier - c.tier) > 2 || ((z.nat || '') === (c.nat || '') && !T(z).open)) continue;
             if (typeof wlNo === 'function' && wlNo(c, z)) continue;   // V.0.143.0: il mercato fra paesi segue il peso dei campionati
             let nr = 0; for (const y of rosterOf(z.id)) if (y.ruolo === r) nr++; if (nr <= XI_N[r] + 1) continue;
             if (typeof crBlock === 'function' && crBlock(c.id, z.id)) continue;   // V.0.89.0: tra rivali storici non si tratta (per ultimo: è il controllo più lungo)
@@ -467,7 +466,7 @@ function* dbMarketG() {
   const fx = []; for (const r in free) free[r].forEach(x => { if (x.cl === -1 && !busy.has(x.id)) fx.push(x); });
   fx.sort((a, b) => b.ovr - a.ovr).slice(0, 25).forEach(x => {
     if (R() > 0.35) return;
-    const opts = S.clubs.filter(c => !c.nat && c.id !== mine && c.parent == null && lgLive(c) && (T[c.tier].open || T[c.tier].free) && c.str >= x.ovr - 4 && c.str <= x.ovr + 3 && rosterOf(c.id).length < 28);
+    const opts = S.clubs.filter(c => !c.nat && c.id !== mine && c.parent == null && lgLive(c) && (T(c).open || T(c).free) && c.str >= x.ovr - 4 && c.str <= x.ovr + 3 && rosterOf(c.id).length < 28);
     const o2 = opts.filter(c => !(c.tier >= 3 && amaFar(c, x))); if (!o2.length) return; const c = pick(o2); dbMove(x, c.id, 'firma'); delete x.w; delete x.cr; touched.add(c.id);
   });
   if (S.week <= END_WEEK) touched.forEach(id => { if (id !== mine) club(id).str = Math.round(clubStrDB(id) * 10) / 10; });

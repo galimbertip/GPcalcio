@@ -122,7 +122,7 @@ function ffWeek() {
   if (vitaOpen() || !tnOk()) return; const pa = v.partner, F = typeof mmF === 'function' ? mmF() : 1;
   const ok = (x, n) => v.cd[x] == null || now - v.cd[x] >= n, go = (x, q) => R() < q && vitaSpawn(x, {});
   if (v.avv) { if (now - v.avv.at >= 4 && R() < 0.35) ffFine(); return; }
-  if (v.tra) { const t = v.tra; if (t.st && !t.pub && now - t.at >= 5 && (!t.sc || now - t.sc >= 8)) go('ff_scelta', t.ex ? 0.16 : 0.1); return; }
+  if (v.tra) { const t = v.tra; if (t.st && !t.pub && now - t.at >= 5 && (!t.sc || now - t.sc >= 8)) go('ff_scelta', (t.ex ? 0.16 : 0.1) * (t.v == null ? 0.7 : 0.25 + t.v / 110)); return; }
   if (v.flt || !F) return;
   if (now - pa.since >= 12 && ok('ff_torna', 60) && go('ff_torna', 0.007 * F * (pa.v < 50 ? 1.5 : 1))) return;
   if (now - pa.since >= 26 && ageNow() <= 60 && ok('ff_corte', 110)) go('ff_corte', 0.004 * F * (pa.v < 50 ? 2 : 1) * (pa.dist ? 1.5 : 1));

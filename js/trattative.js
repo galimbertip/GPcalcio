@@ -233,7 +233,7 @@ function trProbeWeek() {
 // il procuratore: le clausole chieste, e a volte un altro club che si inserisce
 function trRivalPick(n, x) {
   const b = club(n.buyer), o = x.ovr;
-  const l = S.clubs.filter(c => c.id !== n.buyer && c.id !== n.seller && c.parent == null && !c.nat === !b.nat && Math.abs(c.tier - b.tier) <= 1 && c.str >= o - 5 && c.str <= o + 6 && lgLive(c) && mkSess(c.tier).open && rosterOf(c.id).length < 28);
+  const l = S.clubs.filter(c => c.id !== n.buyer && c.id !== n.seller && c.parent == null && !c.nat === !b.nat && Math.abs(c.tier - b.tier) <= 1 && c.str >= o - 5 && c.str <= o + 6 && lgLive(c) && mkSess(c).open && rosterOf(c.id).length < 28);
   return l.length ? pick(l) : null;
 }
 { const _pr = mkPlResp; mkPlResp = function (n, x) {

@@ -388,7 +388,7 @@ function execNewBudget(e, c) {
 }
 function execSummerBudget() {
   const e = E_(); if (!e.job || !e.cl || !e.cl.ds || !['ds', 'dt'].includes(e.job.role)) return;
-  const c = club(e.job.clubId), s = mkSess(c.tier);
+  const c = club(e.job.clubId), s = mkSess(c);
   if (S.week > END_WEEK && s.open && s.open.k === 'est' && e.cl.budS !== S.season + 1) {
     execNewBudget(e, c);
     addMsg('Presidente — ' + c.name, 'Il budget per il mercato estivo', `Si apre il mercato: per la prossima stagione hai ${eur(e.cl.budget.tr)} per i trasferimenti e un tetto ingaggi di ${eur(e.cl.budget.wg)}.`, { must: 1 });
@@ -530,7 +530,7 @@ function agyTry(p) {
     !(cur && typeof crBlock === 'function' && crBlock(c.id, cur.id)) && (p.mode === 'up' ? c.tier <= ct && c.str >= o - 2 && c.str <= o + 6 : p.mode === 'play' ? c.str <= o + 1 && c.str >= o - 6 : c.str >= o - 3 && c.str <= o + 5));
   const nm = x.nome + ' ' + x.cognome;
   if (!pool.length) { addMsg('Agenzia', 'Nessuna risposta per ' + nm, 'Per il profilo che cerchi non ho trovato società interessate. Prova un\'altra strada.'); return; }
-  const tgt = p.mode === 'estero' ? wlAgy(pool, cur) : pick(pool), sess = typeof mkSess === 'function' ? mkSess(tgt.tier) : { open: true };
+  const tgt = p.mode === 'estero' ? wlAgy(pool, cur) : pick(pool), sess = typeof mkSess === 'function' ? mkSess(tgt) : { open: true };
   const ok = R() < clamp(0.25 + a.rep / 120 + (o - tgt.str + 3) / 20, 0.08, 0.85);
   if (!ok) { addMsg('Agenzia', `${tgt.name}: per ${x.cognome} no`, `${tgt.name} (${lgName(tgt)}) ringrazia ma ${pick(['è coperta nel ruolo', 'cerca un profilo diverso', 'non ha budget', 'vuole vederlo ancora'])}.`); cl.hap = clamp(cl.hap - 2, 0, 100); return; }
   if (!sess.open && !(x.cl < 0)) { addMsg('Agenzia', `${tgt.name} vuole ${x.cognome}`, `${tgt.name} (${lgName(tgt)}) è interessata, ma il mercato è chiuso: se ne riparla all'apertura della sessione. Riproponilo allora.`); cl.hap = clamp(cl.hap + 3, 0, 100); return; }

@@ -372,7 +372,7 @@ function affTabs() {
   const v = document.getElementById('view'); if (!v || !v.querySelector('#vitaCard')) return;
   const n = document.createElement('div'); n.className = 'aff-tabs'; n.innerHTML = [['p', 'Le persone'], ['t', 'Tu e il tempo libero']].map(([k, t]) => `<button data-afftab="${k}" class="${AFF_TAB === k ? 'on' : ''}">${t}</button>`).join('');
   v.insertBefore(n, v.firstChild);
-  v.querySelectorAll('.card').forEach(c => { if (c.parentElement.closest('.card')) return; const h = c.querySelector('h3'), p = !!h && /insieme|sentimentale|famiglia|^amici|^in arrivo/i.test(h.textContent); if (p !== (AFF_TAB === 'p')) c.style.display = 'none'; });
+  v.querySelectorAll('.card').forEach(c => { if (c.parentElement.closest('.card')) return; const h = c.querySelector('h3'), p = !!h && /insieme|sentimentale|famiglia|^amici|^in arrivo|segret|di nascosto|nessuno sa/i.test(h.textContent); if (p !== (AFF_TAB === 'p')) c.style.display = 'none'; });
   const one = [...v.querySelectorAll('.grid > .card')].filter(c => c.style.display !== 'none' && !c.style.gridColumn); if (one.length === 1) one[0].style.gridColumn = '1/-1';
 }
 { const _vb = vitaPageBind; vitaPageBind = function () {

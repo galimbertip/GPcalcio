@@ -2320,6 +2320,23 @@ Tre segnalazioni di Paolo: un trasferimento avvenuto dopo un rifiuto (DSC Wanne-
 - Corretto `v_affDue`: nelle liti di famiglia il motivo era una lettera sola.
 - Prova: `node tests/cerchia.js` (con `testi` stampa tutto).
 
+## V.0.170.0 — Le date di mercato di ogni paese, e la relazione segreta in Vita
+
+**Mercato (`js/finestre.js`)**
+- `FN_WIN`: per 53 paesi, estate e inverno come `[mese, giorno]`, dai periodi depositati alla FIFA dalle federazioni (raccolta ScoutHub del 23/11/2026). `FN_RIS` è la riserva per il Kosovo, che non ha date pubblicate.
+- `mkSess(x)` accetta la **società** (o solo la categoria: in quel caso le date sono italiane). Chi chiede se il mercato è aperto passa sempre la società. I dilettanti di Austria, Cechia, Croazia e Germania tengono le date dei loro regolamenti (`TS_WIN`); gli altri dilettanti esteri usano le date del paese.
+- Mercato delle IA: ogni società compra quando è aperto da lei; fra due paesi conta la finestra di chi compra. Il DS con il mercato chiuso può ricevere offerte dai paesi dove è aperto.
+- Italia, professionisti: inverno dal 28 dicembre (era 2 gennaio). La settimana conta dalla mezzanotte del primo giorno alla sera dell'ultimo.
+- `fnTxt(paese, dilettanti)` scrive le date a parole; si leggono nella legenda delle categorie.
+
+**Relazione segreta (`js/segreto.js`)**, maggiorenni in coppia, tutte le modalità
+- `v.flt` e `v.tra` hanno in più `v` (quanto ci tiene), `r` (rischio), `da`, `lc`, `tp`, `cd`, `fin` (finita ma taciuta). Li completa `sgT()`, anche per le partite già iniziate.
+- Scheda in Vita, quattro stati: messaggi, una notte, relazione, segreto che resta. Pulsanti `SG_ACT` (scrivere, vedersi, regalo, weekend, prudenza) e passi `sgPasso` (incontro, inizia, scegli, chiudi, dillo).
+- Da soli: `sg_chiama` (vuole vederti), `sg_sospetto` (chi ami fa domande), scoperta più probabile con il rischio alto, abbandono se la trascuri, `sg_liberi` (`v.dopo`) se la storia ufficiale finisce.
+- Chiudere non cancella il segreto: resta 30 settimane, o finché non lo dici.
+
+Prove: `node tests/finestre.js`, `node tests/segreto.js`.
+
 ## Roadmap
 
 - ~~**Pepe nella vita di coppia** (chiesto da Paolo, prossimo passo): da fidanzato o sposato, provarci tu con qualcun altro; un ex che torna, cercato da te o da lui/lei (oggi c'è solo `tn_ex`, per caso, da un lato solo); un ex o un corteggiatore che ci prova con chi ami. Conseguenze vere su coppia, figli, amici, spogliatoio e giornali. Solo maggiorenni, testi sobri.~~ (V.0.166.0)

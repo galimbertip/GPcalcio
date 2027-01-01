@@ -107,7 +107,7 @@ function avReached() {
   if (AV.t === 'month') return d.getMonth() !== AV.m0 || d.getFullYear() !== AV.y0 ? 'Inizia un nuovo mese' : '';
   if (AV.t === 'season') return S.season !== AV.s0 || S.week >= END_WEEK ? 'Ultima settimana della stagione' : '';
   if (AV.t === 'date') return d >= AV.d ? 'Arrivato al ' + fmtDate(d) : '';
-  if (AV.t === 'market' && typeof mkSess === 'function') { const s = mkSess(AV.tier); if (!s.open) AV.closed = true; return s.open && AV.closed ? s.open.n + ' aperta' : ''; }
+  if (AV.t === 'market' && typeof mkSess === 'function') { const s = mkSess((typeof myClubNow === 'function' && club(myClubNow())) || AV.tier); if (!s.open) AV.closed = true; return s.open && AV.closed ? s.open.n + ' aperta' : ''; }
   return '';
 }
 // V.0.139.3: si salva fra una settimana e l'altra, aspettando la fine; prima i salvataggi partivano mentre il gioco correva e si buttavano via a metà

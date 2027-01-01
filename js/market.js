@@ -4,14 +4,14 @@
 'use strict';
 
 /* ---------- sessioni (comunicati FIGC/LND 2026/27, ripetuti ogni anno) ----------
-   Serie A: 29 giugno – 1 settembre; Serie B e C: 1 luglio – 1 settembre; inverno 2 gennaio – 1 febbraio.
+   Serie A: 29 giugno – 1 settembre; Serie B e C: 1 luglio – 1 settembre; inverno 28 dicembre – 1 febbraio (FIGC, C.U. 24).
    Dilettanti (LND): 1 luglio – 30 settembre e 1 – 16 dicembre.
    Svincolati: si possono tesserare dal 1 luglio al 31 marzo. Liste di svincolo suppletive LND: 1 – 15 dicembre. */
 function mkWins(tier, y) {
   const D = (yy, m, d) => new Date(yy, m - 1, d, 12);
   if (tier <= 2) return [
     { k: 'est', n: 'Sessione estiva', a: D(y, tier === 0 ? 6 : 7, tier === 0 ? 29 : 1), b: D(y, 9, 1) },
-    { k: 'inv', n: 'Sessione invernale', a: D(y + 1, 1, 2), b: D(y + 1, 2, 1) },
+    { k: 'inv', n: 'Sessione invernale', a: D(y, 12, 28), b: D(y + 1, 2, 1) },
     { k: 'sv', n: 'Svincolati', a: D(y, 7, 1), b: D(y + 1, 3, 31) }];
   return [
     { k: 'est', n: 'Sessione estiva', a: D(y, 7, 1), b: D(y, 9, 30) },
@@ -20,21 +20,22 @@ function mkWins(tier, y) {
     { k: 'lsv', n: 'Liste di svincolo suppletive', a: D(y, 12, 1), b: D(y, 12, 15) }];
 }
 const MK_SESS_CACHE = {};
-function mkSess(tier) {
-  const key = S.season * 100 + S.week + '_' + tier;
+function mkSess(q) {   // V.0.170.0: meglio la società che la sola categoria: all'estero valgono le date di quel paese (js/finestre.js)
+  const x = q && typeof q === 'object' ? q : null, tier = x ? x.tier : q, W = x && x.nat && typeof fnWins === 'function' ? fnWins(x) : null;
+  const key = S.season * 100 + S.week + '_' + (W ? x.nat + (tier > 2 ? 'd' : 'p') : tier);
   if (MK_SESS_CACHE[key]) return MK_SESS_CACHE[key];
-  const a = curDate(), b = new Date(a); b.setDate(b.getDate() + 6);
-  const L = [S.season - 1, S.season, S.season + 1].flatMap(y => mkWins(tier, y));
+  const a = curDate(), b = new Date(a); a.setHours(0); b.setDate(b.getDate() + 6); b.setHours(23);   // V.0.170.0: la settimana conta intera, anche se il mercato apre la domenica
+  const L = [S.season - 1, S.season, S.season + 1].flatMap(y => W ? W(y) : mkWins(tier, y));
   const hit = k => L.find(w => w.k === k && w.a <= b && w.b >= a) || null;
   const open = hit('est') || hit('inv');
   const next = L.filter(w => (w.k === 'est' || w.k === 'inv') && w.a > b).sort((p, q) => p.a - q.a)[0];
-  const r = { open, next, free: !!hit('sv') || !!open, lsv: hit('lsv'), last: !!open && open.b <= b, lnd: tier > 2 };
+  const r = { open, next, free: !!hit('sv') || !!open, lsv: hit('lsv'), last: !!open && open.b <= b, lnd: tier > 2 && !(x && x.nat) };
   for (const k in MK_SESS_CACHE) if (!k.startsWith(S.season * 100 + S.week + '_')) delete MK_SESS_CACHE[k];
   return (MK_SESS_CACHE[key] = r);
 }
 const mkD = d => d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' });
 function mkSessTxt(tier, x, io) {   // x = la società: all'estero si dice il suo campionato; io = il mercato del calciatore, con le date del paese
-  const s = io && x && typeof tsSess === 'function' ? tsSess(x) : mkSess(tier), who = x && x.nat ? (tier <= 2 && FXL[x.lg] ? 'club di ' + (FXL[x.lg].lvName || FXL[x.lg].name) : 'dilettanti') : tier <= 2 ? 'club di ' + TIERS[tier].name : 'dilettanti (LND)';
+  const s = mkSess(x || tier), who = x && x.nat ? (tier <= 2 && FXL[x.lg] ? 'club di ' + (FXL[x.lg].lvName || FXL[x.lg].name) : 'dilettanti') : tier <= 2 ? 'club di ' + TIERS[tier].name : 'dilettanti (LND)';
   if (s.open) return `<span class="ok-t">${s.open.n || (s.open.a.getMonth() >= 4 ? 'Sessione estiva' : 'Sessione invernale')} aperta</span> per i ${who}: chiude il ${mkD(s.open.b)}${s.last ? ' (ultima settimana!)' : ''}.`;
   return `<span class="bad-t">Mercato chiuso</span> per i ${who}: riapre il ${s.next ? mkD(s.next.a) : '—'}. ` + (x && x.nat ? (s.free ? 'Gli svincolati si possono ancora tesserare.' : 'Per ora non si possono tesserare nemmeno gli svincolati.') : s.free ? 'Gli svincolati si possono tesserare fino al 31 marzo.' : 'Fino al 1° luglio non si possono tesserare nemmeno gli svincolati.');
 }
@@ -251,7 +252,7 @@ function mkStart(pid, kind, t) {
   const m = MK(), x = DB.pl[pid], mine = mkMine(), me = club(mine); if (!x) return 'Giocatore non trovato';
   if (mkOpenFor(pid)) return 'C\'è già una trattativa aperta per lui';
   if (m.blk[pid] && m.blk[pid] >= mkNow()) return 'Con questa società la porta è chiusa fino alla prossima sessione';
-  const s = mkSess(me.tier);
+  const s = mkSess(me);
   if (kind === 'buy') {
     if (x.ln) return 'È in prestito: se ne riparla a fine prestito';
     if (x.cl === -1) { if (!s.free) return 'Fino al 1° luglio non si possono tesserare svincolati'; t.f = 'sv'; }
@@ -302,9 +303,9 @@ function mkTick() {
     const x = DB.pl[n.pid];
     if (!x || (n.kind !== 'ren' && n.f !== 'pz' && n.kind !== 'sell' && x.cl !== n.seller) || (n.kind === 'sell' && x.cl !== mine)) { n.st = 'ko'; mkPost(n, 'Trattativa saltata: ' + mkWho(n), 'Il giocatore non è più disponibile.', false); continue; }
     // offerte preparate a mercato chiuso: partono quando si apre la finestra
-    if (n.wait) { if (!mkSess(club(n.buyer).tier).open) continue; n.wait = 0; n.due = now; n.la = now; mkPost(n, 'Offerta partita: ' + mkWho(n), 'Si è aperto il mercato: l\'offerta preparata è stata inviata. Risposta la prossima settimana.', false); continue; }
+    if (n.wait) { if (!mkSess(club(n.buyer)).open) continue; n.wait = 0; n.due = now; n.la = now; mkPost(n, 'Offerta partita: ' + mkWho(n), 'Si è aperto il mercato: l\'offerta preparata è stata inviata. Risposta la prossima settimana.', false); continue; }
     // a mercato chiuso le operazioni non depositate saltano
-    const tierW = n.kind === 'sell' ? club(mine).tier : club(n.buyer).tier;
+    const tierW = n.kind === 'sell' && !(n.buyer != null && mkSess(club(n.buyer)).open) ? club(mine) : club(n.buyer);   // conta la finestra di chi compra
     if (n.kind !== 'ren' && n.f !== 'sv' && n.f !== 'pz' && !mkSess(tierW).open && mkNow() - (n.la || 0) > 1) { n.st = 'ko';   // (una settimana di tolleranza per le risposte all'ultimo giorno)
       mkPost(n, 'Mercato chiuso: ' + mkWho(n), 'La sessione è finita prima che l\'operazione fosse depositata in Lega. Trattativa chiusa.', false); continue; }
     if (n.turn === 'me') { if (now - n.due > 3) { n.st = 'ko'; mkPost(n, 'Trattativa scaduta: ' + mkWho(n), 'Nessuna risposta da parte tua per tre settimane: l\'altra parte ha chiuso.', false); } continue; }
@@ -433,7 +434,7 @@ function mkAct(id, act, data) {
 /* ---------- cessioni (le altre società si fanno avanti) ---------- */
 function mkSellWeek() {
   const mine = mkMine(), me = club(mine), m = MK();
-  if (!mkSess(me.tier).open) return;
+  const chiuso = !mkSess(me).open; if (chiuso && !(typeof fnQualcuno === 'function' && fnQualcuno())) return;   // V.0.170.0: da noi è chiuso, ma altrove si compra ancora
   for (const x of rosterOf(mine)) {
     if (x.ln || mkOpenFor(x.id)) continue;
     const s = m.sale[x.id], rk = plRank(x), good = x.ovr > me.str + 2, d = m.dest && m.dest[x.id];
@@ -442,7 +443,7 @@ function mkSellWeek() {
     const loan = d ? d.f !== 'def' : s === 'p' || (!s && plEta(x) < 23 && rk !== 'tit' && R() < 0.5);
     if (d) {   // mandato con condizioni (vedi scouts.js)
       const aff = me.affil, pool = d.cl != null ? [club(d.cl)] : destClubs(me, x.ovr, loan);
-      const b = pick(pool); if (!b) continue;
+      const b = pick(pool); if (!b || (chiuso && !mkSess(b).open)) continue;
       const isA = b.id === aff, lv = x.ovr - b.str;
       let why = loan && d.gm && !isA && lv < -3 ? 'non gli garantiscono il posto da titolare' : loan && !isA && d.ws >= 75 && lv < -3 ? `non vogliono pagargli il ${d.ws}% dello stipendio` : !loan && lv < -5 ? 'non è del loro livello' : (!isA && R() < (d.ws / 100) * 0.25 + (d.gm ? 0.15 : 0) + (d.rb ? 0.1 : 0) + d.so / 250) ? 'le condizioni sono troppo pesanti' : '';
       if (why) { if (d.cl != null) { addMsg('Direttore sportivo — ' + me.name, 'No di ' + b.name + ' per ' + mkNm(x), `${b.name}: ${why}.`); delete m.dest[x.id]; } continue; }
@@ -457,8 +458,8 @@ function mkSellWeek() {
     }
     const pool0 = itc().filter(b => b.id !== mine && Math.abs(b.tier - me.tier) <= 2 && (loan ? b.str <= x.ovr + 1.5 && b.str >= x.ovr - 6 : b.str >= x.ovr - 5 && b.str <= x.ovr + 3) && rosterOf(b.id).length < 28 && !(typeof crBlock === 'function' && crBlock(b.id, mine)));
     // V.0.25.5: i club esteri comprano i giocatori bravi (osservatori stranieri)
-    const fxP = x.ovr >= me.str && plEta(x) <= 30 && R() < 0.2 ? S.clubs.filter(b => b.nat && b.str >= x.ovr - 3 && b.str <= x.ovr + 4 && rosterOf(b.id).length < 30) : [];
-    const pool = fxP.length ? fxP : pool0;
+    const fxP = x.ovr >= me.str && plEta(x) <= 30 && R() < (chiuso ? 0.5 : 0.2) ? S.clubs.filter(b => b.nat && b.id !== mine && mkSess(b).open && b.str >= x.ovr - 3 && b.str <= x.ovr + 4 && rosterOf(b.id).length < 30) : [];
+    const pool = fxP.length ? fxP : chiuso ? [] : pool0;
     if (!pool.length) continue;
     const b = pick(pool), V = mkValue(x, Math.min(b.tier, me.tier)) * (rk === 'tit' ? 1.15 : 1);
     const f = loan ? (R() < 0.42 ? 'pre' : R() < 0.5 ? 'dr' : R() < 0.5 ? 'obc' : 'ob') : 'def';
@@ -497,7 +498,7 @@ function mkSellAccept(n, x) {
 }
 // rescissione consensuale: il giocatore si libera pagando una parte di ciò che resta del contratto
 function mkRescCost(x) {
-  const me = club(mkMine()), s = mkSess(me.tier), lnd = me.tier > 2;
+  const me = club(mkMine()), s = mkSess(me), lnd = s.lnd;
   const freeWin = lnd && (s.lsv || (S.week >= END_WEEK - 2 && S.week <= 43));
   const left = plWage(x) * Math.max(1, x.ct - (S.week > END_WEEK ? 0 : 0.5));
   return { cost: Math.round(left * (freeWin ? 0.1 : plEta(x) > 31 ? 0.4 : 0.55) / 100) * 100, freeWin };
@@ -565,10 +566,10 @@ function mkExpiringReminder() {
 /* ---------- settimana del DS ---------- */
 function mkExecWeek() {
   const mine = mkMine(); if (mine == null || !dbOn()) return;
-  const me = club(mine), s = mkSess(me.tier), w = S.week;
+  const me = club(mine), s = mkSess(me), w = S.week;
   mkTick(); mkScoutWeek(); mkSellWeek();
   const prev = MK().lastOpen;
-  if (s.open && !prev) addMsg('Lega', s.open.n + ' aperta', `Da oggi si possono depositare trasferimenti e prestiti fino al ${mkD(s.open.b)}. ` + (s.lnd ? 'Per i dilettanti la sessione estiva arriva al 30 settembre, quella invernale va dal 1 al 16 dicembre.' : 'Per i professionisti l\'estate chiude il 1° settembre, l\'inverno va dal 2 gennaio al 1° febbraio.'));
+  if (s.open && !prev) addMsg('Lega', s.open.n + ' aperta', `Da oggi si possono depositare trasferimenti e prestiti fino al ${mkD(s.open.b)}. ` + (me.nat ? '' : s.lnd ? 'Per i dilettanti la sessione estiva arriva al 30 settembre, quella invernale va dal 1 al 16 dicembre.' : 'Per i professionisti l\'estate chiude il 1° settembre, l\'inverno va dal 28 dicembre al 1° febbraio.'));
   if (s.last) addMsg('Lega', 'Ultimi giorni di mercato', `La ${s.open.n.toLowerCase()} chiude il ${mkD(s.open.b)}: le operazioni non chiuse entro la scadenza saltano.`);
   if (s.lsv && !MK().lsvW) { MK().lsvW = 1; addMsg('Lega', 'Liste di svincolo suppletive', 'Dal 1 al 15 dicembre puoi svincolare i giocatori con una buonuscita minima.'); }
   if (!s.lsv) MK().lsvW = 0;
@@ -641,7 +642,7 @@ function pOfferRoute(x, years, sal) {
   const p = S.player;
   if (!dbOn() || p.status !== 'senior' || !p.contract) return false;
   if (p.pre) return true;                                    // hai già firmato un precontratto
-  if (pTied()) { if (!mkSess(x.tier).open) return true; pTransferOffer(x, years, sal); return true; }
+  if (pTied()) { if (!mkSess(x).open) return true; pTransferOffer(x, years, sal); return true; }
   if (S.week >= 18 && S.week <= END_WEEK && p.contract.years === 1) {   // contratto in scadenza: precontratto a parametro zero
     addMsg('Direttore sportivo — ' + x.name, 'Precontratto: ' + x.name, `Il tuo contratto scade a giugno: ${x.name} (${lgName(x)}) ti offre ${years} ${years > 1 ? 'anni' : 'anno'} a ${eur(sal)} a stagione, a parametro zero dalla prossima stagione.`,
       { type: 'offer', state: 'open', offer: { clubId: x.id, kind: 'senior', years, salary: sal, pz: 1, k: rnd(0.95, 1.1) }, exp: S.week + 3 });
@@ -652,13 +653,13 @@ function pOfferRoute(x, years, sal) {
 // prestiti per chi gioca poco (o se l'hai chiesto)
 function pLoanWeek() {
   const p = S.player, c = myClub(); if (!dbOn() || p.status !== 'senior' || !p.contract || p.loan || !c || !pTied()) return;
-  if (!mkSess(c.tier).open) return;
+  if (!mkSess(c).open) return;
   if (S.msgs.some(m => m.type === 'offer' && m.state === 'open' && m.offer.loan)) return;
   const ratio = S.ss.team >= 6 ? S.ss.pres / S.ss.team : 0.6, young = ageNow() <= 23, up = p.req === 'presUp';
   const want = p.req === 'pres' || up ? 0.35 : young && ratio < 0.35 ? 0.08 : 0;
   if (R() > want * (1 + agentQ() / 30)) return;
   // in categoria superiore (per mettersi in vetrina) o più in basso (per giocare)
-  const o = ovr(), pool = orSoc().filter(x => x.id !== c.id && (up ? x.tier < c.tier && x.tier >= c.tier - 1 && x.str <= o + 5 && x.str >= o - 2 : x.tier >= c.tier && x.tier <= c.tier + 2 && x.str <= o + 1 && x.str >= o - 5) && mkSess(x.tier).open);
+  const o = ovr(), pool = orSoc().filter(x => x.id !== c.id && (up ? x.tier < c.tier && x.tier >= c.tier - 1 && x.str <= o + 5 && x.str >= o - 2 : x.tier >= c.tier && x.tier <= c.tier + 2 && x.str <= o + 1 && x.str >= o - 5) && mkSess(x).open);
   if (!pool.length) return;
   pLoanOffer(pick(pool), up, false);
 }
@@ -748,7 +749,7 @@ function pMarketWeek() {
   pNegTick(); pLoanWeek();
   const p = S.player, c = myClub();
   if (p.status === 'senior' && c && dbOn()) {
-    const s = mkSess(c.tier), prev = MK().lastOpen;
+    const s = mkSess(c), prev = MK().lastOpen;
     if (s.open && !prev && (p.req || agentOf())) addMsg(agentOf() ? 'Il tuo procuratore' : 'Lega', s.open.n + ' aperta', `Il mercato è aperto fino al ${mkD(s.open.b)}.` + (p.req === 'cess' ? ' Sei sulla lista dei cedibili: le offerte passano dalla società.' : ''));
     MK().lastOpen = !!s.open;
     if (s.open && p.req === 'fam' && R() < 0.3 * (1 + agentQ() / 20)) genOffers(2);          // V.0.41.1: la famiglia si è trasferita, chi è vicino si fa avanti
@@ -824,7 +825,7 @@ function starTxt5(n) { const f = Math.floor(n), h = n - f >= 0.5; return '★'.r
    Da calciatore puoi chiamare tu la tua società. Da DS e allenatore vale per i tuoi prestati e per quelli che hai preso. */
 function lwA(n, p) { const v = /^[AEIOUaeiou]/.test(n); return ({ il: v ? "l'" : 'il ', Il: v ? "L'" : 'Il ', al: v ? "all'" : 'al ', dal: v ? "dall'" : 'dal ' })[p] + n; }   // al Monza, all'Alcione
 function lwGames(cid) { const cp = typeof compOfClub === 'function' ? compOfClub(cid) : null; return cp && cp.table && cp.table[cid] ? cp.table[cid].g || 0 : 0; }
-function lwJan() { const s = mkSess(1); return s && s.open && S.week >= 16 && S.week <= 24; }
+function lwJan() { const s = mkSess((typeof myClubNow === 'function' && club(myClubNow())) || 1); return s && s.open && S.week >= 16 && S.week <= 24; }
 function lwRecallable(f) { return !f || f === 'pre' || f === 'dr'; }
 // calciatore in prestito
 function lwPlayerShare() { const p = S.player, g = lwGames(p.clubId); return g >= 4 ? Math.min(1, (S.ss && S.ss.pres || 0) / g) : null; }
