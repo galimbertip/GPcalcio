@@ -228,7 +228,7 @@ function pnCard(w) {
   else if (z.ty === 'am') { kv.push(['Età', affAge(o) + ' anni'], ['Vi conoscete', vaHowG(o.how, o.g)], ...pgKV(pgOf('ps', o)), ['Adesso', 'vi siete persi di vista']); }
   else if (z.ty === 'fig') { kv.push(['Ruolo', FIG_R[z.r]], ['Società', z.c.name], [o.g === 'f' ? 'Nata il' : 'Nato il', nsTxt(nsUff(o, o.eta + S.season - 2026, z.c.nat, z.c.city))], ['Età', nsEta(o.dn) + ' anni'], ['In società dal', String(o.since)]); if (o.job) kv.push(['Mestiere', o.job]); if (FIG_CAR[o.car] && ['pres', 'ad', 'ds'].includes(z.r)) kv.push(['Carattere', FIG_CAR[o.car][0] + ': ' + FIG_CAR[o.car][1]]); }
   else kv.push(['Chi è', z.lab || ''], [o.g === 'f' ? 'Nata il' : 'Nato il', nsTxt(nsUff(o, o.e + S.season - o.s, pnNat(), null))], ['Età', nsEta(o.dn) + ' anni'], ['Al suo posto dal', String(o.s)]);
-  modal(esc(pnNameOf(z)), `<div class="face-row">${pnFace(z, 74)}<div class="kv" style="flex:1">${kv.map(([a, b]) => `<span>${esc(a)}</span><span>${esc(b)}</span>`).join('')}${more}</div></div>${tp && tp.length ? '<h4>La vostra storia</h4>' + affTpHTML(tp) : ''}`, [['Chiudi']]);
+  modal(esc(pnNameOf(z)), `<div class="face-row">${pnFace(z, 74)}<div class="kv" style="flex:1">${kv.map(([a, b]) => `<span>${esc(a)}</span><span>${esc(b)}</span>`).join('')}${more}</div></div>${tp && tp.length ? '<h4>La vostra storia</h4>' + affTpHTML(tp) : ''}${typeof chCon === 'function' ? chCon(z) : ''}`, [['Chiudi']]);
 }
 // in Posta: volto, nome e scheda di chi scrive
 function pnFrom(m) {

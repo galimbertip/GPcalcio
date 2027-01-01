@@ -1139,7 +1139,7 @@ function vitaMilestones() {
   }
   if (v.att) {
     const a = v.att, left = a.due - now;
-    if (!a.m1 && left <= 20) { a.m1 = 1; a.g = a.g || (R() < 0.5 ? 'm' : 'f'); const w = lgAtt(), ins = pa && pa.n === w; addMsg(w, 'L\'ecografia', ins ? `Siete andati insieme all'ecografia: è ${a.g === 'm' ? 'un maschio' : 'una femmina'}! ${w} ti ha stretto la mano per tutto il tempo.` : `Vi siete lasciati, ma all'ecografia non hai voluto mancare: è ${a.g === 'm' ? 'un maschio' : 'una femmina'}. ${w} ti ha dato una copia della foto.`); v.ser = clamp(v.ser + 4, 0, 100); }
+    if (!a.m1 && left <= 20) { a.m1 = 1; a.g = a.g || (R() < 0.5 ? 'm' : 'f'); const w = lgAtt(), ins = pa && pa.n === w; addMsg(w, 'L\'ecografia', ins ? `Siete andati insieme all'ecografia: è ${a.g === 'm' ? 'un maschio' : 'una femmina'}! ${w} ti ha stretto la mano per tutto il tempo.` : `${a.nt ? 'Non state insieme' : 'Vi siete lasciati'}, ma all'ecografia non hai voluto mancare: è ${a.g === 'm' ? 'un maschio' : 'una femmina'}. ${w} ti ha dato una copia della foto.`); v.ser = clamp(v.ser + 4, 0, 100); }
     else if (!a.m2 && left <= 12 && !vitaOpen()) { a.m2 = 1; a.g = a.g || (R() < 0.5 ? 'm' : 'f'); vitaSpawn('v_nome', { g: a.g, ns: [vitaName(a.g, 0, false), vitaName(a.g, 0, false), vitaName(a.g, 0, false)].filter((x, i, l) => l.indexOf(x) === i) }); }
     else if (!a.m3 && left <= 5 && pa && pa.n === lgAtt() && !vitaOpen()) { a.m3 = 1; vitaSpawn('v_cameretta', {}); }
   }

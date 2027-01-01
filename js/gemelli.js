@@ -36,7 +36,7 @@ function gmAttesa() {
   if (!a.m1 && left <= 20 && left > 0 && !a.gmx) { a.gmx = 1; if (R() >= GM_FIGLI()) return;
     a.tw = 1; a.m1 = 1; a.om = R() < 0.35 ? 1 : 0; a.g = a.g || (R() < 0.5 ? 'm' : 'f'); a.g2 = a.om ? a.g : R() < 0.5 ? 'm' : 'f';
     const s = a.g === a.g2 ? (a.g === 'm' ? 'due maschi' : 'due femmine') : 'un maschio e una femmina';
-    addMsg(w, 'L\'ecografia: sono due', `${ins ? 'Siete andati insieme all\'ecografia.' : 'Vi siete lasciati, ma all\'ecografia non hai voluto mancare.'} La dottoressa sposta la sonda, si ferma, sorride: «Qui ce n'è un altro.» Sono gemelli: ${s}. ${ins ? `Tu e ${w} vi guardate, e nessuno dei due riesce a dire niente.` : `${w} ti ha dato una copia della foto: due puntini vicini.`}`);
+    addMsg(w, 'L\'ecografia: sono due', `${ins ? 'Siete andati insieme all\'ecografia.' : (a.nt ? 'Non state insieme' : 'Vi siete lasciati') + ', ma all\'ecografia non hai voluto mancare.'} La dottoressa sposta la sonda, si ferma, sorride: «Qui ce n'è un altro.» Sono gemelli: ${s}. ${ins ? `Tu e ${w} vi guardate, e nessuno dei due riesce a dire niente.` : `${w} ti ha dato una copia della foto: due puntini vicini.`}`);
     v.ser = clamp(v.ser + 6, 0, 100); }
   else if (a.tw && !a.m2 && left <= 12) { if (vitaOpen()) return; a.m2 = 1; const L = []; for (let i = 0; i < 40 && L.length < 2; i++) { const p = [vitaName(a.g, 0, false), vitaName(a.g2, 0, false)]; if (p[0] !== p[1] && !L.some(q => q.some(n => p.includes(n)))) L.push(p); } if (L.length > 1) vitaSpawn('gm_nomi', { L }); }
 }

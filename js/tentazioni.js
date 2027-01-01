@@ -36,7 +36,7 @@ EVENTS.push(
         ['Saluto e metto in moto', () => vitaFx({ ser: 1, _r: 'Dallo specchietto vedi la luce del parcheggio spegnersi. Era la cosa giusta.' })],
         ['Meglio parlarci chiaro: solo colleghi', (c, m) => vitaFx({ ser: 2, _r: `${m.data.n} annuisce, un po' in imbarazzo. Da domani si torna a parlare di lavoro.` })]] },
   { k: 'tn_ex', from: 'Vita', once: 999, when: () => false, def: 1,
-    prep: (c, d) => { const v = V(); if (!tnOk()) return null; const L = (v.ex || []).filter(x => x.g && !x.rg && x.eta && lgAge(x) >= 18 && (x.v || 0) >= 45 && x.n !== v.partner.n && (v.cerca === 'b' || v.cerca === x.g)); if (!L.length) return null; const x = pick(L); return Object.assign(d, { n: x.n, g: x.g, pn: v.partner.n }); },
+    prep: (c, d) => { const v = V(); if (!tnOk()) return null; const L = (v.ex || []).filter(x => x.g && !x.rg && !x.nt && x.eta && lgAge(x) >= 18 && (x.v || 0) >= 45 && x.n !== v.partner.n && (v.cerca === 'b' || v.cerca === x.g)); if (!L.length) return null; const x = pick(L); return Object.assign(d, { n: x.n, g: x.g, pn: v.partner.n }); },
     t: 'Chi si rivede', b: (c, d) => `Incontri ${d.n} per caso, dopo tanto tempo. Un aperitivo, i ricordi, e quella confidenza che non se n'è mai andata. «E se avessimo sbagliato a lasciarci?» A casa ti aspetta ${d.pn}.`,
     o: [['Per una sera è come allora', (c, m) => { tnTra(m.data); return vitaFx({ ser: -7, _r: 'Per qualche ora non è passato neanche un giorno. Poi guardi l\'orologio, e ne sono passati tanti.' }); }],
         ['È stato bello, ma è passato', () => vitaFx({ ser: 2, _r: 'Vi abbracciate e ognuno va dalla sua parte. Certe storie sono belle perché sono finite bene.' })],

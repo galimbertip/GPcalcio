@@ -2312,6 +2312,14 @@ Tre segnalazioni di Paolo: un trasferimento avvenuto dopo un rifiuto (DSC Wanne-
 - **Partite già iniziate**: `S.mig1680`. Se una separazione vecchia non era stata registrata, non si inventa.
 - **Prova**: `node tests/storia.js`.
 
+## V.0.169.0 — Figli non cercati, e la cerchia
+- **Figli non cercati** (`js/cerchia.js`, tutte le modalità, solo maggiorenni): `ch_ritardo` in coppia (il test può essere negativo), `ch_ex` da 4 a 14 settimane dopo la fine di una storia, `ch_notte` dopo una notte o un tradimento. Solo se è possibile: una donna fra 18 e 44 anni e il protagonista maschio, nessun'altra attesa, nessun neonato. `v.att.sor` = non cercato, `v.att.nt` = non siete mai stati una coppia; il figlio porta `sorK`.
+- La madre che non è accanto a te sta in `v.ex` (`nt: 1`), così affido, spese, ecografia e nascita funzionano da sole; non è mai trattata come un amore passato (`ffExOk`, `tn_ex`, amici rimasti tali).
+- Un figlio taciuto viene scoperto (`v.tra.inc` → `lg_scop`). Con i momenti difficili ridotti o spenti, ex e notti seguono la stessa scelta (`mmF`).
+- **La cerchia**: `v.trio` vale anche fra amici e partner o figli, con un valore di partenza che dipende da quanto l'amico ti è vicino; `chLegami()` lo muove ogni settimana. Situazioni: `ch_pad` (padrino o madrina, `f.pad`), `ch_zio`, `ch_tieni`, `ch_segreto`, `ch_tavola`, `ch_complici`. Un figlio chiede perché l'amico con cui hai litigato non viene più.
+- Corretto `v_affDue`: nelle liti di famiglia il motivo era una lettera sola.
+- Prova: `node tests/cerchia.js` (con `testi` stampa tutto).
+
 ## Roadmap
 
 - ~~**Pepe nella vita di coppia** (chiesto da Paolo, prossimo passo): da fidanzato o sposato, provarci tu con qualcun altro; un ex che torna, cercato da te o da lui/lei (oggi c'è solo `tn_ex`, per caso, da un lato solo); un ex o un corteggiatore che ci prova con chi ami. Conseguenze vere su coppia, figli, amici, spogliatoio e giornali. Solo maggiorenni, testi sobri.~~ (V.0.166.0)

@@ -8,7 +8,7 @@ const ffLui = g => vitaPn(g).a;
 function ffDove(pa) { return pa.conv && !pa.dist ? `${pa.n} è nella stanza accanto` : `${pa.n} ti ha appena scritto «buonanotte»`; }
 function ffCasa() { const pa = V().partner; return pa && pa.conv ? 'a casa' : 'a cena'; }
 function ffGusto(g) { const c = V().cerca; return c === 'b' || c === g; }
-function ffExOk(x) { const pa = V().partner; return !!x && !!x.g && !x.rg && x.eta != null && x.fine != null && lgAge(x) >= 18 && ffGusto(x.g) && !(pa && pa.n === x.n); }
+function ffExOk(x) { const pa = V().partner; return !!x && !!x.g && !x.rg && !x.nt && x.eta != null && x.fine != null && lgAge(x) >= 18 && ffGusto(x.g) && !(pa && pa.n === x.n); }
 function ffEx(n) { const x = lgExBy(n); return x && x.g ? x : null; }
 function ffKids(pa) { return lgOurs(pa).filter(f => vitaAge(f.b) < 18).map(f => f.n); }
 function ffSpog(d) {   // lo spogliatoio lo sente: gruppo del calciatore o squadra dell'allenatore
@@ -19,7 +19,8 @@ function ffGira(pa, k) {
   const v = VF(), ours = k, big = ours.filter(f => vitaAge(f.b) >= 8);
   ours.forEach(f => { f.v = clamp(kidV(f) - (vitaAge(f.b) >= 8 ? 14 : 4), 0, 100); });
   v.fam.gen.forEach(g => { if (g.v != null) g.v = clamp(g.v - 4, 0, 100); });
-  const am = v.amici.filter(a => !a.lite && a.n !== pa.n && affAge(a) >= 18 && a.v >= 45), lato = am.length > 2 ? pick(am) : null; if (lato) { lato.v = clamp(lato.v - 15, 0, 100); affTp(lato, 'Ha preso le parti di ' + pa.n); }
+  const am = v.amici.filter(a => !a.lite && a.n !== pa.n && affAge(a) >= 18 && a.v >= 45), lato = am.length > 2 ? am.map(a => [affPair({ id: 'PA', ty: 'pa', o: pa }, { id: a.id, ty: 'am', o: a }) + R() * 15, a]).sort((a, b) => b[0] - a[0])[0][1] : null;   // V.0.169.0: chi le voleva più bene
+   if (lato) { lato.v = clamp(lato.v - 15, 0, 100); affTp(lato, 'Ha preso le parti di ' + pa.n); }
   ffSpog(-4);
   if (big.length) { const f = pick(big), e = vitaAge(f.b); addMsg(f.n, 'Perché?', e < 13 ? `${f.n}: «Ho sentito tutto dalla mia stanza. È colpa mia?» No, che non lo è. Glielo ripeti finché non si addormenta.` : `${f.n}: «Me l'hanno detto gli altri, prima di te. Adesso non ho voglia di parlarne.» La porta resta chiusa, e ci vorrà tempo.`); }
   else if (lato) addMsg(lato.n, 'Da che parte sto', `${lato.n}: «Voglio bene a tutti e due, ma stavolta hai sbagliato tu. ${pa.n} ha bisogno di qualcuno, e io ci sono. Ne riparliamo fra un po'.»`);
@@ -29,7 +30,7 @@ function ffGira(pa, k) {
 { const _tt = tnTra; tnTra = function (d) { const r = _tt.apply(this, arguments), t = V().tra; if (t) { t.st = 1; if (d.eta) { t.eta = d.eta; t.job = d.job; } if (ffEx(d.n)) { t.ex = 1; const x = ffEx(d.n); x.v = clamp(x.v + 12, 0, 100); } } return r; }; }
 function ffPassa(d) {   // lasci chi hai accanto e ti metti con l'altra persona
   const v = V(), pa = v.partner, t = v.tra || {}, x = ffEx(d.n), eta = x ? lgAge(x) : t.eta || clamp(ageNow() - rint(0, 4), 18, 80), vecchio = pa ? pa.n : ''; if (pa) lgBreak('tra');
-  v.cotta = null; v.partner = { n: d.n, g: d.g, eta, job: (x && x.job) || t.job || vitaJob(d.g, eta), since: bondNow(), v: 62, how: x ? 'vi siete ritrovati' : 'quando stavi ancora con ' + vecchio, tp: [{ s: S.season, w: S.week, t: x ? 'Vi siete ritrovati' : 'È cominciata di nascosto', k: x ? 'rit' : 'con' }] };
+  v.cotta = null; v.partner = { n: d.n, g: d.g, eta, job: (x && x.job) || t.job || vitaJob(d.g, eta), since: bondNow(), v: 62, how: x && !x.nt ? 'vi siete ritrovati' : 'quando stavi ancora con ' + vecchio, tp: [{ s: S.season, w: S.week, t: x && !x.nt ? 'Vi siete ritrovati' : 'È cominciata di nascosto', k: x && !x.nt ? 'rit' : 'con' }] };
   lgSync(); return vecchio;
 }
 function ffExDi(d) { const x = ffEx(d.n); if (x) x.lc = bondNow(); return x; }

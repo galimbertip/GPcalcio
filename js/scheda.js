@@ -44,7 +44,7 @@ const PG_LAU = /avvocat|medic[oa]|farmacist|architett|ingegner|insegnant|commerc
 function pgJobA(j, e, g) { return e < 25 && e >= 19 && PG_LAU.test(j || '') ? (g === 'f' ? 'studentessa universitaria' : 'studente universitario') : j; }
 function pgLeg(ty, o) {   // chi è per te
   const g = pgG(ty, o), e = ty === 'fr' ? pgEta(ty, o) : 0; if (ty === 'gen') return o.r; if (ty === 'fr') return e === ageNow() ? (g === 'f' ? 'sorella' : 'fratello') : (g === 'f' ? 'sorella ' : 'fratello ') + (e > ageNow() ? 'maggiore' : 'minore');
-  return ty === 'kid' ? (g === 'f' ? 'figlia' : 'figlio') : ty === 'pa' ? vitaStato(o) : ty === 'co' ? rgStato(o) : ty === 'ex' ? 'siete stati insieme' : ty === 'ps' ? 'persi di vista' : o.lite ? 'avete litigato' : affO(AFF_ST[o.st] || 'amic*', g);
+  return ty === 'kid' ? (g === 'f' ? 'figlia' : 'figlio') : ty === 'pa' ? vitaStato(o) : ty === 'co' ? rgStato(o) : ty === 'ex' ? (o.nt ? 'non siete mai stati insieme' : 'siete stati insieme') : ty === 'ps' ? 'persi di vista' : o.lite ? 'avete litigato' : affO(AFF_ST[o.st] || 'amic*', g);
 }
 function pgSta(ty, o) {   // con chi sta
   if (ty === 'gen') return o.np ? o.np.n : V().fam.sep || VF().fam.gen.length < 2 ? '' : (VF().fam.gen.find(x => x !== o) || {}).n || '';
