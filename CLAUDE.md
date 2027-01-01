@@ -5,7 +5,7 @@ Gioco di calcio «una vita intera» di Paolo (GPverse). Il protagonista può ess
 ## Regole di Paolo (sempre)
 - **Rispondi sempre in italiano.**
 - **Marchio GPverse**: ogni file inizia con un commento che lo firma (`/* GPverse · Novanta — … */`); nell'app compare GPverse (titolo, messaggi «GPverse»).
-- **Versione V.major.minor.patch** (oggi V.0.170.0). All'avvio, se la versione è cambiata, l'app mostra le novità (`GP_NEWS` in `js/ui.js`).
+- **Versione V.major.minor.patch** (oggi V.0.171.0). All'avvio, se la versione è cambiata, l'app mostra le novità (`GP_NEWS` in `js/ui.js`).
 - **Ogni funzione deve funzionare in tutte le modalità** (calciatore, allenatore, DS/dirigente, presidente, procuratore) o essere chiaramente limitata a una.
 - **App leggera**: niente librerie, attenzione alle prestazioni (migliaia di club, settimane simulate in un attimo). Le categorie basse e i paesi non seguiti sono «solo risultati» (`lgMode` in `js/db.js`); anche con «Tutto giocato» le rose si fermano a `LG_DEEP`.
 - **Errori parlanti in tutte le app GPverse**: ogni errore dà a Paolo un codice (`NV-0.139.1-401-32.386`; 1xx connessione, 2xx dispositivo, 3xx salvataggio, 4xx programma). Sta in `js/errori.js` (autonomo, primo script; nelle altre app si copia e si cambia `GP_ERR_APP`). Quando Paolo manda un codice: `node tools/errore.js CODICE`. Mai un `catch` muto su ciò che blocca il giocatore: si chiama `gpErr(numero, errore)`; un tipo nuovo si aggiunge a `GP_ERR`.
@@ -77,7 +77,7 @@ I gironi esteri non hanno più una misura fissa: `l.size` è quella giusta, ma l
 `js/cerchia.js`, da maggiorenni: `v.att.sor` è un figlio non cercato; la madre che non è accanto a te entra in `v.ex` con `nt: 1` (mai trattarla come un amore passato: si controlla `x.nt`). Quanto un amico è legato a chi ami o a un figlio lo dice `affPair(a, b)` con le persone di `affAll()`, e si sposta con `chPiu` / `chPiuPa`; per trovare la coppia giusta di persone si usa `chTrova`. Padrino o madrina: `f.pad`. Prova: `node tests/cerchia.js` (con `testi` stampa tutto) → atteso `problemi 0`.
 
 ### Date di mercato e relazione segreta (V.0.170.0)
-`js/finestre.js`: se il mercato è aperto si chiede con `mkSess(societa)`, mai con la sola categoria né con settimane scritte a mano; le date di un paese nuovo vanno in `FN_WIN` con la fonte in `STUDIO-tesseramenti.md`. `js/segreto.js`: la persona frequentata di nascosto si legge con `sgT()` (stato `sgStato`), i pulsanti sono `SG_ACT`. Prova: `node tests/finestre.js`, `node tests/segreto.js` (con `testi` stampa tutto) → atteso `problemi 0`.
+`js/finestre.js`: se il mercato è aperto si chiede con `mkSess(societa)`, mai con la sola categoria né con settimane scritte a mano; le date di un paese nuovo vanno in `FN_WIN` con la fonte in `STUDIO-tesseramenti.md`. `js/segreto.js`: la persona frequentata di nascosto si legge con `sgT()` (stato `sgStato`), i pulsanti sono `SG_ACT`; la sua vita (partner, figli, ciò che non ti ha detto) è `sgLei(t)`: finché c'è `h` i testi non la rivelano (V.0.171.0). Prova: `node tests/finestre.js`, `node tests/segreto.js` (con `testi` stampa tutto) → atteso `problemi 0`.
 
 ### Articoli, esonero e fine stagione (V.0.166.0)
 `txIt(testo)` (`js/engine.js`) accorda articoli e preposizioni davanti ai nomi («al Alto Adige» → «all'Alto Adige»): `addMsg`, le risposte agli eventi e `toast` ci passano già; un testo scritto direttamente in una pagina lo chiama da sé. Dopo `END_WEEK` chi è salito o sceso è già nel campionato nuovo: il piazzamento appena ottenuto si cerca nella classifica che contiene il club, mai con `compOfClub`. L'obiettivo si giudica con `boardGap`. `S.coach.exo` è il contratto che paga ancora dopo l'esonero. Per la casa di chi non gioca conta `rdReddito()`.
@@ -151,7 +151,7 @@ Per guardare una schermata: un piccolo script Playwright che apre `http://localh
 - Sul computer serve `gpverse-engine` nella cartella personale (o la variabile `GPVERSE_ENGINE`) e la chiave salvata con `client/salva_chiave.py`. La chiave non va mai scritta nel progetto.
 
 ## Rilascio di una versione (sempre in quest'ordine)
-1. **Versione**: `sed -i 's/V\.0\.170\.0/V.0.171.0/g' sw.js index.html manifest.webmanifest README.md` e `sed -i "s/version: 'V.0.170.0'/version: 'V.0.171.0'/" js/engine.js`.
+1. **Versione**: `sed -i 's/V\.0\.171\.0/V.0.172.0/g' sw.js index.html manifest.webmanifest README.md` e `sed -i "s/version: 'V.0.171.0'/version: 'V.0.172.0'/" js/engine.js`.
 2. **DESIGN.md**: nuova sezione `## V.x.y.z — titolo` subito prima di `## Roadmap`; barra le voci fatte della roadmap.
 3. **Novità**: voce in cima a `const GP_NEWS = [` in `js/ui.js` (`['V.x.y.z', ['frase', 'frase']]`), scritta per il giocatore.
 4. **Prove**: audit sopra + `tools/check_page.py`.

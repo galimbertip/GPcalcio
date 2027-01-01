@@ -2337,6 +2337,13 @@ Tre segnalazioni di Paolo: un trasferimento avvenuto dopo un rifiuto (DSC Wanne-
 
 Prove: `node tests/finestre.js`, `node tests/segreto.js`.
 
+## V.0.171.0 — La vita di chi frequenti di nascosto
+
+`js/segreto.js`, in tutte le modalità: `t.le` è la vita dell'altra persona, creata una volta da `sgLei(t)` secondo l'età. `s`: `si` single, `cop` in coppia, `spo` sposat*, `sep` separat*; `n`, `g` il partner; `k` i figli; `h` non te l'ha detto (circa tre su dieci fra chi è impegnato); `sa` il partner lo sa. Per un ex vale `x.np`, e i figli avuti con te si leggono da `lgFiglio`.
+- Situazioni: `sg_scopre` (lo confessa), `sg_altro` (ti scrive chi ha accanto; `t.alt` = ha scritto a chi ami), `sg_lascia` (lascia tutto).
+- Con una persona impegnata il rischio cresce di più. Se scegli lei può non seguirti (dipende da quanto ci tiene e dai figli piccoli), e resti da solo. Se la tua storia ufficiale finisce si fa avanti solo se ci tiene abbastanza.
+- Quando diventa la tua compagna o il tuo compagno, `sgDote` porta i figli in `v.fgm` (il secondo in `f2`).
+
 ## Roadmap
 
 - ~~**Pepe nella vita di coppia** (chiesto da Paolo, prossimo passo): da fidanzato o sposato, provarci tu con qualcun altro; un ex che torna, cercato da te o da lui/lei (oggi c'è solo `tn_ex`, per caso, da un lato solo); un ex o un corteggiatore che ci prova con chi ami. Conseguenze vere su coppia, figli, amici, spogliatoio e giornali. Solo maggiorenni, testi sobri.~~ (V.0.166.0)
