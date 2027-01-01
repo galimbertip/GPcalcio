@@ -2368,6 +2368,15 @@ Chiudendo tutta la finestra (anche quella del Nexus, che tiene Novanta in un riq
 - Il servizio non lascia scegliere l'origine: per la pelle scura conviene chiedere `molto_scura`, o `scura` con capelli afro o lunghi.
 - Limite: mancano ancora anziane dalla pelle scura.
 
+## V.0.175.0 — Il Brasile con i club veri dei campionati statali
+- Sotto la Série D ci sono i campionati statali con 481 club veri (prima 112 inventati): 26 zone chiuse, Acre e Rondônia insieme. Da uno a quattro livelli per Stato (San Paolo fino alla Segunda Divisão, Rio fino alla B2, Pará fino alla A3).
+- Scelta di gioco: in Brasile chi gioca il campionato nazionale gioca anche quello statale; qui un club sta in un campionato solo, quindi chi è in Série A-D non compare nel suo Stato. Dove restavano pochi club, due divisioni sono unite (elenco nelle note di `data/leagues/BRA.json`).
+- Dalla Série D scendono 2 squadre per girone e ognuna torna nel suo Stato (`casa`); sale chi merita, prima dagli Stati con squadre in più.
+- Fonti: pt. ed en.wikipedia.org 2026, regolamenti 2026 di FMF (Mato Grosso) e FMF (Maranhão), A Crítica, Correio Braziliense, Diário do Nordeste, ricerche sul web per gli altri Stati. Stagione 2025 per Pernambuco A2, Pará A3 e Piauí. **Non trovati**: due club della 2ª della Paraíba, le terze di Bahia, Goiás e Paraíba, la 2ª di Rondônia, la Série C carioca. Alcune città (Amapá, Tocantins, Espírito Santo) non sono verificate. Mancano colori, stadi e capienze.
+- **Partite già iniziate** (`fxRealize`, `js/abroad.js`), alla prima raccolta di un paese diviso per zone: il girone in cui sei prende il posto di uno della tua regione (`fxZona`: la zona del club vero più vicino alla tua città); le squadre vere già retrocesse tornano nella loro regione; le squadre inventate rimaste hanno anche loro una regione di casa, per sempre.
+- `tools/build_citta.py`: il Brasile usa la posizione vera delle città (`FIX` per le omonimie fra Stati) e conserva quelle delle squadre inventate (`EXTRA`). `dvReg` dà la regione della città più vicina se una città non è in elenco.
+- Corretto (`stStoria`): con un'ex ritrovata, «Vi siete conosciuti» non può più avere una data successiva a «Vi siete lasciati».
+
 ## Roadmap
 
 - ~~**Pepe nella vita di coppia** (chiesto da Paolo, prossimo passo): da fidanzato o sposato, provarci tu con qualcun altro; un ex che torna, cercato da te o da lui/lei (oggi c'è solo `tn_ex`, per caso, da un lato solo); un ex o un corteggiatore che ci prova con chi ami. Conseguenze vere su coppia, figli, amici, spogliatoio e giornali. Solo maggiorenni, testi sobri.~~ (V.0.166.0)

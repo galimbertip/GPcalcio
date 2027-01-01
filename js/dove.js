@@ -6,7 +6,9 @@ function dvReg(c) {   // la regione; '' se non si sa o se il paese è troppo pic
   if (!c || !c.city) return ''; if (!c.nat) return typeof cityReg === 'function' ? cityReg(c.city) : '';
   let t = DV_T[c.nat]; if (!t) { t = DV_T[c.nat] = new Map(); const r = typeof OR_REG !== 'undefined' && OR_REG[c.nat];
     if (r && typeof FXN !== 'undefined' && FXN[c.nat]) { const n = r[0].split(';'), l = orCittaL(c.nat); if (l.length === r[1].length) l.forEach((x, i) => { const k = DV_CH.indexOf(r[1][i]); if (k >= 0 && n[k]) t.set(x, n[k]); }); } }
-  return t.get(c.city) || '';
+  if (t.has(c.city) || !t.size) return t.get(c.city) || '';
+  // V.0.175.0: la città di una squadra inventata rimasta in una partita già iniziata: vale la regione della città più vicina
+  const P = orTab(c.nat), q = P.get(c.city); let b = '', g = 1e9; if (q) t.forEach((r, x) => { const z = P.get(x), d = z ? orCD(z, q) : 1e9; if (d < g) { g = d; b = r; } }); t.set(c.city, b); return b;
 }
 function dvPaese(c) { return nazName(c && c.nat || 'ITA'); }
 function dvFuori(c) { return !!c && !orDom(c); }                       // all'estero, per chi vive dove vivi tu

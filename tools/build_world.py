@@ -155,7 +155,7 @@ GEN = {
  'NOR': _L(('3. divisjon', 4, 14), ('4. divisjon', 4, 12), ('5. divisjon', 4, 12), ('6. divisjon', 3, 10), ('7. divisjon', 2, 10)),
  'SWE': _L(('Ettan', 2, 16), ('Division 2', 4, 14), ('Division 3', 4, 12), ('Division 4', 4, 12), ('Division 5', 4, 12), ('Division 6', 3, 12), ('Division 7', 3, 10)),
  'ROU': _L(('Liga IV', 4, 16), ('Liga V', 4, 14), ('Liga VI', 3, 12)),
- 'BRA': _L(('Campionati statali (Série A2)', 4, 16), ('Campionati statali (Série A3)', 4, 12)),
+ # BRA (V.0.175.0): club veri fino all'ultimo livello di ogni stato (data/leagues)
  'ARG': _L(('Primera C / Regional Amateur', 3, 18), ('Primera D / ligas regionales', 3, 16)),
  'MEX': _L(('Liga TDP', 4, 16), ('Ligas estatales amateur', 3, 14)),
  'USA': _L(('USL League Two', 4, 16), ('UPSL', 4, 12)),

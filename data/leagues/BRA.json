@@ -6,7 +6,13 @@
   "https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_A",
   "https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_B",
   "https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_C",
-  "https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_D"
+  "https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_Série_D",
+  "https://pt.wikipedia.org/wiki/Categoria:Futebol_de_2026_no_Brasil_por_estado",
+  "https://en.wikipedia.org/wiki/2026_in_Brazilian_football",
+  "https://fmfmt.com.br/assets/uploads/177273118329.pdf",
+  "https://www.futebolmaranhense.com.br/assets/uploads/177630754597.pdf",
+  "https://acritica.net/esportes/serie-b-ms-2026-formato-clubes-acesso-ffms/",
+  "https://www.correiobraziliense.com.br/esportes/2026/07/7457305-arbitral-define-regulamento-e-jogos-da-segundinha-do-candangao-de-2026.html"
  ],
  "transferWindows": {
   "summer": null,
@@ -29,7 +35,8 @@
        ],
        "stadium": "Arena da Baixada",
        "capacity": 42372,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Atlético Mineiro",
@@ -40,7 +47,8 @@
        ],
        "stadium": "Arena MRV",
        "capacity": 44892,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 10
       },
       {
        "name": "Bahia",
@@ -52,7 +60,8 @@
        ],
        "stadium": "Arena Fonte Nova",
        "capacity": 50052,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Botafogo",
@@ -63,7 +72,8 @@
        ],
        "stadium": "Estádio Nilton Santos",
        "capacity": 44661,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Chapecoense",
@@ -74,7 +84,8 @@
        ],
        "stadium": "Arena Condá",
        "capacity": 20089,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 23
       },
       {
        "name": "Corinthians",
@@ -85,7 +96,8 @@
        ],
        "stadium": "Neo Química Arena",
        "capacity": 47252,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 25
       },
       {
        "name": "Coritiba",
@@ -96,7 +108,8 @@
        ],
        "stadium": "Couto Pereira",
        "capacity": 40502,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Cruzeiro",
@@ -107,7 +120,8 @@
        ],
        "stadium": "Mineirão",
        "capacity": 66658,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 10
       },
       {
        "name": "Flamengo",
@@ -118,7 +132,8 @@
        ],
        "stadium": "Maracanã",
        "capacity": 78838,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Fluminense",
@@ -130,7 +145,8 @@
        ],
        "stadium": "Maracanã",
        "capacity": 78838,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Grêmio",
@@ -142,7 +158,8 @@
        ],
        "stadium": "Arena do Grêmio",
        "capacity": 60540,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 22
       },
       {
        "name": "Internacional",
@@ -153,7 +170,8 @@
        ],
        "stadium": "Beira-Rio",
        "capacity": 49055,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 22
       },
       {
        "name": "Mirassol",
@@ -164,7 +182,8 @@
        ],
        "stadium": "Campos Maia",
        "capacity": 14534,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 25
       },
       {
        "name": "Palmeiras",
@@ -175,7 +194,8 @@
        ],
        "stadium": "Nubank Parque (Allianz Parque)",
        "capacity": 43713,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 25
       },
       {
        "name": "Red Bull Bragantino",
@@ -186,7 +206,8 @@
        ],
        "stadium": "Cícero de Souza Marques",
        "capacity": 12000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 25
       },
       {
        "name": "Remo",
@@ -197,7 +218,8 @@
        ],
        "stadium": "Mangueirão",
        "capacity": 53645,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "Santos",
@@ -208,7 +230,8 @@
        ],
        "stadium": "Vila Belmiro",
        "capacity": 16068,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 25
       },
       {
        "name": "São Paulo",
@@ -220,7 +243,8 @@
        ],
        "stadium": "MorumBIS",
        "capacity": 66671,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 25
       },
       {
        "name": "Vasco da Gama",
@@ -231,7 +255,8 @@
        ],
        "stadium": "São Januário",
        "capacity": 24584,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Vitória",
@@ -242,7 +267,8 @@
        ],
        "stadium": "Barradão",
        "capacity": 30793,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       }
      ]
     }
@@ -272,7 +298,8 @@
        ],
        "stadium": "Arena Independência",
        "capacity": 23018,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 10
       },
       {
        "name": "Athletic Club",
@@ -283,7 +310,8 @@
        ],
        "stadium": "Arena Sicredi",
        "capacity": 6000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 10
       },
       {
        "name": "Atlético Goianiense",
@@ -294,7 +322,8 @@
        ],
        "stadium": "Antônio Accioly",
        "capacity": 12500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Avaí",
@@ -305,7 +334,8 @@
        ],
        "stadium": "Ressacada",
        "capacity": 17826,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 23
       },
       {
        "name": "Botafogo-SP",
@@ -317,7 +347,8 @@
        ],
        "stadium": "Santa Cruz",
        "capacity": 29292,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 25
       },
       {
        "name": "Ceará",
@@ -328,7 +359,8 @@
        ],
        "stadium": "Castelão",
        "capacity": 57876,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "CRB",
@@ -339,7 +371,8 @@
        ],
        "stadium": "Rei Pelé",
        "capacity": 17126,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Criciúma",
@@ -350,7 +383,8 @@
        ],
        "stadium": "Heriberto Hülse",
        "capacity": 19225,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 23
       },
       {
        "name": "Cuiabá",
@@ -361,7 +395,8 @@
        ],
        "stadium": "Arena Pantanal",
        "capacity": 44000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "Fortaleza",
@@ -373,7 +408,8 @@
        ],
        "stadium": "Castelão",
        "capacity": 57876,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Goiás",
@@ -384,7 +420,8 @@
        ],
        "stadium": "Estádio da Serrinha",
        "capacity": 14450,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Juventude",
@@ -395,7 +432,8 @@
        ],
        "stadium": "Alfredo Jaconi",
        "capacity": 19924,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 22
       },
       {
        "name": "Londrina",
@@ -406,7 +444,8 @@
        ],
        "stadium": "Estádio do Café",
        "capacity": 31000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Náutico",
@@ -417,7 +456,8 @@
        ],
        "stadium": "Aflitos",
        "capacity": 22856,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       },
       {
        "name": "Novorizontino",
@@ -428,7 +468,8 @@
        ],
        "stadium": "Jorge Ismael de Biasi",
        "capacity": 16000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 25
       },
       {
        "name": "Operário Ferroviário",
@@ -439,7 +480,8 @@
        ],
        "stadium": "Germano Krüger",
        "capacity": 10632,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Ponte Preta",
@@ -450,7 +492,8 @@
        ],
        "stadium": "Moisés Lucarelli",
        "capacity": 19728,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 25
       },
       {
        "name": "São Bernardo",
@@ -461,7 +504,8 @@
        ],
        "stadium": "1º de Maio",
        "capacity": 15159,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 25
       },
       {
        "name": "Sport Recife",
@@ -472,7 +516,8 @@
        ],
        "stadium": "Ilha do Retiro",
        "capacity": 32983,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       },
       {
        "name": "Vila Nova",
@@ -483,7 +528,8 @@
        ],
        "stadium": "Onésio Brasileiro Alvarenga",
        "capacity": 6500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       }
      ]
     }
@@ -513,7 +559,8 @@
        ],
        "stadium": "Carlos Zamith",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Anápolis",
@@ -521,7 +568,8 @@
        "colors": null,
        "stadium": "Jonas Duarte",
        "capacity": 14000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Barra",
@@ -529,7 +577,8 @@
        "colors": null,
        "stadium": "Arena Barra FC",
        "capacity": 5500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 23
       },
       {
        "name": "Botafogo-PB",
@@ -540,7 +589,8 @@
        ],
        "stadium": "Almeidão",
        "capacity": 25770,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 14
       },
       {
        "name": "Brusque",
@@ -551,7 +601,8 @@
        ],
        "stadium": "Augusto Bauer",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 23
       },
       {
        "name": "Caxias",
@@ -562,7 +613,8 @@
        ],
        "stadium": "Centenário",
        "capacity": 22132,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 22
       },
       {
        "name": "Confiança",
@@ -573,7 +625,8 @@
        ],
        "stadium": "Batistão",
        "capacity": 15575,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 24
       },
       {
        "name": "Ferroviária",
@@ -584,7 +637,8 @@
        ],
        "stadium": "Fonte Luminosa",
        "capacity": 20000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 25
       },
       {
        "name": "Figueirense",
@@ -595,7 +649,8 @@
        ],
        "stadium": "Orlando Scarpelli",
        "capacity": 19584,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 23
       },
       {
        "name": "Floresta",
@@ -606,7 +661,8 @@
        ],
        "stadium": "Presidente Vargas",
        "capacity": 20262,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Guarani",
@@ -617,7 +673,8 @@
        ],
        "stadium": "Brinco de Ouro",
        "capacity": 29130,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 25
       },
       {
        "name": "Inter de Limeira",
@@ -628,7 +685,8 @@
        ],
        "stadium": "Major José Levy Sobrinho",
        "capacity": 23475,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 25
       },
       {
        "name": "Itabaiana",
@@ -636,7 +694,8 @@
        "colors": null,
        "stadium": "Etelvino Mendonça",
        "capacity": 12000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 24
       },
       {
        "name": "Ituano",
@@ -647,7 +706,8 @@
        ],
        "stadium": "Novelli Júnior",
        "capacity": 18560,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 25
       },
       {
        "name": "Maranhão",
@@ -655,7 +715,8 @@
        "colors": null,
        "stadium": "Castelão",
        "capacity": 40149,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Maringá",
@@ -663,7 +724,8 @@
        "colors": null,
        "stadium": "Willie Davids",
        "capacity": 16226,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Paysandu",
@@ -674,7 +736,8 @@
        ],
        "stadium": "Curuzu",
        "capacity": 16200,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "Santa Cruz",
@@ -686,7 +749,8 @@
        ],
        "stadium": "Arruda",
        "capacity": 60044,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       },
       {
        "name": "Volta Redonda",
@@ -697,7 +761,8 @@
        ],
        "stadium": "Raulino de Oliveira",
        "capacity": 20255,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Ypiranga",
@@ -705,7 +770,8 @@
        "colors": null,
        "stadium": "Colosso da Lagoa",
        "capacity": 22000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 22
       }
      ]
     }
@@ -724,7 +790,7 @@
    "name": "Campeonato Brasileiro Série D",
    "groups": [
     {
-     "name": "Group A1",
+     "name": "Girone A1",
      "clubs": [
       {
        "name": "Manauara",
@@ -732,7 +798,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Nacional",
@@ -740,7 +807,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "São Raimundo",
@@ -748,7 +816,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 20
       },
       {
        "name": "Monte Roraima",
@@ -756,7 +825,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 20
       },
       {
        "name": "Manaus",
@@ -764,7 +834,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "GAS",
@@ -772,12 +843,20 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 20
       }
-     ]
+     ],
+     "at": [
+      -0.14,
+      -60.35
+     ],
+     "zona": "",
+     "retro": 2,
+     "fam": ""
     },
     {
-     "name": "Group A2",
+     "name": "Girone A2",
      "clubs": [
       {
        "name": "Guaporé",
@@ -785,7 +864,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Porto Velho",
@@ -793,7 +873,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Araguaína",
@@ -801,7 +882,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 26
       },
       {
        "name": "Independência",
@@ -809,7 +891,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Galvez",
@@ -817,7 +900,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Humaitá",
@@ -825,12 +909,20 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       }
-     ]
+     ],
+     "at": [
+      -9.55,
+      -62.84
+     ],
+     "zona": "",
+     "retro": 2,
+     "fam": ""
     },
     {
-     "name": "Group A3",
+     "name": "Girone A3",
      "clubs": [
       {
        "name": "Gama",
@@ -838,7 +930,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Luverdense",
@@ -846,7 +939,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "Brasiliense",
@@ -854,7 +948,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Aparecidense",
@@ -862,7 +957,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Primavera",
@@ -870,7 +966,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "Inhumas",
@@ -878,12 +975,20 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       }
-     ]
+     ],
+     "at": [
+      -15.61,
+      -50.85
+     ],
+     "zona": "",
+     "retro": 2,
+     "fam": ""
     },
     {
-     "name": "Group A4",
+     "name": "Girone A4",
      "clubs": [
       {
        "name": "Capital",
@@ -891,7 +996,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Goiatuba",
@@ -899,7 +1005,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Ceilândia",
@@ -907,7 +1014,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Mixto",
@@ -915,7 +1023,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "União Rondonópolis",
@@ -923,7 +1032,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "CEOV",
@@ -931,12 +1041,20 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       }
-     ]
+     ],
+     "at": [
+      -16.22,
+      -52.02
+     ],
+     "zona": "",
+     "retro": 2,
+     "fam": ""
     },
     {
-     "name": "Group A5",
+     "name": "Girone A5",
      "clubs": [
       {
        "name": "Trem",
@@ -944,7 +1062,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Águia de Marabá",
@@ -952,7 +1071,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "Imperatriz",
@@ -960,7 +1080,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Tuna Luso",
@@ -968,7 +1089,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "Tocantinópolis",
@@ -976,7 +1098,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 26
       },
       {
        "name": "Oratório",
@@ -984,12 +1107,20 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       }
-     ]
+     ],
+     "at": [
+      -3.1,
+      -49.11
+     ],
+     "zona": "",
+     "retro": 2,
+     "fam": ""
     },
     {
-     "name": "Group A6",
+     "name": "Girone A6",
      "clubs": [
       {
        "name": "Iguatu",
@@ -997,7 +1128,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Maracanã",
@@ -1005,7 +1137,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Parnahyba",
@@ -1013,7 +1146,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       },
       {
        "name": "Sampaio Corrêa",
@@ -1021,7 +1155,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Moto Club",
@@ -1029,7 +1164,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "IAPE",
@@ -1037,12 +1173,20 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       }
-     ]
+     ],
+     "at": [
+      -3.45,
+      -42.1
+     ],
+     "zona": "",
+     "retro": 2,
+     "fam": ""
     },
     {
-     "name": "Group A7",
+     "name": "Girone A7",
      "clubs": [
       {
        "name": "Ferroviário",
@@ -1050,7 +1194,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Piauí",
@@ -1058,7 +1203,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       },
       {
        "name": "Fluminense-PI",
@@ -1066,7 +1212,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       },
       {
        "name": "Altos",
@@ -1074,7 +1221,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       },
       {
        "name": "Tirol",
@@ -1082,7 +1230,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Atlético Cearense",
@@ -1090,12 +1239,20 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       }
-     ]
+     ],
+     "at": [
+      -4.39,
+      -40.62
+     ],
+     "zona": "",
+     "retro": 2,
+     "fam": ""
     },
     {
-     "name": "Group A8",
+     "name": "Girone A8",
      "clubs": [
       {
        "name": "ABC",
@@ -1103,7 +1260,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 19
       },
       {
        "name": "América de Natal",
@@ -1111,7 +1269,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 19
       },
       {
        "name": "Maguary",
@@ -1119,7 +1278,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       },
       {
        "name": "Central",
@@ -1127,7 +1287,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       },
       {
        "name": "Sousa",
@@ -1135,7 +1296,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 14
       },
       {
        "name": "Laguna",
@@ -1143,12 +1305,20 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 19
       }
-     ]
+     ],
+     "at": [
+      -6.88,
+      -35.91
+     ],
+     "zona": "",
+     "retro": 2,
+     "fam": ""
     },
     {
-     "name": "Group A9",
+     "name": "Girone A9",
      "clubs": [
       {
        "name": "Treze",
@@ -1156,7 +1326,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 14
       },
       {
        "name": "Sergipe",
@@ -1164,15 +1335,17 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 24
       },
       {
        "name": "Serra Branca",
-       "city": "Cajazeiras",
+       "city": "Serra Branca",
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 14
       },
       {
        "name": "Lagarto",
@@ -1180,7 +1353,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 24
       },
       {
        "name": "Retrô",
@@ -1188,7 +1362,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       },
       {
        "name": "Decisão",
@@ -1196,12 +1371,20 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       }
-     ]
+     ],
+     "at": [
+      -8.69,
+      -36.21
+     ],
+     "zona": "",
+     "retro": 2,
+     "fam": ""
     },
     {
-     "name": "Group A10",
+     "name": "Girone A10",
      "clubs": [
       {
        "name": "CSA",
@@ -1209,7 +1392,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Juazeirense",
@@ -1217,7 +1401,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "ASA",
@@ -1225,7 +1410,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Jacuipense",
@@ -1233,7 +1419,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "CSE",
@@ -1241,7 +1428,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Atlético de Alagoinhas",
@@ -1249,12 +1437,20 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       }
-     ]
+     ],
+     "at": [
+      -10.36,
+      -37.89
+     ],
+     "zona": "",
+     "retro": 2,
+     "fam": ""
     },
     {
-     "name": "Group A11",
+     "name": "Girone A11",
      "clubs": [
       {
        "name": "Uberlândia",
@@ -1262,7 +1458,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 10
       },
       {
        "name": "Betim",
@@ -1270,7 +1467,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 10
       },
       {
        "name": "CRAC",
@@ -1278,7 +1476,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Ivinhema",
@@ -1286,7 +1485,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "ABECAT",
@@ -1294,7 +1494,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Operário-MS",
@@ -1302,12 +1503,20 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       }
-     ]
+     ],
+     "at": [
+      -19.67,
+      -49.46
+     ],
+     "zona": "",
+     "retro": 2,
+     "fam": ""
     },
     {
-     "name": "Group A12",
+     "name": "Girone A12",
      "clubs": [
       {
        "name": "Democrata GV",
@@ -1315,7 +1524,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 10
       },
       {
        "name": "Tombense",
@@ -1323,7 +1533,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 10
       },
       {
        "name": "Vitória-ES",
@@ -1331,7 +1542,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Rio Branco-ES",
@@ -1339,7 +1551,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Porto-BA",
@@ -1347,7 +1560,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Real Noroeste",
@@ -1355,12 +1569,20 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       }
-     ]
+     ],
+     "at": [
+      -19.3,
+      -40.76
+     ],
+     "zona": "",
+     "retro": 2,
+     "fam": ""
     },
     {
-     "name": "Group A13",
+     "name": "Girone A13",
      "clubs": [
       {
        "name": "Portuguesa",
@@ -1368,7 +1590,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 25
       },
       {
        "name": "Água Santa",
@@ -1376,7 +1599,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 25
       },
       {
        "name": "Portuguesa-RJ",
@@ -1384,7 +1608,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "America-RJ",
@@ -1392,7 +1617,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Madureira",
@@ -1400,7 +1626,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Pouso Alegre",
@@ -1408,12 +1635,20 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 10
       }
-     ]
+     ],
+     "at": [
+      -23.03,
+      -44.79
+     ],
+     "zona": "",
+     "retro": 2,
+     "fam": ""
     },
     {
-     "name": "Group A14",
+     "name": "Girone A14",
      "clubs": [
       {
        "name": "XV de Piracicaba",
@@ -1421,7 +1656,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 25
       },
       {
        "name": "Noroeste",
@@ -1429,7 +1665,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 25
       },
       {
        "name": "Velo Clube",
@@ -1437,7 +1674,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 25
       },
       {
        "name": "Sampaio Corrêa-RJ",
@@ -1445,7 +1683,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Nova Iguaçu",
@@ -1453,7 +1692,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Maricá",
@@ -1461,12 +1701,20 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       }
-     ]
+     ],
+     "at": [
+      -22.67,
+      -45.5
+     ],
+     "zona": "",
+     "retro": 2,
+     "fam": ""
     },
     {
-     "name": "Group A15",
+     "name": "Girone A15",
      "clubs": [
       {
        "name": "Santa Catarina",
@@ -1474,7 +1722,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 23
       },
       {
        "name": "Cianorte",
@@ -1482,7 +1731,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "FC Cascavel",
@@ -1490,7 +1740,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "São Luiz",
@@ -1498,7 +1749,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 21
       },
       {
        "name": "Joinville",
@@ -1506,7 +1758,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 23
       },
       {
        "name": "Guarany de Bagé",
@@ -1514,12 +1767,20 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 21
       }
-     ]
+     ],
+     "at": [
+      -26.98,
+      -52.1
+     ],
+     "zona": "",
+     "retro": 2,
+     "fam": ""
     },
     {
-     "name": "Group A16",
+     "name": "Girone A16",
      "clubs": [
       {
        "name": "Blumenau",
@@ -1527,7 +1788,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 23
       },
       {
        "name": "Marcílio Dias",
@@ -1535,7 +1797,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 23
       },
       {
        "name": "São Joseense",
@@ -1543,7 +1806,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "São José-RS",
@@ -1551,7 +1815,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 22
       },
       {
        "name": "Brasil de Pelotas",
@@ -1559,7 +1824,8 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 21
       },
       {
        "name": "Azuriz",
@@ -1567,9 +1833,17 @@
        "colors": null,
        "stadium": null,
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       }
-     ]
+     ],
+     "at": [
+      -27.88,
+      -50.59
+     ],
+     "zona": "",
+     "retro": 2,
+     "fam": ""
     }
    ],
    "teams": 96,
@@ -1580,14 +1854,4447 @@
    "europe": null,
    "foreignerRules": null,
    "bTeamsAllowed": false
-  }
- ],
- "regionalBelow": [
+  },
   {
    "level": 5,
-   "name": "State championships (Campeonatos Estaduais, 27 states, Jan-Apr)",
-   "groups": 27,
-   "teamsPerGroup": null
+   "name": "Campionati statali · 1° livello",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "Acre e Rondônia",
+     "at": [
+      -9.76,
+      -66.4
+     ],
+     "zona": "AC",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "ADESG",
+       "city": "Senador Guiomard",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santa Cruz-AC",
+       "city": "Rio Branco",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rio Branco-AC",
+       "city": "Rio Branco",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São Francisco-AC",
+       "city": "Rio Branco",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vasco da Gama-AC",
+       "city": "Rio Branco",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Acreano",
+       "city": "Rio Branco",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Plácido de Castro",
+       "city": "Plácido de Castro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Andirá",
+       "city": "Rio Branco",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Náuas",
+       "city": "Cruzeiro do Sul",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Barcelona-RO",
+       "city": "Porto Velho",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Genus",
+       "city": "Porto Velho",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ji-Paraná",
+       "city": "Ji-Paraná",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rondoniense",
+       "city": "Porto Velho",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União Cacoalense",
+       "city": "Cacoal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Alagoas",
+     "at": [
+      -9.73,
+      -36.3
+     ],
+     "zona": "AL",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Coruripe",
+       "city": "Coruripe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cruzeiro de Arapiraca",
+       "city": "Arapiraca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Murici",
+       "city": "Murici",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Penedense",
+       "city": "Penedo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Desportivo Aliança",
+       "city": "Pilar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Jaciobá",
+       "city": "Pão de Açúcar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Miguelense",
+       "city": "São Miguel dos Campos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São Domingos-AL",
+       "city": "Maceió",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Zumbi",
+       "city": "União dos Palmares",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting Teotônio",
+       "city": "Teotônio Vilela",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Amazonas",
+     "at": [
+      -3.35,
+      -59.66
+     ],
+     "zona": "AM",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "São Raimundo-AM",
+       "city": "Manaus",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Princesa do Solimões",
+       "city": "Manacapuru",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Parintins",
+       "city": "Parintins",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Itacoatiara",
+       "city": "Itacoatiara",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CDC Manicoré",
+       "city": "Manicoré",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Clipper",
+       "city": "Manaus",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Fast Clube",
+       "city": "Manaus",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Operário-AM",
+       "city": "Manacapuru",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Penarol-AM",
+       "city": "Itacoatiara",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "RB do Norte",
+       "city": "Manaus",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Unidos do Alvorada",
+       "city": "Manaus",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Amapá",
+     "at": [
+      0.03,
+      -51.08
+     ],
+     "zona": "AP",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Santos-AP",
+       "city": "Macapá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São José-AP",
+       "city": "Macapá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Independente-AP",
+       "city": "Santana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ypiranga-AP",
+       "city": "Macapá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Macapá",
+       "city": "Macapá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cristal",
+       "city": "Macapá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Bahia",
+     "at": [
+      -13.07,
+      -39.57
+     ],
+     "zona": "BA",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Bahia de Feira",
+       "city": "Feira de Santana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Barcelona de Ilhéus",
+       "city": "Ilhéus",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Galícia",
+       "city": "Salvador",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Jequié",
+       "city": "Jequié",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Barreiras",
+       "city": "Barreiras",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Camaçari",
+       "city": "Camaçari",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Feira",
+       "city": "Feira de Santana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Fluminense de Feira",
+       "city": "Feira de Santana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Grapiúna",
+       "city": "Itabuna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Jacobina",
+       "city": "Jacobina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Leônico",
+       "city": "Salvador",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Redenção-BA",
+       "city": "Salvador",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "SSA",
+       "city": "Salvador",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vitória da Conquista",
+       "city": "Vitória da Conquista",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Ceará",
+     "at": [
+      -5.44,
+      -39.34
+     ],
+     "zona": "CE",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Horizonte",
+       "city": "Horizonte",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Maranguape",
+       "city": "Maranguape",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Quixadá",
+       "city": "Quixadá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Barbalha",
+       "city": "Barbalha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cariri",
+       "city": "Juazeiro do Norte",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Crato",
+       "city": "Crato",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Guarani de Juazeiro",
+       "city": "Juazeiro do Norte",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Icasa",
+       "city": "Juazeiro do Norte",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Itapipoca",
+       "city": "Itapipoca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Caucaia",
+       "city": "Caucaia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Crateús",
+       "city": "Crateús",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Guarany de Sobral",
+       "city": "Sobral",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Distretto Federale",
+     "at": [
+      -15.77,
+      -47.91
+     ],
+     "zona": "DF",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Aruc",
+       "city": "Cruzeiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Brasília",
+       "city": "Brasília",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Paranoá",
+       "city": "Paranoá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Real Brasília",
+       "city": "Brasília",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Samambaia",
+       "city": "Samambaia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sobradinho",
+       "city": "Sobradinho",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Espírito Santo",
+     "at": [
+      -20.3,
+      -40.56
+     ],
+     "zona": "ES",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Capixaba",
+       "city": "Vila Velha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Desportiva Ferroviária",
+       "city": "Cariacica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Forte",
+       "city": "Castelo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Porto Vitória",
+       "city": "Serra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rio Branco-VN",
+       "city": "Venda Nova do Imigrante",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Serra",
+       "city": "Serra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vilavelhense",
+       "city": "Vila Velha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Goiás",
+     "at": [
+      -16.72,
+      -49.99
+     ],
+     "zona": "GO",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Anapolina",
+       "city": "Anápolis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Centro Oeste",
+       "city": "Nerópolis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Jataiense",
+       "city": "Jataí",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bom Jesus",
+       "city": "Bom Jesus de Goiás",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Crixás",
+       "city": "Crixás",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Goiânia",
+       "city": "Goiânia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Goianésia",
+       "city": "Goianésia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Grêmio Anápolis",
+       "city": "Anápolis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mineiros",
+       "city": "Mineiros",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Morrinhos",
+       "city": "Morrinhos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rio Verde",
+       "city": "Rio Verde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Trindade",
+       "city": "Trindade",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tupy de Jussara",
+       "city": "Jussara",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Maranhão",
+     "at": [
+      -3.81,
+      -44.5
+     ],
+     "zona": "MA",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "ITZ Sport",
+       "city": "Imperatriz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Luminense",
+       "city": "Paço do Lumiar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tuntum",
+       "city": "Tuntum",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Americano-MA",
+       "city": "São Luís",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Araioses",
+       "city": "Araioses",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Expressinho",
+       "city": "São Luís",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São José de Ribamar",
+       "city": "São José de Ribamar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São Luís FC",
+       "city": "São Luís",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tupan",
+       "city": "São Luís",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lago Verde",
+       "city": "São Mateus do Maranhão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Viana",
+       "city": "Cantanhede",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pinheiro",
+       "city": "Pinheiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cordino",
+       "city": "Barra do Corda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Balsas",
+       "city": "Balsas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Timon",
+       "city": "Timon",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Minas Gerais",
+     "at": [
+      -19.6,
+      -45.17
+     ],
+     "zona": "MG",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Itabirito",
+       "city": "Itabirito",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "North",
+       "city": "Montes Claros",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "URT",
+       "city": "Patos de Minas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Aymorés",
+       "city": "Ubá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Boa Esporte",
+       "city": "Ituiutaba",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Caldense",
+       "city": "Poços de Caldas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Coimbra",
+       "city": "Contagem",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Democrata-SL",
+       "city": "Sete Lagoas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Guarani-MG",
+       "city": "Divinópolis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ipatinga",
+       "city": "Ipatinga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mamoré",
+       "city": "Patos de Minas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Uberaba",
+       "city": "Uberaba",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Villa Nova-MG",
+       "city": "Nova Lima",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Mato Grosso do Sul",
+     "at": [
+      -20.91,
+      -54.65
+     ],
+     "zona": "MS",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Águia Negra",
+       "city": "Rio Brilhante",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Costa Rica",
+       "city": "Costa Rica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dourados",
+       "city": "Dourados",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Naviraiense",
+       "city": "Naviraí",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Corumbaense",
+       "city": "Corumbá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bataguassu",
+       "city": "Bataguassu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Aquidauana",
+       "city": "Aquidauana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pantanal",
+       "city": "Campo Grande",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Mato Grosso",
+     "at": [
+      -14.35,
+      -56.25
+     ],
+     "zona": "MT",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Nova Mutum",
+       "city": "Nova Mutum",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sport Sinop",
+       "city": "Sinop",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Chapada",
+       "city": "Chapada dos Guimarães",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Várzea Grande",
+       "city": "Várzea Grande",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Camponovense",
+       "city": "Campo Novo do Parecis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Uirapuru",
+       "city": "Cuiabá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cacerense",
+       "city": "Cáceres",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Mato-Grossense",
+       "city": "Cuiabá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Paulistano-MT",
+       "city": "Cuiabá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santa Cruz-MT",
+       "city": "Barra do Bugres",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sinop",
+       "city": "Sinop",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ação",
+       "city": "Cuiabá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sorriso EC",
+       "city": "Sorriso",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sorriso FC",
+       "city": "Sorriso",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Pará",
+     "at": [
+      -1.89,
+      -50.48
+     ],
+     "zona": "PA",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Amazônia Independente",
+       "city": "Santarém",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bragantino-PA",
+       "city": "Bragança",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cametá",
+       "city": "Cametá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Capitão Poço",
+       "city": "Capitão Poço",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Castanhal",
+       "city": "Castanhal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santa Rosa",
+       "city": "Belém",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São Francisco-PA",
+       "city": "Santarém",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São Raimundo-PA",
+       "city": "Santarém",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Paraíba",
+     "at": [
+      -7.01,
+      -37.01
+     ],
+     "zona": "PB",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Atlético Cajazeirense",
+       "city": "Cajazeiras",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Campinense",
+       "city": "Campina Grande",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Confiança-PB",
+       "city": "Sapé",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Esporte de Patos",
+       "city": "Patos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nacional de Patos",
+       "city": "Patos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pombal",
+       "city": "Pombal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Pernambuco",
+     "at": [
+      -8.2,
+      -36.08
+     ],
+     "zona": "PE",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Jaguar",
+       "city": "Jaboatão dos Guararapes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vitória das Tabocas",
+       "city": "Vitória de Santo Antão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Afogados",
+       "city": "Afogados da Ingazeira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Petrolina",
+       "city": "Petrolina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "América-PE",
+       "city": "Recife",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Águia de Cumaru",
+       "city": "Cumaru",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Caruaru City",
+       "city": "Caruaru",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Centro Limoeirense",
+       "city": "Limoeiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ipojuca",
+       "city": "Ipojuca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Porto-PE",
+       "city": "Caruaru",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vera Cruz",
+       "city": "Vitória de Santo Antão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Ypiranga-PE",
+       "city": "Santa Cruz do Capibaribe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Piauí",
+     "at": [
+      -5.41,
+      -42.26
+     ],
+     "zona": "PI",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Oeirense",
+       "city": "Oeiras",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético-PI",
+       "city": "Teresina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "4 de Julho",
+       "city": "Piripiri",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "River-PI",
+       "city": "Teresina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Caiçara",
+       "city": "Campo Maior",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Comercial-PI",
+       "city": "Campo Maior",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Flamengo-PI",
+       "city": "Teresina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Picos",
+       "city": "Picos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Paraná",
+     "at": [
+      -24.75,
+      -51.17
+     ],
+     "zona": "PR",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Andraus",
+       "city": "Campo Largo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Foz do Iguaçu",
+       "city": "Foz do Iguaçu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Galo Maringá",
+       "city": "Maringá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Araucária",
+       "city": "Araucária",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Batel",
+       "city": "Guarapuava",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Laranja Mecânica",
+       "city": "Arapongas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Paraná",
+       "city": "Curitiba",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Paranavaí",
+       "city": "Paranavaí",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Patriotas",
+       "city": "Curitiba",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nacional-PR",
+       "city": "Campo Mourão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Toledo-PR",
+       "city": "Toledo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rio Branco-PR",
+       "city": "Paranaguá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Rio de Janeiro",
+     "at": [
+      -22.7,
+      -42.9
+     ],
+     "zona": "RJ",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Bangu",
+       "city": "Rio de Janeiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Boavista-RJ",
+       "city": "Saquarema",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Americano",
+       "city": "Campos dos Goytacazes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Araruama",
+       "city": "Araruama",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Audax Rio",
+       "city": "Saquarema",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bonsucesso",
+       "city": "Rio de Janeiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cabofriense",
+       "city": "Cabo Frio",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Olaria",
+       "city": "Rio de Janeiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pérolas Negras",
+       "city": "Piraí",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Resende",
+       "city": "Resende",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São Gonçalo EC",
+       "city": "São Gonçalo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Serrano-RJ",
+       "city": "Petrópolis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Rio Grande do Norte",
+     "at": [
+      -5.73,
+      -35.94
+     ],
+     "zona": "RN",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Globo",
+       "city": "Ceará-Mirim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Potiguar de Mossoró",
+       "city": "Mossoró",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Potyguar Seridoense",
+       "city": "Currais Novos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "QFC",
+       "city": "Parnamirim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santa Cruz de Natal",
+       "city": "Natal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Alecrim",
+       "city": "Natal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Baraúnas",
+       "city": "Mossoró",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Palmeira-RN",
+       "city": "Goianinha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mossoró EC",
+       "city": "Mossoró",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Visão Celeste",
+       "city": "Parnamirim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Parnamirim SC",
+       "city": "Parnamirim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Roraima",
+     "at": [
+      2.76,
+      -60.71
+     ],
+     "zona": "RR",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Atlético Roraima",
+       "city": "Boa Vista",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Baré",
+       "city": "Boa Vista",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Náutico-RR",
+       "city": "Boa Vista",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Progresso",
+       "city": "Mucajaí",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rio Negro-RR",
+       "city": "Boa Vista",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "River-RR",
+       "city": "Boa Vista",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Rio Grande do Sul · gr. 1",
+     "at": [
+      -29.52,
+      -52.83
+     ],
+     "zona": "RS",
+     "retro": 1,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Bagé",
+       "city": "Bagé",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Inter de Santa Maria",
+       "city": "Santa Maria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União Frederiquense",
+       "city": "Frederico Westphalen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Avenida",
+       "city": "Santa Cruz do Sul",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santa Cruz-RS",
+       "city": "Santa Cruz do Sul",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gaúcho",
+       "city": "Passo Fundo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Passo Fundo",
+       "city": "Passo Fundo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pelotas",
+       "city": "Pelotas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Guarani-RS",
+       "city": "Venâncio Aires",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Rio Grande do Sul · gr. 2",
+     "at": [
+      -29.33,
+      -51.29
+     ],
+     "zona": "RS",
+     "retro": 1,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Lajeadense",
+       "city": "Lajeado",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Veranópolis",
+       "city": "Veranópolis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Esportivo",
+       "city": "Bento Gonçalves",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Brasil de Farroupilha",
+       "city": "Farroupilha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Monsoon",
+       "city": "Porto Alegre",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "APAFUT",
+       "city": "Caxias do Sul",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Aimoré",
+       "city": "São Leopoldo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Novo Hamburgo",
+       "city": "Novo Hamburgo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Glória",
+       "city": "Vacaria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gramadense",
+       "city": "Gramado",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Santa Catarina",
+     "at": [
+      -27.14,
+      -49.49
+     ],
+     "zona": "SC",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Camboriú",
+       "city": "Camboriú",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Concórdia",
+       "city": "Concórdia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Carlos Renaux",
+       "city": "Brusque",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Tubarão",
+       "city": "Tubarão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Caravaggio",
+       "city": "Nova Veneza",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Fluminense de Joinville",
+       "city": "Joinville",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Guarani de Palhoça",
+       "city": "Palhoça",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hercílio Luz",
+       "city": "Tubarão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Jaraguá",
+       "city": "Jaraguá do Sul",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Juventus de Jaraguá",
+       "city": "Jaraguá do Sul",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Metropolitano",
+       "city": "Blumenau",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nação",
+       "city": "Araquari",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Caçador",
+       "city": "Caçador",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Inter de Lages",
+       "city": "Lages",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Manchester Catarinense",
+       "city": "Joinville",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Porto-SC",
+       "city": "Porto União",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Sergipe",
+     "at": [
+      -10.44,
+      -37.14
+     ],
+     "zona": "SE",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Falcon",
+       "city": "Barra dos Coqueiros",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Desportiva Aracaju",
+       "city": "Aracaju",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "América de Propriá",
+       "city": "Propriá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Gloriense",
+       "city": "Nossa Senhora da Glória",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Dorense",
+       "city": "Nossa Senhora das Dores",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Guarany-SE",
+       "city": "Porto da Folha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "São Paulo",
+     "at": [
+      -22.52,
+      -47.79
+     ],
+     "zona": "SP",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Capivariano",
+       "city": "Capivari",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Primavera-SP",
+       "city": "Indaiatuba",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Grêmio Prudente",
+       "city": "Presidente Prudente",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Juventus-SP",
+       "city": "São Paulo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Linense-SP",
+       "city": "Lins",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Monte Azul",
+       "city": "Monte Azul Paulista",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Osasco Sporting",
+       "city": "Osasco",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santo André-SP",
+       "city": "Santo André",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São Bento",
+       "city": "Sorocaba",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São José-SP",
+       "city": "São José dos Campos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sertãozinho",
+       "city": "Sertãozinho",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Taubaté",
+       "city": "Taubaté",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Votuporanguense",
+       "city": "Votuporanga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Tocantins",
+     "at": [
+      -10.0,
+      -48.44
+     ],
+     "zona": "TO",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "União-TO",
+       "city": "Araguaína",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gurupi",
+       "city": "Gurupi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Capital-TO",
+       "city": "Palmas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Bela Vista-TO",
+       "city": "Palmas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Palmas",
+       "city": "Palmas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Guaraí",
+       "city": "Guaraí",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Araguaia-TO",
+       "city": "Palmas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Batalhão",
+       "city": "Palmas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Interporto",
+       "city": "Porto Nacional",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Paraíso",
+       "city": "Paraíso do Tocantins",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São José-TO",
+       "city": "Palmas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Taquarussu",
+       "city": "Palmas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União de Palmas",
+       "city": "Palmas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 6,
+   "name": "Campionati statali · 2° livello",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "Amapá · 2ª serie",
+     "at": [
+      0.02,
+      -51.09
+     ],
+     "zona": "AP",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Lagoa-AP",
+       "city": "Macapá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cruzeiro-AP",
+       "city": "Macapá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Renovação",
+       "city": "Macapá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Latitude Zero",
+       "city": "Macapá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santana-AP",
+       "city": "Santana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Portuguesa-AP",
+       "city": "Macapá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Canário",
+       "city": "Macapá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Baré-AP",
+       "city": "Macapá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mazagão",
+       "city": "Mazagão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ADEC",
+       "city": "Macapá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rio Norte",
+       "city": "Macapá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São Paulo-AP",
+       "city": "Macapá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Ceará · Série C",
+     "at": [
+      -4.36,
+      -39.27
+     ],
+     "zona": "CE",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Vila Real-CE",
+       "city": "Sobral",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Acopiara",
+       "city": "Acopiara",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Calouros do Ar",
+       "city": "Fortaleza",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pacatuba",
+       "city": "Pacatuba",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Palmácia",
+       "city": "Palmácia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Limoeiro",
+       "city": "Limoeiro do Norte",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tianguá",
+       "city": "Tianguá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Distretto Federale · 2ª serie",
+     "at": [
+      -15.83,
+      -47.91
+     ],
+     "zona": "DF",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Canaã-DF",
+       "city": "Brasília",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Candango",
+       "city": "Brasília",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Greval",
+       "city": "Brasília",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Legião",
+       "city": "Brasília",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Luziânia",
+       "city": "Luziânia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Planaltina",
+       "city": "Planaltina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Taguatinga",
+       "city": "Taguatinga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Espírito Santo · Série B",
+     "at": [
+      -19.87,
+      -40.47
+     ],
+     "zona": "ES",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Linhares FC",
+       "city": "Linhares",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Doze",
+       "city": "Vitória",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "CTE Colatina",
+       "city": "Colatina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "GEL",
+       "city": "Vitória",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Audax São Mateus",
+       "city": "São Mateus",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rive",
+       "city": "Alegre",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Estrela do Norte",
+       "city": "Cachoeiro de Itapemirim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tupy",
+       "city": "Vila Velha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pinheiros-ES",
+       "city": "Pinheiros",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sport Brasil Capixaba",
+       "city": "Serra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Minas Gerais · Segunda Divisão",
+     "at": [
+      -19.92,
+      -44.68
+     ],
+     "zona": "MG",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Araxá",
+       "city": "Araxá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Betim B",
+       "city": "Betim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Funorte",
+       "city": "Montes Claros",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Inter de Minas",
+       "city": "Itaúna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nacional de Muriaé",
+       "city": "Muriaé",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nova Lavras",
+       "city": "Lavras",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Paracatu",
+       "city": "Paracatu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santarritense",
+       "city": "Santa Rita do Sapucaí",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São João del Rei",
+       "city": "São João del-Rei",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Siderúrgica",
+       "city": "Sabará",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Venda Nova",
+       "city": "Belo Horizonte",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Mato Grosso do Sul · Série B",
+     "at": [
+      -20.58,
+      -54.43
+     ],
+     "zona": "MS",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Taveirópolis",
+       "city": "Campo Grande",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Campo Grande-MS",
+       "city": "Campo Grande",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Comercial-MS",
+       "city": "Campo Grande",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União ABC",
+       "city": "Campo Grande",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Misto",
+       "city": "Três Lagoas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Aquidauanense",
+       "city": "Aquidauana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São Gabriel-MS",
+       "city": "São Gabriel do Oeste",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sete de Setembro-MS",
+       "city": "Dourados",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Pará · Série A2",
+     "at": [
+      -3.25,
+      -49.04
+     ],
+     "zona": "PA",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Izabelense",
+       "city": "Santa Izabel do Pará",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Canaã-PA",
+       "city": "Canaã dos Carajás",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Carajás",
+       "city": "Parauapebas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Paraense",
+       "city": "Parauapebas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Independente de Tucuruí",
+       "city": "Tucuruí",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Paragominas",
+       "city": "Paragominas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santos-PA",
+       "city": "Castanhal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Caeté",
+       "city": "Bragança",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Itupiranga",
+       "city": "Itupiranga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tapajós",
+       "city": "Santarém",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União Paraense",
+       "city": "Benevides",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Urumajó",
+       "city": "Augusto Corrêa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Paraíba · 2ª divisione",
+     "at": [
+      -7.16,
+      -35.82
+     ],
+     "zona": "PB",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Auto Esporte-PB",
+       "city": "João Pessoa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Spartax",
+       "city": "João Pessoa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cruzeiro-PB",
+       "city": "Itaporanga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Femar",
+       "city": "Umbuzeiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São Paulo Crystal",
+       "city": "Massaranduba",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sport-PB",
+       "city": "Campina Grande",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Atlético Santa Rita",
+       "city": "Santa Rita",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Picuiense",
+       "city": "Picuí",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Paraná · Terceira Divisão",
+     "at": [
+      -24.63,
+      -51.23
+     ],
+     "zona": "PR",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Cambé",
+       "city": "Cambé",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "City London",
+       "city": "Londrina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Hope",
+       "city": "Curitiba",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Iguaçu",
+       "city": "União da Vitória",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Iraty",
+       "city": "Irati",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Oeste Brasil",
+       "city": "Cascavel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Portuguesa Londrinense",
+       "city": "Londrina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "PSTC",
+       "city": "Cornélio Procópio",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Samas",
+       "city": "Araucária",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sport Club Campo Mourão",
+       "city": "Campo Mourão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União-PR",
+       "city": "Francisco Beltrão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Rio de Janeiro · Série B1",
+     "at": [
+      -22.55,
+      -42.78
+     ],
+     "zona": "RJ",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Campo Grande-RJ",
+       "city": "Rio de Janeiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Carapebus",
+       "city": "Carapebus",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Duque de Caxias",
+       "city": "Duque de Caxias",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Goytacaz",
+       "city": "Campos dos Goytacazes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Macaé",
+       "city": "Macaé",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Niteroiense",
+       "city": "Niterói",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nova Cidade",
+       "city": "Nilópolis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Petrópolis",
+       "city": "Petrópolis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São Cristóvão-RJ",
+       "city": "Rio de Janeiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Univassouras Artsul",
+       "city": "Vassouras",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Rio Grande do Sul · Série B",
+     "at": [
+      -30.3,
+      -52.09
+     ],
+     "zona": "RS",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Clube 1992",
+       "city": "Carazinho",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cruz Alta",
+       "city": "Cruz Alta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Farroupilha",
+       "city": "Pelotas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Futebol com Vida",
+       "city": "Viamão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Novo Horizonte",
+       "city": "Esteio",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Panambi",
+       "city": "Panambi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Real-RS",
+       "city": "Tramandaí",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rio Grande",
+       "city": "Rio Grande",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Riograndense-RG",
+       "city": "Rio Grande",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São Paulo-RS",
+       "city": "Rio Grande",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Sergipe · Série A2",
+     "at": [
+      -10.8,
+      -37.37
+     ],
+     "zona": "SE",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Independente Simão Dias",
+       "city": "Simão Dias",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "América de Pedrinhas",
+       "city": "Pedrinhas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Carmópolis",
+       "city": "Carmópolis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Freipaulistano",
+       "city": "Frei Paulo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Socorrense",
+       "city": "Nossa Senhora do Socorro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Barra-SE",
+       "city": "Barra dos Coqueiros",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Maruinense",
+       "city": "Maruim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Canindé",
+       "city": "Canindé de São Francisco",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Estanciano",
+       "city": "Estância",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Olímpico-SE",
+       "city": "Itabaianinha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Flamengo-SE",
+       "city": "Aracaju",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Socorro SC",
+       "city": "Nossa Senhora do Socorro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "São Paulo · Série A3",
+     "at": [
+      -22.41,
+      -47.8
+     ],
+     "zona": "SP",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Bandeirante",
+       "city": "Birigui",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Catanduva",
+       "city": "Catanduva",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Desportivo Brasil",
+       "city": "Porto Feliz",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "EC São Bernardo",
+       "city": "São Bernardo do Campo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Francana",
+       "city": "Franca",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Itapirense",
+       "city": "Itapira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Marília",
+       "city": "Marília",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Paulista",
+       "city": "Jundiaí",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Portuguesa Santista",
+       "city": "Santos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rio Branco-SP",
+       "city": "Americana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rio Claro",
+       "city": "Rio Claro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Rio Preto",
+       "city": "São José do Rio Preto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União Barbarense",
+       "city": "Santa Bárbara d'Oeste",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União São João",
+       "city": "Araras",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União Suzano",
+       "city": "Suzano",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "XV de Jaú",
+       "city": "Jaú",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 7,
+   "name": "Campionati statali · 3° livello",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "Pará · Série A3",
+     "at": [
+      -1.95,
+      -48.87
+     ],
+     "zona": "PA",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Altamira",
+       "city": "Altamira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Belenense",
+       "city": "Belém",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Gavião Kyikatejê",
+       "city": "Bom Jesus do Tocantins",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Paraense",
+       "city": "Marituba",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Pedreira",
+       "city": "Belém",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sport Belém",
+       "city": "Belém",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tesla",
+       "city": "Belém",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tiradentes-PA",
+       "city": "Vigia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vênus",
+       "city": "Abaetetuba",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Vila Rica",
+       "city": "Belém",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "Rio de Janeiro · Série B2",
+     "at": [
+      -22.45,
+      -42.76
+     ],
+     "zona": "RJ",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "7 de Abril",
+       "city": "Rio de Janeiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Barra Mansa",
+       "city": "Barra Mansa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Belford Roxo",
+       "city": "Belford Roxo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Búzios",
+       "city": "Armação dos Búzios",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Campos",
+       "city": "Campos dos Goytacazes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Cardoso Moreira",
+       "city": "Cardoso Moreira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Friburguense",
+       "city": "Nova Friburgo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Paduano",
+       "city": "Santo Antônio de Pádua",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Paraty",
+       "city": "Paraty",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "FC Rio de Janeiro",
+       "city": "Rio de Janeiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santa Cruz-RJ",
+       "city": "Rio de Janeiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Serra Macaense",
+       "city": "Macaé",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "São Paulo · Série A4",
+     "at": [
+      -22.22,
+      -47.98
+     ],
+     "zona": "SP",
+     "retro": 4,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Araçatuba",
+       "city": "Araçatuba",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Barretos",
+       "city": "Barretos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Colorado Caieiras",
+       "city": "Caieiras",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Comercial-SP",
+       "city": "Ribeirão Preto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Inter de Bebedouro",
+       "city": "Bebedouro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Jabaquara",
+       "city": "Santos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Jacareí",
+       "city": "Jacareí",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Lemense",
+       "city": "Leme",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Nacional-SP",
+       "city": "São Paulo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Penapolense",
+       "city": "Penápolis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São Caetano",
+       "city": "São Caetano do Sul",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São-Carlense",
+       "city": "São Carlos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Taquaritinga",
+       "city": "Taquaritinga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tanabi",
+       "city": "Tanabi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "ECUS",
+       "city": "Suzano",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "VOCEM",
+       "city": "Assis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 8,
+   "name": "Campionati statali · 4° livello",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "São Paulo · Segunda Divisão gr. 1",
+     "at": [
+      -21.67,
+      -49.51
+     ],
+     "zona": "SP",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "América-SP",
+       "city": "São José do Rio Preto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Assisense",
+       "city": "Assis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "José Bonifácio",
+       "city": "José Bonifácio",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Riopretano",
+       "city": "São José do Rio Preto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Santa Fé",
+       "city": "Santa Fé do Sul",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Tupã",
+       "city": "Tupã",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "São Paulo · Segunda Divisão gr. 2",
+     "at": [
+      -22.11,
+      -48.2
+     ],
+     "zona": "SP",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Santacruzense",
+       "city": "Santa Cruz do Rio Pardo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Grêmio Catanduvense",
+       "city": "Catanduva",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Independente-SP",
+       "city": "Limeira",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mogi Mirim",
+       "city": "Mogi Mirim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "São Carlos FC",
+       "city": "São Carlos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Matonense",
+       "city": "Matão",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "São Paulo · Segunda Divisão gr. 3",
+     "at": [
+      -23.25,
+      -46.93
+     ],
+     "zona": "SP",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Flamengo-SP",
+       "city": "Guarulhos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Guarulhos",
+       "city": "Guarulhos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Grêmio Osasco Audax",
+       "city": "Osasco",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Paulínia",
+       "city": "Paulínia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Sporting Paulinense",
+       "city": "Paulínia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Votoraty",
+       "city": "Votorantim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    },
+    {
+     "name": "São Paulo · Segunda Divisão gr. 4",
+     "at": [
+      -23.45,
+      -46.21
+     ],
+     "zona": "SP",
+     "retro": 0,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Manthiqueira",
+       "city": "Guaratinguetá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Barcelona-SP",
+       "city": "São Paulo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mauaense",
+       "city": "Mauá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Itaquaquecetuba",
+       "city": "Itaquaquecetuba",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "Mauá",
+       "city": "Mauá",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      },
+      {
+       "name": "União Mogi",
+       "city": "Mogi das Cruzes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": false
+      }
+     ]
+    }
+   ]
   }
  ],
  "cups": [
@@ -1613,7 +6320,7 @@
   }
  ],
  "youth": "Brasileirão Sub-20 and Sub-17, Copa São Paulo de Futebol Júnior (U20, January, huge tournament), Copa do Brasil Sub-20.",
- "notes": "Calendar-year season (2026: 28 Jan - 2 Dec, with a pause for the World Cup). Jan-Mar dominated by state championships (Estaduais) alongside the early national league. Very frequent midweek rounds. Data is for the 2026 season (2027 lists not yet available). Transfer windows not verified (Brazil typically has a long window in Jan-Mar and a mid-season window in July). Série D 2026 (96 clubs, 16 groups of 6) from Wikipedia; groups numbered A1-A16 in page order; stadiums/capacities null. Clubs with homonyms are suffixed with the state (e.g. Portuguesa-RJ, Vitória-ES).",
+ "notes": "Calendar-year season (2026: 28 Jan - 2 Dec, with a pause for the World Cup). Jan-Mar dominated by state championships (Estaduais) alongside the early national league. Very frequent midweek rounds. Data is for the 2026 season (2027 lists not yet available). Transfer windows not verified (Brazil typically has a long window in Jan-Mar and a mid-season window in July). Série D 2026 (96 clubs, 16 groups of 6) from Wikipedia; groups numbered A1-A16 in page order; stadiums/capacities null. Clubs with homonyms are suffixed with the state (e.g. Portuguesa-RJ, Vitória-ES). V.0.175.0: sotto la Série D i campionati statali con i club veri, chiusi per stato (26 zone: Acre e Rondônia insieme). Chi gioca in un campionato nazionale non compare nel suo campionato statale. Le divisioni con pochissimi club rimasti sono unite a quella sotto (una sola divisione in AC/RO, AL, AM, BA, GO, MA, MT, PE, PI, RN, RR, SC, TO). Fonti: pt.wikipedia.org ed en.wikipedia.org (elenchi 2026), regolamenti 2026 delle federazioni di Mato Grosso e Maranhão, A Crítica (MS), Correio Braziliense (DF), Diário do Nordeste (CE), ricerche sul web per AL, AP, ES, GO, PA, PB, PR, RN, RS, SE, SP, TO. Edizione 2025: Pernambuco A2, Pará A3, Piauí 1ª (con la B 2026). Non trovati: due club della 2ª divisione della Paraíba 2026, le terze divisioni di Bahia, Goiás e Paraíba, la 2ª di Rondônia, la Série C carioca. Città non verificate: diversi club dell'Amapá e del Tocantins messi nella capitale, GEL, Doze, Sport Brasil Capixaba e Tupy (ES), São Domingos-AL, Luminense, Hope, Oeste Brasil, União-PR, Barcelona-SP. Colori, stadi e capienze mancanti.",
  "youthLeagues": [
   {
    "name": "Campeonato Brasileiro Sub-20",
@@ -1656,5 +6363,6 @@
    "format": "27 state federations"
   }
  ],
- "youthNotes": "Brazilian categories: Sub-7 to Sub-11 (futsal and fut7/society are the main grassroots formats), Sub-13, Sub-15, Sub-17, Sub-20 (11-a-side). Some clubs also field Sub-23 (Aspirantes) teams in state cups. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
+ "youthNotes": "Brazilian categories: Sub-7 to Sub-11 (futsal and fut7/society are the main grassroots formats), Sub-13, Sub-15, Sub-17, Sub-20 (11-a-side). Some clubs also field Sub-23 (Aspirantes) teams in state cups. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27.",
+ "rv": 1
 }

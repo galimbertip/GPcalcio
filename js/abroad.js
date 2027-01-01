@@ -101,6 +101,15 @@ function fxRealize() {
     if (!w.rv || S.fxRv[w.nat] === w.rv) return; const was = S.fxRv[w.nat]; S.fxRv[w.nat] = w.rv;
     if (!S.clubs.some(c => c.nat === w.nat)) return;
     if (w.ren) S.clubs.forEach(c => { if (c.nat === w.nat && c.id !== mine && w.ren[c.name]) c.name = w.ren[c.name]; });   // V.0.128.0: seconde squadre che portavano il nome del club sbagliato
+    // V.0.175.0: il girone in cui sei diventa quello della tua regione (se eri a Salvador, la Bahia), non quello che capita allo stesso posto nell'elenco
+    { const m = mine != null && !was ? S.clubs[mine] : null, a = m && m.nat === w.nat && FXL[m.lg], r = a && a.rv && a.z ? fxZona(m, w) : null;
+      const b = r && r.z !== a.z ? w.lg.filter(l => l.rv && l.z === r.z).sort((x, y) => Math.abs(x.lv - a.lv) - Math.abs(y.lv - a.lv) || fxKm(x.at, r.at) - fxKm(y.at, r.at))[0] : null;
+      if (b) { const sw = k => k === a.id ? b.id : k === b.id ? a.id : k; S.clubs.forEach(c => { const k = sw(c.lg); if (k !== c.lg) { c.lg = k; c.tier = FXL[k].eq; } }); [S.comps, S.nextComps].forEach(L => (L || []).forEach(x => { if (x && x.lg && sw(x.lg) !== x.lg) { x.lg = sw(x.lg); if (x.kind === 'senior') x.tier = FXL[x.lg].eq; } })); } }
+    // le squadre vere dei campionati nazionali già retrocesse in questa partita tornano nella loro regione, al posto di una inventata
+    { const reg = was ? null : fxLevels(w).find(ls => ls.every(l => l.rv && l.z)), H = new Map(); if (reg) { w.lg.forEach(l => { if (!l.rv) l.clubs.forEach(x => { if (x[5] != null && reg[x[5]]) H.set(x[0], [reg[x[5]].z, x[1]]); }); });
+      S.clubs.forEach(c => { const h = c.nat === w.nat && H.get(c.name), l = h && FXL[c.lg]; if (!h) return; c.city = h[1] || c.city; if (c.id === mine || !l || !l.rv || !l.z || l.z === h[0]) return;
+        const q = w.lg.filter(k => k.rv && k.z === h[0]).sort((x, y) => Math.abs(x.lv - l.lv) - Math.abs(y.lv - l.lv))[0], o = q && S.clubs.find(z => z.lg === q.id && z.id !== mine && !H.has(z.name)); if (!q) return;
+        if (o) { o.lg = l.id; o.tier = l.eq; } c.lg = q.id; c.tier = q.eq; }); } }
     // alla prima raccolta sono veri solo i club dei livelli già raccolti (un nome inventato può coincidere con uno vero di un'altra categoria)
     // omonimi di club di altri paesi: portano il paese accanto, come in fxMakeClubs
     const abroad = new Set(S.clubs.filter(c => c.nat !== w.nat).map(c => c.name)), X = x => abroad.has(x[0]) ? [x[0] + ' (' + w.paese + ')', ...x.slice(1)] : x;
@@ -176,6 +185,14 @@ function fxPosti(n) {   // nome del club → [lat, lon], dai dati veri
   return m;
 }
 function fxPosto(c, n) { const p = fxPosti(n).get(c.name); if (p) return p; const q = typeof orTab === 'function' && orTab(n.nat).get(c.city); return q ? [45.46 - (q.geo - 12) / 10.76, q.lon] : null; }
+// V.0.175.0: la zona di casa di un club che non è nei dati veri (Brasile: lo Stato): quella del club vero più vicino alla sua città
+const FX_ZONE = {};
+function fxZona(c, n) {
+  const reg = fxLevels(n).find(ls => ls.every(l => l.rv && l.z)), p = reg && fxPosto(c, n); if (!p) return null;
+  const t = FX_ZONE[n.nat] = FX_ZONE[n.nat] || {}, k = c.city || c.name; if (t[k] !== undefined) return t[k];
+  let b = null, g = 150; const P = fxPosti(n); n.lg.forEach(l => l.clubs.forEach(x => { const r = x[5] != null ? reg[x[5]] : l.rv && l.z ? l : null, q = r && P.get(x[0]), d = q ? fxKm(p, q) - (x[1] === c.city ? 9 : 0) : 1e9; if (d < g) { g = d; b = r.z; } }));
+  return t[k] = b && reg.filter(l => l.z === b).sort((x, y) => fxKm(p, x.at) - fxKm(p, y.at))[0];
+}
 function fxRiordina(n, lv, from, split, ix) {
   let mossi = 0; lv.forEach((ls, L) => {
     const G = ls.filter(l => l.at); if (!L || G.length < 2 || G.length < ls.length) return; const In = {}; G.forEach(l => In[l.id] = []);
@@ -211,9 +228,10 @@ function fxPromote(tabs, notes) {
     const home = new Map(), reg = lv.find(ls => ls.every(l => l.rv && l.z)) || [];
     n.lg.forEach(l => l.clubs.forEach(x => { const h = x[5] != null ? reg[x[5]] : l.rv && l.z ? l : null; if (h && h.at) { home.set(x[0], h); home.set(x[0] + ' (' + n.paese + ')', h); } }));   /* con il paese: omonimi di club di altri paesi */
     const near = lv.some(ls => ls.length > 1);   // V.0.148.0: paesi piccoli, livelli a gironi: conta dov'è la città del club
-    const from = id => { const c = S.clubs[id], o = home.get(c.name) || FXL[c.lg] || {}; if (!near || n.nw && o.at && o.z) return o; const p = fxPosto(c, n); return p ? Object.assign({}, o, { at: p }) : o; };
+    const flex = lv.some((ls, i) => i && ls.every(l => l.z) && lv[i - 1].every(l => !l.z && l.rel != null));
+    const from = id => { const c = S.clubs[id], o = home.get(c.name) || (flex && fxZona(c, n)) || FXL[c.lg] || {}; if (!near || n.nw && o.at && o.z) return o; const p = fxPosto(c, n); return p ? Object.assign({}, o, { at: p }) : o; };
     // V.0.128.0: comunità chiuse sotto un livello nazionale (Spagna): se a una comunità ne arrivano più di quante ne salgono, ne retrocedono altrettante in più (e viceversa)
-    const flex = lv.some((ls, i) => i && ls.every(l => l.z) && lv[i - 1].every(l => !l.z && l.rel != null)), bal = {};
+    const bal = {};
     const quota = (b, i, n) => Math.trunc(b / n) + (i < Math.abs(b % n) ? Math.sign(b) : 0);   // V.0.129.0: una regione con più gironi (Francia) divide tra loro le retrocesse in più o in meno
     const side = (id, ls) => { const h = from(id); if (h.z && ls.every(l => l.z)) return h.z; return ls.some(l => l.fam === h.fam) ? h.fam : ls[0].fam; };
     for (const [L, up, dn] of steps) {

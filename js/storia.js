@@ -9,7 +9,7 @@ function stStoria(o, am) {   // am = l'amico che era (o che è)
   let L = (a && a.tp && a !== o ? a.tp : []).concat(o.tp), k0 = L[0] && L[0].s != null ? at(L[0]) : now;
   L = L.map((x, i) => { if (x.s != null) k0 = at(x); return [x, k0, i]; }).sort((p, q) => p[1] - q[1] || p[2] - q[2]);
   const con = L.filter(z => isCon(z[0])), c0 = con[0]; let T = con.length || a && a.b != null ? { s: 0, w: 0, t: 'Vi siete conosciuti', k: 'con' } : null;
-  if (T) { const b = Math.min(c0 && c0[0].s != null ? c0[1] : Infinity, a && a.b != null ? a.b : Infinity); if (b < Infinity) { T.s = Math.floor(b / 52); T.w = b % 52; } else T = c0[0];
+  if (T) { const b = Math.min(c0 && c0[0].s != null ? c0[1] : Infinity, a && a.b != null ? a.b : Infinity, ...L.filter(z => z[0].s != null && !isCon(z[0])).map(z => z[1])); /* V.0.175.0: mai dopo il primo ricordo insieme */ if (b < Infinity) { T.s = Math.floor(b / 52); T.w = b % 52; } else T = c0[0];
     if (c0) T.t = c0[0].t; if (a && a.how) { T.t = 'Vi siete conosciuti: ' + vaHowG(a.how, a.g || o.g); const q = a.b != null && stQ(a.how, ageNow() - Math.floor((now - a.b) / 52)); if (q) T.q = q; } }
   const out = T ? [T] : []; let ins = null, rit = -99;
   for (const [x, t] of L) {
