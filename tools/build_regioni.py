@@ -66,6 +66,10 @@ MANO = {('GER', 'Friburgo'): 'Baden-Württemberg', ('GER', 'Lippetal'): 'Renania
         ('FRA', 'Lège-Cap-Ferret'): 'Nuova Aquitania', ('BEL', 'Woluwe-Saint-Pierre'): 'Bruxelles', ('BEL', 'Voormezele'): 'Fiandre', ('BEL', 'Houtaing'): 'Vallonia',
         ('FRA', 'Monaco'): '', ('USA', 'Toronto'): '', ('USA', 'Vancouver'): '', ('USA', 'Lakewood Ranch'): 'Florida', ('USA', 'Atene'): 'Georgia', ('JPN', 'Nagoya / Toyota'): 'Aichi', ('BRA', 'Palmeira dos Índios'): 'Alagoas',
         ('UKR', 'Kudrivka'): 'oblast’ di Černihiv', ('UKR', 'Zaporizhia'): 'oblast’ di Zaporižžja', ('POL', 'Nieciecza'): 'Piccola Polonia', ('MEX', 'Los Cabos'): 'Bassa California del Sud', ('ENG', 'Crosby'): 'Nord Ovest'}
+# la regione raccolta insieme ai club (terzo valore di data/citta/PAESE.json)
+for _n in W:
+    _f = os.path.join(ROOT, 'data', 'citta', _n + '.json')
+    if os.path.exists(_f): MANO.update({(_n, c): p[2] for c, p in json.load(open(_f)).items() if len(p) > 2})
 out = []
 for nat in W:
     if nat != 'ENG' and nat not in REG: continue
