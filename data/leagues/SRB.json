@@ -4,7 +4,9 @@
  "season": "2026/27",
  "sources": [
   "https://en.wikipedia.org/wiki/2026–27_Serbian_SuperLiga",
-  "https://en.wikipedia.org/wiki/2026–27_Serbian_First_League"
+  "https://en.wikipedia.org/wiki/2026–27_Serbian_First_League",
+  "https://sr.wikipedia.org/wiki/Категорија:Фудбалске_лиге_у_Србији",
+  "https://en.wikipedia.org/wiki/Serbian_Zone_League"
  ],
  "transferWindows": {
   "summer": null,
@@ -13,7 +15,7 @@
  "tiers": [
   {
    "level": 1,
-   "name": "Serbian SuperLiga (Mozzart Bet Superliga)",
+   "name": "SuperLiga",
    "groups": [
     {
      "name": "",
@@ -27,7 +29,8 @@
        ],
        "stadium": "Rajko Mitić Stadium",
        "capacity": 49167,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "FK Čukarički",
@@ -38,7 +41,8 @@
        ],
        "stadium": "Čukarički Stadium",
        "capacity": 4070,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "FK IMT",
@@ -46,7 +50,8 @@
        "colors": null,
        "stadium": "Lagator Stadium",
        "capacity": 8030,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "FK Mačva Šabac",
@@ -57,7 +62,8 @@
        ],
        "stadium": "FK Mačva Stadium",
        "capacity": 5500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "FK Mladost Lučani",
@@ -68,7 +74,8 @@
        ],
        "stadium": "SRC Mr Radoš Milovanović",
        "capacity": 6000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "FK Novi Pazar",
@@ -79,7 +86,8 @@
        ],
        "stadium": "Novi Pazar City Stadium",
        "capacity": 10000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "OFK Beograd",
@@ -90,7 +98,8 @@
        ],
        "stadium": "SC FSS",
        "capacity": 3000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "FK Partizan",
@@ -101,7 +110,8 @@
        ],
        "stadium": "Partizan Stadium",
        "capacity": 29775,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "FK Radnički 1923",
@@ -112,7 +122,8 @@
        ],
        "stadium": "Čika Dača Stadium",
        "capacity": 15100,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "FK Radnički Niš",
@@ -123,7 +134,8 @@
        ],
        "stadium": "Čair Stadium",
        "capacity": 18151,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 10
       },
       {
        "name": "FK Radnik Surdulica",
@@ -131,7 +143,8 @@
        "colors": null,
        "stadium": "Surdulica City Stadium",
        "capacity": 3312,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "FK Vojvodina",
@@ -142,7 +155,8 @@
        ],
        "stadium": "Karađorđe Stadium",
        "capacity": 14458,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "FK Zemun",
@@ -153,7 +167,8 @@
        ],
        "stadium": "Stadium Dragan Džajić",
        "capacity": 4000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "FK Železničar Pančevo",
@@ -161,7 +176,8 @@
        "colors": null,
        "stadium": "SC Mladost Stadium",
        "capacity": 2967,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       }
      ]
     }
@@ -177,7 +193,7 @@
   },
   {
    "level": 2,
-   "name": "Serbian First League (Prva liga)",
+   "name": "Prva liga",
    "groups": [
     {
      "name": "Prva liga",
@@ -188,7 +204,8 @@
        "colors": null,
        "stadium": "Kraljevica Stadium (Zaječar)",
        "capacity": 8000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Borac 1926",
@@ -196,7 +213,8 @@
        "colors": null,
        "stadium": "Čačak Stadium",
        "capacity": 8000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Dubočica",
@@ -204,7 +222,8 @@
        "colors": null,
        "stadium": "Dubočica Stadium",
        "capacity": 8136,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "RFK Grafičar",
@@ -212,7 +231,8 @@
        "colors": null,
        "stadium": "Rajko Mitić Stadium (artificial pitch)",
        "capacity": 1000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Javor-Matis",
@@ -220,7 +240,8 @@
        "colors": null,
        "stadium": "Stadion kraj Moravice",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Jedinstvo Ub",
@@ -228,7 +249,8 @@
        "colors": null,
        "stadium": "Dragan Džajić Stadium",
        "capacity": 4000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Loznica",
@@ -236,7 +258,8 @@
        "colors": null,
        "stadium": "Lagator Stadium",
        "capacity": 8030,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Metalac",
@@ -244,7 +267,8 @@
        "colors": null,
        "stadium": "Metalac Stadium",
        "capacity": 4500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Napredak",
@@ -255,7 +279,8 @@
        ],
        "stadium": "Mladost Stadium",
        "capacity": 10331,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Proleter 023",
@@ -263,7 +288,8 @@
        "colors": null,
        "stadium": "Karađorđe's Park Stadium",
        "capacity": 13500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Smederevo 1924",
@@ -271,7 +297,8 @@
        "colors": null,
        "stadium": "Smederevo Stadium",
        "capacity": 17200,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Spartak ŽK",
@@ -282,7 +309,8 @@
        ],
        "stadium": "Subotica City Stadium",
        "capacity": 13000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Teleoptik",
@@ -290,7 +318,8 @@
        "colors": null,
        "stadium": "Zemunelo",
        "capacity": 2000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "TSC",
@@ -298,7 +327,8 @@
        "colors": null,
        "stadium": "TSC Arena",
        "capacity": 4500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Voždovac",
@@ -306,7 +336,8 @@
        "colors": null,
        "stadium": "Voždovac Stadium",
        "capacity": 5200,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "OFK Vršac",
@@ -314,9 +345,17 @@
        "colors": null,
        "stadium": "Vršac City Stadium",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       }
-     ]
+     ],
+     "at": [
+      44.2,
+      20.7
+     ],
+     "zona": "",
+     "retro": 4,
+     "fam": ""
     }
    ],
    "teams": 16,
@@ -327,14 +366,7262 @@
    "europe": null,
    "foreignerRules": null,
    "bTeamsAllowed": true
-  }
- ],
- "regionalBelow": [
+  },
   {
    "level": 3,
-   "name": "Serbian League (Srpska liga: Beograd, Vojvodina, Istok, Zapad)",
-   "groups": 4,
-   "teamsPerGroup": 16
+   "name": "Srpska liga",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "Srpska liga Beograd",
+     "at": [
+      44.78,
+      20.38
+     ],
+     "zona": "",
+     "retro": 2,
+     "fam": "BG",
+     "clubs": [
+      {
+       "name": "FK Jedinstvo Surčin",
+       "city": "Surčin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 0
+      },
+      {
+       "name": "FK Brodarac",
+       "city": "Novi Beograd",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 0
+      },
+      {
+       "name": "FK Zvezdara",
+       "city": "Zvezdara",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 0
+      },
+      {
+       "name": "FK Torlak",
+       "city": "Kumodraž",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 0
+      },
+      {
+       "name": "FK PKB",
+       "city": "Padinska Skela",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 0
+      },
+      {
+       "name": "FK Bežanija",
+       "city": "Bežanija",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 0
+      },
+      {
+       "name": "FK BSK 1926",
+       "city": "Baćevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 0
+      },
+      {
+       "name": "FK Ušće Novi Beograd",
+       "city": "Novi Beograd",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 0
+      },
+      {
+       "name": "FK Radnički Obrenovac",
+       "city": "Obrenovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 0
+      },
+      {
+       "name": "FK BASK",
+       "city": "Čukarica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 0
+      },
+      {
+       "name": "FK Budućnost Dobanovci",
+       "city": "Dobanovci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 0
+      },
+      {
+       "name": "FK Dorćol",
+       "city": "Dorćol",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 0
+      },
+      {
+       "name": "FK Prva iskra Barič",
+       "city": "Barič",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 0
+      },
+      {
+       "name": "FK T6 Nika",
+       "city": "Glogonjski Rit",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 0
+      }
+     ]
+    },
+    {
+     "name": "Srpska liga Vojvodina",
+     "at": [
+      45.26,
+      19.77
+     ],
+     "zona": "",
+     "retro": 3,
+     "fam": "VO",
+     "clubs": [
+      {
+       "name": "FK Dinamo Pančevo",
+       "city": "Pančevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 1
+      },
+      {
+       "name": "OFK Gradnulica",
+       "city": "Zrenjanin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 1
+      },
+      {
+       "name": "FK Mladost Bački Jarak",
+       "city": "Bački Jarak",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 3
+      },
+      {
+       "name": "FK Jedinstvo Stara Pazova",
+       "city": "Stara Pazova",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 3
+      },
+      {
+       "name": "FK Kabel",
+       "city": "Novi Sad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 3
+      },
+      {
+       "name": "FK Železničar Inđija",
+       "city": "Inđija",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 3
+      },
+      {
+       "name": "FK Sloboda Donji Tovarnik",
+       "city": "Donji Tovarnik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 3
+      },
+      {
+       "name": "FK Hajduk Divoš",
+       "city": "Divoš",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 3
+      },
+      {
+       "name": "FK Sloga Čonoplja",
+       "city": "Čonoplja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 2
+      },
+      {
+       "name": "FK Tekstilac Odžaci",
+       "city": "Odžaci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 2
+      },
+      {
+       "name": "OFK Vrbas",
+       "city": "Vrbas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 3
+      },
+      {
+       "name": "OFK Bačka",
+       "city": "Bačka Palanka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 3
+      },
+      {
+       "name": "OFK Mladost",
+       "city": "Apatin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 2
+      },
+      {
+       "name": "FK Veternik",
+       "city": "Veternik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 3
+      },
+      {
+       "name": "FK Indeks",
+       "city": "Novi Sad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 3
+      },
+      {
+       "name": "GFK Sloven",
+       "city": "Ruma",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 3
+      }
+     ]
+    },
+    {
+     "name": "Srpska liga Zapad",
+     "at": [
+      44.04,
+      20.25
+     ],
+     "zona": "",
+     "retro": 3,
+     "fam": "ZA",
+     "clubs": [
+      {
+       "name": "FK Đerdap Golubac",
+       "city": "Golubac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 5
+      },
+      {
+       "name": "FK Železničar Lajkovac",
+       "city": "Lajkovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 4
+      },
+      {
+       "name": "FK Radnički Valjevo",
+       "city": "Valjevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 4
+      },
+      {
+       "name": "FK Rađevac",
+       "city": "Krupanj",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 4
+      },
+      {
+       "name": "FK Takovo",
+       "city": "Gornji Milanovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 6
+      },
+      {
+       "name": "FK Jedinstvo Putevi",
+       "city": "Užice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 4
+      },
+      {
+       "name": "FK Omladinac Zablaće",
+       "city": "Zablaće",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 6
+      },
+      {
+       "name": "FK Šumadija 1903",
+       "city": "Kragujevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 6
+      },
+      {
+       "name": "FK Vujan",
+       "city": "Prislonica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 6
+      },
+      {
+       "name": "FK Budućnost Krušik 2014",
+       "city": "Valjevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 4
+      },
+      {
+       "name": "FK Napredak Markovac",
+       "city": "Markovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 5
+      },
+      {
+       "name": "FK Zlatibor",
+       "city": "Čajetina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 4
+      },
+      {
+       "name": "FK Sloga Požega",
+       "city": "Požega",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 4
+      },
+      {
+       "name": "GFK Sloboda Užice",
+       "city": "Užice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 4
+      },
+      {
+       "name": "FK FAP",
+       "city": "Priboj",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 4
+      },
+      {
+       "name": "FK Real Podunavci",
+       "city": "Podunavci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 6
+      }
+     ]
+    },
+    {
+     "name": "Srpska liga Istok",
+     "at": [
+      43.55,
+      21.85
+     ],
+     "zona": "",
+     "retro": 4,
+     "fam": "IS",
+     "clubs": [
+      {
+       "name": "FK Trajal",
+       "city": "Kruševac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 7
+      },
+      {
+       "name": "FK Rembas",
+       "city": "Resavica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 7
+      },
+      {
+       "name": "FK Radnički Svilajnac",
+       "city": "Svilajnac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 7
+      },
+      {
+       "name": "FK Morava Ćuprija",
+       "city": "Ćuprija",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 7
+      },
+      {
+       "name": "FK Jedinstvo 1936",
+       "city": "Kruševac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 7
+      },
+      {
+       "name": "FK Timočanin",
+       "city": "Knjaževac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 8
+      },
+      {
+       "name": "FK Timok",
+       "city": "Zaječar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 8
+      },
+      {
+       "name": "FK Đerdap Kladovo",
+       "city": "Kladovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 8
+      },
+      {
+       "name": "FK Pčinja",
+       "city": "Trgovište",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 9
+      },
+      {
+       "name": "FK Vlasina",
+       "city": "Vlasotince",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 9
+      },
+      {
+       "name": "FK Sloga Leskovac",
+       "city": "Leskovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 9
+      },
+      {
+       "name": "OFK Brzi Brod",
+       "city": "Brzi Brod",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 10
+      },
+      {
+       "name": "FK Sinđelić Niš",
+       "city": "Niš",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 10
+      },
+      {
+       "name": "FK Malošište",
+       "city": "Malošište",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 10
+      },
+      {
+       "name": "FK Radnički Pirot",
+       "city": "Pirot",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 8
+      },
+      {
+       "name": "GFK Jagodina",
+       "city": "Jagodina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 4,
+   "name": "Zonske lige",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "Beogradska zona",
+     "at": [
+      44.67,
+      20.39
+     ],
+     "zona": "A",
+     "retro": 3,
+     "fam": "BG",
+     "clubs": [
+      {
+       "name": "FK Rad",
+       "city": "Banjica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Torpedo Draževac",
+       "city": "Draževac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnički Novi Beograd",
+       "city": "Novi Beograd",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK GSP Polet Dorćol",
+       "city": "Dorćol",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK BSK Batajnica",
+       "city": "Batajnica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Napredak Medoševac",
+       "city": "Medoševac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sremčica",
+       "city": "Sremčica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Beljina",
+       "city": "Beljina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "KFK Ravna gora",
+       "city": "Barajevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Studentski grad",
+       "city": "Novi Beograd",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sinđelić Beograd",
+       "city": "Belgrade",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Rušanj",
+       "city": "Rušanj",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vranić",
+       "city": "Vranić",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnički Rudovci",
+       "city": "Rudovci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Vojvođanska liga Istok",
+     "at": [
+      45.34,
+      20.62
+     ],
+     "zona": "B",
+     "retro": 2,
+     "fam": "VO",
+     "clubs": [
+      {
+       "name": "OFK Kikinda",
+       "city": "Kikinda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Naftagas",
+       "city": "Elemir",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Omoljica",
+       "city": "Omoljica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Kozara Banatsko Veliko Selo",
+       "city": "Banatsko Veliko Selo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vojvodina 1928 Perlez",
+       "city": "Perlez",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloboda Novi Kozarci",
+       "city": "Novi Kozarci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jedinstvo Banatsko Karađorđevo",
+       "city": "Banatsko Karađorđevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Begej",
+       "city": "Žitište",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Glogonj",
+       "city": "Glogonj",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Borac Starčevo",
+       "city": "Starčevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Budućnost Srpska Crnja",
+       "city": "Srpska Crnja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Dolovo",
+       "city": "Dolovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Zadrugar Lazarevo",
+       "city": "Lazarevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jedinstvo Vlajkovac",
+       "city": "Vlajkovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Vojvođanska liga Sever",
+     "at": [
+      45.72,
+      19.63
+     ],
+     "zona": "C",
+     "retro": 2,
+     "fam": "VO",
+     "clubs": [
+      {
+       "name": "FK Bajša",
+       "city": "Bajša",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Bečej 1918",
+       "city": "Bečej",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Tisa Adorjan",
+       "city": "Adorjan",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "SU Stanišić",
+       "city": "Stanišić",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Bačka 1901",
+       "city": "Subotica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Đurđin",
+       "city": "Đurđin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vojvodina Bačko Gradište",
+       "city": "Bačko Gradište",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Bački Petrovac",
+       "city": "Bački Petrovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Turija",
+       "city": "Turija",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Solunac Karađorđevo",
+       "city": "Karađorđevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Obilić Zmajevo",
+       "city": "Zmajevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnički Bajmok",
+       "city": "Bajmok",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Hercegovac Gajdobra",
+       "city": "Gajdobra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Hajduk Stapar",
+       "city": "Stapar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Vojvođanska liga Jug",
+     "at": [
+      45.11,
+      19.95
+     ],
+     "zona": "D",
+     "retro": 2,
+     "fam": "VO",
+     "clubs": [
+      {
+       "name": "FK Omladinac Novi Banovci",
+       "city": "Novi Banovci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Inđija",
+       "city": "Inđija",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Hajduk Beška",
+       "city": "Beška",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK LSK Laćarak",
+       "city": "Laćarak",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Borac Šajkaš",
+       "city": "Šajkaš",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "RFK Novi Sad 1921",
+       "city": "Novi Sad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Podunavac Belegiš",
+       "city": "Belegiš",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnički Sremska Mitrovica",
+       "city": "Sremska Mitrovica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Temerin",
+       "city": "Temerin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK 1. maj",
+       "city": "Ruma",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Donji Srem 2015",
+       "city": "Pećinci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Novi Sad",
+       "city": "Novi Sad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Feniks 1995",
+       "city": "Stara Pazova",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jedinstvo Rumenka",
+       "city": "Rumenka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Zona Drina",
+     "at": [
+      44.17,
+      19.79
+     ],
+     "zona": "E",
+     "retro": 3,
+     "fam": "ZA",
+     "clubs": [
+      {
+       "name": "FK Drina Ljubovija",
+       "city": "Ljubovija",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Polimlje",
+       "city": "Prijepolje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Borac Lešnica",
+       "city": "Lešnica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Ježevica",
+       "city": "Velika Ježevica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Karađorđe Mišar",
+       "city": "Mišar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFK Osečina",
+       "city": "Osečina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnik Ub",
+       "city": "Ub",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Ribnica Mionica",
+       "city": "Mionica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sevojno",
+       "city": "Sevojno",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Bajina Bašta",
+       "city": "Bajina Bašta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Spartak Ljig",
+       "city": "Ljig",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Crnokosa",
+       "city": "Kosjerić",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Zona Dunav",
+     "at": [
+      44.42,
+      21.06
+     ],
+     "zona": "F",
+     "retro": 3,
+     "fam": "ZA",
+     "clubs": [
+      {
+       "name": "FK Glavaš",
+       "city": "Glibovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Železničar Kusadak",
+       "city": "Kusadak",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Rudar Kostolac",
+       "city": "Kostolac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Omladinac Šetonje",
+       "city": "Šetonje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK RSK Rabrovo",
+       "city": "Rabrovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladi radnik Radinac",
+       "city": "Radinac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFK Mihajlovac",
+       "city": "Mihajlovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Gruža",
+       "city": "Gruža",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jasenica 2017",
+       "city": "Smederevska Palanka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladi radnik Požarevac",
+       "city": "Požarevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Trnava",
+       "city": "Donja Trnava",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Pomoravlje",
+       "city": "Vlaški Do",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Zona Morava",
+     "at": [
+      43.56,
+      20.54
+     ],
+     "zona": "G",
+     "retro": 3,
+     "fam": "ZA",
+     "clubs": [
+      {
+       "name": "FK Jedinstvo Konjevići",
+       "city": "Konjevići",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloboda Čačak",
+       "city": "Čačak",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Tutin",
+       "city": "Tutin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jošanica",
+       "city": "Novi Pazar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Polet Ljubić",
+       "city": "Ljubić",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Bane",
+       "city": "Raška",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Budućnost Konarevo",
+       "city": "Konarevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Korićani",
+       "city": "Korićani",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Preljina",
+       "city": "Preljina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mokra Gora",
+       "city": "Zubin Potok",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Polet Ratina",
+       "city": "Ratina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Rudar Baljevac",
+       "city": "Baljevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Zona Zapad",
+     "at": [
+      43.73,
+      21.23
+     ],
+     "zona": "H",
+     "retro": 2,
+     "fam": "IS",
+     "clubs": [
+      {
+       "name": "FK Mebit",
+       "city": "Počekovina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jedinstvo Paraćin",
+       "city": "Paraćin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Trstenik PPT",
+       "city": "Trstenik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Ćićevac",
+       "city": "Ćićevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK SFS Borac Paraćin",
+       "city": "Paraćin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Temnić 1924",
+       "city": "Varvarin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vinogradar",
+       "city": "Zleginje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Župa",
+       "city": "Aleksandrovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFK Kopaonik 1931",
+       "city": "Brus",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Lugomir",
+       "city": "Rakitovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladi borac",
+       "city": "Sedlare",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Jovac",
+       "city": "Jovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Zona Istok",
+     "at": [
+      43.71,
+      22.31
+     ],
+     "zona": "I",
+     "retro": 3,
+     "fam": "IS",
+     "clubs": [
+      {
+       "name": "FK Dunav Prahovo",
+       "city": "Prahovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Rtanj",
+       "city": "Boljevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Hajduk Veljko",
+       "city": "Negotin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Tanasko Rajić",
+       "city": "Pirot",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Balkanski",
+       "city": "Dimitrovgrad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Branik",
+       "city": "Štubik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Lužnica",
+       "city": "Babušnica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Kablovi Zaječar",
+       "city": "Zaječar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Zaplanjac",
+       "city": "Gadžin Han",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Blizna",
+       "city": "Rudna Glava",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Ozren Sokobanja",
+       "city": "Sokobanja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFK Knjaz Trgovište",
+       "city": "Trgovište (Zaječar)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Zona Jug",
+     "at": [
+      42.87,
+      21.63
+     ],
+     "zona": "J",
+     "retro": 3,
+     "fam": "IS",
+     "clubs": [
+      {
+       "name": "FK Pusta reka",
+       "city": "Bojnik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK SU Dinamo Jug",
+       "city": "Vranje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jablanica Medveđa",
+       "city": "Medveđa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jedinstvo Gornje Stopanje",
+       "city": "Gornje Stopanje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Plantaža Donje Stopanje",
+       "city": "Donje Stopanje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jedinstvo Bošnjace",
+       "city": "Bošnjace",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Gracko",
+       "city": "Staro Gracko",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Gračanica",
+       "city": "Gračanica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jastrebac Blace",
+       "city": "Blace",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFK Kosanica",
+       "city": "Kuršumlija",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mineralac Vranjska Banja",
+       "city": "Vranjska Banja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost 1959",
+       "city": "Vinarce",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Zona Centar",
+     "at": [
+      43.33,
+      21.84
+     ],
+     "zona": "K",
+     "retro": 2,
+     "fam": "IS",
+     "clubs": [
+      {
+       "name": "FK Rudar Aleksinački Rudnik",
+       "city": "Aleksinački Rudnik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Napredak Aleksinac",
+       "city": "Aleksinac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Novoselac",
+       "city": "Novo Selo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Naša krila Belotinac",
+       "city": "Belotinac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jedinstvo Gornji Matejevac",
+       "city": "Gornji Matejevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Car Konstantin",
+       "city": "Niš",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Batušinac",
+       "city": "Batušinac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Medoševac",
+       "city": "Medoševac (Nišava)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFK Niš",
+       "city": "Niš",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Pukovac",
+       "city": "Pukovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Zemljoradnik",
+       "city": "Balajnac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Proleter Donja Vrežina",
+       "city": "Donja Vrežina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 5,
+   "name": "Okružne lige",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "Prva beogradska liga A",
+     "at": [
+      44.79,
+      20.4
+     ],
+     "zona": "A",
+     "retro": 2,
+     "fam": "BG",
+     "clubs": [
+      {
+       "name": "FK Komgrap Makiš",
+       "city": "Makiš",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Dedinje",
+       "city": "Dedinje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Rakovica",
+       "city": "Rakovica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Balkan Mirijevo",
+       "city": "Mirijevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Milutinac",
+       "city": "Zemun",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Beograd",
+       "city": "Belgrade",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Borac 1923 Progar",
+       "city": "Progar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK BSK Borča",
+       "city": "Borča",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Dunav Veliko Selo",
+       "city": "Veliko Selo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Kelti Novi Beograd",
+       "city": "Novi Beograd",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Posavac Tišma Boljevci",
+       "city": "Boljevci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Velika Moštanica",
+       "city": "Velika Moštanica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Zmaj Novi grad Zemun",
+       "city": "Zemun",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Železnik",
+       "city": "Železnik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK BUSK",
+       "city": "Belgrade",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Busije",
+       "city": "Busije",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Prva beogradska liga C",
+     "at": [
+      44.61,
+      20.59
+     ],
+     "zona": "A",
+     "retro": 2,
+     "fam": "BG",
+     "clubs": [
+      {
+       "name": "OFK Mladenovac",
+       "city": "Mladenovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Boleč",
+       "city": "Boleč",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vrčin",
+       "city": "Vrčin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vinča",
+       "city": "Vinča",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Dunavac",
+       "city": "Grocka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Kaluđerica 1969",
+       "city": "Kaluđerica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Avala 1939",
+       "city": "Beli Potok",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Barajevo",
+       "city": "Barajevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Velika Krsna",
+       "city": "Velika Krsna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Lisović",
+       "city": "Lisović",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Omladinac Rajkovac",
+       "city": "Rajkovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFK Borac Arnajevo",
+       "city": "Arnajevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Pudarci",
+       "city": "Pudarci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Minel",
+       "city": "Ripanj",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sopot",
+       "city": "Sopot",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Zuce 2019",
+       "city": "Zuce",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Prva beogradska liga B",
+     "at": [
+      44.51,
+      20.21
+     ],
+     "zona": "A",
+     "retro": 2,
+     "fam": "BG",
+     "clubs": [
+      {
+       "name": "FK Turbina Vreoci",
+       "city": "Vreoci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Kolubara",
+       "city": "Lazarevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Šumadija Šopić",
+       "city": "Šopić",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Budućnost Dudovica",
+       "city": "Dudovica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Strelac",
+       "city": "Mislođin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Borac Ušće",
+       "city": "Ušće",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFK Zabrežje",
+       "city": "Zabrežje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Baroševac",
+       "city": "Baroševac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFK Urovci",
+       "city": "Urovci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Petka",
+       "city": "Petka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Rvati",
+       "city": "Rvati",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Rojkovac",
+       "city": "Obrenovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Stepojevac 1934",
+       "city": "Stepojevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Trstenica",
+       "city": "Trstenica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Omladinac Veliko Polje",
+       "city": "Veliko Polje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Dimitrije Tucović Šušnjar",
+       "city": "Šušnjar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "PFL Zrenjanin",
+     "at": [
+      45.44,
+      20.5
+     ],
+     "zona": "B",
+     "retro": 2,
+     "fam": "VO",
+     "clubs": [
+      {
+       "name": "FK Rusanda",
+       "city": "Melenci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Napredak Čestereg",
+       "city": "Čestereg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Polet Idvor",
+       "city": "Idvor",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnički Zrenjanin",
+       "city": "Zrenjanin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Crvena zvezda Rusko Selo",
+       "city": "Rusko Selo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Napredak Banatska Topola",
+       "city": "Banatska Topola",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Banatski Despotovac",
+       "city": "Banatski Despotovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Borac Sakule",
+       "city": "Sakule",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Omladinac FAM Botoš",
+       "city": "Botoš",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Potisje Knićanin",
+       "city": "Knićanin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jedinstvo Novi Bečej",
+       "city": "Novi Bečej",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK ŽAK Kikinda",
+       "city": "Kikinda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Crvena zvezda Vojvoda Stepa",
+       "city": "Vojvoda Stepa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Krajina Krajišnik",
+       "city": "Krajišnik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Banat Čenta",
+       "city": "Čenta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Bilećanin Sečanj",
+       "city": "Sečanj",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "PFL Pančevo",
+     "at": [
+      45.1,
+      20.92
+     ],
+     "zona": "B",
+     "retro": 2,
+     "fam": "VO",
+     "clubs": [
+      {
+       "name": "FK Proleter Banatski Karlovac",
+       "city": "Banatski Karlovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnički Baranda",
+       "city": "Baranda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Potporanj",
+       "city": "Potporanj",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Karaš Jasenovo",
+       "city": "Jasenovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vojvodina Crvena Crkva",
+       "city": "Crvena Crkva",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Lehel Mužlja",
+       "city": "Mužlja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Lukićevo",
+       "city": "Lukićevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Naftagas Boka",
+       "city": "Boka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Omladinac Botoš",
+       "city": "Botoš",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK BAK Bela Crkva",
+       "city": "Bela Crkva",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Dolina Padina",
+       "city": "Padina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Spartak Debeljača",
+       "city": "Debeljača",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vinogradar Gudurica",
+       "city": "Gudurica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnički Kovin",
+       "city": "Kovin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "PFL Sombor",
+     "at": [
+      45.59,
+      19.36
+     ],
+     "zona": "C",
+     "retro": 2,
+     "fam": "VO",
+     "clubs": [
+      {
+       "name": "FK Lipar",
+       "city": "Lipar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Rusin Ruski Krstur",
+       "city": "Ruski Krstur",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Polet Sivac",
+       "city": "Sivac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Ravangrad - 2018 Sombor",
+       "city": "Sombor",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Kordun Kljajićevo",
+       "city": "Kljajićevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Dinamo Bački Breg",
+       "city": "Bački Breg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK ČSK Pivara",
+       "city": "Čelarevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Slavija Pivnice",
+       "city": "Pivnice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Krila Krajine",
+       "city": "Bačka Palanka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnički Sombor",
+       "city": "Sombor",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Polet Karavukovo",
+       "city": "Karavukovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Bačka Despotovo",
+       "city": "Despotovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Budućnost Parage",
+       "city": "Parage",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK BSK Bački Brestovac",
+       "city": "Bački Brestovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnički Ratkovo",
+       "city": "Ratkovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnički Tornjoš",
+       "city": "Tornjoš",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "PFL Subotica",
+     "at": [
+      45.75,
+      19.74
+     ],
+     "zona": "C",
+     "retro": 2,
+     "fam": "VO",
+     "clubs": [
+      {
+       "name": "FK Preporod Novi Žednik",
+       "city": "Novi Žednik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Hajduk 1912",
+       "city": "Kula",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Senta",
+       "city": "Senta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Njegoš Lovćenac",
+       "city": "Lovćenac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Bačka Pačir",
+       "city": "Pačir",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Tavankut",
+       "city": "Tavankut",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Obilić Novi Kneževac",
+       "city": "Novi Kneževac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Srbobran",
+       "city": "Srbobran",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK AFK Ada",
+       "city": "Ada",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Budućnost Savino Selo",
+       "city": "Savino Selo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vinogradar Hajdukovo",
+       "city": "Hajdukovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Eđšeg Mali Iđoš",
+       "city": "Mali Iđoš",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Iskra Kucura",
+       "city": "Kucura",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Napredak Nadalj",
+       "city": "Nadalj",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Proleter Njegoševo",
+       "city": "Njegoševo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Proleter Ravno Selo",
+       "city": "Ravno Selo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Novosadska liga",
+     "at": [
+      45.27,
+      19.78
+     ],
+     "zona": "D",
+     "retro": 0,
+     "fam": "VO",
+     "clubs": [
+      {
+       "name": "OFK Jugović",
+       "city": "Kać",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Proleter Novi Sad",
+       "city": "Novi Sad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Bačka Begeč",
+       "city": "Begeč",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Bačka Đurđevo",
+       "city": "Đurđevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK ŽSK Žabalj",
+       "city": "Žabalj",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Omladinac Stepanovićevo",
+       "city": "Stepanovićevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFK Sirig",
+       "city": "Sirig",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Petrovaradin",
+       "city": "Petrovaradin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Crvena zvezda Novi Sad",
+       "city": "Novi Sad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK TSK Temerin",
+       "city": "Temerin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Fruškogorac",
+       "city": "Sremska Kamenica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Fruškogorski partizan",
+       "city": "Bukovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Borac Novi Sad",
+       "city": "Novi Sad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Cement",
+       "city": "Beočin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Šajkaš 1908",
+       "city": "Šajkaš",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFK Stari grad",
+       "city": "Bačka Palanka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Erdevik",
+       "city": "Erdevik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnički Šid",
+       "city": "Šid",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "PFL Sremska Mitrovica",
+     "at": [
+      44.94,
+      19.86
+     ],
+     "zona": "D",
+     "retro": 0,
+     "fam": "VO",
+     "clubs": [
+      {
+       "name": "FK Dunav Stari Banovci",
+       "city": "Stari Banovci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Podrinje Mačvanska Mitrovica",
+       "city": "Mačvanska Mitrovica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Budućnost Salaš Noćajski",
+       "city": "Salaš Noćajski",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jadran Golubinci",
+       "city": "Golubinci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Borac Martinci",
+       "city": "Martinci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Graničar Adaševci",
+       "city": "Adaševci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Donji Petrovci",
+       "city": "Donji Petrovci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Kupinovo",
+       "city": "Kupinovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Ljukovo",
+       "city": "Ljukovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Napredak Popinci",
+       "city": "Popinci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Partizan Vitojevci",
+       "city": "Vitojevci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Polet Novi Karlovci",
+       "city": "Novi Karlovci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK PSK Putinci",
+       "city": "Putinci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Rudar Vrdnik",
+       "city": "Vrdnik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Borac Klenak",
+       "city": "Klenak",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Kameni Ašanja",
+       "city": "Ašanja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Zlatiborska okružna liga",
+     "at": [
+      43.73,
+      19.89
+     ],
+     "zona": "E",
+     "retro": 2,
+     "fam": "ZA",
+     "clubs": [
+      {
+       "name": "FK Budućnost Arilje",
+       "city": "Arilje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Polet Rasna",
+       "city": "Rasna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Zlatar Nova Varoš",
+       "city": "Nova Varoš",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Rampa",
+       "city": "Požega",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jasen",
+       "city": "Brodarevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Savinac",
+       "city": "Visibaba",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Lazarica",
+       "city": "Prilipac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Višesava",
+       "city": "Bajina Bašta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Avijatičar",
+       "city": "Vranjani",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Zlatibor Užice",
+       "city": "Užice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jedinstvo Kalenići",
+       "city": "Kalenići",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Kotroman",
+       "city": "Mokra Gora",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Omladinac Zdravčići",
+       "city": "Zdravčići",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Sjenica",
+       "city": "Sjenica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Zlatar",
+       "city": "Nova Varoš",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Čajetina",
+       "city": "Čajetina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Mačvanska okružna liga",
+     "at": [
+      44.65,
+      19.45
+     ],
+     "zona": "E",
+     "retro": 2,
+     "fam": "ZA",
+     "clubs": [
+      {
+       "name": "FK Mladost Prnjavor",
+       "city": "Prnjavor",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mačva 1929",
+       "city": "Bogatić",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jedinstvo Vladimirci",
+       "city": "Vladimirci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Cer Petkovica",
+       "city": "Petkovica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Hajduk Stanko",
+       "city": "Crna Bara",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Podrinje Lozničko Polje",
+       "city": "Lozničko Polje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jedinstvo Zavlaka",
+       "city": "Zavlaka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Budućnost Pocerski Dobrić",
+       "city": "Dobrić",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vuk",
+       "city": "Tršić",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Gorki",
+       "city": "Glušci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Zadrugar Mačvanski Pričinović",
+       "city": "Mačvanski Pričinović",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Donja Borina",
+       "city": "Donja Borina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Petlovača",
+       "city": "Petlovača",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnički Koceljeva",
+       "city": "Koceljeva",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Gučevo Banja Koviljača",
+       "city": "Banja Koviljača",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Lipolist",
+       "city": "Lipolist",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Kolubarska okružna liga",
+     "at": [
+      44.39,
+      20.01
+     ],
+     "zona": "E",
+     "retro": 2,
+     "fam": "ZA",
+     "clubs": [
+      {
+       "name": "FK Pepeljevac",
+       "city": "Pepeljevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Dimitrije Tucović",
+       "city": "Ćelije",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Trlić",
+       "city": "Trlić",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Junior Novo naselje",
+       "city": "Valjevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Čučuge",
+       "city": "Čučuge",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFK Divci",
+       "city": "Divci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Zadrugar Lajkovac",
+       "city": "Lajkovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Žabari",
+       "city": "Valjevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK ZSK Valjevo",
+       "city": "Valjevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Iskra Donja Bukovica",
+       "city": "Donja Bukovica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jedinstvo Milorci",
+       "city": "Milorci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFK Paljuvi",
+       "city": "Paljuvi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Proleter Bajevac",
+       "city": "Bajevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Crvena Jabuka",
+       "city": "Crvena Jabuka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vojvoda Stepa Stepanović",
+       "city": "Draginje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vrelo sport",
+       "city": "Vrelo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Braničevska okružna liga",
+     "at": [
+      44.51,
+      21.35
+     ],
+     "zona": "F",
+     "retro": 2,
+     "fam": "ZA",
+     "clubs": [
+      {
+       "name": "FK Sloga Petrovac na Mlavi",
+       "city": "Petrovac na Mlavi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vojvoda Milenko",
+       "city": "Kličevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Batovac",
+       "city": "Batovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK VGSK",
+       "city": "Veliko Gradište",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Železničar Požarevac",
+       "city": "Požarevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Integral",
+       "city": "Batuša",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jasenovac",
+       "city": "Krepoljin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Napredak Bubušinac",
+       "city": "Bubušinac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Napredak Simićevo",
+       "city": "Simićevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Petar Dobrnjac",
+       "city": "Dobrnje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Pobeda 1953",
+       "city": "Osanica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sirakovo",
+       "city": "Sirakovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Soko Krvije",
+       "city": "Krvije",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Veliko Selo",
+       "city": "Veliko Selo (Braničevo)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Obilić Živica",
+       "city": "Živica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Zvižd",
+       "city": "Kučevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Podunavska okružna liga",
+     "at": [
+      44.49,
+      20.97
+     ],
+     "zona": "F",
+     "retro": 2,
+     "fam": "ZA",
+     "clubs": [
+      {
+       "name": "FK Radnik Smederevska Palanka",
+       "city": "Smederevska Palanka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Budućnost Ratari",
+       "city": "Ratari",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Bačinac",
+       "city": "Bačinac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Pobeda Golobok",
+       "city": "Golobok",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Šumadija Azanja",
+       "city": "Azanja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Kolarac",
+       "city": "Kolari",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Borac Ralja",
+       "city": "Ralja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Crvena zvezda Suvodol",
+       "city": "Suvodol",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Lugavčina",
+       "city": "Lugavčina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jedinstvo Krnjevo",
+       "city": "Krnjevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Osipaonica",
+       "city": "Osipaonica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Podunavac Udovice",
+       "city": "Udovice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Miloševac",
+       "city": "Miloševac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK UF Selevac 2025",
+       "city": "Selevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloboda Lipe",
+       "city": "Lipe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Omladinac Rakinac",
+       "city": "Rakinac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Šumadijska okružna liga",
+     "at": [
+      44.2,
+      20.76
+     ],
+     "zona": "F",
+     "retro": 2,
+     "fam": "ZA",
+     "clubs": [
+      {
+       "name": "OFK Aranđelovac 1979",
+       "city": "Aranđelovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Batočina",
+       "city": "Batočina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Šumadija Aranđelovac",
+       "city": "Aranđelovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Partizan Darosava",
+       "city": "Darosava",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Grizli ML Rača",
+       "city": "Saranovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Lokomotiva Lapovo",
+       "city": "Lapovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Šumadinac Stojnik",
+       "city": "Stojnik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Banja",
+       "city": "Banja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK BSK Borač",
+       "city": "Borač",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Gornja Trnava 1938",
+       "city": "Gornja Trnava",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK ŽSK Žirovnica",
+       "city": "Žirovnica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Prvi srpski ustanak",
+       "city": "Orašac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Zabojnica",
+       "city": "Zabojnica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Bat 1924",
+       "city": "Batočina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Šumadija Toponica",
+       "city": "Toponica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Šumadinac 1913",
+       "city": "Natalinci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Moravička okružna liga",
+     "at": [
+      43.91,
+      20.41
+     ],
+     "zona": "G",
+     "retro": 2,
+     "fam": "ZA",
+     "clubs": [
+      {
+       "name": "FK Ovčar",
+       "city": "Markovica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Polet Trbušani",
+       "city": "Trbušani",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Prijevor",
+       "city": "Prijevor",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Zadrugar Donja Trepča",
+       "city": "Donja Trepča",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Kaona",
+       "city": "Kaona",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Backovac junajted",
+       "city": "Gornji Milanovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Brezak 1936",
+       "city": "Pranjani",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jedinstvo Gornja Gorevnica",
+       "city": "Gornja Gorevnica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Morava Mojsinje",
+       "city": "Mojsinje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Napredak Svračkovci",
+       "city": "Svračkovci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Ozrem",
+       "city": "Ozrem",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Orlovac Mrčajevci",
+       "city": "Mrčajevci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Prilike",
+       "city": "Prilike",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Rudar Bresnica",
+       "city": "Bresnica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Spartak 1976",
+       "city": "Trnava",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Srbija Ilićevo",
+       "city": "Ilićevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Prva liga Kragujevca",
+     "at": [
+      44.04,
+      20.89
+     ],
+     "zona": "G",
+     "retro": 2,
+     "fam": "ZA",
+     "clubs": [
+      {
+       "name": "FK Budućnost Resnik",
+       "city": "Resnik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Borac Drenovac",
+       "city": "Drenovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloboda Grbice",
+       "city": "Donje Grbice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Maršić",
+       "city": "Maršić",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Hajduk Jovanovac",
+       "city": "Jovanovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Šumadija Drača",
+       "city": "Drača",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Stanovo 1941",
+       "city": "Kragujevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK 21. oktobar",
+       "city": "Kragujevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jedinstvo Petrovac",
+       "city": "Petrovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Seljak Male Pčelice",
+       "city": "Male Pčelice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Seljak Cvetojevac",
+       "city": "Cvetojevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sušica",
+       "city": "Kragujevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Šumadija Čumić",
+       "city": "Čumić",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Šumadinac Kragujevac",
+       "city": "Kragujevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Divostin",
+       "city": "Kragujevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Zastava Kragujevac",
+       "city": "Kragujevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Raška okružna liga",
+     "at": [
+      43.71,
+      20.76
+     ],
+     "zona": "G",
+     "retro": 2,
+     "fam": "ZA",
+     "clubs": [
+      {
+       "name": "FK Morava Mrsać",
+       "city": "Mrsać",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Miločajac",
+       "city": "Miločaj",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Gruža Vitanovac",
+       "city": "Vitanovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Goč Vrnjačka Banja",
+       "city": "Vrnjačka Banja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Proleter Pečenog",
+       "city": "Pečenog",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnik Ušće",
+       "city": "Ušće (Raška)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Omladinac Novo Selo",
+       "city": "Novo Selo (Raška)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Karađorđe Ribnica",
+       "city": "Ribnica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFK Ras",
+       "city": "Novi Pazar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Napredak Gračac",
+       "city": "Gračac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Ibar Mataruška Banja",
+       "city": "Mataruška Banja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFK Progorelica",
+       "city": "Progorelica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mlada krila",
+       "city": "Metikoš",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Ribnica Jovac",
+       "city": "Jovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Košutnjak",
+       "city": "Kragujevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Desimirovac",
+       "city": "Desimirovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Prva rasinska okružna liga",
+     "at": [
+      43.6,
+      21.24
+     ],
+     "zona": "H",
+     "retro": 2,
+     "fam": "IS",
+     "clubs": [
+      {
+       "name": "FK Gornji Stepoš",
+       "city": "Gornji Stepoš",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Parunovac",
+       "city": "Parunovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Donji Katun",
+       "city": "Donji Katun",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Borac Gornji Katun",
+       "city": "Gornji Katun",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Omladinac Pojate",
+       "city": "Pojate",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Lozna",
+       "city": "Lozna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Kupci",
+       "city": "Veliki Kupci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jastrebac Veliki Šiljegovac",
+       "city": "Veliki Šiljegovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vinogradar Zleginje",
+       "city": "Gornja Zleginja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Čitluk",
+       "city": "Čitluk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Blagotin",
+       "city": "Poljna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Duel juniors",
+       "city": "Kruševac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mačkovac",
+       "city": "Mačkovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost 1977",
+       "city": "Garevina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Morava Medveđa",
+       "city": "Medveđa (Rasina)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Omladinac Ugljarevo",
+       "city": "Ugljarevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Pomoravska okružna liga",
+     "at": [
+      43.99,
+      21.31
+     ],
+     "zona": "H",
+     "retro": 2,
+     "fam": "IS",
+     "clubs": [
+      {
+       "name": "FK Orlovi",
+       "city": "Jasenovo (Pomoravlje)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Despotovac",
+       "city": "Despotovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "GFK Tabane",
+       "city": "Jagodina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Rubin Donji Stupanj",
+       "city": "Donji Stupanj",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Napredak Drenovac",
+       "city": "Drenovac (Pomoravlje)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Kušiljevo",
+       "city": "Kušiljevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sinđelić Grabovac",
+       "city": "Grabovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Juhor Glavinci",
+       "city": "Glavinci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Borac 1950 Bošnjane",
+       "city": "Bošnjane",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Moravac 2015 Krušar",
+       "city": "Krušar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Senjski Rudnik",
+       "city": "Senjski Rudnik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Partizan Majur",
+       "city": "Majur",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Bukovče",
+       "city": "Bukovče",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Budućnost Miliva",
+       "city": "Miliva",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vinogradar Crkvenac",
+       "city": "Crkvenac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Levač Rekovac",
+       "city": "Rekovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Zaječarska okružna liga",
+     "at": [
+      43.77,
+      22.21
+     ],
+     "zona": "I",
+     "retro": 0,
+     "fam": "IS",
+     "clubs": [
+      {
+       "name": "OFK 019",
+       "city": "Zaječar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Midžor",
+       "city": "Kalna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Minićevo",
+       "city": "Minićevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Graničar Veliki Izvor",
+       "city": "Veliki Izvor",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Osnić",
+       "city": "Osnić",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnički Lubnica",
+       "city": "Lubnica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Bučje",
+       "city": "Bučje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Trebič",
+       "city": "Sokobanja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Rudar Vrška Čuka",
+       "city": "Grljan",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Kosovo Zvezdan",
+       "city": "Zvezdan",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Pirotska okružna liga",
+     "at": [
+      43.18,
+      22.53
+     ],
+     "zona": "I",
+     "retro": 0,
+     "fam": "IS",
+     "clubs": [
+      {
+       "name": "FK Omladinac Grezna",
+       "city": "Grezna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Borac Barje Čiflik",
+       "city": "Barje Čiflik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vladimir Durković",
+       "city": "Berilovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Gnjilan",
+       "city": "Gnjilan",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFK Dragoš Pirot",
+       "city": "Pirot",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Zadrugar Krupac",
+       "city": "Krupac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Poljska Ržana",
+       "city": "Poljska Ržana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Padež Petrovac",
+       "city": "Petrovac (Pirot)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Rajko Mitić",
+       "city": "Bela Palanka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Senjak Pirot",
+       "city": "Pirot",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Spartak Pirot",
+       "city": "Pirot",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Borska okružna liga",
+     "at": [
+      44.14,
+      22.12
+     ],
+     "zona": "I",
+     "retro": 0,
+     "fam": "IS",
+     "clubs": [
+      {
+       "name": "FK Poreč",
+       "city": "Donji Milanovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Majdanpek",
+       "city": "Majdanpek",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnički Klokočevac",
+       "city": "Klokočevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Šarbanovac",
+       "city": "Šarbanovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Brodoremont Kladovo",
+       "city": "Kladovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Moravica Subotinac",
+       "city": "Subotinac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Velika Jasikova",
+       "city": "Velika Jasikova",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Rgotina",
+       "city": "Rgotina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Sumrakovac",
+       "city": "Sumrakovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Malnik",
+       "city": "Podgorac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Jablanička okružna liga",
+     "at": [
+      42.99,
+      21.9
+     ],
+     "zona": "J",
+     "retro": 2,
+     "fam": "IS",
+     "clubs": [
+      {
+       "name": "FK Radan",
+       "city": "Lebane",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Moravac Mrštane",
+       "city": "Mrštane",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vučje",
+       "city": "Vučje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Bobište",
+       "city": "Bobište",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK NS Tatko",
+       "city": "Stara Božurna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Borac Držanovac",
+       "city": "Držanovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Donji Drenovac",
+       "city": "Donji Drenovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Dunđerski",
+       "city": "Voljčince",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Dinamo Vranje",
+       "city": "Vranje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFK Brza",
+       "city": "Brza",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Kumarevo 65",
+       "city": "Kumarevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladi Borac Živkovo",
+       "city": "Živkovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Polet Stajkovce",
+       "city": "Stajkovce",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Progres Ladovica",
+       "city": "Ladovica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Lipovica",
+       "city": "Lipovica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Umac Miroševce",
+       "city": "Miroševce",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Pčinjska okružna liga",
+     "at": [
+      42.61,
+      21.96
+     ],
+     "zona": "J",
+     "retro": 2,
+     "fam": "IS",
+     "clubs": [
+      {
+       "name": "FK Nebeski Anđeli",
+       "city": "Vranje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Alakince",
+       "city": "Alakince",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "SFK Morava",
+       "city": "Vladičin Han",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vranjska Banja",
+       "city": "Vranjska Banja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK BSK Bujanovac",
+       "city": "Bujanovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vihor Žbevac",
+       "city": "Žbevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Lugina",
+       "city": "Preševo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Levosoje",
+       "city": "Levosoje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Bosilegrad",
+       "city": "Bosilegrad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Suvojnica",
+       "city": "Suvojnica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Pavlovac",
+       "city": "Pavlovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Trnovac",
+       "city": "Veliki Trnovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK FSU Južna pruga",
+       "city": "Stubal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Čelik Belo Polje",
+       "city": "Belo Polje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Zloćudovo",
+       "city": "Zloćudovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Čekmin",
+       "city": "Čekmin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Toplička okružna liga",
+     "at": [
+      43.21,
+      21.61
+     ],
+     "zona": "J",
+     "retro": 2,
+     "fam": "IS",
+     "clubs": [
+      {
+       "name": "FK Svetlost Badnjevac",
+       "city": "Badnjevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFK Topličanin",
+       "city": "Prokuplje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Žitorađa",
+       "city": "Žitorađa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Dobrič",
+       "city": "Pejkovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Omladinac Podina",
+       "city": "Podina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Kosovac",
+       "city": "Prokuplje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jug Bogdan",
+       "city": "Đakus",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Akademija 10",
+       "city": "Prokuplje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Real",
+       "city": "Jasenica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jastreb",
+       "city": "Blace",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Polet Samarinovac",
+       "city": "Samarinovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Trbunje",
+       "city": "Trbunje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Spartak Gornja Trnava",
+       "city": "Gornja Trnava (Toplica)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Kaćuša",
+       "city": "Kuršumlija",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Partizanski put",
+       "city": "Grudaš",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Pobeda Donje Crnatovo",
+       "city": "Donje Crnatovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Nišavska okružna liga",
+     "at": [
+      43.36,
+      21.74
+     ],
+     "zona": "K",
+     "retro": 0,
+     "fam": "IS",
+     "clubs": [
+      {
+       "name": "FK Morava Žitkovac",
+       "city": "Žitkovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Svrljig",
+       "city": "Svrljig",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Orljane",
+       "city": "Orljane",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Naisus 1977",
+       "city": "Rožina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Doljevac 1971",
+       "city": "Doljevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnički Kočane",
+       "city": "Kočane",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Polet Radevac",
+       "city": "Radevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mekiš",
+       "city": "Mekiš",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Arbanasce",
+       "city": "Arbanasce",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Bukovik Ražanj",
+       "city": "Ražanj",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jastrebac Tešica",
+       "city": "Tešica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jugovići",
+       "city": "Jug Bogdanovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Polet Vitoševac",
+       "city": "Vitoševac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Rad Merošina",
+       "city": "Merošina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnički Čapljinac",
+       "city": "Čapljinac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga 1980",
+       "city": "Jovanovac (Nišava)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vrtište",
+       "city": "Vrtište",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Lalinac",
+       "city": "Lalinac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Prva niška liga",
+     "at": [
+      43.33,
+      21.9
+     ],
+     "zona": "K",
+     "retro": 0,
+     "fam": "IS",
+     "clubs": [
+      {
+       "name": "FK Budućnost Popovac",
+       "city": "Popovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Palilulac Niš",
+       "city": "Niš",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Rudar Jelašnica",
+       "city": "Jelašnica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Aluminijum Niš",
+       "city": "Nikola Tesla",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnički 2020",
+       "city": "Knez Selo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Planinac 1933",
+       "city": "Prva Kutina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vulkan 1963",
+       "city": "Brenica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Morava Krušce",
+       "city": "Krušce",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnički Trupale",
+       "city": "Trupale",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloboda Donja Vrežina",
+       "city": "Donja Vrežina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Donja Trnava",
+       "city": "Donja Trnava (Nišava)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Malča",
+       "city": "Malča",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Stevan Nešticki",
+       "city": "Leskovik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Čegar",
+       "city": "Donji Matejevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jedinstvo Matejevac",
+       "city": "Gornji Matejevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Rasovača",
+       "city": "Donja Rasovača",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Naša krila",
+       "city": "FK Naša krila",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Delijski Vis",
+       "city": "Niš",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 6,
+   "name": "Međuopštinske lige",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "Međuopštinska liga Beograd A",
+     "at": [
+      44.53,
+      20.36
+     ],
+     "zona": "A",
+     "retro": 0,
+     "fam": "BG",
+     "clubs": [
+      {
+       "name": "FK Borac Lazarevac",
+       "city": "Lazarevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Šumadija Jagnjilo",
+       "city": "Jagnjilo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Šušnjar 1977",
+       "city": "Lazarevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Kovačevac",
+       "city": "Kovačevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK TEK Sloga Veliki Crljeni",
+       "city": "Veliki Crljeni",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Veliki Crljeni",
+       "city": "Veliki Crljeni",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Cvetovac",
+       "city": "Cvetovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Zvezda Konatice",
+       "city": "Konatice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Kosmaj",
+       "city": "Ralja (Belgrado)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Posavina Subline",
+       "city": "Stubline",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Budućnost Zvečka",
+       "city": "Zvečka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Umka",
+       "city": "Umka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Resnik",
+       "city": "Resnik (Belgrado)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Lokomotiva Beograd",
+       "city": "Železnik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Međuopštinska liga Beograd B",
+     "at": [
+      44.79,
+      20.46
+     ],
+     "zona": "A",
+     "retro": 0,
+     "fam": "BG",
+     "clubs": [
+      {
+       "name": "FK Leštane",
+       "city": "Leštane",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Miljakovac",
+       "city": "Miljakovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Srem Jakovo",
+       "city": "Jakovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Omladinac 1961 Veliki Mokri Lug",
+       "city": "Veliki Mokri Lug",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK OCrvenka Veliki Mokri Lug",
+       "city": "Veliki Mokri Lug",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFK Žarkovo",
+       "city": "Žarkovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Šumadinac Bečmen",
+       "city": "Bečmen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Crvena zvezda Mali Mokri Lug",
+       "city": "Mali Mokri Lug",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Poštar Zvezdara",
+       "city": "Zvezdara",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Hajduk Beograd",
+       "city": "Zvezdara",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Palilulac Beograd",
+       "city": "Belgrade",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Bratstvo Krnjača",
+       "city": "Belgrade",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK OCrvenka Borča",
+       "city": "Borča",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK PKB Kovilovo",
+       "city": "Kovilovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Međuopštinska liga Južni Banat",
+     "at": [
+      45.17,
+      21.03
+     ],
+     "zona": "B",
+     "retro": 0,
+     "fam": "VO",
+     "clubs": [
+      {
+       "name": "FK Borac Aleksandrovo",
+       "city": "Aleksandrovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vojvodina Bašaid",
+       "city": "Bašaid",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vojvodina Novo Miloševo",
+       "city": "Novo Miloševo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Polet Izbište",
+       "city": "Izbište",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vitorul",
+       "city": "Straža",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Banat Dupljaja",
+       "city": "Dupljaja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Omladinac Zagajica",
+       "city": "Zagajica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Pobeda Parta",
+       "city": "Parta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Partizan Kajtasovo",
+       "city": "Kajtasovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Hajduk Šušara",
+       "city": "Šušara",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFK Kikinda Kikinda",
+       "city": "Kikinda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Dunav Banatska Palanka",
+       "city": "Banatska Palanka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Karaš Kuštilj",
+       "city": "Kuštilj",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jedinstvo Orešac",
+       "city": "Orešac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Međuopštinska liga Sombor A",
+     "at": [
+      45.76,
+      19.08
+     ],
+     "zona": "C",
+     "retro": 0,
+     "fam": "VO",
+     "clubs": [
+      {
+       "name": "FK Jedinstvo 1947 Kolut",
+       "city": "Kolut",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sport Bezdan",
+       "city": "Bezdan",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Dunav Bački Monoštor",
+       "city": "Bački Monoštor",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Partizan Kupusina",
+       "city": "Kupusina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Polet 2011 Rastina",
+       "city": "Rastina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Bratstvo 2019 Prigrevica",
+       "city": "Prigrevica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Dinamo Sonta",
+       "city": "Sonta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Graničar Riđica",
+       "city": "Riđica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jedinstvo Stanišić",
+       "city": "Sombor",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK PIK 2023 Sombor",
+       "city": "Sombor",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK ŽAK Sombor",
+       "city": "Sombor",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Zadrugar Srpski Miletić",
+       "city": "Srpski Miletić",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jedinstvo Svetozar Miletić",
+       "city": "Svetozar Miletić",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Omladinac Deronje",
+       "city": "Deronje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Međuopštinska liga Sombor B",
+     "at": [
+      45.56,
+      19.49
+     ],
+     "zona": "C",
+     "retro": 0,
+     "fam": "VO",
+     "clubs": [
+      {
+       "name": "FK Tvrđava Bač",
+       "city": "Bač",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFK Odžaci",
+       "city": "Odžaci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Borac Bački Gračac",
+       "city": "Bački Gračac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Aleksa Šantić",
+       "city": "Aleksa Šantić",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vojvodina Tovariševo",
+       "city": "Tovariševo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Panonija Lalić",
+       "city": "Lalić",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Kruščić",
+       "city": "Kruščić",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Telečka",
+       "city": "Telečka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Crvenka",
+       "city": "Crvenka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Kula",
+       "city": "Kula",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Kulpin",
+       "city": "Kulpin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sutjeska Bačko Dobro Polje",
+       "city": "Bačko Dobro Polje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Omladinac Bukovac",
+       "city": "Bukovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Ostojićevo",
+       "city": "Ostojićevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Međuopštinska liga Zlatibor",
+     "at": [
+      43.91,
+      20.03
+     ],
+     "zona": "E",
+     "retro": 0,
+     "fam": "ZA",
+     "clubs": [
+      {
+       "name": "FK Dragačevo",
+       "city": "Guča",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Blagaja",
+       "city": "Rupeljevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Gorobilje",
+       "city": "Gorobilje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Lauš",
+       "city": "Lopaš",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Trešnjica",
+       "city": "Tvrdići",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Glumač",
+       "city": "Glumač",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Dobrinjac",
+       "city": "Donja Dobrinja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Borac Srednja Dobrinja",
+       "city": "Srednja Dobrinja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Plavi Tok",
+       "city": "Dražinovići",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Napredak Gornja Dobrinja",
+       "city": "Gornja Dobrinja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Duškovci",
+       "city": "Duškovci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Dračić",
+       "city": "Dračić",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Međuopštinska liga Mačva A",
+     "at": [
+      44.67,
+      19.55
+     ],
+     "zona": "E",
+     "retro": 0,
+     "fam": "ZA",
+     "clubs": [
+      {
+       "name": "FK Radnički Klupci",
+       "city": "Klupci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sinđelić Lipnica",
+       "city": "Lipnica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Donji Dobrić",
+       "city": "Donji Dobrić",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Drina Badovinci",
+       "city": "Badovinci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga",
+       "city": "Bogosavac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Pričinović",
+       "city": "Pričinović",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Pocerina",
+       "city": "Jevremovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Miloš Pocerac 2013",
+       "city": "Gornja Vranjska",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vlašić",
+       "city": "Donje Crniljevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Šipurske livade",
+       "city": "Šabac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnički Šabački",
+       "city": "Šabac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Dobrava",
+       "city": "Vukošić",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Međuopštinska liga Mačva B",
+     "at": [
+      44.52,
+      19.97
+     ],
+     "zona": "E",
+     "retro": 0,
+     "fam": "ZA",
+     "clubs": [
+      {
+       "name": "FK Dušan Silni Šabanička Kamenica",
+       "city": "Kamenica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Trešnjavka",
+       "city": "Trbušac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Hajduk Debrc",
+       "city": "Debrc",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Belotić",
+       "city": "Belotić",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Borac Vladimirci",
+       "city": "Vladimirci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Krnić",
+       "city": "Krnić",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnički Koceljevo",
+       "city": "Koceljevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Provo",
+       "city": "Provo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Brezovica (Brezovica)",
+       "city": "Brezovica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sovljak",
+       "city": "Sovljak",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Strmovo 1968",
+       "city": "Strmovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Rubribreza",
+       "city": "Rubribreza",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Kačer",
+       "city": "Belanovica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Međuopštinska liga Podunavlje A",
+     "at": [
+      44.59,
+      20.89
+     ],
+     "zona": "F",
+     "retro": 0,
+     "fam": "ZA",
+     "clubs": [
+      {
+       "name": "FK Badljevica",
+       "city": "Badljevica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Omladinac",
+       "city": "Seone",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Drugovac",
+       "city": "Drugovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Petrijevac",
+       "city": "Petrijevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Udruženje fudbalera 2025",
+       "city": "Selevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Landol",
+       "city": "Landol",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Lunjevac",
+       "city": "Lunjevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Budućnost Vlaški Do",
+       "city": "Vlaški Do (Podunavlje)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vučak",
+       "city": "Vučak",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Železničar Smederevo",
+       "city": "Smederevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jezava",
+       "city": "Smederevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFK Slavija Smederevo",
+       "city": "Smederevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vrbovac",
+       "city": "Vrbovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Međuopštinska liga Podunavlje B",
+     "at": [
+      44.22,
+      20.81
+     ],
+     "zona": "F",
+     "retro": 0,
+     "fam": "ZA",
+     "clubs": [
+      {
+       "name": "FK Proleter Jelovik",
+       "city": "Jelovik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vinča Topola",
+       "city": "Vinča (Šumadija)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Plaskovac",
+       "city": "Plaskovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Karađorđe Topola",
+       "city": "Topola",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Bare",
+       "city": "Bare",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jedinstvo Godačica",
+       "city": "Godačica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Cerovac 2013",
+       "city": "Cerovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Bukovac",
+       "city": "Mramorac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Beli orlovi Pridvorice",
+       "city": "Pridvorice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Udarnik Baničina",
+       "city": "Baničina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Novi Mladi borac",
+       "city": "Vodice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Palanka",
+       "city": "Smederevska Palanka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Badnjevac",
+       "city": "Badnjevac (Šumadija)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Međuopštinska liga Podunavlje C",
+     "at": [
+      44.31,
+      21.14
+     ],
+     "zona": "F",
+     "retro": 0,
+     "fam": "ZA",
+     "clubs": [
+      {
+       "name": "FK Sloga Milatovac",
+       "city": "Milatovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Proleter Mala Plana",
+       "city": "Mala Plana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jasenica Kruševo",
+       "city": "Kruševo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Morava Velika Plana",
+       "city": "Velika Plana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Bresje Superior",
+       "city": "Velika Plana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK AF Đokić",
+       "city": "Velika Plana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladi borac Veliko Orašje",
+       "city": "Veliko Orašje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Novo Selo",
+       "city": "Novo Selo (Podunavlje)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Obilić Staro Selo",
+       "city": "Staro Selo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Donja Livadica",
+       "city": "Donja Livadica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Borac Žabari",
+       "city": "Žabari",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Burovac",
+       "city": "Burovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Rudar Stamnica",
+       "city": "Stamnica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Međuopštinska liga Braničevo A",
+     "at": [
+      44.57,
+      21.14
+     ],
+     "zona": "F",
+     "retro": 0,
+     "fam": "ZA",
+     "clubs": [
+      {
+       "name": "FK Hajduk Veljko 1934",
+       "city": "Dobri Do",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Proleter Vranovo",
+       "city": "Vranovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Budućnost Mala Krsna",
+       "city": "Mala Krsna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Skobalj",
+       "city": "Skobalj",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Udarnik Lozovik",
+       "city": "Lozovik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Obilić Živice",
+       "city": "Živica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Polet Trnovče",
+       "city": "Trnovče",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Dunavac Petka",
+       "city": "Petka (Braničevo)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Napredak Poljana",
+       "city": "Poljana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Napredak 1934 Nabrđe",
+       "city": "Nabrđe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Zemljoradnik Trnjane",
+       "city": "Trnjane",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Dizel Bare",
+       "city": "Bare (Braničevo)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Stig 1955 Beranje",
+       "city": "Beranje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Međuopštinska liga Braničevo B",
+     "at": [
+      44.57,
+      21.6
+     ],
+     "zona": "F",
+     "retro": 0,
+     "fam": "ZA",
+     "clubs": [
+      {
+       "name": "OFK Šapine",
+       "city": "Šapine",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Desine",
+       "city": "Desine",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Žika Marković Uča Miljević",
+       "city": "Miljević",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Mustapić",
+       "city": "Mustapić",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jedinstvo Ljubinje",
+       "city": "Ljubinje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Basarac Mišljenovac",
+       "city": "Mišljenovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnički Požeženo",
+       "city": "Požeženo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Žitkovica",
+       "city": "Žitkovica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Zviždić Kučevo",
+       "city": "Kučevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Neresnica",
+       "city": "Neresnica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Pobeda Ševica",
+       "city": "Ševica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radenka",
+       "city": "Radenka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Polet Voluja",
+       "city": "Voluja",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Međuopštinska liga Raška A",
+     "at": [
+      43.43,
+      20.64
+     ],
+     "zona": "G",
+     "retro": 0,
+     "fam": "ZA",
+     "clubs": [
+      {
+       "name": "FK Trepča",
+       "city": "Kosovska Mitrovica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jedinstvo 2017 Tutin",
+       "city": "Tutin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFK Koštam Polje Delimeđe",
+       "city": "Delimeđe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Novi Pazar 1928",
+       "city": "Novi Pazar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mineral 2015 Rudno",
+       "city": "Rudno",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Devići",
+       "city": "Devići",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Student Vitez Studenica",
+       "city": "Studenica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost 1981 Štulac",
+       "city": "Štulac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vrnjci",
+       "city": "Vrnjci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jedinstvo Dragosinjci",
+       "city": "Dragosinjci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Bogutovačka Banja Bogutovac",
+       "city": "Bogutovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Borac Vraneši",
+       "city": "Vraneši",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Partizan Vrba",
+       "city": "Vrba",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Stubal",
+       "city": "Stubal (Raška)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Međuopštinska liga Raška B",
+     "at": [
+      43.8,
+      20.52
+     ],
+     "zona": "G",
+     "retro": 0,
+     "fam": "ZA",
+     "clubs": [
+      {
+       "name": "FK Jedinstvo Puhovo",
+       "city": "Puhovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Parmenac",
+       "city": "Parmenac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Slatina",
+       "city": "Slatina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Lazac",
+       "city": "Lazac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Lunjevica",
+       "city": "Lunjevica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK BSK 2014 Bukovica",
+       "city": "Bukovica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Budućnost Samaila",
+       "city": "Samaila",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Vrdila",
+       "city": "Vrdila",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Tavnik",
+       "city": "Tavnik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Omladinac Drakčići",
+       "city": "Drakčići",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Braća Vuković Lađevci",
+       "city": "Lađevci",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Obrva",
+       "city": "Obrva",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Borac Borac",
+       "city": "Adrani",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Borac Adrani",
+       "city": "Adrani",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jovo Kursula Cvetke",
+       "city": "Cvetke",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Međuopštinska liga Raška C",
+     "at": [
+      43.77,
+      20.74
+     ],
+     "zona": "G",
+     "retro": 0,
+     "fam": "ZA",
+     "clubs": [
+      {
+       "name": "FK Apolon 2018 Kovači",
+       "city": "Kovači",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnički Kovači",
+       "city": "Kovači",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladi Radnik 1925 Grdica",
+       "city": "Grdica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Oplanići",
+       "city": "Oplanići",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Kraljevo",
+       "city": "Kraljevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Magnohrom",
+       "city": "Kraljevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Stara Čaršija Kraljevo",
+       "city": "Kraljevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Metalac Kraljevo",
+       "city": "Kraljevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Morava Sirča",
+       "city": "Sirča",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Šumadija Šumarice",
+       "city": "Šumarice",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Lasta Vitkovac",
+       "city": "Vitkovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Milakovac 2018 Milakovac",
+       "city": "Milakovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Zvezda Čukojevac",
+       "city": "Čukojevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vodojaža",
+       "city": "Grošnica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Slavija Kragujevac",
+       "city": "Kragujevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Druga rasinska liga A",
+     "at": [
+      43.47,
+      21.21
+     ],
+     "zona": "H",
+     "retro": 0,
+     "fam": "IS",
+     "clubs": [
+      {
+       "name": "FK Donji Kopaonik Razbojna",
+       "city": "Razbojna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK FUD",
+       "city": "Brus",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Majdevo",
+       "city": "Majdevo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Garevina",
+       "city": "Garevina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloga Dašnica",
+       "city": "Dašnica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Naupare",
+       "city": "Naupare",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sebečevac",
+       "city": "Sebečevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Meševo",
+       "city": "Meševo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Knez Lazar Veliki Šiljegovac",
+       "city": "Veliki Šiljegovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Žabare",
+       "city": "Žabare",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Beli orlovi",
+       "city": "Tobolac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Druga rasinska liga B",
+     "at": [
+      43.62,
+      21.18
+     ],
+     "zona": "H",
+     "retro": 0,
+     "fam": "IS",
+     "clubs": [
+      {
+       "name": "FK Stari Trstenik",
+       "city": "Stari Trstenik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Dedina",
+       "city": "Dedina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Borac Bivolje",
+       "city": "Bivolje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Ribnik",
+       "city": "Ribnik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Kamenorezac Dublje",
+       "city": "Dublje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Gradina Pejovac",
+       "city": "Trstenik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Gradina Trstenik",
+       "city": "Trstenik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK BSK Bela Voda",
+       "city": "Bela Voda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Velika Drenova",
+       "city": "Velika Drenova",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Ušće Grad Stalać",
+       "city": "Stalać",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Trudbenik Stalać",
+       "city": "Stalać",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Međuopštinska liga Pomoravlje",
+     "at": [
+      43.85,
+      21.27
+     ],
+     "zona": "H",
+     "retro": 0,
+     "fam": "IS",
+     "clubs": [
+      {
+       "name": "FK Polet 57 Milutovac",
+       "city": "Milutovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Varvarin",
+       "city": "Varvarin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Toljevac",
+       "city": "Toljevac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Vorac Gornji Katun",
+       "city": "Gornji Katun",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK 14. Oktobar",
+       "city": "Izbenica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Juhor Obrež",
+       "city": "Obrež",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Šumadija Trešnjevica",
+       "city": "Trešnjevica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK 13. april",
+       "city": "Lomnica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Kolare",
+       "city": "Kolare",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Dragocvet",
+       "city": "Dragocvet",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Partizan Glogovac",
+       "city": "Glogovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Rudar Plažane",
+       "city": "Plažane",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Međuopštinska liga Jablanica A",
+     "at": [
+      42.89,
+      21.86
+     ],
+     "zona": "J",
+     "retro": 0,
+     "fam": "IS",
+     "clubs": [
+      {
+       "name": "FK Brezovica (Kosovo)",
+       "city": "Brezovica (Kosovo)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Jedinstvo Grdelica",
+       "city": "Grdelica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnik Sušica 2012",
+       "city": "Kukulovce",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sušica Kukulovce",
+       "city": "Kukulovce",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Gradac",
+       "city": "Konopnica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Todorovce",
+       "city": "Todorovce",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Atletiko Donja Jajina",
+       "city": "Donja Jajina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Veliko Trnjane",
+       "city": "Veliko Trnjane",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnički Pertate",
+       "city": "Pertate",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Radnički",
+       "city": "Pertate",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Batulovce",
+       "city": "Batulovce",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Marjan Mala Biljanica",
+       "city": "Mala Biljanica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Mladost Donja Lakošnica",
+       "city": "Donja Lakošnica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Međuopštinska liga Jablanica B",
+     "at": [
+      43.02,
+      21.89
+     ],
+     "zona": "J",
+     "retro": 0,
+     "fam": "IS",
+     "clubs": [
+      {
+       "name": "FK Real Donja Jajina",
+       "city": "Donja Jajina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Omladinac Donje Sinkovce",
+       "city": "Donje Sinkovce",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Bratstvo Bratmilovce",
+       "city": "Bratmilovce",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Milanovo",
+       "city": "Milanovo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Lemind 1953",
+       "city": "Leskovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFK Morava",
+       "city": "Leskovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Navalin",
+       "city": "Navalin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK BSK Belanovce",
+       "city": "Belanovce",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Napredak Bogojevce",
+       "city": "Bogojevce",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Železničar Brestovac",
+       "city": "Brestovac",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Šumadija Razgojna",
+       "city": "Razgojna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Marjan MB",
+       "city": "Mala Biljanica",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Moravac",
+       "city": "Pečenjevce",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Sloboda Donje Brijanje",
+       "city": "Donje Brijanje",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    }
+   ]
   }
  ],
  "cups": [
@@ -345,7 +7632,7 @@
   }
  ],
  "youth": "Omladinska liga (U19) and Kadetska liga (U17).",
- "notes": "League reduces from 14 to 12 clubs for 2027/28. European spots not stated on source page. Winter break mid December - early February. Prva liga (level 2) club list from the 2026-27 Wikipedia page. Serbian League (level 3, 4 regional groups: Belgrade, Vojvodina, East, West) kept as structure only.",
+ "notes": "League reduces from 14 to 12 clubs for 2027/28. European spots not stated on source page. Winter break mid December - early February. Prva liga (level 2) club list from the 2026-27 Wikipedia page. V.0.178.0: dalla Srpska liga in giu i club veri, da sr.wikipedia.org, chiusi per le undici zone. Srpska liga 2026/27 completa; zone Drina, Dunav e Morava 2026/27; le altre zone composte dagli elenchi fra il 2023/24 e il 2025/26, dalle retrocesse e dalle vincenti delle leghe distrettuali (Istok anche con club piu vecchi). Leghe distrettuali: 2026/27 per Belgrado A-B-C, Sombor, Zlatibor, Kolubara, Mačva, Podunavlje, Raška, Moravica, Kragujevac, Rasina, Nišava, Niš; 2025/26 Braničevo e Šumadija; 2024/25 Pomoravlje; 2016-2022 per Zrenjanin, Pančevo, Subotica, Novi Sad, Sremska Mitrovica, Bor, Zaječar, Pirot, Jablanica, Toplica, Pčinja, completate con club che vi hanno giocato. Le leghe intercomunali sono club veri (2016-2026) raggruppati per vicinanza, NON i gironi reali, e mancano nelle zone Vojvođanska liga Jug, Zona Istok, Zona Centar. I club del Kosovo della federazione serba stanno nella Zona Jug. 39 localita approssimate. Colori, stadi e capienze mancanti.",
  "youthLeagues": [
   {
    "name": "Omladinska liga Srbije",
@@ -380,5 +7667,6 @@
    "format": "Regional youth leagues"
   }
  ],
- "youthNotes": "Serbian categories: predpetlići (U11), petlići (U13), pioniri (U15), kadeti (U17), omladinci (U19). Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
+ "youthNotes": "Serbian categories: predpetlići (U11), petlići (U13), pioniri (U15), kadeti (U17), omladinci (U19). Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27.",
+ "rv": 1
 }
