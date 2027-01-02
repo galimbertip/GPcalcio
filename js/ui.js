@@ -1647,6 +1647,7 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
   return h + `<div class="card" style="margin-top:14px"><h3>Il sistema del mister</h3><div class="kv"><span>Quanto lo conosci</span><span>${effBar(p.sysU)}</span></div><p class="mute" style="font-size:.8rem;margin:6px 0 0">Cresce ogni settimana in cui ti alleni con lui, più in fretta se sai prendere buone decisioni. Chi conosce il sistema rende un po' di più in partita. Con un mister nuovo si riparte.</p></div>`; }; }
 /* V.0.34.0: all'avvio, dopo un aggiornamento, cosa è cambiato */
 const GP_NEWS = [
+  ['V.0.185.0', ['Arabia Saudita: Second, Third e Fourth Division hanno quasi novanta squadre vere.', 'Nella scheda delle squadre saudite c’è anche la provincia.']],
   ['V.0.184.0', ['Stati Uniti: USL League Two, NPSL, UPSL e le leghe regionali hanno più di settecento squadre vere, dal Maine alla California.', 'Le città americane con lo stesso nome ora si distinguono: Portland nel Maine non è più quella dell’Oregon.']],
   ['V.0.183.0', ['Giappone: dalla Japan Football League in giù ci sono più di duecentocinquanta squadre vere, da Hokkaidō a Okinawa, con i nove campionati regionali.', 'Se stai già giocando in Giappone, il tuo campionato si riempie di avversari veri della tua regione. La tua squadra non cambia.']],
   ['V.0.182.0', ['Messico: dalla Liga TDP in giù ci sono quasi seicento squadre vere, da Tijuana a Cancún, divise per zona.', 'Se stai già giocando in Messico, il tuo campionato si riempie di avversari veri della tua zona. La tua squadra non cambia.']],

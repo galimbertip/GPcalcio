@@ -1,0 +1,437 @@
+{
+"Abha": [
+18.22,
+42.5,
+"Asir"
+],
+"Abu Arish": [
+16.97,
+42.84,
+"Jizan"
+],
+"Ad-Dilam": [
+23.98,
+47.16,
+"Riyadh"
+],
+"Afif": [
+23.91,
+42.88,
+"Riyadh"
+],
+"Ahad Rafidah": [
+18.2,
+42.82,
+"Asir"
+],
+"Al Atawlah": [
+20.27,
+41.36,
+"al-Baha"
+],
+"Al Khurmah": [
+29.97,
+40.2,
+"Mecca"
+],
+"Al Majma'ah": [
+25.9,
+45.35,
+"Riyadh"
+],
+"Al Masgi": [
+18.05,
+42.74,
+"Asir"
+],
+"Al Mithnab": [
+25.86,
+44.22,
+"al-Qasim"
+],
+"Al Nairyah": [
+27.47,
+48.49,
+"Provincia Orientale"
+],
+"Al Qunfudhah": [
+19.13,
+41.08,
+"Mecca"
+],
+"Al Qwarah": [
+26.8,
+43.5,
+"al-Qasim"
+],
+"Al Wajh": [
+26.24,
+36.47,
+"Tabuk"
+],
+"Al-Awamiyah": [
+26.58,
+49.99,
+"Provincia Orientale"
+],
+"Al-Bukayriyah": [
+26.14,
+43.66,
+"al-Qasim"
+],
+"Al-Hasa": [
+25.38,
+49.59,
+"Provincia Orientale"
+],
+"Al-Kharj": [
+24.06,
+47.58,
+"Riyadh"
+],
+"Al-Mubarraz": [
+25.41,
+49.59,
+"Provincia Orientale"
+],
+"Al-Muzahmiyya": [
+24.48,
+46.26,
+"Riyadh"
+],
+"Al-Oyoun": [
+25.6,
+49.57,
+"Provincia Orientale"
+],
+"Al-Salamiyah": [
+24.2,
+47.3,
+"Riyadh"
+],
+"Al-Ula": [
+26.62,
+37.92,
+"Medina"
+],
+"Al-Uyayna": [
+24.9,
+46.39,
+"Riyadh"
+],
+"Al-Zulfi": [
+26.3,
+44.8,
+"Riyadh"
+],
+"Aljish": [
+26.51,
+49.99,
+"Provincia Orientale"
+],
+"Ar Rass": [
+25.87,
+43.5,
+"al-Qasim"
+],
+"Arar": [
+30.97,
+41.01,
+"Confini Settentrionali"
+],
+"Asyah": [
+27.57,
+44.25,
+"al-Qasim"
+],
+"Badr": [
+23.77,
+38.8,
+"Medina"
+],
+"Baish": [
+17.37,
+42.54,
+"Jizan"
+],
+"Baljurashi": [
+19.86,
+41.56,
+"al-Baha"
+],
+"Baqaa": [
+27.89,
+42.41,
+"Ha’il"
+],
+"Bisha": [
+20.0,
+42.61,
+"Asir"
+],
+"Buraidah": [
+26.33,
+43.97,
+"al-Qasim"
+],
+"Dammam": [
+26.43,
+50.1,
+"Provincia Orientale"
+],
+"Dawadmi": [
+24.51,
+44.34,
+"Riyadh"
+],
+"Dhurma": [
+24.61,
+46.15,
+"Riyadh"
+],
+"Diriyah": [
+24.73,
+46.57,
+"Riyadh"
+],
+"Dumat al-Jandal": [
+29.81,
+39.87,
+"al-Jawf"
+],
+"Farasan Island": [
+16.7,
+42.12,
+"Jizan"
+],
+"Ha'il": [
+27.52,
+41.69,
+"Ha’il"
+],
+"Hafar al-Batin": [
+28.43,
+45.97,
+"Provincia Orientale"
+],
+"Haql": [
+29.29,
+34.95,
+"Tabuk"
+],
+"Harmah": [
+25.93,
+45.32,
+"Riyadh"
+],
+"Hotat Sudair": [
+25.53,
+45.63,
+"Riyadh"
+],
+"Huraymila": [
+25.12,
+46.1,
+"Riyadh"
+],
+"Jeddah": [
+21.54,
+39.17,
+"Mecca"
+],
+"Jizan": [
+16.89,
+42.57,
+"Jizan"
+],
+"Jubail": [
+27.0,
+49.66,
+"Provincia Orientale"
+],
+"Jubbah": [
+28.01,
+40.94,
+"Ha’il"
+],
+"Khafji": [
+28.43,
+48.49,
+"Provincia Orientale"
+],
+"Khamis Mushait": [
+18.31,
+42.73,
+"Asir"
+],
+"Khaybar": [
+25.69,
+39.29,
+"Medina"
+],
+"Khobar": [
+26.28,
+50.21,
+"Provincia Orientale"
+],
+"Mahd adh Dhahab": [
+23.5,
+40.86,
+"Medina"
+],
+"Majmaah": [
+25.9,
+45.34,
+"Riyadh"
+],
+"Mawqaq": [
+27.38,
+41.18,
+"Ha’il"
+],
+"Mecca": [
+21.43,
+39.83,
+"Mecca"
+],
+"Medina": [
+24.47,
+39.6,
+"Medina"
+],
+"Muhayil": [
+18.55,
+42.05,
+"Asir"
+],
+"Najran": [
+17.49,
+44.13,
+"Najran"
+],
+"Qaisumah": [
+28.31,
+46.13,
+"Provincia Orientale"
+],
+"Qaryat al-Ulya": [
+27.55,
+47.69,
+"Provincia Orientale"
+],
+"Qatif": [
+26.48,
+50.04,
+"Provincia Orientale"
+],
+"Qilwah": [
+19.95,
+41.25,
+"al-Baha"
+],
+"Rabigh": [
+22.8,
+39.03,
+"Mecca"
+],
+"Ras Tanura": [
+26.71,
+50.06,
+"Provincia Orientale"
+],
+"Raudat Sudair": [
+25.6,
+45.47,
+"Riyadh"
+],
+"Riyadh": [
+24.71,
+46.68,
+"Riyadh"
+],
+"Sabya": [
+17.15,
+42.63,
+"Jizan"
+],
+"Safwa": [
+26.65,
+49.95,
+"Provincia Orientale"
+],
+"Saihat": [
+26.48,
+50.04,
+"Provincia Orientale"
+],
+"Sajir": [
+25.19,
+44.6,
+"Riyadh"
+],
+"Sakakah": [
+29.97,
+40.21,
+"al-Jawf"
+],
+"Samtah": [
+16.6,
+42.94,
+"Jizan"
+],
+"Shaqra": [
+25.25,
+45.25,
+"Riyadh"
+],
+"Sharurah": [
+17.48,
+47.12,
+"Najran"
+],
+"Ta'if": [
+21.44,
+40.5,
+"Mecca"
+],
+"Tabuk": [
+28.38,
+36.57,
+"Tabuk"
+],
+"Tarout Island": [
+26.56,
+50.05,
+"Provincia Orientale"
+],
+"Thadig": [
+25.28,
+45.87,
+"Riyadh"
+],
+"Turubah": [
+21.21,
+41.62,
+"Mecca"
+],
+"Umluj": [
+25.05,
+37.27,
+"Tabuk"
+],
+"Unaizah": [
+26.08,
+43.99,
+"al-Qasim"
+],
+"Wadi ad-Dawasir": [
+20.45,
+44.85,
+"Riyadh"
+],
+"Yanbu": [
+24.02,
+38.19,
+"Medina"
+]
+}
