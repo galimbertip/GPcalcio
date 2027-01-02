@@ -1,0 +1,2557 @@
+{
+"Akron": [
+41.08,
+-81.52,
+"Ohio"
+],
+"Albany": [
+42.65,
+-73.76,
+"stato di New York"
+],
+"Albuquerque": [
+35.08,
+-106.65,
+"Nuovo Messico"
+],
+"Alexandria": [
+38.8,
+-77.05,
+"Virginia"
+],
+"Alexandria (Louisiana)": [
+31.31,
+-92.45,
+"Louisiana"
+],
+"Allen": [
+33.1,
+-96.67,
+"Texas"
+],
+"Allentown": [
+40.61,
+-75.49,
+"Pennsylvania"
+],
+"Anderson": [
+34.5,
+-82.65,
+"Carolina del Sud"
+],
+"Ann Arbor": [
+42.28,
+-83.74,
+"Michigan"
+],
+"Annapolis": [
+38.98,
+-76.49,
+"Maryland"
+],
+"Ansonia": [
+41.35,
+-73.08,
+"Connecticut"
+],
+"Apple Valley": [
+34.5,
+-117.19,
+"California"
+],
+"Appleton": [
+44.26,
+-88.42,
+"Wisconsin"
+],
+"Arlington": [
+32.74,
+-97.11,
+"Texas"
+],
+"Arlington (Virginia)": [
+38.88,
+-77.1,
+"Virginia"
+],
+"Arvada": [
+39.8,
+-105.09,
+"Colorado"
+],
+"Asheville": [
+35.6,
+-82.55,
+"Carolina del Nord"
+],
+"Athens (Texas)": [
+32.2,
+-95.86,
+"Texas"
+],
+"Atlanta": [
+33.75,
+-84.39,
+"Georgia"
+],
+"Auburn Hills": [
+42.69,
+-83.23,
+"Michigan"
+],
+"Aurora": [
+39.73,
+-104.83,
+"Colorado"
+],
+"Aurora (Illinois)": [
+41.76,
+-88.32,
+"Illinois"
+],
+"Austin": [
+30.27,
+-97.74,
+"Texas"
+],
+"Avon": [
+41.45,
+-82.04,
+"Ohio"
+],
+"Babcock Ranch": [
+26.8,
+-81.75,
+"Florida"
+],
+"Baltimore": [
+39.29,
+-76.61,
+"Maryland"
+],
+"Baton Rouge": [
+30.44,
+-91.19,
+"Louisiana"
+],
+"Bayville": [
+39.91,
+-74.15,
+"New Jersey"
+],
+"Beaumont": [
+30.09,
+-94.1,
+"Texas"
+],
+"Belleville": [
+38.52,
+-89.98,
+"Illinois"
+],
+"Bellevue": [
+47.61,
+-122.2,
+"stato di Washington"
+],
+"Bellevue (Nebraska)": [
+41.14,
+-95.89,
+"Nebraska"
+],
+"Bennington": [
+41.36,
+-96.16,
+"Nebraska"
+],
+"Berea": [
+41.37,
+-81.85,
+"Ohio"
+],
+"Bethesda": [
+38.98,
+-77.1,
+"Maryland"
+],
+"Bethlehem": [
+40.63,
+-75.37,
+"Pennsylvania"
+],
+"Birmingham": [
+33.52,
+-86.8,
+"Alabama"
+],
+"Bladensburg": [
+38.94,
+-76.93,
+"Maryland"
+],
+"Blaine": [
+45.16,
+-93.23,
+"Minnesota"
+],
+"Boca Raton": [
+26.36,
+-80.08,
+"Florida"
+],
+"Boiling Springs": [
+35.05,
+-81.98,
+"Carolina del Sud"
+],
+"Boone": [
+36.22,
+-81.67,
+"Carolina del Nord"
+],
+"Boston": [
+42.36,
+-71.06,
+"Massachusetts"
+],
+"Boulder": [
+40.01,
+-105.27,
+"Colorado"
+],
+"Bowleys Quarters": [
+39.34,
+-76.39,
+"Maryland"
+],
+"Bowling Green": [
+36.99,
+-86.44,
+"Kentucky"
+],
+"Boyds": [
+39.18,
+-77.31,
+"Maryland"
+],
+"Boynton Beach": [
+26.53,
+-80.07,
+"Florida"
+],
+"Brandon": [
+27.94,
+-82.29,
+"Florida"
+],
+"Brentwood": [
+37.93,
+-121.7,
+"California"
+],
+"Bridgeport": [
+41.18,
+-73.19,
+"Connecticut"
+],
+"Bridgeview": [
+41.75,
+-87.8,
+"Illinois"
+],
+"Brighton": [
+42.53,
+-83.78,
+"Michigan"
+],
+"Bristol": [
+41.68,
+-71.27,
+"Rhode Island"
+],
+"Bristol (Virginia)": [
+36.6,
+-82.19,
+"Virginia"
+],
+"Brockton": [
+42.08,
+-71.02,
+"Massachusetts"
+],
+"Brooklyn Park": [
+45.09,
+-93.36,
+"Minnesota"
+],
+"Brownsville": [
+25.9,
+-97.5,
+"Texas"
+],
+"Bryan": [
+30.67,
+-96.37,
+"Texas"
+],
+"Buffalo": [
+42.89,
+-78.88,
+"stato di New York"
+],
+"Burlington": [
+36.1,
+-79.44,
+"Carolina del Nord"
+],
+"Burlington (Iowa)": [
+40.81,
+-91.11,
+"Iowa"
+],
+"Burlington (Vermont)": [
+44.48,
+-73.21,
+"Vermont"
+],
+"Burnaby": [
+49.25,
+-122.98,
+""
+],
+"Burnsville": [
+44.77,
+-93.28,
+"Minnesota"
+],
+"Canonsburg": [
+40.26,
+-80.19,
+"Pennsylvania"
+],
+"Canton": [
+40.8,
+-81.38,
+"Ohio"
+],
+"Canton (Georgia)": [
+34.24,
+-84.49,
+"Georgia"
+],
+"Cape Coral": [
+26.56,
+-81.95,
+"Florida"
+],
+"Carlsbad": [
+33.16,
+-117.35,
+"California"
+],
+"Carrollton": [
+32.95,
+-96.89,
+"Texas"
+],
+"Carson": [
+33.83,
+-118.28,
+"California"
+],
+"Carteret": [
+40.58,
+-74.23,
+"New Jersey"
+],
+"Cartersville": [
+34.17,
+-84.8,
+"Georgia"
+],
+"Cary": [
+35.79,
+-78.78,
+"Carolina del Nord"
+],
+"Cedar City": [
+37.68,
+-113.06,
+"Utah"
+],
+"Cedar Rapids": [
+42.01,
+-91.64,
+"Iowa"
+],
+"Celina": [
+33.32,
+-96.78,
+"Texas"
+],
+"Central Islip": [
+40.79,
+-73.2,
+"stato di New York"
+],
+"Chambersburg": [
+39.94,
+-77.66,
+"Pennsylvania"
+],
+"Chapel Hill": [
+35.91,
+-79.06,
+"Carolina del Nord"
+],
+"Charleston": [
+32.78,
+-79.93,
+"Carolina del Sud"
+],
+"Charlotte": [
+35.23,
+-80.84,
+"Carolina del Nord"
+],
+"Charlottesville": [
+38.03,
+-78.48,
+"Virginia"
+],
+"Chattanooga": [
+35.05,
+-85.31,
+"Tennessee"
+],
+"Chesapeake": [
+36.82,
+-76.27,
+"Virginia"
+],
+"Chester": [
+39.85,
+-75.36,
+"Pennsylvania"
+],
+"Cheswick": [
+40.54,
+-79.8,
+"Pennsylvania"
+],
+"Chicago": [
+41.85,
+-87.65,
+"Illinois"
+],
+"Chula Vista": [
+32.64,
+-117.08,
+"California"
+],
+"Cincinnati": [
+39.13,
+-84.51,
+"Ohio"
+],
+"Clawson": [
+42.53,
+-83.15,
+"Michigan"
+],
+"Clayton": [
+35.65,
+-78.46,
+"Carolina del Nord"
+],
+"Clearwater": [
+27.97,
+-82.8,
+"Florida"
+],
+"Cleveland": [
+41.5,
+-81.7,
+"Ohio"
+],
+"Cleveland (Tennessee)": [
+35.16,
+-84.88,
+"Tennessee"
+],
+"Clifton": [
+40.86,
+-74.16,
+"New Jersey"
+],
+"Clinton": [
+32.34,
+-90.32,
+"Mississippi"
+],
+"Colorado Springs": [
+38.83,
+-104.82,
+"Colorado"
+],
+"Columbia": [
+34.0,
+-81.03,
+"Carolina del Sud"
+],
+"Columbia (Maryland)": [
+39.24,
+-76.84,
+"Maryland"
+],
+"Columbia (Missouri)": [
+38.95,
+-92.33,
+"Missouri"
+],
+"Columbus": [
+39.96,
+-83.0,
+"Ohio"
+],
+"Columbus (Georgia)": [
+32.46,
+-84.99,
+"Georgia"
+],
+"Commerce City": [
+39.81,
+-104.93,
+"Colorado"
+],
+"Connecticut": [
+41.5,
+-72.8,
+"Connecticut"
+],
+"Conroe": [
+30.31,
+-95.46,
+"Texas"
+],
+"Corpus Christi": [
+27.8,
+-97.4,
+"Texas"
+],
+"Creve Coeur": [
+38.66,
+-90.42,
+"Missouri"
+],
+"Crystal Lake": [
+42.24,
+-88.32,
+"Illinois"
+],
+"Dallas": [
+32.78,
+-96.81,
+"Texas"
+],
+"Dallas (Georgia)": [
+33.92,
+-84.84,
+"Georgia"
+],
+"Danbury": [
+41.39,
+-73.45,
+"Connecticut"
+],
+"Daphne": [
+30.6,
+-87.9,
+"Alabama"
+],
+"Davie": [
+26.06,
+-80.23,
+"Florida"
+],
+"Davis": [
+38.54,
+-121.74,
+"California"
+],
+"Dayton": [
+39.76,
+-84.19,
+"Ohio"
+],
+"DeKalb": [
+41.93,
+-88.75,
+"Illinois"
+],
+"DeLand": [
+29.03,
+-81.3,
+"Florida"
+],
+"Dearborn": [
+42.32,
+-83.18,
+"Michigan"
+],
+"Denton": [
+33.21,
+-97.13,
+"Texas"
+],
+"Denver": [
+39.74,
+-104.98,
+"Colorado"
+],
+"Des Moines": [
+41.6,
+-93.61,
+"Iowa"
+],
+"Detroit": [
+42.33,
+-83.05,
+"Michigan"
+],
+"Dexter": [
+42.34,
+-83.89,
+"Michigan"
+],
+"Dodge City": [
+37.75,
+-100.02,
+"Kansas"
+],
+"Doral": [
+25.82,
+-80.36,
+"Florida"
+],
+"Dorchester": [
+42.3,
+-71.07,
+"Massachusetts"
+],
+"Dothan": [
+31.22,
+-85.39,
+"Alabama"
+],
+"Dublin (California)": [
+37.7,
+-121.94,
+"California"
+],
+"Duluth": [
+46.78,
+-92.11,
+"Minnesota"
+],
+"Dunbar": [
+38.36,
+-81.74,
+"Virginia Occidentale"
+],
+"Durham": [
+35.99,
+-78.9,
+"Carolina del Nord"
+],
+"East Ridge": [
+35.01,
+-85.25,
+"Tennessee"
+],
+"Eau Claire": [
+44.81,
+-91.5,
+"Wisconsin"
+],
+"Egg Harbor Township": [
+39.38,
+-74.61,
+"New Jersey"
+],
+"El Mirage": [
+33.61,
+-112.32,
+"Arizona"
+],
+"El Paso": [
+31.76,
+-106.49,
+"Texas"
+],
+"Emory": [
+36.77,
+-81.84,
+"Virginia"
+],
+"Emporia": [
+38.4,
+-96.18,
+"Kansas"
+],
+"Epping": [
+43.03,
+-71.07,
+"New Hampshire"
+],
+"Erie": [
+42.13,
+-80.09,
+"Pennsylvania"
+],
+"Evanston": [
+42.04,
+-87.69,
+"Illinois"
+],
+"Evansville": [
+37.97,
+-87.56,
+"Indiana"
+],
+"Everett": [
+42.41,
+-71.05,
+"Massachusetts"
+],
+"Fairfax": [
+38.85,
+-77.31,
+"Virginia"
+],
+"Fairview": [
+33.16,
+-96.63,
+"Texas"
+],
+"Fall River": [
+41.7,
+-71.16,
+"Massachusetts"
+],
+"Falls Church": [
+38.88,
+-77.17,
+"Virginia"
+],
+"Fargo": [
+46.88,
+-96.79,
+"Dakota del Nord"
+],
+"Fitchburg": [
+42.58,
+-71.8,
+"Massachusetts"
+],
+"Flint": [
+43.01,
+-83.69,
+"Michigan"
+],
+"Floyds Knobs": [
+38.33,
+-85.88,
+"Indiana"
+],
+"Forest Grove": [
+45.52,
+-123.11,
+"Oregon"
+],
+"Fort Lauderdale": [
+26.12,
+-80.14,
+"Florida"
+],
+"Fort Myers": [
+26.62,
+-81.84,
+"Florida"
+],
+"Fort Wayne": [
+41.13,
+-85.13,
+"Indiana"
+],
+"Fort Worth": [
+32.73,
+-97.32,
+"Texas"
+],
+"Foxborough": [
+42.07,
+-71.25,
+"Massachusetts"
+],
+"Frederick": [
+39.41,
+-77.41,
+"Maryland"
+],
+"Fresno": [
+36.75,
+-119.77,
+"California"
+],
+"Frisco": [
+33.15,
+-96.82,
+"Texas"
+],
+"Fullerton": [
+33.87,
+-117.93,
+"California"
+],
+"Gainesville": [
+29.65,
+-82.32,
+"Florida"
+],
+"Garden City": [
+43.62,
+-116.24,
+"Idaho"
+],
+"Garfield": [
+40.88,
+-74.11,
+"New Jersey"
+],
+"Gastonia": [
+35.26,
+-81.19,
+"Carolina del Nord"
+],
+"Germantown": [
+39.17,
+-77.27,
+"Maryland"
+],
+"Gila Bend": [
+32.95,
+-112.72,
+"Arizona"
+],
+"Gilbert": [
+33.35,
+-111.79,
+"Arizona"
+],
+"Glastonbury": [
+41.71,
+-72.61,
+"Connecticut"
+],
+"Glen Allen": [
+37.67,
+-77.51,
+"Virginia"
+],
+"Glendale": [
+33.54,
+-112.19,
+"Arizona"
+],
+"Glenview": [
+42.07,
+-87.79,
+"Illinois"
+],
+"Goshen": [
+41.58,
+-85.83,
+"Indiana"
+],
+"Grand Rapids": [
+42.96,
+-85.67,
+"Michigan"
+],
+"Grandview": [
+38.89,
+-94.53,
+"Missouri"
+],
+"Great Falls": [
+39.0,
+-77.29,
+"Virginia"
+],
+"Great Mills": [
+38.24,
+-76.5,
+"Maryland"
+],
+"Greeley": [
+40.42,
+-104.71,
+"Colorado"
+],
+"Greensboro": [
+33.58,
+-83.18,
+"Georgia"
+],
+"Greenville": [
+34.85,
+-82.39,
+"Carolina del Sud"
+],
+"Greenville (North Carolina)": [
+35.61,
+-77.37,
+"Carolina del Nord"
+],
+"Guadalupe": [
+34.97,
+-120.57,
+"California"
+],
+"Gulfport": [
+30.37,
+-89.09,
+"Mississippi"
+],
+"Hagerstown": [
+39.64,
+-77.72,
+"Maryland"
+],
+"Hammond": [
+41.58,
+-87.5,
+"Indiana"
+],
+"Harlingen": [
+26.19,
+-97.7,
+"Texas"
+],
+"Harrisburg": [
+40.27,
+-76.88,
+"Pennsylvania"
+],
+"Harrisburg (North Carolina)": [
+35.32,
+-80.66,
+"Carolina del Nord"
+],
+"Harrison": [
+40.75,
+-74.16,
+"New Jersey"
+],
+"Harrisonburg": [
+38.45,
+-78.87,
+"Virginia"
+],
+"Hartford": [
+41.76,
+-72.69,
+"Connecticut"
+],
+"Hattiesburg": [
+31.33,
+-89.29,
+"Mississippi"
+],
+"Hempstead": [
+40.71,
+-73.62,
+"stato di New York"
+],
+"Henderson": [
+37.84,
+-87.59,
+"Kentucky"
+],
+"Hendersonville": [
+36.3,
+-86.62,
+"Tennessee"
+],
+"Herndon": [
+38.97,
+-77.39,
+"Virginia"
+],
+"Herriman": [
+40.51,
+-112.03,
+"Utah"
+],
+"Hershey": [
+40.29,
+-76.65,
+"Pennsylvania"
+],
+"Hickory": [
+35.73,
+-81.34,
+"Carolina del Nord"
+],
+"High Point": [
+35.96,
+-80.01,
+"Carolina del Nord"
+],
+"Highland Heights": [
+39.03,
+-84.45,
+"Kentucky"
+],
+"Hilmar": [
+37.41,
+-120.85,
+"California"
+],
+"Hoboken": [
+40.74,
+-74.03,
+"New Jersey"
+],
+"Holland": [
+42.79,
+-86.11,
+"Michigan"
+],
+"Holly Springs": [
+35.65,
+-78.83,
+"Carolina del Nord"
+],
+"Holmdel": [
+40.35,
+-74.18,
+"New Jersey"
+],
+"Houston": [
+29.76,
+-95.36,
+"Texas"
+],
+"Huntsville": [
+34.73,
+-86.59,
+"Alabama"
+],
+"Imlay City": [
+43.02,
+-83.08,
+"Michigan"
+],
+"Indianapolis": [
+39.77,
+-86.16,
+"Indiana"
+],
+"Indio": [
+33.72,
+-116.22,
+"California"
+],
+"Irvine": [
+33.67,
+-117.82,
+"California"
+],
+"Jackson": [
+32.3,
+-90.18,
+"Mississippi"
+],
+"Jackson (Tennessee)": [
+35.61,
+-88.81,
+"Tennessee"
+],
+"Jacksonville": [
+30.33,
+-81.66,
+"Florida"
+],
+"Jefferson": [
+34.12,
+-83.57,
+"Georgia"
+],
+"Jefferson City": [
+38.58,
+-92.17,
+"Missouri"
+],
+"Johnson City": [
+36.31,
+-82.35,
+"Tennessee"
+],
+"Joliet": [
+41.53,
+-88.08,
+"Illinois"
+],
+"Kalamazoo": [
+42.29,
+-85.59,
+"Michigan"
+],
+"Kansas City": [
+39.1,
+-94.58,
+"Missouri"
+],
+"Kansas City (Kansas)": [
+39.11,
+-94.63,
+"Kansas"
+],
+"Katy": [
+29.79,
+-95.82,
+"Texas"
+],
+"Kenner": [
+29.99,
+-90.24,
+"Louisiana"
+],
+"Kennesaw": [
+34.02,
+-84.62,
+"Georgia"
+],
+"Kent": [
+47.38,
+-122.23,
+"stato di Washington"
+],
+"Killeen": [
+31.12,
+-97.73,
+"Texas"
+],
+"Kingston": [
+41.93,
+-74.0,
+"stato di New York"
+],
+"Kirkwood": [
+38.58,
+-90.41,
+"Missouri"
+],
+"Kissimmee": [
+28.3,
+-81.42,
+"Florida"
+],
+"Knoxville": [
+35.96,
+-83.92,
+"Tennessee"
+],
+"Kyle": [
+29.99,
+-97.88,
+"Texas"
+],
+"La Mirada": [
+33.92,
+-118.01,
+"California"
+],
+"La Vista": [
+41.18,
+-96.03,
+"Nebraska"
+],
+"LaGrange": [
+33.04,
+-85.03,
+"Georgia"
+],
+"Lafayette": [
+30.22,
+-92.02,
+"Louisiana"
+],
+"Laguna Niguel": [
+33.52,
+-117.71,
+"California"
+],
+"Lakeland": [
+28.04,
+-81.95,
+"Florida"
+],
+"Lakeville": [
+44.65,
+-93.24,
+"Minnesota"
+],
+"Lakeway": [
+30.36,
+-97.98,
+"Texas"
+],
+"Lakewood Ranch": [
+27.42,
+-82.39,
+"Florida"
+],
+"Lancaster": [
+34.7,
+-118.14,
+"California"
+],
+"Lancaster (Pennsylvania)": [
+40.04,
+-76.31,
+"Pennsylvania"
+],
+"Lansing": [
+42.73,
+-84.56,
+"Michigan"
+],
+"Laredo": [
+27.51,
+-99.51,
+"Texas"
+],
+"Largo": [
+27.91,
+-82.79,
+"Florida"
+],
+"Las Cruces": [
+32.31,
+-106.78,
+"Nuovo Messico"
+],
+"Las Vegas": [
+36.17,
+-115.14,
+"Nevada"
+],
+"Lauderhill": [
+26.14,
+-80.21,
+"Florida"
+],
+"Laurel": [
+39.1,
+-76.85,
+"Maryland"
+],
+"Lawrence": [
+42.71,
+-71.16,
+"Massachusetts"
+],
+"Lawrence Township": [
+40.3,
+-74.73,
+"New Jersey"
+],
+"Lawrenceville": [
+33.96,
+-83.99,
+"Georgia"
+],
+"Lawrenceville (New Jersey)": [
+40.3,
+-74.73,
+"New Jersey"
+],
+"Layton": [
+41.06,
+-111.97,
+"Utah"
+],
+"Leavenworth": [
+39.31,
+-94.92,
+"Kansas"
+],
+"Lee's Summit": [
+38.91,
+-94.38,
+"Missouri"
+],
+"Leesburg": [
+39.12,
+-77.56,
+"Virginia"
+],
+"Lenexa": [
+38.95,
+-94.73,
+"Kansas"
+],
+"Leonardtown": [
+38.29,
+-76.64,
+"Maryland"
+],
+"Lewiston": [
+44.1,
+-70.21,
+"Maine"
+],
+"Lexington": [
+37.99,
+-84.48,
+"Kentucky"
+],
+"Libertyville": [
+42.28,
+-87.95,
+"Illinois"
+],
+"Lilburn": [
+33.89,
+-84.14,
+"Georgia"
+],
+"Lincoln": [
+40.8,
+-96.67,
+"Nebraska"
+],
+"Little Rock": [
+34.75,
+-92.29,
+"Arkansas"
+],
+"Livingston": [
+40.8,
+-74.31,
+"New Jersey"
+],
+"Livonia": [
+42.37,
+-83.35,
+"Michigan"
+],
+"Logan": [
+41.74,
+-111.83,
+"Utah"
+],
+"Long Beach": [
+33.77,
+-118.19,
+"California"
+],
+"Los Angeles": [
+34.05,
+-118.24,
+"California"
+],
+"Louisville": [
+38.25,
+-85.76,
+"Kentucky"
+],
+"Lowell": [
+42.63,
+-71.32,
+"Massachusetts"
+],
+"Lubbock": [
+33.58,
+-101.86,
+"Texas"
+],
+"Lucas": [
+33.08,
+-96.58,
+"Texas"
+],
+"Ludlow": [
+42.16,
+-72.48,
+"Massachusetts"
+],
+"Lynchburg": [
+37.41,
+-79.14,
+"Virginia"
+],
+"Lyndhurst": [
+40.81,
+-74.12,
+"New Jersey"
+],
+"Lynwood": [
+33.93,
+-118.21,
+"California"
+],
+"Macomb": [
+42.67,
+-82.92,
+"Michigan"
+],
+"Madison": [
+43.07,
+-89.4,
+"Wisconsin"
+],
+"Maitland": [
+28.63,
+-81.36,
+"Florida"
+],
+"Malden": [
+42.43,
+-71.07,
+"Massachusetts"
+],
+"Manchester": [
+43.0,
+-71.45,
+"New Hampshire"
+],
+"Mansfield": [
+32.56,
+-97.14,
+"Texas"
+],
+"Maple Valley": [
+47.39,
+-122.05,
+"stato di Washington"
+],
+"Marshfield": [
+44.67,
+-90.17,
+"Wisconsin"
+],
+"Maryland Heights": [
+38.71,
+-90.43,
+"Missouri"
+],
+"Matthews": [
+35.12,
+-80.72,
+"Carolina del Nord"
+],
+"McDonough": [
+33.45,
+-84.15,
+"Georgia"
+],
+"McKinney": [
+33.2,
+-96.62,
+"Texas"
+],
+"Mechanicsburg": [
+40.21,
+-77.01,
+"Pennsylvania"
+],
+"Medford": [
+39.9,
+-74.82,
+"New Jersey"
+],
+"Melbourne": [
+28.08,
+-80.61,
+"Florida"
+],
+"Memphis": [
+35.15,
+-90.05,
+"Tennessee"
+],
+"Mendon": [
+42.11,
+-71.55,
+"Massachusetts"
+],
+"Meridian": [
+39.54,
+-104.85,
+"Colorado"
+],
+"Mesa": [
+33.42,
+-111.82,
+"Arizona"
+],
+"Metuchen": [
+40.54,
+-74.36,
+"New Jersey"
+],
+"Miami": [
+25.77,
+-80.19,
+"Florida"
+],
+"Midland": [
+32.0,
+-102.08,
+"Texas"
+],
+"Milwaukee": [
+43.04,
+-87.91,
+"Wisconsin"
+],
+"Minneapolis": [
+44.98,
+-93.26,
+"Minnesota"
+],
+"Mint Hill": [
+35.18,
+-80.65,
+"Carolina del Nord"
+],
+"Miramar": [
+25.99,
+-80.23,
+"Florida"
+],
+"Mishawaka": [
+41.66,
+-86.16,
+"Indiana"
+],
+"Mobile": [
+30.69,
+-88.04,
+"Alabama"
+],
+"Modesto": [
+37.64,
+-121.0,
+"California"
+],
+"Monroe": [
+41.92,
+-83.4,
+"Michigan"
+],
+"Montclair": [
+40.83,
+-74.21,
+"New Jersey"
+],
+"Montclair (California)": [
+34.08,
+-117.69,
+"California"
+],
+"Montgomery": [
+32.37,
+-86.3,
+"Alabama"
+],
+"Montreal": [
+45.5,
+-73.57,
+""
+],
+"Montverde": [
+28.6,
+-81.67,
+"Florida"
+],
+"Moraga": [
+37.83,
+-122.13,
+"California"
+],
+"Morristown": [
+40.8,
+-74.48,
+"New Jersey"
+],
+"Mount Juliet": [
+36.2,
+-86.52,
+"Tennessee"
+],
+"Mount Pleasant": [
+32.79,
+-79.86,
+"Carolina del Sud"
+],
+"Mount Pleasant (Wisconsin)": [
+42.7,
+-87.86,
+"Wisconsin"
+],
+"Mount Vernon": [
+40.91,
+-73.84,
+"stato di New York"
+],
+"Muscatine": [
+41.42,
+-91.04,
+"Iowa"
+],
+"Napa": [
+38.3,
+-122.29,
+"California"
+],
+"Naperville": [
+41.79,
+-88.15,
+"Illinois"
+],
+"Naples": [
+26.14,
+-81.8,
+"Florida"
+],
+"Nashua": [
+42.77,
+-71.47,
+"New Hampshire"
+],
+"Nashville": [
+36.17,
+-86.78,
+"Tennessee"
+],
+"New Bedford": [
+41.64,
+-70.93,
+"Massachusetts"
+],
+"New Haven": [
+41.31,
+-72.93,
+"Connecticut"
+],
+"New Orleans": [
+29.95,
+-90.08,
+"Louisiana"
+],
+"New Rochelle": [
+40.91,
+-73.78,
+"stato di New York"
+],
+"New Smyrna Beach": [
+29.03,
+-80.93,
+"Florida"
+],
+"New York": [
+40.71,
+-74.01,
+"stato di New York"
+],
+"Newark": [
+40.74,
+-74.17,
+"New Jersey"
+],
+"Newburgh": [
+41.5,
+-74.01,
+"stato di New York"
+],
+"Newport": [
+41.49,
+-71.31,
+"Rhode Island"
+],
+"Newport News": [
+36.98,
+-76.43,
+"Virginia"
+],
+"Niagara Falls": [
+43.09,
+-79.06,
+"stato di New York"
+],
+"Norcross": [
+33.94,
+-84.21,
+"Georgia"
+],
+"Norfolk": [
+36.85,
+-76.29,
+"Virginia"
+],
+"Novi": [
+42.48,
+-83.48,
+"Michigan"
+],
+"Oakland": [
+37.8,
+-122.27,
+"California"
+],
+"Oaklyn": [
+39.9,
+-75.08,
+"New Jersey"
+],
+"Ocean City": [
+39.28,
+-74.57,
+"New Jersey"
+],
+"Ogden": [
+41.22,
+-111.97,
+"Utah"
+],
+"Oklahoma City": [
+35.47,
+-97.52,
+"Oklahoma"
+],
+"Old Saybrook": [
+41.29,
+-72.38,
+"Connecticut"
+],
+"Olympia": [
+47.04,
+-122.9,
+"stato di Washington"
+],
+"Omaha": [
+41.26,
+-95.94,
+"Nebraska"
+],
+"Orem": [
+40.3,
+-111.69,
+"Utah"
+],
+"Orlando": [
+28.54,
+-81.38,
+"Florida"
+],
+"Overland Park": [
+38.98,
+-94.67,
+"Kansas"
+],
+"Owings Mills": [
+39.42,
+-76.78,
+"Maryland"
+],
+"Oxnard": [
+34.2,
+-119.18,
+"California"
+],
+"Oxon Hill": [
+38.8,
+-76.99,
+"Maryland"
+],
+"Paducah": [
+37.08,
+-88.6,
+"Kentucky"
+],
+"Palmdale": [
+34.58,
+-118.12,
+"California"
+],
+"Panama City": [
+30.16,
+-85.66,
+"Florida"
+],
+"Panama City Beach": [
+30.18,
+-85.81,
+"Florida"
+],
+"Parkland": [
+26.31,
+-80.24,
+"Florida"
+],
+"Paterson": [
+40.92,
+-74.17,
+"New Jersey"
+],
+"Pawtucket": [
+41.88,
+-71.38,
+"Rhode Island"
+],
+"Pembroke Pines": [
+26.0,
+-80.22,
+"Florida"
+],
+"Pensacola": [
+30.42,
+-87.22,
+"Florida"
+],
+"Peoria": [
+40.69,
+-89.59,
+"Illinois"
+],
+"Petaluma": [
+38.23,
+-122.64,
+"California"
+],
+"Philadelphia": [
+39.95,
+-75.16,
+"Pennsylvania"
+],
+"Phoenix": [
+33.45,
+-112.07,
+"Arizona"
+],
+"Pineville": [
+35.08,
+-80.89,
+"Carolina del Nord"
+],
+"Pittsburgh": [
+40.44,
+-80.0,
+"Pennsylvania"
+],
+"Plantation": [
+26.13,
+-80.23,
+"Florida"
+],
+"Pontiac": [
+42.64,
+-83.29,
+"Michigan"
+],
+"Port Charlotte": [
+26.98,
+-82.09,
+"Florida"
+],
+"Port Saint Lucie": [
+27.29,
+-80.35,
+"Florida"
+],
+"Portland": [
+45.52,
+-122.68,
+"Oregon"
+],
+"Portland (Maine)": [
+43.66,
+-70.26,
+"Maine"
+],
+"Powder Springs": [
+33.86,
+-84.68,
+"Georgia"
+],
+"Prosper": [
+33.24,
+-96.8,
+"Texas"
+],
+"Provo": [
+40.23,
+-111.66,
+"Utah"
+],
+"Racine": [
+42.73,
+-87.78,
+"Wisconsin"
+],
+"Radcliff": [
+37.84,
+-85.95,
+"Kentucky"
+],
+"Radford": [
+37.13,
+-80.58,
+"Virginia"
+],
+"Rahway": [
+40.61,
+-74.28,
+"New Jersey"
+],
+"Raleigh": [
+35.77,
+-78.64,
+"Carolina del Nord"
+],
+"Rancho Cordova": [
+38.59,
+-121.3,
+"California"
+],
+"Reading": [
+40.34,
+-75.93,
+"Pennsylvania"
+],
+"Red Bank": [
+40.35,
+-74.06,
+"New Jersey"
+],
+"Redlands": [
+34.06,
+-117.18,
+"California"
+],
+"Redwood City": [
+37.49,
+-122.24,
+"California"
+],
+"Reno": [
+39.53,
+-119.81,
+"Nevada"
+],
+"Reynoldsburg": [
+39.95,
+-82.81,
+"Ohio"
+],
+"Richmond": [
+37.55,
+-77.46,
+"Virginia"
+],
+"River Forest": [
+41.9,
+-87.81,
+"Illinois"
+],
+"Roanoke": [
+37.27,
+-79.94,
+"Virginia"
+],
+"Rochester": [
+43.15,
+-77.62,
+"stato di New York"
+],
+"Rochester (Michigan)": [
+42.68,
+-83.13,
+"Michigan"
+],
+"Rochester (Minnesota)": [
+44.02,
+-92.47,
+"Minnesota"
+],
+"Rochester Hills": [
+42.66,
+-83.15,
+"Michigan"
+],
+"Rock Hill": [
+34.92,
+-81.03,
+"Carolina del Sud"
+],
+"Rockford": [
+42.27,
+-89.09,
+"Illinois"
+],
+"Rockville": [
+39.08,
+-77.15,
+"Maryland"
+],
+"Roseville": [
+38.75,
+-121.29,
+"California"
+],
+"Round Lake": [
+42.35,
+-88.09,
+"Illinois"
+],
+"Sacramento": [
+38.58,
+-121.49,
+"California"
+],
+"Saint Cloud": [
+45.56,
+-94.16,
+"Minnesota"
+],
+"Saint George": [
+37.1,
+-113.58,
+"Utah"
+],
+"Saint Leo": [
+28.34,
+-82.26,
+"Florida"
+],
+"Saint Louis Park": [
+44.95,
+-93.35,
+"Minnesota"
+],
+"Saint Paul": [
+44.94,
+-93.09,
+"Minnesota"
+],
+"Salem": [
+44.94,
+-123.04,
+"Oregon"
+],
+"Salina": [
+38.84,
+-97.61,
+"Kansas"
+],
+"Salisbury": [
+38.36,
+-75.6,
+"Maryland"
+],
+"Salt Lake City": [
+40.76,
+-111.89,
+"Utah"
+],
+"Sammamish": [
+47.64,
+-122.08,
+"stato di Washington"
+],
+"San Antonio": [
+29.42,
+-98.49,
+"Texas"
+],
+"San Bernardino": [
+34.11,
+-117.29,
+"California"
+],
+"San Diego": [
+32.72,
+-117.16,
+"California"
+],
+"San Francisco": [
+37.77,
+-122.42,
+"California"
+],
+"San Jose": [
+37.34,
+-121.89,
+"California"
+],
+"San Juan Capistrano": [
+33.5,
+-117.66,
+"California"
+],
+"San Leandro": [
+37.72,
+-122.16,
+"California"
+],
+"San Rafael": [
+37.97,
+-122.53,
+"California"
+],
+"San Ramon": [
+37.78,
+-121.98,
+"California"
+],
+"Sandy": [
+40.59,
+-111.88,
+"Utah"
+],
+"Sanford": [
+35.48,
+-79.18,
+"Carolina del Nord"
+],
+"Santa Ana": [
+33.75,
+-117.87,
+"California"
+],
+"Savannah": [
+32.08,
+-81.1,
+"Georgia"
+],
+"Schaumburg": [
+42.03,
+-88.08,
+"Illinois"
+],
+"Schenectady": [
+42.81,
+-73.94,
+"stato di New York"
+],
+"Scottsdale": [
+33.51,
+-111.9,
+"Arizona"
+],
+"Seaside": [
+36.61,
+-121.85,
+"California"
+],
+"Seattle": [
+47.61,
+-122.33,
+"stato di Washington"
+],
+"Sewell": [
+39.77,
+-75.14,
+"New Jersey"
+],
+"Shawnee": [
+39.04,
+-94.72,
+"Kansas"
+],
+"Sherman": [
+33.64,
+-96.61,
+"Texas"
+],
+"Shreveport": [
+32.53,
+-93.75,
+"Louisiana"
+],
+"Silver Spring": [
+38.99,
+-77.03,
+"Maryland"
+],
+"Sioux City": [
+42.5,
+-96.4,
+"Iowa"
+],
+"Sioux Falls": [
+43.54,
+-96.73,
+"Dakota del Sud"
+],
+"Snohomish": [
+47.91,
+-122.1,
+"stato di Washington"
+],
+"Somerville": [
+42.39,
+-71.1,
+"Massachusetts"
+],
+"Sonoma": [
+38.29,
+-122.46,
+"California"
+],
+"South Bend": [
+41.68,
+-86.25,
+"Indiana"
+],
+"Spokane": [
+47.66,
+-117.43,
+"stato di Washington"
+],
+"Spring": [
+30.08,
+-95.42,
+"Texas"
+],
+"Springfield": [
+39.8,
+-89.64,
+"Illinois"
+],
+"Springfield (Oregon)": [
+44.05,
+-123.02,
+"Oregon"
+],
+"Springfield (Virginia)": [
+38.79,
+-77.19,
+"Virginia"
+],
+"St. Louis": [
+38.63,
+-90.2,
+"Missouri"
+],
+"St. Petersburg": [
+27.77,
+-82.68,
+"Florida"
+],
+"Stamford": [
+41.05,
+-73.54,
+"Connecticut"
+],
+"Statesville": [
+35.78,
+-80.89,
+"Carolina del Nord"
+],
+"Stevensville": [
+38.98,
+-76.31,
+"Maryland"
+],
+"Stillwater": [
+45.06,
+-92.81,
+"Minnesota"
+],
+"Summerfield": [
+29.01,
+-82.03,
+"Florida"
+],
+"Superior": [
+46.72,
+-92.1,
+"Wisconsin"
+],
+"Tacoma": [
+47.25,
+-122.44,
+"stato di Washington"
+],
+"Tallahassee": [
+30.44,
+-84.28,
+"Florida"
+],
+"Tampa": [
+27.95,
+-82.46,
+"Florida"
+],
+"Teaneck": [
+40.9,
+-74.02,
+"New Jersey"
+],
+"Temecula": [
+33.49,
+-117.15,
+"California"
+],
+"Temple": [
+31.1,
+-97.34,
+"Texas"
+],
+"Toledo": [
+41.66,
+-83.56,
+"Ohio"
+],
+"Toms River": [
+39.95,
+-74.2,
+"New Jersey"
+],
+"Toronto": [
+43.65,
+-79.38,
+""
+],
+"Trenton": [
+40.22,
+-74.74,
+"New Jersey"
+],
+"Tucson": [
+32.22,
+-110.93,
+"Arizona"
+],
+"Tukwila": [
+47.47,
+-122.26,
+"stato di Washington"
+],
+"Tulsa": [
+36.15,
+-95.99,
+"Oklahoma"
+],
+"Turlock": [
+37.49,
+-120.85,
+"California"
+],
+"Tustin": [
+33.75,
+-117.83,
+"California"
+],
+"Union": [
+40.7,
+-74.26,
+"New Jersey"
+],
+"Upper Marlboro": [
+38.82,
+-76.75,
+"Maryland"
+],
+"Urbana": [
+40.11,
+-88.21,
+"Illinois"
+],
+"Valdosta": [
+30.83,
+-83.28,
+"Georgia"
+],
+"Vallejo": [
+38.1,
+-122.26,
+"California"
+],
+"Vancouver": [
+49.28,
+-123.12,
+""
+],
+"Ventura": [
+34.28,
+-119.29,
+"California"
+],
+"Virginia Beach": [
+36.85,
+-75.98,
+"Virginia"
+],
+"Visalia": [
+36.33,
+-119.29,
+"California"
+],
+"Waltham": [
+42.38,
+-71.24,
+"Massachusetts"
+],
+"Warner Robins": [
+32.62,
+-83.63,
+"Georgia"
+],
+"Warren": [
+42.49,
+-83.01,
+"Michigan"
+],
+"Warwick": [
+41.7,
+-71.42,
+"Rhode Island"
+],
+"Washington": [
+38.9,
+-77.04,
+"Distretto di Columbia"
+],
+"Waterbury": [
+41.56,
+-73.05,
+"Connecticut"
+],
+"Wauwatosa": [
+43.05,
+-88.01,
+"Wisconsin"
+],
+"West Carrollton City": [
+39.67,
+-84.25,
+"Ohio"
+],
+"West Chester": [
+39.96,
+-75.61,
+"Pennsylvania"
+],
+"West Henrietta": [
+43.04,
+-77.66,
+"stato di New York"
+],
+"West Palm Beach": [
+26.72,
+-80.05,
+"Florida"
+],
+"Westlake Village": [
+34.15,
+-118.81,
+"California"
+],
+"Westminster": [
+33.76,
+-118.01,
+"California"
+],
+"Weston": [
+26.1,
+-80.4,
+"Florida"
+],
+"Whippany": [
+40.82,
+-74.42,
+"New Jersey"
+],
+"White Bear Lake": [
+45.08,
+-93.01,
+"Minnesota"
+],
+"Wichita": [
+37.69,
+-97.34,
+"Kansas"
+],
+"Wilmington": [
+34.24,
+-77.95,
+"Carolina del Nord"
+],
+"Wilmington (Delaware)": [
+39.75,
+-75.55,
+"Delaware"
+],
+"Wilton": [
+41.2,
+-73.44,
+"Connecticut"
+],
+"Winchester": [
+39.19,
+-78.16,
+"Virginia"
+],
+"Winston-Salem": [
+36.1,
+-80.24,
+"Carolina del Nord"
+],
+"Winter Park": [
+28.6,
+-81.34,
+"Florida"
+],
+"Woodbridge": [
+38.66,
+-77.25,
+"Virginia"
+],
+"Worcester": [
+42.26,
+-71.8,
+"Massachusetts"
+],
+"Yonkers": [
+40.93,
+-73.9,
+"stato di New York"
+],
+"York": [
+39.96,
+-76.73,
+"Pennsylvania"
+],
+"Youngstown": [
+41.1,
+-80.65,
+"Ohio"
+],
+"Yuba City": [
+39.14,
+-121.62,
+"California"
+],
+"Zion": [
+42.45,
+-87.83,
+"Illinois"
+]
+}

@@ -6,7 +6,14 @@
   "https://en.wikipedia.org/wiki/2026_Major_League_Soccer_season",
   "https://en.wikipedia.org/wiki/2026_USL_Championship_season",
   "https://en.wikipedia.org/wiki/2026_USL_League_One_season",
-  "https://en.wikipedia.org/wiki/2026_MLS_Next_Pro_season"
+  "https://en.wikipedia.org/wiki/2026_MLS_Next_Pro_season",
+  "https://en.wikipedia.org/wiki/USL_League_Two",
+  "https://en.wikipedia.org/wiki/National_Premier_Soccer_League",
+  "https://en.wikipedia.org/wiki/United_Premier_Soccer_League",
+  "https://en.wikipedia.org/wiki/The_League_for_Clubs",
+  "https://en.wikipedia.org/wiki/American_Premier_Soccer_League",
+  "https://en.wikipedia.org/wiki/Midwest_Premier_League",
+  "https://en.wikipedia.org/wiki/Gulf_Coast_Premier_League"
  ],
  "transferWindows": {
   "summer": null,
@@ -761,7 +768,7 @@
       },
       {
        "name": "Portland Hearts of Pine",
-       "city": "Portland, Maine",
+       "city": "Portland (Maine)",
        "colors": null,
        "stadium": "Fitzpatrick Stadium",
        "capacity": 5500,
@@ -1092,14 +1099,6074 @@
    "europe": null,
    "foreignerRules": "Roster mainly MLS academy/second-team players; no international slot limits beyond league rules",
    "bTeamsAllowed": true
-  }
- ],
- "regionalBelow": [
+  },
   {
    "level": 4,
-   "name": "USL League Two / NPSL (amateur, regional divisions)",
-   "groups": null,
-   "teamsPerGroup": null
+   "name": "USL League Two / NPSL",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "USL League Two – Northeast Division",
+     "at": [
+      42.48,
+      -72.19
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "AC Connecticut",
+       "city": "Danbury",
+       "colors": null,
+       "stadium": "Western Connecticut State University",
+       "capacity": null
+      },
+      {
+       "name": "Albany Rush",
+       "city": "Schenectady",
+       "colors": null,
+       "stadium": "Union College College Park Field",
+       "capacity": null
+      },
+      {
+       "name": "Black Rock FC",
+       "city": "Nashua",
+       "colors": null,
+       "stadium": "Rivier University",
+       "capacity": null
+      },
+      {
+       "name": "Boston Bolts",
+       "city": "Waltham",
+       "colors": null,
+       "stadium": "Brandeis University",
+       "capacity": null
+      },
+      {
+       "name": "Boston City FC",
+       "city": "Malden",
+       "colors": null,
+       "stadium": "Brother Gilbert Stadium at Malden Catholic High School",
+       "capacity": null
+      },
+      {
+       "name": "Connecticut Rush",
+       "city": "Old Saybrook",
+       "colors": null,
+       "stadium": "Lyme-Old Lyme High School",
+       "capacity": null
+      },
+      {
+       "name": "New England Fútbol Club",
+       "city": "Mendon",
+       "colors": null,
+       "stadium": "Alumni Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Seacoast United Phantoms",
+       "city": "Epping",
+       "colors": null,
+       "stadium": "Seacoast United Outdoor Complex",
+       "capacity": null
+      },
+      {
+       "name": "Vermont Green FC",
+       "city": "Burlington (Vermont)",
+       "colors": null,
+       "stadium": "Virtue Field",
+       "capacity": null
+      },
+      {
+       "name": "Western Mass Pioneers",
+       "city": "Ludlow",
+       "colors": null,
+       "stadium": "Lusitano Stadium",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "USL League Two – Mid Atlantic Division",
+     "at": [
+      40.05,
+      -75.58
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Delaware FC",
+       "city": "Wilmington (Delaware)",
+       "colors": null,
+       "stadium": "Abessinio Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Eagle FC",
+       "city": "Mechanicsburg",
+       "colors": null,
+       "stadium": "Mountain View High School",
+       "capacity": null
+      },
+      {
+       "name": "Lehigh Valley United",
+       "city": "Bethlehem",
+       "colors": null,
+       "stadium": "Rocco Calvo Field",
+       "capacity": null
+      },
+      {
+       "name": "Ocean City Nor'easters",
+       "city": "Ocean City",
+       "colors": null,
+       "stadium": "Carey Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Pennsylvania Classics AC",
+       "city": "Lancaster (Pennsylvania)",
+       "colors": null,
+       "stadium": "Spooky Nook Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Philadelphia Lone Star FC",
+       "city": "Philadelphia",
+       "colors": null,
+       "stadium": "South Philadelphia Athletic Super Site",
+       "capacity": null
+      },
+      {
+       "name": "Reading United AC",
+       "city": "Reading",
+       "colors": null,
+       "stadium": "Don Thomas Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Real Central New Jersey",
+       "city": "Lawrence Township",
+       "colors": null,
+       "stadium": "Ben Cohen Field at Rider University",
+       "capacity": null
+      },
+      {
+       "name": "West Chester United SC",
+       "city": "West Chester",
+       "colors": null,
+       "stadium": "Kildare's Field",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "USL League Two – Metropolitan Division",
+     "at": [
+      40.83,
+      -74.08
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Cedar Stars Rush",
+       "city": "Teaneck",
+       "colors": null,
+       "stadium": "Fairleigh Dickinson University",
+       "capacity": null
+      },
+      {
+       "name": "Hudson Valley Hammers",
+       "city": "Newburgh",
+       "colors": null,
+       "stadium": "Mount Saint Mary College",
+       "capacity": null
+      },
+      {
+       "name": "Ironbound SC",
+       "city": "Newark",
+       "colors": null,
+       "stadium": "Eddie Moraes Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Long Island Rough Riders",
+       "city": "Hempstead",
+       "colors": null,
+       "stadium": "Hofstra University Soccer Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Manhattan SC",
+       "city": "New York",
+       "colors": null,
+       "stadium": "Gaelic Park / Randall's Island",
+       "capacity": null
+      },
+      {
+       "name": "Morris Elite SC",
+       "city": "Livingston",
+       "colors": null,
+       "stadium": "Livingston High School",
+       "capacity": null
+      },
+      {
+       "name": "FC Motown",
+       "city": "Morristown",
+       "colors": null,
+       "stadium": "Ranger Stadium",
+       "capacity": null
+      },
+      {
+       "name": "New Jersey Copa FC",
+       "city": "Metuchen",
+       "colors": null,
+       "stadium": "St. Joseph High School",
+       "capacity": null
+      },
+      {
+       "name": "Staten Island ASC",
+       "city": "New York",
+       "colors": null,
+       "stadium": "Lions for Hope Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Westchester Flames",
+       "city": "New Rochelle",
+       "colors": null,
+       "stadium": "City Park Stadium",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "USL League Two – Chesapeake Division",
+     "at": [
+      38.31,
+      -77.26
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Annapolis Blues FC",
+       "city": "Annapolis",
+       "colors": null,
+       "stadium": "Navy–Marine Corps Memorial Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Bethesda SC",
+       "city": "Bethesda",
+       "colors": null,
+       "stadium": "Maureen Hendrick's Field",
+       "capacity": null
+      },
+      {
+       "name": "Charlottesville Blues FC",
+       "city": "Charlottesville",
+       "colors": null,
+       "stadium": "St. Anne's-Belfield School",
+       "capacity": null
+      },
+      {
+       "name": "Christos FC",
+       "city": "Baltimore",
+       "colors": null,
+       "stadium": "Under Armour Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Hill City FC",
+       "city": "Lynchburg",
+       "colors": null,
+       "stadium": "City Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Lionsbridge FC",
+       "city": "Newport News",
+       "colors": null,
+       "stadium": "TowneBank Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Northern Virginia FC",
+       "city": "Leesburg",
+       "colors": null,
+       "stadium": "Segra Field",
+       "capacity": null
+      },
+      {
+       "name": "Patuxent Football Athletics",
+       "city": "Leonardtown",
+       "colors": null,
+       "stadium": "St. Mary's Ryken High School",
+       "capacity": null
+      },
+      {
+       "name": "Virginia Beach United FC",
+       "city": "Virginia Beach",
+       "colors": null,
+       "stadium": "Virginia Beach Sportsplex",
+       "capacity": null
+      },
+      {
+       "name": "Virginia Marauders FC",
+       "city": "Winchester",
+       "colors": null,
+       "stadium": "Winchester Sportsplex",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "USL League Two – South Atlantic Division",
+     "at": [
+      35.41,
+      -80.29
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Appalachian FC",
+       "city": "Boone",
+       "colors": null,
+       "stadium": "ASU Soccer Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Asheville City SC",
+       "city": "Asheville",
+       "colors": null,
+       "stadium": "UNC Asheville",
+       "capacity": null
+      },
+      {
+       "name": "Charlotte Eagles",
+       "city": "Charlotte",
+       "colors": null,
+       "stadium": "Sportsplex at Matthews",
+       "capacity": null
+      },
+      {
+       "name": "Charlotte Independence II",
+       "city": "Rock Hill",
+       "colors": null,
+       "stadium": "Manchester Meadows Soccer Complex",
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Hickory FC",
+       "city": "Hickory",
+       "colors": null,
+       "stadium": "Moretz Stadium",
+       "capacity": null
+      },
+      {
+       "name": "North Carolina FC U23",
+       "city": "Cary",
+       "colors": null,
+       "stadium": "WakeMed Soccer Park",
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Port City FC",
+       "city": "Wilmington",
+       "colors": null,
+       "stadium": "UNCW Soccer Stadium & Legion Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Salem City FC",
+       "city": "Winston-Salem",
+       "colors": null,
+       "stadium": "Truist Sports Park",
+       "capacity": null
+      },
+      {
+       "name": "SC United Bantams",
+       "city": "Columbia",
+       "colors": null,
+       "stadium": "Southeastern Freight Lines Soccer Complex",
+       "capacity": null
+      },
+      {
+       "name": "Tobacco Road FC",
+       "city": "Durham",
+       "colors": null,
+       "stadium": "Durham County Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Wake FC",
+       "city": "Holly Springs",
+       "colors": null,
+       "stadium": "Ting Park",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "USL League Two – Great Forest Division",
+     "at": [
+      41.6,
+      -80.67
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Akron City FC",
+       "city": "Akron",
+       "colors": null,
+       "stadium": "Green Street Stadium",
+       "capacity": null
+      },
+      {
+       "name": "FC Buffalo",
+       "city": "Buffalo",
+       "colors": null,
+       "stadium": "Coyer Field",
+       "capacity": null
+      },
+      {
+       "name": "Cleveland Force SC",
+       "city": "Cleveland",
+       "colors": null,
+       "stadium": "Krenzler Field",
+       "capacity": null
+      },
+      {
+       "name": "Erie Sports Center FC",
+       "city": "Erie",
+       "colors": null,
+       "stadium": "Erie Sports Center",
+       "capacity": null
+      },
+      {
+       "name": "Lorain County Leviathan FC",
+       "city": "Avon",
+       "colors": null,
+       "stadium": "ForeFront Field",
+       "capacity": null
+      },
+      {
+       "name": "Steel City FC",
+       "city": "Cheswick",
+       "colors": null,
+       "stadium": "Founder's Field",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "USL League Two – Heartland Division",
+     "at": [
+      42.9,
+      -89.7
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Chicago Dutch Lions FC",
+       "city": "River Forest",
+       "colors": null,
+       "stadium": "Dominican University",
+       "capacity": null
+      },
+      {
+       "name": "Edgewater Castle FC",
+       "city": "Chicago",
+       "colors": null,
+       "stadium": "Winnemac Park",
+       "capacity": null
+      },
+      {
+       "name": "Minneapolis City SC",
+       "city": "Minneapolis",
+       "colors": null,
+       "stadium": "Edor Nelson Field",
+       "capacity": null
+      },
+      {
+       "name": "River Light FC",
+       "city": "Aurora (Illinois)",
+       "colors": null,
+       "stadium": "Vago Field",
+       "capacity": null
+      },
+      {
+       "name": "RKC Third Coast",
+       "city": "Racine",
+       "colors": null,
+       "stadium": "Pritchard Park Multi-Purpose Field",
+       "capacity": null
+      },
+      {
+       "name": "Rochester FC",
+       "city": "Rochester (Minnesota)",
+       "colors": null,
+       "stadium": "RCTC Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Rockford Raptors FC",
+       "city": "Rockford",
+       "colors": null,
+       "stadium": "Mercyhealth Sportscore Two",
+       "capacity": null
+      },
+      {
+       "name": "St. Croix Legends",
+       "city": "Stillwater",
+       "colors": null,
+       "stadium": "Stillwater Area High School",
+       "capacity": null
+      },
+      {
+       "name": "Sueño FC",
+       "city": "Joliet",
+       "colors": null,
+       "stadium": "Joliet Memorial Stadium",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "USL League Two – Great Plains Division",
+     "at": [
+      39.81,
+      -92.09
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "FC Ambush",
+       "city": "Creve Coeur",
+       "colors": null,
+       "stadium": "Missouri Baptist University",
+       "capacity": null
+      },
+      {
+       "name": "Des Moines Menace",
+       "city": "Des Moines",
+       "colors": null,
+       "stadium": "Valley Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Peoria City",
+       "city": "Peoria",
+       "colors": null,
+       "stadium": "Shea Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Santafé Wanderers FC",
+       "city": "Kansas City (Kansas)",
+       "colors": null,
+       "stadium": "Durwood Soccer Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Springfield FC",
+       "city": "Springfield",
+       "colors": null,
+       "stadium": "Sacred Heart-Griffin High School",
+       "capacity": null
+      },
+      {
+       "name": "Sunflower State FC",
+       "city": "Overland Park",
+       "colors": null,
+       "stadium": "Blue Valley Northwest High School",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "USL League Two – South Central Division",
+     "at": [
+      32.91,
+      -85.05
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Apotheos FC",
+       "city": "Atlanta",
+       "colors": null,
+       "stadium": "Atlanta Silverbacks Park",
+       "capacity": null
+      },
+      {
+       "name": "Columbus United FC",
+       "city": "Columbus (Georgia)",
+       "colors": null,
+       "stadium": "A.J. McClung Memorial Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Dothan United Dragons",
+       "city": "Dothan",
+       "colors": null,
+       "stadium": "Rip Hewes Stadium",
+       "capacity": null
+      },
+      {
+       "name": "East Atlanta FC",
+       "city": "Atlanta",
+       "colors": null,
+       "stadium": "Friends Field",
+       "capacity": null
+      },
+      {
+       "name": "Montgomery United FC",
+       "city": "Montgomery",
+       "colors": null,
+       "stadium": "Emory Folmar YMCA Championship Stadium",
+       "capacity": null
+      },
+      {
+       "name": "SSA Swarm FC",
+       "city": "Dallas (Georgia)",
+       "colors": null,
+       "stadium": "North Paulding High School",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "USL League Two – Mid South Division",
+     "at": [
+      33.13,
+      -90.93
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Hattiesburg FC",
+       "city": "Hattiesburg",
+       "colors": null,
+       "stadium": "Tatum Park Soccer Fields",
+       "capacity": null
+      },
+      {
+       "name": "Jackson Boom",
+       "city": "Jackson (Tennessee)",
+       "colors": null,
+       "stadium": "University School of Jackson",
+       "capacity": null
+      },
+      {
+       "name": "Little Rock Rangers",
+       "city": "Little Rock",
+       "colors": null,
+       "stadium": "War Memorial Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Louisiana Krewe FC",
+       "city": "Lafayette",
+       "colors": null,
+       "stadium": "Ragin' Cajuns Soccer/Track Facility",
+       "capacity": null
+      },
+      {
+       "name": "Memphis FC",
+       "city": "Memphis",
+       "colors": null,
+       "stadium": "Mike Rose Soccer Complex",
+       "capacity": null
+      },
+      {
+       "name": "Mississippi Brilla",
+       "city": "Clinton",
+       "colors": null,
+       "stadium": "Clinton High School",
+       "capacity": null
+      },
+      {
+       "name": "Red River Raiders FC",
+       "city": "Shreveport",
+       "colors": null,
+       "stadium": "Airline High School",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "USL League Two – Lone Star Division",
+     "at": [
+      29.73,
+      -96.63
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "AC Houston Sur",
+       "city": "Houston",
+       "colors": null,
+       "stadium": "The Village School",
+       "capacity": null
+      },
+      {
+       "name": "AHFC Royals",
+       "city": "Houston",
+       "colors": null,
+       "stadium": "Campbell Road Sports Park",
+       "capacity": null
+      },
+      {
+       "name": "Global Football Innovation Academy",
+       "city": "Spring",
+       "colors": null,
+       "stadium": "GFI Performance Center",
+       "capacity": null
+      },
+      {
+       "name": "Hill Country Lobos",
+       "city": "Kyle",
+       "colors": null,
+       "stadium": "Bob Shelton Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Houston FC",
+       "city": "Houston",
+       "colors": null,
+       "stadium": "Sorrels Field",
+       "capacity": null
+      },
+      {
+       "name": "Laredo Heat SC",
+       "city": "Laredo",
+       "colors": null,
+       "stadium": "PEG Energy Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Lonestar SC",
+       "city": "Austin",
+       "colors": null,
+       "stadium": "St. Andrew's Episcopal School",
+       "capacity": null
+      },
+      {
+       "name": "Twin City Toucans FC",
+       "city": "Bryan",
+       "colors": null,
+       "stadium": "Edible Field",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "USL League Two – Ranger Division",
+     "at": [
+      33.06,
+      -98.6
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Denton Diablos FC",
+       "city": "Denton",
+       "colors": null,
+       "stadium": "Mean Green Soccer Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Fort Worth Vaqueros FC",
+       "city": "Fort Worth",
+       "colors": null,
+       "stadium": "Doskocil Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Lubbock Matadors SC",
+       "city": "Lubbock",
+       "colors": null,
+       "stadium": "Lowery Field",
+       "capacity": null
+      },
+      {
+       "name": "McKinney Chupacabras FC",
+       "city": "McKinney",
+       "colors": null,
+       "stadium": "Ron Poe Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Texoma FC",
+       "city": "Sherman",
+       "colors": null,
+       "stadium": "Munson Stadium",
+       "capacity": null
+      },
+      {
+       "name": "West Texas FC",
+       "city": "Midland",
+       "colors": null,
+       "stadium": "Astound Broadband Stadium",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "USL League Two – Mountain Division",
+     "at": [
+      39.94,
+      -105.92
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Albion SC Colorado",
+       "city": "Boulder",
+       "colors": null,
+       "stadium": "Fairview High SchoolPeak to Peak Charter School",
+       "capacity": null
+      },
+      {
+       "name": "Atlético Unión",
+       "city": "Greeley",
+       "colors": null,
+       "stadium": "District 6 Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Colorado International Soccer Academy",
+       "city": "Aurora",
+       "colors": null,
+       "stadium": "Englewood High School",
+       "capacity": null
+      },
+      {
+       "name": "Colorado Storm",
+       "city": "Denver",
+       "colors": null,
+       "stadium": "Regis Match Pitch",
+       "capacity": null
+      },
+      {
+       "name": "Flatirons FC",
+       "city": "Arvada",
+       "colors": null,
+       "stadium": "North Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Real Colorado",
+       "city": "Meridian",
+       "colors": null,
+       "stadium": "Real Colorado Soccer Complex",
+       "capacity": null
+      },
+      {
+       "name": "Utah United",
+       "city": "Orem",
+       "colors": null,
+       "stadium": "Clyde Field",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "USL League Two – Northwest Division",
+     "at": [
+      47.24,
+      -122.38
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Ballard FC",
+       "city": "Seattle",
+       "colors": null,
+       "stadium": "Interbay Stadium /Memorial Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Bigfoot FC",
+       "city": "Maple Valley",
+       "colors": null,
+       "stadium": "Tahoma High School",
+       "capacity": null
+      },
+      {
+       "name": "FC Olympia",
+       "city": "Olympia",
+       "colors": null,
+       "stadium": "Well 80 Pitch",
+       "capacity": null
+      },
+      {
+       "name": "Midlakes United",
+       "city": "Bellevue",
+       "colors": null,
+       "stadium": "Bellevue College Soccer Field",
+       "capacity": null
+      },
+      {
+       "name": "Portland Bangers FC",
+       "city": "Portland",
+       "colors": null,
+       "stadium": "Lents Park",
+       "capacity": null
+      },
+      {
+       "name": "Snohomish United",
+       "city": "Snohomish",
+       "colors": null,
+       "stadium": "Stocker Fields",
+       "capacity": null
+      },
+      {
+       "name": "Tacoma Stars",
+       "city": "Tacoma",
+       "colors": null,
+       "stadium": "Bellarmine Preparatory School",
+       "capacity": null
+      },
+      {
+       "name": "West Seattle Junction FC",
+       "city": "Seattle",
+       "colors": null,
+       "stadium": "Nino Cantu Southwest Athletic Complex",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "USL League Two – NorCal Division",
+     "at": [
+      37.93,
+      -121.88
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Academica SC",
+       "city": "Turlock",
+       "colors": null,
+       "stadium": "Academica Field",
+       "capacity": null
+      },
+      {
+       "name": "Almaden FC",
+       "city": "San Jose",
+       "colors": null,
+       "stadium": "Pioneer High School",
+       "capacity": null
+      },
+      {
+       "name": "Davis Legacy SC",
+       "city": "Davis",
+       "colors": null,
+       "stadium": "Davis Legacy Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Marin FC Legends",
+       "city": "San Rafael",
+       "colors": null,
+       "stadium": "San Rafael High School",
+       "capacity": null
+      },
+      {
+       "name": "San Francisco City FC",
+       "city": "San Francisco",
+       "colors": null,
+       "stadium": "Kezar Stadium",
+       "capacity": null
+      },
+      {
+       "name": "San Francisco Glens SC",
+       "city": "San Francisco",
+       "colors": null,
+       "stadium": "Skyline College",
+       "capacity": null
+      },
+      {
+       "name": "San Juan SC",
+       "city": "Rancho Cordova",
+       "colors": null,
+       "stadium": "San Juan Soccer Complex",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "USL League Two – Southwest Division",
+     "at": [
+      33.55,
+      -116.33
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "AMSG FC",
+       "city": "Westminster",
+       "colors": null,
+       "stadium": "Boswell Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Capo FC",
+       "city": "San Juan Capistrano",
+       "colors": null,
+       "stadium": "JSerra Catholic High School",
+       "capacity": null
+      },
+      {
+       "name": "City SC",
+       "city": "Carlsbad",
+       "colors": null,
+       "stadium": "The Stadium at Canyon Crest Academy",
+       "capacity": null
+      },
+      {
+       "name": "FC Tucson",
+       "city": "Tucson",
+       "colors": null,
+       "stadium": "Kino North Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Redlands FC",
+       "city": "Redlands",
+       "colors": null,
+       "stadium": "Redlands High School",
+       "capacity": null
+      },
+      {
+       "name": "Southern California Eagles",
+       "city": "La Mirada",
+       "colors": null,
+       "stadium": "La Mirada High School",
+       "capacity": null
+      },
+      {
+       "name": "Stars FC",
+       "city": "Glendale",
+       "colors": null,
+       "stadium": "ACU Football Field",
+       "capacity": null
+      },
+      {
+       "name": "Ventura County Fusion",
+       "city": "Ventura",
+       "colors": null,
+       "stadium": "Ventura College",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "NPSL – Central States Conference",
+     "at": [
+      41.77,
+      -87.26
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "N",
+     "clubs": [
+      {
+       "name": "FC Milwaukee Torrent",
+       "city": "Wauwatosa",
+       "colors": null,
+       "stadium": "Hart Park",
+       "capacity": null
+      },
+      {
+       "name": "FC Pride Elite",
+       "city": "Indianapolis",
+       "colors": null,
+       "stadium": "Lawrence Soccer Complex",
+       "capacity": null
+      },
+      {
+       "name": "Gio's Lions SC Chicago",
+       "city": "Chicago",
+       "colors": null,
+       "stadium": "Barda-Dowling Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Michigan Rangers FC",
+       "city": "Grand Rapids",
+       "colors": null,
+       "stadium": "Farmers Insurance Athletic Complex",
+       "capacity": null
+      },
+      {
+       "name": "Southern Indiana Guardians FC",
+       "city": "Floyds Knobs",
+       "colors": null,
+       "stadium": "Woehrle Field / Lou City Training Complex",
+       "capacity": null
+      },
+      {
+       "name": "Wisconsin Conquerors FC",
+       "city": "Marshfield",
+       "colors": null,
+       "stadium": "Kenneth & Ardyce Heiting Community Stadium",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "NPSL – Golden Gate Conference",
+     "at": [
+      36.74,
+      -119.39
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "N",
+     "clubs": [
+      {
+       "name": "Cruizers FC",
+       "city": "Modesto",
+       "colors": null,
+       "stadium": "John Thurman Field",
+       "capacity": null
+      },
+      {
+       "name": "El Farolito SC",
+       "city": "San Francisco",
+       "colors": null,
+       "stadium": "Boxer Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Oakland Stompers",
+       "city": "Oakland",
+       "colors": null,
+       "stadium": "Raimondi Park",
+       "capacity": null
+      },
+      {
+       "name": "Real San Jose",
+       "city": "San Jose",
+       "colors": null,
+       "stadium": "PAL Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Sun City FC",
+       "city": "El Paso",
+       "colors": null,
+       "stadium": "Sunland Park Complex",
+       "capacity": null
+      },
+      {
+       "name": "Vacaville Elite",
+       "city": "Vallejo",
+       "colors": null,
+       "stadium": "SPSV Stadium",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "NPSL – Great Lakes Conference",
+     "at": [
+      42.35,
+      -79.5
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "N",
+     "clubs": [
+      {
+       "name": "Ambassadors FC Ohio",
+       "city": "Canton",
+       "colors": null,
+       "stadium": "Dr. David & Winnie King Field",
+       "capacity": null
+      },
+      {
+       "name": "Buffalo Stallions",
+       "city": "Buffalo",
+       "colors": null,
+       "stadium": "North Tonawanda High School",
+       "capacity": null
+      },
+      {
+       "name": "Cleveland SC",
+       "city": "Berea",
+       "colors": null,
+       "stadium": "George Finnie Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Erie Commodores FC",
+       "city": "Erie",
+       "colors": null,
+       "stadium": "Saxon Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Flower City Union",
+       "city": "Rochester",
+       "colors": null,
+       "stadium": "Rochester Community Sports Complex Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Niagara 1812",
+       "city": "Niagara Falls",
+       "colors": null,
+       "stadium": "Niagara University",
+       "capacity": null
+      },
+      {
+       "name": "Rochester NY FC Academy",
+       "city": "West Henrietta",
+       "colors": null,
+       "stadium": "RNYFC Athletic Complex",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "NPSL – Keystone Conference",
+     "at": [
+      40.13,
+      -75.09
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "N",
+     "clubs": [
+      {
+       "name": "Hershey FC",
+       "city": "Hershey",
+       "colors": null,
+       "stadium": "Hershey High School Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Jackson Lions FC",
+       "city": "Toms River",
+       "colors": null,
+       "stadium": "Donovan Catholic High School",
+       "capacity": null
+      },
+      {
+       "name": "New Jersey United AC",
+       "city": "Holmdel",
+       "colors": null,
+       "stadium": "Roggy Field",
+       "capacity": null
+      },
+      {
+       "name": "Players Development Academy",
+       "city": "Lawrenceville (New Jersey)",
+       "colors": null,
+       "stadium": "Walter E. Nolan Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Philadelphia Ukrainian Nationals SC",
+       "city": "Philadelphia",
+       "colors": null,
+       "stadium": "Ukrainian American Sport Center",
+       "capacity": null
+      },
+      {
+       "name": "West Chester Predators",
+       "city": "West Chester",
+       "colors": null,
+       "stadium": "West Chester United Turf Field",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "NPSL – Mid-Atlantic Conference",
+     "at": [
+      38.72,
+      -77.1
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "N",
+     "clubs": [
+      {
+       "name": "Alexandria Reds",
+       "city": "Alexandria",
+       "colors": null,
+       "stadium": "Limerick Field",
+       "capacity": null
+      },
+      {
+       "name": "District Elite FC",
+       "city": "Washington",
+       "colors": null,
+       "stadium": "University of the District of Columbia",
+       "capacity": null
+      },
+      {
+       "name": "DMV Elite FC",
+       "city": "Bladensburg",
+       "colors": null,
+       "stadium": "Bladensburg High School",
+       "capacity": null
+      },
+      {
+       "name": "FC Frederick",
+       "city": "Frederick",
+       "colors": null,
+       "stadium": "Thomas Athletic Field",
+       "capacity": null
+      },
+      {
+       "name": "Grove Soccer United",
+       "city": "Glen Allen",
+       "colors": null,
+       "stadium": "Deep Run High School",
+       "capacity": null
+      },
+      {
+       "name": "Hub City FC",
+       "city": "Hagerstown",
+       "colors": null,
+       "stadium": "North Hagerstown High School",
+       "capacity": null
+      },
+      {
+       "name": "Ristozi FC",
+       "city": "Owings Mills",
+       "colors": null,
+       "stadium": "Mustang Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Virginia Beach City FC",
+       "city": "Norfolk",
+       "colors": null,
+       "stadium": "Powhatan Field",
+       "capacity": null
+      },
+      {
+       "name": "Virginia Dream FC",
+       "city": "Falls Church",
+       "colors": null,
+       "stadium": "Meridian High School",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "NPSL – North Conference",
+     "at": [
+      44.88,
+      -94.77
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "N",
+     "clubs": [
+      {
+       "name": "Dakota Fusion FC",
+       "city": "Fargo",
+       "colors": null,
+       "stadium": "Jim Gotta Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Duluth FC",
+       "city": "Duluth",
+       "colors": null,
+       "stadium": "Public Schools Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Joy Athletic Club",
+       "city": "Saint Louis Park",
+       "colors": null,
+       "stadium": "Oriole Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Minnesota Blizzard FC",
+       "city": "Lakeville",
+       "colors": null,
+       "stadium": "Lakeville North High School Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Sioux Falls Thunder FC",
+       "city": "Sioux Falls",
+       "colors": null,
+       "stadium": "Harrisburg High School",
+       "capacity": null
+      },
+      {
+       "name": "Siouxland United FC",
+       "city": "Sioux City",
+       "colors": null,
+       "stadium": "Bishop Heelan Memorial Field",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "NPSL – North Atlantic Conference",
+     "at": [
+      41.58,
+      -72.82
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "N",
+     "clubs": [
+      {
+       "name": "AC Newport",
+       "city": "Newport",
+       "colors": null,
+       "stadium": "Toppa Field",
+       "capacity": null
+      },
+      {
+       "name": "America Soccer Club New York",
+       "city": "Hempstead",
+       "colors": null,
+       "stadium": "Captains Field",
+       "capacity": null
+      },
+      {
+       "name": "New Haven United FC",
+       "city": "New Haven",
+       "colors": null,
+       "stadium": "Reese Stadium",
+       "capacity": null
+      },
+      {
+       "name": "New York Shockers",
+       "city": "Albany",
+       "colors": null,
+       "stadium": "Afrim's Sports Park",
+       "capacity": null
+      },
+      {
+       "name": "Osner's FC",
+       "city": "New York",
+       "colors": null,
+       "stadium": "Belson Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Santa Cruz FC",
+       "city": "Lowell",
+       "colors": null,
+       "stadium": "Doucette Stadium",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "NPSL – Southeast Conference",
+     "at": [
+      35.78,
+      -80.76
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "N",
+     "clubs": [
+      {
+       "name": "865 Alliance",
+       "city": "Knoxville",
+       "colors": null,
+       "stadium": "Clinton Dragon Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Bristol Rhythm AFC",
+       "city": "Bristol (Virginia)",
+       "colors": null,
+       "stadium": "Gene Malcolm Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Burlington United FC",
+       "city": "Burlington",
+       "colors": null,
+       "stadium": "MacPherson Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Charlottetowne Hops FC",
+       "city": "Charlotte",
+       "colors": null,
+       "stadium": "CSA OrthoCarolina Sportsplex",
+       "capacity": null
+      },
+      {
+       "name": "Greenville United FC",
+       "city": "Greenville (North Carolina)",
+       "colors": null,
+       "stadium": "John Paul II Catholic High School Athletic Campus",
+       "capacity": null
+      },
+      {
+       "name": "Mint Hill FC",
+       "city": "Mint Hill",
+       "colors": null,
+       "stadium": "Mint Hill Veteran's Memorial Park",
+       "capacity": null
+      },
+      {
+       "name": "Statesville FC",
+       "city": "Statesville",
+       "colors": null,
+       "stadium": "Statesville High School Greyhound Stadium - The Ville",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "USL League Two – Great Lakes Division / Valley Division",
+     "at": [
+      41.65,
+      -84.01
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "AFC Ann Arbor",
+       "city": "Ann Arbor",
+       "colors": null,
+       "stadium": "Saline Hornet Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Flint City Bucks",
+       "city": "Flint",
+       "colors": null,
+       "stadium": "Atwood Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Kalamazoo FC",
+       "city": "Kalamazoo",
+       "colors": null,
+       "stadium": "Soisson-Rapacz-Clason Field",
+       "capacity": null
+      },
+      {
+       "name": "Lansing City Football",
+       "city": "Lansing",
+       "colors": null,
+       "stadium": "Cougar Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Midwest United FC",
+       "city": "Grand Rapids",
+       "colors": null,
+       "stadium": "Aquinas College",
+       "capacity": null
+      },
+      {
+       "name": "Oakland County FC",
+       "city": "Clawson",
+       "colors": null,
+       "stadium": "Clawson Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Union FC Macomb",
+       "city": "Macomb",
+       "colors": null,
+       "stadium": "Romeo High School",
+       "capacity": null
+      },
+      {
+       "name": "Dayton Dutch Lions",
+       "city": "West Carrollton City",
+       "colors": null,
+       "stadium": "DOC Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Kings Hammer FC Columbus",
+       "city": "Columbus",
+       "colors": null,
+       "stadium": "New Albany High School",
+       "capacity": null
+      },
+      {
+       "name": "Northern Indiana FC",
+       "city": "South Bend",
+       "colors": null,
+       "stadium": "Indiana Invaders Complex",
+       "capacity": null
+      },
+      {
+       "name": "Toledo Villa FC",
+       "city": "Toledo",
+       "colors": null,
+       "stadium": "Paul Hotmer Field",
+       "capacity": null
+      },
+      {
+       "name": "West Virginia United",
+       "city": "Dunbar",
+       "colors": null,
+       "stadium": "Shawnee Sports Complex",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "USL League Two – Southeast Division / South Florida Division",
+     "at": [
+      28.15,
+      -81.18
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Brave SC",
+       "city": "Summerfield",
+       "colors": null,
+       "stadium": "Brave Sporting Complex",
+       "capacity": null
+      },
+      {
+       "name": "Brooke House FC",
+       "city": "Maitland",
+       "colors": null,
+       "stadium": "Showalter Field",
+       "capacity": null
+      },
+      {
+       "name": "Inter Gainesville KF",
+       "city": "Gainesville",
+       "colors": null,
+       "stadium": "University of Florida Southwest Recreation Center",
+       "capacity": null
+      },
+      {
+       "name": "NONA FC",
+       "city": "Orlando",
+       "colors": null,
+       "stadium": "Austin Tindall Soccer Complex",
+       "capacity": null
+      },
+      {
+       "name": "Shark Coast FC",
+       "city": "New Smyrna Beach",
+       "colors": null,
+       "stadium": "New Smyrna Beach Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Sporting JAX",
+       "city": "Jacksonville",
+       "colors": null,
+       "stadium": "Mandarin High School",
+       "capacity": null
+      },
+      {
+       "name": "Brevard SC",
+       "city": "Melbourne",
+       "colors": null,
+       "stadium": "Melbourne Central Catholic High School",
+       "capacity": null
+      },
+      {
+       "name": "FC Miami City",
+       "city": "Lauderhill",
+       "colors": null,
+       "stadium": "Central Broward Park",
+       "capacity": null
+      },
+      {
+       "name": "Fort Lauderdale United FC",
+       "city": "Fort Lauderdale",
+       "colors": null,
+       "stadium": "Beyond Bancard Field at NSU Florida",
+       "capacity": null
+      },
+      {
+       "name": "Lakeland United FC",
+       "city": "Lakeland",
+       "colors": null,
+       "stadium": "Bryant Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Weston FC",
+       "city": "Weston",
+       "colors": null,
+       "stadium": "Weston Regional Park",
+       "capacity": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 5,
+   "name": "UPSL e leghe regionali",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "The League for Clubs – Northeast Conference",
+     "at": [
+      40.47,
+      -74.29
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "N",
+     "clubs": [
+      {
+       "name": "Brooklyn City F.C.",
+       "city": "New York",
+       "colors": null,
+       "stadium": "Aviator Sports and Events Center",
+       "capacity": null
+      },
+      {
+       "name": "Excelsior New York",
+       "city": "New York",
+       "colors": null,
+       "stadium": "York College Athletic Complex",
+       "capacity": null
+      },
+      {
+       "name": "Kingston Stockade FC",
+       "city": "Kingston",
+       "colors": null,
+       "stadium": "Dietz Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Metropolitan Oval Academy",
+       "city": "New York",
+       "colors": null,
+       "stadium": "Metropolitan Oval",
+       "capacity": null
+      },
+      {
+       "name": "SUSA FC Long Island",
+       "city": "Central Islip",
+       "colors": null,
+       "stadium": "SUSA Orlin & Cohen Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Atlantic City FC",
+       "city": "Egg Harbor Township",
+       "colors": null,
+       "stadium": "Stockton University",
+       "capacity": null
+      },
+      {
+       "name": "FC Monmouth",
+       "city": "Red Bank",
+       "colors": null,
+       "stadium": "Count Basie Park",
+       "capacity": null
+      },
+      {
+       "name": "First State FC",
+       "city": "Wilmington (Delaware)",
+       "colors": null,
+       "stadium": "Abessinio Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Kensington SC",
+       "city": "Philadelphia",
+       "colors": null,
+       "stadium": "Northeast High School",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "The League for Clubs – Gulf Coast Conference",
+     "at": [
+      30.62,
+      -86.94
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "N",
+     "clubs": [
+      {
+       "name": "AFC Mobile",
+       "city": "Mobile",
+       "colors": null,
+       "stadium": "Davidson High School Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Gaffa FC",
+       "city": "Jackson",
+       "colors": null,
+       "stadium": "Saint Andrew's Episcopal School",
+       "capacity": null
+      },
+      {
+       "name": "NOLA Ramparts FC",
+       "city": "New Orleans",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Pensacola FC Academy",
+       "city": "Pensacola",
+       "colors": null,
+       "stadium": "Ashton Brosnaham Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Union 10 FC",
+       "city": "Daphne",
+       "colors": null,
+       "stadium": "Village Park",
+       "capacity": null
+      },
+      {
+       "name": "Legacy FC",
+       "city": "Panama City",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "PSC Panama City Beach FC",
+       "city": "Panama City Beach",
+       "colors": null,
+       "stadium": "Publix Sports Park",
+       "capacity": null
+      },
+      {
+       "name": "Tallahassee SC",
+       "city": "Tallahassee",
+       "colors": null,
+       "stadium": "Gene Cox Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Valdosta FC",
+       "city": "Valdosta",
+       "colors": null,
+       "stadium": "North Lowndes Park",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "The League for Clubs – South Texas Conference",
+     "at": [
+      29.0,
+      -97.63
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "N",
+     "clubs": [
+      {
+       "name": "Austin United FC",
+       "city": "Austin",
+       "colors": null,
+       "stadium": "Veterans Stadium",
+       "capacity": null
+      },
+      {
+       "name": "BTX SC",
+       "city": "Brownsville",
+       "colors": null,
+       "stadium": "Brownsville Sports Park",
+       "capacity": null
+      },
+      {
+       "name": "Capital City SC",
+       "city": "Austin",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Central Texas Coyotes FC",
+       "city": "Temple",
+       "colors": null,
+       "stadium": "Woodson Field",
+       "capacity": null
+      },
+      {
+       "name": "FC Westlake",
+       "city": "Austin",
+       "colors": null,
+       "stadium": "Onion Creek Soccer Complex",
+       "capacity": null
+      },
+      {
+       "name": "RGV Red Crowns SC",
+       "city": "Harlingen",
+       "colors": null,
+       "stadium": "White Wings Stadium",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "The League for Clubs – NorCal Conference",
+     "at": [
+      38.04,
+      -121.84
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "N",
+     "clubs": [
+      {
+       "name": "Afghan Premier FC",
+       "city": "Dublin (California)",
+       "colors": null,
+       "stadium": "Ohlone College Soccer Field",
+       "capacity": null
+      },
+      {
+       "name": "Albion SC Silicon Valley",
+       "city": "Redwood City",
+       "colors": null,
+       "stadium": "Red Morton Park",
+       "capacity": null
+      },
+      {
+       "name": "CF San Rafael",
+       "city": "San Rafael",
+       "colors": null,
+       "stadium": "San Rafael High School",
+       "capacity": null
+      },
+      {
+       "name": "FC Davis",
+       "city": "Davis",
+       "colors": null,
+       "stadium": "Dairy Complex",
+       "capacity": null
+      },
+      {
+       "name": "Fuego FC U-23",
+       "city": "Fresno",
+       "colors": null,
+       "stadium": "Fresno State Soccer Stadium",
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Iron Rose FC",
+       "city": "Roseville",
+       "colors": null,
+       "stadium": "West Park High School",
+       "capacity": null
+      },
+      {
+       "name": "Napa Valley 1839 FC",
+       "city": "Napa",
+       "colors": null,
+       "stadium": "Justin-Siena High School",
+       "capacity": null
+      },
+      {
+       "name": "North Coast FC Sol",
+       "city": "Petaluma",
+       "colors": null,
+       "stadium": "Petaluma Community Sports Fields",
+       "capacity": null
+      },
+      {
+       "name": "Oakland SC",
+       "city": "Oakland",
+       "colors": null,
+       "stadium": "Oakland Tech High School",
+       "capacity": null
+      },
+      {
+       "name": "San Ramon FC",
+       "city": "San Ramon",
+       "colors": null,
+       "stadium": "Tiffany Roberts Soccer Field",
+       "capacity": null
+      },
+      {
+       "name": "Yuba FC",
+       "city": "Yuba City",
+       "colors": null,
+       "stadium": "River Valley High School",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – American North",
+     "at": [
+      40.71,
+      -73.88
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "AFC Academy",
+       "city": "Hempstead",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FC Ulqini",
+       "city": "New York",
+       "colors": null,
+       "stadium": "Fairview Park Athletic Field",
+       "capacity": null
+      },
+      {
+       "name": "Haiti United FC",
+       "city": "New York",
+       "colors": null,
+       "stadium": "Old Boys Field",
+       "capacity": null
+      },
+      {
+       "name": "Latin Power FC",
+       "city": "New York",
+       "colors": null,
+       "stadium": "Randall's Island Park",
+       "capacity": null
+      },
+      {
+       "name": "New York Braveheart SC",
+       "city": "Central Islip",
+       "colors": null,
+       "stadium": "Tully Park",
+       "capacity": null
+      },
+      {
+       "name": "NY Empire FC",
+       "city": "Hempstead",
+       "colors": null,
+       "stadium": "SUSA Orlin & Cohen Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "NY Renegades FC",
+       "city": "New York",
+       "colors": null,
+       "stadium": "The Stadium at Memorial Field",
+       "capacity": null
+      },
+      {
+       "name": "Red Hook FC",
+       "city": "New York",
+       "colors": null,
+       "stadium": "Red Hook Field",
+       "capacity": null
+      },
+      {
+       "name": "Rosedale SC",
+       "city": "New York",
+       "colors": null,
+       "stadium": "Roy Wilkins Park",
+       "capacity": null
+      },
+      {
+       "name": "UCFSC Warriors II",
+       "city": "Rahway",
+       "colors": null,
+       "stadium": "Rahway River Park",
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – DMV-North 1",
+     "at": [
+      39.21,
+      -77.35
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "GVCS Broadfording",
+       "city": "Hagerstown",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "VA Revolution Pro U23",
+       "city": "Leesburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Frederick Kings FC",
+       "city": "Frederick",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Frederick Skyline CF",
+       "city": "Frederick",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Frederick Spires FC",
+       "city": "Frederick",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Maryland Bobcats FC",
+       "city": "Boyds",
+       "colors": null,
+       "stadium": "Maryland SoccerPlex",
+       "capacity": null
+      },
+      {
+       "name": "Maryland Bobcats FC U23",
+       "city": "Boyds",
+       "colors": null,
+       "stadium": "Maryland SoccerPlex",
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Los Toros",
+       "city": "Great Falls",
+       "colors": null,
+       "stadium": "South Lakes High School",
+       "capacity": null
+      },
+      {
+       "name": "Germantown City FC",
+       "city": "Germantown",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Doradus FC",
+       "city": "Springfield (Virginia)",
+       "colors": null,
+       "stadium": "Annandale High School",
+       "capacity": null
+      },
+      {
+       "name": "MSI (Rockville)",
+       "city": "Rockville",
+       "colors": null,
+       "stadium": "Montgomery Blair High School",
+       "capacity": null
+      },
+      {
+       "name": "MoCo 1776 FC",
+       "city": "Rockville",
+       "colors": null,
+       "stadium": "Hood College",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – DMV-North 2",
+     "at": [
+      39.05,
+      -76.85
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Rockville SC",
+       "city": "Rockville",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Arlington SA",
+       "city": "Arlington (Virginia)",
+       "colors": null,
+       "stadium": "Thomas Jefferson High School",
+       "capacity": null
+      },
+      {
+       "name": "MD United",
+       "city": "Bethesda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Athletic United",
+       "city": "Silver Spring",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hybrid FC",
+       "city": "Oxon Hill",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Bridge Sports Club",
+       "city": "Laurel",
+       "colors": null,
+       "stadium": "Laurel High School",
+       "capacity": null
+      },
+      {
+       "name": "Club Deportivo Laurel",
+       "city": "Laurel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "MD Alliance",
+       "city": "Laurel",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sure Sports FC",
+       "city": "Columbia (Maryland)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Touch Kings FC",
+       "city": "Columbia (Maryland)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Chiefs United",
+       "city": "Upper Marlboro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Bowleys Athletic",
+       "city": "Bowleys Quarters",
+       "colors": null,
+       "stadium": "Eastern Regional Park",
+       "capacity": null
+      },
+      {
+       "name": "BUSA-Gremio United",
+       "city": "Stevensville",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – DMV-South",
+     "at": [
+      38.4,
+      -77.41
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Alexandria United FC",
+       "city": "Alexandria",
+       "colors": null,
+       "stadium": "West Potomac High School",
+       "capacity": null
+      },
+      {
+       "name": "Blue Ridge FC",
+       "city": "Harrisonburg",
+       "colors": null,
+       "stadium": "Horizon Edge Sports Campus",
+       "capacity": null
+      },
+      {
+       "name": "DMV Dynamo",
+       "city": "Washington",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Grove United",
+       "city": "Richmond",
+       "colors": null,
+       "stadium": "Monacan High School",
+       "capacity": null
+      },
+      {
+       "name": "Motorik FC Alexandria",
+       "city": "Alexandria",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Northern Virginia United",
+       "city": "Fairfax",
+       "colors": null,
+       "stadium": "Gainesville High School",
+       "capacity": null
+      },
+      {
+       "name": "ODFC Cesena FC USA",
+       "city": "Herndon",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ole Sporting",
+       "city": "Chesapeake",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Skyline Elite SC",
+       "city": "Charlottesville",
+       "colors": null,
+       "stadium": "Charlottesville High School",
+       "capacity": null
+      },
+      {
+       "name": "SYC United",
+       "city": "Springfield (Virginia)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – New England 1",
+     "at": [
+      41.87,
+      -72.41
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Caribbean FC Academy",
+       "city": "Stamford",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Villanovence FC",
+       "city": "Danbury",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "GZS Bridgeport FC",
+       "city": "Bridgeport",
+       "colors": null,
+       "stadium": "John F. Kennedy Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Southwest FC",
+       "city": "Bridgeport",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ole FC",
+       "city": "Ansonia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "KO Elites FC II",
+       "city": "Hartford",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Lightning Stars FC",
+       "city": "Fitchburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Unations FC",
+       "city": "Worcester",
+       "colors": null,
+       "stadium": "Morse Field",
+       "capacity": null
+      },
+      {
+       "name": "Worcester Warriors FC",
+       "city": "Worcester",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Beech Street FC",
+       "city": "Nashua",
+       "colors": null,
+       "stadium": "West High School",
+       "capacity": null
+      },
+      {
+       "name": "Inter New Hampshire FC",
+       "city": "Manchester",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Warwick City FC",
+       "city": "Warwick",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – New England 2",
+     "at": [
+      42.59,
+      -70.91
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Gate City FC",
+       "city": "Lowell",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Lincoln CF",
+       "city": "Bristol",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FC Lonestar GPSE",
+       "city": "Lawrence",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Fall River FC",
+       "city": "Fall River",
+       "colors": null,
+       "stadium": "Britland Park",
+       "capacity": null
+      },
+      {
+       "name": "Boston Emeralds FC",
+       "city": "Dorchester",
+       "colors": null,
+       "stadium": "Boston College High School",
+       "capacity": null
+      },
+      {
+       "name": "Boston Street FC",
+       "city": "Boston",
+       "colors": null,
+       "stadium": "Manning Field",
+       "capacity": null
+      },
+      {
+       "name": "United Africa Boston FC",
+       "city": "Boston",
+       "colors": null,
+       "stadium": "Madison Park High School",
+       "capacity": null
+      },
+      {
+       "name": "Jaguars United FC",
+       "city": "Everett",
+       "colors": null,
+       "stadium": "Hormel Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Brockton FC United",
+       "city": "Brockton",
+       "colors": null,
+       "stadium": "The English High School",
+       "capacity": null
+      },
+      {
+       "name": "South Coast Union",
+       "city": "New Bedford",
+       "colors": null,
+       "stadium": "Greater New Bedford Voc-Tech",
+       "capacity": null
+      },
+      {
+       "name": "Mighty Mainers",
+       "city": "Portland (Maine)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Lewiston Star FC",
+       "city": "Lewiston",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Wahda United FC",
+       "city": "Lewiston",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – Florida Central",
+     "at": [
+      28.93,
+      -81.38
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Bold City SC",
+       "city": "Jacksonville",
+       "colors": null,
+       "stadium": "Fort Family Park",
+       "capacity": null
+      },
+      {
+       "name": "Emerald FC",
+       "city": "Orlando",
+       "colors": null,
+       "stadium": "Bishop Moore Catholic High School",
+       "capacity": null
+      },
+      {
+       "name": "FC America Spurs",
+       "city": "Winter Park",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Harbor City FC",
+       "city": "Melbourne",
+       "colors": null,
+       "stadium": "Palm Bay High School",
+       "capacity": null
+      },
+      {
+       "name": "JAX United FC",
+       "city": "Jacksonville",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kissimmee FC",
+       "city": "Kissimmee",
+       "colors": null,
+       "stadium": "Airport Lakes Park",
+       "capacity": null
+      },
+      {
+       "name": "Montverde Academy",
+       "city": "Montverde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "OFC Barca",
+       "city": "Orlando",
+       "colors": null,
+       "stadium": "Celebration Civic Corridor Athletic Fields",
+       "capacity": null
+      },
+      {
+       "name": "Stetson FA",
+       "city": "DeLand",
+       "colors": null,
+       "stadium": "Rinker Field",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – Florida South-North",
+     "at": [
+      26.66,
+      -80.18
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Florida Badgers FC",
+       "city": "Boynton Beach",
+       "colors": null,
+       "stadium": "Ezell Community Center",
+       "capacity": null
+      },
+      {
+       "name": "Florida Elite FC Wolves",
+       "city": "Fort Lauderdale",
+       "colors": null,
+       "stadium": "Flamingo West ParkTerramar Park",
+       "capacity": null
+      },
+      {
+       "name": "Mako SC",
+       "city": "Port Saint Lucie",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Palm Beach Flames SC",
+       "city": "West Palm Beach",
+       "colors": null,
+       "stadium": "Bulldog Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Parkland SC",
+       "city": "Parkland",
+       "colors": null,
+       "stadium": "Terramar ParkPine Trails Park",
+       "capacity": null
+      },
+      {
+       "name": "Rush Select Academy",
+       "city": "Port Saint Lucie",
+       "colors": null,
+       "stadium": "Sandpiper Bay Resort",
+       "capacity": null
+      },
+      {
+       "name": "Team Boca",
+       "city": "Boca Raton",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – Florida South-South",
+     "at": [
+      25.92,
+      -80.25
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Athletum Miami FC",
+       "city": "Miami",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Cyclones FC",
+       "city": "Pembroke Pines",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Dade County FC",
+       "city": "Miami",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Davie United SC",
+       "city": "Davie",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Empire SC",
+       "city": "Weston",
+       "colors": null,
+       "stadium": "UPSL Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Florida Elite FC ESP",
+       "city": "Miami",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Florida Soccer Soldiers",
+       "city": "Miramar",
+       "colors": null,
+       "stadium": "UPSL Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Miami United FC",
+       "city": "Miami",
+       "colors": null,
+       "stadium": "Ted Hendricks Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Plantation FC",
+       "city": "Plantation",
+       "colors": null,
+       "stadium": "PAL Soccer Complex and Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Strikers Miami First Team",
+       "city": "Doral",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – Florida West",
+     "at": [
+      27.55,
+      -82.35
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Benfica Residential Academy",
+       "city": "Saint Leo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Cape Coral City FC",
+       "city": "Cape Coral",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Clearwater Chargers SC",
+       "city": "Clearwater",
+       "colors": null,
+       "stadium": "Countryside Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "FC Tampa Rangers",
+       "city": "Tampa",
+       "colors": null,
+       "stadium": "Oscar Cooler Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Florida Celtic SC",
+       "city": "Largo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Florida Premier FC",
+       "city": "Tampa",
+       "colors": null,
+       "stadium": "Srarkley Ranch District Park",
+       "capacity": null
+      },
+      {
+       "name": "Inter City FC",
+       "city": "Fort Myers",
+       "colors": null,
+       "stadium": "Fort Myers High School",
+       "capacity": null
+      },
+      {
+       "name": "PCU Pelicans SC",
+       "city": "St. Petersburg",
+       "colors": null,
+       "stadium": "Eckerd CollegeWalter Fuller Soccer Complex",
+       "capacity": null
+      },
+      {
+       "name": "Shock City FC",
+       "city": "Clearwater",
+       "colors": null,
+       "stadium": "Skyway ParkPutnam Park",
+       "capacity": null
+      },
+      {
+       "name": "Southwest Florida Premier",
+       "city": "Lakewood Ranch",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "SWFL SC",
+       "city": "Babcock Ranch",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Twin Rivers United Premier",
+       "city": "Port Charlotte",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "West Florida Flames",
+       "city": "Brandon",
+       "colors": null,
+       "stadium": "JC Handley Sports Complex",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – Georgia East",
+     "at": [
+      33.73,
+      -83.92
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Angelus",
+       "city": "Warner Robins",
+       "colors": null,
+       "stadium": "Macon Soccer Complex",
+       "capacity": null
+      },
+      {
+       "name": "Georgia Athletic SC",
+       "city": "Lawrenceville",
+       "colors": null,
+       "stadium": "Discovery High School",
+       "capacity": null
+      },
+      {
+       "name": "Kalonji Pro-Profile",
+       "city": "Lawrenceville",
+       "colors": null,
+       "stadium": "Shiloh Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Lake Country United FC",
+       "city": "Greensboro",
+       "colors": null,
+       "stadium": "Greene County Stadium",
+       "capacity": null
+      },
+      {
+       "name": "LSA Mustangs",
+       "city": "Norcross",
+       "colors": null,
+       "stadium": "Meadowcreek High School",
+       "capacity": null
+      },
+      {
+       "name": "Pachuca Georgia",
+       "city": "Lilburn",
+       "colors": null,
+       "stadium": "Bethesda Park",
+       "capacity": null
+      },
+      {
+       "name": "SSL FC",
+       "city": "Norcross",
+       "colors": null,
+       "stadium": "Shiloh Stadium",
+       "capacity": null
+      },
+      {
+       "name": "UFA Lawrenceville",
+       "city": "Lawrenceville",
+       "colors": null,
+       "stadium": "Rhodes Jordan Park Turf Field",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – Georgia West",
+     "at": [
+      33.38,
+      -84.73
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "FC Columbus Elite",
+       "city": "Columbus (Georgia)",
+       "colors": null,
+       "stadium": "Odis Spencer Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Georgia Impact SC",
+       "city": "Canton (Georgia)",
+       "colors": null,
+       "stadium": "Tommy Baker Field",
+       "capacity": null
+      },
+      {
+       "name": "Georgia Revolution FC",
+       "city": "McDonough",
+       "colors": null,
+       "stadium": "Old Warhawk Stadium",
+       "capacity": null
+      },
+      {
+       "name": "LAX FC",
+       "city": "Columbus (Georgia)",
+       "colors": null,
+       "stadium": "Odis Spencer Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Potros FC",
+       "city": "Powder Springs",
+       "colors": null,
+       "stadium": "Cass High School",
+       "capacity": null
+      },
+      {
+       "name": "Red Top SC",
+       "city": "Cartersville",
+       "colors": null,
+       "stadium": "Cass High School",
+       "capacity": null
+      },
+      {
+       "name": "UMA FC",
+       "city": "LaGrange",
+       "colors": null,
+       "stadium": "Lanett High SchoolLafayette Christian School",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – Gulf Coast",
+     "at": [
+      29.96,
+      -90.1
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "1859 FC",
+       "city": "New Orleans",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Diversity United FC",
+       "city": "Kenner",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "NOLA Athletic FC",
+       "city": "New Orleans",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "NOLA Wolves FC",
+       "city": "New Orleans",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Pali FC",
+       "city": "New Orleans",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Uptown United",
+       "city": "New Orleans",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – KY-TN 1",
+     "at": [
+      36.59,
+      -87.49
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Club Atletico Saint Louis U19",
+       "city": "St. Louis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Memphis Boom",
+       "city": "Memphis",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Pumas Premier",
+       "city": "Paducah",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Real Henderson",
+       "city": "Henderson",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Midwest Hooligans",
+       "city": "Evansville",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Coptic Nashville City FC",
+       "city": "Nashville",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Deportivo Mi Jalisco",
+       "city": "Nashville",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Inter Nashville FC",
+       "city": "Nashville",
+       "colors": null,
+       "stadium": "International Indoor Soccer Complex",
+       "capacity": null
+      },
+      {
+       "name": "Iturbide FC",
+       "city": "Nashville",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Morazan ZLA FC",
+       "city": "Nashville",
+       "colors": null,
+       "stadium": "Rose Park",
+       "capacity": null
+      },
+      {
+       "name": "Nashville Knights FC",
+       "city": "Nashville",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nashville Now Soccer 365",
+       "city": "Nashville",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tennessee Tempo FC",
+       "city": "Nashville",
+       "colors": null,
+       "stadium": "Richard Siegel Soccer Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Tennessee United SC",
+       "city": "Hendersonville",
+       "colors": null,
+       "stadium": "Drakes Creek Park",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – KY-TN 2",
+     "at": [
+      36.19,
+      -85.6
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Ash Gold FC",
+       "city": "Mount Juliet",
+       "colors": null,
+       "stadium": "Rockvale High School",
+       "capacity": null
+      },
+      {
+       "name": "Bowling Green FC",
+       "city": "Bowling Green",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FC Leopards BGKY",
+       "city": "Bowling Green",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Han",
+       "city": "Bowling Green",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Elizabethtown Ignite FC",
+       "city": "Radcliff",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Allegiance FC",
+       "city": "Louisville",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Metro Louisville",
+       "city": "Louisville",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Chattanooga FC II",
+       "city": "Chattanooga",
+       "colors": null,
+       "stadium": "Montague Park",
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Chattanooga Kaistorms FC",
+       "city": "Chattanooga",
+       "colors": null,
+       "stadium": "Boyd Buchanan Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Chattanooga Red Wolves II",
+       "city": "Chattanooga",
+       "colors": null,
+       "stadium": "CHI Memorial Stadium",
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Chattanooga United FC",
+       "city": "Chattanooga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Paul Depay FC",
+       "city": "Chattanooga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Scenic City SC",
+       "city": "Chattanooga",
+       "colors": null,
+       "stadium": "Chattanooga School for the Liberal Arts",
+       "capacity": null
+      },
+      {
+       "name": "Cleveland United FC",
+       "city": "Cleveland (Tennessee)",
+       "colors": null,
+       "stadium": "Bear Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Two Knox",
+       "city": "Knoxville",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – Mid-Atlantic North",
+     "at": [
+      36.04,
+      -80.2
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Briar United FC",
+       "city": "Raleigh",
+       "colors": null,
+       "stadium": "Pleasent Park",
+       "capacity": null
+      },
+      {
+       "name": "Cardinal FC",
+       "city": "Roanoke",
+       "colors": null,
+       "stadium": "River's Edge Park",
+       "capacity": null
+      },
+      {
+       "name": "Combine Academy",
+       "city": "Charlotte",
+       "colors": null,
+       "stadium": "Combine Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Emory FC",
+       "city": "Emory",
+       "colors": null,
+       "stadium": "Fred Selfe Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Gastonia City FC",
+       "city": "Gastonia",
+       "colors": null,
+       "stadium": "George Poston Park",
+       "capacity": null
+      },
+      {
+       "name": "Neuse River FA",
+       "city": "Clayton",
+       "colors": null,
+       "stadium": "Clayton High School",
+       "capacity": null
+      },
+      {
+       "name": "North Carolina FC Academy",
+       "city": "Raleigh",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "North Carolina Lions",
+       "city": "Winston-Salem",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Pro-finish Management FC",
+       "city": "Harrisburg (North Carolina)",
+       "colors": null,
+       "stadium": "OrthoCarolina Sportsplex",
+       "capacity": null
+      },
+      {
+       "name": "Rush United FC",
+       "city": "Radford",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sporting Soccer Academy",
+       "city": "Johnson City",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tar Devils SC",
+       "city": "Chapel Hill",
+       "colors": null,
+       "stadium": "Herndon Championship Field",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – Mid-Atlantic South",
+     "at": [
+      34.39,
+      -81.01
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Asheville FC",
+       "city": "Asheville",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Boiling Springs United FC",
+       "city": "Boiling Springs",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Charleston United SC",
+       "city": "Charleston",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Charlotte Soccer Academy",
+       "city": "Charlotte",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Coastal Kings FC",
+       "city": "Savannah",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Electric City FC",
+       "city": "Anderson",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Gastonia FC Strikers",
+       "city": "Gastonia",
+       "colors": null,
+       "stadium": "George Paston Park",
+       "capacity": null
+      },
+      {
+       "name": "NC Ballers FC",
+       "city": "Charlotte",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Pre-College DA",
+       "city": "Pineville",
+       "colors": null,
+       "stadium": "Richard Siegel Soccer Complex",
+       "capacity": null
+      },
+      {
+       "name": "SCU Heat",
+       "city": "Columbia",
+       "colors": null,
+       "stadium": "Southeastern Freight Lines Soccer Complex",
+       "capacity": null
+      },
+      {
+       "name": "Sanford Area Soccer League",
+       "city": "Sanford",
+       "colors": null,
+       "stadium": "Southern Lee High School",
+       "capacity": null
+      },
+      {
+       "name": "Soda City FC",
+       "city": "Columbia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "South Carolina Surf",
+       "city": "Mount Pleasant",
+       "colors": null,
+       "stadium": "Shea Family Fields",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – Midwest Central 1",
+     "at": [
+      41.67,
+      -87.48
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Urbana City FC",
+       "city": "Urbana",
+       "colors": null,
+       "stadium": "Judah Field of Dreams",
+       "capacity": null
+      },
+      {
+       "name": "Goshen City FC",
+       "city": "Goshen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Allegiant FC Hammond",
+       "city": "Hammond",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "ISAA Villarreal Academy",
+       "city": "Mishawaka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Windy City Rampage",
+       "city": "Naperville",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "AAC Eagles",
+       "city": "Chicago",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Berber City FC",
+       "city": "Chicago",
+       "colors": null,
+       "stadium": "Stuart Field",
+       "capacity": null
+      },
+      {
+       "name": "Black Cat FC",
+       "city": "Chicago",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Chicago KICS FC",
+       "city": "Chicago",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Chicago Nation FC",
+       "city": "Chicago",
+       "colors": null,
+       "stadium": "College of DuPage",
+       "capacity": null
+      },
+      {
+       "name": "Chicago Strikers",
+       "city": "Chicago",
+       "colors": null,
+       "stadium": "College of DuPage",
+       "capacity": null
+      },
+      {
+       "name": "Chicago Thunder",
+       "city": "Chicago",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Czarni Jaslo Chicago",
+       "city": "Chicago",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ethos Academy Chicago",
+       "city": "Chicago",
+       "colors": null,
+       "stadium": "Lions for Hope Sports Complex",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – Midwest Central 2",
+     "at": [
+      42.27,
+      -87.86
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Galacticos FC",
+       "city": "Chicago",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "KS Wisloka Chicago",
+       "city": "Chicago",
+       "colors": null,
+       "stadium": "Redmond Park",
+       "capacity": null
+      },
+      {
+       "name": "Mol Sports FC",
+       "city": "Chicago",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Panathinaikos Chicago",
+       "city": "Chicago",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "SC Hammers",
+       "city": "Chicago",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Diverse City FC Pro Academy",
+       "city": "Schaumburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FC Tryzub",
+       "city": "Glenview",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Force Football Club",
+       "city": "Crystal Lake",
+       "colors": null,
+       "stadium": "The MAC Sports Center",
+       "capacity": null
+      },
+      {
+       "name": "FC 1974 Libertyville",
+       "city": "Libertyville",
+       "colors": null,
+       "stadium": "Libertyville Township Soccer Complex",
+       "capacity": null
+      },
+      {
+       "name": "Round Lake Evolution FC",
+       "city": "Round Lake",
+       "colors": null,
+       "stadium": "Round Lake High School",
+       "capacity": null
+      },
+      {
+       "name": "Lake FC",
+       "city": "Zion",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Bavarian United SC",
+       "city": "Milwaukee",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Street Dreams Soccer Academy",
+       "city": "Milwaukee",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "United Serbian SC",
+       "city": "Milwaukee",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – Midwest South",
+     "at": [
+      38.44,
+      -96.47
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Al Madinah Wichita FC",
+       "city": "Wichita",
+       "colors": null,
+       "stadium": "Scheel's Stryker Sports Complex Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Athletic Wichita",
+       "city": "Wichita",
+       "colors": null,
+       "stadium": "Scheel's Stryker Sports Complex Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Central Kansas United",
+       "city": "Salina",
+       "colors": null,
+       "stadium": "JRI Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Chivas Kansas",
+       "city": "Lenexa",
+       "colors": null,
+       "stadium": "Paragon Star Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Dodge City Toros FC",
+       "city": "Dodge City",
+       "colors": null,
+       "stadium": "Memorial Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Fountain City Athletic",
+       "city": "Kansas City (Kansas)",
+       "colors": null,
+       "stadium": "St. Puis X High School",
+       "capacity": null
+      },
+      {
+       "name": "Kansas City Legends",
+       "city": "Kansas City (Kansas)",
+       "colors": null,
+       "stadium": "Paragon Star Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Ryogoku Soccer Academy",
+       "city": "Kansas City",
+       "colors": null,
+       "stadium": "9th and Van Braunt Athletics Field",
+       "capacity": null
+      },
+      {
+       "name": "Sporting Wichita SC",
+       "city": "Wichita",
+       "colors": null,
+       "stadium": "Scheel's Stryker Sports Complex Stadium",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – Midwest West",
+     "at": [
+      45.2,
+      -92.97
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "1826 Academy",
+       "city": "Minneapolis",
+       "colors": null,
+       "stadium": "Polar Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Granite City FC",
+       "city": "Saint Cloud",
+       "colors": null,
+       "stadium": "Tiger Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Karen Football Association",
+       "city": "Saint Paul",
+       "colors": null,
+       "stadium": "North End Community Center",
+       "capacity": null
+      },
+      {
+       "name": "Manitou FC",
+       "city": "White Bear Lake",
+       "colors": null,
+       "stadium": "White Bear Lake Area High School-North Campus",
+       "capacity": null
+      },
+      {
+       "name": "Minnesota Twinstars FC",
+       "city": "Brooklyn Park",
+       "colors": null,
+       "stadium": "Pride Stadium",
+       "capacity": null
+      },
+      {
+       "name": "St. Croix SC",
+       "city": "Stillwater",
+       "colors": null,
+       "stadium": "Lions Stadium",
+       "capacity": null
+      },
+      {
+       "name": "St. Paul Blackhawks",
+       "city": "Saint Paul",
+       "colors": null,
+       "stadium": "Sanneh Field",
+       "capacity": null
+      },
+      {
+       "name": "Superior City FC",
+       "city": "Superior",
+       "colors": null,
+       "stadium": "SCCU Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Union Des Bateaux FC",
+       "city": "Eau Claire",
+       "colors": null,
+       "stadium": "Sanneh Field",
+       "capacity": null
+      },
+      {
+       "name": "Vlora FC",
+       "city": "Burnsville",
+       "colors": null,
+       "stadium": "Macalester Stadium",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – NE-SD-IA",
+     "at": [
+      41.16,
+      -95.82
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Capital City Roots FC",
+       "city": "Des Moines",
+       "colors": null,
+       "stadium": "Waukee Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Club Atletico Omaha",
+       "city": "Bennington",
+       "colors": null,
+       "stadium": "Papillon Landing Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Heartland United FC",
+       "city": "Bellevue (Nebraska)",
+       "colors": null,
+       "stadium": "Bruin Soccer Field",
+       "capacity": null
+      },
+      {
+       "name": "Omaha Street FC",
+       "city": "Omaha",
+       "colors": null,
+       "stadium": "Nebraska CHI Multisport Complex",
+       "capacity": null
+      },
+      {
+       "name": "Reapers FC",
+       "city": "Lincoln",
+       "colors": null,
+       "stadium": "LSF Campus",
+       "capacity": null
+      },
+      {
+       "name": "Yazidi FC",
+       "city": "Lincoln",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – NorCal",
+     "at": [
+      37.9,
+      -121.0
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Acoreano Sport",
+       "city": "Hilmar",
+       "colors": null,
+       "stadium": "Holy Field",
+       "capacity": null
+      },
+      {
+       "name": "Capitol City FC",
+       "city": "Sacramento",
+       "colors": null,
+       "stadium": "Mather Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Central Valley Premier FC",
+       "city": "Visalia",
+       "colors": null,
+       "stadium": "Riverway Sports Park",
+       "capacity": null
+      },
+      {
+       "name": "East County Revolution FC",
+       "city": "Brentwood",
+       "colors": null,
+       "stadium": "Sunset Park",
+       "capacity": null
+      },
+      {
+       "name": "FC Bandera",
+       "city": "Sacramento",
+       "colors": null,
+       "stadium": "Placer Valley Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Reno FC",
+       "city": "Reno",
+       "colors": null,
+       "stadium": "Damonte Ranch High School",
+       "capacity": null
+      },
+      {
+       "name": "San Leandro United",
+       "city": "San Leandro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sonoma Valley United FC",
+       "city": "Sonoma",
+       "colors": null,
+       "stadium": "Arnold Field Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Valley 559 FC",
+       "city": "Fresno",
+       "colors": null,
+       "stadium": "Keith Tice Park",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – SoCal Central Coast",
+     "at": [
+      34.25,
+      -118.31
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Academia de Fútbol Miguel Ponce",
+       "city": "Indio",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "ASC Antelope Valley",
+       "city": "Palmdale",
+       "colors": null,
+       "stadium": "Palamade Aerospace Academy",
+       "capacity": null
+      },
+      {
+       "name": "AV ALTA FC Academy",
+       "city": "Palmdale",
+       "colors": null,
+       "stadium": "Lancaster Municipal Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Costeños",
+       "city": "Oxnard",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Deportivo Olimpico",
+       "city": "Guadalupe",
+       "colors": null,
+       "stadium": "Dave Boyd Field",
+       "capacity": null
+      },
+      {
+       "name": "FC Scorpions",
+       "city": "Lynwood",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Inland Empire FC",
+       "city": "San Bernardino",
+       "colors": null,
+       "stadium": "Pacific High School",
+       "capacity": null
+      },
+      {
+       "name": "L.A. Wolves FC",
+       "city": "Los Angeles",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sporting FC",
+       "city": "Westlake Village",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – SoCal South",
+     "at": [
+      33.3,
+      -117.48
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "City SC San Diego",
+       "city": "Carlsbad",
+       "colors": null,
+       "stadium": "Aviara Park",
+       "capacity": null
+      },
+      {
+       "name": "East Lake Soccer FC",
+       "city": "Chula Vista",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Fullerton Disciples FC",
+       "city": "Fullerton",
+       "colors": null,
+       "stadium": "Lake Forest Sports Park",
+       "capacity": null
+      },
+      {
+       "name": "Irvine FC",
+       "city": "Irvine",
+       "colors": null,
+       "stadium": "Lake Forest Sports Park",
+       "capacity": null
+      },
+      {
+       "name": "Nomads SC",
+       "city": "San Diego",
+       "colors": null,
+       "stadium": "Mira Mesa High School",
+       "capacity": null
+      },
+      {
+       "name": "Playmaker FC",
+       "city": "Santa Ana",
+       "colors": null,
+       "stadium": "Lake Forest Sports Park",
+       "capacity": null
+      },
+      {
+       "name": "San Diego Internacional FC",
+       "city": "San Diego",
+       "colors": null,
+       "stadium": "Mission Bay High School",
+       "capacity": null
+      },
+      {
+       "name": "South Coast FC",
+       "city": "Irvine",
+       "colors": null,
+       "stadium": "Championship Soccer Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Temecula FC",
+       "city": "Temecula",
+       "colors": null,
+       "stadium": "Chaparral High School",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – Texas North",
+     "at": [
+      32.94,
+      -96.65
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Atletico Dallas II",
+       "city": "Dallas",
+       "colors": null,
+       "stadium": "MoneyGram Soccer Park",
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "DKSC Pro",
+       "city": "Dallas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Henderson Cavalry FC",
+       "city": "Athens (Texas)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Inter Nova Deportivo",
+       "city": "Dallas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "NTX Lions",
+       "city": "Prosper",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Resolute Soccer",
+       "city": "Celina",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sporting NTX",
+       "city": "Allen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "TAG Soccer",
+       "city": "Fairview",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Texas Spurs",
+       "city": "Allen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – Texas South",
+     "at": [
+      29.88,
+      -95.27
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Aspire FC Lions",
+       "city": "Houston",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Aurora FC",
+       "city": "Houston",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "GFI Academy",
+       "city": "Houston",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "GFI Central",
+       "city": "Houston",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Houston Dutch Lions FC",
+       "city": "Conroe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Katy Jaguars FC",
+       "city": "Katy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Lightning Elite FC",
+       "city": "Houston",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "SVD Beaumont",
+       "city": "Beaumont",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "APSL – Delaware River Conference",
+     "at": [
+      39.95,
+      -75.14
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "N",
+     "clubs": [
+      {
+       "name": "Alloy Soccer Club",
+       "city": "Lancaster (Pennsylvania)",
+       "colors": null,
+       "stadium": "Lancaster Bible College",
+       "capacity": null
+      },
+      {
+       "name": "German American Kickers",
+       "city": "Trenton",
+       "colors": null,
+       "stadium": "German American Society Field",
+       "capacity": null
+      },
+      {
+       "name": "Jersey Shore Boca",
+       "city": "Bayville",
+       "colors": null,
+       "stadium": "Veteran's Park",
+       "capacity": null
+      },
+      {
+       "name": "Lighthouse 1893 SC",
+       "city": "Philadelphia",
+       "colors": null,
+       "stadium": "Lighthouse Field",
+       "capacity": null
+      },
+      {
+       "name": "Medford Strikers",
+       "city": "Medford",
+       "colors": null,
+       "stadium": "Universal Soccer Academy",
+       "capacity": null
+      },
+      {
+       "name": "Oaklyn United FC",
+       "city": "Oaklyn",
+       "colors": null,
+       "stadium": "Rowan Soccer Complex",
+       "capacity": null
+      },
+      {
+       "name": "Philadelphia Heritage SC",
+       "city": "Philadelphia",
+       "colors": null,
+       "stadium": "Germantown Supersite",
+       "capacity": null
+      },
+      {
+       "name": "Philadelphia SC",
+       "city": "Philadelphia",
+       "colors": null,
+       "stadium": "Northeast High School",
+       "capacity": null
+      },
+      {
+       "name": "Sewell Old Boys",
+       "city": "Sewell",
+       "colors": null,
+       "stadium": "South Philadelphia Supersite",
+       "capacity": null
+      },
+      {
+       "name": "Vidas United FC",
+       "city": "Philadelphia",
+       "colors": null,
+       "stadium": "John Bartram High School",
+       "capacity": null
+      },
+      {
+       "name": "WC Predators",
+       "city": "West Chester",
+       "colors": null,
+       "stadium": "Penn Fusion - Kildare's Turf",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "APSL – Mid-Atlantic Conference",
+     "at": [
+      38.55,
+      -76.62
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "N",
+     "clubs": [
+      {
+       "name": "Baltimore City Academy",
+       "city": "Baltimore",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Baltimore City F.C.",
+       "city": "Baltimore",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Club Petrolero",
+       "city": "Arlington (Virginia)",
+       "colors": null,
+       "stadium": "Woodson High School",
+       "capacity": null
+      },
+      {
+       "name": "Delmarva Thunder",
+       "city": "Salisbury",
+       "colors": null,
+       "stadium": "Seaford Senior High School",
+       "capacity": null
+      },
+      {
+       "name": "Patuxent FA APSL",
+       "city": "Great Mills",
+       "colors": null,
+       "stadium": "Chancellors Run Regional Park",
+       "capacity": null
+      },
+      {
+       "name": "PW Nova",
+       "city": "Woodbridge",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "VA Marauders FC",
+       "city": "Fairfax",
+       "colors": null,
+       "stadium": "Woodson HS",
+       "capacity": null
+      },
+      {
+       "name": "Wave FC",
+       "city": "Virginia Beach",
+       "colors": null,
+       "stadium": "Norfolk Christian School",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "APSL – Mitten Conference",
+     "at": [
+      42.42,
+      -83.14
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "N",
+     "clubs": [
+      {
+       "name": "Alianza FC",
+       "city": "Detroit",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Cavaliers United FC",
+       "city": "Detroit",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hoverla FC",
+       "city": "Warren",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Imlay City FC",
+       "city": "Imlay City",
+       "colors": null,
+       "stadium": "Yntema Park",
+       "capacity": null
+      },
+      {
+       "name": "Inter Detroit",
+       "city": "Detroit",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Intra United SC",
+       "city": "Detroit",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Livonia City FC",
+       "city": "Livonia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Monroe United",
+       "city": "Monroe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "World Class FC",
+       "city": "Auburn Hills",
+       "colors": null,
+       "stadium": "Evolution Sportsplex",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Midwest Premier League – Great Lakes – West",
+     "at": [
+      42.56,
+      -85.54
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "N",
+     "clubs": [
+      {
+       "name": "1927 SC",
+       "city": "Fort Wayne",
+       "colors": null,
+       "stadium": "Fort Wayne Sport Club Fields",
+       "capacity": null
+      },
+      {
+       "name": "Grand Rapids SC",
+       "city": "Grand Rapids",
+       "colors": null,
+       "stadium": "Mehney Field",
+       "capacity": null
+      },
+      {
+       "name": "Holland Struikrovers",
+       "city": "Holland",
+       "colors": null,
+       "stadium": "Mac Bay Soccer Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Lansing Common FC",
+       "city": "Lansing",
+       "colors": null,
+       "stadium": "Eastern High School Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Midwest United FC U23",
+       "city": "Grand Rapids",
+       "colors": null,
+       "stadium": "Midwest United FC Soccer Complex",
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Tulip City United SC",
+       "city": "Holland",
+       "colors": null,
+       "stadium": "Holland High School",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Midwest Premier League – Great Lakes – East",
+     "at": [
+      42.49,
+      -83.48
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "N",
+     "clubs": [
+      {
+       "name": "Cedars FC",
+       "city": "Dearborn",
+       "colors": null,
+       "stadium": "Fordson High School",
+       "capacity": null
+      },
+      {
+       "name": "FC Pontiac",
+       "city": "Pontiac",
+       "colors": null,
+       "stadium": "Wisner Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Futsal Factory Academy",
+       "city": "Dexter",
+       "colors": null,
+       "stadium": "Dexter High School",
+       "capacity": null
+      },
+      {
+       "name": "Legends FC",
+       "city": "Brighton",
+       "colors": null,
+       "stadium": "Legacy Center Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Michigan Development Academy",
+       "city": "Pontiac",
+       "colors": null,
+       "stadium": "UWM Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Michigan Jaguars FC",
+       "city": "Novi",
+       "colors": null,
+       "stadium": "Walled Lake Central High School",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Gulf Coast Premier League",
+     "at": [
+      31.2,
+      -91.47
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "N",
+     "clubs": [
+      {
+       "name": "BRSC Capitals",
+       "city": "Baton Rouge",
+       "colors": null,
+       "stadium": "Olympia Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Central Louisiana FC",
+       "city": "Alexandria (Louisiana)",
+       "colors": null,
+       "stadium": "Wildcat Field at Louisiana Christian University",
+       "capacity": null
+      },
+      {
+       "name": "Gulf Coast United",
+       "city": "Gulfport",
+       "colors": null,
+       "stadium": "Herbert Wilson Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Louisiana Krewe II",
+       "city": "Lafayette",
+       "colors": null,
+       "stadium": "LUS Fiber Field",
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Mississippi Blues SC",
+       "city": "Clinton",
+       "colors": null,
+       "stadium": "Freedom Ridge Park Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Shreveport United",
+       "city": "Shreveport",
+       "colors": null,
+       "stadium": "Cargill Park",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – American South-Garden / American South-Keystone",
+     "at": [
+      40.58,
+      -75.04
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Allstars FC",
+       "city": "Clifton",
+       "colors": null,
+       "stadium": "Anzaldi Park",
+       "capacity": null
+      },
+      {
+       "name": "Cosmos B",
+       "city": "Paterson",
+       "colors": null,
+       "stadium": "Hinchliffe Stadium",
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Five Rivers SC",
+       "city": "Carteret",
+       "colors": null,
+       "stadium": "Joseph Medwick Park",
+       "capacity": null
+      },
+      {
+       "name": "Giuseppe Rossi Academy",
+       "city": "Lyndhurst",
+       "colors": null,
+       "stadium": "Lyndhurst Recreation Center",
+       "capacity": null
+      },
+      {
+       "name": "Ironbound SCP",
+       "city": "Newark",
+       "colors": null,
+       "stadium": "Heroes of Ukraine Field",
+       "capacity": null
+      },
+      {
+       "name": "New Jersey Alliance FC",
+       "city": "Newark",
+       "colors": null,
+       "stadium": "Newark Schools Stadium",
+       "capacity": null
+      },
+      {
+       "name": "SFC 1924",
+       "city": "Whippany",
+       "colors": null,
+       "stadium": "Heroes of Ukraine Field",
+       "capacity": null
+      },
+      {
+       "name": "Union SC",
+       "city": "Union",
+       "colors": null,
+       "stadium": "Volunteer Field",
+       "capacity": null
+      },
+      {
+       "name": "Capital City Islanders",
+       "city": "Harrisburg",
+       "colors": null,
+       "stadium": "Skyline Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Cumberland Valley SC",
+       "city": "Chambersburg",
+       "colors": null,
+       "stadium": "Veterans Memorial Park",
+       "capacity": null
+      },
+      {
+       "name": "Pennsylvania Prime FC",
+       "city": "Allentown",
+       "colors": null,
+       "stadium": "Cedar Crest College",
+       "capacity": null
+      },
+      {
+       "name": "YorkPA FC",
+       "city": "York",
+       "colors": null,
+       "stadium": "York College of Pennsylvania",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – Mountain West / Colorado",
+     "at": [
+      40.39,
+      -109.5
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Future FC",
+       "city": "Salt Lake City",
+       "colors": null,
+       "stadium": "Regional Athletic Complex",
+       "capacity": null
+      },
+      {
+       "name": "Eagles FC",
+       "city": "Layton",
+       "colors": null,
+       "stadium": "Layton Christian Academy Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Provo Athletic Club",
+       "city": "Provo",
+       "colors": null,
+       "stadium": "Provo High School",
+       "capacity": null
+      },
+      {
+       "name": "Provo Utah FC",
+       "city": "Provo",
+       "colors": null,
+       "stadium": "Epic Sports ParkBulldog Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Utah Athletic",
+       "city": "Provo",
+       "colors": null,
+       "stadium": "Murray ParkLakeside Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Utah Rangers FC",
+       "city": "Ogden",
+       "colors": null,
+       "stadium": "Spence Eccles Ogden Community Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Viva CV",
+       "city": "Logan",
+       "colors": null,
+       "stadium": "Hansen Family Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Yuta Kickers FC",
+       "city": "Provo",
+       "colors": null,
+       "stadium": "Lakeside Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "GAM United FC",
+       "city": "Commerce City",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Bright Stars Soccer",
+       "city": "Aurora",
+       "colors": null,
+       "stadium": "Lowry Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Indios Denver FC",
+       "city": "Denver",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Victoria SC Azteca",
+       "city": "Denver",
+       "colors": null,
+       "stadium": "Victoria Sports Park",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – Arizona / West Texas - New Mexico",
+     "at": [
+      32.79,
+      -109.87
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Arizona Arsenal SC",
+       "city": "Mesa",
+       "colors": null,
+       "stadium": "Arizona Athletic Grounds",
+       "capacity": null
+      },
+      {
+       "name": "Barca Residency Academy USA",
+       "city": "Gila Bend",
+       "colors": null,
+       "stadium": "Grande Sports World",
+       "capacity": null
+      },
+      {
+       "name": "Kings FC",
+       "city": "Scottsdale",
+       "colors": null,
+       "stadium": "Glendale High School",
+       "capacity": null
+      },
+      {
+       "name": "Next Level Soccer",
+       "city": "Gilbert",
+       "colors": null,
+       "stadium": "Paloma Soccer Complex",
+       "capacity": null
+      },
+      {
+       "name": "RSL Arizona",
+       "city": "Scottsdale",
+       "colors": null,
+       "stadium": "Reach 11 Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "State 48 Sporting FC",
+       "city": "El Mirage",
+       "colors": null,
+       "stadium": "Glendale Heroes Park",
+       "capacity": null
+      },
+      {
+       "name": "Irish FC",
+       "city": "El Paso",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "La Juve FC",
+       "city": "El Paso",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Locomotive FC",
+       "city": "El Paso",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "New Mexico State Mens",
+       "city": "Las Cruces",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – Ohio/Indy / Midwest East 1",
+     "at": [
+      41.04,
+      -83.99
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Indy Gladiators SC",
+       "city": "Indianapolis",
+       "colors": null,
+       "stadium": "Tom Wood Toyota Field",
+       "capacity": null
+      },
+      {
+       "name": "Cincy Nation FC",
+       "city": "Cincinnati",
+       "colors": null,
+       "stadium": "CHCA Lindner Athletic Fields",
+       "capacity": null
+      },
+      {
+       "name": "Manu Ledesma Academy",
+       "city": "Cincinnati",
+       "colors": null,
+       "stadium": "Riverside Park",
+       "capacity": null
+      },
+      {
+       "name": "FC Dragon",
+       "city": "Dayton",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "IFC Dayton",
+       "city": "Dayton",
+       "colors": null,
+       "stadium": "Stuart Field",
+       "capacity": null
+      },
+      {
+       "name": "Detroit Metro FC",
+       "city": "Brighton",
+       "colors": null,
+       "stadium": "Legacy Center Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Pinnacle FC",
+       "city": "Auburn Hills",
+       "colors": null,
+       "stadium": "Oakland University Dome",
+       "capacity": null
+      },
+      {
+       "name": "Drita SC",
+       "city": "Rochester Hills",
+       "colors": null,
+       "stadium": "St. Paul Roman Catholic Church",
+       "capacity": null
+      },
+      {
+       "name": "Detroit Arsenal",
+       "city": "Rochester (Michigan)",
+       "colors": null,
+       "stadium": "Evolution Sportsplex",
+       "capacity": null
+      },
+      {
+       "name": "Detroit United",
+       "city": "Detroit",
+       "colors": null,
+       "stadium": "The Hawk",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – Ohio/Indy / Midwest East 2",
+     "at": [
+      40.21,
+      -82.22
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Columbus Astray",
+       "city": "Columbus",
+       "colors": null,
+       "stadium": "Washington Christian Upper School",
+       "capacity": null
+      },
+      {
+       "name": "Columbus Rough Riders FC",
+       "city": "Columbus",
+       "colors": null,
+       "stadium": "Kilbourne Run Sports Park",
+       "capacity": null
+      },
+      {
+       "name": "FutOhio International SC",
+       "city": "Columbus",
+       "colors": null,
+       "stadium": "Kilbourne Run Sports ParkMarion Harding Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Lions FC",
+       "city": "Columbus",
+       "colors": null,
+       "stadium": "Panther Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Ohio International SC",
+       "city": "Columbus",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Leal United FC",
+       "city": "Reynoldsburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Lightning SC",
+       "city": "Canton",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Mahoning Trumbull United SC",
+       "city": "Youngstown",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FC Pittsburgh",
+       "city": "Canonsburg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – Washington / Oregon",
+     "at": [
+      46.28,
+      -122.61
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "Bellevue Athletic",
+       "city": "Bellevue",
+       "colors": null,
+       "stadium": "Bellevue College Soccer Field",
+       "capacity": null
+      },
+      {
+       "name": "Sammamish FC",
+       "city": "Sammamish",
+       "colors": null,
+       "stadium": "Inglewood Middle School Stadium",
+       "capacity": null
+      },
+      {
+       "name": "SeaGam FC",
+       "city": "Kent",
+       "colors": null,
+       "stadium": "Kamiak High School",
+       "capacity": null
+      },
+      {
+       "name": "Strangers United FC",
+       "city": "Bellevue",
+       "colors": null,
+       "stadium": "Interbay",
+       "capacity": null
+      },
+      {
+       "name": "Thurston County SA",
+       "city": "Olympia",
+       "colors": null,
+       "stadium": "Yelm High School",
+       "capacity": null
+      },
+      {
+       "name": "Deportivo Rose City",
+       "city": "Portland",
+       "colors": null,
+       "stadium": "Eastside Timbers Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Forest Grove SC",
+       "city": "Forest Grove",
+       "colors": null,
+       "stadium": "Hanson Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Rip City Futbol Club",
+       "city": "Portland",
+       "colors": null,
+       "stadium": "Eastside Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Salem Panthers FC",
+       "city": "Salem",
+       "colors": null,
+       "stadium": "Keizer Rapids Park",
+       "capacity": null
+      },
+      {
+       "name": "Valle Verde FC",
+       "city": "Springfield (Oregon)",
+       "colors": null,
+       "stadium": "Les Schwab Sports Park",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – SoCal North / Las Vegas/Southern Utah",
+     "at": [
+      34.82,
+      -116.65
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "88Thirty",
+       "city": "Santa Ana",
+       "colors": null,
+       "stadium": "Lake Forest Sports Park",
+       "capacity": null
+      },
+      {
+       "name": "Apple Valley Storm",
+       "city": "Apple Valley",
+       "colors": null,
+       "stadium": "Brewster Park",
+       "capacity": null
+      },
+      {
+       "name": "AYSD D1 Academy Premier North",
+       "city": "Irvine",
+       "colors": null,
+       "stadium": "Lake Forest Sports Park",
+       "capacity": null
+      },
+      {
+       "name": "Laguna United FC",
+       "city": "Laguna Niguel",
+       "colors": null,
+       "stadium": "La Paz Sports Park",
+       "capacity": null
+      },
+      {
+       "name": "Long Beach FC",
+       "city": "Long Beach",
+       "colors": null,
+       "stadium": "St. Anthony High School",
+       "capacity": null
+      },
+      {
+       "name": "Montclair Academy FC",
+       "city": "Montclair (California)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ocelot Academy",
+       "city": "San Bernardino",
+       "colors": null,
+       "stadium": "Indian Springs High School",
+       "capacity": null
+      },
+      {
+       "name": "San Fernando Valley FC",
+       "city": "Los Angeles",
+       "colors": null,
+       "stadium": "Sepulveda Basin Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Santa Ana Winds FC",
+       "city": "Santa Ana",
+       "colors": null,
+       "stadium": "Lake Forest Sports Park",
+       "capacity": null
+      },
+      {
+       "name": "SoCal United",
+       "city": "Tustin",
+       "colors": null,
+       "stadium": "Lake Forest Sports Park",
+       "capacity": null
+      },
+      {
+       "name": "BE PRO FC",
+       "city": "Las Vegas",
+       "colors": null,
+       "stadium": "Gary Reese Freedom Park",
+       "capacity": null
+      },
+      {
+       "name": "IFC Cedar",
+       "city": "Cedar City",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Las Vegas Football Institute",
+       "city": "Las Vegas",
+       "colors": null,
+       "stadium": "Canyon Springs High School",
+       "capacity": null
+      },
+      {
+       "name": "Las Vegas United",
+       "city": "Las Vegas",
+       "colors": null,
+       "stadium": "Sunrise Mountain High School",
+       "capacity": null
+      },
+      {
+       "name": "Premier FC",
+       "city": "Saint George",
+       "colors": null,
+       "stadium": "Snow Canyon High School",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "UPSL Premier – Texas Central-San Antonio / Texas Central-Austin",
+     "at": [
+      29.7,
+      -98.3
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "U",
+     "clubs": [
+      {
+       "name": "210 FC",
+       "city": "San Antonio",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Alpha Futbol USA",
+       "city": "San Antonio",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Arsenal FC",
+       "city": "San Antonio",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Forza Laredos",
+       "city": "Laredo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Quickplay FC",
+       "city": "San Antonio",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "SA Athletic FC",
+       "city": "San Antonio",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "San Antonio City",
+       "city": "San Antonio",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "ATX Blues",
+       "city": "Austin",
+       "colors": null,
+       "stadium": "T&C Sports",
+       "capacity": null
+      },
+      {
+       "name": "Kingdom FC",
+       "city": "Killeen",
+       "colors": null,
+       "stadium": "Salado Stadium",
+       "capacity": null
+      },
+      {
+       "name": "LTFC",
+       "city": "Lakeway",
+       "colors": null,
+       "stadium": "Bee Creek Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Merit SC",
+       "city": "Austin",
+       "colors": null,
+       "stadium": "McMaster Athletic Field",
+       "capacity": null
+      },
+      {
+       "name": "Stellar FC",
+       "city": "Lakeway",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "The League for Clubs – Red River Conference / Mid-American Conference",
+     "at": [
+      35.69,
+      -96.37
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "N",
+     "clubs": [
+      {
+       "name": "Central Dallas FC",
+       "city": "Dallas",
+       "colors": null,
+       "stadium": "Toyota Soccer Center",
+       "capacity": null
+      },
+      {
+       "name": "Dallas Dragons FC",
+       "city": "Dallas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Foro SC",
+       "city": "Dallas",
+       "colors": null,
+       "stadium": "Foro Sports Club",
+       "capacity": null
+      },
+      {
+       "name": "Oklahoma United FC",
+       "city": "Oklahoma City",
+       "colors": null,
+       "stadium": "Chad Richison Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Tenfifteen FC",
+       "city": "Dallas",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Emporia FC",
+       "city": "Emporia",
+       "colors": null,
+       "stadium": "Francis G. Welch Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Evolution U23",
+       "city": "La Vista",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Tulsa Athletic",
+       "city": "Tulsa",
+       "colors": null,
+       "stadium": "Hicks Park Community Field",
+       "capacity": null
+      },
+      {
+       "name": "Union KC SC",
+       "city": "Lee's Summit",
+       "colors": null,
+       "stadium": "Paragon Star Sports Complex",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "APSL – Terminus Conference / Trinity Conference",
+     "at": [
+      33.52,
+      -88.17
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "N",
+     "clubs": [
+      {
+       "name": "Alliance SC",
+       "city": "Jefferson",
+       "colors": null,
+       "stadium": "Empower College & Career Center Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Bel Calcio FC",
+       "city": "Atlanta",
+       "colors": null,
+       "stadium": "Maynard H. Jackson High School",
+       "capacity": null
+      },
+      {
+       "name": "Buckhead SC",
+       "city": "Atlanta",
+       "colors": null,
+       "stadium": "Agnes Scott College",
+       "capacity": null
+      },
+      {
+       "name": "Georgia United FC",
+       "city": "Atlanta",
+       "colors": null,
+       "stadium": "The Best Academy",
+       "capacity": null
+      },
+      {
+       "name": "Majestic SC",
+       "city": "Atlanta",
+       "colors": null,
+       "stadium": "Maynard H. Jackson High School",
+       "capacity": null
+      },
+      {
+       "name": "Peachtree FC",
+       "city": "Atlanta",
+       "colors": null,
+       "stadium": "Atlanta International School",
+       "capacity": null
+      },
+      {
+       "name": "Prima FC",
+       "city": "Atlanta",
+       "colors": null,
+       "stadium": "Ebster Park",
+       "capacity": null
+      },
+      {
+       "name": "SC Gwinnett",
+       "city": "Lawrenceville",
+       "colors": null,
+       "stadium": "JM Tull YMCA",
+       "capacity": null
+      },
+      {
+       "name": "Terminus FC",
+       "city": "Atlanta",
+       "colors": null,
+       "stadium": "Brook Run Park",
+       "capacity": null
+      },
+      {
+       "name": "AC Arlington FC",
+       "city": "Arlington",
+       "colors": null,
+       "stadium": "Scarbourough-Handley Field",
+       "capacity": null
+      },
+      {
+       "name": "Carrollton Old Boys",
+       "city": "Carrollton",
+       "colors": null,
+       "stadium": "Coppell Middle School",
+       "capacity": null
+      },
+      {
+       "name": "Texas Rage FC",
+       "city": "Lucas",
+       "colors": null,
+       "stadium": "Willow Springs Middle School",
+       "capacity": null
+      },
+      {
+       "name": "Texas Coyotes",
+       "city": "Fort Worth",
+       "colors": null,
+       "stadium": "Rolling Hills Soccer Complex",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "APSL – Metropolitan Conference / Constitution Conference / Mayflower Conference 1",
+     "at": [
+      40.77,
+      -73.99
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "N",
+     "clubs": [
+      {
+       "name": "SC Vistula Garfield",
+       "city": "Garfield",
+       "colors": null,
+       "stadium": "Garfield High School",
+       "capacity": null
+      },
+      {
+       "name": "Hoboken FC 1912",
+       "city": "Hoboken",
+       "colors": null,
+       "stadium": "Laurel Hill Park",
+       "capacity": null
+      },
+      {
+       "name": "Central Park Rangers",
+       "city": "New York",
+       "colors": null,
+       "stadium": "Jack McManus Field",
+       "capacity": null
+      },
+      {
+       "name": "New York Greek Americans",
+       "city": "New York",
+       "colors": null,
+       "stadium": "Hofstra University",
+       "capacity": null
+      },
+      {
+       "name": "New York International",
+       "city": "New York",
+       "colors": null,
+       "stadium": "Jack McManus Field",
+       "capacity": null
+      },
+      {
+       "name": "New York Pancyprian-Freedoms",
+       "city": "New York",
+       "colors": null,
+       "stadium": "Belson Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Richmond County FC",
+       "city": "New York",
+       "colors": null,
+       "stadium": "Owl Hollow Field",
+       "capacity": null
+      },
+      {
+       "name": "Zum Schneider FC 03",
+       "city": "New York",
+       "colors": null,
+       "stadium": "Jack McManus Field",
+       "capacity": null
+      },
+      {
+       "name": "Lansdowne Yonkers FC",
+       "city": "Yonkers",
+       "colors": null,
+       "stadium": "Tibbetts Brook Park",
+       "capacity": null
+      },
+      {
+       "name": "Doxa SC",
+       "city": "New Rochelle",
+       "colors": null,
+       "stadium": "Joseph F. Fosina Field",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "APSL – Metropolitan Conference / Constitution Conference / Mayflower Conference 2",
+     "at": [
+      41.8,
+      -72.31
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "N",
+     "clubs": [
+      {
+       "name": "New York Athletic Club",
+       "city": "New Rochelle",
+       "colors": null,
+       "stadium": "Travers Island",
+       "capacity": null
+      },
+      {
+       "name": "Caribbean FCA",
+       "city": "Wilton",
+       "colors": null,
+       "stadium": "Kristine Lilly Field",
+       "capacity": null
+      },
+      {
+       "name": "Leros SC",
+       "city": "Central Islip",
+       "colors": null,
+       "stadium": "Susa Orlin & Cohen Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Hermandad Connecticut",
+       "city": "Waterbury",
+       "colors": null,
+       "stadium": "Municipal Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Wildcat FC",
+       "city": "Waterbury",
+       "colors": null,
+       "stadium": "Municipal Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Glastonbury Celtic",
+       "city": "Glastonbury",
+       "colors": null,
+       "stadium": "Irish American Home Society",
+       "capacity": null
+      },
+      {
+       "name": "Fitchburg FC",
+       "city": "Fitchburg",
+       "colors": null,
+       "stadium": "Game On Fitchburg",
+       "capacity": null
+      },
+      {
+       "name": "Falcons FC",
+       "city": "Waltham",
+       "colors": null,
+       "stadium": "James P. Falzone Field",
+       "capacity": null
+      },
+      {
+       "name": "Somerville United FC",
+       "city": "Somerville",
+       "colors": null,
+       "stadium": "Dilboy Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Praia Kapital",
+       "city": "Boston",
+       "colors": null,
+       "stadium": "Ceylon Park",
+       "capacity": null
+      },
+      {
+       "name": "Scrub Nation",
+       "city": "Boston",
+       "colors": null,
+       "stadium": "Pine Banks Park",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Midwest Premier League – Central – Division 2 / Central – Division 1",
+     "at": [
+      42.23,
+      -88.25
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "N",
+     "clubs": [
+      {
+       "name": "Chicago City SC",
+       "city": "Chicago",
+       "colors": null,
+       "stadium": "Lions for Hope Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Chicago Ghost FC",
+       "city": "Chicago",
+       "colors": null,
+       "stadium": "Loyola Academy Munz",
+       "capacity": null
+      },
+      {
+       "name": "Chicago Soccer Academy",
+       "city": "Chicago",
+       "colors": null,
+       "stadium": "East Side Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Czarni Jaslo",
+       "city": "Chicago",
+       "colors": null,
+       "stadium": "Olympic Park, Schaumburg",
+       "capacity": null
+      },
+      {
+       "name": "DeKalb County United",
+       "city": "DeKalb",
+       "colors": null,
+       "stadium": "NIU Soccer and Track & Field Complex",
+       "capacity": null
+      },
+      {
+       "name": "FC Select",
+       "city": "Chicago",
+       "colors": null,
+       "stadium": "Lazier Field",
+       "capacity": null
+      },
+      {
+       "name": "JaHbat FC",
+       "city": "Evanston",
+       "colors": null,
+       "stadium": "Evanston Township High School",
+       "capacity": null
+      },
+      {
+       "name": "Madison Fire",
+       "city": "Madison",
+       "colors": null,
+       "stadium": "Bank of Sun Prairie Stadium",
+       "capacity": null
+      },
+      {
+       "name": "RKC Third Coast II",
+       "city": "Mount Pleasant (Wisconsin)",
+       "colors": null,
+       "stadium": "Pritchard Park Stadium",
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "AFC Roscoe",
+       "city": "Chicago",
+       "colors": null,
+       "stadium": "Lions for Hope Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "Cedar Rapids Inferno",
+       "city": "Cedar Rapids",
+       "colors": null,
+       "stadium": "Kingston Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Chicago House AC",
+       "city": "Chicago",
+       "colors": null,
+       "stadium": "Elmhurst University",
+       "capacity": null
+      },
+      {
+       "name": "Green Bay Glory",
+       "city": "Appleton",
+       "colors": null,
+       "stadium": "Banta Bowl",
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Midwest Premier League – Heartland – East / Heartland – West",
+     "at": [
+      39.06,
+      -91.71
+     ],
+     "zona": "",
+     "retro": 0,
+     "fam": "N",
+     "clubs": [
+      {
+       "name": "314 SC",
+       "city": "St. Louis",
+       "colors": null,
+       "stadium": "Creve Coeur Park Soccer Complex",
+       "capacity": null
+      },
+      {
+       "name": "BOHFS St. Louis",
+       "city": "St. Louis",
+       "colors": null,
+       "stadium": "St. Mary's High School",
+       "capacity": null
+      },
+      {
+       "name": "Ehtar Belleville",
+       "city": "Belleville",
+       "colors": null,
+       "stadium": "Althoff Catholic High School",
+       "capacity": null
+      },
+      {
+       "name": "FC Kirkwood",
+       "city": "Kirkwood",
+       "colors": null,
+       "stadium": "Sandhurst Soccer Complex",
+       "capacity": null
+      },
+      {
+       "name": "Pearl City SC",
+       "city": "Muscatine",
+       "colors": null,
+       "stadium": "Muscatine Soccer Complex",
+       "capacity": null
+      },
+      {
+       "name": "Southeast Soccer Academy",
+       "city": "Burlington (Iowa)",
+       "colors": null,
+       "stadium": "Bracewell Stadium",
+       "capacity": null
+      },
+      {
+       "name": "St. Louis Fusion FC",
+       "city": "St. Louis",
+       "colors": null,
+       "stadium": "Lou Fusz Athletic Complex",
+       "capacity": null
+      },
+      {
+       "name": "St. Louis Scott Gallagher U23",
+       "city": "St. Louis",
+       "colors": null,
+       "stadium": "World Wide Technology Soccer Park",
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "St. Louis Stars SC",
+       "city": "St. Louis",
+       "colors": null,
+       "stadium": "Cottleville City Fields",
+       "capacity": null
+      },
+      {
+       "name": "STL Development Academy",
+       "city": "Maryland Heights",
+       "colors": null,
+       "stadium": "Sportport International",
+       "capacity": null
+      },
+      {
+       "name": "United Capital City Athletic",
+       "city": "Jefferson City",
+       "colors": null,
+       "stadium": "Mid America Bank Sports Complex",
+       "capacity": null
+      },
+      {
+       "name": "AFC Columbia",
+       "city": "Columbia (Missouri)",
+       "colors": null,
+       "stadium": "R. Marvin Owens Field",
+       "capacity": null
+      },
+      {
+       "name": "First City FC",
+       "city": "Leavenworth",
+       "colors": null,
+       "stadium": "Pioneer Stadium",
+       "capacity": null
+      },
+      {
+       "name": "Great Plains FC",
+       "city": "Shawnee",
+       "colors": null,
+       "stadium": "Maranatha Christian Academy",
+       "capacity": null
+      },
+      {
+       "name": "Southside FC",
+       "city": "Grandview",
+       "colors": null,
+       "stadium": "Grandview High School",
+       "capacity": null
+      },
+      {
+       "name": "Woodland FC",
+       "city": "Overland Park",
+       "colors": null,
+       "stadium": "Shawnee Mission District Stadium",
+       "capacity": null
+      }
+     ]
+    }
+   ]
   }
  ],
  "cups": [
@@ -1125,7 +7192,7 @@
   }
  ],
  "youth": "MLS NEXT (academy U13-U19) and MLS NEXT Pro (reserve/second teams, tier 3 pro league); Homegrown Player rule lets clubs sign academy players outside the draft.",
- "notes": "No promotion/relegation between MLS and USL. Canadian MLS clubs (Toronto, Montréal, Vancouver) play in MLS. MLS salary cap with allocation money (GAM/TAM); MLS SuperDraft. 2026 season Feb 21 - Nov 7 with a World Cup break; a shortened 14-match season is planned in early 2027 before MLS moves to a summer-spring (European) calendar from 2027/28. USL Championship conferences inferred from standings; city names added from general knowledge. Transfer windows not verified (MLS primary window Feb-Apr, secondary July-Aug). USL League One (17 clubs) and MLS Next Pro (30 teams, 4 divisions) for 2026 from Wikipedia; both are listed at level 3 in parallel. MLS Next Pro cities from general knowledge.",
+ "notes": "No promotion/relegation between MLS and USL. Canadian MLS clubs (Toronto, Montréal, Vancouver) play in MLS. MLS salary cap with allocation money (GAM/TAM); MLS SuperDraft. 2026 season Feb 21 - Nov 7 with a World Cup break; a shortened 14-match season is planned in early 2027 before MLS moves to a summer-spring (European) calendar from 2027/28. USL Championship conferences inferred from standings; city names added from general knowledge. Transfer windows not verified (MLS primary window Feb-Apr, secondary July-Aug). USL League One (17 clubs) and MLS Next Pro (30 teams, 4 divisions) for 2026 from Wikipedia; both are listed at level 3 in parallel. MLS Next Pro cities from general knowledge. V.0.184.0: USL League Two e NPSL 2026 (quarto livello) e, sotto, UPSL Premier, The League for Clubs, APSL, Midwest Premier League e Gulf Coast Premier League, da en.wikipedia.org. Una società presente in due leghe sta solo nella più alta; squadre giovanili e seconde squadre dei club di MLS e USL Championship tolte; le divisioni con meno di sei squadre sono unite alla vicina, quelle con più di sedici divise. Nessuna promozione o retrocessione: nella realtà non ci sono fra queste leghe.",
  "youthLeagues": [
   {
    "name": "MLS NEXT (Homegrown and Academy divisions)",
@@ -1152,5 +7219,6 @@
    "format": "US Youth Soccer / US Club Soccer state leagues"
   }
  ],
- "youthNotes": "US youth uses birth-year registration (U6-U19). US Soccer Player Development Initiatives: U6-U8 4v4, U9-U10 7v7, U11-U12 9v9, U13 and above 11v11. MLS reserve teams play in MLS Next Pro. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
+ "youthNotes": "US youth uses birth-year registration (U6-U19). US Soccer Player Development Initiatives: U6-U8 4v4, U9-U10 7v7, U11-U12 9v9, U13 and above 11v11. MLS reserve teams play in MLS Next Pro. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27.",
+ "rv": 1
 }

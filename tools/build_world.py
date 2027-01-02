@@ -157,7 +157,7 @@ GEN = {
  # ROU (V.0.179.0): club veri in Liga IV e V (data/leagues)
  # BRA (V.0.175.0): club veri fino all'ultimo livello di ogni stato (data/leagues)
  # MEX (V.0.182.0): club veri dalla Liga TDP in giù (data/leagues)
- 'USA': _L(('USL League Two', 4, 16), ('UPSL', 4, 12)),
+ # USA (V.0.184.0): club veri dalla USL League Two in giù (data/leagues)
  # JPN (V.0.183.0): club veri dalla Japan Football League in giù (data/leagues)
  'KSA': _L(('Saudi Second Division', 2, 16), ('Saudi Third Division', 3, 14)),
 }
