@@ -115,3 +115,31 @@ Dal Gameplay Deep Dive di EA (luglio 2026) e dalla pagina «Authentic Gameplay 2
 - **Personalità dei giocatori e tattiche avversarie che cambiano durante la gara**. Da noi: l'allenatore avversario cambia modulo e mentalità quando perde o vince (e lo dice la cronaca); il carattere dei giocatori (leader, nervoso, freddo) pesa nei finali tirati, sui rigori e sui cartellini.
 - **Meteo che fa scivolare e contrasti fisici più pesanti**. Il meteo lo abbiamo già (V.0.35): ora deve pesare in partita (passaggi lunghi, scivolate, gol sporchi sotto la pioggia, campi pesanti nei dilettanti) e i giocatori fisici devono contare di più su un campo pesante.
 - **Partitella 11 contro 11** titolari contro riserve per provare la tattica nuova prima della partita (aumenta la familiarità tattica, rischio di piccoli infortuni).
+
+## 9. World League Football (gennaio 2027)
+
+**Su cosa si basa.** La pagina Steam non si apre dall'ambiente di lavoro: qui c'è solo ciò che riportano i risultati di ricerca (testo della pagina Steam, oyungunlugu.com, critpick.me, worldleaguefootball.wiki). Niente prova diretta. Non abbiamo trovato niente su stampa, dirigenza, osservatori e spogliatoio: non vuol dire che manchino.
+
+**Cos'è.** Gestionale di ALP Interactive, pubblicato da Atero Games, in accesso anticipato su Steam dal 9 dicembre 2026 (16,99 dollari). Circa il 95% di recensioni positive su un migliaio. Dichiara 158 paesi, 298 campionati, 4.393 club e 205 nazionali.
+
+| Cosa fa | A Novanta |
+|---|---|
+| **Modalità Pro e Arcade**, che si cambiano anche a carriera iniziata (Arcade: solo partite, tattica e mercato) | **Da prendere.** Un «ritmo di gioco» che si cambia quando si vuole: completo (tutto), essenziale (la Posta tiene solo ciò che chiede una decisione vera, il resto lo sbriga chi ti sta vicino). Vale per tutte le modalità |
+| **Gli avversari studiano la partita**: cambiano stile e preparano contromisure contro di te | In parte c'è (l'allenatore avversario cambia in gara, V.0.88.0). **Da prendere:** l'avversario prepara qualcosa sulle tue ultime partite (ti raddoppia se segni sempre tu, chiude la fascia che usi di più) e te lo dice il rapporto della vigilia |
+| **La tattica si vede in campo**: l'ala taglia dentro perché gliel'hai chiesto | Già nella partita 2D; da controllare che ogni istruzione si veda davvero |
+| **World League**: torneo mondiale da 128 club ogni stagione, accanto ai campionati | No: è inventato, e Novanta tiene le competizioni vere |
+| **Mod**: stemmi, volti, nomi, stadi, palloni importabili | In coda: un «pacchetto nomi» da importare con un file, senza loghi. L'editor c'è già (V.0.39.0) |
+| Ampiezza del mondo | Novanta ne ha di più in basso: oltre 40.000 club, fino all'ultima categoria |
+
+**Cosa non ha, per quel che si legge**: la vita intera. Resta la differenza da difendere.
+
+## 10. L'elenco di alternativeto.net (gennaio 2027)
+
+Trovato qualcosa solo su alcuni; per gli altri (Manager League, SCM, Project XI, Tattorn, Dinasty XI, PManager, Eleven Kings, Goal Legends) i risultati non descrivono le funzioni, quindi non le inventiamo.
+
+- **DanFootball** (browser, gratis): niente allenamenti né vivaio, solo rosa, **aste** e formazione, e si segue il club negli anni. Conferma che serve un ritmo veloce (sopra).
+- **Catenaccio FM** (telefono, gratis): stagioni perpetue contro allenatori veri; il motore pesa valori, tattiche dei due e stadio. Il gioco in rete non fa per Novanta.
+- **Bygfoot** (libero, GPL): statistiche, prestiti, stadio; **paesi e squadre si definiscono con un file di testo**. È la stessa idea del pacchetto nomi.
+- **Soccer Manager, FIFA Manager**: già visti sopra o troppo vecchi.
+
+**Cosa conviene fare, in ordine:** 1) il ritmo di gioco (grande, utile subito a chi gioca dal telefono); 2) la preparazione dell'avversario (media); 3) il pacchetto nomi (piccola).

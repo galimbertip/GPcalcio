@@ -71,7 +71,7 @@ ORDER = list(C.keys())
 # regole dei livelli aggiunti con la seconda raccolta (V.0.24.1): retrocesse per girone del livello sopra
 RX = {'ESP': {3: [4, None], 4: [4, None]}, 'ENG': {5: [4, None], 6: [4, None], 7: [4, None], 8: [2, None]}, 'CZE': {0: [2, None], 1: [2, None], 2: [3, None], 3: [2, None]}, 'DEN': {0: [2, None], 1: [2, None], 2: [2, None], 3: [3, None], 4: [2, None]}, 'CRO': {0: [1, None], 1: [2, None], 2: [5, None]}, 'UKR': {0: [2, None], 1: [2, None]}, 'POL': {0: [3, None], 1: [3, None]},
       'SRB': {0: [2, None]}, 'NOR': {0: [2, None], 1: [2, None]}, 'SWE': {0: [2, None]}, 'ROU': {0: [2, None], 1: [4, None]}, 'MEX': {0: [0, None], 1: [2, None]},
-      'JPN': {0: [3, None], 1: [2, None]}, 'KSA': {0: [3, None]}, 'GRE': {1: [4, None]}, 'TUR': {3: [2, None], 4: [4, None]}, 'SUI': {2: [2, None], 3: [2, None], 4: [3, None]}, 'BRA': {2: [4, None]}, 'AUT': {1: [3, None], 2: [3, None]}, 'GER': {2: [4, None], 3: [3, None], 4: [4, None]},
+      'JPN': {0: [3, None], 1: [3, None], 2: [2, None]}, 'KSA': {0: [3, None]}, 'GRE': {1: [4, None]}, 'TUR': {3: [2, None], 4: [4, None]}, 'SUI': {2: [2, None], 3: [2, None], 4: [3, None]}, 'BRA': {2: [4, None]}, 'AUT': {1: [3, None], 2: [3, None]}, 'GER': {2: [4, None], 3: [3, None], 4: [4, None]},
       'SCO': {3: [1, None], 4: [1, None], 5: [3, None], 6: [3, None], 7: [3, None], 8: [2, None]}, 'USA': {0: [0, None], 1: [0, None], 2: [0, None], 3: [0, None]}}
 
 HEX = {'white': '#ffffff', 'red': '#c8102e', 'blue': '#003da5', 'black': '#111111', 'yellow': '#ffd100', 'green': '#00843d', 'navy': '#14254a', 'sky blue': '#6cabdd',
@@ -158,7 +158,7 @@ GEN = {
  # BRA (V.0.175.0): club veri fino all'ultimo livello di ogni stato (data/leagues)
  # MEX (V.0.182.0): club veri dalla Liga TDP in giù (data/leagues)
  'USA': _L(('USL League Two', 4, 16), ('UPSL', 4, 12)),
- 'JPN': _L(('Japan Football League', 1, 16), ('Campionati regionali', 4, 10), ('Campionati prefettizi', 4, 12)),
+ # JPN (V.0.183.0): club veri dalla Japan Football League in giù (data/leagues)
  'KSA': _L(('Saudi Second Division', 2, 16), ('Saudi Third Division', 3, 14)),
 }
 GEN_PAT = {

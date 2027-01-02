@@ -5,7 +5,9 @@
  "sources": [
   "https://en.wikipedia.org/wiki/2026–27_J1_League",
   "https://en.wikipedia.org/wiki/2026–27_J2_League",
-  "https://en.wikipedia.org/wiki/2026–27_J3_League"
+  "https://en.wikipedia.org/wiki/2026–27_J3_League",
+  "https://en.wikipedia.org/wiki/2026%E2%80%9327_Japan_Football_League",
+  "https://en.wikipedia.org/wiki/2026_Japanese_Regional_Leagues"
  ],
  "transferWindows": {
   "summer": null,
@@ -28,7 +30,8 @@
        ],
        "stadium": "Kashima Soccer Stadium",
        "capacity": 39095,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Mito HollyHock",
@@ -39,7 +42,8 @@
        ],
        "stadium": "Kasamatsu Stadium",
        "capacity": 22002,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Urawa Red Diamonds",
@@ -50,7 +54,8 @@
        ],
        "stadium": "Saitama Stadium 2002",
        "capacity": 62040,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "JEF United Chiba",
@@ -61,7 +66,8 @@
        ],
        "stadium": "Fukuda Denshi Arena",
        "capacity": 19470,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Kashiwa Reysol",
@@ -72,7 +78,8 @@
        ],
        "stadium": "Sankyo Frontier Kashiwa Stadium",
        "capacity": 15109,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "FC Tokyo",
@@ -83,7 +90,8 @@
        ],
        "stadium": "Ajinomoto Stadium",
        "capacity": 47851,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Tokyo Verdy",
@@ -94,7 +102,8 @@
        ],
        "stadium": "Ajinomoto Stadium",
        "capacity": 47851,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "FC Machida Zelvia",
@@ -105,7 +114,8 @@
        ],
        "stadium": "Machida GION Stadium",
        "capacity": 15320,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Kawasaki Frontale",
@@ -116,7 +126,8 @@
        ],
        "stadium": "Uvance Todoroki Stadium by Fujitsu",
        "capacity": 26827,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Yokohama F. Marinos",
@@ -128,7 +139,8 @@
        ],
        "stadium": "Nissan Stadium",
        "capacity": 71624,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Shimizu S-Pulse",
@@ -139,7 +151,8 @@
        ],
        "stadium": "IAI Stadium Nihondaira",
        "capacity": 19594,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Nagoya Grampus",
@@ -150,7 +163,8 @@
        ],
        "stadium": "Toyota Stadium",
        "capacity": 42753,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Kyoto Sanga",
@@ -161,7 +175,8 @@
        ],
        "stadium": "Sanga Stadium by Kyocera",
        "capacity": 21269,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Gamba Osaka",
@@ -172,7 +187,8 @@
        ],
        "stadium": "Panasonic Stadium Suita",
        "capacity": 39694,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Cerezo Osaka",
@@ -183,7 +199,8 @@
        ],
        "stadium": "Yodoko Sakura Stadium",
        "capacity": 24481,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Vissel Kobe",
@@ -194,7 +211,8 @@
        ],
        "stadium": "Noevir Stadium Kobe",
        "capacity": 27974,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Fagiano Okayama",
@@ -205,7 +223,8 @@
        ],
        "stadium": "JFE Harenokuni Stadium",
        "capacity": 15479,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Sanfrecce Hiroshima",
@@ -216,7 +235,8 @@
        ],
        "stadium": "Edion Peace Wing Hiroshima",
        "capacity": 28407,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Avispa Fukuoka",
@@ -227,7 +247,8 @@
        ],
        "stadium": "Best Denki Stadium",
        "capacity": 21546,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "V-Varen Nagasaki",
@@ -238,7 +259,8 @@
        ],
        "stadium": "Peace Stadium Connected by SoftBank",
        "capacity": 20268,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       }
      ]
     }
@@ -268,7 +290,8 @@
        ],
        "stadium": "Denka Big Swan Stadium",
        "capacity": 41684,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Blaublitz Akita",
@@ -278,7 +301,8 @@
        ],
        "stadium": "Soyu Stadium",
        "capacity": 18560,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "FC Imabari",
@@ -286,7 +310,8 @@
        "colors": null,
        "stadium": "ASICS Satoyama Stadium",
        "capacity": 5316,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Fujieda MYFC",
@@ -294,7 +319,8 @@
        "colors": null,
        "stadium": "Fujieda Soccer Stadium",
        "capacity": 10057,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Hokkaido Consadole Sapporo",
@@ -305,7 +331,8 @@
        ],
        "stadium": "Sapporo Dome",
        "capacity": 38794,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Iwaki FC",
@@ -313,7 +340,8 @@
        "colors": null,
        "stadium": "Hawaiians Stadium Iwaki",
        "capacity": 5066,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Júbilo Iwata",
@@ -323,7 +351,8 @@
        ],
        "stadium": "Yamaha Stadium",
        "capacity": 15156,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Kataller Toyama",
@@ -331,7 +360,8 @@
        "colors": null,
        "stadium": "Toyama Athletic Stadium",
        "capacity": 18588,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Montedio Yamagata",
@@ -341,7 +371,8 @@
        ],
        "stadium": "ND Soft Stadium",
        "capacity": 20638,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Oita Trinita",
@@ -351,7 +382,8 @@
        ],
        "stadium": "Crasus Dome Oita",
        "capacity": 31997,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "RB Omiya Ardija",
@@ -361,7 +393,8 @@
        ],
        "stadium": "NACK5 Stadium Omiya",
        "capacity": 15491,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Sagan Tosu",
@@ -372,7 +405,8 @@
        ],
        "stadium": "Ekimae Real Estate Stadium",
        "capacity": 20805,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Shonan Bellmare",
@@ -383,7 +417,8 @@
        ],
        "stadium": "Lemon Gas Stadium Hiratsuka",
        "capacity": 15380,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Tegevajaro Miyazaki",
@@ -391,7 +426,8 @@
        "colors": null,
        "stadium": "Ichigo Miyazaki Shintomi Football Stadium",
        "capacity": 5354,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Tochigi City",
@@ -399,7 +435,8 @@
        "colors": null,
        "stadium": "City Football Station",
        "capacity": 5129,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Tokushima Vortis",
@@ -409,7 +446,8 @@
        ],
        "stadium": "Pocari Sweat Stadium",
        "capacity": 17924,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Vanraure Hachinohe",
@@ -417,7 +455,8 @@
        "colors": null,
        "stadium": "Prifoods Stadium",
        "capacity": 5124,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Vegalta Sendai",
@@ -428,7 +467,8 @@
        ],
        "stadium": "Yurtec Stadium Sendai",
        "capacity": 19694,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Ventforet Kofu",
@@ -439,7 +479,8 @@
        ],
        "stadium": "JIT Recycle Ink Stadium",
        "capacity": 15853,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Yokohama FC",
@@ -450,7 +491,8 @@
        ],
        "stadium": "NHK Spring Mitsuzawa Football Stadium",
        "capacity": 15454,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       }
      ]
     }
@@ -479,7 +521,8 @@
        ],
        "stadium": "Ningineer Stadium",
        "capacity": 20919,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "FC Gifu",
@@ -489,7 +532,8 @@
        ],
        "stadium": "Gifu Nagaragawa Stadium",
        "capacity": 16310,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "FC Osaka",
@@ -497,7 +541,8 @@
        "colors": null,
        "stadium": "Hanazono Rugby Stadium",
        "capacity": 27346,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Fukushima United",
@@ -505,7 +550,8 @@
        "colors": null,
        "stadium": "Toho Stadium",
        "capacity": 15454,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Gainare Tottori",
@@ -513,7 +559,8 @@
        "colors": null,
        "stadium": "Axis Bird Stadium",
        "capacity": 16033,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Giravanz Kitakyushu",
@@ -523,7 +570,8 @@
        ],
        "stadium": "Mikuni World Stadium Kitakyushu",
        "capacity": 15300,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Kagoshima United",
@@ -531,7 +579,8 @@
        "colors": null,
        "stadium": "Shiranami Stadium",
        "capacity": 19934,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Kamatamare Sanuki",
@@ -539,7 +588,8 @@
        "colors": null,
        "stadium": "Shikoku Kasei Meglio Stadium",
        "capacity": 30099,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Kochi United",
@@ -547,7 +597,8 @@
        "colors": null,
        "stadium": "Kochi Haruno Athletic Stadium",
        "capacity": 25000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Matsumoto Yamaga",
@@ -557,7 +608,8 @@
        ],
        "stadium": "Sunpro Alwin",
        "capacity": 20000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Nagano Parceiro",
@@ -567,7 +619,8 @@
        ],
        "stadium": "Nagano U Stadium",
        "capacity": 15515,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Nara Club",
@@ -575,7 +628,8 @@
        "colors": null,
        "stadium": "Rohto Field Nara",
        "capacity": 30600,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Reilac Shiga",
@@ -583,7 +637,8 @@
        "colors": null,
        "stadium": "Heiwado HATO Stadium",
        "capacity": 9000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Renofa Yamaguchi",
@@ -593,7 +648,8 @@
        ],
        "stadium": "Ishin Me-Life Stadium",
        "capacity": 15115,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Roasso Kumamoto",
@@ -603,7 +659,8 @@
        ],
        "stadium": "Egao Kenko Stadium",
        "capacity": 30275,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Ryukyu Okinawa",
@@ -611,7 +668,8 @@
        "colors": null,
        "stadium": "Okinawa Athletic Park Stadium",
        "capacity": 10189,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "SC Sagamihara",
@@ -619,7 +677,8 @@
        "colors": null,
        "stadium": "Sagamihara Gion Stadium",
        "capacity": 6291,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Thespa Gunma",
@@ -627,7 +686,8 @@
        "colors": null,
        "stadium": "Shoda Shoyu Stadium Gunma",
        "capacity": 15253,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Tochigi SC",
@@ -638,7 +698,8 @@
        ],
        "stadium": "Kanseki Stadium Tochigi",
        "capacity": 25244,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Zweigen Kanazawa",
@@ -648,7 +709,8 @@
        ],
        "stadium": "Kanazawa Go Go Curry Stadium",
        "capacity": 10444,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       }
      ]
     }
@@ -661,14 +723,2197 @@
    "europe": null,
    "foreignerRules": null,
    "bTeamsAllowed": false
-  }
- ],
- "regionalBelow": [
+  },
   {
    "level": 4,
-   "name": "Japan Football League (JFL)",
-   "groups": 1,
-   "teamsPerGroup": 16
+   "name": "Japan Football League",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "Japan Football League",
+     "at": [
+      34.87,
+      136.83
+     ],
+     "zona": "",
+     "retro": 2,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Azul Claro Numazu",
+       "city": "Numazu",
+       "colors": null,
+       "stadium": "Ashitaka Park Stadium",
+       "capacity": 10000,
+       "casa": 4
+      },
+      {
+       "name": "Briobecca Urayasu Ichikawa",
+       "city": "Urayasu",
+       "colors": null,
+       "stadium": "Daiichi Cutter Field",
+       "capacity": 2100,
+       "casa": 2
+      },
+      {
+       "name": "Criacao Shinjuku",
+       "city": "Tokyo",
+       "colors": null,
+       "stadium": "Ajinomoto Field Nishigaoka",
+       "capacity": 7258,
+       "casa": 2
+      },
+      {
+       "name": "Honda FC",
+       "city": "Hamamatsu",
+       "colors": null,
+       "stadium": "Honda Miyakoda Soccer Stadium",
+       "capacity": 2506,
+       "casa": 4
+      },
+      {
+       "name": "Iwate Grulla Morioka",
+       "city": "Morioka",
+       "colors": null,
+       "stadium": "Iwagin Stadium",
+       "capacity": 9892,
+       "casa": 1
+      },
+      {
+       "name": "J-Lease",
+       "city": "Ōita",
+       "colors": null,
+       "stadium": "Oita Athletic Stadium",
+       "capacity": 15943,
+       "casa": 8
+      },
+      {
+       "name": "Maruyasu Okazaki",
+       "city": "Okazaki",
+       "colors": null,
+       "stadium": "Maruyasu Okazaki Ryuhoku Stadium",
+       "capacity": 5000,
+       "casa": 4
+      },
+      {
+       "name": "Minebea Mitsumi",
+       "city": "Miyazaki",
+       "colors": null,
+       "stadium": "Hinata Stadium",
+       "capacity": 20000,
+       "casa": 8
+      },
+      {
+       "name": "Okinawa SV",
+       "city": "Okinawa",
+       "colors": null,
+       "stadium": "Okinawa Athletic Park Stadium",
+       "capacity": 12270,
+       "casa": 8
+      },
+      {
+       "name": "ReinMeer Aomori",
+       "city": "Aomori",
+       "colors": null,
+       "stadium": "Kakuhiro Group Athletic Stadium",
+       "capacity": 20809,
+       "casa": 1
+      },
+      {
+       "name": "Tiamo Hirakata",
+       "city": "Hirakata",
+       "colors": null,
+       "stadium": "Tamayura Athletic Stadium",
+       "capacity": 2500,
+       "casa": 5
+      },
+      {
+       "name": "Veertien Mie",
+       "city": "Tōin",
+       "colors": null,
+       "stadium": "La Pita Toin Stadium",
+       "capacity": 5077,
+       "casa": 4
+      },
+      {
+       "name": "Verspah Oita",
+       "city": "Ōita",
+       "colors": null,
+       "stadium": "Resonac Soccer/Rugby Field",
+       "capacity": 4700,
+       "casa": 8
+      },
+      {
+       "name": "Vonds Ichihara",
+       "city": "Ichihara",
+       "colors": null,
+       "stadium": "ZA Oripri Stadium",
+       "capacity": 14051,
+       "casa": 2
+      },
+      {
+       "name": "Yokogawa Musashino",
+       "city": "Musashino",
+       "colors": null,
+       "stadium": "Musashino Municipal Athletic Stadium",
+       "capacity": 5188,
+       "casa": 2
+      },
+      {
+       "name": "YSCC Yokohama",
+       "city": "Yokohama",
+       "colors": null,
+       "stadium": "NHK Spring Mitsuzawa Football Stadium",
+       "capacity": 15454,
+       "casa": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 5,
+   "name": "Campionati regionali",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "Hokkaidō Soccer League",
+     "at": [
+      43.07,
+      141.71
+     ],
+     "zona": "R1",
+     "retro": 2,
+     "fam": "R1",
+     "clubs": [
+      {
+       "name": "ASC Hokkaidō",
+       "city": "Sapporo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "BTOP Hokkaidō",
+       "city": "Kuriyama",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hokushukai Iwamizawa",
+       "city": "Iwamizawa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hokkaido Tokachi Sky Earth",
+       "city": "Obihiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Norbritz Hokkaido",
+       "city": "Ebetsu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sabas FC",
+       "city": "Sapporo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sapporo FC",
+       "city": "Sapporo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sapporo University Goal Plunderers",
+       "city": "Sapporo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Tōhoku Soccer League Division 1",
+     "at": [
+      39.19,
+      140.8
+     ],
+     "zona": "R2",
+     "retro": 2,
+     "fam": "R2",
+     "clubs": [
+      {
+       "name": "Blancdieu Hirosaki",
+       "city": "Hirosaki",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Bogolle D. Tsugaru",
+       "city": "Tsugaru",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Cobaltore Onagawa",
+       "city": "Onagawa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ganju Iwate",
+       "city": "Hachimantai",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Fukushima United FC Second",
+       "city": "Iwanuma",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Hitome Senbonzakura SUFT",
+       "city": "Shibata",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ōyama SC",
+       "city": "Tsuruoka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sendai Sasuke",
+       "city": "Sendai",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Shichigahama SC",
+       "city": "Shichigahama",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Shichinohe SC",
+       "city": "Shichinohe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Kantō Soccer League Division 1",
+     "at": [
+      35.64,
+      139.69
+     ],
+     "zona": "R3",
+     "retro": 2,
+     "fam": "R3",
+     "clubs": [
+      {
+       "name": "Aries Toshima FC",
+       "city": "Tokyo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Edo All United",
+       "city": "Tokyo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nankatsu SC",
+       "city": "Tokyo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nihon University FC",
+       "city": "Inagi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "RKD Ryugasaki",
+       "city": "Ryūgasaki",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Shibuya City",
+       "city": "Tokyo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Toho Titanium",
+       "city": "Chigasaki",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Toin University of Yokohama",
+       "city": "Yokohama",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tokyo 23",
+       "city": "Tokyo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tokyo United",
+       "city": "Tokyo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Hokushin’etsu Soccer League Division 1",
+     "at": [
+      36.94,
+      137.96
+     ],
+     "zona": "R4",
+     "retro": 2,
+     "fam": "R4",
+     "clubs": [
+      {
+       "name": "Artista Asama",
+       "city": "Tōmi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Fukui United",
+       "city": "Fukui",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FC Hokuriku",
+       "city": "Kanazawa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Japan Soccer College",
+       "city": "Seirō",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FC Matsucelona",
+       "city": "Matsumoto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Niigata University of Health & Welfare",
+       "city": "Niigata",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Niigata University of Management",
+       "city": "Kamo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Toyama Shinjo",
+       "city": "Toyama",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Tōkai Soccer League Division 1",
+     "at": [
+      34.9,
+      137.4
+     ],
+     "zona": "R5",
+     "retro": 2,
+     "fam": "R5",
+     "clubs": [
+      {
+       "name": "Atletico Suzuka Club",
+       "city": "Suzuka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Chukyo University FC",
+       "city": "Toyota",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Fujieda City Hall",
+       "city": "Fujieda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Gakunan F. Mosuperio",
+       "city": "Fuji",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ise-Shima",
+       "city": "Shima",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FC Kariya",
+       "city": "Kariya",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tokai FC",
+       "city": "Tōkai",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Wyvern FC",
+       "city": "Kariya",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Yazaki Valente",
+       "city": "Shimada",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Kansai Soccer League Division 1",
+     "at": [
+      34.77,
+      135.5
+     ],
+     "zona": "R6",
+     "retro": 2,
+     "fam": "R6",
+     "clubs": [
+      {
+       "name": "Arterivo Wakayama",
+       "city": "Wakayama",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Asuka FC",
+       "city": "Nara",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FC Basara Hyogo",
+       "city": "Akashi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Cento Cuori Harima",
+       "city": "Kakogawa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ikoma FC Nara",
+       "city": "Ikoma",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Laranja Kyoto",
+       "city": "Kyoto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Moriyama Samurai 2000",
+       "city": "Moriyama",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ococias Kyoto",
+       "city": "Kyoto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Chūgoku Soccer League",
+     "at": [
+      34.57,
+      132.84
+     ],
+     "zona": "R7",
+     "retro": 2,
+     "fam": "R7",
+     "clubs": [
+      {
+       "name": "Baleine Shimonoseki",
+       "city": "Shimonoseki",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Belugarosso Iwami",
+       "city": "Hamada",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "ENEOS Mizushima",
+       "city": "Kurashiki",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Fukuyama City",
+       "city": "Fukuyama",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "International Pacific Univ. FC",
+       "city": "Okayama",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Miyajima United",
+       "city": "Miyajima",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Mitsubishi Mizushima",
+       "city": "Kurashiki",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "SRC Hiroshima",
+       "city": "Hiroshima",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Valimore Aki",
+       "city": "Hiroshima",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Yonago Genki SC",
+       "city": "Yonago",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Shikoku Soccer League",
+     "at": [
+      34.05,
+      133.83
+     ],
+     "zona": "R8",
+     "retro": 2,
+     "fam": "R8",
+     "clubs": [
+      {
+       "name": "Llamas Kochi",
+       "city": "Kōchi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Lvnirosso NC",
+       "city": "Niihama",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "KUFC Nankoku",
+       "city": "Nankoku",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Alverio Takamatsu",
+       "city": "Takamatsu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "SONIO Takamatsu",
+       "city": "Takamatsu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tadotsu FC",
+       "city": "Tadotsu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FC Tokushima",
+       "city": "Yoshinogawa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "MSP Yashima FC",
+       "city": "Takamatsu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Kyūshū Soccer League",
+     "at": [
+      32.03,
+      130.55
+     ],
+     "zona": "R9",
+     "retro": 2,
+     "fam": "R9",
+     "clubs": [
+      {
+       "name": "Brew Saga",
+       "city": "Kashima (Saga)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Club Atletico Celeste",
+       "city": "Urasoe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "NIFS Kanoya FC",
+       "city": "Kanoya",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kawasoe Club",
+       "city": "Saga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "KMG Holdings",
+       "city": "Fukuoka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Mitsubishi HI Nagasaki SC",
+       "city": "Nagasaki",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nexus Miyako FC",
+       "city": "Miyazaki",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nobeoka Agata",
+       "city": "Nobeoka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nippon Steel Oita SC",
+       "city": "Ōita",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Veroskronos Tsuno",
+       "city": "Tsuno",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 6,
+   "name": "Seconda divisione regionale",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "Campionati prefettizi Hokkaidō",
+     "at": [
+      43.09,
+      142.56
+     ],
+     "zona": "R1",
+     "retro": 0,
+     "fam": "R1",
+     "clubs": [
+      {
+       "name": "Canale Otaru",
+       "city": "Otaru",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "R. Superbe Kushiro",
+       "city": "Kushiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Shintoku FC",
+       "city": "Shintoku",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Toyota Motors Hokkaido SC",
+       "city": "Tomakomai",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Verdelazzo Asahikawa",
+       "city": "Asahikawa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Rokkatei Marseitz",
+       "city": "Obihiro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Tōhoku Soccer League Division 2 North",
+     "at": [
+      39.54,
+      140.9
+     ],
+     "zona": "R2",
+     "retro": 1,
+     "fam": "R2",
+     "clubs": [
+      {
+       "name": "Fuji Club 2003",
+       "city": "Hanamaki",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Lideal Aomori",
+       "city": "Aomori",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nippon Steel Kamaishi",
+       "city": "Kamaishi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nu Perle Hiraizumi-Maesawa",
+       "city": "Hiraizumi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ōmiya SC",
+       "city": "Morioka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ōshū United",
+       "city": "Ōshū",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Saruta Kōgyō",
+       "city": "Akita",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "TDK Shinwakai",
+       "city": "Nikaho",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Tōhoku Soccer League Division 2 South",
+     "at": [
+      37.89,
+      140.58
+     ],
+     "zona": "R2",
+     "retro": 1,
+     "fam": "R2",
+     "clubs": [
+      {
+       "name": "IRIS. F.C.",
+       "city": "Sendai",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Iwaki Furukawa FC",
+       "city": "Iwaki",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FC La U. de Sendai Segunda",
+       "city": "Sendai",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Merry",
+       "city": "Fukushima",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Parafrente Yonezawa",
+       "city": "Yonezawa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FC Primeiro Fukushima",
+       "city": "Fukushima",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Yamagata BB",
+       "city": "Yamagata",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Kantō Soccer League Division 2",
+     "at": [
+      35.95,
+      139.61
+     ],
+     "zona": "R3",
+     "retro": 1,
+     "fam": "R3",
+     "clubs": [
+      {
+       "name": "Atsugi Hayabusa",
+       "city": "Atsugi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Coedo Kawagoe FC",
+       "city": "Kawagoe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Esperanza SC",
+       "city": "Yokohama",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hitachi Building System SC",
+       "city": "Tokyo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Joyful Honda Tsukuba",
+       "city": "Tsukuba",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Onodera FC",
+       "city": "Yokohama",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tokyo International University FC",
+       "city": "Sakado",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tochigi City U25",
+       "city": "Tochigi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Tonan Maebashi",
+       "city": "Maebashi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Vertfee Yaita",
+       "city": "Yaita",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Hokushin’etsu Soccer League Division 2",
+     "at": [
+      36.62,
+      137.37
+     ],
+     "zona": "R4",
+     "retro": 1,
+     "fam": "R4",
+     "clubs": [
+      {
+       "name": "FC Abies",
+       "city": "Chino",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kanazawa Gakuin University FC",
+       "city": "Kanazawa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Joganji Toyama",
+       "city": "Toyama",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Libertas Chikuma",
+       "city": "Chikuma",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "N-Style Toyama",
+       "city": "Toyama",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "NUHW FC",
+       "city": "Niigata",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sakai Phoenix",
+       "city": "Sakai",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "SR Komatsu",
+       "city": "Komatsu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Tōkai Soccer League Division 2",
+     "at": [
+      35.11,
+      137.19
+     ],
+     "zona": "R5",
+     "retro": 1,
+     "fam": "R5",
+     "clubs": [
+      {
+       "name": "AS Kariya",
+       "city": "Kariya",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FC Bombonera",
+       "city": "Gifu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FC Gifu Second",
+       "city": "Gifu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Rajil FC Higashi-Mikawa",
+       "city": "Toyohashi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sports & Society Izu",
+       "city": "Izu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tokai Gakuen University FC",
+       "city": "Tōkai",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Vencedor Mie",
+       "city": "Yokkaichi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Voyagers",
+       "city": "Tajimi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Kansai Soccer League Division 2",
+     "at": [
+      34.6,
+      135.37
+     ],
+     "zona": "R6",
+     "retro": 1,
+     "fam": "R6",
+     "clubs": [
+      {
+       "name": "AC Middlerange",
+       "city": "Osaka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FC AWJ",
+       "city": "Awaji",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Bandito Ikoma",
+       "city": "Ikoma",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hannan University Soccer Club",
+       "city": "Hannan",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kansai FC 2008",
+       "city": "Suita",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kobe FC 1970",
+       "city": "Kobe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Osaka City SC",
+       "city": "Osaka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Route 11",
+       "city": "Kishiwada",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Campionati prefettizi Chūgoku",
+     "at": [
+      34.79,
+      133.06
+     ],
+     "zona": "R7",
+     "retro": 0,
+     "fam": "R7",
+     "clubs": [
+      {
+       "name": "Banmel Tottori",
+       "city": "Tottori",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hatsukaichi FC",
+       "city": "Hatsukaichi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "NTN Okayama",
+       "city": "Okayama",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Vajra Okayama",
+       "city": "Okayama",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Fujifilm BIJ Hiroshima",
+       "city": "Hiroshima",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "SC Matsue",
+       "city": "Matsue",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hamada FC Cosmos",
+       "city": "Hamada",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Dezzolla Shimane",
+       "city": "Izumo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Panasonic Okayama SC",
+       "city": "Okayama",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Fuji Xerox Hiroshima SC",
+       "city": "Hiroshima",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "SC Tottori Dreams",
+       "city": "Tottori",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sagawa Chugoku SC",
+       "city": "Hiroshima",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hitachi Kasado",
+       "city": "Kudamatsu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Campionati prefettizi Shikoku",
+     "at": [
+      33.6,
+      133.6
+     ],
+     "zona": "R8",
+     "retro": 0,
+     "fam": "R8",
+     "clubs": [
+      {
+       "name": "YFC Shikoku Chuo",
+       "city": "Shikokuchūō",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nakamura Club",
+       "city": "Nakamura",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "R.Velho Takamatsu",
+       "city": "Takamatsu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Minami Club",
+       "city": "Minami",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kuroshio FC",
+       "city": "Kuroshio",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nangoku Kōchi FC",
+       "city": "Kōchi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Campionati prefettizi Kyūshū",
+     "at": [
+      31.41,
+      129.84
+     ],
+     "zona": "R9",
+     "retro": 0,
+     "fam": "R9",
+     "clubs": [
+      {
+       "name": "FC Hakata",
+       "city": "Fukuoka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kaiho Bank",
+       "city": "Naha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kajiki FC",
+       "city": "Kajiki",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kyushu Sogo Sports College FC",
+       "city": "Fukuoka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kumamoto Teachers",
+       "city": "Kumamoto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kyushu Mitsubishi Motors",
+       "city": "Kitakyushu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Saga LIXIL FC",
+       "city": "Saga",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FC Naha",
+       "city": "Naha",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 7,
+   "name": "Campionati prefettizi",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "Campionati prefettizi Tōhoku 1",
+     "at": [
+      38.01,
+      140.58
+     ],
+     "zona": "R2",
+     "retro": 0,
+     "fam": "R2",
+     "clubs": [
+      {
+       "name": "Bandits Iwaki",
+       "city": "Iwaki",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kureha SC",
+       "city": "Iwaki",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Chaneaule Koriyama",
+       "city": "Kōriyama",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Aizu Olympus",
+       "city": "Aizuwakamatsu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FC Scheinen Fukushima",
+       "city": "Fukushima",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Soma SC",
+       "city": "Sōma",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nagai Club",
+       "city": "Nagai",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FC Sendai University",
+       "city": "Sendai",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sendai Nakata SC",
+       "city": "Sendai",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Shiogama N.T.FC Wiese",
+       "city": "Shiogama",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Marysol Matsushima SC",
+       "city": "Matsushima",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nakaniida SC",
+       "city": "Kami",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tozawa FC",
+       "city": "Tozawa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sakata Takutomo",
+       "city": "Sakata",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Campionati prefettizi Tōhoku 2",
+     "at": [
+      39.97,
+      141.03
+     ],
+     "zona": "R2",
+     "retro": 0,
+     "fam": "R2",
+     "clubs": [
+      {
+       "name": "Mizusawa SC",
+       "city": "Mizusawa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tono Club",
+       "city": "Tōno",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hanamaki Club",
+       "city": "Hanamaki",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Morioka Zebra",
+       "city": "Morioka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Akita FC Cambiare",
+       "city": "Akita",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Akita University Medical FC",
+       "city": "Akita",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hokuto Bank SC",
+       "city": "Akita",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Iwate SC",
+       "city": "Iwate",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kuzumaki Club",
+       "city": "Kuzumaki",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hachinohe Gakuin University FC 2014",
+       "city": "Hachinohe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "JMSDF Hachinohe",
+       "city": "Hachinohe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Gonohe FC",
+       "city": "Gonohe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Oirase FC",
+       "city": "Oirase",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Lascivo Aomori",
+       "city": "Aomori",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Campionati prefettizi Kantō",
+     "at": [
+      35.78,
+      139.54
+     ],
+     "zona": "R3",
+     "retro": 0,
+     "fam": "R3",
+     "clubs": [
+      {
+       "name": "Aventura Kawaguchi",
+       "city": "Kawaguchi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sakai Trinitas",
+       "city": "Sakai (Ibaraki)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Saitama SC",
+       "city": "Saitama",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Thespa Kusatsu Challengers",
+       "city": "Kusatsu (Gunma)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kanagawa Teachers",
+       "city": "Yokohama",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Waseda United",
+       "city": "Tokyo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FC Korea",
+       "city": "Tokyo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Atsugi Marcus",
+       "city": "Atsugi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "JMSDF Atsugi Air Base",
+       "city": "Atsugi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tokio Marine & Nichido Fire Insurance",
+       "city": "Tokyo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Mitsubishi Yowa SC",
+       "city": "Tokyo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Aries FC Tokyo",
+       "city": "Tokyo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Pioneer Kawagoe",
+       "city": "Kawagoe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Campionati prefettizi Hokushin’etsu",
+     "at": [
+      36.78,
+      137.8
+     ],
+     "zona": "R4",
+     "retro": 0,
+     "fam": "R4",
+     "clubs": [
+      {
+       "name": "Antelope Shiojiri",
+       "city": "Shiojiri",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "CUPS Seiro",
+       "city": "Seirō",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "LionPower Komatsu",
+       "city": "Komatsu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Azalee Iida",
+       "city": "Iida",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Granscena Niigata",
+       "city": "Niigata",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nagaoka Billboard",
+       "city": "Nagaoka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nagaoka Estilo",
+       "city": "Nagaoka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Niigata UHW",
+       "city": "Niigata",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kamo",
+       "city": "Kamo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ueda Gentian",
+       "city": "Ueda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Saurcos Fukui",
+       "city": "Fukui",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Okuetsu FC",
+       "city": "Ōno",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Valiente Toyama",
+       "city": "Toyama",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Fukui Teachers SC",
+       "city": "Fukui",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Fukui KSC",
+       "city": "Fukui",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Campionati prefettizi Tōkai",
+     "at": [
+      35.02,
+      137.02
+     ],
+     "zona": "R5",
+     "retro": 0,
+     "fam": "R5",
+     "clubs": [
+      {
+       "name": "Nagoya SC",
+       "city": "Nagoya",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Toyota SC",
+       "city": "Toyota",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FC Ogaki Kogans",
+       "city": "Ōgaki",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Rivielta Toyokawa",
+       "city": "Toyokawa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Yokkaichi University",
+       "city": "Yokkaichi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tokoha University Hamamatsu FC",
+       "city": "Hamamatsu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kasugai Club",
+       "city": "Kasugai",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Daido Steel SC",
+       "city": "Nagoya",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "JTEKT SC",
+       "city": "Kariya",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FC Suzuka Rampole",
+       "city": "Suzuka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Konica Minolta SC Toyokawa",
+       "city": "Toyokawa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Campionati prefettizi Kansai",
+     "at": [
+      34.71,
+      135.41
+     ],
+     "zona": "R6",
+     "retro": 0,
+     "fam": "R6",
+     "clubs": [
+      {
+       "name": "Kyoto Shiko SC",
+       "city": "Kyoto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Osaka Korean FC",
+       "city": "Osaka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Lagend Shiga",
+       "city": "Kusatsu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "St. Andrews FC (Izumi)",
+       "city": "Izumi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Takasago Mineiro",
+       "city": "Takasago",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FC Easy 02 Akashi",
+       "city": "Akashi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FC Awaji-shima",
+       "city": "Awaji",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kyoto Fire Department",
+       "city": "Kyoto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Renaiss Gakuen",
+       "city": "Kōka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ain Foods SC",
+       "city": "Osaka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Diablossa Takada FC",
+       "city": "Yamatotakada",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kishiwada Club",
+       "city": "Kishiwada",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tatsuno FC",
+       "city": "Tatsuno",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Panasonic Energy Sumoto FC",
+       "city": "Sumoto",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Diablossa Nara",
+       "city": "Nara",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    }
+   ]
   }
  ],
  "cups": [
@@ -684,7 +2929,7 @@
   }
  ],
  "youth": "Prince Takamado U-18 Premier League (club academies + high schools), All-Japan High School Championship.",
- "notes": "2026/27 is the first J.League season spanning two calendar years (7 Aug 2026 - 6 Jun 2027) after the switch to an autumn-spring calendar; a winter break in the snowy period (approx. mid Dec - mid Feb). Foreign player rules: J.League allows up to 5 foreign players on the matchday sheet (partner-nation players exempt) - not verified for 2026/27. J2 and J3 (levels 2-3, first autumn-spring season 2026-27) club lists from Wikipedia; colors only where well known. JFL remains structure only.",
+ "notes": "2026/27 is the first J.League season spanning two calendar years (7 Aug 2026 - 6 Jun 2027) after the switch to an autumn-spring calendar; a winter break in the snowy period (approx. mid Dec - mid Feb). Foreign player rules: J.League allows up to 5 foreign players on the matchday sheet (partner-nation players exempt) - not verified for 2026/27. J2 and J3 (levels 2-3, first autumn-spring season 2026-27) club lists from Wikipedia; colors only where well known. V.0.183.0: JFL 2026/27 e campionati regionali 2026 (prima e seconda divisione) completi, da en.wikipedia.org. «Campionati prefettizi» (e la seconda divisione dove nella realtà non c’è: Hokkaidō, Chūgoku, Shikoku, Kyūshū): club veri che hanno giocato nei campionati regionali fra il 2012 e il 2025, NON i campionati reali; qualcuno può non esistere più.",
  "youthLeagues": [
   {
    "name": "Prince Takamado U-18 Premier League (EAST / WEST)",
@@ -735,5 +2980,6 @@
    "format": "National 8-a-side tournament for U-12 teams"
   }
  ],
- "youthNotes": "Japanese categories: U-6, U-8, U-10, U-12 (junior, 8v8), U-15 (junior youth, 11v11), U-18 (youth / high school, 11v11). Formats: U-6 3v3/4v4, U-8 5v5, U-10 and U-12 8v8, U-13+ 11v11. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
+ "youthNotes": "Japanese categories: U-6, U-8, U-10, U-12 (junior, 8v8), U-15 (junior youth, 11v11), U-18 (youth / high school, 11v11). Formats: U-6 3v3/4v4, U-8 5v5, U-10 and U-12 8v8, U-13+ 11v11. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27.",
+ "rv": 1
 }

@@ -1,0 +1,957 @@
+{
+"Aizuwakamatsu": [
+37.49,
+139.93,
+"Fukushima"
+],
+"Akashi": [
+34.66,
+135.01,
+"Hyogo"
+],
+"Akita": [
+39.72,
+140.12,
+"Akita"
+],
+"Aomori": [
+40.82,
+140.73,
+"Aomori"
+],
+"Asahikawa": [
+43.77,
+142.36,
+"Hokkaido"
+],
+"Atsugi": [
+35.44,
+139.37,
+"Kanagawa"
+],
+"Awaji": [
+34.48,
+134.93,
+"Hyogo"
+],
+"Chiba": [
+35.6,
+140.12,
+"Chiba"
+],
+"Chigasaki": [
+35.34,
+139.4,
+"Kanagawa"
+],
+"Chikuma": [
+36.53,
+138.09,
+"Nagano"
+],
+"Chino": [
+35.99,
+138.15,
+"Nagano"
+],
+"Chōfu, Tokyo": [
+35.66,
+139.55,
+"Tokyo"
+],
+"Ebetsu": [
+43.11,
+141.55,
+"Hokkaido"
+],
+"Fuji": [
+35.17,
+138.68,
+"Shizuoka"
+],
+"Fujieda": [
+34.87,
+138.27,
+"Shizuoka"
+],
+"Fukui": [
+36.06,
+136.22,
+"Fukui"
+],
+"Fukuoka": [
+33.6,
+130.42,
+"Fukuoka"
+],
+"Fukushima": [
+37.76,
+140.47,
+"Fukushima"
+],
+"Fukuyama": [
+34.48,
+133.37,
+"Hiroshima"
+],
+"Gifu": [
+35.42,
+136.76,
+"Gifu"
+],
+"Gonohe": [
+40.53,
+141.31,
+"Aomori"
+],
+"Hachimantai": [
+39.9,
+141.13,
+"Iwate"
+],
+"Hachinohe": [
+40.5,
+141.5,
+"Aomori"
+],
+"Hamada": [
+34.88,
+132.08,
+"Shimane"
+],
+"Hamamatsu": [
+34.7,
+137.73,
+"Shizuoka"
+],
+"Hanamaki": [
+39.38,
+141.12,
+"Iwate"
+],
+"Hannan": [
+34.33,
+135.25,
+"Osaka"
+],
+"Hatsukaichi": [
+34.35,
+132.33,
+"Hiroshima"
+],
+"Higashiōsaka": [
+34.67,
+135.58,
+"Osaka"
+],
+"Hikone": [
+35.25,
+136.25,
+"Shiga"
+],
+"Hiraizumi": [
+38.99,
+141.11,
+"Iwate"
+],
+"Hirakata": [
+34.81,
+135.65,
+"Osaka"
+],
+"Hiratsuka": [
+35.33,
+139.34,
+"Kanagawa"
+],
+"Hirosaki": [
+40.59,
+140.47,
+"Aomori"
+],
+"Hiroshima": [
+34.4,
+132.45,
+"Hiroshima"
+],
+"Ichihara": [
+35.52,
+140.08,
+"Chiba"
+],
+"Iida": [
+35.52,
+137.82,
+"Nagano"
+],
+"Ikoma": [
+34.68,
+135.7,
+"Nara"
+],
+"Imabari": [
+34.07,
+133.0,
+"Ehime"
+],
+"Inagi": [
+35.63,
+139.5,
+"Tokyo"
+],
+"Iwaki": [
+37.05,
+140.88,
+"Fukushima"
+],
+"Iwamizawa": [
+43.2,
+141.76,
+"Hokkaido"
+],
+"Iwanuma": [
+38.1,
+140.86,
+"Miyagi"
+],
+"Iwata": [
+34.7,
+137.85,
+"Shizuoka"
+],
+"Iwate": [
+39.97,
+141.22,
+"Iwate"
+],
+"Izu": [
+34.97,
+138.95,
+"Shizuoka"
+],
+"Izumi": [
+34.48,
+135.43,
+"Osaka"
+],
+"Izumo": [
+35.37,
+132.77,
+"Shimane"
+],
+"Kagoshima": [
+31.57,
+130.55,
+"Kagoshima"
+],
+"Kajiki": [
+31.73,
+130.67,
+"Kagoshima"
+],
+"Kakogawa": [
+34.76,
+134.84,
+"Hyogo"
+],
+"Kamaishi": [
+39.28,
+141.87,
+"Iwate"
+],
+"Kameoka": [
+35.0,
+135.58,
+"Kyoto"
+],
+"Kami": [
+38.57,
+140.85,
+"Miyagi"
+],
+"Kamo": [
+37.66,
+139.04,
+"Niigata"
+],
+"Kanazawa": [
+36.6,
+136.62,
+"Ishikawa"
+],
+"Kanoya": [
+31.38,
+130.85,
+"Kagoshima"
+],
+"Kariya": [
+34.98,
+136.98,
+"Aichi"
+],
+"Kashima": [
+35.97,
+140.64,
+"Ibaraki"
+],
+"Kashima (Saga)": [
+33.11,
+130.09,
+"Saga"
+],
+"Kashiwa": [
+35.86,
+139.98,
+"Chiba"
+],
+"Kasugai": [
+35.25,
+136.97,
+"Aichi"
+],
+"Kawagoe": [
+35.91,
+139.49,
+"Saitama"
+],
+"Kawaguchi": [
+35.81,
+139.71,
+"Saitama"
+],
+"Kawasaki": [
+35.52,
+139.72,
+"Kanagawa"
+],
+"Kishiwada": [
+34.47,
+135.37,
+"Osaka"
+],
+"Kitakyushu": [
+33.85,
+130.85,
+"Fukuoka"
+],
+"Kobe": [
+34.69,
+135.18,
+"Hyogo"
+],
+"Komatsu": [
+36.4,
+136.45,
+"Ishikawa"
+],
+"Kudamatsu": [
+34.01,
+131.87,
+"Yamaguchi"
+],
+"Kumamoto": [
+32.81,
+130.69,
+"Kumamoto"
+],
+"Kurashiki": [
+34.58,
+133.77,
+"Okayama"
+],
+"Kuriyama": [
+43.06,
+141.78,
+"Hokkaido"
+],
+"Kuroshio": [
+33.02,
+133.0,
+"Kochi"
+],
+"Kusatsu": [
+35.02,
+135.97,
+"Shiga"
+],
+"Kusatsu (Gunma)": [
+36.62,
+138.6,
+"Gunma"
+],
+"Kushiro": [
+42.98,
+144.37,
+"Hokkaido"
+],
+"Kuzumaki": [
+40.04,
+141.44,
+"Iwate"
+],
+"Kyoto": [
+35.02,
+135.75,
+"Kyoto"
+],
+"Kōchi": [
+33.55,
+133.53,
+"Kochi"
+],
+"Kōfu": [
+35.67,
+138.57,
+"Yamanashi"
+],
+"Kōka": [
+34.97,
+136.17,
+"Shiga"
+],
+"Kōriyama": [
+37.4,
+140.38,
+"Fukushima"
+],
+"Machida": [
+35.54,
+139.45,
+"Tokyo"
+],
+"Maebashi": [
+36.4,
+139.08,
+"Gunma"
+],
+"Marugame": [
+34.28,
+133.78,
+"Kagawa"
+],
+"Matsue": [
+35.48,
+133.05,
+"Shimane"
+],
+"Matsumoto": [
+36.23,
+137.97,
+"Nagano"
+],
+"Matsushima": [
+38.37,
+141.06,
+"Miyagi"
+],
+"Matsuyama": [
+33.84,
+132.77,
+"Ehime"
+],
+"Minami": [
+33.73,
+134.54,
+"Tokushima"
+],
+"Mito": [
+36.37,
+140.47,
+"Ibaraki"
+],
+"Miyajima": [
+34.3,
+132.32,
+"Hiroshima"
+],
+"Miyazaki": [
+31.92,
+131.42,
+"Miyazaki"
+],
+"Mizusawa": [
+39.13,
+141.13,
+"Iwate"
+],
+"Morioka": [
+39.7,
+141.15,
+"Iwate"
+],
+"Moriyama": [
+35.07,
+135.98,
+"Shiga"
+],
+"Musashino": [
+35.72,
+139.56,
+"Tokyo"
+],
+"Nagai": [
+38.1,
+140.03,
+"Yamagata"
+],
+"Nagano": [
+36.65,
+138.18,
+"Nagano"
+],
+"Nagaoka": [
+37.45,
+138.85,
+"Niigata"
+],
+"Nagasaki": [
+32.75,
+129.88,
+"Nagasaki"
+],
+"Nagoya": [
+35.18,
+136.91,
+"Aichi"
+],
+"Nagoya / Toyota": [
+35.18,
+136.91,
+"Aichi"
+],
+"Naha": [
+26.21,
+127.68,
+"Okinawa"
+],
+"Nakamura": [
+32.98,
+132.93,
+"Kochi"
+],
+"Nankoku": [
+33.57,
+133.65,
+"Kochi"
+],
+"Nara": [
+34.69,
+135.8,
+"Nara"
+],
+"Naruto": [
+34.2,
+134.61,
+"Tokushima"
+],
+"Niigata": [
+37.92,
+139.04,
+"Niigata"
+],
+"Niihama": [
+33.96,
+133.31,
+"Ehime"
+],
+"Nikaho": [
+39.27,
+139.94,
+"Akita"
+],
+"Nobeoka": [
+32.58,
+131.67,
+"Miyazaki"
+],
+"Numazu": [
+35.1,
+138.87,
+"Shizuoka"
+],
+"Obihiro": [
+42.92,
+143.2,
+"Hokkaido"
+],
+"Oirase": [
+40.6,
+141.4,
+"Aomori"
+],
+"Okayama": [
+34.65,
+133.93,
+"Okayama"
+],
+"Okazaki": [
+34.95,
+137.17,
+"Aichi"
+],
+"Okinawa": [
+26.34,
+127.8,
+"Okinawa"
+],
+"Onagawa": [
+38.45,
+141.44,
+"Miyagi"
+],
+"Osaka": [
+34.69,
+135.5,
+"Osaka"
+],
+"Otaru": [
+43.19,
+141.0,
+"Hokkaido"
+],
+"Ryūgasaki": [
+35.9,
+140.18,
+"Ibaraki"
+],
+"Saga": [
+33.23,
+130.3,
+"Saga"
+],
+"Sagamihara": [
+35.6,
+139.32,
+"Kanagawa"
+],
+"Saitama": [
+35.91,
+139.66,
+"Saitama"
+],
+"Sakado": [
+35.96,
+139.39,
+"Saitama"
+],
+"Sakai": [
+36.15,
+136.19,
+"Fukui"
+],
+"Sakai (Ibaraki)": [
+36.11,
+139.79,
+"Ibaraki"
+],
+"Sakata": [
+38.92,
+139.85,
+"Yamagata"
+],
+"Sapporo": [
+43.07,
+141.35,
+"Hokkaido"
+],
+"Seirō": [
+37.98,
+139.25,
+"Niigata"
+],
+"Sendai": [
+38.27,
+140.87,
+"Miyagi"
+],
+"Shibata": [
+38.06,
+140.77,
+"Miyagi"
+],
+"Shichigahama": [
+38.3,
+141.06,
+"Miyagi"
+],
+"Shichinohe": [
+40.69,
+141.15,
+"Aomori"
+],
+"Shikokuchūō": [
+33.98,
+133.55,
+"Ehime"
+],
+"Shima": [
+34.33,
+136.83,
+"Mie"
+],
+"Shimada": [
+34.82,
+138.18,
+"Shizuoka"
+],
+"Shimonoseki": [
+33.96,
+130.94,
+"Yamaguchi"
+],
+"Shintoku": [
+43.07,
+142.83,
+"Hokkaido"
+],
+"Shintomi": [
+32.06,
+131.49,
+"Miyazaki"
+],
+"Shiogama": [
+38.32,
+141.03,
+"Miyagi"
+],
+"Shiojiri": [
+36.1,
+137.97,
+"Nagano"
+],
+"Shizuoka": [
+34.98,
+138.38,
+"Shizuoka"
+],
+"Suita": [
+34.76,
+135.52,
+"Osaka"
+],
+"Sumoto": [
+34.34,
+134.89,
+"Hyogo"
+],
+"Suzuka": [
+34.88,
+136.58,
+"Mie"
+],
+"Sōma": [
+37.79,
+140.93,
+"Fukushima"
+],
+"Tadotsu": [
+34.27,
+133.75,
+"Kagawa"
+],
+"Tajimi": [
+35.32,
+137.13,
+"Gifu"
+],
+"Takamatsu": [
+34.33,
+134.05,
+"Kagawa"
+],
+"Takasago": [
+34.76,
+134.79,
+"Hyogo"
+],
+"Tatsuno": [
+34.83,
+134.54,
+"Hyogo"
+],
+"Tendō": [
+38.35,
+140.37,
+"Yamagata"
+],
+"Tochigi": [
+36.38,
+139.73,
+"Tochigi"
+],
+"Tokyo": [
+35.69,
+139.69,
+"Tokyo"
+],
+"Tomakomai": [
+42.64,
+141.6,
+"Hokkaido"
+],
+"Tosu": [
+33.37,
+130.52,
+"Saga"
+],
+"Tottori": [
+35.5,
+134.23,
+"Tottori"
+],
+"Toyama": [
+36.7,
+137.22,
+"Toyama"
+],
+"Toyohashi": [
+34.77,
+137.38,
+"Aichi"
+],
+"Toyokawa": [
+34.82,
+137.4,
+"Aichi"
+],
+"Toyota": [
+35.08,
+137.15,
+"Aichi"
+],
+"Tozawa": [
+38.74,
+140.14,
+"Yamagata"
+],
+"Tsugaru": [
+40.8,
+140.4,
+"Aomori"
+],
+"Tsukuba": [
+36.08,
+140.12,
+"Ibaraki"
+],
+"Tsuno": [
+32.26,
+131.56,
+"Miyazaki"
+],
+"Tsuruoka": [
+38.72,
+139.82,
+"Yamagata"
+],
+"Tōin": [
+35.09,
+136.6,
+"Mie"
+],
+"Tōkai": [
+35.02,
+136.91,
+"Aichi"
+],
+"Tōmi": [
+36.36,
+138.36,
+"Nagano"
+],
+"Tōno": [
+39.32,
+141.53,
+"Iwate"
+],
+"Ueda": [
+36.4,
+138.28,
+"Nagano"
+],
+"Urasoe": [
+26.26,
+127.73,
+"Okinawa"
+],
+"Urayasu": [
+35.66,
+139.9,
+"Chiba"
+],
+"Utsunomiya": [
+36.57,
+139.88,
+"Tochigi"
+],
+"Wakayama": [
+34.23,
+135.17,
+"Wakayama"
+],
+"Yaita": [
+36.8,
+139.93,
+"Tochigi"
+],
+"Yamagata": [
+38.23,
+140.37,
+"Yamagata"
+],
+"Yamaguchi": [
+34.18,
+131.47,
+"Yamaguchi"
+],
+"Yamatotakada": [
+34.52,
+135.75,
+"Nara"
+],
+"Yokkaichi": [
+34.97,
+136.62,
+"Mie"
+],
+"Yokohama": [
+35.43,
+139.65,
+"Kanagawa"
+],
+"Yonago": [
+35.43,
+133.33,
+"Tottori"
+],
+"Yonezawa": [
+37.91,
+140.12,
+"Yamagata"
+],
+"Yoshinogawa": [
+34.04,
+134.29,
+"Tokushima"
+],
+"Ōgaki": [
+35.35,
+136.62,
+"Gifu"
+],
+"Ōita": [
+33.23,
+131.6,
+"Oita"
+],
+"Ōno": [
+35.98,
+136.49,
+"Fukui"
+],
+"Ōshū": [
+39.14,
+141.17,
+"Iwate"
+]
+}
