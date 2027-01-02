@@ -1,0 +1,4112 @@
+{
+"Alafors": [
+57.93,
+12.09,
+"Västra Götaland"
+],
+"Alby": [
+62.49,
+15.47,
+"Västernorrland"
+],
+"Alfta": [
+61.35,
+16.07,
+"contea di Gävleborg"
+],
+"Algutsrum": [
+56.68,
+16.53,
+"contea di Kalmar"
+],
+"Alingsås": [
+57.93,
+12.53,
+"Västra Götaland"
+],
+"Alnö": [
+62.42,
+17.4,
+"Västernorrland"
+],
+"Alsike": [
+59.75,
+17.77,
+"contea di Uppsala"
+],
+"Alstermo": [
+56.97,
+15.65,
+"contea di Kronoberg"
+],
+"Alunda": [
+60.07,
+18.08,
+"contea di Uppsala"
+],
+"Alvesta": [
+56.9,
+14.56,
+"contea di Kronoberg"
+],
+"Alvik": [
+65.52,
+21.77,
+"Norrbotten"
+],
+"Anderslöv": [
+55.44,
+13.32,
+"Scania"
+],
+"Anderstorp": [
+57.28,
+13.63,
+"contea di Jönköping"
+],
+"Aneby": [
+57.84,
+14.81,
+"contea di Jönköping"
+],
+"Angered": [
+57.79,
+12.1,
+"Västra Götaland"
+],
+"Ankarsrum": [
+57.7,
+16.33,
+"contea di Kalmar"
+],
+"Anneberg": [
+57.72,
+14.81,
+"contea di Jönköping"
+],
+"Annelund": [
+57.99,
+13.07,
+"Västra Götaland"
+],
+"Arboga": [
+59.39,
+15.84,
+"Västmanland"
+],
+"Arbrå": [
+61.47,
+16.38,
+"contea di Gävleborg"
+],
+"Ardala": [
+58.36,
+13.34,
+"Västra Götaland"
+],
+"Arjeplog": [
+66.05,
+17.89,
+"Norrbotten"
+],
+"Arlöv": [
+55.63,
+13.07,
+"Scania"
+],
+"Arnäsvall": [
+63.31,
+18.78,
+"Västernorrland"
+],
+"Arvidsjaur": [
+65.59,
+19.17,
+"Norrbotten"
+],
+"Arvika": [
+59.66,
+12.59,
+"Värmland"
+],
+"Askersund": [
+58.88,
+14.9,
+"contea di Örebro"
+],
+"Asmundtorp": [
+55.88,
+12.93,
+"Scania"
+],
+"Avesta": [
+60.14,
+16.16,
+"Dalarna"
+],
+"Axvall": [
+58.38,
+13.57,
+"Västra Götaland"
+],
+"Bankeryd": [
+57.86,
+14.12,
+"contea di Jönköping"
+],
+"Bara": [
+55.58,
+13.18,
+"Scania"
+],
+"Barkarö": [
+59.55,
+16.51,
+"Västmanland"
+],
+"Barnarp": [
+57.7,
+14.18,
+"contea di Jönköping"
+],
+"Bengtsfors": [
+59.03,
+12.23,
+"Västra Götaland"
+],
+"Berga": [
+57.22,
+16.03,
+"contea di Kalmar"
+],
+"Bergkvara": [
+56.39,
+16.07,
+"contea di Kalmar"
+],
+"Bergnäset": [
+65.58,
+22.11,
+"Norrbotten"
+],
+"Bergsjö": [
+61.98,
+17.06,
+"contea di Gävleborg"
+],
+"Bergvik": [
+61.25,
+16.83,
+"contea di Gävleborg"
+],
+"Billdal": [
+57.57,
+11.93,
+"Västra Götaland"
+],
+"Billesholm": [
+56.05,
+13.0,
+"Scania"
+],
+"Billingsfors": [
+58.98,
+12.25,
+"Västra Götaland"
+],
+"Billsta": [
+63.33,
+18.5,
+"Västernorrland"
+],
+"Bjurholm": [
+63.93,
+19.21,
+"Västerbotten"
+],
+"Bjursås": [
+60.74,
+15.45,
+"Dalarna"
+],
+"Bjärnum": [
+56.29,
+13.71,
+"Scania"
+],
+"Bjärred": [
+55.72,
+13.02,
+"Scania"
+],
+"Bjästa": [
+63.2,
+18.5,
+"Västernorrland"
+],
+"Björketorp": [
+57.43,
+12.53,
+"Västra Götaland"
+],
+"Björkö": [
+57.73,
+11.68,
+"Västra Götaland"
+],
+"Björna": [
+63.55,
+18.6,
+"Västernorrland"
+],
+"Björneborg": [
+59.24,
+14.25,
+"Värmland"
+],
+"Blentarp": [
+55.58,
+13.6,
+"Scania"
+],
+"Blomstermåla": [
+56.98,
+16.33,
+"contea di Kalmar"
+],
+"Bodafors": [
+57.5,
+14.7,
+"contea di Jönköping"
+],
+"Boden": [
+65.83,
+21.69,
+"Norrbotten"
+],
+"Boliden": [
+64.87,
+20.38,
+"Västerbotten"
+],
+"Bollebygd": [
+57.67,
+12.57,
+"Västra Götaland"
+],
+"Bollnäs": [
+61.35,
+16.39,
+"contea di Gävleborg"
+],
+"Bollstabruk": [
+63.0,
+17.67,
+"Västernorrland"
+],
+"Boo": [
+59.33,
+18.28,
+"contea di Stoccolma"
+],
+"Bor": [
+57.12,
+14.17,
+"contea di Jönköping"
+],
+"Borensberg": [
+58.57,
+15.28,
+"Östergötland"
+],
+"Borgholm": [
+56.88,
+16.66,
+"contea di Kalmar"
+],
+"Borlänge": [
+60.49,
+15.44,
+"Dalarna"
+],
+"Borås": [
+57.72,
+12.94,
+"Västra Götaland"
+],
+"Bottnaryd": [
+57.77,
+13.83,
+"contea di Jönköping"
+],
+"Boxholm": [
+58.2,
+15.05,
+"Östergötland"
+],
+"Brandbergen": [
+59.17,
+18.16,
+"contea di Stoccolma"
+],
+"Braås": [
+57.07,
+15.05,
+"contea di Kronoberg"
+],
+"Bredaryd": [
+57.17,
+13.74,
+"contea di Jönköping"
+],
+"Bredbyn": [
+63.45,
+18.1,
+"Västernorrland"
+],
+"Bro": [
+59.52,
+17.63,
+"contea di Stoccolma"
+],
+"Bro (Gotland)": [
+57.67,
+18.47,
+"Gotland"
+],
+"Broby": [
+56.26,
+14.08,
+"Scania"
+],
+"Bromma": [
+59.34,
+17.94,
+"contea di Stoccolma"
+],
+"Bromölla": [
+56.08,
+14.47,
+"Scania"
+],
+"Brunflo": [
+63.08,
+14.83,
+"Jämtland"
+],
+"Bräcke": [
+62.75,
+15.42,
+"Jämtland"
+],
+"Brålanda": [
+58.56,
+12.35,
+"Västra Götaland"
+],
+"Bua": [
+57.24,
+12.12,
+"Halland"
+],
+"Bunkeflostrand": [
+55.55,
+12.92,
+"Scania"
+],
+"Bureå": [
+64.62,
+21.2,
+"Västerbotten"
+],
+"Burgsvik": [
+57.03,
+18.27,
+"Gotland"
+],
+"Burseryd": [
+57.2,
+13.28,
+"contea di Jönköping"
+],
+"Burträsk": [
+64.52,
+20.65,
+"Västerbotten"
+],
+"Byske": [
+64.95,
+21.21,
+"Västerbotten"
+],
+"Bäckefors": [
+58.8,
+12.16,
+"Västra Götaland"
+],
+"Bälinge": [
+59.95,
+17.53,
+"contea di Uppsala"
+],
+"Bålsta": [
+59.57,
+17.53,
+"contea di Uppsala"
+],
+"Båstad": [
+56.43,
+12.85,
+"Scania"
+],
+"Dalby": [
+55.67,
+13.35,
+"Scania"
+],
+"Dalhem": [
+57.55,
+18.53,
+"Gotland"
+],
+"Dals Långed": [
+58.93,
+12.31,
+"Västra Götaland"
+],
+"Dalsjöfors": [
+57.72,
+13.08,
+"Västra Götaland"
+],
+"Dalstorp": [
+57.6,
+13.52,
+"Västra Götaland"
+],
+"Danderyd": [
+59.4,
+18.02,
+"contea di Stoccolma"
+],
+"Degeberga": [
+55.83,
+14.08,
+"Scania"
+],
+"Degerfors": [
+59.24,
+14.43,
+"contea di Örebro"
+],
+"Deje": [
+59.6,
+13.47,
+"Värmland"
+],
+"Delsbo": [
+61.8,
+16.56,
+"contea di Gävleborg"
+],
+"Dingle": [
+58.53,
+11.58,
+"Västra Götaland"
+],
+"Dingtuna": [
+59.57,
+16.39,
+"Västmanland"
+],
+"Diseröd": [
+57.93,
+12.03,
+"Västra Götaland"
+],
+"Donsö": [
+57.6,
+11.8,
+"Västra Götaland"
+],
+"Dorotea": [
+64.26,
+16.41,
+"Västerbotten"
+],
+"Duved": [
+63.4,
+12.87,
+"Jämtland"
+],
+"Ed": [
+58.91,
+11.93,
+"Västra Götaland"
+],
+"Edsbyn": [
+61.38,
+15.82,
+"contea di Gävleborg"
+],
+"Edsvalla": [
+59.43,
+13.21,
+"Värmland"
+],
+"Ekeby (Scania)": [
+56.0,
+12.97,
+"Scania"
+],
+"Ekenässjön": [
+57.49,
+15.02,
+"contea di Jönköping"
+],
+"Ekerö": [
+59.29,
+17.81,
+"contea di Stoccolma"
+],
+"Ekshärad": [
+60.17,
+13.5,
+"Värmland"
+],
+"Eksjö": [
+57.67,
+14.97,
+"contea di Jönköping"
+],
+"Ekängen": [
+58.47,
+15.63,
+"Östergötland"
+],
+"Emmaboda": [
+56.63,
+15.54,
+"contea di Kalmar"
+],
+"Enköping": [
+59.64,
+17.08,
+"contea di Uppsala"
+],
+"Enånger": [
+61.55,
+17.01,
+"contea di Gävleborg"
+],
+"Ersmark": [
+63.88,
+20.32,
+"Västerbotten"
+],
+"Eskelhem": [
+57.49,
+18.21,
+"Gotland"
+],
+"Eskilstuna": [
+59.37,
+16.51,
+"Södermanland"
+],
+"Eslöv": [
+55.84,
+13.3,
+"Scania"
+],
+"Essvik": [
+62.32,
+17.39,
+"Västernorrland"
+],
+"Fagersanna": [
+58.47,
+14.3,
+"Västra Götaland"
+],
+"Fagersta": [
+60.0,
+15.79,
+"Västmanland"
+],
+"Falkenberg": [
+56.91,
+12.49,
+"Halland"
+],
+"Falköping": [
+58.17,
+13.55,
+"Västra Götaland"
+],
+"Falun": [
+60.61,
+15.63,
+"Dalarna"
+],
+"Fardhem": [
+57.27,
+18.33,
+"Gotland"
+],
+"Fellingsbro": [
+59.43,
+15.58,
+"contea di Örebro"
+],
+"Filipstad": [
+59.71,
+14.17,
+"Värmland"
+],
+"Finnerödja": [
+58.93,
+14.43,
+"contea di Örebro"
+],
+"Finspång": [
+58.71,
+15.77,
+"Östergötland"
+],
+"Fisksätra": [
+59.29,
+18.25,
+"contea di Stoccolma"
+],
+"Fittja": [
+59.25,
+17.86,
+"contea di Stoccolma"
+],
+"Fjugesta": [
+59.17,
+14.87,
+"contea di Örebro"
+],
+"Fjälkinge": [
+56.04,
+14.28,
+"Scania"
+],
+"Fjällbacka": [
+58.6,
+11.28,
+"Västra Götaland"
+],
+"Flen": [
+59.06,
+16.59,
+"Södermanland"
+],
+"Fliseryd": [
+57.13,
+16.27,
+"contea di Kalmar"
+],
+"Floby": [
+58.13,
+13.33,
+"Västra Götaland"
+],
+"Flogsta": [
+59.85,
+17.6,
+"contea di Uppsala"
+],
+"Forsbacka": [
+60.62,
+16.88,
+"contea di Gävleborg"
+],
+"Forserum": [
+57.7,
+14.47,
+"contea di Jönköping"
+],
+"Forshaga": [
+59.53,
+13.48,
+"Värmland"
+],
+"Forsheda": [
+57.16,
+13.83,
+"contea di Jönköping"
+],
+"Fridlevstad": [
+56.27,
+15.53,
+"Blekinge"
+],
+"Frillesås": [
+57.32,
+12.17,
+"Halland"
+],
+"Fristad": [
+57.82,
+13.01,
+"Västra Götaland"
+],
+"Fritsla": [
+57.56,
+12.78,
+"Västra Götaland"
+],
+"Frändefors": [
+58.5,
+12.28,
+"Västra Götaland"
+],
+"Fränsta": [
+62.5,
+16.17,
+"Västernorrland"
+],
+"Frövi": [
+59.47,
+15.37,
+"contea di Örebro"
+],
+"Funäsdalen": [
+62.55,
+12.54,
+"Jämtland"
+],
+"Furulund": [
+55.77,
+13.09,
+"Scania"
+],
+"Furuvik": [
+60.65,
+17.33,
+"contea di Gävleborg"
+],
+"Färgelanda": [
+58.57,
+11.99,
+"Västra Götaland"
+],
+"Färila": [
+61.8,
+15.84,
+"contea di Gävleborg"
+],
+"Färjestaden": [
+56.65,
+16.47,
+"contea di Kalmar"
+],
+"Fårösund": [
+57.86,
+19.06,
+"Gotland"
+],
+"Föllinge": [
+63.67,
+14.62,
+"Jämtland"
+],
+"Förslöv": [
+56.35,
+12.82,
+"Scania"
+],
+"Gagnef": [
+60.6,
+15.08,
+"Dalarna"
+],
+"Gammelstad": [
+65.64,
+22.01,
+"Norrbotten"
+],
+"Gantofta": [
+55.99,
+12.8,
+"Scania"
+],
+"Garda": [
+57.32,
+18.58,
+"Gotland"
+],
+"Garphyttan": [
+59.3,
+14.95,
+"contea di Örebro"
+],
+"Genarp": [
+55.6,
+13.4,
+"Scania"
+],
+"Genevad": [
+56.57,
+13.03,
+"Halland"
+],
+"Getinge": [
+56.82,
+12.73,
+"Halland"
+],
+"Gideå": [
+63.48,
+18.97,
+"Västernorrland"
+],
+"Gimo": [
+60.17,
+18.19,
+"contea di Uppsala"
+],
+"Gislaved": [
+57.3,
+13.54,
+"contea di Jönköping"
+],
+"Glanshammar": [
+59.32,
+15.4,
+"contea di Örebro"
+],
+"Glimåkra": [
+56.3,
+14.13,
+"Scania"
+],
+"Glommen": [
+56.93,
+12.35,
+"Halland"
+],
+"Glumslöv": [
+55.94,
+12.81,
+"Scania"
+],
+"Gnarp": [
+62.05,
+17.26,
+"contea di Gävleborg"
+],
+"Gnesta": [
+59.05,
+17.31,
+"Södermanland"
+],
+"Gnosjö": [
+57.36,
+13.74,
+"contea di Jönköping"
+],
+"Gothem": [
+57.58,
+18.73,
+"Gotland"
+],
+"Gothenburg": [
+57.71,
+11.97,
+"Västra Götaland"
+],
+"Grebbestad": [
+58.7,
+11.26,
+"Västra Götaland"
+],
+"Grebo": [
+58.3,
+15.87,
+"Östergötland"
+],
+"Grimslöv": [
+56.73,
+14.53,
+"contea di Kronoberg"
+],
+"Grimsås": [
+57.48,
+13.55,
+"Västra Götaland"
+],
+"Grums": [
+59.35,
+13.11,
+"Värmland"
+],
+"Grundsund": [
+58.21,
+11.42,
+"Västra Götaland"
+],
+"Grycksbo": [
+60.69,
+15.49,
+"Dalarna"
+],
+"Grythyttan": [
+59.71,
+14.53,
+"contea di Örebro"
+],
+"Grängesberg": [
+60.07,
+15.01,
+"Dalarna"
+],
+"Gränna": [
+58.02,
+14.47,
+"contea di Jönköping"
+],
+"Grästorp": [
+58.33,
+12.68,
+"Västra Götaland"
+],
+"Gullbrandstorp": [
+56.7,
+12.73,
+"Halland"
+],
+"Gullringen": [
+57.8,
+15.7,
+"contea di Kalmar"
+],
+"Gullspång": [
+58.99,
+14.1,
+"Västra Götaland"
+],
+"Gunnebo": [
+57.72,
+16.53,
+"contea di Kalmar"
+],
+"Gusum": [
+58.27,
+16.5,
+"Östergötland"
+],
+"Gällivare": [
+67.13,
+20.65,
+"Norrbotten"
+],
+"Gällstad": [
+57.67,
+13.43,
+"Västra Götaland"
+],
+"Gävle": [
+60.67,
+17.14,
+"contea di Gävleborg"
+],
+"Gånghester": [
+57.7,
+13.02,
+"Västra Götaland"
+],
+"Gårdsten": [
+57.8,
+12.03,
+"Västra Götaland"
+],
+"Göta": [
+58.11,
+12.15,
+"Västra Götaland"
+],
+"Göteborg": [
+57.71,
+11.97,
+"Västra Götaland"
+],
+"Götene": [
+58.53,
+13.49,
+"Västra Götaland"
+],
+"Habo": [
+57.91,
+14.07,
+"contea di Jönköping"
+],
+"Hackås": [
+62.92,
+14.52,
+"Jämtland"
+],
+"Hallsberg": [
+59.06,
+15.11,
+"contea di Örebro"
+],
+"Hallstahammar": [
+59.61,
+16.23,
+"Västmanland"
+],
+"Halmstad": [
+56.67,
+12.86,
+"Halland"
+],
+"Hamburgsund": [
+58.55,
+11.27,
+"Västra Götaland"
+],
+"Hammarby": [
+60.54,
+16.57,
+"contea di Gävleborg"
+],
+"Hammerdal": [
+63.58,
+15.37,
+"Jämtland"
+],
+"Hanaskog": [
+56.16,
+14.09,
+"Scania"
+],
+"Hangvar": [
+57.84,
+18.7,
+"Gotland"
+],
+"Haninge": [
+59.17,
+18.14,
+"contea di Stoccolma"
+],
+"Haparanda": [
+65.84,
+24.14,
+"Norrbotten"
+],
+"Harmånger": [
+61.93,
+17.22,
+"contea di Gävleborg"
+],
+"Harplinge": [
+56.74,
+12.73,
+"Halland"
+],
+"Hasslö": [
+56.12,
+15.48,
+"Blekinge"
+],
+"Haverdal": [
+56.72,
+12.67,
+"Halland"
+],
+"Heby": [
+59.94,
+16.86,
+"contea di Uppsala"
+],
+"Hede": [
+62.41,
+13.51,
+"Jämtland"
+],
+"Hedemora": [
+60.28,
+15.99,
+"Dalarna"
+],
+"Hedesunda": [
+60.4,
+17.0,
+"contea di Gävleborg"
+],
+"Helsingborg": [
+56.05,
+12.69,
+"Scania"
+],
+"Hemse": [
+57.24,
+18.37,
+"Gotland"
+],
+"Henån": [
+58.24,
+11.68,
+"Västra Götaland"
+],
+"Herrljunga": [
+58.08,
+13.03,
+"Västra Götaland"
+],
+"Hillared": [
+57.63,
+13.15,
+"Västra Götaland"
+],
+"Hillerstorp": [
+57.31,
+13.88,
+"contea di Jönköping"
+],
+"Hindås": [
+57.7,
+12.45,
+"Västra Götaland"
+],
+"Hittarp": [
+56.1,
+12.63,
+"Scania"
+],
+"Hjo": [
+58.3,
+14.29,
+"Västra Götaland"
+],
+"Hjuvik": [
+57.7,
+11.72,
+"Västra Götaland"
+],
+"Hjärnarp": [
+56.32,
+12.92,
+"Scania"
+],
+"Hofors": [
+60.55,
+16.29,
+"contea di Gävleborg"
+],
+"Holm": [
+62.65,
+16.7,
+"Västernorrland"
+],
+"Holmsund": [
+63.71,
+20.36,
+"Västerbotten"
+],
+"Horn": [
+57.9,
+15.83,
+"Östergötland"
+],
+"Horred": [
+57.35,
+12.48,
+"Västra Götaland"
+],
+"Hoting": [
+64.11,
+16.21,
+"Jämtland"
+],
+"Hova": [
+58.85,
+14.22,
+"Västra Götaland"
+],
+"Hoverberg": [
+62.81,
+14.45,
+"Jämtland"
+],
+"Hovmantorp": [
+56.79,
+15.14,
+"contea di Kronoberg"
+],
+"Hovsta": [
+59.35,
+15.22,
+"contea di Örebro"
+],
+"Huddinge": [
+59.24,
+17.98,
+"contea di Stoccolma"
+],
+"Hudiksvall": [
+61.73,
+17.11,
+"contea di Gävleborg"
+],
+"Hultsfred": [
+57.49,
+15.84,
+"contea di Kalmar"
+],
+"Hunnebostrand": [
+58.44,
+11.3,
+"Västra Götaland"
+],
+"Huskvarna": [
+57.79,
+14.27,
+"contea di Jönköping"
+],
+"Husum": [
+63.33,
+19.17,
+"Västernorrland"
+],
+"Hyllinge": [
+56.1,
+12.85,
+"Scania"
+],
+"Hyltebruk": [
+57.0,
+13.24,
+"Halland"
+],
+"Hyssna": [
+57.56,
+12.54,
+"Västra Götaland"
+],
+"Häljarp": [
+55.85,
+12.92,
+"Scania"
+],
+"Hällaryd": [
+57.47,
+15.17,
+"contea di Jönköping"
+],
+"Hällbybrunn": [
+59.39,
+16.42,
+"Södermanland"
+],
+"Hällefors": [
+59.78,
+14.52,
+"contea di Örebro"
+],
+"Hälleforsnäs": [
+59.15,
+16.5,
+"Södermanland"
+],
+"Hällekis": [
+58.63,
+13.44,
+"Västra Götaland"
+],
+"Hällevadsholm": [
+58.58,
+11.54,
+"Västra Götaland"
+],
+"Hällevik": [
+56.02,
+14.7,
+"Blekinge"
+],
+"Härnösand": [
+62.63,
+17.94,
+"Västernorrland"
+],
+"Hässelby Villastad": [
+59.38,
+17.81,
+"contea di Stoccolma"
+],
+"Hässleholm": [
+56.16,
+13.77,
+"Scania"
+],
+"Hästveda": [
+56.28,
+13.94,
+"Scania"
+],
+"Höganäs": [
+56.2,
+12.56,
+"Scania"
+],
+"Högsby": [
+57.17,
+16.03,
+"contea di Kalmar"
+],
+"Höllviken": [
+55.41,
+12.96,
+"Scania"
+],
+"Hölö": [
+59.02,
+17.53,
+"contea di Stoccolma"
+],
+"Hönö": [
+57.69,
+11.65,
+"Västra Götaland"
+],
+"Hörby": [
+55.85,
+13.66,
+"Scania"
+],
+"Hörnefors": [
+63.62,
+19.91,
+"Västerbotten"
+],
+"Höör": [
+55.93,
+13.54,
+"Scania"
+],
+"Igelstorp": [
+58.4,
+13.97,
+"Västra Götaland"
+],
+"Iggesund": [
+61.64,
+17.07,
+"contea di Gävleborg"
+],
+"Indal": [
+62.58,
+17.1,
+"Västernorrland"
+],
+"Ingelstad": [
+56.75,
+14.92,
+"contea di Kronoberg"
+],
+"Insjön": [
+60.68,
+15.09,
+"Dalarna"
+],
+"Irsta": [
+59.6,
+16.7,
+"Västmanland"
+],
+"Jakobsberg": [
+59.42,
+17.83,
+"contea di Stoccolma"
+],
+"Johannishus": [
+56.22,
+15.42,
+"Blekinge"
+],
+"Jokkmokk": [
+66.61,
+19.82,
+"Norrbotten"
+],
+"Jonsered": [
+57.75,
+12.17,
+"Västra Götaland"
+],
+"Jonstorp": [
+56.23,
+12.67,
+"Scania"
+],
+"Junsele": [
+63.7,
+16.88,
+"Västernorrland"
+],
+"Jämjö": [
+56.19,
+15.84,
+"Blekinge"
+],
+"Jämshög": [
+56.23,
+14.52,
+"Blekinge"
+],
+"Järbo": [
+60.72,
+16.6,
+"contea di Gävleborg"
+],
+"Järna": [
+60.53,
+14.37,
+"Dalarna"
+],
+"Järna (contea di Stoccolma)": [
+59.09,
+17.57,
+"contea di Stoccolma"
+],
+"Järnforsen": [
+57.42,
+15.62,
+"contea di Kalmar"
+],
+"Järpen": [
+63.35,
+13.47,
+"Jämtland"
+],
+"Järpås": [
+58.38,
+12.97,
+"Västra Götaland"
+],
+"Järvsö": [
+61.72,
+16.17,
+"contea di Gävleborg"
+],
+"Jävre": [
+65.15,
+21.48,
+"Norrbotten"
+],
+"Jönköping": [
+57.78,
+14.16,
+"contea di Jönköping"
+],
+"Jörn": [
+65.06,
+20.04,
+"Västerbotten"
+],
+"Jössefors": [
+59.67,
+12.5,
+"Värmland"
+],
+"Kalix": [
+65.85,
+23.16,
+"Norrbotten"
+],
+"Kallinge": [
+56.25,
+15.29,
+"Blekinge"
+],
+"Kalmar": [
+56.66,
+16.36,
+"contea di Kalmar"
+],
+"Karlholmsbruk": [
+60.52,
+17.63,
+"contea di Uppsala"
+],
+"Karlshamn": [
+56.17,
+14.86,
+"Blekinge"
+],
+"Karlskrona": [
+56.16,
+15.59,
+"Blekinge"
+],
+"Karlstad": [
+59.38,
+13.5,
+"Värmland"
+],
+"Katrineholm": [
+59.0,
+16.21,
+"Södermanland"
+],
+"Kil": [
+59.5,
+13.31,
+"Värmland"
+],
+"Kilafors": [
+61.23,
+16.57,
+"contea di Gävleborg"
+],
+"Kimstad": [
+58.55,
+15.96,
+"Östergötland"
+],
+"Kinna": [
+57.51,
+12.69,
+"Västra Götaland"
+],
+"Kinnarp": [
+58.08,
+13.52,
+"Västra Götaland"
+],
+"Kiruna": [
+67.86,
+20.23,
+"Norrbotten"
+],
+"Kisa": [
+57.99,
+15.63,
+"Östergötland"
+],
+"Klintehamn": [
+57.39,
+18.2,
+"Gotland"
+],
+"Klippan": [
+56.14,
+13.13,
+"Scania"
+],
+"Klågerup": [
+55.59,
+13.25,
+"Scania"
+],
+"Knislinge": [
+56.18,
+14.08,
+"Scania"
+],
+"Knivsta": [
+59.73,
+17.79,
+"contea di Uppsala"
+],
+"Knäred": [
+56.52,
+13.32,
+"Halland"
+],
+"Kode": [
+57.94,
+11.85,
+"Västra Götaland"
+],
+"Kolbäck": [
+59.57,
+16.23,
+"Västmanland"
+],
+"Kolsva": [
+59.6,
+15.83,
+"Västmanland"
+],
+"Koppom": [
+59.7,
+12.15,
+"Värmland"
+],
+"Korpilombolo": [
+66.85,
+23.06,
+"Norrbotten"
+],
+"Koskullskulle": [
+67.18,
+20.75,
+"Norrbotten"
+],
+"Kosta": [
+56.84,
+15.4,
+"contea di Kronoberg"
+],
+"Kovland": [
+62.46,
+17.14,
+"Västernorrland"
+],
+"Kramfors": [
+62.93,
+17.78,
+"Västernorrland"
+],
+"Kristianopel": [
+56.25,
+16.04,
+"Blekinge"
+],
+"Kristianstad": [
+56.03,
+14.15,
+"Scania"
+],
+"Kristinehamn": [
+59.31,
+14.11,
+"Värmland"
+],
+"Krokek": [
+58.67,
+16.37,
+"Östergötland"
+],
+"Krokom": [
+63.33,
+14.45,
+"Jämtland"
+],
+"Krylbo": [
+60.13,
+16.22,
+"Dalarna"
+],
+"Kumla": [
+59.13,
+15.14,
+"contea di Örebro"
+],
+"Kungsbacka": [
+57.49,
+12.08,
+"Halland"
+],
+"Kungsgården": [
+60.6,
+16.62,
+"contea di Gävleborg"
+],
+"Kungshamn": [
+58.36,
+11.26,
+"Västra Götaland"
+],
+"Kungsängen": [
+59.48,
+17.75,
+"contea di Stoccolma"
+],
+"Kungsör": [
+59.42,
+16.1,
+"Västmanland"
+],
+"Kungälv": [
+57.87,
+11.98,
+"Västra Götaland"
+],
+"Kvibille": [
+56.78,
+12.83,
+"Halland"
+],
+"Kvicksund": [
+59.45,
+16.32,
+"Södermanland"
+],
+"Kvidinge": [
+56.13,
+13.05,
+"Scania"
+],
+"Kvänum": [
+58.3,
+13.18,
+"Västra Götaland"
+],
+"Källby": [
+58.51,
+13.31,
+"Västra Götaland"
+],
+"Kävlinge": [
+55.79,
+13.11,
+"Scania"
+],
+"Kågeröd": [
+56.0,
+13.09,
+"Scania"
+],
+"Kållered": [
+57.61,
+12.05,
+"Västra Götaland"
+],
+"Köping": [
+59.51,
+15.99,
+"Västmanland"
+],
+"Köpingebro": [
+55.46,
+13.93,
+"Scania"
+],
+"Lagan": [
+56.92,
+13.98,
+"contea di Kronoberg"
+],
+"Laholm": [
+56.51,
+13.04,
+"Halland"
+],
+"Lammhult": [
+57.17,
+14.58,
+"contea di Kronoberg"
+],
+"Landsbro": [
+57.37,
+14.9,
+"contea di Jönköping"
+],
+"Landskrona": [
+55.87,
+12.83,
+"Scania"
+],
+"Landvetter": [
+57.69,
+12.21,
+"Västra Götaland"
+],
+"Laxå": [
+58.99,
+14.62,
+"contea di Örebro"
+],
+"Lekeryd": [
+57.77,
+14.4,
+"contea di Jönköping"
+],
+"Leksand": [
+60.73,
+15.0,
+"Dalarna"
+],
+"Lenhovda": [
+57.0,
+15.28,
+"contea di Kronoberg"
+],
+"Lerdala": [
+58.48,
+13.71,
+"Västra Götaland"
+],
+"Lerum": [
+57.77,
+12.27,
+"Västra Götaland"
+],
+"Lesjöfors": [
+59.98,
+14.18,
+"Värmland"
+],
+"Lessebo": [
+56.75,
+15.27,
+"contea di Kronoberg"
+],
+"Levide": [
+57.27,
+18.27,
+"Gotland"
+],
+"Liatorp": [
+56.67,
+14.27,
+"contea di Kronoberg"
+],
+"Lidingö": [
+59.37,
+18.13,
+"contea di Stoccolma"
+],
+"Lidköping": [
+58.51,
+13.16,
+"Västra Götaland"
+],
+"Lilla Edet": [
+58.13,
+12.13,
+"Västra Götaland"
+],
+"Lilla Tjärby": [
+56.53,
+13.06,
+"Halland"
+],
+"Limmared": [
+57.54,
+13.36,
+"Västra Götaland"
+],
+"Lindesberg": [
+59.59,
+15.23,
+"contea di Örebro"
+],
+"Lindome": [
+57.57,
+12.08,
+"Västra Götaland"
+],
+"Lindsdal": [
+56.73,
+16.3,
+"contea di Kalmar"
+],
+"Lindö": [
+58.62,
+16.25,
+"Östergötland"
+],
+"Linghem": [
+58.43,
+15.78,
+"Östergötland"
+],
+"Linköping": [
+58.41,
+15.62,
+"Östergötland"
+],
+"Linneryd": [
+57.4,
+14.15,
+"contea di Jönköping"
+],
+"Listerby": [
+56.2,
+15.4,
+"Blekinge"
+],
+"Lit": [
+63.32,
+14.85,
+"Jämtland"
+],
+"Ljungby": [
+56.83,
+13.94,
+"contea di Kronoberg"
+],
+"Ljungbyhed": [
+56.07,
+13.24,
+"Scania"
+],
+"Ljungbyholm": [
+56.63,
+16.17,
+"contea di Kalmar"
+],
+"Ljungsbro": [
+58.52,
+15.5,
+"Östergötland"
+],
+"Ljungskile": [
+58.22,
+11.92,
+"Västra Götaland"
+],
+"Ljusdal": [
+61.83,
+16.09,
+"contea di Gävleborg"
+],
+"Ljusne": [
+61.21,
+17.13,
+"contea di Gävleborg"
+],
+"Ljustorp": [
+62.64,
+17.4,
+"Västernorrland"
+],
+"Lomma": [
+55.67,
+13.07,
+"Scania"
+],
+"Lotorp": [
+58.73,
+15.83,
+"Östergötland"
+],
+"Lucksta": [
+62.3,
+17.05,
+"Västernorrland"
+],
+"Ludvika": [
+60.15,
+15.19,
+"Dalarna"
+],
+"Luleå": [
+65.58,
+22.15,
+"Norrbotten"
+],
+"Lund": [
+55.71,
+13.19,
+"Scania"
+],
+"Lundsbrunn": [
+58.47,
+13.45,
+"Västra Götaland"
+],
+"Lycksele": [
+64.6,
+18.67,
+"Västerbotten"
+],
+"Lysekil": [
+58.27,
+11.44,
+"Västra Götaland"
+],
+"Länghem": [
+57.6,
+13.23,
+"Västra Götaland"
+],
+"Lärbro": [
+57.79,
+18.79,
+"Gotland"
+],
+"Långsele": [
+63.18,
+17.07,
+"Västernorrland"
+],
+"Långshyttan": [
+60.45,
+16.04,
+"Dalarna"
+],
+"Långås": [
+56.98,
+12.45,
+"Halland"
+],
+"Löberöd": [
+55.78,
+13.52,
+"Scania"
+],
+"Lödöse": [
+58.03,
+12.16,
+"Västra Götaland"
+],
+"Lönsboda": [
+56.4,
+14.32,
+"Scania"
+],
+"Lövånger": [
+64.37,
+21.3,
+"Västerbotten"
+],
+"Majorna": [
+57.69,
+11.92,
+"Västra Götaland"
+],
+"Malmberget": [
+67.18,
+20.65,
+"Norrbotten"
+],
+"Malmbäck": [
+57.58,
+14.46,
+"contea di Jönköping"
+],
+"Malmköping": [
+59.13,
+16.73,
+"Södermanland"
+],
+"Malmslätt": [
+58.41,
+15.52,
+"Östergötland"
+],
+"Malmö": [
+55.61,
+13.0,
+"Scania"
+],
+"Malung": [
+60.68,
+13.72,
+"Dalarna"
+],
+"Malå": [
+65.19,
+18.74,
+"Västerbotten"
+],
+"Mantorp": [
+58.35,
+15.28,
+"Östergötland"
+],
+"Mariannelund": [
+57.62,
+15.57,
+"contea di Jönköping"
+],
+"Mariefred": [
+59.26,
+17.22,
+"Södermanland"
+],
+"Marieholm": [
+55.87,
+13.15,
+"Scania"
+],
+"Mariestad": [
+58.71,
+13.82,
+"Västra Götaland"
+],
+"Markaryd": [
+56.46,
+13.6,
+"contea di Kronoberg"
+],
+"Matfors": [
+62.35,
+17.03,
+"Västernorrland"
+],
+"Medle": [
+64.74,
+20.73,
+"Västerbotten"
+],
+"Mellansel": [
+63.43,
+18.32,
+"Västernorrland"
+],
+"Mellerud": [
+58.7,
+12.45,
+"Västra Götaland"
+],
+"Mjölby": [
+58.33,
+15.12,
+"Östergötland"
+],
+"Mockfjärd": [
+60.5,
+14.97,
+"Dalarna"
+],
+"Mohed": [
+61.3,
+16.81,
+"contea di Gävleborg"
+],
+"Moheda": [
+57.0,
+14.57,
+"contea di Kronoberg"
+],
+"Moholm": [
+58.61,
+14.04,
+"Västra Götaland"
+],
+"Moliden": [
+63.37,
+18.46,
+"Västernorrland"
+],
+"Mora": [
+61.01,
+14.54,
+"Dalarna"
+],
+"Morgongåva": [
+59.93,
+16.96,
+"contea di Uppsala"
+],
+"Motala": [
+58.54,
+15.04,
+"Östergötland"
+],
+"Mullhyttan": [
+59.15,
+14.68,
+"contea di Örebro"
+],
+"Munka-Ljungby": [
+56.25,
+12.97,
+"Scania"
+],
+"Munkedal": [
+58.47,
+11.67,
+"Västra Götaland"
+],
+"Munkfors": [
+59.84,
+13.54,
+"Värmland"
+],
+"Myresjö": [
+57.39,
+14.96,
+"contea di Jönköping"
+],
+"Märsta": [
+59.62,
+17.86,
+"contea di Stoccolma"
+],
+"Målilla": [
+57.39,
+15.81,
+"contea di Kalmar"
+],
+"Målsryd": [
+57.68,
+13.05,
+"Västra Götaland"
+],
+"Mölltorp": [
+58.5,
+14.4,
+"Västra Götaland"
+],
+"Mölnbo": [
+59.05,
+17.42,
+"contea di Stoccolma"
+],
+"Mölndal": [
+57.66,
+12.01,
+"Västra Götaland"
+],
+"Mölnlycke": [
+57.66,
+12.12,
+"Västra Götaland"
+],
+"Mönsterås": [
+57.04,
+16.44,
+"contea di Kalmar"
+],
+"Mörarp": [
+56.06,
+12.88,
+"Scania"
+],
+"Mörbylånga": [
+56.52,
+16.38,
+"contea di Kalmar"
+],
+"Mörlunda": [
+57.32,
+15.85,
+"contea di Kalmar"
+],
+"Mörrum": [
+56.19,
+14.75,
+"Blekinge"
+],
+"Mörsil": [
+63.31,
+13.66,
+"Jämtland"
+],
+"Nacka": [
+59.31,
+18.16,
+"contea di Stoccolma"
+],
+"Nedansjö": [
+62.38,
+16.94,
+"Västernorrland"
+],
+"Njurundabommen": [
+62.26,
+17.38,
+"Västernorrland"
+],
+"Njutånger": [
+61.61,
+17.06,
+"contea di Gävleborg"
+],
+"Nora": [
+59.52,
+15.04,
+"contea di Örebro"
+],
+"Norberg": [
+60.07,
+15.92,
+"Västmanland"
+],
+"Nordingrå": [
+62.93,
+18.29,
+"Västernorrland"
+],
+"Nordmaling": [
+63.57,
+19.5,
+"Västerbotten"
+],
+"Norrfjärden": [
+65.42,
+21.5,
+"Norrbotten"
+],
+"Norrköping": [
+58.59,
+16.18,
+"Östergötland"
+],
+"Norrsundet": [
+60.95,
+17.13,
+"contea di Gävleborg"
+],
+"Norrtälje": [
+59.76,
+18.7,
+"contea di Stoccolma"
+],
+"Norsborg": [
+59.25,
+17.82,
+"contea di Stoccolma"
+],
+"Norsholm": [
+58.51,
+15.97,
+"Östergötland"
+],
+"Norsjö": [
+64.91,
+19.48,
+"Västerbotten"
+],
+"Nossebro": [
+58.19,
+12.72,
+"Västra Götaland"
+],
+"Nyborg": [
+65.78,
+23.2,
+"Norrbotten"
+],
+"Nybro": [
+56.74,
+15.91,
+"contea di Kalmar"
+],
+"Nykroppa": [
+59.62,
+14.3,
+"Värmland"
+],
+"Nykvarn": [
+59.18,
+17.43,
+"contea di Stoccolma"
+],
+"Nyköping": [
+58.75,
+17.01,
+"Södermanland"
+],
+"Nälden": [
+63.35,
+14.25,
+"Jämtland"
+],
+"När": [
+57.26,
+18.66,
+"Gotland"
+],
+"Nässjö": [
+57.65,
+14.7,
+"contea di Jönköping"
+],
+"Näsum": [
+56.18,
+14.5,
+"Scania"
+],
+"Näsviken": [
+61.77,
+16.87,
+"contea di Gävleborg"
+],
+"Nättraby": [
+56.2,
+15.52,
+"Blekinge"
+],
+"Obbola": [
+63.7,
+20.32,
+"Västerbotten"
+],
+"Ockelbo": [
+60.89,
+16.72,
+"contea di Gävleborg"
+],
+"Odensbacken": [
+59.17,
+15.53,
+"contea di Örebro"
+],
+"Olofström": [
+56.28,
+14.53,
+"Blekinge"
+],
+"Olsfors": [
+57.67,
+12.68,
+"Västra Götaland"
+],
+"Onsala": [
+57.43,
+12.03,
+"Halland"
+],
+"Ope": [
+63.17,
+14.75,
+"Jämtland"
+],
+"Ornäs": [
+60.51,
+15.54,
+"Dalarna"
+],
+"Orrefors": [
+56.84,
+15.75,
+"contea di Kalmar"
+],
+"Orsa": [
+61.12,
+14.62,
+"Dalarna"
+],
+"Osby": [
+56.38,
+13.99,
+"Scania"
+],
+"Oskarshamn": [
+57.26,
+16.45,
+"contea di Kalmar"
+],
+"Oskarström": [
+56.8,
+12.97,
+"Halland"
+],
+"Oxelösund": [
+58.67,
+17.1,
+"Södermanland"
+],
+"Oxie": [
+55.54,
+13.1,
+"Scania"
+],
+"Pajala": [
+67.21,
+23.37,
+"Norrbotten"
+],
+"Partille": [
+57.74,
+12.11,
+"Västra Götaland"
+],
+"Pershagen": [
+59.15,
+17.65,
+"contea di Stoccolma"
+],
+"Perstorp": [
+56.14,
+13.39,
+"Scania"
+],
+"Piteå": [
+65.32,
+21.48,
+"Norrbotten"
+],
+"Pålsboda": [
+59.07,
+15.34,
+"contea di Örebro"
+],
+"Påryd": [
+56.57,
+15.92,
+"contea di Kalmar"
+],
+"Ramnäs": [
+59.77,
+16.2,
+"Västmanland"
+],
+"Rannebergen": [
+57.8,
+12.07,
+"Västra Götaland"
+],
+"Ransta": [
+59.81,
+16.64,
+"Västmanland"
+],
+"Reftele": [
+57.17,
+13.59,
+"contea di Jönköping"
+],
+"Rimbo": [
+59.75,
+18.37,
+"contea di Stoccolma"
+],
+"Rimforsa": [
+58.14,
+15.69,
+"Östergötland"
+],
+"Ringarum": [
+58.33,
+16.45,
+"Östergötland"
+],
+"Robertsfors": [
+64.19,
+20.85,
+"Västerbotten"
+],
+"Rockneby": [
+56.8,
+16.35,
+"contea di Kalmar"
+],
+"Rolfstorp": [
+57.15,
+12.45,
+"Halland"
+],
+"Roma": [
+57.5,
+18.46,
+"Gotland"
+],
+"Ronneby": [
+56.21,
+15.28,
+"Blekinge"
+],
+"Rosersberg": [
+59.58,
+17.88,
+"contea di Stoccolma"
+],
+"Rosvik": [
+65.43,
+21.7,
+"Norrbotten"
+],
+"Rottne": [
+57.02,
+14.9,
+"contea di Kronoberg"
+],
+"Ruda": [
+57.11,
+16.11,
+"contea di Kalmar"
+],
+"Rundvik": [
+63.53,
+19.43,
+"Västerbotten"
+],
+"Rutvik": [
+65.67,
+22.09,
+"Norrbotten"
+],
+"Ryd": [
+58.67,
+15.08,
+"Östergötland"
+],
+"Ryd (contea di Kronoberg)": [
+56.47,
+14.68,
+"contea di Kronoberg"
+],
+"Rydaholm": [
+56.98,
+14.31,
+"contea di Jönköping"
+],
+"Rydboholm": [
+57.65,
+12.88,
+"Västra Götaland"
+],
+"Rydsgård": [
+55.47,
+13.59,
+"Scania"
+],
+"Ryssby": [
+56.87,
+14.17,
+"contea di Kronoberg"
+],
+"Rättvik": [
+60.89,
+15.12,
+"Dalarna"
+],
+"Rävlanda": [
+57.65,
+12.5,
+"Västra Götaland"
+],
+"Råneå": [
+65.85,
+22.29,
+"Norrbotten"
+],
+"Råtorp": [
+59.4,
+13.49,
+"Värmland"
+],
+"Röbäck": [
+63.81,
+20.19,
+"Västerbotten"
+],
+"Rödeby": [
+56.26,
+15.62,
+"Blekinge"
+],
+"Rönninge": [
+59.2,
+17.73,
+"contea di Stoccolma"
+],
+"Rönnäng": [
+57.93,
+11.58,
+"Västra Götaland"
+],
+"Rörvik": [
+57.24,
+14.58,
+"contea di Jönköping"
+],
+"Sala": [
+59.92,
+16.61,
+"Västmanland"
+],
+"Sandared": [
+57.71,
+12.79,
+"Västra Götaland"
+],
+"Sandarne": [
+61.26,
+17.15,
+"contea di Gävleborg"
+],
+"Sandhem": [
+58.02,
+13.48,
+"Västra Götaland"
+],
+"Sandhult": [
+57.77,
+12.82,
+"Västra Götaland"
+],
+"Sandviken": [
+60.62,
+16.77,
+"contea di Gävleborg"
+],
+"Sangis": [
+65.86,
+23.5,
+"Norrbotten"
+],
+"Saxemara": [
+56.16,
+15.24,
+"Blekinge"
+],
+"Segeltorp": [
+59.28,
+17.93,
+"contea di Stoccolma"
+],
+"Sexdrega": [
+57.58,
+13.12,
+"Västra Götaland"
+],
+"Sibbhult": [
+56.27,
+14.2,
+"Scania"
+],
+"Sidensjö": [
+63.3,
+18.28,
+"Västernorrland"
+],
+"Sigtuna": [
+59.62,
+17.72,
+"contea di Stoccolma"
+],
+"Simlångsdalen": [
+56.72,
+13.13,
+"Halland"
+],
+"Simrishamn": [
+55.56,
+14.35,
+"Scania"
+],
+"Sjuntorp": [
+58.2,
+12.22,
+"Västra Götaland"
+],
+"Själevad": [
+63.29,
+18.6,
+"Västernorrland"
+],
+"Sjöbo": [
+55.63,
+13.71,
+"Scania"
+],
+"Sjömarken": [
+57.72,
+12.83,
+"Västra Götaland"
+],
+"Sjövik": [
+57.92,
+12.37,
+"Västra Götaland"
+],
+"Skara": [
+58.39,
+13.44,
+"Västra Götaland"
+],
+"Skattkärr": [
+59.41,
+13.67,
+"Värmland"
+],
+"Skee": [
+58.93,
+11.27,
+"Västra Götaland"
+],
+"Skellefteå": [
+64.75,
+20.95,
+"Västerbotten"
+],
+"Skillingaryd": [
+57.43,
+14.09,
+"contea di Jönköping"
+],
+"Skinnskatteberg": [
+59.83,
+15.69,
+"Västmanland"
+],
+"Skivarp": [
+55.42,
+13.57,
+"Scania"
+],
+"Skoghall": [
+59.32,
+13.47,
+"Värmland"
+],
+"Skogstorp": [
+59.32,
+16.48,
+"Södermanland"
+],
+"Skrea": [
+56.88,
+12.57,
+"Halland"
+],
+"Skruv": [
+56.68,
+15.37,
+"contea di Kronoberg"
+],
+"Skultorp": [
+58.35,
+13.83,
+"Västra Götaland"
+],
+"Skultuna": [
+59.72,
+16.42,
+"Västmanland"
+],
+"Skurup": [
+55.48,
+13.5,
+"Scania"
+],
+"Skällinge": [
+57.18,
+12.47,
+"Halland"
+],
+"Skärblacka": [
+58.57,
+15.9,
+"Östergötland"
+],
+"Skärhamn": [
+57.99,
+11.56,
+"Västra Götaland"
+],
+"Sköllersta": [
+59.14,
+15.34,
+"contea di Örebro"
+],
+"Skövde": [
+58.39,
+13.85,
+"Västra Götaland"
+],
+"Slite": [
+57.71,
+18.8,
+"Gotland"
+],
+"Slottsbron": [
+59.32,
+13.1,
+"Värmland"
+],
+"Slöinge": [
+56.85,
+12.68,
+"Halland"
+],
+"Smedby": [
+56.67,
+16.24,
+"contea di Kalmar"
+],
+"Smedjebacken": [
+60.14,
+15.41,
+"Dalarna"
+],
+"Smålandsstenar": [
+57.16,
+13.41,
+"contea di Jönköping"
+],
+"Smögen": [
+58.36,
+11.22,
+"Västra Götaland"
+],
+"Sollebrunn": [
+58.12,
+12.53,
+"Västra Götaland"
+],
+"Sollefteå": [
+63.17,
+17.27,
+"Västernorrland"
+],
+"Sollentuna": [
+59.43,
+17.95,
+"contea di Stoccolma"
+],
+"Solna": [
+59.36,
+18.0,
+"contea di Stoccolma"
+],
+"Sommen": [
+58.13,
+14.97,
+"contea di Jönköping"
+],
+"Sorsele": [
+65.53,
+17.54,
+"Västerbotten"
+],
+"Staffanstorp": [
+55.64,
+13.21,
+"Scania"
+],
+"Stallarholmen": [
+59.37,
+17.2,
+"Södermanland"
+],
+"Stenkullen": [
+57.79,
+12.32,
+"Västra Götaland"
+],
+"Stenkyrka": [
+57.79,
+18.53,
+"Gotland"
+],
+"Stenstorp": [
+58.27,
+13.71,
+"Västra Götaland"
+],
+"Stenungsund": [
+58.07,
+11.82,
+"Västra Götaland"
+],
+"Stigtomta": [
+58.8,
+16.78,
+"Södermanland"
+],
+"Stockaryd": [
+57.32,
+14.59,
+"contea di Jönköping"
+],
+"Stockholm": [
+59.33,
+18.07,
+"contea di Stoccolma"
+],
+"Stocksund": [
+59.38,
+18.05,
+"contea di Stoccolma"
+],
+"Stockvik": [
+62.34,
+17.37,
+"Västernorrland"
+],
+"Stora Levene": [
+58.32,
+12.93,
+"Västra Götaland"
+],
+"Stora Mellösa": [
+59.22,
+15.5,
+"contea di Örebro"
+],
+"Storebro": [
+57.58,
+15.85,
+"contea di Kalmar"
+],
+"Storfors": [
+59.53,
+14.27,
+"Värmland"
+],
+"Storuman": [
+65.1,
+17.12,
+"Västerbotten"
+],
+"Storvik": [
+60.58,
+16.53,
+"contea di Gävleborg"
+],
+"Storvreta": [
+59.96,
+17.71,
+"contea di Uppsala"
+],
+"Strängnäs": [
+59.38,
+17.03,
+"Södermanland"
+],
+"Strömsnäsbruk": [
+56.55,
+13.72,
+"contea di Kronoberg"
+],
+"Strömstad": [
+58.94,
+11.17,
+"Västra Götaland"
+],
+"Strömsund": [
+63.85,
+15.56,
+"Jämtland"
+],
+"Strövelstorp": [
+56.17,
+12.84,
+"Scania"
+],
+"Stugun": [
+63.17,
+15.6,
+"Jämtland"
+],
+"Sturefors": [
+58.33,
+15.73,
+"Östergötland"
+],
+"Styrsö": [
+57.62,
+11.79,
+"Västra Götaland"
+],
+"Sundbyberg": [
+59.36,
+17.97,
+"contea di Stoccolma"
+],
+"Sundsbruk": [
+62.46,
+17.35,
+"Västernorrland"
+],
+"Sundsvall": [
+62.39,
+17.31,
+"Västernorrland"
+],
+"Sunne": [
+59.84,
+13.14,
+"Värmland"
+],
+"Surahammar": [
+59.71,
+16.22,
+"Västmanland"
+],
+"Surte": [
+57.83,
+12.02,
+"Västra Götaland"
+],
+"Svalöv": [
+55.91,
+13.11,
+"Scania"
+],
+"Svartvik": [
+62.59,
+17.91,
+"Västernorrland"
+],
+"Svedala": [
+55.51,
+13.24,
+"Scania"
+],
+"Sveg": [
+62.03,
+14.37,
+"Jämtland"
+],
+"Svenljunga": [
+57.5,
+13.11,
+"Västra Götaland"
+],
+"Svängsta": [
+56.27,
+14.77,
+"Blekinge"
+],
+"Svärtinge": [
+58.66,
+16.03,
+"Östergötland"
+],
+"Säffle": [
+59.13,
+12.93,
+"Värmland"
+],
+"Särö": [
+57.51,
+11.93,
+"Halland"
+],
+"Säter": [
+60.35,
+15.75,
+"Dalarna"
+],
+"Sätila": [
+57.54,
+12.43,
+"Västra Götaland"
+],
+"Sävar": [
+63.9,
+20.55,
+"Västerbotten"
+],
+"Sävast": [
+65.77,
+21.73,
+"Norrbotten"
+],
+"Sävedalen": [
+57.73,
+12.06,
+"Västra Götaland"
+],
+"Sävsjö": [
+57.4,
+14.66,
+"contea di Jönköping"
+],
+"Söderala": [
+61.28,
+16.97,
+"contea di Gävleborg"
+],
+"Söderfors": [
+60.38,
+17.23,
+"contea di Uppsala"
+],
+"Söderhamn": [
+61.3,
+17.06,
+"contea di Gävleborg"
+],
+"Söderköping": [
+58.48,
+16.32,
+"Östergötland"
+],
+"Södertälje": [
+59.2,
+17.63,
+"contea di Stoccolma"
+],
+"Söderåkra": [
+56.45,
+16.07,
+"contea di Kalmar"
+],
+"Södra Sandby": [
+55.72,
+13.35,
+"Scania"
+],
+"Södra Vi": [
+57.74,
+15.79,
+"contea di Kalmar"
+],
+"Sölvesborg": [
+56.05,
+14.58,
+"Blekinge"
+],
+"Söråker": [
+62.51,
+17.51,
+"Västernorrland"
+],
+"Sösdala": [
+56.04,
+13.68,
+"Scania"
+],
+"Taberg": [
+57.68,
+14.09,
+"contea di Jönköping"
+],
+"Tallboda": [
+58.43,
+15.68,
+"Östergötland"
+],
+"Tallåsen": [
+61.87,
+16.02,
+"contea di Gävleborg"
+],
+"Tanumshede": [
+58.72,
+11.33,
+"Västra Götaland"
+],
+"Teckomatorp": [
+55.87,
+13.08,
+"Scania"
+],
+"Tenhult": [
+57.71,
+14.32,
+"contea di Jönköping"
+],
+"Tibro": [
+58.42,
+14.16,
+"Västra Götaland"
+],
+"Tidaholm": [
+58.18,
+13.96,
+"Västra Götaland"
+],
+"Tidan": [
+58.57,
+14.0,
+"Västra Götaland"
+],
+"Tierp": [
+60.34,
+17.52,
+"contea di Uppsala"
+],
+"Tillberga": [
+59.68,
+16.62,
+"Västmanland"
+],
+"Timmele": [
+57.86,
+13.43,
+"Västra Götaland"
+],
+"Timmernabben": [
+56.97,
+16.43,
+"contea di Kalmar"
+],
+"Timrå": [
+62.49,
+17.33,
+"Västernorrland"
+],
+"Timsfors": [
+56.48,
+13.58,
+"contea di Kronoberg"
+],
+"Tingsryd": [
+56.52,
+14.98,
+"contea di Kronoberg"
+],
+"Tjällmo": [
+58.72,
+15.35,
+"Östergötland"
+],
+"Tollarp": [
+55.93,
+13.98,
+"Scania"
+],
+"Tomelilla": [
+55.54,
+13.95,
+"Scania"
+],
+"Torhamn": [
+56.1,
+15.83,
+"Blekinge"
+],
+"Torpshammar": [
+62.48,
+16.28,
+"Västernorrland"
+],
+"Torsby": [
+60.14,
+13.01,
+"Värmland"
+],
+"Torshälla": [
+59.42,
+16.47,
+"Södermanland"
+],
+"Torslanda": [
+57.72,
+11.77,
+"Västra Götaland"
+],
+"Torsåker": [
+60.51,
+16.47,
+"contea di Gävleborg"
+],
+"Torsås": [
+56.41,
+16.0,
+"contea di Kalmar"
+],
+"Torup": [
+56.96,
+13.08,
+"Halland"
+],
+"Tranemo": [
+57.48,
+13.35,
+"Västra Götaland"
+],
+"Tranås": [
+58.04,
+14.98,
+"contea di Jönköping"
+],
+"Traryd": [
+56.58,
+13.75,
+"contea di Kronoberg"
+],
+"Trekanten": [
+56.7,
+16.12,
+"contea di Kalmar"
+],
+"Trelleborg": [
+55.38,
+13.16,
+"Scania"
+],
+"Trollhättan": [
+58.28,
+12.29,
+"Västra Götaland"
+],
+"Trosa": [
+58.9,
+17.55,
+"Södermanland"
+],
+"Träslövsläge": [
+57.05,
+12.28,
+"Halland"
+],
+"Trönninge": [
+56.62,
+12.93,
+"Halland"
+],
+"Tullinge": [
+59.2,
+17.9,
+"contea di Stoccolma"
+],
+"Tumba": [
+59.2,
+17.83,
+"contea di Stoccolma"
+],
+"Tving": [
+56.31,
+15.47,
+"Blekinge"
+],
+"Tvååker": [
+57.04,
+12.4,
+"Halland"
+],
+"Tygelsjö": [
+55.52,
+13.0,
+"Scania"
+],
+"Tyresö": [
+59.24,
+18.23,
+"contea di Stoccolma"
+],
+"Tyringe": [
+56.16,
+13.6,
+"Scania"
+],
+"Täby": [
+59.44,
+18.07,
+"contea di Stoccolma"
+],
+"Täfteå": [
+63.84,
+20.48,
+"Västerbotten"
+],
+"Töcksfors": [
+59.51,
+11.84,
+"Värmland"
+],
+"Töre": [
+65.91,
+22.65,
+"Norrbotten"
+],
+"Töreboda": [
+58.71,
+14.13,
+"Västra Götaland"
+],
+"Uddeholm": [
+60.02,
+13.62,
+"Värmland"
+],
+"Uddevalla": [
+58.35,
+11.94,
+"Västra Götaland"
+],
+"Ullared": [
+57.13,
+12.72,
+"Halland"
+],
+"Ullånger": [
+62.99,
+18.17,
+"Västernorrland"
+],
+"Ulricehamn": [
+57.79,
+13.41,
+"Västra Götaland"
+],
+"Umeå": [
+63.83,
+20.26,
+"Västerbotten"
+],
+"Upphärad": [
+58.16,
+12.3,
+"Västra Götaland"
+],
+"Upplands Väsby": [
+59.52,
+17.91,
+"contea di Stoccolma"
+],
+"Uppsala": [
+59.86,
+17.64,
+"contea di Uppsala"
+],
+"Urshult": [
+56.53,
+14.78,
+"contea di Kronoberg"
+],
+"Vadstena": [
+58.45,
+14.89,
+"Östergötland"
+],
+"Vagnhärad": [
+58.95,
+17.49,
+"Södermanland"
+],
+"Valbo": [
+60.65,
+17.03,
+"contea di Gävleborg"
+],
+"Valdemarsvik": [
+58.2,
+16.6,
+"Östergötland"
+],
+"Vall": [
+57.52,
+18.37,
+"Gotland"
+],
+"Valla": [
+59.02,
+16.38,
+"Södermanland"
+],
+"Vallda": [
+57.48,
+12.0,
+"Halland"
+],
+"Vallentuna": [
+59.53,
+18.08,
+"contea di Stoccolma"
+],
+"Valskog": [
+59.44,
+15.94,
+"Västmanland"
+],
+"Vansbro": [
+60.51,
+14.22,
+"Dalarna"
+],
+"Vara": [
+58.26,
+12.95,
+"Västra Götaland"
+],
+"Varberg": [
+57.11,
+12.25,
+"Halland"
+],
+"Vargön": [
+58.36,
+12.4,
+"Västra Götaland"
+],
+"Varnhem": [
+58.38,
+13.65,
+"Västra Götaland"
+],
+"Vartofta": [
+58.1,
+13.63,
+"Västra Götaland"
+],
+"Vasastaden": [
+59.35,
+18.03,
+"contea di Stoccolma"
+],
+"Vattholma": [
+60.02,
+17.73,
+"contea di Uppsala"
+],
+"Veberöd": [
+55.63,
+13.48,
+"Scania"
+],
+"Veddige": [
+57.27,
+12.33,
+"Halland"
+],
+"Vedum": [
+58.17,
+12.98,
+"Västra Götaland"
+],
+"Vegby": [
+57.68,
+13.38,
+"Västra Götaland"
+],
+"Vejbystrand": [
+56.32,
+12.77,
+"Scania"
+],
+"Vellinge": [
+55.47,
+13.02,
+"Scania"
+],
+"Vemdalen": [
+62.45,
+13.87,
+"Jämtland"
+],
+"Vendelsö": [
+59.2,
+18.19,
+"contea di Stoccolma"
+],
+"Vessigebro": [
+56.98,
+12.65,
+"Halland"
+],
+"Vetlanda": [
+57.43,
+15.08,
+"contea di Jönköping"
+],
+"Vidsel": [
+65.84,
+20.52,
+"Norrbotten"
+],
+"Viken": [
+56.15,
+12.57,
+"Scania"
+],
+"Vikingstad": [
+58.38,
+15.43,
+"Östergötland"
+],
+"Viksjö": [
+62.79,
+17.77,
+"Västernorrland"
+],
+"Vilhelmina": [
+64.62,
+16.66,
+"Västerbotten"
+],
+"Vimmerby": [
+57.67,
+15.86,
+"contea di Kalmar"
+],
+"Vinberg": [
+56.95,
+12.54,
+"Halland"
+],
+"Vindeln": [
+64.2,
+19.72,
+"Västerbotten"
+],
+"Vingåker": [
+59.04,
+15.87,
+"Södermanland"
+],
+"Vinninga": [
+58.45,
+13.27,
+"Västra Götaland"
+],
+"Vinslöv": [
+56.1,
+13.92,
+"Scania"
+],
+"Virserum": [
+57.32,
+15.58,
+"contea di Kalmar"
+],
+"Visby": [
+57.64,
+18.3,
+"Gotland"
+],
+"Viskafors": [
+57.63,
+12.85,
+"Västra Götaland"
+],
+"Vislanda": [
+56.78,
+14.45,
+"contea di Kronoberg"
+],
+"Vissefjärda": [
+56.53,
+15.58,
+"contea di Kalmar"
+],
+"Vittangi": [
+67.68,
+21.64,
+"Norrbotten"
+],
+"Vittsjö": [
+56.34,
+13.66,
+"Scania"
+],
+"Vretstorp": [
+59.03,
+14.87,
+"contea di Örebro"
+],
+"Vrigstad": [
+57.35,
+14.47,
+"contea di Jönköping"
+],
+"Vuollerim": [
+66.43,
+20.62,
+"Norrbotten"
+],
+"Väckelsång": [
+56.63,
+14.92,
+"contea di Kronoberg"
+],
+"Väderstad": [
+58.32,
+14.92,
+"Östergötland"
+],
+"Vänersborg": [
+58.38,
+12.32,
+"Västra Götaland"
+],
+"Vänge": [
+57.45,
+18.53,
+"Gotland"
+],
+"Vännäs": [
+63.91,
+19.76,
+"Västerbotten"
+],
+"Väring": [
+58.5,
+13.97,
+"Västra Götaland"
+],
+"Värnamo": [
+57.19,
+14.04,
+"contea di Jönköping"
+],
+"Värsås": [
+58.35,
+14.05,
+"Västra Götaland"
+],
+"Väröbacka": [
+57.25,
+12.18,
+"Halland"
+],
+"Väse": [
+59.38,
+13.85,
+"Värmland"
+],
+"Väskinde": [
+57.69,
+18.42,
+"Gotland"
+],
+"Västervik": [
+57.76,
+16.64,
+"contea di Kalmar"
+],
+"Västerås": [
+59.62,
+16.55,
+"Västmanland"
+],
+"Västra Karup": [
+56.42,
+12.75,
+"Scania"
+],
+"Växjö": [
+56.88,
+14.81,
+"contea di Kronoberg"
+],
+"Vårgårda": [
+58.04,
+12.81,
+"Västra Götaland"
+],
+"Våxtorp": [
+56.42,
+13.12,
+"Halland"
+],
+"Ystad": [
+55.43,
+13.82,
+"Scania"
+],
+"Ytterhogdal": [
+62.17,
+14.94,
+"Jämtland"
+],
+"Älmhult": [
+56.55,
+14.14,
+"contea di Kronoberg"
+],
+"Älta": [
+59.27,
+18.18,
+"contea di Stoccolma"
+],
+"Älvdalen": [
+61.23,
+14.04,
+"Dalarna"
+],
+"Älvkarleby": [
+60.57,
+17.45,
+"contea di Uppsala"
+],
+"Älvängen": [
+57.96,
+12.12,
+"Västra Götaland"
+],
+"Ängelholm": [
+56.24,
+12.86,
+"Scania"
+],
+"Ärla": [
+59.28,
+16.68,
+"Södermanland"
+],
+"Åby": [
+58.67,
+16.18,
+"Östergötland"
+],
+"Åbyggeby": [
+60.73,
+17.12,
+"contea di Gävleborg"
+],
+"Åhus": [
+55.92,
+14.28,
+"Scania"
+],
+"Åkarp": [
+55.65,
+13.11,
+"Scania"
+],
+"Åkersberga": [
+59.48,
+18.3,
+"contea di Stoccolma"
+],
+"Åmotfors": [
+59.76,
+12.36,
+"Värmland"
+],
+"Åmål": [
+59.05,
+12.7,
+"Västra Götaland"
+],
+"Ånge": [
+62.52,
+15.66,
+"Västernorrland"
+],
+"Åre": [
+63.4,
+13.08,
+"Jämtland"
+],
+"Årjäng": [
+59.39,
+12.13,
+"Värmland"
+],
+"Årsunda": [
+60.52,
+16.73,
+"contea di Gävleborg"
+],
+"Åryd": [
+56.83,
+14.98,
+"contea di Kronoberg"
+],
+"Åsa": [
+57.35,
+12.12,
+"Halland"
+],
+"Åsarp": [
+58.02,
+13.57,
+"Västra Götaland"
+],
+"Åseda": [
+57.17,
+15.34,
+"contea di Kronoberg"
+],
+"Åsele": [
+64.16,
+17.35,
+"Västerbotten"
+],
+"Åshammar": [
+60.64,
+16.56,
+"contea di Gävleborg"
+],
+"Åskloster": [
+57.24,
+12.21,
+"Halland"
+],
+"Åstorp": [
+56.14,
+12.94,
+"Scania"
+],
+"Åtvidaberg": [
+58.2,
+16.0,
+"Östergötland"
+],
+"Öckerö": [
+57.71,
+11.66,
+"Västra Götaland"
+],
+"Ödeborg": [
+58.55,
+11.97,
+"Västra Götaland"
+],
+"Ödeshög": [
+58.23,
+14.65,
+"Östergötland"
+],
+"Ödsmål": [
+58.1,
+11.85,
+"Västra Götaland"
+],
+"Ödåkra": [
+56.1,
+12.75,
+"Scania"
+],
+"Öjersjö": [
+57.7,
+12.13,
+"Västra Götaland"
+],
+"Önnestad": [
+56.06,
+14.02,
+"Scania"
+],
+"Örebro": [
+59.27,
+15.21,
+"contea di Örebro"
+],
+"Örkelljunga": [
+56.28,
+13.28,
+"Scania"
+],
+"Örnsköldsvik": [
+63.29,
+18.72,
+"Västernorrland"
+],
+"Östansjö": [
+59.05,
+14.98,
+"contea di Örebro"
+],
+"Östavall": [
+62.43,
+15.48,
+"Västernorrland"
+],
+"Östermalm": [
+59.34,
+18.08,
+"contea di Stoccolma"
+],
+"Östersund": [
+63.18,
+14.64,
+"Jämtland"
+],
+"Östervåla": [
+60.18,
+17.18,
+"contea di Uppsala"
+],
+"Östhammar": [
+60.26,
+18.37,
+"contea di Uppsala"
+],
+"Östra Ljungby": [
+56.2,
+13.09,
+"Scania"
+],
+"Överhärde": [
+60.62,
+16.97,
+"contea di Gävleborg"
+],
+"Överkalix": [
+66.33,
+22.84,
+"Norrbotten"
+],
+"Övertorneå": [
+66.39,
+23.65,
+"Norrbotten"
+],
+"Överum": [
+57.99,
+16.31,
+"contea di Kalmar"
+]
+}

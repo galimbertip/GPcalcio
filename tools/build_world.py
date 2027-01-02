@@ -153,7 +153,7 @@ GEN = {
  # POL (V.0.177.0): club veri dalla III liga in giù (data/leagues)
  # SRB (V.0.178.0): club veri dalla Srpska liga in giù (data/leagues)
  # NOR (V.0.180.0): club veri dalla 3. divisjon in giù (data/leagues)
- 'SWE': _L(('Ettan', 2, 16), ('Division 2', 4, 14), ('Division 3', 4, 12), ('Division 4', 4, 12), ('Division 5', 4, 12), ('Division 6', 3, 12), ('Division 7', 3, 10)),
+ # SWE (V.0.181.0): club veri dalla Ettan in giù (data/leagues)
  # ROU (V.0.179.0): club veri in Liga IV e V (data/leagues)
  # BRA (V.0.175.0): club veri fino all'ultimo livello di ogni stato (data/leagues)
  'MEX': _L(('Liga TDP', 4, 16), ('Ligas estatales amateur', 3, 14)),
