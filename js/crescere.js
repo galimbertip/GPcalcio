@@ -17,10 +17,11 @@
     [(c, d) => kid(d) ? 'Lo saluti, un po\' timido' : o[1][0], (c, m) => kid(m.data) ? (bondAdd(m.data.key, 2), { _r: '«Ciao!» e poi via di corsa.' }) : o[1][1](c, m), o[1][2]],
     [(c, d) => kid(d) ? 'Fai finta di non vederlo' : o[2][0], (c, m) => kid(m.data) ? (bondAdd(m.data.key, -2), { _r: 'Ti ha visto lo stesso, e sorride.' }) : o[2][1](c, m), o[2][2]]]; } }
 
-/* ——— la scuola: il diploma a 19 anni ——— */
-function crSchoolWeek() { const p = S.player; if (!p || (S.mode && S.mode !== 'player') || typeof ageNow !== 'function') return; const a = ageNow();
-  if (a < 19 && p.studio === 'diploma' && !p.stK) { p.studio = 'media'; p.stK = 1; }
-  if (a >= 19 && p.stK === 1 && p.studio === 'media') { p.stK = 2; p.studio = 'diploma'; addMsg('Scuola', 'Il diploma', 'Maturità superata, tra un allenamento e l\'altro. A casa festeggiano: il diploma è tuo.'); } }
+/* ——— la scuola: la maturità a luglio dell'anno in cui compi 19 anni ——— */
+function crScuolaFine() { const y = birthYear() + 18; return S.season > y || (S.season === y && S.week >= JULY_W); }
+function crSchoolWeek() { const p = S.player; if (!p || (S.mode && S.mode !== 'player') || typeof birthYear !== 'function') return; const fine = crScuolaFine();
+  if (!fine && p.studio === 'diploma' && !p.stK) { p.studio = 'media'; p.stK = 1; }
+  if (fine && p.stK === 1 && p.studio === 'media') { p.stK = 2; p.studio = 'diploma'; addMsg('Scuola', 'Il diploma', 'Maturità superata, tra un allenamento e l\'altro. A casa festeggiano: il diploma è tuo.'); } }
 
 /* ——— le prime cotte ——— */
 function crG() { const v = V(); return v.cerca === 'b' ? (R() < 0.5 ? 'f' : 'm') : v.cerca === 'm' ? 'm' : 'f'; }

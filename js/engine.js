@@ -1,7 +1,7 @@
 /* GPverse — Novanta — motore di gioco */
 'use strict';
 
-const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.176.0', saveKey: 'gpverse_gpcalcio_save' };
+const GAME = { name: 'Novanta', tag: 'il calcio, una vita intera', version: 'V.0.177.0', saveKey: 'gpverse_gpcalcio_save' };
 const SEASON_WEEKS = 52;     // settimana 1 = 1° settembre (calendario interno delle partite)
 const JULY_W = 44;           // 1° luglio: inizia la stagione sportiva (contratti, prestiti, budget, intestazione)
 const END_WEEK = 40;         // fine stagione (bilanci, promozioni)
@@ -883,7 +883,7 @@ function processPlayerMatch(pm) {
     if (pm.why === 'infortunato') rec.why = 'infortunato (e squalificato)';
   }
   else if (pm.why === 'fuori per scelta del mister') p.benched--;
-  if (!pm.senior || p.status === 'senior') S.ss.team++;
+  if (!pm.senior || p.status === 'senior' || pm.played) S.ss.team++;   // un ragazzo aggregato: le partite della prima squadra contano solo se ha giocato
   S.myRes.push(rec);
   if (S.myRes.length > 60) S.myRes.shift();
   return rec;
@@ -1004,6 +1004,7 @@ function txIt(s) {
   const nome = (t, i, a) => (a === 'del' ? /(^|[^a-zà-ɏ])[A-ZÀ-Ý][^\s:.,;!?»]*\s$/ : /[^.:!?«\n]\s[A-ZÀ-Ý][^\s:.,;!?»]*\s$/).test(t.slice(Math.max(0, i - 40), i));
   return s.replace(/(^|[^A-Za-zÀ-ɏ'])(il|al|dal|del|nel|sul) (?=(?:8\d?|11)°)/g, (m, p, a) => p + (a === 'il' ? 'l\'' : a + 'l\''))
     .replace(/(^|[^A-Za-zÀ-ɏ'])(il|al|dal|del|nel|sul) (?=[AEIOUÀÈÉÍÓÖÚ][a-zà-ɏ])/g, (m, p, a, i, t) => nome(t, i + p.length, a) ? m : p + (a === 'il' ? 'l\'' : a + 'l\''))
+    .replace(/(^|[.:!?«•\n]\s*)Il (?=[AEIOUÀÈÉÍÓÖÚ][a-zà-ɏ])/g, '$1L\'')   // a inizio frase: «Il Alto Adige» → «L'Alto Adige»
     .replace(/(^|[^A-Za-zÀ-ɏ'])a (?=[AÀ][a-zà-ɏ])/g, (m, p, i, t) => nome(t, i + p.length) ? m : p + 'ad ');
 }
 function addMsg(from, title, body, extra) {
@@ -1602,7 +1603,7 @@ function joinStartingClub(cid, kind) {
   S.spell = { clubId: cid, from: seasonLabel(S.season) };
   const c = myClub();
   addMsg('GPverse', 'Benvenuto in ' + GAME.name, `Inizia la tua storia. ${p.nome}, ${ageNow()} anni, ${p.citta}. Prima squadra della tua vita: ${c.name}.` +
-    (kind === 'youth' ? ` Giochi nei ${youthCat(c).name} (${youthCat(c).u}).` : ''));
+    (kind === 'youth' ? ` Giochi ${/^Primavera|^Juniores/.test(youthCat(c).name) ? 'nella' : /^[AEIOU]/.test(youthCat(c).name) ? 'negli' : 'nei'} ${youthCat(c).name} (${youthCat(c).u}).` : ''));
 }
 
 function advanceWeek() {

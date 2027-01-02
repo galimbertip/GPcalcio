@@ -76,7 +76,7 @@ EVENTS.push(
     o: [['Scrivo un messaggio per tirare su il gruppo', () => (S.player.sp || 50) >= 45 ? { sp: 4, morale: 2, _r: 'Arrivano pollici e cuori. Al prossimo allenamento c\'è un\'altra aria.' } : { sp: 1, _r: 'Qualcuno risponde, altri no: non sei ancora tra quelli che trascinano.' }],
         ['Mando un meme sull\'ultima partita', { sp: 2, morale: 2 }, 'Ridono tutti, anche il capitano. Per oggi basta.'],
         ['Silenzio la chat e mi alleno da solo', { sp: -1, attr: { det: 1 } }, 'Qualcuno pensa che te ne freghi. Tu intanto corri.']] },
-  { k: 'cy_elogi', from: () => { const m = typeof myMister === 'function' && myMister(); return m ? 'Mister ' + m.name : 'Il mister'; }, when: () => false, t: 'Il premio dell\'istruttore', def: 0,
+  { k: 'cy_elogi', from: () => { const m = typeof myMister === 'function' && myMister(); return m ? 'Mister ' + m.name : 'Il mister'; }, when: () => false, t: () => plAge() < 14 ? 'Il premio dell\'istruttore' : 'Pizza offerta dal mister', def: 0,
     b: () => `Quattro vittorie di fila. Il mister ${plAge() < 14 ? 'vi porta tutti a vedere la prima squadra, in tribuna con la tuta della società' : 'offre la pizza a tutta la squadra dopo l\'allenamento'}.`,
     o: [['Mi siedo vicino ai compagni con cui parlo meno', { sp: 4 }, 'Scopri che il terzino sinistro tifa la tua stessa squadra. Nuovo amico.'],
         ['Sto vicino al mister e gli faccio mille domande', { fid: 4, attr: { dec: 1 } }, 'Ti spiega come si muove il centravanti della prima squadra. Te lo ricorderai.']] },

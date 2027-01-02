@@ -67,7 +67,7 @@ if (typeof VIEWS !== 'undefined') { const _h = VIEWS.home; VIEWS.home = function
 
 /* ---------- le notizie del paese dove giochi ---------- */
 function rdNaz3() { return [...new Set([rdPaese(), orHome()].concat(orPass()))]; }   // le nazionali che ti interessano
-const RD_SOLO_ITA = /^(Verdetti di fine stagione|Cambi di proprietà|Penalizzazioni per stipendi|Non iscritte: |Giovanili: i titoli|Seconde squadre|Approvate \d+ riforme|Riforma approvata|Da oggi in vigore|Il .+ cambia proprietà$|Supercoppa Italiana: |Coppa Italia\b.*: vince )/;
+const RD_SOLO_ITA = /^(Verdetti di fine stagione|Cambi di proprietà|Penalizzazioni per stipendi|Non iscritte: |Giovanili: i titoli|Seconde squadre|Approvate \d+ riforme|Riforma approvata|Da oggi in vigore|(?:Il |L').+ cambia proprietà$|Supercoppa Italiana: |Coppa Italia\b.*: vince )/;
 if (typeof addMsg === 'function') { const _am = addMsg; addMsg = function (from, title, body, extra) {
   try { if (/^(Notizie|Stampa|Federazione|FIGC|Lega)/.test(from || '') && !(extra && extra.type) && RD_SOLO_ITA.test(title || '') && rdPaese() !== 'ITA') {
     if (orPass().includes('ITA') && /^(Supercoppa Italiana|Coppa Italia): /.test(title)) (S.rdIta = S.rdIta || []).push(body); return null; } } catch (e) { console.error(e); }

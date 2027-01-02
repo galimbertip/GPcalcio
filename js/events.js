@@ -236,7 +236,7 @@ const EVENTS = [
     b: 'Un video del tuo ultimo gol sta girando parecchio sui social.', def: 1,
     o: [['Lo ripubblico con una dedica', { rep: 2, morale: 4, sp: -1 }, 'Tanti like, qualche compagno ti prende in giro.'],
         ['Ringrazio i compagni per l\'assist', { sp: 3, fid: 1 }, 'Lo spogliatoio apprezza.']] },
-  { k: 'scuola_super', once: 2, from: 'Scuola', when: c => c.age >= 16 && c.age <= 19 && c.inSeason, t: 'Esami in arrivo',
+  { k: 'scuola_super', once: 2, from: 'Scuola', when: c => c.age >= 16 && c.age <= 19 && c.inSeason && S.player.stK !== 2 && !(typeof crScuolaFine === 'function' && crScuolaFine()), t: 'Esami in arrivo',
     b: 'Si avvicinano gli esami: i professori ti chiedono più impegno nello studio.', def: 0,
     o: [['Riduco un po\' il calcio', { fid: -3, morale: 2, cond: 5 }, 'Gli studi ringraziano.'],
         ['Il calcio prima di tutto', { fid: 2, morale: -3, attr: { det: 0.2 } }, 'Speriamo vada bene...']] },

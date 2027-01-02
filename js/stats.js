@@ -152,19 +152,21 @@ function midReport() {
   if (psOn()) {
     const ros = rosterOf(id).filter(x => x.cl === id), sc = ros.map(x => [x, psSeason(x)]).filter(z => z[1]);
     const top = sc.slice().sort((a, b) => b[1][2] - a[1][2])[0], best = sc.filter(z => z[1][5] >= 5).sort((a, b) => b[1][4] / b[1][5] - a[1][4] / a[1][5])[0];
-    const meG = vitaWho() === 'player' && S.ss && S.player.clubId === id ? S.ss.gol : -1;   // V.0.44.0: ci sei anche tu
+    const meG = vitaWho() === 'player' && S.ss && S.player.clubId === id ? (S.player.status === 'youth' ? (S.ss.ag ? S.ss.ag.g : 0) : S.ss.gol) : -1;   // V.0.44.0: ci sei anche tu; di un ragazzo aggregato contano i gol in prima squadra
     if (meG > 0 && (!top || meG >= top[1][2])) L.push(`Capocannoniere della squadra: tu, con ${meG} gol in tutte le competizioni${top && top[1][2] ? ` (dietro di te ${top[0].nome} ${top[0].cognome} con ${top[1][2]})` : ''}.`);
     else if (top && top[1][2]) L.push(`Capocannoniere della squadra: ${top[0].nome} ${top[0].cognome} con ${top[1][2]} gol in tutte le competizioni${meG > 0 ? ` (tu ne hai ${meG})` : ''}.`);
     if (best) L.push(`Il migliore per media voto: ${best[0].nome} ${best[0].cognome} (${(best[1][4] / 10 / best[1][5]).toFixed(2)}).`);
   }
   const w = vitaWho();
-  if (w === 'player' && S.ss) L.push(`Tu: in campionato ${S.ss.lp != null ? S.ss.lp : Math.min(S.ss.pres, S.ss.team || 0)} presenze su ${S.ss.team || 0} partite della squadra${S.ss.lg != null ? ' e ' + S.ss.lg + ' gol' : ''}; in tutte le competizioni ${S.ss.pres} presenze, ${S.ss.gol} gol, ${S.ss.ass} assist${S.ss.voti && S.ss.voti.length ? ', media voto ' + (S.ss.voti.reduce((a, b) => a + b, 0) / S.ss.voti.length).toFixed(2) : ''}.`);
+  if (w === 'player' && S.ss) L.push(`Tu: in campionato ${S.ss.lp != null ? S.ss.lp : Math.min(S.ss.pres, S.ss.team || 0)} presenze su ${Math.max(S.ss.team || 0, S.ss.lp || 0)} partite${S.player.status === 'youth' ? (S.ss.ag ? ' tra giovanili e prima squadra' : ' della tua squadra giovanile') : ' della squadra'}${S.ss.lg != null ? ' e ' + S.ss.lg + ' gol' : ''}; in tutte le competizioni ${S.ss.pres} presenze, ${S.ss.gol} gol, ${S.ss.ass} assist${S.ss.voti && S.ss.voti.length ? ', media voto ' + (S.ss.voti.reduce((a, b) => a + b, 0) / S.ss.voti.length).toFixed(2) : ''}.`);
   if (w === 'coach' && S.coach.board) L.push(`La società: fiducia ${Math.round(S.coach.board.conf)}/100${S.coach.board.obj ? ', obiettivo: ' + S.coach.board.obj : ''}.`);
   if (typeof SOC === 'function' && typeof socCurOn === 'function' && socCurOn()) L.push(`La curva: ${Math.round(SOC().cur)}/100.`);
   L.push(pos && pos <= 3 ? 'Il girone di ritorno decide tutto: ora non si molla.' : pos && pos >= tb.length - 3 ? 'Serve una svolta nel girone di ritorno.' : 'A metà strada: c\'è ancora tutto da giocare.');
   addMsg('Staff tecnico', 'Report di metà stagione', L.join('\n\n'));
 }
 // Deadline Day: l'ultima settimana della sessione di mercato
+// un trasferimento (riga di DB.tr) delle ultime tre settimane: d'estate la riga porta già la stagione nuova
+function ddFresh(r) { const d = S.season * 52 + S.week - ((r[1] > END_WEEK ? r[0] - 1 : r[0]) * 52 + r[1]); return d >= 0 && d <= 3; }
 function ddWeek() {
   const id = typeof cupMyClub === 'function' ? cupMyClub() : null; if (id == null) return; const c = S.clubs[id]; if (!c || c.nat || typeof mkSess !== 'function') return;
   const s = mkSess(c); if (!s.open || !s.last || S.ddK === S.season * 100 + S.week) return; S.ddK = S.season * 100 + S.week;
@@ -176,10 +178,10 @@ function ddWeek() {
   }
   if (w === 'exec' && typeof dsOn === 'function' && dsOn() && typeof mkSellWeek === 'function') { mkSellWeek(); mkSellWeek(); L.push('Al telefono dalla mattina: le altre società provano gli ultimi colpi anche sui tuoi giocatori (guarda la Posta).'); }
   if (w === 'coach') L.push('Il DS ti tiene aggiornato ogni ora: chi arriva e chi parte si decide entro mezzanotte.');
-  const tr = (typeof DB !== 'undefined' && DB && DB.tr || []).filter(r => S.season * 60 + r[1] >= S.season * 60 + S.week - 3 && r[9] > 0 && S.clubs[r[7]] && !S.clubs[r[7]].nat).sort((a, b) => b[9] - a[9]).slice(0, 5);
+  const tr = (typeof DB !== 'undefined' && DB && DB.tr || []).filter(r => ddFresh(r) && r[9] > 0 && S.clubs[r[7]] && !S.clubs[r[7]].nat).sort((a, b) => b[9] - a[9]).slice(0, 5);
   if (tr.length) L.push('I colpi degli ultimi giorni:\n' + tr.map(r => `${r[3]}: ${S.clubs[r[6]] ? S.clubs[r[6]].name : 'svincolato'} → ${S.clubs[r[7]].name} (${eur(r[9])})`).join('\n'));
   // V.0.46.0: la diretta del Deadline Day, ora per ora, e l'ultima domanda dei giornalisti
-  const all = (typeof DB !== 'undefined' && DB && DB.tr || []).filter(r => S.season * 60 + r[1] >= S.season * 60 + S.week - 3 && S.clubs[r[7]] && !S.clubs[r[7]].nat && (r[6] === id || r[7] === id || S.clubs[r[7]].tier <= Math.max(2, c.tier + 1))).sort((a, b) => ((b[6] === id || b[7] === id) - (a[6] === id || a[7] === id)) || b[9] - a[9]).slice(0, 10);
+  const all = (typeof DB !== 'undefined' && DB && DB.tr || []).filter(r => ddFresh(r) && S.clubs[r[7]] && !S.clubs[r[7]].nat && (r[6] === id || r[7] === id || S.clubs[r[7]].tier <= Math.max(2, c.tier + 1))).sort((a, b) => ((b[6] === id || b[7] === id) - (a[6] === id || a[7] === id)) || b[9] - a[9]).slice(0, 10);
   const T = [], hh = n => `${String(n).padStart(2, '0')}:${pick(['00', '10', '20', '30', '40', '50'])}`, cl = x => S.clubs[x] ? S.clubs[x].name : 'svincolato';
   const pro = c.tier <= 2, close = pro ? 20 : 23, src = pick(['il Mercatologo', 'Radio Mercato', 'Calciomercato Live', 'il nostro inviato']);
   T.push([hh(9), `Si apre l'ultima giornata di mercato${pro ? ': l\'hotel di Milano è pieno di procuratori e direttori sportivi' : ''}. Si chiude alle ${close}:00.`, 0]);
