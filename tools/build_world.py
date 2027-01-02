@@ -156,7 +156,7 @@ GEN = {
  # SWE (V.0.181.0): club veri dalla Ettan in giù (data/leagues)
  # ROU (V.0.179.0): club veri in Liga IV e V (data/leagues)
  # BRA (V.0.175.0): club veri fino all'ultimo livello di ogni stato (data/leagues)
- 'MEX': _L(('Liga TDP', 4, 16), ('Ligas estatales amateur', 3, 14)),
+ # MEX (V.0.182.0): club veri dalla Liga TDP in giù (data/leagues)
  'USA': _L(('USL League Two', 4, 16), ('UPSL', 4, 12)),
  'JPN': _L(('Japan Football League', 1, 16), ('Campionati regionali', 4, 10), ('Campionati prefettizi', 4, 12)),
  'KSA': _L(('Saudi Second Division', 2, 16), ('Saudi Third Division', 3, 14)),

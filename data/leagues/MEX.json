@@ -5,7 +5,9 @@
  "sources": [
   "https://en.wikipedia.org/wiki/2026–27_Liga_MX_season",
   "https://en.wikipedia.org/wiki/2026–27_Liga_de_Expansión_MX_season",
-  "https://en.wikipedia.org/wiki/Serie_A_de_México"
+  "https://en.wikipedia.org/wiki/Serie_A_de_México",
+  "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liga_TDP_season",
+  "https://en.wikipedia.org/wiki/Liga_Premier_de_M%C3%A9xico"
  ],
  "transferWindows": {
   "summer": null,
@@ -28,7 +30,8 @@
        ],
        "stadium": "Estadio Azteca (Banorte)",
        "capacity": 87523,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Atlante",
@@ -39,7 +42,8 @@
        ],
        "stadium": "Estadio Azteca",
        "capacity": 87523,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Atlas",
@@ -50,7 +54,8 @@
        ],
        "stadium": "Estadio Jalisco",
        "capacity": 55020,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "Atlético San Luis",
@@ -61,7 +66,8 @@
        ],
        "stadium": "Estadio Libertad Financiera (Alfonso Lastras)",
        "capacity": 27029,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "Cruz Azul",
@@ -72,7 +78,8 @@
        ],
        "stadium": "Estadio Azteca",
        "capacity": 87523,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Guadalajara (Chivas)",
@@ -84,7 +91,8 @@
        ],
        "stadium": "Estadio Akron",
        "capacity": 46232,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 14
       },
       {
        "name": "FC Juárez",
@@ -95,7 +103,8 @@
        ],
        "stadium": "Olímpico Benito Juárez",
        "capacity": 19703,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Club León",
@@ -106,7 +115,8 @@
        ],
        "stadium": "Estadio León",
        "capacity": 31297,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "Monterrey",
@@ -117,7 +127,8 @@
        ],
        "stadium": "Estadio BBVA",
        "capacity": 53500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       },
       {
        "name": "Necaxa",
@@ -128,7 +139,8 @@
        ],
        "stadium": "Estadio Victoria",
        "capacity": 23851,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "Pachuca",
@@ -139,7 +151,8 @@
        ],
        "stadium": "Estadio Hidalgo",
        "capacity": 25922,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Puebla",
@@ -150,7 +163,8 @@
        ],
        "stadium": "Estadio Cuauhtémoc",
        "capacity": 51726,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Pumas UNAM",
@@ -161,7 +175,8 @@
        ],
        "stadium": "Estadio Olímpico Universitario",
        "capacity": 58445,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Querétaro",
@@ -172,7 +187,8 @@
        ],
        "stadium": "Estadio Corregidora",
        "capacity": 34107,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Santos Laguna",
@@ -183,7 +199,8 @@
        ],
        "stadium": "Estadio Corona",
        "capacity": 29101,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       },
       {
        "name": "Tigres UANL",
@@ -194,7 +211,8 @@
        ],
        "stadium": "Estadio Universitario",
        "capacity": 41886,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       },
       {
        "name": "Club Tijuana",
@@ -205,7 +223,8 @@
        ],
        "stadium": "Estadio Caliente",
        "capacity": 31158,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Toluca",
@@ -216,7 +235,8 @@
        ],
        "stadium": "Estadio Nemesio Díez",
        "capacity": 27273,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       }
      ]
     }
@@ -243,7 +263,8 @@
        "colors": null,
        "stadium": "Estadio Francisco Zarco",
        "capacity": 18000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       },
       {
        "name": "Alebrijes de Oaxaca",
@@ -251,7 +272,8 @@
        "colors": null,
        "stadium": "Estadio Tecnológico de Oaxaca",
        "capacity": 14598,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Atlético La Paz",
@@ -259,7 +281,8 @@
        "colors": null,
        "stadium": "Estadio Guaycura",
        "capacity": 5209,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Atlético Morelia",
@@ -270,7 +293,8 @@
        ],
        "stadium": "Estadio Morelos",
        "capacity": 35000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 10
       },
       {
        "name": "Cancún FC",
@@ -278,7 +302,8 @@
        "colors": null,
        "stadium": "Estadio Andrés Quintana Roo",
        "capacity": 18844,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Correcaminos UAT",
@@ -289,7 +314,8 @@
        ],
        "stadium": "Estadio Marte R. Gómez",
        "capacity": 10520,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       },
       {
        "name": "Cruz Azul Hidalgo",
@@ -300,7 +326,8 @@
        ],
        "stadium": "Estadio Refundación",
        "capacity": 7761,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 8
       },
       {
        "name": "Dorados de Sinaloa",
@@ -308,7 +335,8 @@
        "colors": null,
        "stadium": "Estadio El Encanto (Mazatlán)",
        "capacity": 20195,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       },
       {
        "name": "Jaiba Brava",
@@ -316,7 +344,8 @@
        "colors": null,
        "stadium": "Estadio Tamaulipas",
        "capacity": 19667,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Leones Negros UdeG",
@@ -324,7 +353,8 @@
        "colors": null,
        "stadium": "Estadio Jalisco",
        "capacity": 56713,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "Mineros de Zacatecas",
@@ -332,7 +362,8 @@
        "colors": null,
        "stadium": "Estadio Carlos Vega Villalba",
        "capacity": 20777,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "Piratas de Veracruz",
@@ -340,7 +371,8 @@
        "colors": null,
        "stadium": "Estadio Luis \"Pirata\" Fuente",
        "capacity": 28703,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Tapatío",
@@ -351,7 +383,8 @@
        ],
        "stadium": "Estadio Akron",
        "capacity": 49850,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 14
       },
       {
        "name": "Tepatitlán FC",
@@ -359,7 +392,8 @@
        "colors": null,
        "stadium": "Estadio Gregorio \"Tepa\" Gómez",
        "capacity": 8085,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "Tlaxcala FC",
@@ -367,7 +401,8 @@
        "colors": null,
        "stadium": "Estadio Tlahuicole",
        "capacity": 11135,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Venados FC",
@@ -375,7 +410,8 @@
        "colors": null,
        "stadium": "Estadio Carlos Iturralde",
        "capacity": 15087,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       }
      ]
     }
@@ -391,7 +427,7 @@
   },
   {
    "level": 3,
-   "name": "Liga Premier Serie A (3 groups)",
+   "name": "Liga Premier",
    "groups": [
     {
      "name": "Serie A Group 1",
@@ -402,7 +438,8 @@
        "colors": null,
        "stadium": "Unidad Deportiva Chapultepec",
        "capacity": 1500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "Colima FC",
@@ -410,7 +447,8 @@
        "colors": null,
        "stadium": "Estadio Colima",
        "capacity": 12000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "Ensenada",
@@ -418,7 +456,8 @@
        "colors": null,
        "stadium": "Estadio Municipal de Ensenada",
        "capacity": 7600,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "La Piedad",
@@ -426,7 +465,8 @@
        "colors": null,
        "stadium": "Estadio Juan N. López",
        "capacity": 13356,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 10
       },
       {
        "name": "Los Cabos United",
@@ -434,7 +474,8 @@
        "colors": null,
        "stadium": "Complejo Don Koll",
        "capacity": 3500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       },
       {
        "name": "Mineros de Fresnillo",
@@ -442,7 +483,8 @@
        "colors": null,
        "stadium": "Unidad Deportiva Minera Fresnillo",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "Sonora",
@@ -450,7 +492,8 @@
        "colors": null,
        "stadium": "Estadio Héroe de Nacozari",
        "capacity": 18747,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Tigres de Álica",
@@ -458,7 +501,8 @@
        "colors": null,
        "stadium": "Estadio Nicolás Álvarez Ortega",
        "capacity": 12495,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       },
       {
        "name": "Tritones Vallarta",
@@ -466,7 +510,8 @@
        "colors": null,
        "stadium": "Club Deportivo Curiel",
        "capacity": 1000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       },
       {
        "name": "UAZ",
@@ -474,7 +519,8 @@
        "colors": null,
        "stadium": "Estadio Carlos Vega Villalba",
        "capacity": 20068,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "UdeG Premier",
@@ -482,7 +528,8 @@
        "colors": null,
        "stadium": "Club Deportivo UdeG Cancha 3",
        "capacity": 3000,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 14
       },
       {
        "name": "Zapotlanejo",
@@ -490,9 +537,17 @@
        "colors": null,
        "stadium": "Estadio Miguel Hidalgo",
        "capacity": 1800,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       }
-     ]
+     ],
+     "at": [
+      22.72,
+      -105.8
+     ],
+     "zona": "",
+     "retro": 2,
+     "fam": ""
     },
     {
      "name": "Serie A Group 2",
@@ -503,7 +558,8 @@
        "colors": null,
        "stadium": "Estadio Municipal de Atitalaquía",
        "capacity": 3000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Calor",
@@ -511,7 +567,8 @@
        "colors": null,
        "stadium": "Unidad Deportiva Solidaridad",
        "capacity": 15000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       },
       {
        "name": "Chilpancingo",
@@ -519,7 +576,8 @@
        "colors": null,
        "stadium": "Estadio Universitario de la UAGro",
        "capacity": 2000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Ciervos",
@@ -527,7 +585,8 @@
        "colors": null,
        "stadium": "Estadio Arreola",
        "capacity": 3217,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Cordobés",
@@ -535,7 +594,8 @@
        "colors": null,
        "stadium": "Estadio Los Pinos",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Gavilanes de Matamoros",
@@ -543,7 +603,8 @@
        "colors": null,
        "stadium": "Estadio El Hogar",
        "capacity": 22000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       },
       {
        "name": "Halcones",
@@ -551,7 +612,8 @@
        "colors": null,
        "stadium": "Unidad Deportiva Hermanos López Rayón",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 10
       },
       {
        "name": "Lobos ULMX",
@@ -559,7 +621,8 @@
        "colors": null,
        "stadium": "Estadio Miguel Alemán Valdés",
        "capacity": 23182,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Real Apodaca",
@@ -567,7 +630,8 @@
        "colors": null,
        "stadium": "Estadio Centenario del Ejército Mexicano",
        "capacity": 2000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       },
       {
        "name": "Santiago FC",
@@ -575,7 +639,8 @@
        "colors": null,
        "stadium": "La Capilla Soccer Park",
        "capacity": 1000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       },
       {
        "name": "Sporting Canamy",
@@ -583,7 +648,8 @@
        "colors": null,
        "stadium": "Estadio Olímpico de Oaxtepec",
        "capacity": 9000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "UAT Premier",
@@ -591,7 +657,8 @@
        "colors": null,
        "stadium": "Estadio Eugenio Alvizo Porras",
        "capacity": 5000,
-       "bTeam": true
+       "bTeam": true,
+       "casa": 16
       },
       {
        "name": "Zacatepec",
@@ -599,7 +666,8 @@
        "colors": null,
        "stadium": "Estadio Mariano Matamoros",
        "capacity": 16000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Zitácuaro",
@@ -607,9 +675,17 @@
        "colors": null,
        "stadium": "Estadio Ignacio López Rayón",
        "capacity": 10000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       }
-     ]
+     ],
+     "at": [
+      21.46,
+      -99.53
+     ],
+     "zona": "",
+     "retro": 2,
+     "fam": ""
     },
     {
      "name": "Serie A Group 3",
@@ -620,7 +696,8 @@
        "colors": null,
        "stadium": "Estadio Antonio M. Quirasco",
        "capacity": 2000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Celaya FC",
@@ -628,7 +705,8 @@
        "colors": null,
        "stadium": "Estadio Miguel Alemán Valdés",
        "capacity": 23182,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Chapulineros de Oaxaca",
@@ -636,7 +714,8 @@
        "colors": null,
        "stadium": "Estadio Independiente MRCI",
        "capacity": 6000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Deportiva Venados",
@@ -644,7 +723,8 @@
        "colors": null,
        "stadium": "Estadio Alonso Diego Molina",
        "capacity": 2500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Dragones Toluca",
@@ -652,7 +732,8 @@
        "colors": null,
        "stadium": "Unidad Cultural SNTE Sección 17",
        "capacity": 1000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Héroes de Zaci",
@@ -660,7 +741,8 @@
        "colors": null,
        "stadium": "Estadio Municipal Claudio Suárez",
        "capacity": 4500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Inter Playa del Carmen",
@@ -668,7 +750,8 @@
        "colors": null,
        "stadium": "Unidad Deportiva Mario Villanueva Madrid",
        "capacity": 7500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Jaguares de Chiapas",
@@ -676,7 +759,8 @@
        "colors": null,
        "stadium": "Estadio Víctor Manuel Reyna",
        "capacity": 29001,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Montañeses",
@@ -684,7 +768,8 @@
        "colors": null,
        "stadium": "Estadio Socum",
        "capacity": 7000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Neza FC",
@@ -692,7 +777,8 @@
        "colors": null,
        "stadium": "Estadio Municipal Claudio Suárez",
        "capacity": 4500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Pioneros de Cancún",
@@ -700,7 +786,8 @@
        "colors": null,
        "stadium": "Estadio Cancún 86",
        "capacity": 6390,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Racing de Veracruz",
@@ -708,7 +795,8 @@
        "colors": null,
        "stadium": "Unidad Deportiva Hugo Sánchez",
        "capacity": 4000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Tapachula Soconusco",
@@ -716,9 +804,17 @@
        "colors": null,
        "stadium": "Estadio Olímpico de Tapachula",
        "capacity": 18017,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       }
-     ]
+     ],
+     "at": [
+      19.06,
+      -94.93
+     ],
+     "zona": "",
+     "retro": 2,
+     "fam": ""
     }
    ],
    "teams": 39,
@@ -729,14 +825,4858 @@
    "europe": null,
    "foreignerRules": null,
    "bTeamsAllowed": true
-  }
- ],
- "regionalBelow": [
+  },
   {
    "level": 4,
-   "name": "Liga Premier Serie B / Liga TDP (amateur)",
-   "groups": null,
-   "teamsPerGroup": null
+   "name": "Liga TDP",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "Liga TDP Grupo 1",
+     "at": [
+      20.48,
+      -88.42
+     ],
+     "zona": "G1",
+     "retro": 1,
+     "fam": "G1",
+     "clubs": [
+      {
+       "name": "Boston Cancún",
+       "city": "Cancún",
+       "colors": null,
+       "stadium": "CEDAR Cancún",
+       "capacity": 1000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Chetumal",
+       "city": "Chetumal",
+       "colors": null,
+       "stadium": "10 de Abril",
+       "capacity": 5000
+      },
+      {
+       "name": "Corsarios de Campeche",
+       "city": "Campeche",
+       "colors": null,
+       "stadium": "Universitario de Campeche",
+       "capacity": 4000
+      },
+      {
+       "name": "Deportiva Venados TDP",
+       "city": "Tamanché",
+       "colors": null,
+       "stadium": "Alonso Diego Molina",
+       "capacity": 2500,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Deportivo CTM Búhos",
+       "city": "Puerto Morelos",
+       "colors": null,
+       "stadium": "Unidad Deportiva Colonia Pescadores",
+       "capacity": 1200
+      },
+      {
+       "name": "Ejidatarios de Bonfil",
+       "city": "Alfredo V. Bonfil",
+       "colors": null,
+       "stadium": "La Parcela",
+       "capacity": 1000
+      },
+      {
+       "name": "Guerreros Cozumel",
+       "city": "San Miguel de Cozumel",
+       "colors": null,
+       "stadium": "Unidad Deportiva Bicentenario",
+       "capacity": 1000
+      },
+      {
+       "name": "Inter Playa TDP",
+       "city": "Playa del Carmen",
+       "colors": null,
+       "stadium": "Unidad Deportiva Mario Villanueva Madrid",
+       "capacity": 7500,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Itzaes",
+       "city": "Progreso",
+       "colors": null,
+       "stadium": "20 de Noviembre",
+       "capacity": 3000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Marinos ISG",
+       "city": "Ciudad del Carmen",
+       "colors": null,
+       "stadium": "Delfín UNACAR",
+       "capacity": 8985
+      },
+      {
+       "name": "Mons Calpe Yucatán",
+       "city": "Mérida",
+       "colors": null,
+       "stadium": "Campo Iches Burgos",
+       "capacity": 500,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Pioneros Junior",
+       "city": "Cancún",
+       "colors": null,
+       "stadium": "Cancún 86",
+       "capacity": 6390,
+       "bTeam": true,
+       "parent": false
+      }
+     ]
+    },
+    {
+     "name": "Liga TDP Grupo 2",
+     "at": [
+      16.83,
+      -94.21
+     ],
+     "zona": "G2",
+     "retro": 2,
+     "fam": "G2",
+     "clubs": [
+      {
+       "name": "Alebrijes de Oaxaca TDP",
+       "city": "Oaxaca",
+       "colors": null,
+       "stadium": "Microestadio ITO",
+       "capacity": 1000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Antequera (Oaxaca)",
+       "city": "Oaxaca",
+       "colors": null,
+       "stadium": "Deportivo Ramos",
+       "capacity": 1000
+      },
+      {
+       "name": "CEFOR Chiapas",
+       "city": "Tuxtla Gutiérrez",
+       "colors": null,
+       "stadium": "Flor de Sospo",
+       "capacity": 3000
+      },
+      {
+       "name": "Chapulineros de Oaxaca TDP",
+       "city": "San Jerónimo Tlacochahuaya",
+       "colors": null,
+       "stadium": "Independiente MRCI",
+       "capacity": 6000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Dragones de Oaxaca",
+       "city": "San Sebastián Etla",
+       "colors": null,
+       "stadium": "UBEMEX",
+       "capacity": 1000
+      },
+      {
+       "name": "Felinos 48",
+       "city": "Reforma",
+       "colors": null,
+       "stadium": "Sergio Lira Gallardo",
+       "capacity": 600
+      },
+      {
+       "name": "Huracanes de Arriaga",
+       "city": "Arriaga",
+       "colors": null,
+       "stadium": "Unidad Deportiva Arriaga",
+       "capacity": 1000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Jaguares TDP",
+       "city": "Tuxtla Gutiérrez",
+       "colors": null,
+       "stadium": "Víctor Manuel Reyna",
+       "capacity": 29001,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Lechuzas UPGCH",
+       "city": "Tuxtla Gutiérrez",
+       "colors": null,
+       "stadium": "Flor de Sospo",
+       "capacity": 3000
+      },
+      {
+       "name": "Milenarios de Oaxaca",
+       "city": "Oaxaca",
+       "colors": null,
+       "stadium": "Parque Primavera",
+       "capacity": 1000
+      },
+      {
+       "name": "Napoli Tabasco",
+       "city": "Villahermosa",
+       "colors": null,
+       "stadium": "Olímpico de Villahermosa",
+       "capacity": 12000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Pavones ADMC",
+       "city": "Tuxtla Gutiérrez",
+       "colors": null,
+       "stadium": "ITESM Campus Chiapas",
+       "capacity": 1000
+      },
+      {
+       "name": "Pijijiapan",
+       "city": "Pijijiapan",
+       "colors": null,
+       "stadium": "Unidad Deportiva Pijijiapan",
+       "capacity": 1000
+      },
+      {
+       "name": "Plataneros de Tabasco",
+       "city": "Villahermosa",
+       "colors": null,
+       "stadium": "Olímpico de Villahermosa",
+       "capacity": 12000
+      },
+      {
+       "name": "Tapachula TDP",
+       "city": "Tapachula",
+       "colors": null,
+       "stadium": "Olímpico de Tapachula",
+       "capacity": 18017,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Universidad del Sureste",
+       "city": "Comitán de Domínguez",
+       "colors": null,
+       "stadium": "Centro de Formación UDS",
+       "capacity": 500
+      },
+      {
+       "name": "Cruz Azul Lagunas",
+       "city": "Lagunas",
+       "colors": null,
+       "stadium": "Cruz Azul",
+       "capacity": 2000
+      }
+     ]
+    },
+    {
+     "name": "Liga TDP Grupo 3",
+     "at": [
+      18.82,
+      -96.36
+     ],
+     "zona": "G3",
+     "retro": 2,
+     "fam": "G3",
+     "clubs": [
+      {
+       "name": "Afouteza Xalapa",
+       "city": "Xalapa",
+       "colors": null,
+       "stadium": "Antonio M. Quirasco",
+       "capacity": 2000
+      },
+      {
+       "name": "Águila Azteca",
+       "city": "Chocamán",
+       "colors": null,
+       "stadium": "El Mariscal",
+       "capacity": 2000
+      },
+      {
+       "name": "Atlético Boca del Río",
+       "city": "Veracruz",
+       "colors": null,
+       "stadium": "Instituto Tecnológico de Veracruz",
+       "capacity": 1000
+      },
+      {
+       "name": "Caballeros de Córdoba",
+       "city": "Córdoba",
+       "colors": null,
+       "stadium": "Rafael Murillo Vidal",
+       "capacity": 3800
+      },
+      {
+       "name": "Chayoteros Ixtac",
+       "city": "Ixtaczoquitlán",
+       "colors": null,
+       "stadium": "Unidad Deportiva Ixtac",
+       "capacity": 1000
+      },
+      {
+       "name": "Conejos de Tuxtepec",
+       "city": "Tuxtepec",
+       "colors": null,
+       "stadium": "Gustavo Pacheco Villaseñor",
+       "capacity": 15000
+      },
+      {
+       "name": "Córdoba",
+       "city": "Córdoba",
+       "colors": null,
+       "stadium": "Rafael Murillo Vidal",
+       "capacity": 3800
+      },
+      {
+       "name": "Delfines de Coatzacoalcos",
+       "city": "Coatzacoalcos",
+       "colors": null,
+       "stadium": "Universitario Juan Manuel Rodríguez García",
+       "capacity": 1000
+      },
+      {
+       "name": "Delfines UGM",
+       "city": "Nogales",
+       "colors": null,
+       "stadium": "UGM Nogales",
+       "capacity": 1500
+      },
+      {
+       "name": "Manta Rayas",
+       "city": "Tierra Blanca",
+       "colors": null,
+       "stadium": "La Masía",
+       "capacity": 1000
+      },
+      {
+       "name": "Montañeses Potros Casino Español",
+       "city": "Córdoba",
+       "colors": null,
+       "stadium": "Unidad Deportiva Casino Español",
+       "capacity": 800,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Performance",
+       "city": "Boca del Río",
+       "colors": null,
+       "stadium": "UVM Campus Veracruz",
+       "capacity": 500
+      },
+      {
+       "name": "Piratas Minatitlán",
+       "city": "Minatitlán",
+       "colors": null,
+       "stadium": "Campo Nanahuatzin",
+       "capacity": 1000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Piratas Poza Rica",
+       "city": "Poza Rica",
+       "colors": null,
+       "stadium": "Heriberto Jara Corona",
+       "capacity": 10000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Piratas Sozca",
+       "city": "Lerdo de Tejada",
+       "colors": null,
+       "stadium": "José Seoane Lavín",
+       "capacity": 1000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Racing de Veracruz TDP",
+       "city": "Tuxtepec",
+       "colors": null,
+       "stadium": "Gustavo Pacheco Villaseñor",
+       "capacity": 15000,
+       "bTeam": true,
+       "parent": false
+      }
+     ]
+    },
+    {
+     "name": "Liga TDP Grupo 4",
+     "at": [
+      18.9,
+      -98.42
+     ],
+     "zona": "G4",
+     "retro": 2,
+     "fam": "G4",
+     "clubs": [
+      {
+       "name": "Cafeteros de Atlixco",
+       "city": "Atlixco",
+       "colors": null,
+       "stadium": "ATB",
+       "capacity": 1000
+      },
+      {
+       "name": "Cóndor",
+       "city": "Cuautinchán",
+       "colors": null,
+       "stadium": "Campos El Cóndor",
+       "capacity": 500
+      },
+      {
+       "name": "Delta (Tehuacán)",
+       "city": "Tehuacán",
+       "colors": null,
+       "stadium": "Polideportivo La Huizachera",
+       "capacity": 1000
+      },
+      {
+       "name": "Deportivo JEM",
+       "city": "Amozoc",
+       "colors": null,
+       "stadium": "Unidad Deportiva Amozoc",
+       "capacity": 1000
+      },
+      {
+       "name": "Forjadores de la UDEP",
+       "city": "Puebla",
+       "colors": null,
+       "stadium": "Olímpico Ignacio Zaragoza",
+       "capacity": 22000
+      },
+      {
+       "name": "Licántropos",
+       "city": "Cuautinchán",
+       "colors": null,
+       "stadium": "Campos El Cóndor",
+       "capacity": 500
+      },
+      {
+       "name": "Ocelot Academy MX",
+       "city": "San Pedro Cholula",
+       "colors": null,
+       "stadium": "Cholula Soccer",
+       "capacity": 500
+      },
+      {
+       "name": "PDLA",
+       "city": "Santa Isabel Cholula",
+       "colors": null,
+       "stadium": "Santa Isabel Cholula",
+       "capacity": 1000
+      },
+      {
+       "name": "Real Morelos 27",
+       "city": "Emiliano Zapata",
+       "colors": null,
+       "stadium": "Emiliano Zapata",
+       "capacity": 3000
+      },
+      {
+       "name": "Real Tlaxcala",
+       "city": "Nanacamilpa",
+       "colors": null,
+       "stadium": "Unidad Deportiva José Brindis",
+       "capacity": 5000
+      },
+      {
+       "name": "Reales de Puebla",
+       "city": "Amozoc",
+       "colors": null,
+       "stadium": "Unidad Deportiva Chachapa",
+       "capacity": 1000
+      },
+      {
+       "name": "Selva Cañera",
+       "city": "Zacatepec",
+       "colors": null,
+       "stadium": "Agustín \"Coruco\" Díaz",
+       "capacity": 24313,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Tehuacán",
+       "city": "Tehuacán",
+       "colors": null,
+       "stadium": "Polideportivo La Huizachera",
+       "capacity": 1000
+      },
+      {
+       "name": "Yautepec",
+       "city": "Yautepec",
+       "colors": null,
+       "stadium": "Campo Deportivo Yautepec",
+       "capacity": 3000
+      },
+      {
+       "name": "Zapata",
+       "city": "Xochitepec",
+       "colors": null,
+       "stadium": "Real del Puente",
+       "capacity": 1000
+      },
+      {
+       "name": "Colibríes",
+       "city": "Xochitepec",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Liga TDP Grupo 5",
+     "at": [
+      19.43,
+      -99.13
+     ],
+     "zona": "G5",
+     "retro": 2,
+     "fam": "G5",
+     "clubs": [
+      {
+       "name": "Álamos",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Plutarco Elías Calles",
+       "capacity": 1000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Alebrijes CDMX",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Oceanía",
+       "capacity": 500,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Aragón",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Francisco Zarco",
+       "capacity": 1000
+      },
+      {
+       "name": "Around Soccer",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Oceanía",
+       "capacity": 500
+      },
+      {
+       "name": "Aztecas AMF Soccer",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Francisco Zarco",
+       "capacity": 1000
+      },
+      {
+       "name": "Azul Real Jilo",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Lázaro Cárdenas",
+       "capacity": 2000
+      },
+      {
+       "name": "CDM (Città del Messico)",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Oceanía",
+       "capacity": 500
+      },
+      {
+       "name": "Coyotes Neza",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Oceanía",
+       "capacity": 1000
+      },
+      {
+       "name": "FORMAFUTINTEGRAL",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Lázaro Cárdenas",
+       "capacity": 2000
+      },
+      {
+       "name": "Gama Soccer",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Jesús Martínez \"Palillo\"",
+       "capacity": 6000
+      },
+      {
+       "name": "Halcones de Rayón",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Francisco Zarco",
+       "capacity": 1000
+      },
+      {
+       "name": "Héroes de Zaci CDMX",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Lázaro Cárdenas",
+       "capacity": 2000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "León Izcalli",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Lázaro Cárdenas",
+       "capacity": 2000
+      },
+      {
+       "name": "Oceanía",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Oceanía",
+       "capacity": 1000
+      },
+      {
+       "name": "Politécnico",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Leandro Valle",
+       "capacity": 1000
+      }
+     ]
+    },
+    {
+     "name": "Liga TDP Grupo 6",
+     "at": [
+      19.59,
+      -99.13
+     ],
+     "zona": "G6",
+     "retro": 2,
+     "fam": "G6",
+     "clubs": [
+      {
+       "name": "Arietes",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Cancha 5 Sindicato Mexicano de Electricistas",
+       "capacity": 500
+      },
+      {
+       "name": "CEFAR Azul Iztacalco",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Leandro Valle",
+       "capacity": 1000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "CEFOR 3030",
+       "city": "Ecatepec",
+       "colors": null,
+       "stadium": "Titanium Soccer",
+       "capacity": 500
+      },
+      {
+       "name": "Cruz Azul Tultepec",
+       "city": "Tultepec",
+       "colors": null,
+       "stadium": "Campos La Estrella",
+       "capacity": 500
+      },
+      {
+       "name": "CH Fútbol Club",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Oceanía",
+       "capacity": 1000
+      },
+      {
+       "name": "Colegio Once México",
+       "city": "Tlalnepantla",
+       "colors": null,
+       "stadium": "Parque de la Ciencia",
+       "capacity": 500
+      },
+      {
+       "name": "Ecatepec",
+       "city": "Tecámac",
+       "colors": null,
+       "stadium": "San Juan Bosco",
+       "capacity": 500
+      },
+      {
+       "name": "Guardianes de Oriente",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Los Galeana",
+       "capacity": 1000
+      },
+      {
+       "name": "Independiente Mexiquense",
+       "city": "Huehuetoca",
+       "colors": null,
+       "stadium": "12 de Mayo",
+       "capacity": 1500
+      },
+      {
+       "name": "LLO (Tecámac)",
+       "city": "Tecámac",
+       "colors": null,
+       "stadium": "San Juan Bosco",
+       "capacity": 500
+      },
+      {
+       "name": "Lonsdaleíta",
+       "city": "Tultitlán",
+       "colors": null,
+       "stadium": "Campo de Fútbol Belem",
+       "capacity": 500
+      },
+      {
+       "name": "Marina",
+       "city": "Ecatepec",
+       "colors": null,
+       "stadium": "Guadalupe Victoria",
+       "capacity": 1000
+      },
+      {
+       "name": "Nicolás Romero",
+       "city": "Progreso Industrial",
+       "colors": null,
+       "stadium": "Progreso Industrial",
+       "capacity": 4000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Sangre de Campeón",
+       "city": "Tultitlán",
+       "colors": null,
+       "stadium": "Campo de Fútbol Belem",
+       "capacity": 500
+      },
+      {
+       "name": "Sk Sport Street Soccer",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Venustiano Carranza",
+       "capacity": 500
+      },
+      {
+       "name": "Unión (Ecatepec)",
+       "city": "Ecatepec",
+       "colors": null,
+       "stadium": "Titanium Soccer",
+       "capacity": 500
+      },
+      {
+       "name": "Huracanes Izcalli",
+       "city": "Cuautitlán Izcalli",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Liga TDP Grupo 7",
+     "at": [
+      19.16,
+      -99.18
+     ],
+     "zona": "G7",
+     "retro": 2,
+     "fam": "G7",
+     "clubs": [
+      {
+       "name": "Águilas UAGro",
+       "city": "Chilpancingo",
+       "colors": null,
+       "stadium": "UAGro",
+       "capacity": 2000
+      },
+      {
+       "name": "América TDP",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Instalaciones Club América",
+       "capacity": 500,
+       "bTeam": true,
+       "parent": "Club América"
+      },
+      {
+       "name": "Balam",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Oceanía",
+       "capacity": 1000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Cantera Coka",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Cancha 5 Sindicato Mexicano de Electricistas",
+       "capacity": 500
+      },
+      {
+       "name": "CEFOR Mexiquense",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Oceanía",
+       "capacity": 1000
+      },
+      {
+       "name": "CILESI",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Valentín González",
+       "capacity": 2500
+      },
+      {
+       "name": "Club RX",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Campos Zague",
+       "capacity": 500
+      },
+      {
+       "name": "Cuemanco",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Valentín González",
+       "capacity": 2500
+      },
+      {
+       "name": "Guerreros del Pacífico",
+       "city": "Chilpancingo",
+       "colors": null,
+       "stadium": "UAGro",
+       "capacity": 2000
+      },
+      {
+       "name": "Mineros Carranza CDMX",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Venustiano Carranza",
+       "capacity": 500,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Mineros CDMX",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Momoxco",
+       "capacity": 3500,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Olimpo (Città del Messico)",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "San Isidro",
+       "capacity": 1200
+      },
+      {
+       "name": "San José del Arenal",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Oceanía",
+       "capacity": 1000
+      },
+      {
+       "name": "Villa (Città del Messico)",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Momoxco",
+       "capacity": 3500
+      }
+     ]
+    },
+    {
+     "name": "Liga TDP Grupo 8",
+     "at": [
+      19.38,
+      -99.5
+     ],
+     "zona": "G8",
+     "retro": 2,
+     "fam": "G8",
+     "clubs": [
+      {
+       "name": "Ajolotes Lerma",
+       "city": "Lerma",
+       "colors": null,
+       "stadium": "Unidad Deportiva Lerma",
+       "capacity": 1000
+      },
+      {
+       "name": "Artesanos Huixquilucan",
+       "city": "Huixquilucan",
+       "colors": null,
+       "stadium": "Santos Degollado",
+       "capacity": 1000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Artesanos Metepec",
+       "city": "Metepec",
+       "colors": null,
+       "stadium": "La Hortaliza",
+       "capacity": 2000
+      },
+      {
+       "name": "CID Leones Negros Toluca",
+       "city": "Santa María Rayón",
+       "colors": null,
+       "stadium": "Unidad Deportiva Dionicio Cerón",
+       "capacity": 1000
+      },
+      {
+       "name": "Cordobés TDP",
+       "city": "Huixquilucan",
+       "colors": null,
+       "stadium": "Alberto Pérez Navarro",
+       "capacity": 3000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Estudiantes",
+       "city": "San Felipe del Progreso",
+       "colors": null,
+       "stadium": "Margarito Esquivel",
+       "capacity": 1000
+      },
+      {
+       "name": "Fuerza Mazahua",
+       "city": "San Antonio La Isla",
+       "colors": null,
+       "stadium": "Unidad Deportiva San Antonio La Isla",
+       "capacity": 1000
+      },
+      {
+       "name": "Guerreros Dorados",
+       "city": "San Pablo Autopan",
+       "colors": null,
+       "stadium": "San Pablo Autopan",
+       "capacity": 1000
+      },
+      {
+       "name": "Leones Huixquilucan",
+       "city": "Huixquilucan",
+       "colors": null,
+       "stadium": "Alberto Pérez Navarro",
+       "capacity": 3000
+      },
+      {
+       "name": "Luma Sports",
+       "city": "Villa Cuauhtémoc",
+       "colors": null,
+       "stadium": "Centro Deportivo y Cultural Las Peñas",
+       "capacity": 1000
+      },
+      {
+       "name": "Marlines",
+       "city": "Toluca",
+       "colors": null,
+       "stadium": "Unidad Deportiva Crisóforo Zárate Zúñiga",
+       "capacity": 1000
+      },
+      {
+       "name": "Deportivo Metepec",
+       "city": "Metepec",
+       "colors": null,
+       "stadium": "Jesús Lara",
+       "capacity": 1000
+      },
+      {
+       "name": "Orishas Tepeji",
+       "city": "Tepeji",
+       "colors": null,
+       "stadium": "Tepeji",
+       "capacity": 2000
+      },
+      {
+       "name": "Real Santa Fe",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Alameda Poniente",
+       "capacity": 1000
+      },
+      {
+       "name": "Real TM",
+       "city": "Huixquilucan",
+       "colors": null,
+       "stadium": "Santos Degollado",
+       "capacity": 1000
+      }
+     ]
+    },
+    {
+     "name": "Liga TDP Grupo 9",
+     "at": [
+      20.2,
+      -98.77
+     ],
+     "zona": "G9",
+     "retro": 2,
+     "fam": "G9",
+     "clubs": [
+      {
+       "name": "Águilas de Teotitihuacán",
+       "city": "San Martín de las Pirámides",
+       "colors": null,
+       "stadium": "Deportivo Braulio Romero",
+       "capacity": 1000
+      },
+      {
+       "name": "Alebrijes Teotihuacán",
+       "city": "San Juan Teotihuacán",
+       "colors": null,
+       "stadium": "Centro Deportivo Pascual",
+       "capacity": 1000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Atlético Hidalgo TDP",
+       "city": "Tezontepec",
+       "colors": null,
+       "stadium": "Palemón Tigres",
+       "capacity": 500,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Atlético de La Plata",
+       "city": "Mineral de la Reforma",
+       "colors": null,
+       "stadium": "Horacio Baños González",
+       "capacity": 1000
+      },
+      {
+       "name": "Atlético Sierra Hermosa",
+       "city": "Tecámac",
+       "colors": null,
+       "stadium": "Deportivo Sierra Hermosa",
+       "capacity": 1000
+      },
+      {
+       "name": "Bombarderos de Tecámac",
+       "city": "Tecámac",
+       "colors": null,
+       "stadium": "San Juan Bosco",
+       "capacity": 500
+      },
+      {
+       "name": "Centro de Talentos Volten",
+       "city": "Papalotla",
+       "colors": null,
+       "stadium": "Unidad Deportiva Papalotla",
+       "capacity": 1000
+      },
+      {
+       "name": "Héroes de Zaci Hidalgo",
+       "city": "Hueypoxtla",
+       "colors": null,
+       "stadium": "Guadalupe Nopala",
+       "capacity": 500,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Hidalguense",
+       "city": "Pachuca",
+       "colors": null,
+       "stadium": "Club Hidalguense",
+       "capacity": 600
+      },
+      {
+       "name": "Industriales de Altamira",
+       "city": "Altamira",
+       "colors": null,
+       "stadium": "Altamira",
+       "capacity": 9581
+      },
+      {
+       "name": "Jaiba Brava TDP",
+       "city": "Tampico",
+       "colors": null,
+       "stadium": "Tamaulipas",
+       "capacity": 19667,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Pachuca TDP",
+       "city": "San Agustín Tlaxiaca",
+       "colors": null,
+       "stadium": "Universidad del Fútbol",
+       "capacity": 1000,
+       "bTeam": true,
+       "parent": "Pachuca"
+      },
+      {
+       "name": "Santiago Tulantepec",
+       "city": "Pachuca",
+       "colors": null,
+       "stadium": "Club Hidalguense",
+       "capacity": 600
+      },
+      {
+       "name": "Soles de Teotihuacán",
+       "city": "San Juan Teotihuacán",
+       "colors": null,
+       "stadium": "Centro Deportivo Pascual",
+       "capacity": 1000
+      },
+      {
+       "name": "Toltecas Universidad CAPEC",
+       "city": "Tula",
+       "colors": null,
+       "stadium": "Parque 7 de Agosto",
+       "capacity": 1000
+      },
+      {
+       "name": "UFD Tuzos Pachuca",
+       "city": "San Agustín Tlaxiaca",
+       "colors": null,
+       "stadium": "Universidad del Fútbol",
+       "capacity": 1000,
+       "bTeam": true,
+       "parent": false
+      }
+     ]
+    },
+    {
+     "name": "Liga TDP Grupo 10",
+     "at": [
+      20.55,
+      -100.38
+     ],
+     "zona": "G10",
+     "retro": 2,
+     "fam": "G10",
+     "clubs": [
+      {
+       "name": "BFC (Querétaro)",
+       "city": "Querétaro",
+       "colors": null,
+       "stadium": "Olímpico Alameda",
+       "capacity": 4600
+      },
+      {
+       "name": "Cajeteros Celaya",
+       "city": "Celaya",
+       "colors": null,
+       "stadium": "Campo Municipal LUC",
+       "capacity": 1000
+      },
+      {
+       "name": "CEFOMH",
+       "city": "San Juan del Río",
+       "colors": null,
+       "stadium": "Unidad Deportiva Maquío",
+       "capacity": 1000
+      },
+      {
+       "name": "Celaya Linces",
+       "city": "Comonfort",
+       "colors": null,
+       "stadium": "Brígido Vargas",
+       "capacity": 4000
+      },
+      {
+       "name": "Estudiantes de Querétaro",
+       "city": "Querétaro",
+       "colors": null,
+       "stadium": "Escuela Normal de Querétaro",
+       "capacity": 1000
+      },
+      {
+       "name": "Fundadores El Marqués",
+       "city": "Santa Rosa",
+       "colors": null,
+       "stadium": "Parque Bicentenario",
+       "capacity": 2000
+      },
+      {
+       "name": "Instituto de Fútbol de Alta Competencia",
+       "city": "Santa Rosa",
+       "colors": null,
+       "stadium": "Parque Bicentenario",
+       "capacity": 2000
+      },
+      {
+       "name": "Inter de Querétaro",
+       "city": "Querétaro",
+       "colors": null,
+       "stadium": "Instituto Queretano Marista San Javier",
+       "capacity": 500
+      },
+      {
+       "name": "La Piedad Querétaro",
+       "city": "Querétaro",
+       "colors": null,
+       "stadium": "El Infiernillo",
+       "capacity": 1000
+      },
+      {
+       "name": "Lobos ULMX TDP",
+       "city": "Celaya",
+       "colors": null,
+       "stadium": "ULMX",
+       "capacity": 1200,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Metaleros de Zimapán",
+       "city": "Zimapán",
+       "colors": null,
+       "stadium": "Municipal Aloys Preisser",
+       "capacity": 1000
+      },
+      {
+       "name": "San Juan del Río",
+       "city": "San Juan del Río",
+       "colors": null,
+       "stadium": "Unidad Deportiva Norte",
+       "capacity": 1000
+      },
+      {
+       "name": "Titanes de Querétaro",
+       "city": "Querétaro",
+       "colors": null,
+       "stadium": "Instituto Queretano Marista San Javier",
+       "capacity": 500
+      },
+      {
+       "name": "Acámbaro",
+       "city": "Acámbaro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Liga TDP Grupo 11",
+     "at": [
+      19.89,
+      -101.82
+     ],
+     "zona": "G11",
+     "retro": 1,
+     "fam": "G11",
+     "clubs": [
+      {
+       "name": "Aguacateros CDU",
+       "city": "Uruapan",
+       "colors": null,
+       "stadium": "Unidad Deportiva Hermanos López Rayón",
+       "capacity": 5000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Atlético Morelia–UMSNH",
+       "city": "Morelia",
+       "colors": null,
+       "stadium": "Universitario UMSNH",
+       "capacity": 5000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Delfines de Abasolo",
+       "city": "Abasolo",
+       "colors": null,
+       "stadium": "Municipal de Abasolo",
+       "capacity": 1500
+      },
+      {
+       "name": "Deportivo Sahuayo",
+       "city": "Sahuayo",
+       "colors": null,
+       "stadium": "Unidad Deportiva Francisco García Vilchis",
+       "capacity": 1500
+      },
+      {
+       "name": "Deportivo Zamora",
+       "city": "Zamora",
+       "colors": null,
+       "stadium": "Unidad Deportiva El Chamizal",
+       "capacity": 5000
+      },
+      {
+       "name": "Furia Azul",
+       "city": "Pátzcuaro",
+       "colors": null,
+       "stadium": "Furia Azul",
+       "capacity": 3000
+      },
+      {
+       "name": "Guerreros Zacapu",
+       "city": "Zacapu",
+       "colors": null,
+       "stadium": "Cancha LunaGriss",
+       "capacity": 500
+      },
+      {
+       "name": "La Piedad Imperial",
+       "city": "La Piedad",
+       "colors": null,
+       "stadium": "Club Azteca",
+       "capacity": 1000
+      },
+      {
+       "name": "Purépechas",
+       "city": "Morelia",
+       "colors": null,
+       "stadium": "Venustiano Carranza",
+       "capacity": 17000
+      }
+     ]
+    },
+    {
+     "name": "Liga TDP Grupo 12",
+     "at": [
+      21.46,
+      -101.77
+     ],
+     "zona": "G12",
+     "retro": 2,
+     "fam": "G12",
+     "clubs": [
+      {
+       "name": "Atlético ECCA",
+       "city": "León",
+       "colors": null,
+       "stadium": "Parque Metropolitano",
+       "capacity": 500
+      },
+      {
+       "name": "Brujas Soccer",
+       "city": "Villa de Arriaga",
+       "colors": null,
+       "stadium": "Unidad Deportiva 7 de Mayo",
+       "capacity": 1000
+      },
+      {
+       "name": "Cefor Promotora San Luis",
+       "city": "Soledad de Graciano Sánchez",
+       "colors": null,
+       "stadium": "Unidad Deportiva 21 de Marzo",
+       "capacity": 7000
+      },
+      {
+       "name": "Centro Especializado de Fútbolistas LU",
+       "city": "León",
+       "colors": null,
+       "stadium": "Parque Metropolitano",
+       "capacity": 500
+      },
+      {
+       "name": "Empresarios del Rincón",
+       "city": "León",
+       "colors": null,
+       "stadium": "CODE Las Joyas",
+       "capacity": 1000
+      },
+      {
+       "name": "Gorilas",
+       "city": "León",
+       "colors": null,
+       "stadium": "Instituto Oviedo Náutico",
+       "capacity": 800
+      },
+      {
+       "name": "León GEN",
+       "city": "Lagos de Moreno",
+       "colors": null,
+       "stadium": "La Esmeralda Club León",
+       "capacity": 2000,
+       "bTeam": true,
+       "parent": "Club León"
+      },
+      {
+       "name": "Leyendas",
+       "city": "Guanajuato",
+       "colors": null,
+       "stadium": "Unidad Deportiva Nieto Piña",
+       "capacity": 1000
+      },
+      {
+       "name": "Magos del Rincón",
+       "city": "San Francisco del Rincón",
+       "colors": null,
+       "stadium": "Domingo Velázquez",
+       "capacity": 3500
+      },
+      {
+       "name": "Mineros de Zacatecas TDP",
+       "city": "Zacatecas",
+       "colors": null,
+       "stadium": "Unidad Deportiva Guadalupe",
+       "capacity": 1000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Necaxa TDP",
+       "city": "Aguascalientes",
+       "colors": null,
+       "stadium": "Casa Club Necaxa",
+       "capacity": 1000,
+       "bTeam": true,
+       "parent": "Necaxa"
+      },
+      {
+       "name": "Pabellón",
+       "city": "Aguascalientes",
+       "colors": null,
+       "stadium": "Ferrocarrilero",
+       "capacity": 1000
+      },
+      {
+       "name": "Santa Ana del Conde",
+       "city": "Santa Ana del Conde",
+       "colors": null,
+       "stadium": "El Roble",
+       "capacity": 500
+      },
+      {
+       "name": "Trinca de Mi Vida",
+       "city": "Abasolo",
+       "colors": null,
+       "stadium": "Campo Fertijoaquín",
+       "capacity": 500
+      },
+      {
+       "name": "Tuzos UAZ",
+       "city": "Zacatecas",
+       "colors": null,
+       "stadium": "Universitario Unidad Deportiva Norte",
+       "capacity": 5000
+      },
+      {
+       "name": "Irapuato",
+       "city": "Irapuato",
+       "colors": null,
+       "stadium": "Sergio León Chávez",
+       "capacity": 25000
+      }
+     ]
+    },
+    {
+     "name": "Liga TDP Grupo 13",
+     "at": [
+      20.61,
+      -103.17
+     ],
+     "zona": "G13",
+     "retro": 2,
+     "fam": "G13",
+     "clubs": [
+      {
+       "name": "ACF Zapotlanejo TDP",
+       "city": "Zapotlanejo",
+       "colors": null,
+       "stadium": "Miguel Hidalgo",
+       "capacity": 1800,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Agaveros",
+       "city": "Tlajomulco de Zúñiga",
+       "colors": null,
+       "stadium": "Deportivo Rincón del Zurdo",
+       "capacity": 500
+      },
+      {
+       "name": "Alfarero de Tlaquepaque",
+       "city": "Tlaquepaque",
+       "colors": null,
+       "stadium": "Parque Liberación",
+       "capacity": 500
+      },
+      {
+       "name": "Aves Blancas",
+       "city": "Tepatitlán de Morelos",
+       "colors": null,
+       "stadium": "Corredor Industrial",
+       "capacity": 1200
+      },
+      {
+       "name": "Charales de Chapala",
+       "city": "Chapala",
+       "colors": null,
+       "stadium": "Municipal Juan Rayo",
+       "capacity": 1200
+      },
+      {
+       "name": "Gorilas de Juanacatlán",
+       "city": "Juanacatlán",
+       "colors": null,
+       "stadium": "Club Juanacatlán",
+       "capacity": 800,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Grizzly",
+       "city": "El Salto",
+       "colors": null,
+       "stadium": "Club Deportivo Río Grande",
+       "capacity": 500
+      },
+      {
+       "name": "Jabalís Mirasol",
+       "city": "Capilla de Guadalupe",
+       "colors": null,
+       "stadium": "Finés",
+       "capacity": 1000
+      },
+      {
+       "name": "Leones Negros UdeG TDP",
+       "city": "Zapopan",
+       "colors": null,
+       "stadium": "Club Deportivo U. de G.",
+       "capacity": 3000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Nacional (Tlaquepaque)",
+       "city": "Tlaquepaque",
+       "colors": null,
+       "stadium": "Unidad Deportiva Froc",
+       "capacity": 1000
+      },
+      {
+       "name": "Tapatíos Soccer",
+       "city": "Zapopan",
+       "colors": null,
+       "stadium": "Centro de Alto Rendimiento Tapatíos",
+       "capacity": 1000
+      },
+      {
+       "name": "Tepatitlán TDP",
+       "city": "Tepatitlán de Morelos",
+       "colors": null,
+       "stadium": "Gregorio \"Tepa\" Gómez",
+       "capacity": 8085,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Ayense",
+       "city": "Ayotlán",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Liga TDP Grupo 14",
+     "at": [
+      20.16,
+      -103.67
+     ],
+     "zona": "G14",
+     "retro": 1,
+     "fam": "G14",
+     "clubs": [
+      {
+       "name": "Atlético Cuauhtémoc",
+       "city": "Cuauhtémoc",
+       "colors": null,
+       "stadium": "Unidad Deportiva Cuauhtémoc",
+       "capacity": 1000
+      },
+      {
+       "name": "Atlético Punto Sur",
+       "city": "Tlajomulco de Zúñiga",
+       "colors": null,
+       "stadium": "Campos Punto Sur",
+       "capacity": 500
+      },
+      {
+       "name": "CAFESSA",
+       "city": "Tlajomulco de Zúñiga",
+       "colors": null,
+       "stadium": "Unidad Deportiva Mariano Otero",
+       "capacity": 3000
+      },
+      {
+       "name": "Caja Oblatos",
+       "city": "Zapopan",
+       "colors": null,
+       "stadium": "Optimum Club",
+       "capacity": 500
+      },
+      {
+       "name": "CAR Toros",
+       "city": "Tlajomulco de Zúñiga",
+       "colors": null,
+       "stadium": "Club Pumitas Arceo",
+       "capacity": 500
+      },
+      {
+       "name": "Deportivo El Grullo",
+       "city": "El Grullo",
+       "colors": null,
+       "stadium": "Agustín Peregrina",
+       "capacity": 1000
+      },
+      {
+       "name": "Deportivo Purificación",
+       "city": "Villa Purificación",
+       "colors": null,
+       "stadium": "Unidad Deportiva Villa Purificación",
+       "capacity": 1000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Elite Darka",
+       "city": "Zapopan",
+       "colors": null,
+       "stadium": "Optimum Club",
+       "capacity": 500
+      },
+      {
+       "name": "Gambeta",
+       "city": "Guadalajara",
+       "colors": null,
+       "stadium": "Club Deportivo San Rafael",
+       "capacity": 1000
+      },
+      {
+       "name": "Loros UdeC",
+       "city": "Colima",
+       "colors": null,
+       "stadium": "Olímpico Universitario de Colima",
+       "capacity": 11812,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Progreso de Cocula",
+       "city": "Cocula",
+       "colors": null,
+       "stadium": "Hércules 77",
+       "capacity": 1000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Real Ánimas de Sayula",
+       "city": "Sayula",
+       "colors": null,
+       "stadium": "Gustavo Díaz Ordaz",
+       "capacity": 4000
+      }
+     ]
+    },
+    {
+     "name": "Liga TDP Grupo 15",
+     "at": [
+      20.65,
+      -103.47
+     ],
+     "zona": "G15",
+     "retro": 1,
+     "fam": "G15",
+     "clubs": [
+      {
+       "name": "Atlético Tesistán",
+       "city": "Zapopan",
+       "colors": null,
+       "stadium": "Club Pumas Tesistán",
+       "capacity": 500
+      },
+      {
+       "name": "Deportivo Fuerza Huracán",
+       "city": "San Isidro Mazatepec",
+       "colors": null,
+       "stadium": "La Fortaleza",
+       "capacity": 1000
+      },
+      {
+       "name": "Diablos Tesistán",
+       "city": "Zapopan",
+       "colors": null,
+       "stadium": "Club Diablos Tesistán",
+       "capacity": 1000
+      },
+      {
+       "name": "Eibar Mexiko",
+       "city": "Tlajomulco de Zúñiga",
+       "colors": null,
+       "stadium": "Quinta Fátima",
+       "capacity": 500,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Gallos Viejos",
+       "city": "Zapopan",
+       "colors": null,
+       "stadium": "Nápoles FC",
+       "capacity": 500
+      },
+      {
+       "name": "GDL United",
+       "city": "Zapopan",
+       "colors": null,
+       "stadium": "Centro de Alto Rendimiento Tapatíos",
+       "capacity": 1000
+      },
+      {
+       "name": "Guadalajara TDP",
+       "city": "Zapopan",
+       "colors": null,
+       "stadium": "Chivas Gigantera 1",
+       "capacity": 500,
+       "bTeam": true,
+       "parent": "Guadalajara (Chivas)"
+      },
+      {
+       "name": "Legado del Centenario",
+       "city": "Guadalajara",
+       "colors": null,
+       "stadium": "Unidad Deportiva Cuauhtémoc",
+       "capacity": 1000
+      },
+      {
+       "name": "Oro (Ameca)",
+       "city": "Ameca",
+       "colors": null,
+       "stadium": "Núcleo Deportivo y de Espectáculos Ameca",
+       "capacity": 6000
+      },
+      {
+       "name": "Sporting AKD",
+       "city": "Zapopan",
+       "colors": null,
+       "stadium": "Nápoles FC",
+       "capacity": 500
+      },
+      {
+       "name": "Tecos",
+       "city": "Zapopan",
+       "colors": null,
+       "stadium": "Distrito UAG",
+       "capacity": 1000
+      },
+      {
+       "name": "Tornados Tlaquepaque",
+       "city": "Tlajomulco de Zúñiga",
+       "colors": null,
+       "stadium": "Club Pumitas Arceo",
+       "capacity": 500,
+       "bTeam": true,
+       "parent": false
+      }
+     ]
+    },
+    {
+     "name": "Liga TDP Grupo 16",
+     "at": [
+      21.58,
+      -104.98
+     ],
+     "zona": "G16",
+     "retro": 0,
+     "fam": "G16",
+     "clubs": [
+      {
+       "name": "Atlético Acaponeta",
+       "city": "Acaponeta",
+       "colors": null,
+       "stadium": "Unidad Deportiva Acaponeta",
+       "capacity": 1000
+      },
+      {
+       "name": "Atlético Nayarit",
+       "city": "Tepic",
+       "colors": null,
+       "stadium": "Hilario \"Diablo\" Díaz",
+       "capacity": 1000
+      },
+      {
+       "name": "Dorados de Sinaloa TDP",
+       "city": "Mazatlán",
+       "colors": null,
+       "stadium": "Cancha Anexa Estadio El Encanto",
+       "capacity": 1000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Halcones de Nayarit",
+       "city": "Tepic",
+       "colors": null,
+       "stadium": "Halcones",
+       "capacity": 1000
+      },
+      {
+       "name": "Naayari",
+       "city": "Tepic",
+       "colors": null,
+       "stadium": "Ejido 6 de Enero",
+       "capacity": 500
+      },
+      {
+       "name": "Puerto Vallarta",
+       "city": "Bahía de Banderas",
+       "colors": null,
+       "stadium": "Ciudad Deportiva San José del Valle",
+       "capacity": 4000
+      },
+      {
+       "name": "Real Refineros CDS",
+       "city": "Tlajomulco de Zúñiga",
+       "colors": null,
+       "stadium": "Complejo Deportivo Bari",
+       "capacity": 500
+      },
+      {
+       "name": "Sufacen Tepic",
+       "city": "Tepic",
+       "colors": null,
+       "stadium": "Club Deportivo Sufacen",
+       "capacity": 1000
+      },
+      {
+       "name": "Tigres de Álica TDP",
+       "city": "Tepic",
+       "colors": null,
+       "stadium": "Nicolás Álvarez Ortega",
+       "capacity": 12271,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "VADS",
+       "city": "Tepic",
+       "colors": null,
+       "stadium": "Halcones",
+       "capacity": 1000
+      },
+      {
+       "name": "Xalisco",
+       "city": "Xalisco",
+       "colors": null,
+       "stadium": "Unidad Deportiva Landareñas",
+       "capacity": 1500
+      }
+     ]
+    },
+    {
+     "name": "Liga TDP Grupo 17",
+     "at": [
+      25.53,
+      -100.92
+     ],
+     "zona": "G17",
+     "retro": 2,
+     "fam": "G17",
+     "clubs": [
+      {
+       "name": "Académicos de la SEED",
+       "city": "Gómez Palacio",
+       "colors": null,
+       "stadium": "Unidad Deportiva Francisco Gómez Palacio",
+       "capacity": 4000
+      },
+      {
+       "name": "Cadereyta",
+       "city": "Cadereyta",
+       "colors": null,
+       "stadium": "Clemente Salinas Netro",
+       "capacity": 1000
+      },
+      {
+       "name": "Calor Torreón",
+       "city": "Ciudad Lerdo",
+       "colors": null,
+       "stadium": "Polideportivo Lerdo 2024",
+       "capacity": 1000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Correcaminos UAT TDP",
+       "city": "Ciudad Victoria",
+       "colors": null,
+       "stadium": "Eugenio Alvizo Porras",
+       "capacity": 5000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Cuervos Tec Nuevo León",
+       "city": "Guadalupe",
+       "colors": null,
+       "stadium": "Instituto Tecnológico de Nuevo León",
+       "capacity": 1000
+      },
+      {
+       "name": "Escobedo (General Escobedo)",
+       "city": "General Escobedo",
+       "colors": null,
+       "stadium": "Deportivo Lázaro Cárdenas",
+       "capacity": 1000
+      },
+      {
+       "name": "Guerreros Reynosa",
+       "city": "Reynosa",
+       "colors": null,
+       "stadium": "Unidad Deportiva Solidaridad",
+       "capacity": 15000
+      },
+      {
+       "name": "Halcones de Saltillo",
+       "city": "Saltillo",
+       "colors": null,
+       "stadium": "Olímpico Francisco I. Madero",
+       "capacity": 7000
+      },
+      {
+       "name": "Inter Nuevo León",
+       "city": "San Pedro Garza García",
+       "colors": null,
+       "stadium": "Sporti Valle Poniente",
+       "capacity": 500
+      },
+      {
+       "name": "Irritilas",
+       "city": "San Pedro",
+       "colors": null,
+       "stadium": "Quinta Ximena",
+       "capacity": 1000
+      },
+      {
+       "name": "Leones de Nuevo León",
+       "city": "Guadalupe",
+       "colors": null,
+       "stadium": "CEDEREG",
+       "capacity": 1000
+      },
+      {
+       "name": "Nuevo León",
+       "city": "San Nicolás de los Garza",
+       "colors": null,
+       "stadium": "Unidad Deportiva Oriente",
+       "capacity": 1000
+      },
+      {
+       "name": "Real Apodaca TDP",
+       "city": "Apodaca",
+       "colors": null,
+       "stadium": "Centenario del Ejército Mexicano",
+       "capacity": 2000,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Santiago TDP",
+       "city": "Santiago",
+       "colors": null,
+       "stadium": "FCD El Barrial",
+       "capacity": 1300,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "T-Rex de Ramos Arizpe",
+       "city": "Ramos Arizpe",
+       "colors": null,
+       "stadium": "Unidad Deportiva Ramos Arizpe",
+       "capacity": 1000
+      },
+      {
+       "name": "Saltillo Soccer",
+       "city": "Saltillo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Internacional Laguna",
+       "city": "Torreón",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "Liga TDP Grupo 18",
+     "at": [
+      30.68,
+      -111.75
+     ],
+     "zona": "G18",
+     "retro": 1,
+     "fam": "G18",
+     "clubs": [
+      {
+       "name": "Atlético Tijuana",
+       "city": "Tijuana",
+       "colors": null,
+       "stadium": "Unidad Deportiva Reforma",
+       "capacity": 1000
+      },
+      {
+       "name": "Cachanillas",
+       "city": "Mexicali",
+       "colors": null,
+       "stadium": "Campo Necaxa",
+       "capacity": 1000
+      },
+      {
+       "name": "Cobras Fut Premier",
+       "city": "Ciudad Juárez",
+       "colors": null,
+       "stadium": "20 de Noviembre",
+       "capacity": 2500
+      },
+      {
+       "name": "Datileros de San Luis RC",
+       "city": "San Luis Río Colorado",
+       "colors": null,
+       "stadium": "El Musical",
+       "capacity": 1000
+      },
+      {
+       "name": "Delfines Baja",
+       "city": "Tecate",
+       "colors": null,
+       "stadium": "Campo Los Encinos",
+       "capacity": 1000
+      },
+      {
+       "name": "Etchojoa",
+       "city": "Etchojoa",
+       "colors": null,
+       "stadium": "Trigueros",
+       "capacity": 1500
+      },
+      {
+       "name": "La Tribu de Ciudad Juárez",
+       "city": "Ciudad Juárez",
+       "colors": null,
+       "stadium": "Complejo La Tribu",
+       "capacity": 500
+      },
+      {
+       "name": "Obson Dynamo",
+       "city": "Ciudad Obregón",
+       "colors": null,
+       "stadium": "Hundido ITSON",
+       "capacity": 2000
+      },
+      {
+       "name": "Soles de Sonora",
+       "city": "Hermosillo",
+       "colors": null,
+       "stadium": "Miguel Castro Servín",
+       "capacity": 4000
+      },
+      {
+       "name": "Sporting de Sonora",
+       "city": "Nogales (Sonora)",
+       "colors": null,
+       "stadium": "Jesús \"JEGAR\" García",
+       "capacity": 1000
+      },
+      {
+       "name": "Xolos Hermosillo",
+       "city": "Hermosillo",
+       "colors": null,
+       "stadium": "Miguel Castro Servín",
+       "capacity": 4000,
+       "bTeam": true,
+       "parent": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 5,
+   "name": "Ligas estatales amateur",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "Ligas estatales zona 1 · 1",
+     "at": [
+      20.13,
+      -90.39
+     ],
+     "zona": "G1",
+     "retro": 0,
+     "fam": "G1",
+     "clubs": [
+      {
+       "name": "Carmen",
+       "city": "Ciudad del Carmen",
+       "colors": null,
+       "stadium": "UNACAR Campus I",
+       "capacity": 1000
+      },
+      {
+       "name": "ISG Sport",
+       "city": "Ciudad del Carmen",
+       "colors": null,
+       "stadium": "Unidad Deportiva 20 de Noviembre",
+       "capacity": 1000
+      },
+      {
+       "name": "Pampaneros de Champotón",
+       "city": "Champotón",
+       "colors": null,
+       "stadium": "Nou Camp Champotón",
+       "capacity": 1000
+      },
+      {
+       "name": "Campeche",
+       "city": "Campeche",
+       "colors": null,
+       "stadium": "La Muralla de Kin-Ha",
+       "capacity": 500
+      },
+      {
+       "name": "Delfines Márquez",
+       "city": "Campeche",
+       "colors": null,
+       "stadium": "Francisco Márquez Segovia",
+       "capacity": 500
+      },
+      {
+       "name": "CEFOR Mérida",
+       "city": "Maxcanú",
+       "colors": null,
+       "stadium": "Las Tres Cruces",
+       "capacity": 1000
+      },
+      {
+       "name": "Mayas",
+       "city": "Hunucmá",
+       "colors": null,
+       "stadium": "Unidad Deportiva Solidaridad",
+       "capacity": 1000
+      },
+      {
+       "name": "Progreso",
+       "city": "Progreso",
+       "colors": null,
+       "stadium": "20 de Noviembre",
+       "capacity": 3000
+      },
+      {
+       "name": "Cantera Venados",
+       "city": "Mérida",
+       "colors": null,
+       "stadium": "Carlos Iturralde",
+       "capacity": 15087
+      },
+      {
+       "name": "Mur (Motul)",
+       "city": "Motul",
+       "colors": null,
+       "stadium": "Unidad Deportiva Carrillo Puerto",
+       "capacity": 1000
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 1 · 2",
+     "at": [
+      20.15,
+      -87.78
+     ],
+     "zona": "G1",
+     "retro": 0,
+     "fam": "G1",
+     "clubs": [
+      {
+       "name": "Mayas Hunucmá",
+       "city": "Telchac Pueblo",
+       "colors": null,
+       "stadium": "Campo San Pedro Telchac",
+       "capacity": 300
+      },
+      {
+       "name": "Mons Calpe Azucareros",
+       "city": "Javier Rojo Gómez",
+       "colors": null,
+       "stadium": "Unidad Deportiva Azucareros",
+       "capacity": 500
+      },
+      {
+       "name": "Tigrillos de Chetumal",
+       "city": "Chetumal",
+       "colors": null,
+       "stadium": "José López Portillo",
+       "capacity": 6600
+      },
+      {
+       "name": "Yucatán",
+       "city": "Valladolid",
+       "colors": null,
+       "stadium": "Coronel Claudio Alcocer",
+       "capacity": 2000
+      },
+      {
+       "name": "Tulum",
+       "city": "Tulum",
+       "colors": null,
+       "stadium": "Héctor Díaz de la Peña",
+       "capacity": 2000
+      },
+      {
+       "name": "Puerto Aventuras",
+       "city": "Puerto Aventuras",
+       "colors": null,
+       "stadium": "Unidad Deportiva Puerto Maya",
+       "capacity": 1000
+      },
+      {
+       "name": "Atlético Quintanarroense",
+       "city": "Playa del Carmen",
+       "colors": null,
+       "stadium": "Sindicato de Taxistas Lázaro Cárdenas",
+       "capacity": 1000
+      },
+      {
+       "name": "Cozumel Tres Toños",
+       "city": "San Miguel de Cozumel",
+       "colors": null,
+       "stadium": "Unidad Deportiva Bicentenario",
+       "capacity": 2000
+      },
+      {
+       "name": "Zorros Puerto Morelos",
+       "city": "Puerto Morelos",
+       "colors": null,
+       "stadium": "Unidad Deportiva Colonia Pescadores",
+       "capacity": 1200
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 2",
+     "at": [
+      16.58,
+      -93.73
+     ],
+     "zona": "G2",
+     "retro": 0,
+     "fam": "G2",
+     "clubs": [
+      {
+       "name": "Búhos de Oaxaca",
+       "city": "Oaxaca",
+       "colors": null,
+       "stadium": "Deportivo Ramos",
+       "capacity": 1000
+      },
+      {
+       "name": "Universidad Euroamericana",
+       "city": "Oaxaca",
+       "colors": null,
+       "stadium": "Parque Primavera",
+       "capacity": 1000
+      },
+      {
+       "name": "Tehuantepec",
+       "city": "Tehuantepec",
+       "colors": null,
+       "stadium": "Unidad Deportiva Guiengola",
+       "capacity": 5000
+      },
+      {
+       "name": "Porteños",
+       "city": "Salina Cruz",
+       "colors": null,
+       "stadium": "Heriberto Kehoe Vincent",
+       "capacity": 2000
+      },
+      {
+       "name": "Atlético Ixtepec",
+       "city": "Ixtepec",
+       "colors": null,
+       "stadium": "Brena Torres",
+       "capacity": 1000
+      },
+      {
+       "name": "Tenguayacos de Malpaso",
+       "city": "Raudales Malpaso",
+       "colors": null,
+       "stadium": "Lic. Adolfo López Mateos",
+       "capacity": 1000
+      },
+      {
+       "name": "Garra Fraylesca",
+       "city": "Villaflores",
+       "colors": null,
+       "stadium": "Lic. Miguel Tamayo Guzmán",
+       "capacity": 1000
+      },
+      {
+       "name": "Estudiantes del COBACH",
+       "city": "Tuxtla Gutiérrez",
+       "colors": null,
+       "stadium": "Víctor Manuel Reyna",
+       "capacity": 29001
+      },
+      {
+       "name": "Cefori Cocodrilos",
+       "city": "Villahermosa",
+       "colors": null,
+       "stadium": "Olímpico de Villahermosa",
+       "capacity": 12000
+      },
+      {
+       "name": "UNICACH",
+       "city": "Acala",
+       "colors": null,
+       "stadium": "Prof. Romeo González Espinoza",
+       "capacity": 1000
+      },
+      {
+       "name": "Profutsoccer",
+       "city": "San Cristóbal de las Casas",
+       "colors": null,
+       "stadium": "Municipal de San Cristóbal de las Casas",
+       "capacity": 4000
+      },
+      {
+       "name": "Cafetaleros de Tapachula",
+       "city": "Tapachula",
+       "colors": null,
+       "stadium": "Olímpico de Tapachula",
+       "capacity": 18017
+      },
+      {
+       "name": "Cafetaleros de Chiapas",
+       "city": "Motozintla",
+       "colors": null,
+       "stadium": "El Copal",
+       "capacity": 3000
+      },
+      {
+       "name": "Jaguares Negros UDS",
+       "city": "Comitán de Domínguez",
+       "colors": null,
+       "stadium": "Roberto Ortíz Solís",
+       "capacity": 2000
+      },
+      {
+       "name": "Saraguatos de Palenque",
+       "city": "Palenque",
+       "colors": null,
+       "stadium": "Rey Pakal",
+       "capacity": 1000
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 3 · 1",
+     "at": [
+      19.76,
+      -97.21
+     ],
+     "zona": "G3",
+     "retro": 0,
+     "fam": "G3",
+     "clubs": [
+      {
+       "name": "Atlético Poza Rica",
+       "city": "Poza Rica",
+       "colors": null,
+       "stadium": "18 de Marzo",
+       "capacity": 2000
+      },
+      {
+       "name": "Petroleros de Poza Rica",
+       "city": "Poza Rica",
+       "colors": null,
+       "stadium": "Heriberto Jara Corona",
+       "capacity": 10000
+      },
+      {
+       "name": "Poza Rica",
+       "city": "Poza Rica",
+       "colors": null,
+       "stadium": "Heriberto Jara Corona",
+       "capacity": 10000
+      },
+      {
+       "name": "Tuxpan",
+       "city": "Tuxpan",
+       "colors": null,
+       "stadium": "Álvaro Lorenzo Fernández",
+       "capacity": 5000
+      },
+      {
+       "name": "Papanes de Papantla",
+       "city": "Papantla",
+       "colors": null,
+       "stadium": "Tlahuanapan",
+       "capacity": 1000
+      },
+      {
+       "name": "Papantla",
+       "city": "Papantla",
+       "colors": null,
+       "stadium": "Fénix Solidaridad",
+       "capacity": 3000
+      },
+      {
+       "name": "Académicos UGM",
+       "city": "Orizaba",
+       "colors": null,
+       "stadium": "Universitario UGM",
+       "capacity": 1500
+      },
+      {
+       "name": "Albinegros de Orizaba",
+       "city": "Orizaba",
+       "colors": null,
+       "stadium": "UGM Nogales",
+       "capacity": 1500
+      },
+      {
+       "name": "Bravos Caballeros",
+       "city": "Coscomatepec",
+       "colors": null,
+       "stadium": "Unidad Deportiva \"El Huatusquito\"",
+       "capacity": 1000
+      },
+      {
+       "name": "Fuertes de Fortín",
+       "city": "Fortín de las Flores",
+       "colors": null,
+       "stadium": "Unidad Deportiva Eliezer Morales",
+       "capacity": 2000
+      },
+      {
+       "name": "Toros Real Xalapa",
+       "city": "Huatusco",
+       "colors": null,
+       "stadium": "Colegio Americano Xalapa",
+       "capacity": 1000
+      },
+      {
+       "name": "Cafetaleros de Córdoba",
+       "city": "Córdoba",
+       "colors": null,
+       "stadium": "Rafael Murillo Vidal",
+       "capacity": 3800
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 3 · 2",
+     "at": [
+      19.1,
+      -96.48
+     ],
+     "zona": "G3",
+     "retro": 0,
+     "fam": "G3",
+     "clubs": [
+      {
+       "name": "Atlante Xalapa",
+       "city": "Xalapa Enríquez",
+       "colors": null,
+       "stadium": "Unidad Deportiva UV Campus CAD",
+       "capacity": 1000
+      },
+      {
+       "name": "Atlético Hilanderos",
+       "city": "Xalapa Enríquez",
+       "colors": null,
+       "stadium": "USBI",
+       "capacity": 4000
+      },
+      {
+       "name": "Chileros XL",
+       "city": "Xalapa",
+       "colors": null,
+       "stadium": "Antonio M. Quirasco",
+       "capacity": 2000
+      },
+      {
+       "name": "Toros Xalapa",
+       "city": "Xalapa",
+       "colors": null,
+       "stadium": "Antonio M. Quirasco",
+       "capacity": 2000
+      },
+      {
+       "name": "Xalapa 777",
+       "city": "Xalapa Enríquez",
+       "colors": null,
+       "stadium": "USBI",
+       "capacity": 4000
+      },
+      {
+       "name": "Venados de Misantla",
+       "city": "Misantla",
+       "colors": null,
+       "stadium": "Unidad Deportiva El Zotoluco",
+       "capacity": 1000
+      },
+      {
+       "name": "Azucareros de Tezonapa",
+       "city": "Tezonapa",
+       "colors": null,
+       "stadium": "Unidad Deportiva Ernesto Jácome Pérez",
+       "capacity": 1000
+      },
+      {
+       "name": "Tierra Blanca",
+       "city": "Tierra Blanca",
+       "colors": null,
+       "stadium": "La Masa",
+       "capacity": 1000
+      },
+      {
+       "name": "Toros de Jamapa",
+       "city": "Jamapa",
+       "colors": null,
+       "stadium": "Unidad Deportiva Los Cachorros",
+       "capacity": 1000
+      },
+      {
+       "name": "Atlético Tibu",
+       "city": "Alvarado",
+       "colors": null,
+       "stadium": "Unidad Deportiva Miguel Alemán",
+       "capacity": 1000
+      },
+      {
+       "name": "Piratas de Alvarado",
+       "city": "Alvarado",
+       "colors": null,
+       "stadium": "Unidad Deportiva Miguel Alemán Valdés",
+       "capacity": 1500
+      },
+      {
+       "name": "Atlético Isla",
+       "city": "Isla",
+       "colors": null,
+       "stadium": "Campo Municipal de Isla",
+       "capacity": 1000
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 4 · 1",
+     "at": [
+      18.84,
+      -99.11
+     ],
+     "zona": "G4",
+     "retro": 0,
+     "fam": "G4",
+     "clubs": [
+      {
+       "name": "Alacranes de Puente de Ixtla",
+       "city": "Puente de Ixtla",
+       "colors": null,
+       "stadium": "Lino Espín",
+       "capacity": 1000
+      },
+      {
+       "name": "Atlético Cuernavaca",
+       "city": "Cuernavaca",
+       "colors": null,
+       "stadium": "La Escuelita Xochitepec",
+       "capacity": 1000
+      },
+      {
+       "name": "Atlético Real Morelos",
+       "city": "Cuernavaca",
+       "colors": null,
+       "stadium": "Deportivo La Lagunilla",
+       "capacity": 1000
+      },
+      {
+       "name": "Atlético Real del Puente",
+       "city": "Xochitepec",
+       "colors": null,
+       "stadium": "Ejido Real del Puente",
+       "capacity": 1000
+      },
+      {
+       "name": "Caudillos de Morelos",
+       "city": "Chiconcuac",
+       "colors": null,
+       "stadium": "Unidad Deportiva Chiconcuac",
+       "capacity": 1000
+      },
+      {
+       "name": "Cefort Toros",
+       "city": "Tezoyuca",
+       "colors": null,
+       "stadium": "Unidad Deportiva Vidal Peralta",
+       "capacity": 1000
+      },
+      {
+       "name": "Juniors Vidal Peralta",
+       "city": "Tezoyuca",
+       "colors": null,
+       "stadium": "Unidad Deportiva Vidal Peralta",
+       "capacity": 1000
+      },
+      {
+       "name": "Caudillos Zapata",
+       "city": "Emiliano Zapata",
+       "colors": null,
+       "stadium": "General Emiliano Zapata",
+       "capacity": 2000
+      },
+      {
+       "name": "Académicos Jojutla",
+       "city": "Jojutla",
+       "colors": null,
+       "stadium": "Unidad Deportiva La Perseverancia",
+       "capacity": 1000
+      },
+      {
+       "name": "Arroceros Jojutla",
+       "city": "Jojutla",
+       "colors": null,
+       "stadium": "Unidad Deportiva La Perseverancia",
+       "capacity": 1000
+      },
+      {
+       "name": "JFS Yautepec",
+       "city": "Yautepec",
+       "colors": null,
+       "stadium": "Unidad Deportiva San Carlos",
+       "capacity": 1000
+      },
+      {
+       "name": "Tigres Yautepec",
+       "city": "Yautepec",
+       "colors": null,
+       "stadium": "Unidad Deportiva San Carlos",
+       "capacity": 1500
+      },
+      {
+       "name": "Oaxtepec",
+       "city": "Oaxtepec",
+       "colors": null,
+       "stadium": "Olímpico Centro Vacacional IMSS",
+       "capacity": 9000
+      },
+      {
+       "name": "Star Club",
+       "city": "Santa Ana Nopalucan",
+       "colors": null,
+       "stadium": "U.D. Santa Ana Nopalucan",
+       "capacity": 500
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 4 · 2",
+     "at": [
+      19.27,
+      -98.15
+     ],
+     "zona": "G4",
+     "retro": 0,
+     "fam": "G4",
+     "clubs": [
+      {
+       "name": "Guerreros de Cholula",
+       "city": "San Andrés Cholula",
+       "colors": null,
+       "stadium": "Deportivo Cholula",
+       "capacity": 1000
+      },
+      {
+       "name": "Alpha",
+       "city": "Puebla",
+       "colors": null,
+       "stadium": "Club Alpha Cancha 3",
+       "capacity": 600
+      },
+      {
+       "name": "Guerreros de Puebla",
+       "city": "Puebla",
+       "colors": null,
+       "stadium": "Unidad Deportiva Mario Vázquez Raña",
+       "capacity": 800
+      },
+      {
+       "name": "Lobos Chapultepec",
+       "city": "Puebla",
+       "colors": null,
+       "stadium": "Campo Filial Toluca Puebla",
+       "capacity": 500
+      },
+      {
+       "name": "Los Ángeles",
+       "city": "Puebla",
+       "colors": null,
+       "stadium": "Unidad Deportiva Mario Vázquez Raña",
+       "capacity": 800
+      },
+      {
+       "name": "SEP Puebla",
+       "city": "Puebla",
+       "colors": null,
+       "stadium": "Ex Hacienda San José Maravillas",
+       "capacity": 500
+      },
+      {
+       "name": "Zaragoza",
+       "city": "Puebla",
+       "colors": null,
+       "stadium": "Unidad Deportiva Mario Vázquez Raña",
+       "capacity": 800
+      },
+      {
+       "name": "Guerreros de Tlaxcala",
+       "city": "Chiautempan",
+       "colors": null,
+       "stadium": "Unidad Deportiva Próspero Cahuantzi",
+       "capacity": 2500
+      },
+      {
+       "name": "Diablos Blancos",
+       "city": "Mazatecochco",
+       "colors": null,
+       "stadium": "San José del Agua",
+       "capacity": 1000
+      },
+      {
+       "name": "Toros Tlaxco",
+       "city": "Tlaxco",
+       "colors": null,
+       "stadium": "Nou Camp Maracaná",
+       "capacity": 500
+      },
+      {
+       "name": "Atlético Huauchinango",
+       "city": "Huauchinango",
+       "colors": null,
+       "stadium": "Nido Águila",
+       "capacity": 1000
+      },
+      {
+       "name": "Camelia",
+       "city": "Zacatlán",
+       "colors": null,
+       "stadium": "Morelos",
+       "capacity": 1000
+      },
+      {
+       "name": "Lobos Puebla",
+       "city": "Tepeaca",
+       "colors": null,
+       "stadium": "Parque de la Familia",
+       "capacity": 500
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 5 · 1",
+     "at": [
+      19.43,
+      -99.13
+     ],
+     "zona": "G5",
+     "retro": 0,
+     "fam": "G5",
+     "clubs": [
+      {
+       "name": "Atlético Inter Capital",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Valentín González",
+       "capacity": 2500
+      },
+      {
+       "name": "Atlético Mexicano",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Eduardo Molina",
+       "capacity": 500
+      },
+      {
+       "name": "Balam–Jaguares",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Lázaro Cárdenas",
+       "capacity": 2000
+      },
+      {
+       "name": "CARSAF",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Lázaro Cárdenas",
+       "capacity": 2000
+      },
+      {
+       "name": "CEFOR Águilas",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo San Isidro",
+       "capacity": 1000
+      },
+      {
+       "name": "Cefor Cuauhtémoc Blanco",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Los Galeana",
+       "capacity": 1000
+      },
+      {
+       "name": "Cefor Mario Gálvez",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Plutarco Elías Calles",
+       "capacity": 300
+      },
+      {
+       "name": "Chilangos",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Benito Juárez",
+       "capacity": 1000
+      },
+      {
+       "name": "Domínguez Osos",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Oceanía",
+       "capacity": 1000
+      },
+      {
+       "name": "Formación Metropolitana",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Francisco Zarco",
+       "capacity": 1000
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 5 · 2",
+     "at": [
+      19.43,
+      -99.13
+     ],
+     "zona": "G5",
+     "retro": 0,
+     "fam": "G5",
+     "clubs": [
+      {
+       "name": "Guerreros DDios",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "San Isidro",
+       "capacity": 1200
+      },
+      {
+       "name": "Juárez",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "San Isidro La Noria",
+       "capacity": 1200
+      },
+      {
+       "name": "Leopardos",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Leandro Valle",
+       "capacity": 1500
+      },
+      {
+       "name": "Lobos UTD Ehécatl",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Plutarco Elías Calles",
+       "capacity": 300
+      },
+      {
+       "name": "Muxes",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Oceanía",
+       "capacity": 1000
+      },
+      {
+       "name": "Promodep Central",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Plutarco Elías Calles",
+       "capacity": 1000
+      },
+      {
+       "name": "R-Reyes",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Plutarco Elías Calles",
+       "capacity": 300
+      },
+      {
+       "name": "Santa Rosa (Città del Messico)",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Plutarco Elías Calles",
+       "capacity": 1000
+      },
+      {
+       "name": "Valle de Xico",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Lázaro Cárdenas",
+       "capacity": 1000
+      },
+      {
+       "name": "Yalmakán",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Lázaro Cárdenas",
+       "capacity": 1000
+      },
+      {
+       "name": "Ángeles de la Ciudad",
+       "city": "Mexico City",
+       "colors": null,
+       "stadium": "Deportivo Rosario Iglesias",
+       "capacity": 600
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 6 · 1",
+     "at": [
+      19.7,
+      -99.18
+     ],
+     "zona": "G6",
+     "retro": 0,
+     "fam": "G6",
+     "clubs": [
+      {
+       "name": "Cantera CDMX",
+       "city": "Huehuetoca",
+       "colors": null,
+       "stadium": "12 de Mayo",
+       "capacity": 1500
+      },
+      {
+       "name": "Águilas Talpa",
+       "city": "Huehuetoca",
+       "colors": null,
+       "stadium": "12 de Mayo",
+       "capacity": 1500
+      },
+      {
+       "name": "Futcenter",
+       "city": "Tlalnepantla",
+       "colors": null,
+       "stadium": "Deportivo Barrientos \"Luis García Postigo\"",
+       "capacity": 1000
+      },
+      {
+       "name": "Cuervos Blancos",
+       "city": "Cuautitlán",
+       "colors": null,
+       "stadium": "Los Pinos",
+       "capacity": 5000
+      },
+      {
+       "name": "Dongu",
+       "city": "Cuautitlán",
+       "colors": null,
+       "stadium": "Los Pinos",
+       "capacity": 5000
+      },
+      {
+       "name": "Unión Campesinos",
+       "city": "Cuautitlán",
+       "colors": null,
+       "stadium": "La Virgen",
+       "capacity": 1000
+      },
+      {
+       "name": "Athletic Club Esmeralda",
+       "city": "Tultitlán",
+       "colors": null,
+       "stadium": "ESMAC",
+       "capacity": 1000
+      },
+      {
+       "name": "Atlante Chalco",
+       "city": "Tultitlán",
+       "colors": null,
+       "stadium": "ESMAC",
+       "capacity": 1000
+      },
+      {
+       "name": "Lilo",
+       "city": "San Juan Zitlaltepec",
+       "colors": null,
+       "stadium": "San Juan Zitlaltepec",
+       "capacity": 1500
+      },
+      {
+       "name": "Toros México",
+       "city": "Tultepec",
+       "colors": null,
+       "stadium": "Deportivo Centenario",
+       "capacity": 1000
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 6 · 2",
+     "at": [
+      19.34,
+      -98.91
+     ],
+     "zona": "G6",
+     "retro": 0,
+     "fam": "G6",
+     "clubs": [
+      {
+       "name": "Atlético Estado de México",
+       "city": "Ecatepec",
+       "colors": null,
+       "stadium": "Canchas Titanium",
+       "capacity": 1000
+      },
+      {
+       "name": "Escorpiones",
+       "city": "Ecatepec",
+       "colors": null,
+       "stadium": "Canchas Titanium",
+       "capacity": 500
+      },
+      {
+       "name": "Panteras Neza",
+       "city": "Nezahualcóyotl",
+       "colors": null,
+       "stadium": "Metropolitano de Neza",
+       "capacity": 1800
+      },
+      {
+       "name": "Proyecto Nuevo Chimalhuacán",
+       "city": "Chimalhuacán",
+       "colors": null,
+       "stadium": "Deportivo La Laguna",
+       "capacity": 2000
+      },
+      {
+       "name": "Faraones de Texcoco",
+       "city": "Chicoloapan de Juárez",
+       "colors": null,
+       "stadium": "La Copalera",
+       "capacity": 1000
+      },
+      {
+       "name": "Halcones Negros",
+       "city": "Chicoloapan de Juárez",
+       "colors": null,
+       "stadium": "Unidad Deportiva San José",
+       "capacity": 1000
+      },
+      {
+       "name": "Atlético Chalquense",
+       "city": "Chalco",
+       "colors": null,
+       "stadium": "Arreola",
+       "capacity": 2500
+      },
+      {
+       "name": "Leones",
+       "city": "Chalco",
+       "colors": null,
+       "stadium": "San Marcos",
+       "capacity": 1000
+      },
+      {
+       "name": "Guerreros Aztecas",
+       "city": "Amecameca",
+       "colors": null,
+       "stadium": "Francisco Flores",
+       "capacity": 2000
+      },
+      {
+       "name": "Leones Amecameca",
+       "city": "Amecameca",
+       "colors": null,
+       "stadium": "Francisco Flores",
+       "capacity": 3000
+      },
+      {
+       "name": "Leones F.C. Amecameca",
+       "city": "Amecameca",
+       "colors": null,
+       "stadium": "Francisco Flores",
+       "capacity": 3000
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 7",
+     "at": [
+      17.6,
+      -100.03
+     ],
+     "zona": "G7",
+     "retro": 0,
+     "fam": "G7",
+     "clubs": [
+      {
+       "name": "Iguanas",
+       "city": "Zihuatanejo",
+       "colors": null,
+       "stadium": "Unidad Deportiva Zihuatanejo",
+       "capacity": 1000
+      },
+      {
+       "name": "Calentanos",
+       "city": "Ciudad Altamirano",
+       "colors": null,
+       "stadium": "Campo Pungarabato",
+       "capacity": 1000
+      },
+      {
+       "name": "Acapulco FC",
+       "city": "Acapulco",
+       "colors": null,
+       "stadium": "Hugo Sánchez",
+       "capacity": 6000
+      },
+      {
+       "name": "Camaleones",
+       "city": "Acapulco",
+       "colors": null,
+       "stadium": "Polideportivo CICI Renacimiento",
+       "capacity": 1000
+      },
+      {
+       "name": "Iguala",
+       "city": "Iguala",
+       "colors": null,
+       "stadium": "Unidad Deportiva Iguala",
+       "capacity": 4000
+      },
+      {
+       "name": "Tlapa",
+       "city": "Tlapa de Comonfort",
+       "colors": null,
+       "stadium": "Cancha Los Rivera",
+       "capacity": 1000
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 8 · 1",
+     "at": [
+      19.35,
+      -99.79
+     ],
+     "zona": "G8",
+     "retro": 0,
+     "fam": "G8",
+     "clubs": [
+      {
+       "name": "Tejupilco",
+       "city": "Tejupilco",
+       "colors": null,
+       "stadium": "Unidad Deportiva Tejupilco",
+       "capacity": 1000
+      },
+      {
+       "name": "Diablos Valle de Bravo",
+       "city": "Valle de Bravo",
+       "colors": null,
+       "stadium": "Unidad Deportiva Monte Alto",
+       "capacity": 1000
+      },
+      {
+       "name": "Estudiantes de El Oro",
+       "city": "El Oro de Hidalgo",
+       "colors": null,
+       "stadium": "Jacinto Salinas \"La Cabecilla\"",
+       "capacity": 500
+      },
+      {
+       "name": "Estudiantes de Atlacomulco",
+       "city": "Atlacomulco",
+       "colors": null,
+       "stadium": "Unidad Deportiva Las Fuentes",
+       "capacity": 1000
+      },
+      {
+       "name": "Polotitlán",
+       "city": "Polotitlán",
+       "colors": null,
+       "stadium": "Unidad Deportiva Polotitlán",
+       "capacity": 1000
+      },
+      {
+       "name": "Eurosoccer",
+       "city": "Toluca",
+       "colors": null,
+       "stadium": "Unidad Deportiva San Antonio Buenavista",
+       "capacity": 1000
+      },
+      {
+       "name": "Potros UAEM",
+       "city": "Toluca",
+       "colors": null,
+       "stadium": "Alberto \"Chivo\" Córdoba",
+       "capacity": 32603
+      },
+      {
+       "name": "Real Villaflor",
+       "city": "Villa Guerrero",
+       "colors": null,
+       "stadium": "Municipal de Villa Guerrero",
+       "capacity": 1500
+      },
+      {
+       "name": "Villa Flor",
+       "city": "Villa Guerrero",
+       "colors": null,
+       "stadium": "Municipal de Villa Guerrero",
+       "capacity": 1500
+      },
+      {
+       "name": "CDH (Metepec)",
+       "city": "Metepec",
+       "colors": null,
+       "stadium": "El Mirador",
+       "capacity": 1000
+      },
+      {
+       "name": "El Árbol Santa Fe",
+       "city": "Metepec",
+       "colors": null,
+       "stadium": "Jesús Lara",
+       "capacity": 500
+      },
+      {
+       "name": "Leones de Lomar",
+       "city": "Metepec",
+       "colors": null,
+       "stadium": "Unidad Deportiva Emilio Chuayffet",
+       "capacity": 1000
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 8 · 2",
+     "at": [
+      19.23,
+      -99.52
+     ],
+     "zona": "G8",
+     "retro": 0,
+     "fam": "G8",
+     "clubs": [
+      {
+       "name": "MACA",
+       "city": "Metepec",
+       "colors": null,
+       "stadium": "Jesús Lara",
+       "capacity": 500
+      },
+      {
+       "name": "Metepec",
+       "city": "Metepec",
+       "colors": null,
+       "stadium": "Unidad Deportiva Alarcón Hisojo",
+       "capacity": 1500
+      },
+      {
+       "name": "Real San Luis",
+       "city": "Metepec",
+       "colors": null,
+       "stadium": "Jesús Lara",
+       "capacity": 1000
+      },
+      {
+       "name": "Reboceros de Tenancingo",
+       "city": "Tenancingo",
+       "colors": null,
+       "stadium": "JM \"Grillo\" Cruzalta",
+       "capacity": 3000
+      },
+      {
+       "name": "Tenancingo",
+       "city": "Tenancingo",
+       "colors": null,
+       "stadium": "JM \"Grillo\" Cruzalta",
+       "capacity": 3000
+      },
+      {
+       "name": "Proyecto México Soccer",
+       "city": "Santa María Rayón",
+       "colors": null,
+       "stadium": "Unidad Deportiva Dionicio Cerón",
+       "capacity": 1000
+      },
+      {
+       "name": "Sime Soccer",
+       "city": "San Antonio la Isla",
+       "colors": null,
+       "stadium": "Unidad Deportiva San Antonio la Isla",
+       "capacity": 1000
+      },
+      {
+       "name": "C.D. Leones",
+       "city": "Xonacatlán",
+       "colors": null,
+       "stadium": "Gustavo A. Vicencio",
+       "capacity": 2000
+      },
+      {
+       "name": "Astilleros",
+       "city": "Huixquilucan",
+       "colors": null,
+       "stadium": "Santos Degollado",
+       "capacity": 1000
+      },
+      {
+       "name": "Hermanos Benítez",
+       "city": "Huixquilucan",
+       "colors": null,
+       "stadium": "Alberto Pérez Navarro",
+       "capacity": 3000
+      },
+      {
+       "name": "Loyalty",
+       "city": "Huixquilucan de Degollado",
+       "colors": null,
+       "stadium": "Alberto Pérez Navarro",
+       "capacity": 3000
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 9 · 1",
+     "at": [
+      19.81,
+      -98.92
+     ],
+     "zona": "G9",
+     "retro": 0,
+     "fam": "G9",
+     "clubs": [
+      {
+       "name": "MARNAP",
+       "city": "Ixmiquilpan",
+       "colors": null,
+       "stadium": "Deportivo Marnap",
+       "capacity": 1000
+      },
+      {
+       "name": "Morelos",
+       "city": "Tequixquiac",
+       "colors": null,
+       "stadium": "Deportivo Adolfo López Mateos",
+       "capacity": 1000
+      },
+      {
+       "name": "Unión Acolman",
+       "city": "Acolman",
+       "colors": null,
+       "stadium": "San Carlos Tepexpan",
+       "capacity": 1200
+      },
+      {
+       "name": "Atlético Tlaxiaca",
+       "city": "San Agustín Tlaxiaca",
+       "colors": null,
+       "stadium": "Parque San Agustín",
+       "capacity": 1000
+      },
+      {
+       "name": "Universidad del Fútbol",
+       "city": "San Agustín Tlaxiaca",
+       "colors": null,
+       "stadium": "Universidad del Fútbol",
+       "capacity": 1000
+      },
+      {
+       "name": "Halcones Zúñiga",
+       "city": "Texcoco",
+       "colors": null,
+       "stadium": "Unidad Deportiva Silverio Pérez",
+       "capacity": 1000
+      },
+      {
+       "name": "Pato Baeza",
+       "city": "Texcoco",
+       "colors": null,
+       "stadium": "Centro de Fútbol Pato Baeza",
+       "capacity": 1000
+      },
+      {
+       "name": "Águilas de Teotihuacán",
+       "city": "Teotihuacán",
+       "colors": null,
+       "stadium": "Deportivo Braulio Romero",
+       "capacity": 1000
+      },
+      {
+       "name": "Matamoros",
+       "city": "Papalotla",
+       "colors": null,
+       "stadium": "IMCUFIDE Papalotla",
+       "capacity": 1000
+      },
+      {
+       "name": "Unión Astros",
+       "city": "Papalotla",
+       "colors": null,
+       "stadium": "IMCUFIDE Papalotla",
+       "capacity": 1000
+      },
+      {
+       "name": "Guerreros Aztecas IAFE",
+       "city": "San Martín de las Pirámides",
+       "colors": null,
+       "stadium": "Deportivo Braulio Romero",
+       "capacity": 1000
+      },
+      {
+       "name": "Tigres Tezontepec",
+       "city": "Tezontepec",
+       "colors": null,
+       "stadium": "3 de Noviembre",
+       "capacity": 1000
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 9 · 2",
+     "at": [
+      20.77,
+      -98.42
+     ],
+     "zona": "G9",
+     "retro": 0,
+     "fam": "G9",
+     "clubs": [
+      {
+       "name": "Sultanes de Tamazunchale",
+       "city": "Tamazunchale",
+       "colors": null,
+       "stadium": "Unidad Deportiva Tamazunchale",
+       "capacity": 2000
+      },
+      {
+       "name": "Atlético Pachuca",
+       "city": "Pachuca",
+       "colors": null,
+       "stadium": "Revolución Mexicana",
+       "capacity": 3500
+      },
+      {
+       "name": "Guerreros de la Plata",
+       "city": "Pachuca",
+       "colors": null,
+       "stadium": "Horacio Baños",
+       "capacity": 1000
+      },
+      {
+       "name": "Real Tlanchinol",
+       "city": "Tlanchinol",
+       "colors": null,
+       "stadium": "Unidad Deportiva Cruz Blanca",
+       "capacity": 1000
+      },
+      {
+       "name": "Ceforfema",
+       "city": "Singuilucan",
+       "colors": null,
+       "stadium": "Unidad Deportiva Singuilucan",
+       "capacity": 1000
+      },
+      {
+       "name": "Atlético Huejutla",
+       "city": "Huejutla",
+       "colors": null,
+       "stadium": "Capitán Antonio Reyes Cabrera \"El Tordo\"",
+       "capacity": 1000
+      },
+      {
+       "name": "Atlético Tulancingo",
+       "city": "Tulancingo",
+       "colors": null,
+       "stadium": "Primero de Mayo",
+       "capacity": 2500
+      },
+      {
+       "name": "C.D. Tulancingo",
+       "city": "Tulancingo",
+       "colors": null,
+       "stadium": "Primero de Mayo",
+       "capacity": 2500
+      },
+      {
+       "name": "CEFOR \"Chaco\" Giménez",
+       "city": "Tulancingo",
+       "colors": null,
+       "stadium": "Unidad Deportiva Javier Rojo Gómez",
+       "capacity": 2000
+      },
+      {
+       "name": "Sk Sport",
+       "city": "Tulancingo",
+       "colors": null,
+       "stadium": "Primero de Mayo",
+       "capacity": 2500
+      },
+      {
+       "name": "Tantoyuca",
+       "city": "Tantoyuca",
+       "colors": null,
+       "stadium": "Campo ADA",
+       "capacity": 1000
+      },
+      {
+       "name": "Atlético Altamira",
+       "city": "Altamira",
+       "colors": null,
+       "stadium": "Lázaro Cárdenas",
+       "capacity": 2500
+      },
+      {
+       "name": "Orgullo Surtam",
+       "city": "Altamira",
+       "colors": null,
+       "stadium": "Altamira",
+       "capacity": 9581
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 10 · 1",
+     "at": [
+      20.67,
+      -100.52
+     ],
+     "zona": "G10",
+     "retro": 0,
+     "fam": "G10",
+     "clubs": [
+      {
+       "name": "Jaibos Cortazar",
+       "city": "Cortazar",
+       "colors": null,
+       "stadium": "Unidad Deportiva Sur",
+       "capacity": 1000
+      },
+      {
+       "name": "Soria",
+       "city": "Comonfort",
+       "colors": null,
+       "stadium": "Complejo Deportivo Brígido Vargas",
+       "capacity": 1000
+      },
+      {
+       "name": "San Miguel Internacional",
+       "city": "San Miguel de Allende",
+       "colors": null,
+       "stadium": "José María 'Capi' Correa",
+       "capacity": 4000
+      },
+      {
+       "name": "Strikers",
+       "city": "San Miguel de Allende",
+       "colors": null,
+       "stadium": "José María 'Capi' Correa",
+       "capacity": 4000
+      },
+      {
+       "name": "AR Aquivaldo Mosquera",
+       "city": "Santa Rosa",
+       "colors": null,
+       "stadium": "Parque Bicentenario",
+       "capacity": 2000
+      },
+      {
+       "name": "Inter Corregidora",
+       "city": "Santa Rosa",
+       "colors": null,
+       "stadium": "Parque Bicentenario",
+       "capacity": 2000
+      },
+      {
+       "name": "Atlético IDEL",
+       "city": "Querétaro",
+       "colors": null,
+       "stadium": "Unidad Deportiva Reforma Lomas",
+       "capacity": 500
+      },
+      {
+       "name": "Fuerza Naranja",
+       "city": "Querétaro",
+       "colors": null,
+       "stadium": "Unidad Deportiva Reforma Lomas",
+       "capacity": 500
+      },
+      {
+       "name": "Fundadores de Querétaro",
+       "city": "Querétaro",
+       "colors": null,
+       "stadium": "Unidad Deportiva La Cañada",
+       "capacity": 1000
+      },
+      {
+       "name": "Libertadores",
+       "city": "Querétaro",
+       "colors": null,
+       "stadium": "UTEQ",
+       "capacity": 1000
+      },
+      {
+       "name": "Lobos ITECA",
+       "city": "Querétaro",
+       "colors": null,
+       "stadium": "Unidad Deportiva Reforma Lomas",
+       "capacity": 1000
+      },
+      {
+       "name": "Petroleros Querétaro",
+       "city": "Querétaro",
+       "colors": null,
+       "stadium": "Casa de la Juventud INDEREQ",
+       "capacity": 1000
+      },
+      {
+       "name": "Inter Fundadores",
+       "city": "El Marqués",
+       "colors": null,
+       "stadium": "Parque Bicentenario",
+       "capacity": 1000
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 10 · 2",
+     "at": [
+      20.8,
+      -99.73
+     ],
+     "zona": "G10",
+     "retro": 0,
+     "fam": "G10",
+     "clubs": [
+      {
+       "name": "Real Marqués",
+       "city": "El Marqués",
+       "colors": null,
+       "stadium": "Unidad Deportiva La Cañada",
+       "capacity": 2000
+      },
+      {
+       "name": "Real Querétaro",
+       "city": "Huimilpan",
+       "colors": null,
+       "stadium": "Peña Madridista Emilio Butragueño",
+       "capacity": 1000
+      },
+      {
+       "name": "Mineros Querétaro",
+       "city": "Colón",
+       "colors": null,
+       "stadium": "Universidad CEICKOR",
+       "capacity": 500
+      },
+      {
+       "name": "Ceforma",
+       "city": "San Juan del Río",
+       "colors": null,
+       "stadium": "Kancha Gustavo Emilio",
+       "capacity": 500
+      },
+      {
+       "name": "Petroleros SJR",
+       "city": "Bernal",
+       "colors": null,
+       "stadium": "Universidad CEICKOR",
+       "capacity": 500
+      },
+      {
+       "name": "Atlético Campesinos",
+       "city": "Tequisquiapan",
+       "colors": null,
+       "stadium": "Unidad Deportiva Emiliano Zapata",
+       "capacity": 1000
+      },
+      {
+       "name": "Correcaminos Tequisquiapan",
+       "city": "Tequisquiapan",
+       "colors": null,
+       "stadium": "Unidad Deportiva Emiliano Zapata",
+       "capacity": 1000
+      },
+      {
+       "name": "Atlético Cadereyta",
+       "city": "Cadereyta de Montes",
+       "colors": null,
+       "stadium": "Unidad Deportiva Cadereyta",
+       "capacity": 1100
+      },
+      {
+       "name": "Delegon Cadereyta",
+       "city": "Cadereyta de Montes",
+       "colors": null,
+       "stadium": "Unidad Deportiva Cadereyta",
+       "capacity": 1200
+      },
+      {
+       "name": "Zorros de Cadereyta",
+       "city": "Cadereyta de Montes",
+       "colors": null,
+       "stadium": "Unidad Deportiva Cadereyta",
+       "capacity": 1000
+      },
+      {
+       "name": "Litcheros de Huehuetlán",
+       "city": "Huehuetlán",
+       "colors": null,
+       "stadium": "Unidad Deportiva 20 de Noviembre",
+       "capacity": 1000
+      },
+      {
+       "name": "Garzas Blancas",
+       "city": "Axtla de Terrazas",
+       "colors": null,
+       "stadium": "Garzas Blancas",
+       "capacity": 1500
+      },
+      {
+       "name": "Huastecos Axtla",
+       "city": "Axtla de Terrazas",
+       "colors": null,
+       "stadium": "Garzas Blancas",
+       "capacity": 1500
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 11 · 1",
+     "at": [
+      19.56,
+      -102.29
+     ],
+     "zona": "G11",
+     "retro": 0,
+     "fam": "G11",
+     "clubs": [
+      {
+       "name": "Sahuayo",
+       "city": "Sahuayo",
+       "colors": null,
+       "stadium": "Unidad Deportiva Municipal",
+       "capacity": 1500
+      },
+      {
+       "name": "Atlético Chavinda",
+       "city": "Chavinda",
+       "colors": null,
+       "stadium": "Club Campestre Chavinda",
+       "capacity": 600
+      },
+      {
+       "name": "Aguacateros de Peribán",
+       "city": "Peribán",
+       "colors": null,
+       "stadium": "Municipal Peribán",
+       "capacity": 3000
+      },
+      {
+       "name": "Real Zamora",
+       "city": "Zamora",
+       "colors": null,
+       "stadium": "Unidad Deportiva El Chamizal",
+       "capacity": 5000
+      },
+      {
+       "name": "Soberano Zamora",
+       "city": "Zamora",
+       "colors": null,
+       "stadium": "Unidad Deportiva El Chamizal",
+       "capacity": 5000
+      },
+      {
+       "name": "Yurécuaro",
+       "city": "Yurécuaro",
+       "colors": null,
+       "stadium": "Unidad Deportiva Centenario",
+       "capacity": 1000
+      },
+      {
+       "name": "Cocodrilos Lázaro Cárdenas",
+       "city": "Lázaro Cárdenas",
+       "colors": null,
+       "stadium": "Club Pacífico",
+       "capacity": 2500
+      },
+      {
+       "name": "Deportivo Lázaro Cárdenas",
+       "city": "Lázaro Cárdenas",
+       "colors": null,
+       "stadium": "Unidad Deportiva Lázaro Cárdenas",
+       "capacity": 1000
+      },
+      {
+       "name": "Halcones AFU",
+       "city": "Uruapan",
+       "colors": null,
+       "stadium": "Unidad Deportiva Hermanos López Rayón",
+       "capacity": 5000
+      },
+      {
+       "name": "Reboceros de La Piedad",
+       "city": "La Piedad",
+       "colors": null,
+       "stadium": "Juan N. López",
+       "capacity": 13356
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 11 · 2",
+     "at": [
+      19.64,
+      -101.18
+     ],
+     "zona": "G11",
+     "retro": 0,
+     "fam": "G11",
+     "clubs": [
+      {
+       "name": "Tiburones Freseros",
+       "city": "Pénjamo",
+       "colors": null,
+       "stadium": "Pablo Herrera",
+       "capacity": 2000
+      },
+      {
+       "name": "Michoacán F.C.",
+       "city": "Pátzcuaro",
+       "colors": null,
+       "stadium": "Deportivo Adagol",
+       "capacity": 500
+      },
+      {
+       "name": "4D Morelia",
+       "city": "Morelia",
+       "colors": null,
+       "stadium": "Venustiano Carranza",
+       "capacity": 17600
+      },
+      {
+       "name": "Ates Morelia RC",
+       "city": "Morelia",
+       "colors": null,
+       "stadium": "Canchas Furamo",
+       "capacity": 500
+      },
+      {
+       "name": "Atlético Valladolid",
+       "city": "Morelia",
+       "colors": null,
+       "stadium": "Complejo Deportivo Bicentenario",
+       "capacity": 1000
+      },
+      {
+       "name": "Cantereros Morelia",
+       "city": "Morelia",
+       "colors": null,
+       "stadium": "Complejo Deportivo Bicentenario",
+       "capacity": 1000
+      },
+      {
+       "name": "Guerreros Morelia",
+       "city": "Morelia",
+       "colors": null,
+       "stadium": "Unidad Deportiva Cuauhtémoc – C15",
+       "capacity": 1000
+      },
+      {
+       "name": "Huetamo",
+       "city": "Huetamo",
+       "colors": null,
+       "stadium": "Unidad Deportiva Simón Bolívar",
+       "capacity": 1000
+      },
+      {
+       "name": "Bucaneros",
+       "city": "Irimbo",
+       "colors": null,
+       "stadium": "Deportivo 18 de Marzo",
+       "capacity": 1000
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 12 · 1",
+     "at": [
+      21.63,
+      -102.22
+     ],
+     "zona": "G12",
+     "retro": 0,
+     "fam": "G12",
+     "clubs": [
+      {
+       "name": "Real Olmeca Colotlán",
+       "city": "Colotlán",
+       "colors": null,
+       "stadium": "Centenario de la Constitución Mexicana",
+       "capacity": 2000
+      },
+      {
+       "name": "Durazneros de Jerez",
+       "city": "Jerez",
+       "colors": null,
+       "stadium": "Ramón López Velarde",
+       "capacity": 2000
+      },
+      {
+       "name": "Frailes de Jerez",
+       "city": "Jerez",
+       "colors": null,
+       "stadium": "Unidad Deportiva de Jerez",
+       "capacity": 1000
+      },
+      {
+       "name": "Jerez FC",
+       "city": "Jerez",
+       "colors": null,
+       "stadium": "Unidad Deportiva Solidaridad",
+       "capacity": 1000
+      },
+      {
+       "name": "Tancredi",
+       "city": "Aguascalientes",
+       "colors": null,
+       "stadium": "Enrique Olivares Santana",
+       "capacity": 600
+      },
+      {
+       "name": "Somnus",
+       "city": "Lagos de Moreno",
+       "colors": null,
+       "stadium": "Club Somnus",
+       "capacity": 2000
+      },
+      {
+       "name": "UdeG Lagos de Moreno",
+       "city": "Lagos de Moreno",
+       "colors": null,
+       "stadium": "JFV",
+       "capacity": 1000
+      },
+      {
+       "name": "Atlético San Francisco",
+       "city": "San Francisco del Rincón",
+       "colors": null,
+       "stadium": "Domingo Velázquez",
+       "capacity": 3500
+      },
+      {
+       "name": "San Pancho",
+       "city": "San Francisco del Rincón",
+       "colors": null,
+       "stadium": "Deportiva J. Jesús Rodríguez Barba",
+       "capacity": 1000
+      },
+      {
+       "name": "Atlético Leonés",
+       "city": "León",
+       "colors": null,
+       "stadium": "CODE Las Joyas",
+       "capacity": 1000
+      },
+      {
+       "name": "Cabezas Rojas",
+       "city": "León",
+       "colors": null,
+       "stadium": "CODE Las Joyas",
+       "capacity": 1000
+      },
+      {
+       "name": "Cachorros de León",
+       "city": "León",
+       "colors": null,
+       "stadium": "CODE Las Joyas",
+       "capacity": 1000
+      },
+      {
+       "name": "Calor León",
+       "city": "León",
+       "colors": null,
+       "stadium": "CODE Las Joyas",
+       "capacity": 1000
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 12 · 2",
+     "at": [
+      21.19,
+      -101.25
+     ],
+     "zona": "G12",
+     "retro": 0,
+     "fam": "G12",
+     "clubs": [
+      {
+       "name": "Leyendas Unidas",
+       "city": "León",
+       "colors": null,
+       "stadium": "Parque Metropolitano",
+       "capacity": 500
+      },
+      {
+       "name": "León Independiente",
+       "city": "León",
+       "colors": null,
+       "stadium": "CODE Las Joyas",
+       "capacity": 1000
+      },
+      {
+       "name": "Suré",
+       "city": "León",
+       "colors": null,
+       "stadium": "CODE Las Joyas",
+       "capacity": 1000
+      },
+      {
+       "name": "Unión León",
+       "city": "León",
+       "colors": null,
+       "stadium": "Club Empress",
+       "capacity": 500
+      },
+      {
+       "name": "Zapateros de León",
+       "city": "León",
+       "colors": null,
+       "stadium": "Luis \"Chino\" Estrada",
+       "capacity": 500
+      },
+      {
+       "name": "Ocoteros de Cuerámaro",
+       "city": "Cuerámaro",
+       "colors": null,
+       "stadium": "Municipal Juan José Torres Landa",
+       "capacity": 1000
+      },
+      {
+       "name": "Tlajomulco",
+       "city": "Abasolo",
+       "colors": null,
+       "stadium": "Joaquín Sakxim",
+       "capacity": 1000
+      },
+      {
+       "name": "Inter Guanajuato",
+       "city": "Guanajuato",
+       "colors": null,
+       "stadium": "Arnulfo Vázquez Nieto",
+       "capacity": 1000
+      },
+      {
+       "name": "Leyenda Chino Estrada",
+       "city": "Guanajuato",
+       "colors": null,
+       "stadium": "Nieto Piña UG",
+       "capacity": 1000
+      },
+      {
+       "name": "Valle de Santiago",
+       "city": "Valle de Santiago",
+       "colors": null,
+       "stadium": "Camémbaro",
+       "capacity": 1000
+      },
+      {
+       "name": "Potosinos",
+       "city": "San Luis Potosí",
+       "colors": null,
+       "stadium": "Unidad Deportiva Adolfo López Mateos",
+       "capacity": 1000
+      },
+      {
+       "name": "Zorros San Luis",
+       "city": "San Luis Potosí",
+       "colors": null,
+       "stadium": "Unidad Deportiva Adolfo López Mateos",
+       "capacity": 1000
+      },
+      {
+       "name": "Texcoco",
+       "city": "Ciudad Valles",
+       "colors": null,
+       "stadium": "Centro Cultural y Deportivo Ciudad Valles",
+       "capacity": 1000
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 13",
+     "at": [
+      20.58,
+      -102.91
+     ],
+     "zona": "G13",
+     "retro": 0,
+     "fam": "G13",
+     "clubs": [
+      {
+       "name": "Alcaldes de Lagos",
+       "city": "Tlaquepaque",
+       "colors": null,
+       "stadium": "Club Vaqueros",
+       "capacity": 1000
+      },
+      {
+       "name": "Deportivo Cimagol",
+       "city": "Tlaquepaque",
+       "colors": null,
+       "stadium": "Club Deportivo del Valle",
+       "capacity": 1000
+      },
+      {
+       "name": "Alfareros de Tonalá",
+       "city": "Tonalá",
+       "colors": null,
+       "stadium": "Campos Mi Ranchito",
+       "capacity": 500
+      },
+      {
+       "name": "CAFESSA Tonalá",
+       "city": "Tonalá",
+       "colors": null,
+       "stadium": "Unidad Deportiva Revolución Mexicana",
+       "capacity": 3000
+      },
+      {
+       "name": "Camaroneros de Escuinapa",
+       "city": "Tonalá",
+       "colors": null,
+       "stadium": "Unidad Deportiva Revolución Mexicana",
+       "capacity": 3000
+      },
+      {
+       "name": "Acatlán",
+       "city": "Zapotlanejo",
+       "colors": null,
+       "stadium": "Miguel Hidalgo",
+       "capacity": 1700
+      },
+      {
+       "name": "Textileros de Zapotlanejo",
+       "city": "Zapotlanejo",
+       "colors": null,
+       "stadium": "Miguel Hidalgo",
+       "capacity": 1500
+      },
+      {
+       "name": "Alteños Acatic",
+       "city": "Acatic",
+       "colors": null,
+       "stadium": "Unidad Deportiva Acatic",
+       "capacity": 1000
+      },
+      {
+       "name": "Deportivo Salcido",
+       "city": "Ocotlán",
+       "colors": null,
+       "stadium": "Complejo Salcido",
+       "capacity": 1000
+      },
+      {
+       "name": "Pro Training Camp",
+       "city": "Ocotlán",
+       "colors": null,
+       "stadium": "Municipal Benito Juárez",
+       "capacity": 1500
+      },
+      {
+       "name": "RC–1128",
+       "city": "Ocotlán",
+       "colors": null,
+       "stadium": "Municipal Benito Juárez",
+       "capacity": 1500
+      },
+      {
+       "name": "Salamanca (Tepatitlán de Morelos)",
+       "city": "Tepatitlán de Morelos",
+       "colors": null,
+       "stadium": "Gregorio \"Tepa\" Gómez",
+       "capacity": 8085
+      },
+      {
+       "name": "Caja Oblatos – Furia Roja",
+       "city": "Jesús María",
+       "colors": null,
+       "stadium": "Ramírez Nogales",
+       "capacity": 600
+      },
+      {
+       "name": "Degollado",
+       "city": "Degollado",
+       "colors": null,
+       "stadium": "Municipal de Degollado",
+       "capacity": 2000
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 14",
+     "at": [
+      19.8,
+      -103.81
+     ],
+     "zona": "G14",
+     "retro": 0,
+     "fam": "G14",
+     "clubs": [
+      {
+       "name": "Cihuatlán",
+       "city": "Cihuatlán",
+       "colors": null,
+       "stadium": "El Llanito",
+       "capacity": 5000
+      },
+      {
+       "name": "Deportivo Cihuatlán",
+       "city": "Cihuatlán",
+       "colors": null,
+       "stadium": "El Llanito",
+       "capacity": 5000
+      },
+      {
+       "name": "Osos Deportivo CMG",
+       "city": "El Salto",
+       "colors": null,
+       "stadium": "Club Deportivo Corona",
+       "capacity": 500
+      },
+      {
+       "name": "Guerreros de Autlán",
+       "city": "Autlán",
+       "colors": null,
+       "stadium": "Unidad Deportiva Chapultepec",
+       "capacity": 1500
+      },
+      {
+       "name": "AFAR Manzanillo",
+       "city": "Manzanillo",
+       "colors": null,
+       "stadium": "Abelardo L. Rodríguez",
+       "capacity": 1000
+      },
+      {
+       "name": "Atlético Tecomán",
+       "city": "Tecomán",
+       "colors": null,
+       "stadium": "Víctor Sevilla",
+       "capacity": 4000
+      },
+      {
+       "name": "Venados de Atemajac",
+       "city": "Atemajac de Brizuela",
+       "colors": null,
+       "stadium": "Unidad Deportiva Ulises Dávila",
+       "capacity": 1000
+      },
+      {
+       "name": "Real Colima",
+       "city": "Colima",
+       "colors": null,
+       "stadium": "Colima",
+       "capacity": 12000
+      },
+      {
+       "name": "Rojos de Colima",
+       "city": "Colima",
+       "colors": null,
+       "stadium": "Colima",
+       "capacity": 12000
+      },
+      {
+       "name": "Ynjer Cuauhtémoc",
+       "city": "Cuauhtémoc",
+       "colors": null,
+       "stadium": "Unidad Deportiva Cuauhtémoc",
+       "capacity": 1000
+      },
+      {
+       "name": "Mazorqueros",
+       "city": "Ciudad Guzmán",
+       "colors": null,
+       "stadium": "Municipal Santa Rosa",
+       "capacity": 3500
+      },
+      {
+       "name": "Caja Oblatos Tlajomulco",
+       "city": "Tlajomulco de Zúñiga",
+       "colors": null,
+       "stadium": "Campos Punto Sur",
+       "capacity": 500
+      },
+      {
+       "name": "LEVET",
+       "city": "Tlajomulco de Zúñiga",
+       "colors": null,
+       "stadium": "Quinta Fátima",
+       "capacity": 500
+      },
+      {
+       "name": "CEFUT Laguneros",
+       "city": "Jocotepec",
+       "colors": null,
+       "stadium": "Municipal de Jocotepec",
+       "capacity": 2000
+      },
+      {
+       "name": "Nacional Palmac",
+       "city": "Guadalajara",
+       "colors": null,
+       "stadium": "Olímpico Parque Solidaridad",
+       "capacity": 1000
+      },
+      {
+       "name": "Pro Camp",
+       "city": "Guadalajara",
+       "colors": null,
+       "stadium": "Club San Rafael",
+       "capacity": 1000
+      },
+      {
+       "name": "Carfut Barajas Soccer",
+       "city": "Tamazula de Gordiano",
+       "colors": null,
+       "stadium": "Deportivo Sección 80",
+       "capacity": 1000
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 15",
+     "at": [
+      20.69,
+      -103.62
+     ],
+     "zona": "G15",
+     "retro": 0,
+     "fam": "G15",
+     "clubs": [
+      {
+       "name": "Catedráticos Elite",
+       "city": "Etzatlán",
+       "colors": null,
+       "stadium": "Unidad Deportiva Etzatlán",
+       "capacity": 1000
+      },
+      {
+       "name": "CEFO–ALR",
+       "city": "Ameca",
+       "colors": null,
+       "stadium": "Núcleo Deportivo y de Espectáculos Ameca",
+       "capacity": 7000
+      },
+      {
+       "name": "Mulos Oro",
+       "city": "Ameca",
+       "colors": null,
+       "stadium": "Núcleo Deportivo y de Espectáculos Ameca",
+       "capacity": 6000
+      },
+      {
+       "name": "Moncaro",
+       "city": "Tequila",
+       "colors": null,
+       "stadium": "Unidad Deportiva 24 de Enero",
+       "capacity": 1000
+      },
+      {
+       "name": "Cantera Rojiblancos",
+       "city": "Tala",
+       "colors": null,
+       "stadium": "Centro Deportivo Cultural 24 de Marzo",
+       "capacity": 2000
+      },
+      {
+       "name": "Deportivo Tala",
+       "city": "Tala",
+       "colors": null,
+       "stadium": "Centro Deportivo Cultural 24 de Marzo",
+       "capacity": 2000
+      },
+      {
+       "name": "Volcanes de Colima",
+       "city": "Tala",
+       "colors": null,
+       "stadium": "Centro Deportivo y Cultural 24 de Marzo",
+       "capacity": 3000
+      },
+      {
+       "name": "Elite Azteca",
+       "city": "El Arenal",
+       "colors": null,
+       "stadium": "Unidad Deportiva El Arenal",
+       "capacity": 1000
+      },
+      {
+       "name": "Fénix CFAR",
+       "city": "San Isidro Mazatepec",
+       "colors": null,
+       "stadium": "La Fortaleza",
+       "capacity": 1000
+      },
+      {
+       "name": "Aviña",
+       "city": "Zapopan",
+       "colors": null,
+       "stadium": "Club Deportivo Aviña",
+       "capacity": 1000
+      },
+      {
+       "name": "CEFOR ALR",
+       "city": "Zapopan",
+       "colors": null,
+       "stadium": "Tres de Marzo",
+       "capacity": 18779
+      },
+      {
+       "name": "CEFUT",
+       "city": "Zapopan",
+       "colors": null,
+       "stadium": "Club Hacienda Real",
+       "capacity": 1000
+      },
+      {
+       "name": "Guardianes GDL",
+       "city": "Zapopan",
+       "colors": null,
+       "stadium": "Centro de Alto Rendimiento Tapatíos",
+       "capacity": 1000
+      },
+      {
+       "name": "Halcones de Zapopan",
+       "city": "Zapopan",
+       "colors": null,
+       "stadium": "Colegio Once México",
+       "capacity": 1000
+      },
+      {
+       "name": "Juventud Unida",
+       "city": "Zapopan",
+       "colors": null,
+       "stadium": "Chivas Chapalita",
+       "capacity": 1000
+      },
+      {
+       "name": "Picudos de Manzanillo",
+       "city": "Zapopan",
+       "colors": null,
+       "stadium": "Club Vaqueros",
+       "capacity": 1000
+      },
+      {
+       "name": "Real Bajío",
+       "city": "Zapopan",
+       "colors": null,
+       "stadium": "El Bajío",
+       "capacity": 1000
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 17 · 1",
+     "at": [
+      26.13,
+      -101.11
+     ],
+     "zona": "G17",
+     "retro": 0,
+     "fam": "G17",
+     "clubs": [
+      {
+       "name": "Jaime Correa",
+       "city": "Durango",
+       "colors": null,
+       "stadium": "CAR Durango",
+       "capacity": 500
+      },
+      {
+       "name": "Victoria (San Pedro de las Colonias)",
+       "city": "San Pedro de las Colonias",
+       "colors": null,
+       "stadium": "Unidad Deportiva Benito Juárez",
+       "capacity": 1000
+      },
+      {
+       "name": "Saltillo SFC",
+       "city": "Saltillo",
+       "colors": null,
+       "stadium": "Olímpico Francisco I. Madero",
+       "capacity": 7000
+      },
+      {
+       "name": "Real Acuña",
+       "city": "Ciudad Acuña",
+       "colors": null,
+       "stadium": "Pista Eduardo Moreira",
+       "capacity": 1000
+      },
+      {
+       "name": "Atlético Allende",
+       "city": "Piedras Negras",
+       "colors": null,
+       "stadium": "La Madriguera",
+       "capacity": 1000
+      },
+      {
+       "name": "San Pedro 7–10",
+       "city": "San Pedro Garza García",
+       "colors": null,
+       "stadium": "Sporti Valle Poniente",
+       "capacity": 500
+      },
+      {
+       "name": "Troyanos UDEM",
+       "city": "San Pedro Garza García",
+       "colors": null,
+       "stadium": "Universidad de Monterrey",
+       "capacity": 1000
+      },
+      {
+       "name": "Real San Cosme",
+       "city": "General Escobedo",
+       "colors": null,
+       "stadium": "Unidad Deportiva Lázaro Cárdenas",
+       "capacity": 1000
+      },
+      {
+       "name": "Gallos Nuevo León",
+       "city": "Monterrey",
+       "colors": null,
+       "stadium": "Ciudad Deportiva Churubusco",
+       "capacity": 1000
+      },
+      {
+       "name": "Imperio Real San Cosme",
+       "city": "Monterrey",
+       "colors": null,
+       "stadium": "Ciudad Deportiva Churubusco",
+       "capacity": 1000
+      },
+      {
+       "name": "Intocables",
+       "city": "Monterrey",
+       "colors": null,
+       "stadium": "Ciudad Deportiva Monterrey",
+       "capacity": 1000
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 17 · 2",
+     "at": [
+      25.92,
+      -99.52
+     ],
+     "zona": "G17",
+     "retro": 0,
+     "fam": "G17",
+     "clubs": [
+      {
+       "name": "Regio Soccer",
+       "city": "Monterrey",
+       "colors": null,
+       "stadium": "Ciudad Deportiva Churubusco",
+       "capacity": 1000
+      },
+      {
+       "name": "Regios",
+       "city": "Monterrey",
+       "colors": null,
+       "stadium": "Ciudad Deportiva Churubusco",
+       "capacity": 1000
+      },
+      {
+       "name": "Inter Guadalupe",
+       "city": "Guadalupe",
+       "colors": null,
+       "stadium": "CEDEREG",
+       "capacity": 1000
+      },
+      {
+       "name": "San Nicolás",
+       "city": "Apodaca",
+       "colors": null,
+       "stadium": "Unidad Deportiva Centenario del Ejército Mexicano",
+       "capacity": 1000
+      },
+      {
+       "name": "FCD Bulls Santiago",
+       "city": "Santiago",
+       "colors": null,
+       "stadium": "FCD El Barrial",
+       "capacity": 570
+      },
+      {
+       "name": "Tigres SD",
+       "city": "General Zuazua",
+       "colors": null,
+       "stadium": "Instalaciones de Zuazua",
+       "capacity": 800
+      },
+      {
+       "name": "Jabatos Nuevo León",
+       "city": "Cadereyta Jiménez",
+       "colors": null,
+       "stadium": "Clemente Salinas Netro",
+       "capacity": 1000
+      },
+      {
+       "name": "Bravos de Nuevo Laredo",
+       "city": "Nuevo Laredo",
+       "colors": null,
+       "stadium": "Unidad Deportiva Benito Juárez",
+       "capacity": 5000
+      },
+      {
+       "name": "Mineros Reynosa",
+       "city": "Reynosa",
+       "colors": null,
+       "stadium": "Unidad Deportiva Solidaridad",
+       "capacity": 20000
+      },
+      {
+       "name": "Frontera RP",
+       "city": "Río Bravo",
+       "colors": null,
+       "stadium": "Las Liebres",
+       "capacity": 1000
+      },
+      {
+       "name": "Bucaneros de Matamoros",
+       "city": "Matamoros",
+       "colors": null,
+       "stadium": "Pedro Salazar Maldonado",
+       "capacity": 3000
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 18 · 1",
+     "at": [
+      31.99,
+      -115.73
+     ],
+     "zona": "G18",
+     "retro": 0,
+     "fam": "G18",
+     "clubs": [
+      {
+       "name": "Rosarito",
+       "city": "Rosarito Beach",
+       "colors": null,
+       "stadium": "Andrés Luna",
+       "capacity": 2000
+      },
+      {
+       "name": "Atlético Juniors",
+       "city": "Tijuana",
+       "colors": null,
+       "stadium": "Unidad Deportiva CREA",
+       "capacity": 10000
+      },
+      {
+       "name": "Dragones",
+       "city": "Tijuana",
+       "colors": null,
+       "stadium": "Unidad Deportiva CREA",
+       "capacity": 10000
+      },
+      {
+       "name": "Gladiadores Tijuana",
+       "city": "Tijuana",
+       "colors": null,
+       "stadium": "CREA Tijuana",
+       "capacity": 10000
+      },
+      {
+       "name": "London",
+       "city": "Tijuana",
+       "colors": null,
+       "stadium": "CREA Tijuana",
+       "capacity": 10000
+      },
+      {
+       "name": "Minarete",
+       "city": "Tijuana",
+       "colors": null,
+       "stadium": "Unidad Deportiva CREA",
+       "capacity": 10000
+      },
+      {
+       "name": "Tecate",
+       "city": "Tecate",
+       "colors": null,
+       "stadium": "Unidad Deportiva Eufrasio Santana",
+       "capacity": 1000
+      },
+      {
+       "name": "40 Grados MXL",
+       "city": "Mexicali",
+       "colors": null,
+       "stadium": "Unidad Deportiva Baja California",
+       "capacity": 1000
+      },
+      {
+       "name": "Héroes de Caborca",
+       "city": "Caborca",
+       "colors": null,
+       "stadium": "Fidencio Hernández",
+       "capacity": 3000
+      },
+      {
+       "name": "Búhos UNISON",
+       "city": "Hermosillo",
+       "colors": null,
+       "stadium": "Miguel Castro Servín",
+       "capacity": 4000
+      }
+     ]
+    },
+    {
+     "name": "Ligas estatales zona 18 · 2",
+     "at": [
+      29.07,
+      -108.51
+     ],
+     "zona": "G18",
+     "retro": 0,
+     "fam": "G18",
+     "clubs": [
+      {
+       "name": "Tijuana",
+       "city": "Hermosillo",
+       "colors": null,
+       "stadium": "Miguel Castro Servín",
+       "capacity": 4000
+      },
+      {
+       "name": "Atlético Nogales",
+       "city": "Nogales (Sonora)",
+       "colors": null,
+       "stadium": "Jesús Jegar García",
+       "capacity": 2000
+      },
+      {
+       "name": "Guaymas",
+       "city": "Guaymas",
+       "colors": null,
+       "stadium": "Unidad Deportiva Julio Alfonso",
+       "capacity": 3000
+      },
+      {
+       "name": "Huatabampo",
+       "city": "Huatabampo",
+       "colors": null,
+       "stadium": "Unidad Deportiva Baldomero \"Melo\" Almada",
+       "capacity": 3000
+      },
+      {
+       "name": "FuraMochis",
+       "city": "Los Mochis",
+       "colors": null,
+       "stadium": "Club FuraMochis",
+       "capacity": 1000
+      },
+      {
+       "name": "CEPROFFA",
+       "city": "Ciudad Juárez",
+       "colors": null,
+       "stadium": "CEPROFFA",
+       "capacity": 1000
+      },
+      {
+       "name": "Soles de Ciudad Juárez",
+       "city": "Ciudad Juárez",
+       "colors": null,
+       "stadium": "20 de Noviembre",
+       "capacity": 2500
+      },
+      {
+       "name": "Chihuahua",
+       "city": "Chihuahua",
+       "colors": null,
+       "stadium": "Olímpico Universitario José Reyes Baeza",
+       "capacity": 22000
+      },
+      {
+       "name": "Real Magari",
+       "city": "Chihuahua",
+       "colors": null,
+       "stadium": "Olímpico Ciudad Deportiva",
+       "capacity": 4000
+      }
+     ]
+    }
+   ]
   }
  ],
  "cups": [
@@ -752,7 +5692,7 @@
   }
  ],
  "youth": "Liga MX U23/U21, U19, U17 youth tournaments mirroring the senior format.",
- "notes": "Two champions per season. Atlante returned to Liga MX for 2026/27 (per source). Minimum minutes for young Mexican players rule varies. Foreign player limits not verified. Liga de Expansión MX (16 clubs) and Liga Premier Serie A (2026-27 tables from the Serie A de México Wikipedia page, 39 clubs in 3 unnamed groups). Three newly promoted clubs (Artesanos Metepec, Delfines de Coatzacoalcos, Saltillo Soccer) are listed on that page without a group and are not included; group names are not given on the page. Serie B remains structure only.",
+ "notes": "Two champions per season. Atlante returned to Liga MX for 2026/27 (per source). Minimum minutes for young Mexican players rule varies. Foreign player limits not verified. Liga de Expansión MX (16 clubs) and Liga Premier Serie A (2026-27 tables from the Serie A de México Wikipedia page, 39 clubs in 3 unnamed groups). Three newly promoted clubs (Artesanos Metepec, Delfines de Coatzacoalcos, Saltillo Soccer) are listed on that page without a group and are not included; group names are not given on the page. Serie B remains structure only. V.0.182.0: Liga TDP 2026/27 completa (18 gruppi, da en.wikipedia.org), con stadi e capienze. I club della Liga Premier che mancavano qui (Irapuato, Purépechas, Saltillo Soccer, Acámbaro, Ayense…) giocano nel loro gruppo di Liga TDP, al posto della seconda squadra. «Ligas estatales amateur»: club veri che hanno giocato in Liga TDP fra il 2018 e il 2026, NON leghe reali.",
  "youthLeagues": [
   {
    "name": "Liga MX youth championships (Sub-23 / Sub-19 / Sub-17)",
@@ -779,5 +5719,6 @@
    "format": "FMF third-division (amateur) youth and reserve teams"
   }
  ],
- "youthNotes": "Mexican youth uses Sub-N names by birth year. Small-sided (fútbol 7) up to about Sub-12, 11v11 from Sub-13. Copa Promesas (2026-27) links Liga MX, Liga Premier and TDP youth. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
+ "youthNotes": "Mexican youth uses Sub-N names by birth year. Small-sided (fútbol 7) up to about Sub-12, 11v11 from Sub-13. Copa Promesas (2026-27) links Liga MX, Liga Premier and TDP youth. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27.",
+ "rv": 1
 }
