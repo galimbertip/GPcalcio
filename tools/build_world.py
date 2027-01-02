@@ -152,7 +152,7 @@ GEN = {
  'CZE': _L(('Krajský přebor', 4, 16), ('I. A třída', 4, 14), ('I. B třída', 4, 14), ('Okresní přebor', 3, 14), ('III. třída', 3, 12), ('IV. třída', 2, 12)),
  # POL (V.0.177.0): club veri dalla III liga in giù (data/leagues)
  # SRB (V.0.178.0): club veri dalla Srpska liga in giù (data/leagues)
- 'NOR': _L(('3. divisjon', 4, 14), ('4. divisjon', 4, 12), ('5. divisjon', 4, 12), ('6. divisjon', 3, 10), ('7. divisjon', 2, 10)),
+ # NOR (V.0.180.0): club veri dalla 3. divisjon in giù (data/leagues)
  'SWE': _L(('Ettan', 2, 16), ('Division 2', 4, 14), ('Division 3', 4, 12), ('Division 4', 4, 12), ('Division 5', 4, 12), ('Division 6', 3, 12), ('Division 7', 3, 10)),
  # ROU (V.0.179.0): club veri in Liga IV e V (data/leagues)
  # BRA (V.0.175.0): club veri fino all'ultimo livello di ogni stato (data/leagues)

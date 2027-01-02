@@ -5,7 +5,10 @@
  "sources": [
   "https://en.wikipedia.org/wiki/2026_Eliteserien",
   "https://en.wikipedia.org/wiki/2026_Norwegian_First_Division",
-  "https://en.wikipedia.org/wiki/2026_Norwegian_Second_Division"
+  "https://en.wikipedia.org/wiki/2026_Norwegian_Second_Division",
+  "https://en.wikipedia.org/wiki/2026_Norwegian_Third_Division",
+  "https://en.wikipedia.org/wiki/2026_Norwegian_Fourth_Division",
+  "https://en.wikipedia.org/wiki/2027_Norwegian_Fourth_Division"
  ],
  "transferWindows": {
   "summer": null,
@@ -28,7 +31,8 @@
        ],
        "stadium": "Color Line Stadion",
        "capacity": 10778,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 14
       },
       {
        "name": "FK Bodø/Glimt",
@@ -39,7 +43,8 @@
        ],
        "stadium": "Aspmyra Stadion",
        "capacity": 8200,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "SK Brann",
@@ -50,7 +55,8 @@
        ],
        "stadium": "Brann Stadion",
        "capacity": 17500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "Fredrikstad FK",
@@ -61,7 +67,8 @@
        ],
        "stadium": "Fredrikstad Stadion",
        "capacity": 12560,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "HamKam",
@@ -72,7 +79,8 @@
        ],
        "stadium": "Briskeby Stadion",
        "capacity": 8068,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "KFUM Oslo",
@@ -83,7 +91,8 @@
        ],
        "stadium": "KFUM Arena",
        "capacity": 3300,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Kristiansund BK",
@@ -94,7 +103,8 @@
        ],
        "stadium": "Nordmøre Stadion",
        "capacity": 4364,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       },
       {
        "name": "Lillestrøm SK",
@@ -105,7 +115,8 @@
        ],
        "stadium": "Åråsen Stadion",
        "capacity": 10540,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Molde FK",
@@ -116,7 +127,8 @@
        ],
        "stadium": "Aker Stadion",
        "capacity": 11249,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       },
       {
        "name": "Rosenborg BK",
@@ -127,7 +139,8 @@
        ],
        "stadium": "Lerkendal Stadion",
        "capacity": 21423,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Sandefjord Fotball",
@@ -138,7 +151,8 @@
        ],
        "stadium": "Jotun Arena",
        "capacity": 6582,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Sarpsborg 08",
@@ -149,7 +163,8 @@
        ],
        "stadium": "Sarpsborg Stadion",
        "capacity": 8022,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "IK Start",
@@ -160,7 +175,8 @@
        ],
        "stadium": "Sparebanken Norge Arena Kristiansand",
        "capacity": 14448,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Tromsø IL",
@@ -171,7 +187,8 @@
        ],
        "stadium": "Romssa Arena",
        "capacity": 6691,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 20
       },
       {
        "name": "Viking FK",
@@ -182,7 +199,8 @@
        ],
        "stadium": "Lyse Arena",
        "capacity": 15900,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Vålerenga",
@@ -193,7 +211,8 @@
        ],
        "stadium": "Intility Arena",
        "capacity": 16556,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       }
      ]
     }
@@ -209,7 +228,7 @@
   },
   {
    "level": 2,
-   "name": "1. divisjon (OBOS-ligaen)",
+   "name": "1. divisjon",
    "groups": [
     {
      "name": "1. divisjon",
@@ -223,7 +242,8 @@
        ],
        "stadium": "Bryne Stadion",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Egersund",
@@ -231,7 +251,8 @@
        "colors": null,
        "stadium": "XL-BYGG Sørvest Arena",
        "capacity": 1200,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Haugesund",
@@ -242,7 +263,8 @@
        ],
        "stadium": "Haugesund Sparebank Arena",
        "capacity": 8983,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 10
       },
       {
        "name": "Hødd",
@@ -253,7 +275,8 @@
        ],
        "stadium": "Høddvoll",
        "capacity": 4081,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 14
       },
       {
        "name": "Kongsvinger",
@@ -264,7 +287,8 @@
        ],
        "stadium": "Gjemselund",
        "capacity": 5824,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Lyn",
@@ -275,7 +299,8 @@
        ],
        "stadium": "Bislett",
        "capacity": 15400,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Moss",
@@ -286,7 +311,8 @@
        ],
        "stadium": "Melløs",
        "capacity": 2373,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Odd",
@@ -297,7 +323,8 @@
        ],
        "stadium": "Skagerak Arena",
        "capacity": 11767,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Ranheim",
@@ -305,7 +332,8 @@
        "colors": null,
        "stadium": "EXTRA Arena",
        "capacity": 3000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Raufoss",
@@ -313,7 +341,8 @@
        "colors": null,
        "stadium": "NAMMO Stadion",
        "capacity": 1800,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 4
       },
       {
        "name": "Sandnes Ulf",
@@ -324,7 +353,8 @@
        ],
        "stadium": "Øster Hus Arena",
        "capacity": 6043,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       },
       {
        "name": "Sogndal",
@@ -335,7 +365,8 @@
        ],
        "stadium": "Fosshaugane Campus",
        "capacity": 5622,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 13
       },
       {
        "name": "Stabæk",
@@ -346,7 +377,8 @@
        ],
        "stadium": "Nadderud",
        "capacity": 4542,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 1
       },
       {
        "name": "Strømmen",
@@ -354,7 +386,8 @@
        "colors": null,
        "stadium": "Strømmen Stadion",
        "capacity": 2000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Strømsgodset",
@@ -365,7 +398,8 @@
        ],
        "stadium": "Marienlyst Stadion",
        "capacity": 8935,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Åsane",
@@ -373,7 +407,8 @@
        "colors": null,
        "stadium": "Åsane Arena",
        "capacity": 3300,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       }
      ]
     }
@@ -389,7 +424,7 @@
   },
   {
    "level": 3,
-   "name": "2. divisjon (two groups)",
+   "name": "2. divisjon",
    "groups": [
     {
      "name": "2. divisjon Group 1",
@@ -400,7 +435,8 @@
        "colors": null,
        "stadium": "Norac Stadion",
        "capacity": 5000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Bjarg",
@@ -408,7 +444,8 @@
        "colors": null,
        "stadium": "Stavollen Kunstgress",
        "capacity": 1500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "Brattvåg",
@@ -416,7 +453,8 @@
        "colors": null,
        "stadium": "Brattvåg Stadion",
        "capacity": 2000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 14
       },
       {
        "name": "Eik Tønsberg",
@@ -424,7 +462,8 @@
        "colors": null,
        "stadium": "Tønsberg Gressbane",
        "capacity": 5500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 6
       },
       {
        "name": "Jerv",
@@ -432,7 +471,8 @@
        "colors": null,
        "stadium": "Levermyr Stadion",
        "capacity": 3300,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 8
       },
       {
        "name": "Kvik Halden",
@@ -440,7 +480,8 @@
        "colors": null,
        "stadium": "Halden Stadion",
        "capacity": 4200,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 0
       },
       {
        "name": "Lysekloster",
@@ -448,7 +489,8 @@
        "colors": null,
        "stadium": "Lysekloster Family Arena",
        "capacity": 1500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 12
       },
       {
        "name": "Mjøndalen",
@@ -456,7 +498,8 @@
        "colors": null,
        "stadium": "Consto Arena",
        "capacity": 4200,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Notodden",
@@ -464,7 +507,8 @@
        "colors": null,
        "stadium": "Notodden Kunstgress",
        "capacity": 1700,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Pors",
@@ -472,7 +516,8 @@
        "colors": null,
        "stadium": "Pors Stadion",
        "capacity": 3700,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 7
       },
       {
        "name": "Sandviken",
@@ -480,7 +525,8 @@
        "colors": null,
        "stadium": "Stemmemyren",
        "capacity": 1500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "Sotra",
@@ -488,7 +534,8 @@
        "colors": null,
        "stadium": "Straume Idrettspark",
        "capacity": 1200,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 11
       },
       {
        "name": "Træff",
@@ -496,7 +543,8 @@
        "colors": null,
        "stadium": "Reknesbanen",
        "capacity": 1500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 15
       },
       {
        "name": "Vidar",
@@ -504,9 +552,17 @@
        "colors": null,
        "stadium": "Alustar Arena",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 9
       }
-     ]
+     ],
+     "at": [
+      59.94,
+      7.75
+     ],
+     "zona": "",
+     "retro": 3,
+     "fam": ""
     },
     {
      "name": "2. divisjon Group 2",
@@ -517,7 +573,8 @@
        "colors": null,
        "stadium": "Myhrer Stadion",
        "capacity": 1500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Follo",
@@ -525,7 +582,8 @@
        "colors": null,
        "stadium": "Ski Stadion",
        "capacity": 2100,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Grorud",
@@ -533,7 +591,8 @@
        "colors": null,
        "stadium": "Grorud Arctic Match",
        "capacity": 1700,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Hønefoss",
@@ -541,7 +600,8 @@
        "colors": null,
        "stadium": "Aka Arena",
        "capacity": 4120,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 5
       },
       {
        "name": "Junkeren",
@@ -549,7 +609,8 @@
        "colors": null,
        "stadium": "Nordlandshallen",
        "capacity": 5500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Kjelsås",
@@ -557,7 +618,8 @@
        "colors": null,
        "stadium": "Grefsen Stadion",
        "capacity": 2000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Levanger",
@@ -565,7 +627,8 @@
        "colors": null,
        "stadium": "TOBB Arena Levanger",
        "capacity": 2200,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       },
       {
        "name": "Lørenskog",
@@ -573,7 +636,8 @@
        "colors": null,
        "stadium": "Rolvsrud Stadion",
        "capacity": 2000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       },
       {
        "name": "Rana",
@@ -581,7 +645,8 @@
        "colors": null,
        "stadium": "Sagbakken Stadion",
        "capacity": 2000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 18
       },
       {
        "name": "Skeid",
@@ -589,7 +654,8 @@
        "colors": null,
        "stadium": "Nordre Åsen",
        "capacity": 2500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 2
       },
       {
        "name": "Stjørdals-Blink",
@@ -597,7 +663,8 @@
        "colors": null,
        "stadium": "M.U.S Stadion Sandskogan",
        "capacity": 2000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 16
       },
       {
        "name": "Tromsdalen",
@@ -605,7 +672,8 @@
        "colors": null,
        "stadium": "TUIL Arena",
        "capacity": 3000,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 20
       },
       {
        "name": "Trygg/Lade",
@@ -613,7 +681,8 @@
        "colors": null,
        "stadium": "Obosbanen",
        "capacity": null,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 17
       },
       {
        "name": "Ullensaker/Kisa",
@@ -621,9 +690,17 @@
        "colors": null,
        "stadium": "Jessheim Stadion",
        "capacity": 4500,
-       "bTeam": false
+       "bTeam": false,
+       "casa": 3
       }
-     ]
+     ],
+     "at": [
+      62.42,
+      11.92
+     ],
+     "zona": "",
+     "retro": 3,
+     "fam": ""
     }
    ],
    "teams": 28,
@@ -634,14 +711,5273 @@
    "europe": null,
    "foreignerRules": null,
    "bTeamsAllowed": false
-  }
- ],
- "regionalBelow": [
+  },
   {
    "level": 4,
    "name": "3. divisjon",
-   "groups": 6,
-   "teamsPerGroup": 14
+   "rv": 1,
+   "groups": [
+    {
+     "name": "3. divisjon gruppe 1",
+     "at": [
+      59.9,
+      10.68
+     ],
+     "zona": "",
+     "retro": 3,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Asker",
+       "city": "Asker",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 1
+      },
+      {
+       "name": "Heming",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 1
+      },
+      {
+       "name": "Gamle Oslo",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 2
+      },
+      {
+       "name": "Ready",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 1
+      },
+      {
+       "name": "Vålerenga 2",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Vålerenga",
+       "casa": 2
+      },
+      {
+       "name": "Bærum",
+       "city": "Sandvika",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 1
+      },
+      {
+       "name": "Union Carl Berner",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 2
+      },
+      {
+       "name": "Frigg",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 1
+      },
+      {
+       "name": "KFUM 2",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "KFUM Oslo",
+       "casa": 2
+      },
+      {
+       "name": "Grei",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 2
+      },
+      {
+       "name": "Lokomotiv Oslo",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 2
+      },
+      {
+       "name": "Ullern",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 1
+      },
+      {
+       "name": "Nordstrand",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 2
+      },
+      {
+       "name": "Konnerud",
+       "city": "Konnerud",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 5
+      }
+     ]
+    },
+    {
+     "name": "3. divisjon gruppe 2",
+     "at": [
+      63.06,
+      8.93
+     ],
+     "zona": "",
+     "retro": 3,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Volda",
+       "city": "Volda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 14
+      },
+      {
+       "name": "Strindheim",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 17
+      },
+      {
+       "name": "Byåsen",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 17
+      },
+      {
+       "name": "Melhus",
+       "city": "Melhus",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 17
+      },
+      {
+       "name": "Molde 2",
+       "city": "Molde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Molde FK",
+       "casa": 15
+      },
+      {
+       "name": "Rosenborg 2",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Rosenborg BK",
+       "casa": 17
+      },
+      {
+       "name": "Nardo",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 17
+      },
+      {
+       "name": "Spjelkavik",
+       "city": "Spjelkavik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 14
+      },
+      {
+       "name": "Herd",
+       "city": "Ålesund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 14
+      },
+      {
+       "name": "Kvik",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 17
+      },
+      {
+       "name": "Ranheim 2",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false,
+       "casa": 17
+      },
+      {
+       "name": "NTNUI",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 17
+      },
+      {
+       "name": "Aalesund 2",
+       "city": "Ålesund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Aalesunds FK",
+       "casa": 14
+      },
+      {
+       "name": "Orkla",
+       "city": "Orkanger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 17
+      }
+     ]
+    },
+    {
+     "name": "3. divisjon gruppe 3",
+     "at": [
+      60.29,
+      5.49
+     ],
+     "zona": "",
+     "retro": 3,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Os",
+       "city": "Osøyro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 12
+      },
+      {
+       "name": "Djerv 1919",
+       "city": "Haugesund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 10
+      },
+      {
+       "name": "Vard Haugesund",
+       "city": "Haugesund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 10
+      },
+      {
+       "name": "Fana",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 12
+      },
+      {
+       "name": "Brann 2",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "SK Brann",
+       "casa": 11
+      },
+      {
+       "name": "Askøy",
+       "city": "Kleppestø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 11
+      },
+      {
+       "name": "Austevoll",
+       "city": "Storebø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 12
+      },
+      {
+       "name": "Førde",
+       "city": "Førde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 13
+      },
+      {
+       "name": "Stord",
+       "city": "Leirvik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 10
+      },
+      {
+       "name": "Sogndal 2",
+       "city": "Sogndal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false,
+       "casa": 13
+      },
+      {
+       "name": "Åsane 2",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false,
+       "casa": 11
+      },
+      {
+       "name": "Varegg",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 11
+      },
+      {
+       "name": "Gneist",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 12
+      },
+      {
+       "name": "Fyllingsdalen",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 12
+      }
+     ]
+    },
+    {
+     "name": "3. divisjon gruppe 4",
+     "at": [
+      58.83,
+      6.9
+     ],
+     "zona": "",
+     "retro": 3,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Madla",
+       "city": "Stavanger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 9
+      },
+      {
+       "name": "Mandalskameratene",
+       "city": "Mandal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 8
+      },
+      {
+       "name": "Fløy",
+       "city": "Flekkerøy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 8
+      },
+      {
+       "name": "Varhaug",
+       "city": "Varhaug",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 9
+      },
+      {
+       "name": "Vindbjart",
+       "city": "Vennesla",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 8
+      },
+      {
+       "name": "Brodd",
+       "city": "Stavanger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 9
+      },
+      {
+       "name": "Våg",
+       "city": "Kristiansand",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 8
+      },
+      {
+       "name": "Viking 2",
+       "city": "Stavanger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Viking FK",
+       "casa": 9
+      },
+      {
+       "name": "Stabæk 2",
+       "city": "Bekkestua",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false,
+       "casa": 1
+      },
+      {
+       "name": "Odd 2",
+       "city": "Skien",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false,
+       "casa": 7
+      },
+      {
+       "name": "Hinna",
+       "city": "Stavanger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 9
+      },
+      {
+       "name": "Staal Jørpeland",
+       "city": "Jørpeland",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 9
+      },
+      {
+       "name": "Haugesund 2",
+       "city": "Haugesund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false,
+       "casa": 10
+      },
+      {
+       "name": "Åkra",
+       "city": "Åkrehamn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 10
+      }
+     ]
+    },
+    {
+     "name": "3. divisjon gruppe 5",
+     "at": [
+      66.0,
+      16.4
+     ],
+     "zona": "",
+     "retro": 3,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Fløya",
+       "city": "Tromsø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 20
+      },
+      {
+       "name": "Skedsmo",
+       "city": "Skedsmokorset",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 3
+      },
+      {
+       "name": "Harstad",
+       "city": "Harstad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 19
+      },
+      {
+       "name": "Alta",
+       "city": "Alta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 21
+      },
+      {
+       "name": "Finnsnes",
+       "city": "Finnsnes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 20
+      },
+      {
+       "name": "Skjetten",
+       "city": "Skjetten",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 3
+      },
+      {
+       "name": "Kongsvinger 2",
+       "city": "Kongsvinger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false,
+       "casa": 4
+      },
+      {
+       "name": "Lillestrøm 2",
+       "city": "Lillestrøm",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Lillestrøm SK",
+       "casa": 3
+      },
+      {
+       "name": "Strømsgodset 2",
+       "city": "Drammen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false,
+       "casa": 5
+      },
+      {
+       "name": "Fauske/Sprint",
+       "city": "Fauske",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 18
+      },
+      {
+       "name": "Tromsø 2",
+       "city": "Tromsø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Tromsø IL",
+       "casa": 20
+      },
+      {
+       "name": "Skjervøy",
+       "city": "Skjervøy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 20
+      },
+      {
+       "name": "Bossekop",
+       "city": "Alta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 21
+      },
+      {
+       "name": "Ulfstind",
+       "city": "Tromsø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 20
+      }
+     ]
+    },
+    {
+     "name": "3. divisjon gruppe 6",
+     "at": [
+      59.94,
+      10.8
+     ],
+     "zona": "",
+     "retro": 3,
+     "fam": "",
+     "clubs": [
+      {
+       "name": "Lillehammer",
+       "city": "Lillehammer",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 4
+      },
+      {
+       "name": "Elverum",
+       "city": "Elverum",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 4
+      },
+      {
+       "name": "Råde",
+       "city": "Karlshus",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 0
+      },
+      {
+       "name": "Gjøvik-Lyn",
+       "city": "Gjøvik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 4
+      },
+      {
+       "name": "Drøbak-Frogn",
+       "city": "Drøbak",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 0
+      },
+      {
+       "name": "Rælingen",
+       "city": "Rælingen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 3
+      },
+      {
+       "name": "Ørn Horten",
+       "city": "Horten",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 6
+      },
+      {
+       "name": "Oppsal",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 2
+      },
+      {
+       "name": "Lyn 2",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false,
+       "casa": 2
+      },
+      {
+       "name": "Sandefjord 2",
+       "city": "Sandefjord",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Sandefjord Fotball",
+       "casa": 6
+      },
+      {
+       "name": "Sarpsborg 08 2",
+       "city": "Sarpsborg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Sarpsborg 08",
+       "casa": 0
+      },
+      {
+       "name": "Fram Larvik",
+       "city": "Larvik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 6
+      },
+      {
+       "name": "Brumunddal",
+       "city": "Brumunddal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 4
+      },
+      {
+       "name": "Bjørkelangen",
+       "city": "Bjørkelangen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "casa": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 5,
+   "name": "4. divisjon",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "4. divisjon Østfold",
+     "at": [
+      59.34,
+      10.96
+     ],
+     "zona": "OF",
+     "retro": 2,
+     "fam": "OF",
+     "clubs": [
+      {
+       "name": "Fredrikstad 2",
+       "city": "Fredrikstad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Fredrikstad FK"
+      },
+      {
+       "name": "Sarpsborg",
+       "city": "Sarpsborg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sprint-Jeløy",
+       "city": "Moss",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Moss 2",
+       "city": "Moss",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Sparta Sarpsborg",
+       "city": "Sarpsborg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Østsiden",
+       "city": "Fredrikstad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kråkerøy",
+       "city": "Kråkerøy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Rakkestad",
+       "city": "Rakkestad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Drøbak-Frogn 2",
+       "city": "Drøbak",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Ås",
+       "city": "Ås",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ekholt",
+       "city": "Ekholt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Idd",
+       "city": "Halden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Borgen",
+       "city": "Sarpsborg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Selbak",
+       "city": "Selbak",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "4. divisjon Oslo 1",
+     "at": [
+      59.9,
+      10.66
+     ],
+     "zona": "OS",
+     "retro": 2,
+     "fam": "OS",
+     "clubs": [
+      {
+       "name": "Christiania",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Haslum",
+       "city": "Haslum",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Grüner",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Skeid 2",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Holmlia",
+       "city": "Holmlia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Lommedalen",
+       "city": "Lommedalen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Årvoll",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Lokomotiv Oslo 2",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Gui",
+       "city": "Hvalstad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Bærum 2",
+       "city": "Sandvika",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Nordstrand 2",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Asker 2",
+       "city": "Asker",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      }
+     ]
+    },
+    {
+     "name": "4. divisjon Oslo 2",
+     "at": [
+      59.9,
+      10.79
+     ],
+     "zona": "OS",
+     "retro": 2,
+     "fam": "OS",
+     "clubs": [
+      {
+       "name": "Kolbotn",
+       "city": "Kolbotn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Korsvoll",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kjelsås 2",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Grorud 2",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Lambertseter",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Stovner",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nesodden",
+       "city": "Nesoddtangen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Follo 2",
+       "city": "Ski",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Oppsal 2",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Manglerud Star",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ready 2",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Ullern 2",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      }
+     ]
+    },
+    {
+     "name": "4. divisjon Akershus",
+     "at": [
+      60.06,
+      11.18
+     ],
+     "zona": "AK",
+     "retro": 2,
+     "fam": "AK",
+     "clubs": [
+      {
+       "name": "Eidsvold IF",
+       "city": "Eidsvoll",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Funnefoss/Vormsund",
+       "city": "Vormsund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Leirsund",
+       "city": "Leirsund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Fjellhamar",
+       "city": "Fjellhamar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Lørenskog 2",
+       "city": "Lørenskog",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Raumnes & Årnes",
+       "city": "Årnes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Gjelleråsen",
+       "city": "Gjelleråsen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hauerseter",
+       "city": "Hauerseter",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Aurskog-Finstadbru",
+       "city": "Aursmoen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Fet",
+       "city": "Fetsund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sørumsand",
+       "city": "Sørumsand",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ullensaker/Kisa 2",
+       "city": "Jessheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Strømmen 2",
+       "city": "Strømmen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Eidsvold Turn 2",
+       "city": "Råholt",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      }
+     ]
+    },
+    {
+     "name": "4. divisjon Indre Østland",
+     "at": [
+      60.82,
+      11.12
+     ],
+     "zona": "IO",
+     "retro": 2,
+     "fam": "IO",
+     "clubs": [
+      {
+       "name": "HamKam 2",
+       "city": "Hamar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "HamKam"
+      },
+      {
+       "name": "Skreia",
+       "city": "Skreia",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nybergsund",
+       "city": "Nybergsund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Odal",
+       "city": "Skarnes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Lillehammer 2",
+       "city": "Lillehammer",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Kolbu KK",
+       "city": "Kolbu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Reinsvoll",
+       "city": "Reinsvoll",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ridabu",
+       "city": "Ridabu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Flisa",
+       "city": "Flisa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Raufoss 2",
+       "city": "Raufoss",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Gjøvik-Lyn 2",
+       "city": "Gjøvik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Toten",
+       "city": "Lena",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Trysil",
+       "city": "Innbygda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Follebu Gausdal",
+       "city": "Follebu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "4. divisjon Buskerud",
+     "at": [
+      59.89,
+      10.06
+     ],
+     "zona": "BU",
+     "retro": 2,
+     "fam": "BU",
+     "clubs": [
+      {
+       "name": "Åssiden",
+       "city": "Drammen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Modum",
+       "city": "Åmot",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hallingdal",
+       "city": "Gol",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Drammens BK",
+       "city": "Drammen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hønefoss 2",
+       "city": "Hønefoss",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Lier",
+       "city": "Lierbyen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Åskollen",
+       "city": "Drammen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Vestfossen",
+       "city": "Vestfossen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Stoppen",
+       "city": "Drammen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Birkebeineren",
+       "city": "Krokstadelva",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Mjøndalen 2",
+       "city": "Mjøndalen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Jevnaker",
+       "city": "Jevnaker",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Graabein",
+       "city": "Sætre",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hokksund",
+       "city": "Hokksund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "4. divisjon Vestfold",
+     "at": [
+      59.25,
+      10.34
+     ],
+     "zona": "VF",
+     "retro": 2,
+     "fam": "VF",
+     "clubs": [
+      {
+       "name": "Flint",
+       "city": "Tønsberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Larvik Turn",
+       "city": "Larvik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Teie",
+       "city": "Teie",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sandar",
+       "city": "Sandefjord",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Åsgårdstrand",
+       "city": "Åsgårdstrand",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Store Bergan",
+       "city": "Barkåker",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Barkåker",
+       "city": "Barkåker",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Eik Tønsberg 2",
+       "city": "Tønsberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Ørn-Horten 2",
+       "city": "Horten",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Tønsberg FK",
+       "city": "Tønsberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Runar",
+       "city": "Sandefjord",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sandefjord BK",
+       "city": "Sandefjord",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "4. divisjon Telemark",
+     "at": [
+      59.22,
+      9.56
+     ],
+     "zona": "TE",
+     "retro": 2,
+     "fam": "TE",
+     "clubs": [
+      {
+       "name": "Urædd",
+       "city": "Porsgrunn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "IL Hei",
+       "city": "Porsgrunn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Eidanger",
+       "city": "Eidanger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tollnes",
+       "city": "Skien",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Storm",
+       "city": "Skien",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Pors 2",
+       "city": "Porsgrunn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Langangen",
+       "city": "Langangen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Odd 3",
+       "city": "Skien",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Notodden 2",
+       "city": "Notodden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Brevik",
+       "city": "Brevik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Skidar",
+       "city": "Ulefoss",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Snøgg",
+       "city": "Notodden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "4. divisjon Agder",
+     "at": [
+      58.23,
+      8.02
+     ],
+     "zona": "AG",
+     "retro": 2,
+     "fam": "AG",
+     "clubs": [
+      {
+       "name": "Flekkefjord",
+       "city": "Flekkefjord",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Start 2",
+       "city": "Kristiansand",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "IK Start"
+      },
+      {
+       "name": "Jerv 2",
+       "city": "Grimstad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Express",
+       "city": "Grimstad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Donn",
+       "city": "Kristiansand",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Øyestad",
+       "city": "Øyestad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Vigør",
+       "city": "Kristiansand",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tigerberget",
+       "city": "Kristiansand",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Søgne",
+       "city": "Søgne",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Vindbjart 2",
+       "city": "Vennesla",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Trauma",
+       "city": "Arendal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Randesund",
+       "city": "Kristiansand",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Giv Akt",
+       "city": "Kristiansand",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Lyngdal",
+       "city": "Lyngdal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "4. divisjon Rogaland 1",
+     "at": [
+      58.8,
+      5.75
+     ],
+     "zona": "RO",
+     "retro": 2,
+     "fam": "RO",
+     "clubs": [
+      {
+       "name": "Rosseland",
+       "city": "Bryne",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sola",
+       "city": "Sola",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Randaberg",
+       "city": "Randaberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Bryne 2",
+       "city": "Bryne",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Ålgård",
+       "city": "Ålgård",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Vardeneset",
+       "city": "Stavanger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Frøyland",
+       "city": "Kvernaland",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Vidar 2",
+       "city": "Stavanger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Egersund 2",
+       "city": "Egersund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Forus og Gausel",
+       "city": "Stavanger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Midtbygden",
+       "city": "Stavanger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Eiger",
+       "city": "Egersund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "4. divisjon Rogaland 2",
+     "at": [
+      59.17,
+      5.47
+     ],
+     "zona": "RO",
+     "retro": 2,
+     "fam": "RO",
+     "clubs": [
+      {
+       "name": "Nord",
+       "city": "Haugesund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Haugar",
+       "city": "Haugesund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sandnes Ulf 2",
+       "city": "Sandnes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Hana",
+       "city": "Sandnes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kopervik",
+       "city": "Kopervik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Torvastad",
+       "city": "Torvastad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ganddal",
+       "city": "Ganddal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Vedavåg Karmøy",
+       "city": "Vedavågen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Vard Haugesund 2",
+       "city": "Haugesund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Avaldsnes",
+       "city": "Avaldsnes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Riska",
+       "city": "Hommersåk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hundvåg",
+       "city": "Stavanger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "4. divisjon Hordaland 1",
+     "at": [
+      60.39,
+      5.34
+     ],
+     "zona": "HO",
+     "retro": 2,
+     "fam": "HO",
+     "clubs": [
+      {
+       "name": "Frøya",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Loddefjord",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Arna-Bjørnar",
+       "city": "Indre Arna",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sandviken 2",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Osterøy",
+       "city": "Lonevåg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Flaktveit",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Bjarg 2",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Fana 2",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "BI Athletics",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Trott",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Olsvik",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "4. divisjon Hordaland 2",
+     "at": [
+      60.34,
+      5.38
+     ],
+     "zona": "HO",
+     "retro": 2,
+     "fam": "HO",
+     "clubs": [
+      {
+       "name": "Bergensdalen",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Lyngbø",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nest-Sotra",
+       "city": "Straume",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nordhordland",
+       "city": "Knarvik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sotra 2",
+       "city": "Straume",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Sund",
+       "city": "Skogsvåg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Djerv",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nymark",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Os 2",
+       "city": "Osøyro",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "NHHI",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Baune",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Odda",
+       "city": "Odda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "4. divisjon Sogn og Fjordane",
+     "at": [
+      61.53,
+      6.24
+     ],
+     "zona": "SF",
+     "retro": 2,
+     "fam": "SF",
+     "clubs": [
+      {
+       "name": "Fjøra",
+       "city": "Sogndalsfjøra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Stryn",
+       "city": "Stryn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Eid",
+       "city": "Nordfjordeid",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Høyang",
+       "city": "Høyanger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Årdal",
+       "city": "Årdalstangen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Florø",
+       "city": "Florø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Jølster",
+       "city": "Skei",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Førde 2",
+       "city": "Førde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Kaupanger",
+       "city": "Kaupanger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sandane",
+       "city": "Sandane",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Dale",
+       "city": "Dale",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Måløy",
+       "city": "Måløy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "4. divisjon Sunnmøre",
+     "at": [
+      62.41,
+      6.21
+     ],
+     "zona": "SM",
+     "retro": 2,
+     "fam": "SM",
+     "clubs": [
+      {
+       "name": "Stordal",
+       "city": "Stordal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hareid",
+       "city": "Hareid",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Rollon",
+       "city": "Ålesund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hødd 2",
+       "city": "Ulsteinvik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Bergsøy",
+       "city": "Fosnavåg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Brattvåg 2",
+       "city": "Brattvåg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Ørsta",
+       "city": "Ørsta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ravn",
+       "city": "Brattvåg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hovdebygda",
+       "city": "Hovdebygda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Spjelkavik 2",
+       "city": "Spjelkavik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Valder",
+       "city": "Valderøya",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Langevåg",
+       "city": "Langevåg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "4. divisjon Nordmøre og Romsdal",
+     "at": [
+      62.93,
+      7.68
+     ],
+     "zona": "NR",
+     "retro": 2,
+     "fam": "NR",
+     "clubs": [
+      {
+       "name": "Kristiansund 2",
+       "city": "Kristiansund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Kristiansund BK"
+      },
+      {
+       "name": "Elnesvågen",
+       "city": "Elnesvågen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Midsund",
+       "city": "Midsund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Træff 2",
+       "city": "Molde",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Clausenengen",
+       "city": "Kristiansund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Surnadal",
+       "city": "Surnadal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Eide og Omegn",
+       "city": "Eide",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Åndalsnes",
+       "city": "Åndalsnes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Averøykameratene",
+       "city": "Averøy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Dahle",
+       "city": "Kristiansund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sunndal",
+       "city": "Sunndalsøra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Smøla",
+       "city": "Hopen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "4. divisjon Trøndelag 1",
+     "at": [
+      63.72,
+      10.95
+     ],
+     "zona": "TL",
+     "retro": 2,
+     "fam": "TL",
+     "clubs": [
+      {
+       "name": "Nationalkameratene",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Freidig",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Steinkjer",
+       "city": "Steinkjer",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sverresborg",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Strindheim 2",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Malvik",
+       "city": "Malvik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Vuku",
+       "city": "Vuku",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Verdal",
+       "city": "Verdal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Levanger 2",
+       "city": "Levanger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Egge",
+       "city": "Steinkjer",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tiller",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Rørvik",
+       "city": "Rørvik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "4. divisjon Trøndelag 2",
+     "at": [
+      63.25,
+      10.22
+     ],
+     "zona": "TL",
+     "retro": 2,
+     "fam": "TL",
+     "clubs": [
+      {
+       "name": "Tynset",
+       "city": "Tynset",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Lade",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Rindal",
+       "city": "Rindal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Trønder-Lyn",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kolstad",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Orkanger",
+       "city": "Orkanger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Lånke",
+       "city": "Hell",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Stjørdals-Blink 2",
+       "city": "Stjørdal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Heimdal IF",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nardo 2",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Rennebu",
+       "city": "Berkåk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hitra",
+       "city": "Fillan",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "4. divisjon Nordland",
+     "at": [
+      66.64,
+      13.88
+     ],
+     "zona": "NL",
+     "retro": 2,
+     "fam": "NL",
+     "clubs": [
+      {
+       "name": "Stålkameratene",
+       "city": "Mo i Rana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Bodø/Glimt 2",
+       "city": "Bodø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "FK Bodø/Glimt"
+      },
+      {
+       "name": "Sandnessjøen",
+       "city": "Sandnessjøen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Junkeren 2",
+       "city": "Bodø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Innstranda",
+       "city": "Bodø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Mosjøen",
+       "city": "Mosjøen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Rana 2",
+       "city": "Mo i Rana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Grand Bodø",
+       "city": "Bodø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tverlandet",
+       "city": "Løding",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Brønnøysund",
+       "city": "Brønnøysund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "4. divisjon Hålogaland",
+     "at": [
+      68.68,
+      16.06
+     ],
+     "zona": "HA",
+     "retro": 2,
+     "fam": "HA",
+     "clubs": [
+      {
+       "name": "Sortland",
+       "city": "Sortland",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Mjølner",
+       "city": "Narvik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Melbo",
+       "city": "Melbu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Svolvær",
+       "city": "Svolvær",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Morild",
+       "city": "Andenes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Skånland",
+       "city": "Evenskjer",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Landsås",
+       "city": "Harstad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Harstad 2",
+       "city": "Harstad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Medkila",
+       "city": "Harstad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "4. divisjon Troms",
+     "at": [
+      69.49,
+      18.96
+     ],
+     "zona": "TS",
+     "retro": 2,
+     "fam": "TS",
+     "clubs": [
+      {
+       "name": "Skarp",
+       "city": "Tromsø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hamna",
+       "city": "Tromsø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Senja",
+       "city": "Finnsnes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tromsdalen 2",
+       "city": "Tromsdalen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Stakkevollan",
+       "city": "Tromsø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Mellembygd",
+       "city": "Målselv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Krokelvdalen",
+       "city": "Kroken",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Fløya 2",
+       "city": "Tromsø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Salangen",
+       "city": "Sjøvegan",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Storsteinnes",
+       "city": "Storsteinnes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kvaløya",
+       "city": "Kvaløysletta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nordreisa",
+       "city": "Storslett",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "4. divisjon Finnmark",
+     "at": [
+      70.12,
+      26.16
+     ],
+     "zona": "FI",
+     "retro": 2,
+     "fam": "FI",
+     "clubs": [
+      {
+       "name": "Bjørnevatn",
+       "city": "Bjørnevatn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tverrelvdalen",
+       "city": "Alta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kirkenes",
+       "city": "Kirkenes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Talvik",
+       "city": "Talvik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Alta 2",
+       "city": "Alta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Porsanger",
+       "city": "Lakselv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Norild",
+       "city": "Vadsø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hammerfest",
+       "city": "Hammerfest",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nordkinn",
+       "city": "Kjøllefjord",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "level": 6,
+   "name": "5. divisjon",
+   "rv": 1,
+   "groups": [
+    {
+     "name": "5. divisjon Østfold",
+     "at": [
+      59.28,
+      11.02
+     ],
+     "zona": "OF",
+     "retro": 0,
+     "fam": "OF",
+     "clubs": [
+      {
+       "name": "Lisleby",
+       "city": "Fredrikstad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Askim",
+       "city": "Askim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Greåker",
+       "city": "Greåker",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sprint-Jeløy 2",
+       "city": "Moss",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Kvik Halden 2",
+       "city": "Halden",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Tistedalen",
+       "city": "Tistedal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kråkerøy 2",
+       "city": "Kråkerøy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Borgar",
+       "city": "Sarpsborg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Trosvik",
+       "city": "Fredrikstad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Gresvik",
+       "city": "Gressvik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Rygge",
+       "city": "Rygge",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "5. divisjon Oslo 1",
+     "at": [
+      59.87,
+      10.69
+     ],
+     "zona": "OS",
+     "retro": 0,
+     "fam": "OS",
+     "clubs": [
+      {
+       "name": "Ski",
+       "city": "Ski",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Heggedal",
+       "city": "Heggedal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Vollen",
+       "city": "Vollen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Holmen",
+       "city": "Holmen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Bøler",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Oslojuvelene",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Oldenborg",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Rilindja",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Fremad Famagusta",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Stabæk 3",
+       "city": "Bekkestua",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Wam-Kam",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Gøy-Nor",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Oslo City",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Fortuna Oslo",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "5. divisjon Oslo 2",
+     "at": [
+      59.97,
+      10.76
+     ],
+     "zona": "OS",
+     "retro": 0,
+     "fam": "OS",
+     "clubs": [
+      {
+       "name": "Hasle-Løren",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Lille Tøyen",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Fagerborg",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Majorstuen",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Øvrevoll Hosle",
+       "city": "Hosle",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Bærums Verk Hauger",
+       "city": "Bærums Verk",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Veitvet",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sagene",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Furuset",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Frigg 2",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Romsås",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Rommen",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Vestli",
+       "city": "Oslo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Røa",
+       "city": "Roa",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "5. divisjon Akershus",
+     "at": [
+      60.03,
+      11.11
+     ],
+     "zona": "AK",
+     "retro": 0,
+     "fam": "AK",
+     "clubs": [
+      {
+       "name": "Kløfta",
+       "city": "Kløfta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Løvenstad",
+       "city": "Løvenstad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Gjerdrum",
+       "city": "Ask",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Skjetten 2",
+       "city": "Skjetten",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Blaker",
+       "city": "Blaker",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Aurskog-Høland",
+       "city": "Aursmoen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Gjelleråsen 2",
+       "city": "Gjelleråsen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Skedsmo 2",
+       "city": "Skedsmokorset",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Bjerke",
+       "city": "Maura",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "5. divisjon Indre Østland 1",
+     "at": [
+      60.64,
+      11.05
+     ],
+     "zona": "IO",
+     "retro": 0,
+     "fam": "IO",
+     "clubs": [
+      {
+       "name": "Eidskog",
+       "city": "Skotterud",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sander",
+       "city": "Sander",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Gran",
+       "city": "Gran",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Søndre Land",
+       "city": "Hov",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ottestad",
+       "city": "Ottestad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "MBK Domkirkeodden",
+       "city": "Hamar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Storhamar",
+       "city": "Hamar",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Løten",
+       "city": "Løten",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Furnes",
+       "city": "Furnes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nordre Land",
+       "city": "Dokka",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Fart",
+       "city": "Vang",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "5. divisjon Indre Østland 2",
+     "at": [
+      61.07,
+      10.73
+     ],
+     "zona": "IO",
+     "retro": 0,
+     "fam": "IO",
+     "clubs": [
+      {
+       "name": "Snertingdal",
+       "city": "Snertingdal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Redalen",
+       "city": "Redalen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "DK Leiret",
+       "city": "Elverum",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Brumunddal 2",
+       "city": "Brumunddal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Elverum 2",
+       "city": "Elverum",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Ringsaker",
+       "city": "Moelv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Moelven",
+       "city": "Moelv",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Valdres",
+       "city": "Fagernes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Faaberg",
+       "city": "Fåberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Fron",
+       "city": "Vinstra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Engerdal",
+       "city": "Engerdal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "5. divisjon Buskerud",
+     "at": [
+      59.82,
+      10.03
+     ],
+     "zona": "BU",
+     "retro": 0,
+     "fam": "BU",
+     "clubs": [
+      {
+       "name": "Åssiden 2",
+       "city": "Drammen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Eiker/Kvikk",
+       "city": "Hokksund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sande",
+       "city": "Sande",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kongsberg",
+       "city": "Kongsberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Slemmestad",
+       "city": "Slemmestad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Svelvik",
+       "city": "Svelvik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "ROS",
+       "city": "Røyken",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Huringen",
+       "city": "Ål",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Solberg",
+       "city": "Solbergelva",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Steinberg",
+       "city": "Steinberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Holeværingen",
+       "city": "Hole",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Strømsgodset 3",
+       "city": "Drammen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Glassverket",
+       "city": "Drammen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "5. divisjon Vestfold",
+     "at": [
+      59.23,
+      10.3
+     ],
+     "zona": "VF",
+     "retro": 0,
+     "fam": "VF",
+     "clubs": [
+      {
+       "name": "Flint 2",
+       "city": "Tønsberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Re",
+       "city": "Revetal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nøtterøy",
+       "city": "Nøtterøy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Halsen",
+       "city": "Larvik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Stag",
+       "city": "Larvik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Husøy & Foynland",
+       "city": "Husøy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Stokke",
+       "city": "Stokke",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Borre",
+       "city": "Borre",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Tønsberg 2",
+       "city": "Tønsberg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Falk",
+       "city": "Horten",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nanset",
+       "city": "Larvik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "5. divisjon Telemark",
+     "at": [
+      59.17,
+      9.52
+     ],
+     "zona": "TE",
+     "retro": 0,
+     "fam": "TE",
+     "clubs": [
+      {
+       "name": "Gulset",
+       "city": "Skien",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Skarphedin",
+       "city": "Bø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Stathelle",
+       "city": "Stathelle",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Skiens Grane",
+       "city": "Skien",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kragerø",
+       "city": "Kragerø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nome",
+       "city": "Ulefoss",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Langesund",
+       "city": "Langesund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ulefoss",
+       "city": "Ulefoss",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Storm 2",
+       "city": "Skien",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Herkules",
+       "city": "Skien",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Skade",
+       "city": "Skien",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "FK Grenland",
+       "city": "Porsgrunn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Borg",
+       "city": "Porsgrunn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "5. divisjon Agder",
+     "at": [
+      58.29,
+      8.01
+     ],
+     "zona": "AG",
+     "retro": 0,
+     "fam": "AG",
+     "clubs": [
+      {
+       "name": "Froland",
+       "city": "Blakstad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Birkenes",
+       "city": "Birkeland",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Torridal",
+       "city": "Kristiansand",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hisøy",
+       "city": "Hisøy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Fløy 2",
+       "city": "Flekkerøy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Rygene",
+       "city": "Rykene",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kvinesdal",
+       "city": "Kvinesdal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Arendal 2",
+       "city": "Arendal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Farsund",
+       "city": "Farsund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tveit",
+       "city": "Tveit",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Donn 2",
+       "city": "Kristiansand",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Hægebostad",
+       "city": "Tingvatn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Gimletroll",
+       "city": "Kristiansand",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "5. divisjon Rogaland 1",
+     "at": [
+      58.6,
+      5.93
+     ],
+     "zona": "RO",
+     "retro": 0,
+     "fam": "RO",
+     "clubs": [
+      {
+       "name": "Kåsen",
+       "city": "Hauge",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sokndal",
+       "city": "Hauge",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Havdur",
+       "city": "Egersund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Moi",
+       "city": "Moi",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Brusand",
+       "city": "Brusand",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nærbø",
+       "city": "Nærbø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Klepp",
+       "city": "Kleppe",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Voll",
+       "city": "Voll",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Bogafjell",
+       "city": "Sandnes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Austrått",
+       "city": "Sandnes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "5. divisjon Rogaland 2",
+     "at": [
+      59.03,
+      5.66
+     ],
+     "zona": "RO",
+     "retro": 0,
+     "fam": "RO",
+     "clubs": [
+      {
+       "name": "Sandved",
+       "city": "Sandnes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Lura",
+       "city": "Lura",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sola 2",
+       "city": "Sola",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Vaulen",
+       "city": "Stavanger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sunde",
+       "city": "Stavanger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Havørn",
+       "city": "Stavanger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Stavanger",
+       "city": "Stavanger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Buøy",
+       "city": "Stavanger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tasta",
+       "city": "Stavanger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Djerv 1919 2",
+       "city": "Haugesund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Skjold",
+       "city": "Skjold",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "5. divisjon Hordaland 1",
+     "at": [
+      60.26,
+      5.23
+     ],
+     "zona": "HO",
+     "retro": 0,
+     "fam": "HO",
+     "clubs": [
+      {
+       "name": "Solid",
+       "city": "Bømlo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Bremnes",
+       "city": "Svortland",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Telavåg",
+       "city": "Telavåg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Smørås",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Løv-Ham",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Mathopen",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sædalen",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Trio",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Fyllingsdalen 2",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Nest-Sotra 2",
+       "city": "Straume",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Vadmyra",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nordre Fjell",
+       "city": "Fjell",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ny-Krohnborg",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "5. divisjon Hordaland 2",
+     "at": [
+      60.46,
+      5.41
+     ],
+     "zona": "HO",
+     "retro": 0,
+     "fam": "HO",
+     "clubs": [
+      {
+       "name": "Kråmyrane",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Øystese",
+       "city": "Øystese",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Trane",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ørnen",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Bergen Nord",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Askøy 2",
+       "city": "Kleppestø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Østsiden Askøy",
+       "city": "Kleppestø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tertnes",
+       "city": "Bergen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Vestsiden-Askøy",
+       "city": "Ask (Vestland)",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Valestrand Hjellvik",
+       "city": "Valestrandfossen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kvernbit",
+       "city": "Hjellvik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Voss",
+       "city": "Voss",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Radøy",
+       "city": "Manger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "5. divisjon Sogn og Fjordane",
+     "at": [
+      61.53,
+      5.65
+     ],
+     "zona": "SF",
+     "retro": 0,
+     "fam": "SF",
+     "clubs": [
+      {
+       "name": "Bremanger",
+       "city": "Svelgen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Vik",
+       "city": "Vik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Studentspretten",
+       "city": "Sogndalsfjøra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Syril",
+       "city": "Hyllestad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tornado Måløy",
+       "city": "Måløy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Florø 2",
+       "city": "Florø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Skavøypoll",
+       "city": "Måløy",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "5. divisjon Sunnmøre",
+     "at": [
+      62.39,
+      6.21
+     ],
+     "zona": "SM",
+     "retro": 0,
+     "fam": "SM",
+     "clubs": [
+      {
+       "name": "SIF/Hessa",
+       "city": "Ålesund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Aksla",
+       "city": "Ålesund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Stranda",
+       "city": "Stranda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Volda 2",
+       "city": "Volda",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Blindheim",
+       "city": "Ålesund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Norborg",
+       "city": "Vigra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Emblem",
+       "city": "Emblem",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Larsnes/Gursken",
+       "city": "Larsnes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sykkylven",
+       "city": "Sykkylven",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Godøy",
+       "city": "Godøya",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Skarbøvik",
+       "city": "Ålesund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hasundgot",
+       "city": "Ulsteinvik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "5. divisjon Nordmøre og Romsdal",
+     "at": [
+      62.83,
+      7.4
+     ],
+     "zona": "NR",
+     "retro": 0,
+     "fam": "NR",
+     "clubs": [
+      {
+       "name": "Malmefjorden",
+       "city": "Malme",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Vestnes Varfjell",
+       "city": "Vestnes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tomrefjord",
+       "city": "Tomrefjord",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hjelset-Kleive",
+       "city": "Hjelset",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kristiansund FK",
+       "city": "Kristiansund",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Frei",
+       "city": "Frei",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Eidsvåg",
+       "city": "Eidsvåg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Bud",
+       "city": "Bud",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "5. divisjon Trøndelag 1",
+     "at": [
+      63.12,
+      10.32
+     ],
+     "zona": "TL",
+     "retro": 0,
+     "fam": "TL",
+     "clubs": [
+      {
+       "name": "Alvdal",
+       "city": "Alvdal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Røros",
+       "city": "Røros",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tydal",
+       "city": "Tydal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Støren",
+       "city": "Støren",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Meldal",
+       "city": "Meldal",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Svorkmo",
+       "city": "Svorkmo",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "KIL/Hemne",
+       "city": "Kyrksæterøra",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Orkla 2",
+       "city": "Orkanger",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Buvik",
+       "city": "Buvika",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kattem",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tiller 2",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Tillerbyen",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Utleira",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Byåsen 2",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      }
+     ]
+    },
+    {
+     "name": "5. divisjon Trøndelag 2",
+     "at": [
+      63.69,
+      10.58
+     ],
+     "zona": "TL",
+     "retro": 0,
+     "fam": "TL",
+     "clubs": [
+      {
+       "name": "Tangmoen",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "NTNUI 2",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Charlottenlund",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nidelv",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ranheim 3",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Vestbyen",
+       "city": "Trondheim",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Fram",
+       "city": "Skatval",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Vanvik",
+       "city": "Vanvikan",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Neset",
+       "city": "Frosta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ørland",
+       "city": "Brekstad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Vinne",
+       "city": "Vinne",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Åfjord",
+       "city": "Åfjord",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Namsos",
+       "city": "Namsos",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Flatanger",
+       "city": "Lauvsnes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "5. divisjon Nordland",
+     "at": [
+      66.72,
+      13.98
+     ],
+     "zona": "NL",
+     "retro": 0,
+     "fam": "NL",
+     "clubs": [
+      {
+       "name": "Bossmo & Ytteren",
+       "city": "Mo i Rana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Mosjøen 2",
+       "city": "Mosjøen",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Hulløy Bodø",
+       "city": "Bodø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Bodø/Glimt 3",
+       "city": "Bodø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "FK Bodø/Glimt",
+       "sig": "C"
+      },
+      {
+       "name": "Meløy",
+       "city": "Ørnes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Saltdalkameratene",
+       "city": "Rognan",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Røst",
+       "city": "Røst",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Åga",
+       "city": "Mo i Rana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hemnes",
+       "city": "Hemnesberget",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Mo",
+       "city": "Mo i Rana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Mo 2",
+       "city": "Mo i Rana",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Hunstad",
+       "city": "Bodø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "5. divisjon Hålogaland",
+     "at": [
+      68.53,
+      15.31
+     ],
+     "zona": "HA",
+     "retro": 0,
+     "fam": "HA",
+     "clubs": [
+      {
+       "name": "Sortland 2",
+       "city": "Sortland",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Lofoten",
+       "city": "Leknes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Leknes",
+       "city": "Leknes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Andenes",
+       "city": "Andenes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Stokmarknes",
+       "city": "Stokmarknes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ballstad",
+       "city": "Ballstad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Melbo 2",
+       "city": "Melbu",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Grovfjord",
+       "city": "Grov",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Mjølner 2",
+       "city": "Narvik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Stålbrott",
+       "city": "Stokmarknes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Høken",
+       "city": "Harstad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hardhaus",
+       "city": "Harstad",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kabelvåg",
+       "city": "Kabelvåg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "5. divisjon Troms",
+     "at": [
+      69.51,
+      19.15
+     ],
+     "zona": "TS",
+     "retro": 0,
+     "fam": "TS",
+     "clubs": [
+      {
+       "name": "Lyngen/Karnes",
+       "city": "Lyngseidet",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Storelva",
+       "city": "Kvaløysletta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ishavsbyen",
+       "city": "Tromsø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Ringvassøy",
+       "city": "Hansnes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Valhall",
+       "city": "Tromsø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Bardufoss og Omegn",
+       "city": "Bardufoss",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Finnsnes 2",
+       "city": "Finnsnes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Nordkjosbotn",
+       "city": "Nordkjosbotn",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tromsø 3",
+       "city": "Tromsø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": "Tromsø IL",
+       "sig": "C"
+      },
+      {
+       "name": "Senja 2",
+       "city": "Finnsnes",
+       "colors": null,
+       "stadium": null,
+       "capacity": null,
+       "bTeam": true,
+       "parent": false
+      },
+      {
+       "name": "Burfjord",
+       "city": "Burfjord",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Bardufoss",
+       "city": "Bardufoss",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Hansjordnesbukta",
+       "city": "Tromsø",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    },
+    {
+     "name": "5. divisjon Finnmark",
+     "at": [
+      70.23,
+      24.55
+     ],
+     "zona": "FI",
+     "retro": 0,
+     "fam": "FI",
+     "clubs": [
+      {
+       "name": "Indrefjord",
+       "city": "Alta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Nordlys",
+       "city": "Honningsvåg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Sørøy Glimt",
+       "city": "Hasvik",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Honningsvåg",
+       "city": "Honningsvåg",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Tana",
+       "city": "Tana bru",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Kautokeino",
+       "city": "Kautokeino",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      },
+      {
+       "name": "Frea",
+       "city": "Alta",
+       "colors": null,
+       "stadium": null,
+       "capacity": null
+      }
+     ]
+    }
+   ]
   }
  ],
  "cups": [
@@ -652,7 +5988,7 @@
   }
  ],
  "youth": "Eliteserien clubs' reserve teams play in 2./3. divisjon; national U19 (G19) league.",
- "notes": "Calendar-year season (March/April to November/December) due to climate; reserve teams play in the lower pyramid. Data for the 2026 season. 1. and 2. divisjon (levels 2-3, 2026 calendar season) club lists from Wikipedia. 3. divisjon remains structure only.",
+ "notes": "Calendar-year season (March/April to November/December) due to climate; reserve teams play in the lower pyramid. Data for the 2026 season. 1. and 2. divisjon (levels 2-3, 2026 calendar season) club lists from Wikipedia. V.0.180.0: 3. divisjon (6 gironi) e 4. divisjon (22 gironi, 18 distretti) 2026 complete, da en.wikipedia.org. 5. divisjon: club veri che hanno giocato in 4. divisjon fra il 2017 e il 2025 o appena promossi per il 2027, NON i gironi reali. Sotto non c’è altro. 51 club con posizione approssimata. Colori, stadi e capienze mancanti.",
  "youthLeagues": [
   {
    "name": "G19 Interkrets / Elite junior league",
@@ -679,5 +6015,6 @@
    "format": "18 district FAs run youth series"
   }
  ],
- "youthNotes": "Norwegian formats: 3v3 (age 6-7), 5v5 (8-9), 7v7 (10-12), 9v9 (13), 11v11 (14+). Teams named G (gutter/boys) + age, e.g. G14. Reserve (2) teams play in senior 2.-4. divisjon. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27."
+ "youthNotes": "Norwegian formats: 3v3 (age 6-7), 5v5 (8-9), 7v7 (10-12), 9v9 (13), 11v11 (14+). Teams named G (gutter/boys) + age, e.g. G14. Reserve (2) teams play in senior 2.-4. divisjon. Youth structure compiled from federation formats and general knowledge; group/team counts marked null where not verified for 2026-27.",
+ "rv": 1
 }
